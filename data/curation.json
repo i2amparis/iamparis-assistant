@@ -21,7 +21,18 @@
     "study-4": ["steel"],
     "study-6": ["cost of capital"],
     "study-7": ["behavioural", "behavioral"],
-    "transp-transf": ["transport transformation", "transportation transformation"]
+    "transp-transf": ["transport transformation", "transportation transformation"],
+    "circularity-in-eu-passenger-cars": [
+      "passenger car circularity",
+      "circularity passenger cars",
+      "car circularity",
+      "circularity of cars"
+    ],
+    "circularity-in-eu-plastic-packaging": ["plastic packaging", "plastics packaging"],
+    "transience-germany-case": ["german chemical", "chemical industry germany"],
+    "transience-basque-case": ["basque", "basque country"],
+    "transience-silesia-case": ["silesia", "polish cement", "cement poland"],
+    "transience-rotterdam-case": ["rotterdam", "port of rotterdam"]
   },
   "headlineScenarios": {
     "_comment": "Shown when no scenario is named: the scenario family with the widest model and variable coverage in each study.",
