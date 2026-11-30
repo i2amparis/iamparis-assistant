@@ -24,6 +24,7 @@ import {
   mentionsOption,
   namedPage,
   mentions,
+  projectLabel,
   rankOptions,
   regionName,
   says,
@@ -37,6 +38,7 @@ import {
   curatedPick,
   featuredVariables,
   headlineScenarios,
+  isGeneralStudy,
   namesStudy,
   scenarioLabel,
 } from "../tools/curation.ts";
@@ -208,6 +210,28 @@ const requestKinds: Option[] = [
 ];
 /** Policy: what to assume when the user names no value, instead of asking. */
 const defaultStudy = (text: string) => (mentions(text, "eu") ? "eu-headed" : "world-headed");
+
+/**
+ * The projects a message names ("TRANSIENCE", "IAM COMPACT") and their studies with results, in
+ * catalogue order. A data request that names a project uses only these studies.
+ */
+function projectScope(text: string) {
+  const projects = namedFacets("project", text).map((n) => n.id);
+  if (!projects.length) return undefined;
+  const codes = workspaces
+    .filter((w) => w.projects.some((p) => projects.includes(p)))
+    .map((w) => w.code);
+  return { projects, codes, names: projects.map(projectLabel).join(" and ") };
+}
+type ProjectScope = NonNullable<ReturnType<typeof projectScope>>;
+/** "Where can I find TRANSIENCE?" is about its page, not its data. */
+const asksForPage = /\b(where|page|go to|take me|navigate|link|website|site|homepage)\b/i;
+/** "Which studies have data on…" is still about studies; "plot the values" is not. */
+const asksForNumbers =
+  /\b(how (much|many)|plot|chart|graph|values?|numbers?|show (me )?(the )?data)\b/i;
+/** Asks for numbers or a chart, as opposed to which studies exist. */
+const asksForResults =
+  /\b(analys[ie]s|results?|data|dataset|numbers|values|chart|graph|plot|compare|explore|visuali[sz]e|trend|projections?)\b/i;
 const defaultRegions = ["World", "EU", "EU27", "Europe"];
 const maxAssumedValues = 8;
 const maxSeries = 24;
@@ -457,7 +481,10 @@ export async function handleTurn(
     // for the Transportation Transformation study's tailpipe factors). A model or scenario must be
     // named too: a small classifier reads "only current policies" as a request for some model.
     const usable = (key: K, id: string) => {
-      if (key === "study") return namesStudy(id, wording[key] ?? state);
+      if (key === "study") {
+        const title = asked[key].options.find((o) => o.id === id)?.label ?? "";
+        return namesStudy(id, wording[key] ?? state) || says(wording[key] ?? state, title);
+      }
       if (key !== "modelName" && key !== "scenario") return true;
       const option = asked[key].options.find((o) => o.id === id);
       return Boolean(option && mentionsOption(option, wording[key] ?? state));
@@ -652,10 +679,116 @@ export async function handleTurn(
     }
   }
 
+  /**
+   * A data request that names a project uses only that project's studies: one the message names,
+   * else the project's general study (PARIS REINFORCE's "headed" studies), else its only study.
+   * Otherwise the user picks among all of them; a study of another project is never assumed.
+   */
+  async function studyInProject(scope: ProjectScope): Promise<Reply> {
+    const draft = conversation.draft!;
+    const options = workspaceOptions.filter((o) => scope.codes.includes(o.id));
+    if (!options.length)
+      return ask(
+        "route",
+        `${scope.names} has no studies with published results yet. What else can I do?`,
+        availableRoutes,
+      );
+    const { study } = await decide(
+      {
+        study: {
+          question: `${dimensionQuestions.workspace_code} Only studies of ${scope.names} are offered.`,
+          options,
+        },
+      },
+      draft.goal,
+    );
+    const general = scope.codes.filter(isGeneralStudy);
+    const preferred = defaultStudy(draft.goal);
+    const code =
+      study.choice ??
+      (options.length === 1
+        ? options[0].id
+        : general.length
+          ? general.includes(preferred)
+            ? preferred
+            : general[0]
+          : undefined);
+    if (!code) {
+      // A variable the message names narrows the studies to those that publish it.
+      const variables = await Promise.all(
+        options.map(async (o) => {
+          const offered = values(
+            await api.distinct("variable", { workspace_code: [o.id] }).catch((): string[] => []),
+            "variable",
+          );
+          return (
+            curatedPick("variable", offered, draft.goal, o.id) ?? matchOption(offered, draft.goal)
+          );
+        }),
+      );
+      const having = options
+        .map((o, i) => ({ ...o, detail: variables[i] && `Has ${variables[i]!.id}` }))
+        .filter((o) => o.detail);
+      if (having.length === 1) {
+        draft.filters.workspace_code = [having[0].id];
+        note(
+          "study",
+          `Of the ${options.length} studies of ${scope.names}, only one has ${variables.find(Boolean)!.id}.`,
+          "A project named in the message limits the study to its studies; the variable named picks among them.",
+          having[0].id,
+        );
+        draft.notice = [
+          draft.notice,
+          `From ${scope.names}: “${having[0].label}”, its only study with ${variables.find(Boolean)!.id}.`,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        return resolve();
+      }
+      const offered = having.length ? having : options;
+      note(
+        "study",
+        `The message names ${scope.names} (${options.length} studies with results) but none of its studies.`,
+        having.length
+          ? `The ${having.length} that publish the variable it names are offered; studies of other projects are left out.`
+          : "Its studies are offered, all of them; studies of other projects are left out.",
+      );
+      return ask(
+        "dimension",
+        having.length
+          ? `${having.length} of the ${options.length} ${scope.names} studies have this variable. Which one do you want to explore?`
+          : `${scope.names} has ${options.length} studies with results. Which one do you want to explore?`,
+        rankOptions(offered, draft.goal),
+        { dimension: "workspace_code", featured: offered.length },
+      );
+    }
+    draft.filters.workspace_code = [code];
+    if (!study.choice) {
+      const only = options.length === 1;
+      note(
+        "study",
+        only
+          ? `${scope.names} has one study with results.`
+          : `No study of ${scope.names} named: its general one is assumed.`,
+        "A project named in the message limits the study to that project's studies.",
+        code,
+      );
+      draft.notice = [
+        draft.notice,
+        `${only ? `${scope.names} has one study with results` : `From ${scope.names}`}: “${workspaces.find((w) => w.code === code)?.title}”.`,
+      ]
+        .filter(Boolean)
+        .join(" ");
+    }
+    return resolve();
+  }
+
   /** Fill the draft from the request, assume what was not named, and run as soon as it is complete. */
   async function resolve(): Promise<Reply> {
     const draft = conversation.draft!;
     if (!draft.filters.workspace_code?.length) {
+      const scope = projectScope(draft.goal);
+      if (scope) return studyInProject(scope);
       const { study } = await decide(
         { study: { question: dimensionQuestions.workspace_code, options: workspaceOptions } },
         draft.goal,
@@ -939,6 +1072,24 @@ export async function handleTurn(
   }
 
   /**
+   * Studies a query may move to for a region it lacks: the current one, the general ones, then the
+   * rest. A project's case study added from the catalogue (EU-CHINA BRIDGE's "Baseline",
+   * TRANSIENCE's) only when the message names its project: like any specialised study, it is
+   * used only when asked for.
+   */
+  function studiesToTry(current: string) {
+    const named = projectScope(conversation.draft?.goal ?? "")?.codes ?? [];
+    return [
+      ...new Set([
+        current,
+        "world-headed",
+        "eu-headed",
+        ...workspaces.filter((w) => !w.added || named.includes(w.code)).map((w) => w.code),
+      ]),
+    ];
+  }
+
+  /**
    * Move the query to a study that has the region for the same variable, preferring the general
    * "headed" studies, and say so. Models and scenarios are resolved again in the new study. The
    * same region under another code ("India" and IND) in the current study is used first, silently.
@@ -946,9 +1097,7 @@ export async function handleTurn(
   async function moveToStudyWith(region: string, years: string[]): Promise<Reply | undefined> {
     const draft = conversation.draft!;
     const current = draft.filters.workspace_code![0];
-    const order = [
-      ...new Set([current, "world-headed", "eu-headed", ...workspaces.map((w) => w.code)]),
-    ];
+    const order = studiesToTry(current);
     const name = (r: string) => (regionName(r) ?? r).toLowerCase();
     const found = await Promise.all(
       order.map(async (code) =>
@@ -998,14 +1147,7 @@ export async function handleTurn(
     if (!wanted) return undefined;
     const family = wanted.split("|")[0];
     const name = (r: string) => (regionName(r) ?? r).toLowerCase();
-    const order = [
-      ...new Set([
-        draft.filters.workspace_code![0],
-        "world-headed",
-        "eu-headed",
-        ...workspaces.map((w) => w.code),
-      ]),
-    ];
+    const order = studiesToTry(draft.filters.workspace_code![0]);
     for (const code of order) {
       const regions = await api
         .distinct("region", { workspace_code: [code] })
@@ -1587,6 +1729,33 @@ export async function handleTurn(
     if (asksAboutModel.test(text)) {
       const named = modelByName(await registry(), text);
       if (named) return execute("model", named.id);
+    }
+    // A project named outright: "which studies does TRANSIENCE have?" lists them; "an analysis
+    // for TRANSIENCE" or "IAM COMPACT results for CO2" asks for data from its studies only.
+    const scope = asksForPage.test(text) ? undefined : projectScope(text);
+    if (scope && mentionsStudies.test(text) && !asksForNumbers.test(text)) {
+      note(
+        "task",
+        `The message asks about the studies of ${scope.names}.`,
+        "The project's studies are listed. A wording rule in code; the classifier was not asked.",
+        "studies",
+      );
+      return studies.start(text);
+    }
+    if (scope && (asksForResults.test(text) || dataWords.test(text.toLowerCase()))) {
+      note(
+        "task",
+        `The message names ${scope.names} and asks for its results.`,
+        "A data request limited to the project's studies. A wording rule in code; the classifier was not asked.",
+        "analysis",
+      );
+      conversation.draft = {
+        filters: {},
+        years: requestedYears(text),
+        goal: text,
+        assumed: [],
+      };
+      return resolve();
     }
     // "What is an integrated assessment model?": the glossary term named outright.
     const definition = definitionAside();

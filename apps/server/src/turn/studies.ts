@@ -56,6 +56,8 @@ const userQuestions: Record<Asked, string> = {
 /** Wording that asks for numbers rather than studies; never read as a change to the study search. */
 const asksForData =
   /\b(how (much|many)|plot|chart|graph|values?|numbers?|emissions? (in|for|of)|capacity|generation|gdp|population)\b/i;
+/** "Show me data from the Rotterdam one", "ENCLUDE results": data from a study, not a filter. */
+const asksForResults = /\b(data|results?|analys[ie]s|explore)\b/i;
 const anyOf =
   /\b(any|all|every|no particular|whatever)\s+(sector|region|country|countrie|place|topic|theme|project)s?\b/i;
 const noPreference =
@@ -104,11 +106,20 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
    * `infer` facets still open: all of them for a first description, the one being asked about for
    * an answer, none for a change to a list (it would read every message as naming something).
    */
-  async function understand(text: string, infer: readonly Asked[]): Promise<FacetKey[]> {
+  async function understand(message: string, infer: readonly Asked[]): Promise<FacetKey[]> {
     const changed: FacetKey[] = [];
-    const extend = extends_.test(text);
+    const extend = extends_.test(message);
+    // A project's name is not a topic or region: "NDC ASPECTS" is not the NDCs topic, nor
+    // "EU-CHINA BRIDGE" the EU. Its words are read for the project only.
+    const projectWords = namedFacets("project", message).flatMap(
+      (n) => n.phrase.toLowerCase().match(/[a-z0-9]+/g) ?? [],
+    );
+    const text = projectWords.reduce(
+      (t, w) => t.replace(new RegExp(`\\b${w}\\b`, "gi"), " "),
+      message,
+    );
     for (const key of facetKeys) {
-      const named = namedFacets(key, text);
+      const named = namedFacets(key, key === "project" ? message : text);
       if (!named.length) continue;
       const ids = named.map((n) => n.id);
       const evidence = named.map((n) => `“${n.phrase}”`).join(", ");
@@ -122,7 +133,7 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
         source: "match",
         outcome: "accepted",
         reason: `Named in the message: ${evidence}. Labels and the phrases in data/curation.json count.`,
-        state: text,
+        state: message,
       });
       brief().selection[key] = extend
         ? [...new Set([...(brief().selection[key] ?? []), ...ids])]
@@ -243,6 +254,15 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
     const { selection, settled, listed } = brief();
     const matches = filterStudies(selection);
     if (listed) return show(widened);
+    // A named project is a short list already: all its studies, without questions.
+    if (selection.project?.length && matches.length <= shown) {
+      note(
+        "follow-up",
+        "Not asking for a sector, region or topic.",
+        `A project is named and has ${count(matches.length)}, at most ${shown}: all are shown.`,
+      );
+      return show(widened);
+    }
     if (!widened)
       for (const key of ["sector", "region"] as const) {
         if (selection[key]?.length || settled.includes(key)) continue;
@@ -422,7 +442,12 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
     }
     if (facet && noPreference.test(text)) return choose("any", facet);
     // A list is open: numbers and data wording start a new request instead of a filter change.
-    if (!facet && (requestedYears(text).length || asksForData.test(text))) {
+    if (
+      !facet &&
+      (requestedYears(text).length ||
+        asksForData.test(text) ||
+        (asksForResults.test(text) && !/\bstud(y|ies)\b/i.test(text)))
+    ) {
       note(
         "request type",
         "A new request, not a change to the study search.",

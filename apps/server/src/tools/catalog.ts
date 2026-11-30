@@ -16,7 +16,46 @@ function read(name: string): unknown {
     readFileSync(new URL(`../../../../data/${name}.json`, import.meta.url), "utf8"),
   );
 }
-export const workspaces = (read("workspaces") as { workspaces: Workspace[] }).workspaces;
+type CatalogueStudy = {
+  code: string;
+  slug: string;
+  title: string;
+  path: string;
+  project: string[];
+};
+const studyCatalogue = read("studies") as {
+  facets: { project: { id: string; label: string }[] };
+  studies: CatalogueStudy[];
+};
+/** A project's display label ("transience" → "TRANSIENCE"). */
+export const projectLabel = (id: string) =>
+  studyCatalogue.facets.project.find((p) => p.id === id)?.label ?? id;
+const verified = (read("workspaces") as { workspaces: Workspace[] }).workspaces;
+/**
+ * Every study a data request can use, each with the projects it belongs to: the verified workspace
+ * list, plus the studies the Results page catalogue (data/studies.json) has added since, such as
+ * TRANSIENCE's. Their explorer pages follow the catalogue's own paths. `added` marks the latter:
+ * project case studies, which a query moves to only when their project is named.
+ */
+export const workspaces: (Workspace & { projects: string[]; added?: boolean })[] = [
+  ...verified.map((w) => ({
+    ...w,
+    projects: studyCatalogue.studies.find((s) => s.code === w.code)?.project ?? [],
+  })),
+  ...studyCatalogue.studies
+    .filter((s) => !verified.some((w) => w.code === s.code))
+    .map((s) => {
+      const base = `https://iamparis.eu${s.path.replace(/\/policy_questions$/, "")}`;
+      return {
+        code: s.code,
+        title: s.title,
+        explorer_url: `${base}/graphs`,
+        explainer_url: `${base}/policy_questions`,
+        projects: s.project,
+        added: true,
+      };
+    }),
+];
 const curatedLinks = (read("links") as Link[]).filter((link) => {
   try {
     const url = new URL(link.url);
@@ -25,13 +64,6 @@ const curatedLinks = (read("links") as Link[]).filter((link) => {
     return false;
   }
 });
-type StudyPage = { slug: string; title: string; path: string; project: string[] };
-const studyCatalogue = read("studies") as {
-  facets: { project: { id: string; label: string }[] };
-  studies: StudyPage[];
-};
-const projectLabel = (id: string) =>
-  studyCatalogue.facets.project.find((p) => p.id === id)?.label ?? id;
 /**
  * Every study on the Results page has a page, so it can be asked for by name ("the policy
  * questions of Where is the EU headed?"). data/links.json covers some; the rest come from
@@ -84,10 +116,11 @@ export function regionName(code: string): string | undefined {
     return undefined;
   }
 }
+/** Studies as options; the detail names the project, so a study can be found by its project. */
 export const workspaceOptions: Option[] = workspaces.map((w) => ({
   id: w.code,
   label: w.title,
-  detail: w.code,
+  detail: [w.projects.map(projectLabel).join(", "), w.code].filter(Boolean).join(" · "),
 }));
 export const linkOptions: Option[] = links.map((l) => ({
   id: l.id,
