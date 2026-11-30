@@ -14,12 +14,15 @@ const variables: Record<string, string[]> = {
   "study-1": ["Emissions|CO2"],
   "study-3": ["Emissions|CO2", "Final Energy"],
   "study-4": ["Production|Steel"],
+  eu_china_baseline: ["Emissions|Kyoto Gases"],
 };
+/** Only the EU-China Bridge baseline has Greece. */
+const regions = (study: string) => (study === "eu_china_baseline" ? ["GRC"] : ["World"]);
 const api: Results = {
   async distinct(dimension, filters: Filters) {
     const study = filters.workspace_code?.[0] ?? "";
     if (dimension === "variable") return variables[study] ?? ["Population"];
-    if (dimension === "region") return ["World"];
+    if (dimension === "region") return regions(study);
     if (dimension === "modelName") return ["M"];
     if (dimension === "scenario") return ["S"];
     return [];
@@ -126,6 +129,15 @@ describe("projects, their studies and their results", () => {
     await say(c, "show me data from the Rotterdam one");
     expect(c.brief).toBeUndefined();
     expect(c.draft?.filters.workspace_code).toEqual(["transience-rotterdam-case"]);
+  });
+
+  it("moves to a project's case study for a region only when the project is named", async () => {
+    const c = conversation();
+    await say(c, "Kyoto gases for Greece");
+    expect(c.draft?.filters.workspace_code).not.toEqual(["eu_china_baseline"]);
+    const named = conversation();
+    await say(named, "EU-CHINA BRIDGE data on Kyoto gases for Greece");
+    expect(named.draft?.filters.workspace_code).toEqual(["eu_china_baseline"]);
   });
 
   it("still opens a project's page when asked where it is", async () => {
