@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { observeDiscoveryContext } from "../integrations/discovery-v1/context.ts";
 import { config } from "../config.ts";
 import { choose, type Choose, type Question } from "../jev/client.ts";
 import {
@@ -379,6 +380,7 @@ export async function handleTurn(
 ): Promise<Reply> {
   const trace: Decision[] = [];
   const started = performance.now();
+  const discoveryObservation = observeDiscoveryContext(conversation, input);
   const draftBefore = structuredClone(conversation.draft);
   const briefBefore = structuredClone(conversation.brief);
   const finderBefore = structuredClone(conversation.finder);
@@ -2001,6 +2003,7 @@ export async function handleTurn(
   }
 
   const reply = await respond();
+  if (discoveryObservation) reply.trace.push(discoveryObservation);
   // What the turn left behind, so the inspector can show the state the next message meets.
   reply.state = structuredClone({
     draft: conversation.draft,
