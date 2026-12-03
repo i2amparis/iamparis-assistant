@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { observeDiscoveryContext } from "../integrations/discovery-v1/context.ts";
 import { startDiscoveryShadow } from "../integrations/discovery-v1/shadow.ts";
+import { executeActiveDiscovery } from "../integrations/discovery-v1/active.ts";
 import { config } from "../config.ts";
 import { choose, type Choose, type Question } from "../jev/client.ts";
 import {
@@ -383,6 +384,7 @@ export async function handleTurn(
   const started = performance.now();
   const discoveryObservation = observeDiscoveryContext(conversation, input);
   const discoveryShadow = startDiscoveryShadow(conversation, input);
+  const discoveryActive = await executeActiveDiscovery(conversation, input);
   const draftBefore = structuredClone(conversation.draft);
   const briefBefore = structuredClone(conversation.brief);
   const finderBefore = structuredClone(conversation.finder);
@@ -2004,7 +2006,11 @@ export async function handleTurn(
     }
   }
 
-  const reply = await respond();
+  const reply = discoveryActive?.kind === "reply" ? discoveryActive.reply : await respond();
+  if (discoveryActive?.kind === "fallback") {
+    reply.text = "Python discovery is temporarily unavailable; no cached availability result was returned. Native assistant response follows. " + reply.text;
+    reply.trace.push(discoveryActive.trace);
+  }
   if (discoveryObservation) reply.trace.push(discoveryObservation);
   if (discoveryShadow) reply.trace.push(await discoveryShadow);
   // What the turn left behind, so the inspector can show the state the next message meets.
