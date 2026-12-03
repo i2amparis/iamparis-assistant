@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iamparis.eu/contracts/discovery/v1/discovery.response.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "engine": {
+      "const": "iam-data-chatbot"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "no_data"
+      ]
+    },
+    "target": {
+      "enum": [
+        "workspace_code",
+        "variable",
+        "region",
+        "modelName",
+        "scenario",
+        "year"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workspace_code": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        },
+        "variable": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        },
+        "region": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        },
+        "modelName": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        },
+        "scenario": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        },
+        "unit": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          }
+        }
+      },
+      "required": []
+    },
+    "years": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "all"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "discrete"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "items": {
+                "type": "integer",
+                "minimum": 1900,
+                "maximum": 2999
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "range"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2999
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 2999
+            }
+          },
+          "required": [
+            "mode",
+            "start",
+            "end"
+          ]
+        }
+      ]
+    },
+    "options": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+          },
+          "series_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "value",
+          "label",
+          "series_count"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "cache_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "matched_series_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "cache_timestamp",
+        "source_digest",
+        "matched_series_count"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "engine",
+    "status",
+    "target",
+    "filters",
+    "years",
+    "options",
+    "provenance"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "no_data"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "options": {
+            "maxItems": 0
+          },
+          "provenance": {
+            "properties": {
+              "matched_series_count": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "options": {
+            "minItems": 1
+          },
+          "provenance": {
+            "properties": {
+              "matched_series_count": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
