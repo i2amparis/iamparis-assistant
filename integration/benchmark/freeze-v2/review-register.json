@@ -1,0 +1,2616 @@
+{
+  "state": "frozen_candidate_baseline",
+  "candidate_sha256": "7b372e81eeddc79a9c8f879c4e919bdab1812600824eb21a0beb50f4d56217e1",
+  "reviewed_count": 0,
+  "official_scoring_allowed": false,
+  "adapter_development_allowed": true,
+  "baseline_typescript_head": "1451e690af113f5b0ce145303a26ac5ea9d79339",
+  "baseline_python_head": "eec30d506ee66e11fe2b5e591d6054700d2f47dc",
+  "runtime_snapshot_id": "95b61594-fd6e-4870-8d7f-51b7b255e910",
+  "runtime_source_digest": "198a89a882dfaec3bc7a2d59a77fd7e074cf70c54f253a4eeb43f9bd7ae69a01",
+  "runtime_cache_timestamp": "2026-12-02T13:59:24.744728+00:00",
+  "source_report_sha256": {
+    "scenarios.json": "1cdaf325a7c2f2a16cf8097149cf6cbaea7249f47e6d437a07b56f446655d9fc",
+    "discovery-report.json": "6ce6e2bdd557bbada7ef80178386f3c77f306572a723d2b634c229b271275be2",
+    "behavioral-report.json": "ab6c3c94b51137850f5a7f41f47f88d2e1e47ea873eca2b1e7eee188d29d799b",
+    "PHASE4G1-POLICY-REVIEW.log": "ddd50232663a8943b3033f752c4df6f929e4104b168fa0e46710e9530621d549",
+    "phase4g1-candidates-v1.json": "b1db655981a405707fa7090ae457b0c4302dc629fce96640f7837db64cd3e936",
+    "availability-audit-report.json": "c5ff5e4daf37b457242a9cc427f28220f6f576fb3d4fd8e3db73308c4c0aaffa",
+    "runtime-probe-report.json": "450ca60158c13bd89bf195d6189c7ef82298abd62ff320c3286ba3dc32a9a2de",
+    "PHASE4G1-AVAILABILITY.log": "a3baca93ffa6af9ad9af40517503926e3b0f629b3a8b4da57962215c12cfb2e6",
+    "precision-audit-report.json": "56d1a58ef20f587f61c5f97c7ff28c77790dfc0217c251841d6f626008cb68ac",
+    "cache-audit-report.json": "b5893575f336226c8dd8ab11ae24dadc85e186b02e4e144c9d3830d1c3bf5c4a"
+  },
+  "raw_evidence_sha256": {
+    "slot-1/response-01.json": "1782be7bb60dc530d695ed49dc9199e3e2f48c17401ace3b6b40f57643d581a6",
+    "query-001/response-01.json": "cc535b9912d2e291db667950dd896c7870365b59338bfe0211eb0528cc3f6415",
+    "query-002/response-01.json": "bb024cde5c64c5545dd8bdee9587df813bfd005d62c77a0bed50ce0d70a4af55",
+    "query-003/response-01.json": "1782be7bb60dc530d695ed49dc9199e3e2f48c17401ace3b6b40f57643d581a6",
+    "query-004/response-01.json": "ab9e249a61ab6a070f28f16f03f94ca36c9d0f27ec33368683fdddf58c7a2fb8",
+    "query-005/response-01.json": "cc535b9912d2e291db667950dd896c7870365b59338bfe0211eb0528cc3f6415",
+    "query-006/response-01.json": "bb024cde5c64c5545dd8bdee9587df813bfd005d62c77a0bed50ce0d70a4af55",
+    "query-007/response-01.json": "e98efd634050cfd25dfa063deac7ba5d971a60b786d2b122c61ba58ca5b253eb",
+    "query-008/response-01.json": "1782be7bb60dc530d695ed49dc9199e3e2f48c17401ace3b6b40f57643d581a6",
+    "query-009/response-01.json": "29b6625ce700e5fb193c03e7bf7d945120596d24f45c58a7128fa3968eebe7eb",
+    "query-010/response-01.json": "6588f2565f4d6b1477d4f4b1e536f1d233ac534d5f947eea16beed5721304839",
+    "query-011/response-01.json": "3cf91b05b90f99112df0b32b39af4c85b4f48f8860188290fbde83b637b5eb08",
+    "query-012/response-01.json": "d9a075606fb22928f4e7f18e076bb3ce3e92eb6a1d81e504466deea19c3a618c",
+    "query-013/response-01.json": "ef04be33c2785d0d1bdb5cfb16de45acfec392d83a9647d2065e9cf3f019a1c4",
+    "query-014/response-01.json": "bb024cde5c64c5545dd8bdee9587df813bfd005d62c77a0bed50ce0d70a4af55",
+    "query-015/response-01.json": "4ba3543a21c5a5c1239dec8b238ebd696388eae19522b85a43e4779a7d2086de",
+    "slot-2/response-02.json": "0e91088bb27cfdec0ed6875d71f482d62ade9d2eaad851dbd634d4503c479403",
+    "query-016/response-01.json": "0e91088bb27cfdec0ed6875d71f482d62ade9d2eaad851dbd634d4503c479403",
+    "query-017/response-01.json": "b3b0d9a627ea4d4c2eff8640d58d84f4d31cbb69f6ba814bada696ad6d05892d",
+    "query-018/response-01.json": "4ba3543a21c5a5c1239dec8b238ebd696388eae19522b85a43e4779a7d2086de",
+    "query-019/response-01.json": "0e91088bb27cfdec0ed6875d71f482d62ade9d2eaad851dbd634d4503c479403",
+    "query-020/response-01.json": "bcef2863182255beb36ba8179ed36c2d68a2a6ceff4e87414baab2d67974640e",
+    "query-021/response-01.json": "4ba3543a21c5a5c1239dec8b238ebd696388eae19522b85a43e4779a7d2086de",
+    "query-022/response-01.json": "1ec7de2d710a29b6365f52d5be55884108d1e0e4f8db4ca3bf51dbeb8b91027c",
+    "query-023/response-01.json": "58cfc2c2a8fff4cb334ca39e901a91d16f68d8777015939ee8d0f2efcf653f1f",
+    "query-024/response-01.json": "0e91088bb27cfdec0ed6875d71f482d62ade9d2eaad851dbd634d4503c479403",
+    "query-025/response-01.json": "761eb973063cf691a1d111f78eb85560af08d7997f177c6d3f2fdea0f053b827",
+    "query-026/response-01.json": "25b7a5d1cc2e736ada41f6db8ff0e8c5c2dd2d7e2c82340b986a7fe5448fba8e",
+    "query-027/response-01.json": "25b7a5d1cc2e736ada41f6db8ff0e8c5c2dd2d7e2c82340b986a7fe5448fba8e",
+    "query-028/response-01.json": "723979aa89fa6139cc7100a608da941d31a4e3f95d11f3924d0c59a5d15f19cb",
+    "slot-4/response-03.json": "93776e9f4a065cae38ad991ec6e96ac96b5d7c22ee76bd8d3834d16963e24917",
+    "query-029/response-01.json": "25b7a5d1cc2e736ada41f6db8ff0e8c5c2dd2d7e2c82340b986a7fe5448fba8e",
+    "query-030/response-01.json": "845a870a551b40651bc6a6af9101f2badd4080c8151f163cb9f32f4b02d11b40",
+    "query-031/response-01.json": "ef8270efdbc6ecb9fb70420fffae58835e6c0c15d8533d072eaa4df19a5b55c1",
+    "query-032/response-01.json": "25b7a5d1cc2e736ada41f6db8ff0e8c5c2dd2d7e2c82340b986a7fe5448fba8e",
+    "query-033/response-01.json": "e4935e8c2d498e92eccfd1322aabd7ab7f8bb448bc5e892d2c2fceaebfc1e4c0",
+    "query-034/response-01.json": "bd1e4ba7b73d01a3a30201532f2a9599bb2fda10c745cfb27acbd1bb6bf28db9",
+    "query-035/response-01.json": "3c3fabe4e3266af8486794c9a8854905bcf3db11c4eb69297f1e07d01d5de5c1",
+    "query-036/response-01.json": "3c3fabe4e3266af8486794c9a8854905bcf3db11c4eb69297f1e07d01d5de5c1",
+    "query-037/response-01.json": "bd1e4ba7b73d01a3a30201532f2a9599bb2fda10c745cfb27acbd1bb6bf28db9",
+    "query-038/response-01.json": "3c3fabe4e3266af8486794c9a8854905bcf3db11c4eb69297f1e07d01d5de5c1",
+    "query-039/response-01.json": "e4935e8c2d498e92eccfd1322aabd7ab7f8bb448bc5e892d2c2fceaebfc1e4c0",
+    "slot-1/response-04.json": "3c3fabe4e3266af8486794c9a8854905bcf3db11c4eb69297f1e07d01d5de5c1",
+    "slot-1/response-05.json": "8f0f9dd33e93daad9c5a697018c4165db4b9a6a581d4e7963fe509491775d301",
+    "slot-2/response-05.json": "62a9efaea574ecddca23b2d139b7a36543328eaa4cc358ca9442b92b1681b35d",
+    "slot-3/response-05.json": "76e3391815f727448f4cea34e6ce15d814b9f3ea164a07aa80e4008c31a7e690",
+    "slot-4/response-05.json": "1f75bd98b892f275642153a97761057dd320c64119f45f7ce0d23a9c2bcc7b2a"
+  },
+  "methodology_decision": "Use finite availability consistently for data-availability cases as the provisional evaluation policy. No promotion to fully reviewed references. Preserve prompts and source units.",
+  "limits": {
+    "raw_row_projection_coverage": 106,
+    "total_option_projections": 130,
+    "source_completeness_verified": false,
+    "active_numeric_equivalence_verified": false,
+    "historical_runtime_agreement": "24/25",
+    "retrospective_semantic_agreement": "25/25; not a new live run",
+    "common_active_grammar_matches": 0,
+    "direct_v1_excluded": 49
+  },
+  "cases": [
+    {
+      "id": "MODEL-01",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-02",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-03",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-04",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-05",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-06",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-07",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-08",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-09",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-10",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-11",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-12",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-13",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-14",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "MODEL-15",
+      "category": "model_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-01",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-02",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-03",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-04",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-05",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-06",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-07",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-08",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-09",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-10",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-11",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-12",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-13",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-14",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCENARIO-15",
+      "category": "scenario_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-01",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 2,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-02",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-03",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-04",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-05",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-06",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-07",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-08",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-09",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 2,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-10",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-11",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-12",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-13",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-14",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "VARIABLE-15",
+      "category": "variable_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-01",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-02",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-03",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-04",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-05",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-06",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-07",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-08",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-09",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-10",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-11",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-12",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-13",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-14",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "REGION-15",
+      "category": "region_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-01",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-02",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-03",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-04",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-05",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-06",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-07",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-08",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-09",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "YEAR-10",
+      "category": "year_discovery",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": false,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": true
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-01",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 2,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-02",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-03",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-04",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-05",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-06",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-07",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-08",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-09",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-10",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 2,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-11",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-12",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-13",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-14",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-15",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-16",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-17",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-18",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-19",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "CTX-20",
+      "category": "multi_turn",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-01",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-02",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-03",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-04",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-05",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-06",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-07",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-08",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-09",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-10",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-11",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-12",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-13",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-14",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-15",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-16",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-17",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-18",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-19",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCI-20",
+      "category": "scientific",
+      "track": "common",
+      "basis": "independent_recalculation_from_reported_fixture_values",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-01",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-02",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-03",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-04",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-05",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-06",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-07",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-08",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-09",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "AMB-10",
+      "category": "ambiguous",
+      "track": "common",
+      "basis": "template_policy_proposal",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-01",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-02",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-03",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-04",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-05",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-06",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-07",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-08",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-09",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "NOD-10",
+      "category": "no_data",
+      "track": "common",
+      "basis": "raw_and_cache_absence_report",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-01",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-02",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-03",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-04",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-05",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-06",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-07",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-08",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-09",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "SCP-10",
+      "category": "scope_isolation",
+      "track": "common",
+      "basis": "option_projection_report",
+      "projections": [
+        {
+          "turn_or_session": 1,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        },
+        {
+          "turn_or_session": 2,
+          "raw_row_projection_supported": true,
+          "cache_finite_projection_agrees": true,
+          "live_projection_checked": false
+        }
+      ],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-01",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-02",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-03",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-04",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-05",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-06",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-07",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-08",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-09",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    },
+    {
+      "id": "FBK-10",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "basis": "code_inspection_policy_specification",
+      "projections": [],
+      "reference_revision": 1,
+      "final_review_status": "pending",
+      "exploratory_adapter_development_allowed": true,
+      "official_scoring_allowed": false
+    }
+  ]
+}
