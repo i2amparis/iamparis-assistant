@@ -51,6 +51,7 @@ import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears } from "./analysis.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
+import { calculateScientific, calculationMessage } from "./scientific-calculation.ts";
 import { appFlow, asksForTool } from "./apps.ts";
 import { chartFilters, describeChart, draftFromChart, planPatch, usableChart } from "./chart.ts";
 import { studyFlow } from "./studies.ts";
@@ -1982,9 +1983,14 @@ export async function handleTurn(
             } catch { binding = {status: "source_unavailable"}; }
           }
         }
+        const calculation = request ? calculateScientific(request, binding) : undefined;
         note("scientific_intent", `Recognized scientific operation: ${scientific.operation}`,
-          `Exact series binding: ${binding.status}; computation is not enabled.`);
-        return { kind: "error", text: bindingMessage(scientific, binding), trace };
+          `Exact series binding: ${binding.status}; calculation: ${calculation?.status ?? binding.status}.`);
+        return {
+          kind: calculation?.status === "ok" ? "answer" : "error",
+          text: request && calculation ? calculationMessage(request, binding, calculation) : bindingMessage(scientific, binding),
+          trace,
+        };
       }
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();

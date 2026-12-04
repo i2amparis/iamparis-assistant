@@ -39,8 +39,8 @@ describe("exact scientific series binding",()=>{
     const c:Conversation={id:"binding",title:"test",messages:[]};
     const before=structuredClone(c);
     const r=await handleTurn(c,{text:q},api,denied);
-    expect(r.kind).toBe("error");expect(r.text).toContain("One exact series in the returned rows");
-    expect(r.text).toContain("No calculation was performed");expect(r.plan).toBeUndefined();
+    expect(r.kind).toBe("answer");expect(r.text).toContain("Absolute change (end minus start), 2005–2050: -2 EJ/y.");
+    expect(r.text).toContain("Source: IAMPARIS results service (returned rows)");expect(r.plan).toBeUndefined();
     expect(exactRows).toHaveBeenCalledTimes(1);expect(exactRows).toHaveBeenCalledWith({workspace_code:["afolu"],modelName:["GCAM-PR 7.0"],scenario:["Cons_All"],variable:["'Economy|A & B"],region:["Africa_Eastern"]});
     expect(denied).not.toHaveBeenCalled();expect(c).toEqual(before);
   });
