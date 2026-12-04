@@ -6,6 +6,8 @@ import { canonicalUnit } from "./curation.ts";
 export interface Results {
   distinct(dimension: Dimension, filters: Filters): Promise<string[]>;
   rows(filters: Filters): Promise<ResultRow[]>;
+  /** Scientific requests need source labels, not canonical display units. */
+  exactRows?(filters: Filters): Promise<ResultRow[]>;
   /** The IAMPARIS model registry; optional so data-only adapters and tests can omit it. */
   models?(): Promise<ModelProfile[]>;
 }
@@ -98,6 +100,12 @@ export function liveResults(): Results {
       if (cache.size >= 500) cache.clear();
       cache.set(key, { expires: Date.now() + 300000, values });
       return values;
+    },
+    async exactRows(filters) {
+      const payload = await post("/results/", {...filters, limit: 1000, offset: 0});
+      return z.object({ data: z.array(rowSchema).max(1000) }).parse(payload).data.map(row => ({
+        ...row, workspace_code: row.workspace_code ?? undefined,
+      }));
     },
     async rows(filters) {
       const payload = await post("/results/", filters);

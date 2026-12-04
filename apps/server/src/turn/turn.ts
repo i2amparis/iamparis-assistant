@@ -49,7 +49,8 @@ import type { Results } from "../tools/results.ts";
 import { facetNames, namedFacets } from "../tools/studies.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears } from "./analysis.ts";
-import { scientificIntent, scientificIntentUnavailable } from "./scientific-intent.ts";
+import { scientificIntent } from "./scientific-intent.ts";
+import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
 import { appFlow, asksForTool } from "./apps.ts";
 import { chartFilters, describeChart, draftFromChart, planPatch, usableChart } from "./chart.ts";
 import { studyFlow } from "./studies.ts";
@@ -1966,11 +1967,24 @@ export async function handleTurn(
           trace,
         };
       // Bounded scientific requests are recognized before every catalogue/model shortcut.
-      // Do not call native resolution until exact entity binding and computation are implemented.
+      // Bind directly to exact source labels; never use fuzzy or cross-study native resolution.
       if (scientific) {
+        const request = scientificRequest(rawText);
+        let binding: Binding = {status: "invalid_request"};
+        if (request && request.scope.workspace_code === explicit?.option?.id) {
+          if (scientific.startYear > scientific.endYear) binding = {status: "invalid_range"};
+          else if (!api.exactRows) binding = {status: "source_unavailable"};
+          else {
+            const {workspace_code, modelName, scenario, variable, region} = request.scope;
+            try {
+              const rows = await api.exactRows({workspace_code:[workspace_code],modelName:[modelName],scenario:[scenario],variable:[variable],region:[region]});
+              binding = bindScientific(request, rows, true);
+            } catch { binding = {status: "source_unavailable"}; }
+          }
+        }
         note("scientific_intent", `Recognized scientific operation: ${scientific.operation}`,
-          "Exact calculation is not enabled; no data retrieved.");
-        return { kind: "error", text: scientificIntentUnavailable(scientific), trace };
+          `Exact series binding: ${binding.status}; computation is not enabled.`);
+        return { kind: "error", text: bindingMessage(scientific, binding), trace };
       }
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
