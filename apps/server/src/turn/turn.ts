@@ -49,6 +49,7 @@ import type { Results } from "../tools/results.ts";
 import { facetNames, namedFacets } from "../tools/studies.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears } from "./analysis.ts";
+import { scientificIntent, scientificIntentUnavailable } from "./scientific-intent.ts";
 import { appFlow, asksForTool } from "./apps.ts";
 import { chartFilters, describeChart, draftFromChart, planPatch, usableChart } from "./chart.ts";
 import { studyFlow } from "./studies.ts";
@@ -388,17 +389,19 @@ export async function handleTurn(
 ): Promise<Reply> {
   const trace: Decision[] = [];
   const started = performance.now();
-  const discoveryObservation = observeDiscoveryContext(conversation, input);
-  const discoveryShadow = startDiscoveryShadow(conversation, input);
-  const discoveryActive = await executeActiveDiscovery(conversation, input);
+  const rawText = "text" in input ? input.text.trim() : "";
+  const scientific = scientificIntent(rawText);
+  // Scientific requests must not be delegated to availability-only discovery.
+  const discoveryObservation = scientific ? undefined : observeDiscoveryContext(conversation, input);
+  const discoveryShadow = scientific ? undefined : startDiscoveryShadow(conversation, input);
+  const discoveryActive = scientific ? undefined : await executeActiveDiscovery(conversation, input);
   const draftBefore = structuredClone(conversation.draft);
   const briefBefore = structuredClone(conversation.brief);
   const finderBefore = structuredClone(conversation.finder);
   const pendingBefore = structuredClone(conversation.pending);
   // Misspelled place names and domain terms are read as meant ("germny" → "germany").
-  const rawText = "text" in input ? input.text.trim() : "";
   const explicit = explicitWorkspace(rawText, workspaceOptions);
-  const repaired = correctSpelling(explicit ? explicit.body : rawText);
+  const repaired = scientific ? { text: explicit?.body ?? rawText, fixes: [] } : correctSpelling(explicit ? explicit.body : rawText);
   // Spelling repair must never alter a literal workspace code.
   const text = explicit ? explicit.prefix + repaired.text : repaired.text;
   const fixes = repaired.fixes;
@@ -1962,6 +1965,13 @@ export async function handleTurn(
           text: "Unknown or ambiguous workspace code. Use one exact published workspace code.",
           trace,
         };
+      // Bounded scientific requests are recognized before every catalogue/model shortcut.
+      // Do not call native resolution until exact entity binding and computation are implemented.
+      if (scientific) {
+        note("scientific_intent", `Recognized scientific operation: ${scientific.operation}`,
+          "Exact calculation is not enabled; no data retrieved.");
+        return { kind: "error", text: scientificIntentUnavailable(scientific), trace };
+      }
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
       if (contents) return contents;
