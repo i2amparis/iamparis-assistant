@@ -52,6 +52,12 @@ import { buildPlan, requestedYears } from "./analysis.ts";
 import { appFlow, asksForTool } from "./apps.ts";
 import { chartFilters, describeChart, draftFromChart, planPatch, usableChart } from "./chart.ts";
 import { studyFlow } from "./studies.ts";
+import {
+  explicitWorkspace,
+  lockWorkspace,
+  unfilteredWorkspaceContents,
+  workspaceSearchOrder,
+} from "./workspace-selection.ts";
 
 const routes: Option[] = [
   {
@@ -390,7 +396,12 @@ export async function handleTurn(
   const finderBefore = structuredClone(conversation.finder);
   const pendingBefore = structuredClone(conversation.pending);
   // Misspelled place names and domain terms are read as meant ("germny" → "germany").
-  const { text, fixes } = correctSpelling("text" in input ? input.text.trim() : "");
+  const rawText = "text" in input ? input.text.trim() : "";
+  const explicit = explicitWorkspace(rawText, workspaceOptions);
+  const repaired = correctSpelling(explicit ? explicit.body : rawText);
+  // Spelling repair must never alter a literal workspace code.
+  const text = explicit ? explicit.prefix + repaired.text : repaired.text;
+  const fixes = repaired.fixes;
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
   const availableRoutes = chart ? [...routes, chartRoute] : routes;
 
@@ -454,8 +465,12 @@ export async function handleTurn(
     const study = conversation.draft?.filters.workspace_code?.[0];
     for (const key of Object.keys(asked) as K[]) {
       const dimension = key === "study" ? "workspace_code" : dimensionOf(key);
-      const pick =
-        dimension && curatedPick(dimension, asked[key].options, wording[key] ?? state, study);
+      const namedWorkspace = key === "study"
+        ? explicitWorkspace(wording[key] ?? state, workspaceOptions)?.option
+        : undefined;
+      const exact = namedWorkspace && asked[key].options.find((o) => o.id === namedWorkspace.id);
+      const pick = exact ??
+        (dimension && curatedPick(dimension, asked[key].options, wording[key] ?? state, study));
       if (!pick) continue;
       trace.push({
         subject: subjectOf(key),
@@ -466,7 +481,9 @@ export async function handleTurn(
         ms: 0,
         source: "match",
         outcome: "accepted",
-        reason: "A curated phrase in data/curation.json names it, so the classifier was not asked.",
+        reason: exact
+          ? "The message explicitly names an exact workspace code; the classifier was not asked."
+          : "A curated phrase in data/curation.json names it, so the classifier was not asked.",
         state: wording[key] ?? state,
       });
       result[key] = { choice: pick.id, unspecified: false, curated: true };
@@ -792,6 +809,7 @@ export async function handleTurn(
   /** Fill the draft from the request, assume what was not named, and run as soon as it is complete. */
   async function resolve(): Promise<Reply> {
     const draft = conversation.draft!;
+    if (draft.lockedWorkspace) lockWorkspace(draft, draft.lockedWorkspace);
     if (!draft.filters.workspace_code?.length) {
       const scope = projectScope(draft.goal);
       if (scope) return studyInProject(scope);
@@ -928,6 +946,12 @@ export async function handleTurn(
       if (outside) {
         const moved = await moveToStudyWith(outside.id, draft.years);
         if (moved) return moved;
+        if (draft.lockedWorkspace)
+          return ask(
+            "review",
+            "The named region has no data with these selections in the explicitly selected workspace. Choose another region or change study explicitly.",
+            refineOptions,
+          );
         const related = await relatedVariablesFor(outside);
         if (related) return related;
       }
@@ -999,6 +1023,7 @@ export async function handleTurn(
   /** Validate and preview the draft; validation problems keep the draft and offer changes. */
   async function run(): Promise<Reply> {
     const draft = conversation.draft!;
+    if (draft.lockedWorkspace) lockWorkspace(draft, draft.lockedWorkspace);
     let rows = await api.rows(draft.filters);
     // Models the user did not pick may report other units: keep the unit most of them use.
     const byUnit = new Map<string, Set<string>>();
@@ -1085,14 +1110,12 @@ export async function handleTurn(
    */
   function studiesToTry(current: string) {
     const named = projectScope(conversation.draft?.goal ?? "")?.codes ?? [];
-    return [
-      ...new Set([
-        current,
-        "world-headed",
-        "eu-headed",
-        ...workspaces.filter((w) => !w.added || named.includes(w.code)).map((w) => w.code),
-      ]),
-    ];
+    return workspaceSearchOrder(conversation.draft, [
+      current,
+      "world-headed",
+      "eu-headed",
+      ...workspaces.filter((w) => !w.added || named.includes(w.code)).map((w) => w.code),
+    ]);
   }
 
   /**
@@ -1263,9 +1286,18 @@ export async function handleTurn(
     if (picks.request.choice !== "new" && !changes.includes("region")) {
       const outside = matchOption(knownRegions, request);
       if (outside && !available.region.includes(outside.id)) {
+        const beforeMove = structuredClone(draft);
         if (changes.includes("variable")) draft.filters.variable = [value("variable")];
         const moved = await moveToStudyWith(outside.id, years);
         if (moved) return moved;
+        if (draft.lockedWorkspace) {
+          conversation.draft = beforeMove;
+          return ask(
+            "review",
+            "The named region has no data in the explicitly selected workspace. Your query is unchanged; change study explicitly or select another region.",
+            refineOptions,
+          );
+        }
       }
     }
     // Nothing recognisable to change: treat it as a new request rather than asking what to change.
@@ -1333,6 +1365,8 @@ export async function handleTurn(
           years: requestedYears(request),
           goal: request || "Help me build an analysis",
         };
+        const named = explicitWorkspace(request, workspaceOptions);
+        if (named?.option) lockWorkspace(conversation.draft, named.option.id);
         return resolve();
       }
       conversation.draft = undefined;
@@ -1441,6 +1475,9 @@ export async function handleTurn(
     }
     if (kind === "chart") {
       if (!chart) throw new Error("Open a chart in Analysis first, then ask again.");
+      const named = explicitWorkspace(request, workspaceOptions)?.option;
+      if (named && named.id !== chart.workspace)
+        throw new Error("The open chart uses another workspace. Open a chart in the explicitly requested workspace first.");
       if (selected === "describe") {
         conversation.pending = undefined;
         const summary = describeChart(chart, await api.rows(chartFilters(chart)));
@@ -1498,6 +1535,7 @@ export async function handleTurn(
             "That option is no longer available. Change another filter and try again.",
           );
       }
+      if (dimension === "workspace_code") lockWorkspace(draft, selected);
       draft.filters[dimension] =
         compare && dimension === "scenario"
           ? [...new Set([...(draft.filters.scenario ?? []), selected])]
@@ -1592,13 +1630,25 @@ export async function handleTurn(
   async function studyContents(): Promise<Reply | undefined> {
     if (!asksContents.test(text) || /\b(site|platform|iam ?paris|website)\b/i.test(text))
       return undefined;
-    const named =
+    // Explicitly qualified catalogue requests must not lose the named filters by taking
+    // this unfiltered shortcut. Their full intent resolution is a separate concern.
+    if (explicit && !unfilteredWorkspaceContents(explicit.body)) return undefined;
+    // Do not turn a referential, filtered follow-up into the entire workspace catalogue.
+    if (conversation.draft?.lockedWorkspace && !explicit &&
+        /\b(?:same|current|this|that)\s+(?:scenario|model|region|variable|year)\b/i.test(text))
+      return ask(
+        "review",
+        "The filtered catalogue follow-up is not yet resolved. Your workspace is unchanged. Choose the exact data scope to continue.",
+        refineOptions,
+      );
+    const named = explicit?.option ??
       curatedPick("workspace_code", workspaceOptions, text) ?? matchOption(workspaceOptions, text);
     const refers =
       /\b(this|that|the|current|my) (study|workspace|query|chart|analysis)\b|\b(in|for) (this|it|there)\b|\b(available|included)\b|\bare there\b|\b(has|have|include|includes|cover|covers)\b/i.test(
         text,
       );
     const study =
+      explicit?.option?.id ??
       named?.id ??
       (refers ? (conversation.draft?.filters.workspace_code?.[0] ?? chart?.workspace) : undefined);
     if (!study) return undefined;
@@ -1607,6 +1657,14 @@ export async function handleTurn(
       .toLowerCase();
     const d = contentDimensions[noun];
     const found = await api.distinct(d, { workspace_code: [study] });
+    if (explicit?.option) {
+      // A new explicit workspace request establishes its own context, not a stale draft.
+      conversation.draft = { filters: {}, years: [], goal: text };
+      lockWorkspace(conversation.draft, study);
+      conversation.pending = undefined;
+      conversation.brief = undefined;
+      conversation.finder = undefined;
+    }
     const title = workspaces.find((w) => w.code === study)?.title ?? study;
     const shownAs = (value: string) => {
       const detail =
@@ -1628,11 +1686,13 @@ export async function handleTurn(
       title: `${noun[0].toUpperCase()}${noun.slice(1)} in “${title}”`,
       text: [
         `“${title}” has data for ${found.length} ${dimensionLabels[d]}${found.length === 1 ? "" : "s"}${found.length > 40 ? "; the first 40 are listed" : ""}.`,
-        conversation.draft ? "Your data query is unchanged; name one of these to use it." : "",
+        explicit?.option ? `Selected workspace: ${study}.` :
+          conversation.draft ? "Your data query is unchanged; name one of these to use it." : "",
       ]
         .filter(Boolean)
         .join(" "),
       facts: listed.slice(0, 40),
+      ...(explicit?.option ? { filters: { workspace_code: [study] } } : {}),
       source: "IAMPARIS results API",
       actions: link
         ? [{ type: "navigate", label: "Open the study's graphs", path: sitePath(link) }]
@@ -1642,6 +1702,14 @@ export async function handleTurn(
   }
 
   async function newRequest(): Promise<Reply> {
+    // An unresolved referential edit must not silently become a new default-workspace request.
+    if (!explicit && conversation.draft?.lockedWorkspace &&
+        /^\s*(?:and|same|what about|how about|only|just)\b/i.test(text))
+      return ask(
+        "review",
+        "I could not resolve that follow-up in the explicitly selected workspace. Your workspace is unchanged; clarify the change or name a new workspace.",
+        refineOptions,
+      );
     conversation.pending = undefined;
     conversation.draft = undefined;
     conversation.brief = undefined;
@@ -1738,7 +1806,7 @@ export async function handleTurn(
     }
     // A project named outright: "which studies does TRANSIENCE have?" lists them; "an analysis
     // for TRANSIENCE" or "IAM COMPACT results for CO2" asks for data from its studies only.
-    const scope = asksForPage.test(text) ? undefined : projectScope(text);
+    const scope = explicit?.option || asksForPage.test(text) ? undefined : projectScope(text);
     if (scope && mentionsStudies.test(text) && !asksForNumbers.test(text)) {
       note(
         "task",
@@ -1807,6 +1875,7 @@ export async function handleTurn(
         goal: text,
         assumed: picks.study.choice || chart ? [] : ["workspace_code"],
       };
+      if (explicit?.option) lockWorkspace(conversation.draft, explicit.option.id);
       return resolve();
     }
     if (route && !picks.route.choice)
@@ -1885,9 +1954,18 @@ export async function handleTurn(
         conversation.draft = undefined;
         return await execute(chartOptions.includes(command) ? "chart" : "route", command.id);
       }
+      // A literal workspace prefix is a new, explicit scope, never a pending-option answer.
+      // Reject unknown/compound codes before native catalogue/data calls, retaining old state.
+      if (explicit && !explicit.option)
+        return {
+          kind: "error",
+          text: "Unknown or ambiguous workspace code. Use one exact published workspace code.",
+          trace,
+        };
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
       if (contents) return contents;
+      if (explicit?.option) return await newRequest();
       if (conversation.pending || conversation.draft || conversation.brief || conversation.finder) {
         const aside = definitionAside();
         if (aside) return aside;

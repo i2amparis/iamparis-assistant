@@ -108,6 +108,8 @@ export type Draft = {
   filters: Filters;
   years: string[];
   goal: string;
+  /** Exact workspace explicitly selected by the user; native resolution may not switch it. */
+  lockedWorkspace?: string;
   /** Dimensions filled by a default because the user named none (all models, World, …). */
   assumed?: Dimension[];
   /** Assumptions already explained to the user. */
