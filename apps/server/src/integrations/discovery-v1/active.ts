@@ -2,6 +2,8 @@
 import { randomUUID } from "node:crypto";
 import type { Decision } from "../../shared/types.ts";
 import { createDiscoveryClient, DiscoveryClientError, type ClientFailure } from "./client.ts";
+import { explicitYear } from "./explicit-year.ts";
+import { explicitContext } from "./explicit-context.ts";
 import { explicitVariableRegion } from "./explicit-variable-region.ts";
 import { explicitModelScenario } from "./explicit-model-scenario.ts";
 import { verifiedConversationScope } from "./context.ts";
@@ -42,6 +44,11 @@ export async function executeActiveDiscovery(conversation: unknown, input: unkno
   if (!request && env.IAM_DISCOVERY_EXPLICIT_VARIABLE_REGION_ENABLED === "1") {
     request = explicitVariableRegion(conversation,input,randomUUID());
   }
+  if (!request && env.IAM_DISCOVERY_EXPLICIT_YEAR_ENABLED === "1") {
+    request = explicitYear(conversation,input,randomUUID());
+  }
+  const contextual = !request && env.IAM_DISCOVERY_EXPLICIT_CONTEXT_ENABLED === "1" ? explicitContext(conversation,input,randomUUID(),env) : undefined;
+  if (contextual) request=contextual.request;
   const explicit = request !== undefined;
   if (!request) {
     if (!command.test(input.text.trim().replace(/[ \t]+/g," "))) return;
@@ -68,10 +75,11 @@ export async function executeActiveDiscovery(conversation: unknown, input: unkno
       if (!client) throw new DiscoveryClientError("DISABLED");
       const caps=await client.capabilities();
       if(expired) return fail(new DiscoveryClientError("TIMEOUT"),elapsed());
+      if (contextual && caps.source_digest!==contextual.sourceDigest) throw new DiscoveryClientError("SNAPSHOT_CHANGED");
       const payload=await client.discover(exactRequest,caps.source_digest);
       if(expired) return fail(new DiscoveryClientError("TIMEOUT"),elapsed());
       const reply=mapDiscoveryReply(exactRequest,payload,caps.source_digest);
-      reply.text=`${explicit ? "Checking the explicitly requested scope across all source units in the Python cached dataset. Previous native selections are unchanged." : scopeNotice}\n\n${reply.text}`;
+      reply.text=`${contextual ? "Reusing the exact filters and time scope from the preceding discovery, pinned to its snapshot. Previous options are not selections. Checking all source units in the Python cached dataset." : explicit ? "Checking the explicitly requested scope across all source units in the Python cached dataset. Previous native selections are unchanged." : scopeNotice}\n\n${reply.text}`;
       const {status,options,provenance}=reply.discovery;
       reply.trace.push(trace("python-discovery",`status=${status}; target=${exactRequest.target}; options=${options.length}; series=${provenance.matched_series_count}; snapshot=${provenance.snapshot_id}; digest=${provenance.source_digest}; read-only; all source units`,elapsed(),"accepted"));
       return {kind:"reply",reply};
