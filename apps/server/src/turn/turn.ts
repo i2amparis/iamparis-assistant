@@ -49,6 +49,7 @@ import type { Results } from "../tools/results.ts";
 import { facetNames, namedFacets } from "../tools/studies.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears } from "./analysis.ts";
+import { modelAvailabilityTurn } from "./model-availability.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
 import { calculateScientific, calculationMessage } from "./scientific-calculation.ts";
@@ -1992,6 +1993,9 @@ export async function handleTurn(
           trace,
         };
       }
+      // Exact model-scoped availability precedes general task and pending-option classification.
+      const modelAvailability = await modelAvailabilityTurn(conversation, input, api, workspaceOptions);
+      if (modelAvailability) return modelAvailability;
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
       if (contents) return contents;
