@@ -78,6 +78,6 @@ describe("Phase 4G.4 controlled hybrid benchmark policy",()=>{
   it.skipIf(process.env.IAM_DISCOVERY_ACTIVE_LIVE!=="1")("healthy live Python discovery with controlled native result",async()=>{
     expect(process.env.IAM_DISCOVERY_API_KEY).toBeTruthy();mode("active",true);const c=fixture(),before=structuredClone(c),native=nativeCalls(),classifier=vi.fn(manual);const r=await handleTurn(c,{text},native,classifier);
     expect(r).toHaveProperty("discovery.status","ok");expect(r).toHaveProperty("discovery.filters",scope);expect(r).toHaveProperty("discovery.years",{mode:"all"});expect(observation(r)?.choice).toBe("python-discovery");expect(observation(r)?.outcome).toBe("accepted");expect(native.rows).not.toHaveBeenCalled();expect(native.distinct).not.toHaveBeenCalled();expect(classifier).not.toHaveBeenCalled();expect(c).toEqual(before);
-    const result=Reflect.get(r,"discovery");console.log("PHASE4G4-HEALTHY-LIVE",JSON.stringify({scope:result.filters,options:result.options,provenance:result.provenance,trace:observation(r),controlled_native_fixture:true,official_scoring_allowed:false}));
+    const result=r.discovery;if(r.kind!=="answer"||!result)throw Error("expected validated discovery answer");console.log("PHASE4G4-HEALTHY-LIVE",JSON.stringify({scope:result.filters,options:result.options,provenance:result.provenance,trace:observation(r),controlled_native_fixture:true,official_scoring_allowed:false}));
   },10000);
 });

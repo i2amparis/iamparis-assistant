@@ -64,7 +64,7 @@ export function mapDiscoveryReply(request: DiscoveryRequest, payload: unknown, e
       return `${name}${identifier}: ${o.series_count} series`;
     }).join("; ") + ".");
     if (options.length > previewLimit) {
-      lines.push(`Showing the first ${previewLimit} of ${options.length} options in raw identifier order. Refine the scope for a shorter list.`);
+      lines.push(`Showing the first ${previewLimit} of ${options.length} options in raw identifier order. The complete list is included in the structured discovery result.`);
     }
     if (target === "year") lines.push("Year counts may overlap: a series can report more than one year.");
     lines.push("These are availability counts, not measured or projected values.");

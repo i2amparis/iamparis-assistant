@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Reply, ResultRow, TurnInput } from "../../../server/src/shared/types.ts";
 import { Icon } from "./Icon.tsx";
+import { DiscoveryResults } from "./DiscoveryResults.tsx";
 
 const site = "https://iamparis.eu";
 const fieldLabels: Record<string, string> = {
@@ -120,6 +121,9 @@ export function ReplyCard({
     <>
       {reply.title && <h3>{reply.title}</h3>}
       <p className={`reply-text ${reply.kind === "error" ? "notice" : ""}`}>{reply.text}</p>
+      {reply.kind === "answer" && reply.discovery && (
+        <DiscoveryResults key={reply.discovery.request_id} result={reply.discovery} />
+      )}
       {reply.selection && reply.selection.length > 0 && (
         <div className="selection" aria-label="Active filters">
           {reply.selection.map((facet) => (

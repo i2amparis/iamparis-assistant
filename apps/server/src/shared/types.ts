@@ -1,3 +1,5 @@
+import type { DiscoveryResponse } from "../integrations/discovery-v1/schema.ts";
+
 export const dimensions = [
   "workspace_code",
   "variable",
@@ -216,6 +218,8 @@ export type Reply = {
   title?: string;
   source?: string;
   url?: string;
+  /** Validated read-only availability result; never a pending selection. */
+  discovery?: DiscoveryResponse;
   options?: Option[];
   /** How many leading options to show as suggestions; the rest stay behind search. */
   featured?: number;
