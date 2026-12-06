@@ -1,0 +1,31 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { handleTurn } from "./turn.ts";
+import { targets, type DiscoveryRequest } from "../integrations/discovery-v1/schema.ts";
+import type { Conversation, ResultRow } from "../shared/types.ts";
+import { scientificRequest } from "./scientific-binding.ts";
+const bytes=readFileSync(new URL("../../../../integration/benchmark/freeze-v2/candidates-v2.json",import.meta.url));
+if(createHash("sha256").update(bytes).digest("hex")!=="7b372e81eeddc79a9c8f879c4e919bdab1812600824eb21a0beb50f4d56217e1")throw Error("Unexpected benchmark digest");
+type Case={id:string;turns:string[];scope:Record<string,string[]>;expected:string[]};
+const counts:Record<string,number>={"MODEL-09":6,"MODEL-12":8,"MODEL-15":2,"SCENARIO-09":6,"SCENARIO-12":8,"SCENARIO-15":8};
+const cases:Case[]=JSON.parse(bytes.toString()).scenarios.filter((c:Case)=>Object.hasOwn(counts,c.id));
+if(cases.length!==6)throw Error("Missing candidate cases");
+const digest="a".repeat(64), snapshot="00000000-0000-4000-8000-000000000001";
+const caps={schema_version:"1.0",engine:"iam-data-chatbot",discovery:{targets:[...targets],max_options:500,year_modes:["all","discrete","range"],stateful:false},source_digest:digest};
+const json=(value:unknown)=>new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}});
+function config(mock=true){vi.stubEnv("IAM_HYBRID_DISCOVERY_ENABLED","1");vi.stubEnv("IAM_HYBRID_DISCOVERY_MODE","active");vi.stubEnv("IAM_DISCOVERY_ACTIVE_ENABLED","1");vi.stubEnv("IAM_DISCOVERY_EXPLICIT_MODEL_SCENARIO_ENABLED","1");vi.stubEnv("IAM_DISCOVERY_ACTIVE_BUDGET_MS","5000");if(mock){vi.stubEnv("IAM_DISCOVERY_API_KEY","local-mock-key");vi.stubEnv("IAM_DISCOVERY_BASE_URL","http://127.0.0.1:8000");}}
+function fresh():Conversation{return {id:"explicit",title:"test",messages:[]};}
+const denied=()=>vi.fn(async():Promise<never>=>{throw Error("unexpected native execution");});
+function check(r:Awaited<ReturnType<typeof handleTurn>>,s:Case){expect(r.kind).toBe("answer");const {year,...filters}=s.scope;expect(r).toHaveProperty("discovery.filters",filters);expect(r).toHaveProperty("discovery.years",year?{mode:"discrete",values:year.map(Number)}:{mode:"all"});expect(r).toHaveProperty("discovery.target",s.id.startsWith("MODEL")?"modelName":"scenario");expect(r).toHaveProperty("discovery.status","ok");expect(r.trace.some(t=>t.subject==="hybrid-discovery-active"&&t.choice==="python-discovery"&&t.outcome==="accepted")).toBe(true);for(const field of ["plan","options","token","actions"])expect(r).not.toHaveProperty(field);if(!("discovery" in r))throw Error("Missing structured discovery");const result=r.discovery as import("../integrations/discovery-v1/schema.ts").DiscoveryResponse;expect(result.options.map(o=>o.value).sort()).toEqual([...s.expected].sort());return result;}
+afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();});
+describe("Phase 4G.6e.5b explicit model/scenario",()=>{
+  for(const s of cases)it(`${s.id} full turn mock`,async()=>{
+    config();const remote=vi.fn(async(url:string,init?:RequestInit)=>{if(String(url).endsWith("/capabilities"))return json(caps);const req=JSON.parse(String(init?.body)) as DiscoveryRequest;return json({...req,engine:"iam-data-chatbot",status:"ok",options:[...s.expected].sort((a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b))).map(value=>({value,label:value,series_count:1})),provenance:{snapshot_id:snapshot,cache_timestamp:null,source_digest:digest,matched_series_count:s.expected.length}});});vi.stubGlobal("fetch",remote);const c=fresh(),before=structuredClone(c),no=denied();const r=await handleTurn(c,{text:s.turns[0]},{distinct:no,rows:no,exactRows:no,models:no},no);check(r,s);expect(c).toEqual(before);expect(no).not.toHaveBeenCalled();expect(remote).toHaveBeenCalledTimes(2);
+  });
+  it("transient error fails closed at full turn",async()=>{config();const remote=vi.fn(async()=>{throw Error("private");});vi.stubGlobal("fetch",remote);const c=fresh(),before=structuredClone(c),no=denied();const r=await handleTurn(c,{text:cases[0].turns[0]},{distinct:no,rows:no,exactRows:no,models:no},no);expect(r.kind).toBe("error");expect(r).toHaveProperty("discovery_error.code","TRANSPORT");expect(r.text).toContain("No native fallback");expect(c).toEqual(before);expect(no).not.toHaveBeenCalled();expect(remote).toHaveBeenCalledTimes(1);});
+  it("scientific calculation stays deterministic with all opt-ins",async()=>{config();const text="In workspace afolu, For model GCAM-PR 7.0, scenario Cons_All, variable Agricultural Demand, region Africa_Eastern, in source unit million t DM/yr: What is the value in 2005?";const req=scientificRequest(text)!;const row:ResultRow={...req.scope,years:{"2005":12}};const no=denied(),exactRows=vi.fn(async()=>[row]),remote=denied();vi.stubGlobal("fetch",remote);const c=fresh(),before=structuredClone(c);const r=await handleTurn(c,{text},{distinct:no,rows:no,models:no,exactRows},no);expect(r.kind).toBe("answer");expect(r.text).toContain("12 million t DM/yr");expect(r).not.toHaveProperty("discovery");expect(exactRows).toHaveBeenCalledTimes(1);expect(no).not.toHaveBeenCalled();expect(remote).not.toHaveBeenCalled();expect(c).toEqual(before);});
+  it.skipIf(process.env.IAM_DISCOVERY_MODEL_SCENARIO_LIVE!=="1")("six real discovery requests through handleTurn",async()=>{
+    config(false);const no=denied(),snapshots=new Set<string>(),digests=new Set<string>();for(const s of cases){const c=fresh(),before=structuredClone(c);const r=await handleTurn(c,{text:s.turns[0]},{distinct:no,rows:no,exactRows:no,models:no},no);const result=check(r,s);expect(result.provenance.matched_series_count).toBe(counts[s.id]);snapshots.add(result.provenance.snapshot_id);digests.add(result.provenance.source_digest);expect(c).toEqual(before);console.log("PHASE4G6E5B-LIVE",JSON.stringify({id:s.id,options:result.options,filters:result.filters,years:result.years,provenance:result.provenance,trace:r.trace.find(t=>t.subject==="hybrid-discovery-active"),official_scoring_allowed:false}));}expect(no).not.toHaveBeenCalled();expect(snapshots.size).toBe(1);expect(digests.size).toBe(1);
+  },40000);
+});
