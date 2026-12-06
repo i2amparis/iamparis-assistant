@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import type { Decision } from "../../shared/types.ts";
 import { createDiscoveryClient, DiscoveryClientError, type ClientFailure } from "./client.ts";
+import { explicitVariableRegion } from "./explicit-variable-region.ts";
 import { explicitModelScenario } from "./explicit-model-scenario.ts";
 import { verifiedConversationScope } from "./context.ts";
 import { mapDiscoveryFailure, mapDiscoveryReply, type MappedDiscoveryError, type MappedDiscoveryReply } from "./mapper.ts";
@@ -28,7 +29,7 @@ function failure(error: unknown, ms: number, allowNativeFallback = true): Active
 }
 /** An explicit all-units question is required: Native Plan units are canonicalized,
  * so a generic 'for this' question cannot safely imply the same raw unit filter.
- * The separately opted-in standalone model/scenario grammar does not use native scope.
+ * The separately opted-in standalone model/scenario and variable/region grammars does not use native scope.
  * Shadow mode is unchanged.
  */
 export async function executeActiveDiscovery(conversation: unknown, input: unknown, env: Env = process.env, transport: typeof fetch = fetch): Promise<ActiveOutcome | undefined> {
@@ -37,6 +38,9 @@ export async function executeActiveDiscovery(conversation: unknown, input: unkno
   let request: DiscoveryRequest | undefined;
   if (env.IAM_DISCOVERY_EXPLICIT_MODEL_SCENARIO_ENABLED === "1") {
     request = explicitModelScenario(conversation,input,randomUUID());
+  }
+  if (!request && env.IAM_DISCOVERY_EXPLICIT_VARIABLE_REGION_ENABLED === "1") {
+    request = explicitVariableRegion(conversation,input,randomUUID());
   }
   const explicit = request !== undefined;
   if (!request) {
