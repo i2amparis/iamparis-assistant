@@ -134,8 +134,9 @@ describe("Phase 4F HTTP conversation integration",()=>{
     }
     expect(remote).not.toHaveBeenCalled();expect(await read(request,before,session)).toEqual(before);
   });
-  it("returns 409 for overlapping turns on the same conversation",async()=>{
-    mode();mockConfig();const s=setup(),request=local(s.app),session=randomUUID(),before=await seed(request,session);
+  it("returns owner 409 but identical foreign and missing 404 during an in-flight turn",async()=>{
+    mode();mockConfig();const s=setup(),request=local(s.app),session=randomUUID(),foreign=randomUUID(),before=await seed(request,session);
+    const other=await create(request,foreign);s.api.rows.mockClear();s.api.distinct.mockClear();s.classifier.mockClear();
     let release!:()=>void,entered!:()=>void;const hold=new Promise<void>(r=>{release=r;}),started=new Promise<void>(r=>{entered=r;});
     const {remote}=mockRemote();vi.stubGlobal("fetch",vi.fn(async (url:string,init?:RequestInit)=>{if(url.endsWith("/capabilities")){entered();await hold;}return remote(url,init);}));
     const first=turn(request,before,session,{text:discoveryText});
@@ -143,9 +144,48 @@ describe("Phase 4F HTTP conversation integration",()=>{
       let timer:ReturnType<typeof setTimeout>|undefined;
       try{await Promise.race([started,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error("active request not reached")),1000);})]);}finally{clearTimeout(timer);}
       const duplicate=await request(route(before.id)+"/turn",{method:"POST",headers:headers(session),body:JSON.stringify({text:discoveryText})});expect(duplicate.status).toBe(409);
+      const denied=await request(route(before.id)+"/turn",{method:"POST",headers:headers(foreign),body:JSON.stringify({text:discoveryText})});
+      const missing=await request(route(randomUUID())+"/turn",{method:"POST",headers:headers(foreign),body:JSON.stringify({text:discoveryText})});
+      expect(denied.status).toBe(404);expect(missing.status).toBe(404);
+      expect(await denied.json()).toEqual({error:"Conversation not found."});expect(await missing.json()).toEqual({error:"Conversation not found."});
+      expect((await request(route(before.id),{headers:headers(foreign)})).status).toBe(404);
+      expect(await read(request,before,session)).toEqual(before);expect(await read(request,other,foreign)).toEqual(other);
+      expect(remote).not.toHaveBeenCalled();expect(s.api.rows).not.toHaveBeenCalled();expect(s.api.distinct).not.toHaveBeenCalled();expect(s.classifier).not.toHaveBeenCalled();
     }finally{release();await first;}
     const saved=await read(request,before,session);preserved(before,saved);expect(last(saved)).toHaveProperty("discovery.status","ok");expect(remote).toHaveBeenCalledTimes(2);
+    expect(await read(request,other,foreign)).toEqual(other);
   });
+  it("checks ownership before the full-capacity gate without weakening owner limits",async()=>{
+    // The HTTP gate admits eight turns, but the active Discovery router admits only two.
+    // Hold controlled native rows instead, to exercise the HTTP gate independently.
+    mode(false);mockConfig();const {remote}=mockRemote(),s=setup(),request=local(s.app),session=randomUUID(),foreign=randomUUID();
+    const occupied:Conversation[]=[];for(let i=0;i<8;i++)occupied.push(await create(request,session));
+    const idle=await create(request,session),other=await create(request,foreign);
+    let release!:()=>void,entered!:()=>void;let arrivals=0;
+    const hold=new Promise<void>(r=>{release=r;}),started=new Promise<void>(r=>{entered=r;});
+    const originalRows=s.api.rows.getMockImplementation()!;
+    s.api.rows.mockImplementation(async (...args)=>{if(++arrivals===8)entered();await hold;return originalRows(...args);});
+    const running=occupied.map(c=>turn(request,c,session,{text:initialText}));
+    const settled=Promise.allSettled(running);
+    const post=(id:string,owner:string)=>request(route(id)+"/turn",{method:"POST",headers:headers(owner),body:JSON.stringify({text:initialText})});
+    try{
+      let timer:ReturnType<typeof setTimeout>|undefined;
+      try{await Promise.race([started,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error(`eight native turns not reached: ${arrivals}`)),2000);})]);}finally{clearTimeout(timer);}
+      expect(arrivals).toBe(8);
+      const callCounts=()=>[s.api.rows.mock.calls.length,s.api.distinct.mock.calls.length,s.classifier.mock.calls.length,remote.mock.calls.length];
+      const beforeCounts=callCounts();
+      for(const id of [occupied[0]!.id,idle.id,randomUUID()]){const r=await post(id,foreign);expect(r.status).toBe(404);expect(await r.json()).toEqual({error:"Conversation not found."});}
+      expect((await post(occupied[0]!.id,session)).status).toBe(409);
+      expect((await post(idle.id,session)).status).toBe(429);
+      expect((await post(other.id,foreign)).status).toBe(429);
+      for(const c of occupied)expect(await read(request,c,session)).toEqual(c);
+      expect(await read(request,idle,session)).toEqual(idle);expect(await read(request,other,foreign)).toEqual(other);
+      expect(callCounts()).toEqual(beforeCounts);expect(remote).not.toHaveBeenCalled();
+    }finally{release();await settled;}
+    const completed=await settled;expect(completed.every(r=>r.status==="fulfilled")).toBe(true);
+    for(const c of occupied){const saved=await read(request,c,session);expect(saved.id).toBe(c.id);expect(saved.session).toBe(session);expect(saved.messages).toHaveLength(2);expect(last(saved).kind).toBe("result");expect(last(saved).plan?.rows).toEqual([row]);}
+    expect(remote).not.toHaveBeenCalled();expect(await read(request,idle,session)).toEqual(idle);expect(await read(request,other,foreign)).toEqual(other);
+  },15000);
   it.skipIf(process.env.IAM_DISCOVERY_E2E_LIVE!=="1")("live TCP HTTP conversation + SQLite + real Python",async()=>{
     mode();const s=setup(),session=randomUUID();
     const server=serve({fetch:s.app.fetch,hostname:"127.0.0.1",port:0});

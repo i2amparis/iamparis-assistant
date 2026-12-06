@@ -124,11 +124,12 @@ export function createApp(
         400,
       );
     const id = c.req.param("id");
+    // Resolve ownership before exposing per-conversation busy state or the global capacity gate.
+    const conversation = owned(id, c.get("session"));
+    if (!conversation) return c.json({ error: "Conversation not found." }, 404);
     if (busy.has(id))
       return c.json({ error: "This conversation is already processing a turn." }, 409);
     if (busy.size >= 8) return c.json({ error: "The assistant is busy. Try again shortly." }, 429);
-    const conversation = owned(id, c.get("session"));
-    if (!conversation) return c.json({ error: "Conversation not found." }, 404);
     if (conversation.messages.length >= 200)
       return c.json({ error: "Start a new conversation to continue." }, 400);
     busy.add(id);
