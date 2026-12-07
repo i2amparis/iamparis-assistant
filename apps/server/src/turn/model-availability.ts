@@ -4,6 +4,7 @@
  */
 import type { Conversation, Decision, Filters, Option, Reply, TurnInput } from "../shared/types.ts";
 import type { Results } from "../tools/results.ts";
+import { MODEL_AVAILABILITY_ROW_LIMIT } from "../shared/model-availability-limits.ts";
 
 export type Target = "variable" | "region" | "scenario" | "year";
 export type Scope = { workspace: string; model: string; target: Target };
@@ -45,10 +46,10 @@ export function priorModelScope(conversation: Conversation, target: Target): Sco
 }
 
 export type Projection = { status: "ok" | "no_data"; values: string[]; rows: number; finiteRows: number } | {status: "source_unavailable" | "source_limit" | "source_scope_mismatch" | "invalid_row" | "option_limit"};
-export function projectModelAvailability(scope: Scope, raw: unknown): Projection {
+export function projectModelAvailability(scope: Scope, raw: unknown, rowLimit = 1000): Projection {
   if (!Array.isArray(raw)) return {status:"source_unavailable"};
-  // exactRows requests limit=1000, offset=0. Never present a saturated page as complete.
-  if (raw.length >= 1000) return {status:"source_limit"};
+  // Never present a saturated bound as complete, even if the API ignores limit.
+  if (raw.length >= rowLimit) return {status:"source_limit"};
   const values = new Set<string>(); let finiteRows = 0;
   for (const row of raw) {
     if (!record(row)) return {status:"invalid_row"};
@@ -84,7 +85,14 @@ export async function modelAvailabilityTurn(conversation: Conversation,input: Tu
   if (!scope) return refused("I cannot verify which exact workspace and model you mean from the immediately preceding availability answer. Please name both explicitly.");
   if (!workspaces.some(w=>w.id===scope.workspace)) return refused("Unknown exact workspace code. No wider scope was tried.",scope);
   let p: Projection = {status:"source_unavailable"};
-  try { if (api.exactRows) p = projectModelAvailability(scope,await api.exactRows(filtersFor(scope))); } catch { /* do not expose upstream messages or try alternate scopes */ }
+  try {
+    if (api.exactAvailabilityRows) {
+      p = projectModelAvailability(scope,await api.exactAvailabilityRows(filtersFor(scope)),MODEL_AVAILABILITY_ROW_LIMIT);
+    } else if (api.exactRows) {
+      // Compatibility with older injected adapters; preserve their original bound.
+      p = projectModelAvailability(scope,await api.exactRows(filtersFor(scope)));
+    }
+  } catch { /* do not expose upstream messages, retry or try alternate scopes */ }
   if (p.status !== "ok" && p.status !== "no_data") return refused(`Exact availability could not be established (${p.status}). No wider scope was tried. Previous selections are unchanged.`,scope,p.status);
   const where = `workspace ${scope.workspace}, model ${scope.model}`;
   const caveat = "Based on the bounded returned native rows, across source units; source completeness and snapshot equivalence are not independently verified. Previous selections are unchanged.";

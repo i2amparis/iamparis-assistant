@@ -2,12 +2,15 @@ import { z } from "zod";
 import { config } from "../config.ts";
 import type { Dimension, Filters, ModelProfile, ResultRow } from "../shared/types.ts";
 import { canonicalUnit } from "./curation.ts";
+import { MODEL_AVAILABILITY_ROW_LIMIT } from "../shared/model-availability-limits.ts";
 
 export interface Results {
   distinct(dimension: Dimension, filters: Filters): Promise<string[]>;
   rows(filters: Filters): Promise<ResultRow[]>;
   /** Scientific requests need source labels, not canonical display units. */
   exactRows?(filters: Filters): Promise<ResultRow[]>;
+  /** Separate bounded retrieval for model availability; no pagination assumption. */
+  exactAvailabilityRows?(filters: Filters): Promise<ResultRow[]>;
   /** The IAMPARIS model registry; optional so data-only adapters and tests can omit it. */
   models?(): Promise<ModelProfile[]>;
 }
@@ -106,6 +109,17 @@ export function liveResults(): Results {
       return z.object({ data: z.array(rowSchema).max(1000) }).parse(payload).data.map(row => ({
         ...row, workspace_code: row.workspace_code ?? undefined,
       }));
+    },
+    async exactAvailabilityRows(filters) {
+      // The upstream endpoint has been observed to ignore limit/offset.
+      // Request one bounded scope; never accumulate or silently slice rows.
+      const payload = await post("/results/", {
+        ...filters, limit: MODEL_AVAILABILITY_ROW_LIMIT, offset: 0,
+      });
+      return z.object({ data: z.array(rowSchema).max(MODEL_AVAILABILITY_ROW_LIMIT) })
+        .parse(payload).data.map(row => ({
+          ...row, workspace_code: row.workspace_code ?? undefined,
+        }));
     },
     async rows(filters) {
       const payload = await post("/results/", filters);
