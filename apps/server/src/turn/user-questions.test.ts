@@ -86,6 +86,15 @@ describe("user questions keep their whole scope", () => {
     }
     expect((await chat(["Tell me about REMIND", "show its primary energy in China"])).plan).toBeUndefined();
   });
+  it("never shows the world or other models for a name it cannot place", async () => {
+    for (const text of ["Primary energy of London", "Show primary energy on Mars", "Narnia's primary energy", "Primary energy in China from WITCH", "Primary energy in India from MESSAGE", "Primary energy in China from the HAL9000 model", "Primary energy in China in 1850", "Δείξε μου primary energy στην Ελλάδα"])
+      expect((await chat([text])).plan, text).toBeUndefined();
+  });
+  it("reads adjectives and lower-case names of places", async () => {
+    const cases = { "Chinese primary energy": "CHN", "Japanese primary energy in 2030": "JPN", "American primary energy": "USA", "primary energy in the us": "USA" };
+    for (const [text, region] of Object.entries(cases)) expect((await chat([text])).plan?.filters.region, text).toEqual([region]);
+    expect((await chat(["South American primary energy"])).plan?.filters.region).not.toEqual(["USA"]);
+  });
   it("uses the region code most models report", async () => {
     expect((await chat(["Which model has the highest primary energy in India in 2030?"])).text).toContain("tiam is highest in 2030: 30 EJ/yr");
   });

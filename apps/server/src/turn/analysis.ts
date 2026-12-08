@@ -28,7 +28,9 @@ export function requestedYears(text: string): string[] {
       ? yearSpan(firstYear, word === "before" ? year - 1 : year)
       : yearSpan(word === "after" ? year + 1 : year, lastYear);
   }
-  return [...new Set(text.match(/\b(?:19|20|21)\d{2}\b/g) ?? [])];
+  // "In 1850" is a year too, so that it is said to have no data; "2300 MW" is not.
+  const far = [...text.matchAll(/\b(?:in|by|until|since|year)\s+(1[0-8]\d{2}|2[2-9]\d{2})(?=\s*(?:[?.!,;]|$|and\b|for\b|in\b|from\b|under\b|please\b))/gi)].map((m) => m[1]);
+  return [...new Set([...(text.match(/\b(?:19|20|21)\d{2}\b/g) ?? []), ...far])];
 }
 
 /** Validate each selected scenario and requested year against returned observations before export. */

@@ -31,15 +31,26 @@ const filler = new Set(
     "data values numbers figures results level levels amount total trend trends pathway pathways projection projections projected outlook future evolution over time year years yearly annual annually now today next decade decades century " +
     "change changes changing rise rises rising increase increases increasing grow grows growing growth drop drops dropping fall falls falling decline declines decrease decreases reduce reduction go down " +
     "instead only just same also add include then ok too biggest largest smallest when which peak peaks highest lowest higher lower most least maximum minimum model models scenario scenarios under policies policy current existing ndc ndcs pledges baseline bau business as usual reference net zero net-zero " +
+    "s according about if meet meets their continue continues develop develops evolve evolves happen happens shows say says " +
     "share shares percent percentage average mean median cumulative capita person installed natural fuel fuels world's global worldwide country countries region regions sector burning").split(" "),
 );
 const electric = (source: string) => `Secondary Energy|Electricity|${source}`;
+
+const qualifiers: [RegExp, RegExp][] = [
+  [/\boffshore\b/i, /offshore/i], [/\bonshore\b/i, /onshore/i], [/\bsolar\b/i, /solar/i], [/\bwind\b/i, /wind/i], [/\bnuclear\b/i, /nuclear/i],
+  [/\bcoal\b/i, /coal|solid/i], [/\b(?:oil|petroleum)\b/i, /oil|liquid/i], [/(?<!greenhouse[ -])(?<!kyoto )\bgas\b(?! emissions)/i, /gas/i],
+  [/\bhydro(?:power)?\b/i, /hydro(?!gen)/i], [/\bhydrogen\b/i, /hydrogen/i], [/\b(?:biomass|bioenergy)\b/i, /bio/i], [/\bgeothermal\b/i, /geothermal/i],
+];
+/** A fuel or technology the text asks about that no chosen variable is limited to: "offshore". */
+export const uncovered = (text: string, variables: string[]) =>
+  qualifiers.flatMap(([said, covers]) => (variables.some((v) => covers.test(v)) ? [] : (said.exec(text)?.[0] ?? [])))[0];
 
 /** `text` has no place, model or year in it. Only published variables are returned. */
 export function everydayVariables(text: string, available: string[]): Everyday | undefined {
   // "Instead of solar show nuclear" names one thing to leave out.
   if (/\b(instead of|rather than)\b/i.test(text)) return undefined;
-  const typed = text.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? [];
+  // "I need hydropower data": a wish, not energy needs.
+  const typed = text.toLowerCase().replace(/\b(i|we) (?:also |would )?need\b/g, "$1 want").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? [];
   const sources: string[] = [];
   const said = new Set<Aspect>();
   for (const raw of typed) {

@@ -47,6 +47,18 @@ function phrasesFor(dimension: Dimension, id: string): string[] {
   return [];
 }
 
+/** "Offshore wind capacity" is Capacity|Electricity|Wind|Offshore, not all wind: detail the text adds. */
+function detailed(option: Option, options: Option[], text: string) {
+  const used = phrasesFor("variable", option.id).filter((p) => says(text, p)).join(" ");
+  const part = (id: string) => id.slice(option.id.length + 1).replace(/[|]/g, " ");
+  const deeper = options.filter((o) =>
+    o.id.startsWith(`${option.id}|`) && !/\b(other|total)\b|w\/o?/i.test(part(o.id)) && says(text, part(o.id)) &&
+    !part(o.id).split(/\s+/).some((word) => says(`${used} ${option.id}`, word)));
+  const longest = Math.max(0, ...deeper.map((o) => part(o.id).length));
+  const found = deeper.filter((o) => part(o.id).length === longest);
+  return found.length === 1 ? found[0] : option;
+}
+
 /**
  * The offered option a curated phrase names outright: the longest phrase wins; on a tie, the
  * study's headline scenario, else nothing. No classifier call, so the same wording always gives
@@ -67,7 +79,7 @@ export function curatedPick(
       if (size > length) [best, length] = [[option], size];
       else if (size === length && !best.includes(option)) best.push(option);
     }
-  if (best.length === 1) return best[0];
+  if (best.length === 1) return dimension === "variable" ? detailed(best[0], options, text) : best[0];
   const headline = headlineScenarios(
     study,
     best.map((o) => o.id),

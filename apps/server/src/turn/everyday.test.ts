@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { everydayVariables } from "./everyday.ts";
+import { curatedPick } from "../tools/curation.ts";
+import { everydayVariables, uncovered } from "./everyday.ts";
 
 const sources = ["Coal", "Oil", "Gas", "Biomass", "Fossil", "Solar", "Wind", "Hydro", "Nuclear"];
 const all = [
@@ -37,4 +38,18 @@ describe("plain names for common quantities", () => {
     expect(everydayVariables("CO2 emissions", all)?.note).toBeUndefined();
     expect(everydayVariables("coal use", ["Emissions|CO2"])).toBeUndefined();
   });
+});
+
+it("notices a fuel or technology the variable leaves out", () => {
+  expect(uncovered("offshore wind capacity", ["Capacity|Electricity|Wind"])).toBe("offshore");
+  expect(uncovered("natural gas consumption", ["Final Energy"])).toBe("gas");
+  expect(uncovered("greenhouse gas emissions", ["Emissions|Kyoto Gases"])).toBeUndefined();
+  expect(uncovered("solar and wind", ["Secondary Energy|Electricity|Solar", "Secondary Energy|Electricity|Wind"])).toBeUndefined();
+});
+
+it("keeps detail that a curated phrase leaves out", () => {
+  const options = ["Capacity|Electricity|Wind", "Capacity|Electricity|Wind|Offshore", "Emissions|CO2|AFOLU", "Emissions|CO2|AFOLU|Land"].map((id) => ({ id, label: id }));
+  expect(curatedPick("variable", options, "offshore wind capacity")?.id).toBe("Capacity|Electricity|Wind|Offshore");
+  expect(curatedPick("variable", options, "wind capacity")?.id).toBe("Capacity|Electricity|Wind");
+  expect(curatedPick("variable", options, "land use emissions")?.id).toBe("Emissions|CO2|AFOLU");
 });

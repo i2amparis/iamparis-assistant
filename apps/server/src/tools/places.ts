@@ -12,6 +12,18 @@ const spellings: Record<string, string[]> = {
 };
 /** Codes people type in lower case and that are not common words. */
 const lowercaseCodes = new Set(["EU", "USA", "UK"]);
+/** "German emissions", "the French power sector". "Polish" needs its capital: it is also a verb. */
+const adjectives: Record<string, string> = {
+  Germany: "German", France: "French", Italy: "Italian", Spain: "Spanish", Greece: "Greek", Poland: "Polish", Sweden: "Swedish", Portugal: "Portuguese",
+  Austria: "Austrian", Finland: "Finnish", Netherlands: "Dutch", Belgium: "Belgian", Hungary: "Hungarian", Romania: "Romanian", Denmark: "Danish", Ireland: "Irish",
+  Bulgaria: "Bulgarian", Croatia: "Croatian", "Czechia Czech Republic": "Czech", Slovakia: "Slovak", Slovenia: "Slovenian", Estonia: "Estonian", Latvia: "Latvian", Lithuania: "Lithuanian",
+  Norway: "Norwegian", Switzerland: "Swiss", Iceland: "Icelandic", Ukraine: "Ukrainian", Russia: "Russian", "Turkey Turkiye": "Turkish", "United Kingdom Britain": "British", "United Kingdom Britain UK": "British",
+  India: "Indian", China: "Chinese", Japan: "Japanese", Indonesia: "Indonesian", "South Korea": "South Korean", Pakistan: "Pakistani", Vietnam: "Vietnamese", Thailand: "Thai", Malaysia: "Malaysian", "Saudi Arabia": "Saudi", Iran: "Iranian", Iraq: "Iraqi",
+  Brazil: "Brazilian", Mexico: "Mexican", Canada: "Canadian", Argentina: "Argentinian", Colombia: "Colombian", Chile: "Chilean", Peru: "Peruvian", "United States America": "American",
+  Australia: "Australian", Nigeria: "Nigerian", Kenya: "Kenyan", Egypt: "Egyptian", "South Africa": "South African", Ethiopia: "Ethiopian", Algeria: "Algerian", Ghana: "Ghanaian",
+};
+/** "South American" is not American, and "in Greek" is a language. */
+const notAdjective = /(?:\b(?:north|south|latin|central|east|west|non)(?:ern)?[\s-]+|\bin\s+)$/i;
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export type Span = { start: number; end: number };
@@ -24,7 +36,7 @@ export function findPhrase(text: string, phrase: string, exactCase = false): Spa
 }
 
 /** Every phrase that names a region code; alternatives apply only if nothing is named outright. */
-function phrases(id: string): { phrase: string; exactCase: boolean; alternative?: boolean }[] {
+function phrases(id: string): { phrase: string; exactCase: boolean; alternative?: boolean; adjective?: boolean }[] {
   const code = /^[A-Z0-9]{2,5}$/.test(id) && !lowercaseCodes.has(id);
   const name = regionName(id);
   const part = /^(.+)_((?:East|West|North|South)ern)$/.exec(id);
@@ -33,7 +45,9 @@ function phrases(id: string): { phrase: string; exactCase: boolean; alternative?
     // Africa_Eastern is typed as "Eastern Africa" or "East Africa".
     ...(part ? [part[2], part[2].replace(/ern$/, "")] : []).map((side) => ({ phrase: `${side} ${part![1]}`, exactCase: false })),
     ...(name ? (spellings[name] ?? [name]) : []).map((phrase) => ({ phrase, exactCase: false })),
-    ...(name === "United States America" || id === "USA" ? ["US", "U.S."] : []).map((phrase) => ({ phrase, exactCase: true })),
+    ...(name === "United States America" || id === "USA" ? ["US", "U.S.", "the us"] : []).map((phrase) => ({ phrase, exactCase: true })),
+    ...(adjectives[name ?? id] ? [{ phrase: adjectives[name ?? id], exactCase: adjectives[name ?? id] === "Polish", adjective: true }] : []),
+    ...(id === "EU" ? [{ phrase: "European", exactCase: false, alternative: true, adjective: true }] : []),
     ...(id === "EU" ? ["European Union"] : []).map((phrase) => ({ phrase, exactCase: false })),
     ...(id === "EU" ? [{ phrase: "Europe", exactCase: false, alternative: true }] : []),
     ...(id === "World" ? ["global", "worldwide"] : []).map((phrase) => ({ phrase, exactCase: false })),
@@ -63,9 +77,9 @@ export function namedPlaces(text: string, regions: string[]): Place[] {
   const around = [...text.matchAll(longer)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
   const within = (hit: Span) => around.some((a) => a.start <= hit.start && hit.end <= a.end && a.end - a.start > hit.end - hit.start);
   const found = regions.flatMap((id) =>
-    phrases(id).flatMap(({ phrase, exactCase, alternative }) => {
+    phrases(id).flatMap(({ phrase, exactCase, alternative, adjective }) => {
       const span = findPhrase(text, phrase, exactCase);
-      return span && !within(span) ? [{ ...span, id, alternative: Boolean(alternative) }] : [];
+      return span && !within(span) && !(adjective && notAdjective.test(text.slice(0, span.start))) ? [{ ...span, id, alternative: Boolean(alternative) }] : [];
     }),
   );
   found.sort((a, b) => b.end - b.start - (a.end - a.start) || Number(a.alternative) - Number(b.alternative));
@@ -133,7 +147,25 @@ export function unknownPlace(text: string, except: string[] = []): string | unde
     if ((capitalised || match[1].toLowerCase() === "in") && !isOrdinary(match[2]) && !except.includes(match[2].toLowerCase()))
       return match[2];
   }
+  // "Emissions of London", "energy on Mars", "Narnia's population".
+  for (const match of rest.matchAll(/\b(?:of|on)\s+(\p{Lu}\p{Ll}{3,})(?![\p{L}\p{N}_-])|(?<![\p{L}\p{N}])(\p{Lu}\p{Ll}{3,})['’]s\b/gu)) {
+    const name = match[1] ?? match[2];
+    if (!isOrdinary(name) && !except.includes(name.toLowerCase()) && !/^(?:what|where|when|there|here|that|let)$/i.test(name)) return name;
+  }
   return undefined;
+}
+
+const technical = /^(?:co2|ch4|n2o|eu|usa?|uk|ccu?s|beccs|daccs?|b?evs?|phevs?|lulucf|afolu|pv|csp|chp|lng|lpg|hfcs?|ghgs?|gdp|mer|ppp|ndcs?|ssp\d?|iams?|oecd|brics|g7|g20|hydrogen|h2)$/i;
+/** Well-known models whose names are also English words, recognised in capitals only. */
+const wordModels = /^(?:MESSAGE|IMAGE|AIM|COFFEE|WITCH)$/;
+/** A model the text asks for that `known` words do not include: "from WITCH", "the HAL9000 model". */
+export function unknownModel(text: string, known: string[]): string | undefined {
+  const names = [
+    ...text.matchAll(/\b(?:from|by|using|according to)\s+(?:the\s+)?(\p{Lu}[\p{Lu}\p{N}][\p{L}\p{N}]*)(?![\p{L}\p{N}|])/gu),
+    ...text.matchAll(/\b(?:the|from|by)\s+(\p{Lu}[\p{L}\p{N}]{2,})\s+model\b/gu),
+  ].map((m) => m[1]);
+  const regions = [...knownRegions.map((r) => r.id), "EU", "World"];
+  return names.find((n) => !technical.test(n) && !known.includes(n.toLowerCase()) && (wordModels.test(n) || !isOrdinary(n)) && !namedPlaces(n, regions).length);
 }
 
 const european = ["EU", "EU27", "EU28", "Europe"];

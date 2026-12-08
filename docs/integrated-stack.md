@@ -14,7 +14,7 @@ An empty Python answer is checked against the live API in the same scope, becaus
 
 Up to six variables can be shown together ("solar and wind electricity in India", "add wind", "remove solar"). Their values are never converted, and variables with different units are listed but not ranked. "And wind?" replaces a single variable; "add wind" keeps it. GraphMaker actions are offered for one variable only.
 
-Common quantities can be named in plain words ("coal use", "oil and gas demand", "temperature rise"; rules in `apps/server/src/turn/everyday.ts`). They apply only when every word is understood, and the reply says how an ambiguous name was read: "emissions" is CO2, fuel use is primary energy. GDP still asks for MER or PPP.
+Common quantities can be named in plain words ("coal use", "oil and gas demand", "temperature rise"; rules in `apps/server/src/turn/everyday.ts`). They apply only when every word is understood, and the reply says how an ambiguous name was read: "emissions" is CO2, fuel use is primary energy. GDP still asks for MER or PPP. When the closest variable is wider than the question ("offshore", "coal"), the assistant asks instead of showing it. An unknown place, model or year is reported, never replaced. Messages in a non-Latin script get a request to write in English.
 
 A place named in the request is never replaced by another region: without data the assistant asks. Every scenario named is shown, or the reply says which one has no data. Averages, cumulative totals, shares and per-capita values are not calculated, and the reply says so.
 

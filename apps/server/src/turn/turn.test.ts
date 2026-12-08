@@ -114,7 +114,8 @@ describe("curated analysis", () => {
     );
     expect(calls).toEqual([
       ["route", "study"],
-      ["variable", "region", "modelName", "scenario"],
+      // "CO2 emissions" is settled by wording, so no variable question.
+      ["region", "modelName", "scenario"],
     ]);
     expect(reply.kind).toBe("result");
     expect(reply.plan?.years).toEqual(["2050"]);

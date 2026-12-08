@@ -51,13 +51,13 @@ import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears as typedYears, yearsUntil } from "./analysis.ts";
 import { modelAvailabilityTurn } from "./model-availability.ts";
 import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./natural-discovery.ts";
-import { everydayVariables } from "./everyday.ts";
+import { everydayVariables, uncovered } from "./everyday.ts";
 import { inFamily, namedScenarios, scenarioFor } from "./scenarios.ts";
 import { asksRankOnly, insight, needsRange, notComputed, operationOf } from "./insights.ts";
 import { aboutModel, corrected, elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
 import { exampleOf, unmatchedAddition, severalVariables, switchedVariable, variableEdit, wordsOf } from "./variables.ts";
 import { knowledgeTurn, namedModels } from "./knowledge.ts";
-import { codesOf, findPhrase, isPlace, namedPlaces, type Place, unknownPlace } from "../tools/places.ts";
+import { codesOf, findPhrase, isPlace, namedPlaces, type Place, unknownModel, unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
 import { calculateScientific, calculationMessage } from "./scientific-calculation.ts";
@@ -329,6 +329,8 @@ const dimensionOf = (key: string) =>
  * …|Solar) or when its parent has no data in the study.
  */
 function plainest(variable: string, available: string[], text: string) {
+  // "Gas" keeps …|Gases and "hydropower" keeps …|Hydro.
+  const kin = (w: string) => (w === "gases" && mentions(text, "gas")) || (w === "hydro" && mentions(text, "hydropower"));
   let current = variable;
   for (;;) {
     const parts = current.split("|");
@@ -338,11 +340,13 @@ function plainest(variable: string, available: string[], text: string) {
         .at(-1)!
         .toLowerCase()
         .match(/[a-z0-9]+/g) ?? [];
-    if (parts.length < 2 || !available.includes(parent) || last.some((w) => mentions(text, w)))
+    if (parts.length < 2 || !available.includes(parent) || last.some((w) => mentions(text, w) || kin(w)))
       return current;
     current = parent;
   }
 }
+
+const projectWords = workspaces.flatMap((w) => w.projects.flatMap((p) => wordsOf(projectLabel(p))));
 
 /** The name people type for a registry model: "TIAM" for TIAM_Grantham, but not "EU" for EU-TIMES. */
 function spokenName(name: string) {
@@ -922,7 +926,11 @@ export async function handleTurn(
     const first = draft.goal.split("\n")[0];
     // "Coal use", "oil and gas demand", "emissions": plain names, when no label or phrase matches.
     const labelled = open.includes("variable") && (curatedPick("variable", values(available.variable), first) ?? matchOption(values(available.variable), first));
-    const plain = open.includes("variable") && !labelled ? everydayVariables(withoutNames(first, available.modelName ?? []), available.variable) : undefined;
+    const spoken = open.includes("variable") ? everydayVariables(withoutNames(first, available.modelName ?? []), available.variable) : undefined;
+    // "Coal consumption" is not the economic variable Consumption.
+    // When the label and the plain name agree, the classifier has nothing to add.
+    const agrees = labelled && spoken?.full && (labelled.id === "Consumption" || spoken.variables.join() === labelled.id);
+    const plain = !labelled || agrees ? spoken : undefined;
     if (plain) {
       draft.filters.variable = plain.variables;
       draft.notice = [draft.notice, plain.note].filter(Boolean).join(" ") || undefined;
@@ -970,6 +978,14 @@ export async function handleTurn(
           draft.notice = [draft.notice, `“${name}” does not match one variable here, so it is not shown. Use a full name, such as “add ${exampleOf(name, available.variable)}”.`].filter(Boolean).join(" ");
       }
     }
+    // "Offshore wind capacity" must not be answered with all wind: ask rather than show something wider.
+    const wider = open.includes("variable") && draft.filters.variable && draft.assumed?.includes("workspace_code") ? uncovered(withoutNames(first, available.modelName ?? []), draft.filters.variable) : undefined;
+    if (wider) {
+      const shown = both(draft.filters.variable);
+      delete draft.filters.variable;
+      note("variable", `${shown} is not limited to “${wider}”.`, "The user is asked instead of being shown a wider quantity.");
+      return askFor("variable", values(available.variable, "variable"), `The closest match, ${shown}, is not specific to “${wider}”. `);
+    }
     if (place && open.includes("region")) {
       if (draft.filters.region && !fits(draft.filters.region[0])) delete draft.filters.region;
       const codes = codesOf(place, available.region);
@@ -981,6 +997,11 @@ export async function handleTurn(
       note("model", `The message names ${several.models.length} models.`, "All of them are used.", several.models[0]);
     }
     const words = await modelWords(available.modelName);
+    const noModel = missing.includes("modelName") ? unknownModel(first, [...words, ...projectWords]) : undefined;
+    if (noModel) {
+      delete draft.filters.modelName;
+      return askFor("modelName", values(available.modelName, "modelName"), `IAMPARIS has no model called “${noModel}”. `);
+    }
     // "Central Asia" is an area without a code of its own, but some studies publish it by name.
     const strangeTo = (regions: string[]) => {
       const name = unknownPlace(first, words);
@@ -1079,7 +1100,9 @@ export async function handleTurn(
           `No ${dimensionLabels[d]} has data with these selections. Change one of them.`,
           refineOptions.filter((o) => o.id !== "compare"),
         );
-      if (options.length === 1 && (d !== "region" || fits(options[0]))) {
+      // "for REMIND": a model with no data here is not replaced by the others, even a single one.
+      const absent = d === "modelName" ? await missingModels(draft.goal.split("\n")[0], options) : [];
+      if (options.length === 1 && !absent.length && (d !== "region" || fits(options[0]))) {
         draft.filters[d] = options;
         note(
           dimensionLabels[d],
@@ -1127,8 +1150,6 @@ export async function handleTurn(
         const related = await relatedVariablesFor(outside);
         if (related) return related;
       }
-      // "for REMIND": a model with no data here is not replaced by all the others.
-      const absent = d === "modelName" ? await missingModels(draft.goal.split("\n")[0], options) : [];
       if (absent.length) return askFor(d, offered, `${absent.join(" and ")} has no ${both(draft.filters.variable)} data for ${draft.filters.region ?? "this selection"} in this study. `);
       const unspecified = Boolean(outside) || (picks[d]?.unspecified ?? true);
       if (d === "variable" || !unspecified) {
@@ -1645,6 +1666,8 @@ export async function handleTurn(
       else if (needsRange(request) && draft.years.length === 1) draft.years = [];
       return run();
     }
+    const noModel = unknownModel(request, [...(await modelWords(await api.distinct("modelName", { workspace_code: draft.filters.workspace_code }))), ...projectWords]);
+    if (noModel) return ask("review", `IAMPARIS has no model called “${noModel}”, so your query is unchanged.`, refineOptions);
     const study: Filters = { workspace_code: draft.filters.workspace_code };
     const available = Object.fromEntries(
       await Promise.all(
@@ -1680,7 +1703,9 @@ export async function handleTurn(
     } as Record<"request" | SeriesDimension, Question>;
     // With several variables on screen their joined words would name a third one: keep them all
     // unless the message names a variable.
-    const keepAll = !named && !switched && (draft.filters.variable?.length ?? 0) > 1;
+    // "Now NDC instead", "same for India": nothing in it can name a variable, so it stays.
+    const leftover = withoutNames(request, available.modelName).replace(/\b(?:current|existing|polic(?:y|ies)|ndcs?|pledges?|baseline|reference|no policy|net[ -]zero|scenarios?|models?|regions?|countr(?:y|ies)|now|and|or|then|ok|okay|only|just|instead|same|what|how|about|the|for|in|of|under|with|from|to|by|until|between|show|me|it|this|that|use|switch|change|please|again|too|also|add)\b/gi, " ");
+    const keepAll = !named && !switched && Boolean(draft.filters.variable?.length) && (draft.filters.variable!.length > 1 || !/[\p{L}\p{N}]/u.test(leftover));
     if (switched || keepAll) delete (questions as Partial<typeof questions>).variable;
     const picks = await decide(questions, request, {
       request,
@@ -2537,6 +2562,11 @@ export async function handleTurn(
           text: request && calculation ? calculationMessage(request, binding, calculation) : bindingMessage(scientific, binding),
           trace,
         };
+      }
+      // Greek, Chinese, Arabic…: half-read, it would show numbers for another place.
+      if ((rawText.match(/(?!\p{Script=Latin})\p{L}/gu)?.length ?? 0) > 3) {
+        note("language", "The message is not in English.", "Nothing is looked up, so no wrong data is shown.");
+        return { kind: "answer", text: `I only understand English for now. Please ask in English, for example “Show CO2 emissions in Greece”.${complete() ? " Your data query is unchanged." : ""}`, trace };
       }
       // Exact model-scoped availability precedes general task and pending-option classification.
       const modelAvailability = await modelAvailabilityTurn(conversation, input, api, workspaceOptions);
