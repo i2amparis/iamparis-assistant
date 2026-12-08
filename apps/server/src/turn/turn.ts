@@ -53,6 +53,7 @@ import { modelAvailabilityTurn } from "./model-availability.ts";
 import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./natural-discovery.ts";
 import { asksRankOnly, insight, needsRange, operationOf } from "./insights.ts";
 import { elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
+import { exampleOf, unmatchedAddition, severalVariables, switchedVariable, variableEdit, wordsOf } from "./variables.ts";
 import { knowledgeTurn, namedModels } from "./knowledge.ts";
 import { findPhrase, namedPlaces, unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
@@ -305,6 +306,8 @@ function guessChartAction(text: string) {
   return undefined;
 }
 
+const both = (variables: string[] = []) =>
+  variables.length > 2 ? `${variables.slice(0, -1).join(", ")} and ${variables.at(-1)}` : variables.join(" and ");
 function list(values: string[] = [], noun: string) {
   return values.length > 3 ? `${values.length} ${noun}s` : values.join(", ");
 }
@@ -339,30 +342,6 @@ function plainest(variable: string, available: string[], text: string) {
   }
 }
 
-const wordsOf = (value: string) => value.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-/**
- * A follow-up that swaps part of the current variable: "and wind" after solar generation is wind
- * generation, "installed capacity instead" after wind generation is wind capacity, "how much of
- * that is electricity?" after transport energy is transport electricity. A candidate must use a
- * word of the follow-up that the current variable lacks, and every one of its words must come
- * from the follow-up or the current variable; the most specific such variable wins, a tie
- * decides nothing.
- */
-function switchedVariable(available: string[], request: string, current: string) {
-  const combined = `${request} ${current.replace(/\|/g, " ")}`;
-  const old = new Set(wordsOf(current));
-  let best: string[] = [];
-  let size = 0;
-  for (const variable of available) {
-    if (variable === current) continue;
-    const words = wordsOf(variable);
-    if (!words.some((w) => !old.has(w) && mentions(request, w))) continue;
-    if (!says(combined, variable.replace(/\|/g, " "))) continue;
-    if (words.length > size) [best, size] = [[variable], words.length];
-    else if (words.length === size) best.push(variable);
-  }
-  return best.length === 1 ? best[0] : undefined;
-}
 /** Wording that asks for a definition: "what's an NDC?", "is that a forecast?". */
 const asksDefinition =
   /^\s*(what(?:'s|’s|s| is| are| does| do)|why (?:do|does|are|is)|define|explain|meaning of|(is|are) (that|this|it|these|those|they)\b)/i;
@@ -626,6 +605,16 @@ export async function handleTurn(
     const places = namedPlaces(rest, [...new Set([...regions, ...knownRegions.map((r) => r.id), "EU", "World"])]).sort((a, b) => a.start - b.start);
     const joined = joins.test(request);
     return { models: joined && found.length > 1 ? found : [], places: joined && places.length > 1 ? places : [] };
+  }
+  /** The text without places, models and years, so "India and China" is not read as variables. */
+  function withoutNames(request: string, models: string[]) {
+    let rest = request;
+    const cut = (span?: { start: number; end: number }) => {
+      if (span) rest = rest.slice(0, span.start) + " ".repeat(span.end - span.start) + rest.slice(span.end);
+    };
+    for (const place of namedPlaces(rest, [...knownRegions.map((r) => r.id), "EU", "World"])) cut(place);
+    for (const model of models) for (const name of [model, model.split(/[\s_-]/)[0]]) if (name.length > 2) cut(findPhrase(rest, name));
+    return rest.replace(/\b(19|20|21)\d\d\b/g, " ");
   }
   /** Of one place's codes (IND and India), the one most models report this variable for. */
   async function bestCode(ids: string[], filters: Filters) {
@@ -941,7 +930,17 @@ export async function handleTurn(
           );
         draft.filters[d] = [value];
       }
-    const several = namesSeveral(draft.goal.split("\n")[0], available.region ?? [], available.modelName ?? []);
+    const first = draft.goal.split("\n")[0];
+    if (open.includes("variable")) {
+      const named = severalVariables(withoutNames(first, available.modelName ?? []), available.variable, draft.filters.variable?.[0]);
+      if (named) {
+        draft.filters.variable = named.variables;
+        note("variable", `The message names ${named.variables.length + named.missing.length} variable(s).`, "Every name that matches one variable is shown.", named.variables[0]);
+        for (const name of named.missing)
+          draft.notice = [draft.notice, `“${name}” does not match one variable here, so it is not shown. Use a full name, such as “add ${exampleOf(name, available.variable)}”.`].filter(Boolean).join(" ");
+      }
+    }
+    const several = namesSeveral(first, available.region ?? [], available.modelName ?? []);
     if (several.models.length && open.includes("modelName")) {
       draft.filters.modelName = several.models;
       note("model", `The message names ${several.models.length} models.`, "All of them are used.", several.models[0]);
@@ -974,7 +973,7 @@ export async function handleTurn(
           delete draft.filters.region;
           return ask(
             "review",
-            `This study has no ${draft.filters.variable} data for ${lost.map((p) => p.text).join(" or ")}, so the comparison cannot be shown. Change the region or the study.`,
+            `This study has no ${both(draft.filters.variable)} data for ${lost.map((p) => p.text).join(" or ")}, so the comparison cannot be shown. Change the region or the study.`,
             refineOptions.filter((o) => o.id !== "compare"),
           );
         }
@@ -1010,7 +1009,7 @@ export async function handleTurn(
         d === "scenario" && scenarioLabel(lost) ? `${scenarioLabel(lost)} (${lost})` : lost;
       draft.notice = [
         draft.notice,
-        `${name} has no ${draft.filters.variable} data for ${draft.filters.region ?? "this region"}.`,
+        `${name} has no ${both(draft.filters.variable)} data for ${draft.filters.region ?? "this region"}.`,
       ]
         .filter(Boolean)
         .join(" ");
@@ -1069,7 +1068,7 @@ export async function handleTurn(
       }
       // "for REMIND": a model with no data here is not replaced by all the others.
       const absent = d === "modelName" ? await missingModels(draft.goal.split("\n")[0], options) : [];
-      if (absent.length) return askFor(d, offered, `${absent.join(" and ")} has no ${draft.filters.variable} data for ${draft.filters.region ?? "this selection"} in this study. `);
+      if (absent.length) return askFor(d, offered, `${absent.join(" and ")} has no ${both(draft.filters.variable)} data for ${draft.filters.region ?? "this selection"} in this study. `);
       const unspecified = Boolean(outside) || (picks[d]?.unspecified ?? true);
       if (d === "variable" || !unspecified) {
         note(
@@ -1094,7 +1093,7 @@ export async function handleTurn(
             d,
             offered,
             outside
-              ? `No study has ${draft.filters.variable} data for ${outside.detail ?? outside.id}. `
+              ? `No study has ${both(draft.filters.variable)} data for ${outside.detail ?? outside.id}. `
               : `IAMPARIS has no region called “${unknown}”. `,
           );
         }
@@ -1159,37 +1158,44 @@ export async function handleTurn(
     const shown = conversation.kept?.filters;
     if (shown && draft.assumed?.includes("modelName") && (["variable", "region", "workspace_code"] as const).some((d) => shown[d]?.join() !== draft.filters[d]?.join())) {
       const models = await api.distinct("modelName", others("modelName"));
-      const size = models.length * (draft.filters.region?.length ?? 1) * (draft.filters.scenario?.length ?? 1);
+      const size = models.length * (draft.filters.region?.length ?? 1) * (draft.filters.scenario?.length ?? 1) * (draft.filters.variable?.length ?? 1);
       if (models.length && size <= Math.max(maxSeries, 40)) draft.filters.modelName = models;
     }
     let rows = await api.rows(draft.filters);
-    // Models the user did not pick may report other units: keep the unit most of them use.
-    const byUnit = new Map<string, Set<string>>();
-    for (const r of rows) byUnit.set(r.unit, (byUnit.get(r.unit) ?? new Set()).add(r.modelName));
-    let unitNote = "";
-    if (byUnit.size > 1 && draft.assumed?.includes("modelName")) {
+    // Models the user did not pick may report other units: keep, for each variable, the unit most
+    // of them use. Two variables may differ in unit; they are listed together, never compared.
+    const unitNotes: string[] = [];
+    const reported = new Set(rows.map((r) => `${r.variable}\n${r.modelName}`));
+    for (const variable of new Set(rows.map((r) => r.variable))) {
+      const byUnit = new Map<string, Set<string>>();
+      for (const r of rows) if (r.variable === variable) byUnit.set(r.unit, (byUnit.get(r.unit) ?? new Set()).add(r.modelName));
+      if (byUnit.size < 2 || !draft.assumed?.includes("modelName")) continue;
       const [unit, models] = [...byUnit].sort((a, b) => b[1].size - a[1].size)[0];
-      const dropped = draft.filters.modelName!.filter((m) => !models.has(m));
-      draft.filters.modelName = draft.filters.modelName!.filter((m) => models.has(m));
-      rows = rows.filter((r) => r.unit === unit);
-      unitNote = `${dropped.length} model${dropped.length === 1 ? " reports" : "s report"} other units than ${unit} and ${dropped.length === 1 ? "is" : "are"} left out.`;
-      note(
-        "units",
-        `Models report ${byUnit.size} different units.`,
-        `Kept ${unit}, used by most models; left out ${dropped.join(", ")}.`,
-      );
+      const dropped = [...new Set([...byUnit.values()].flatMap((m) => [...m]))].filter((m) => !models.has(m));
+      rows = rows.filter((r) => r.variable !== variable || r.unit === unit);
+      const one = dropped.length === 1;
+      unitNotes.push(`${dropped.length} model${one ? " reports" : "s report"} ${draft.filters.variable!.length > 1 ? `${variable} in ` : ""}other units than ${unit} and ${one ? "is" : "are"} left out.`);
+      note("units", `Models report ${byUnit.size} different units.`, `Kept ${unit}, used by most models; left out ${dropped.join(", ")}.`);
     }
+    const unitNote = unitNotes.join(" ");
     // Name only the assumed models and scenarios that have rows left.
     for (const d of ["modelName", "scenario"] as const)
       if (draft.assumed?.includes(d) && rows.length)
         draft.filters[d] = draft.filters[d]!.filter((v) => rows.some((r) => r[d] === v));
     // A named region or model without rows is said, not silently missing from a comparison.
-    for (const d of ["region", "modelName"] as const) {
+    for (const d of ["variable", "region", "modelName"] as const) {
       const lost = (draft.filters[d] ?? []).filter((v) => !rows.some((r) => r[d] === v));
       if (!rows.length || !lost.length || draft.assumed?.includes(d)) continue;
       draft.filters[d] = draft.filters[d]!.filter((v) => !lost.includes(v));
       draft.notice = [draft.notice, `${lost.join(", ")} has no data for this selection and is left out.`].filter(Boolean).join(" ");
     }
+    // A model that reports only one of two variables is named, so a gap is not read as zero.
+    const gaps = (draft.filters.variable?.length ?? 0) > 1
+      ? draft.filters.variable!.flatMap((v) => {
+          const without = (draft.filters.modelName ?? []).filter((m) => !reported.has(`${v}\n${m}`));
+          return without.length ? [`${v} is not reported by ${without.join(", ")}.`] : [];
+        })
+      : [];
     let plan;
     try {
       plan = buildPlan(draft, rows);
@@ -1233,10 +1239,12 @@ export async function handleTurn(
       "review",
       [
         answer?.text,
-        `${f.variable} in ${list(f.region, "region")}, ${span}: ${plan.rows.length} series from ${list(f.modelName, "model")} and ${scenarios(f.scenario)}.`,
+        `${both(f.variable)} in ${list(f.region, "region")}, ${span}: ${plan.rows.length} series from ${list(f.modelName, "model")} and ${scenarios(f.scenario)}.`,
         notice,
         ...notes,
         unitNote,
+        ...gaps,
+        new Set(plan.rows.map((r) => r.unit)).size > 1 ? "The variables have different units, so compare each only with itself." : "",
         later ? `To continue, ask “${later.replace(/[?.!\s]*$/, "")} for this?”` : "",
         "Type a change, such as a model, scenario or “2030 to 2050”.",
       ]
@@ -1252,7 +1260,8 @@ export async function handleTurn(
       ...(answer?.facts.length ? { facts: answer.facts } : {}),
       plan,
       url: "https://iamparis.eu/analysis",
-      actions: [
+      // GraphMaker groups lines by scenario and model: two variables would be merged there.
+      actions: f.variable!.length > 1 ? undefined : [
         {
           type: "chart.apply",
           label: chart ? "Apply to my chart" : "Open in GraphMaker",
@@ -1320,7 +1329,7 @@ export async function handleTurn(
       filters: { workspace_code: [code], variable: draft.filters.variable, region: [twin] },
       years: years.length ? years : draft.years,
       goal: draft.goal,
-      notice: `${regionName(region) ?? region} ${known ? `has no ${draft.filters.variable} data in` : "is not in"} “${title(current)}”, so this uses “${title(code)}”.`,
+      notice: `${regionName(region) ?? region} ${known ? `has no ${both(draft.filters.variable)} data in` : "is not in"} “${title(current)}”, so this uses “${title(code)}”.`,
     };
     return resolve();
   }
@@ -1380,7 +1389,7 @@ export async function handleTurn(
   const complete = (draft = conversation.draft) =>
     Boolean(draft?.filters.workspace_code?.length && seriesDimensions.every((d) => draft.filters[d]?.length));
   const describeQuery = (f: Filters) =>
-    `${f.variable} in ${list(f.region?.map((r) => regionName(r) ?? r), "region")}`;
+    `${both(f.variable)} in ${list(f.region?.map((r) => regionName(r) ?? r), "region")}`;
   /** Go back to the last query that gave a result, ready for a typed change. */
   function restore() {
     conversation.draft = structuredClone(conversation.kept);
@@ -1398,6 +1407,40 @@ export async function handleTurn(
       await Promise.all(listedDimensions.map(async (d) => [d, await api.distinct(d, within)] as const)),
     ) as Record<Listed, string[]>;
     const edit = parseEdit(request, draft.filters, available);
+    // "Add wind", "remove solar", "wind and solar together": which variables are shown.
+    if (!edit || (edit.kind === "remove" && edit.unknown && !Object.keys(edit.names).length)) {
+      const shown = draft.filters.variable!;
+      const years = requestedYears(request);
+      const plain = withoutNames(request, available.modelName);
+      const onlyVariables = plain.replace(/\s/g, "") === request.replace(/\b(19|20|21)\d\d\b/g, " ").replace(/\s/g, "");
+      const known = onlyVariables ? await api.distinct("variable", { workspace_code: draft.filters.workspace_code }) : [];
+      const change = onlyVariables ? variableEdit(plain, shown, known) : undefined;
+      // "Add GDP" (MER or PPP?) asks for a full name instead of replacing what is shown.
+      const unclear = change || /\b(scenarios?|models?|regions?|countr\w+|polic\w+|stud\w+|years?)\b/i.test(plain) || available.scenario.some((id) => mentionsOption({ id, label: scenarioLabel(id) ?? id }, plain))
+        ? undefined : unmatchedAddition(plain, known);
+      if (unclear)
+        return ask("review", `“${unclear.name}” does not match one variable, so nothing was added. Use a full name, such as ${unclear.examples.map((v) => `“add ${v}”`).join(" or ")}. Your query is unchanged: ${describeQuery(draft.filters)}.`, refineOptions);
+      if (change) {
+        note("variable", `“${request}” changes which variables are shown.`, "A wording rule in code; the classifier was not asked.", change.variables[0]);
+        const next = change.kind === "add" ? [...new Set([...shown, ...change.variables])]
+          : change.kind === "remove" ? shown.filter((v) => !change.variables.includes(v)) : change.variables;
+        const stay = (why: string) => ask("review", `${why} Your query is unchanged: ${describeQuery(draft.filters)}.`, refineOptions);
+        if (!next.length) return stay(`${both(shown)} is the only variable shown, so it cannot be removed. Name another one to use instead.`);
+        if (next.length > 6) return stay("At most 6 variables can be shown together.");
+        const here = await api.distinct("variable", { workspace_code: draft.filters.workspace_code, region: draft.filters.region });
+        const none = next.filter((v) => !here.includes(v));
+        if (none.length) return stay(`This study has no ${both(none)} data for ${list(draft.filters.region?.map((r) => regionName(r) ?? r), "region")}.`);
+        const named = draft.assumed?.includes("modelName") ? undefined : draft.filters.modelName;
+        const covered = await Promise.all(next.map(async (v) =>
+          (await api.distinct("modelName", { ...draft.filters, modelName: named, variable: [v] })).length > 0));
+        if (covered.includes(false)) return stay(`There is no ${both(next.filter((_, k) => !covered[k]))} data for the models and scenarios shown.`);
+        if (next.join() === shown.join()) draft.notice = `${both(change.variables)} ${change.variables.length > 1 ? "are" : "is"} already shown.`;
+        draft.filters.variable = next;
+        if (years.length) draft.years = years;
+        draft.goal += `\nUser: ${request}`;
+        return run();
+      }
+    }
     if (!edit) return undefined;
     note("change", `“${request}” changes the query on screen.`, "A wording rule in code; the classifier was not asked.");
     const unchanged = (why: string) => ask("review", `${why} Your query is unchanged: ${describeQuery(draft.filters)}.`, refineOptions);
@@ -1407,7 +1450,7 @@ export async function handleTurn(
     const notes: string[] = [];
     const chosen: Listed[] = [];
     if (edit.kind === "remove") {
-      if (edit.unknown) return unchanged(`“${edit.unknown}” is not one of the models, scenarios or regions shown, so nothing was removed.`);
+      if (edit.unknown) return unchanged(`“${edit.unknown}” is not one of the variables, models, scenarios or regions shown, so nothing was removed.`);
       for (const d of listedDimensions) {
         const drop = edit.names[d];
         if (!drop) continue;
@@ -1472,7 +1515,7 @@ export async function handleTurn(
     const shown = conversation.messages.findLast((m) => m.reply?.plan)?.reply;
     if (!conversation.kept || !shown?.plan) return undefined;
     // "What is this?" after a model or definition is about that, not about older numbers.
-    if (asked === "meaning" && !conversation.messages.at(-1)?.reply?.plan && !/variable|indicator/i.test(text)) return undefined;
+    if (asked === "meaning" && !conversation.messages.at(-1)?.reply?.plan && conversation.messages.at(-1)?.reply?.title !== both(shown.plan.filters.variable) && !/variable|indicator/i.test(text)) return undefined;
     if (asked === "undo") {
       if (!conversation.previous) return undefined;
       conversation.draft = structuredClone(conversation.previous);
@@ -1481,13 +1524,17 @@ export async function handleTurn(
     }
     const { rows, filters, years, validatedAt } = shown.plan;
     if (!complete()) restore();
-    const variable = filters.variable![0];
+    const variable = both(filters.variable);
     const study = workspaces.find((w) => w.code === filters.workspace_code?.[0]);
     const kept = "Your data query is unchanged.";
     note("question", "A question about the result on screen.", "Answered from that result; the classifier was not asked.");
     const reply = (body: string, extra: Partial<Reply> = {}): Reply => ({ kind: "answer", title: variable, text: `${body} ${kept}`, source: "IAMPARIS results API", trace, ...extra });
+    if (asked === "unit" && new Set(rows.map((r) => r.unit)).size > 1)
+      return reply("The variables have different units.", { facts: filters.variable!.map((v) => `${v}: ${[...new Set(rows.filter((r) => r.variable === v).map((r) => r.unit))].join(", ")}`) });
     if (asked === "unit") return reply(`The values are in ${[...new Set(rows.map((r) => r.unit))].join(", ")}.`);
     if (asked === "meaning") {
+      if (filters.variable!.length > 1)
+        return reply(`${filters.variable!.length} variables are shown.`, { facts: filters.variable!.map((v) => `${v}: ${variableDescription(v) ?? "no definition"}`), source: "IAMC variable definitions (data/variables.json)" });
       const meaning = variableDescription(variable);
       return reply(meaning ? meaning.replace(/[^.!?]$/, "$&.") : `IAMPARIS has no definition for ${variable}.`, { source: "IAMC variable definitions (data/variables.json)" });
     }
@@ -1556,7 +1603,10 @@ export async function handleTurn(
         ]),
       ),
     } as Record<"request" | SeriesDimension, Question>;
-    if (switched) delete (questions as Partial<typeof questions>).variable;
+    // With several variables on screen their joined words would name a third one: keep them all
+    // unless the message names a variable.
+    const keepAll = !named && !switched && (draft.filters.variable?.length ?? 0) > 1;
+    if (switched || keepAll) delete (questions as Partial<typeof questions>).variable;
     const picks = await decide(questions, request, {
       request,
       region: request,
@@ -1568,6 +1618,7 @@ export async function handleTurn(
         ? request
         : `${request} ${draft.filters.variable?.join(" ").replace(/\|/g, " ") ?? ""}`,
     });
+    if (keepAll) picks.variable = { unspecified: true };
     if (switched) {
       picks.variable = { choice: switched, unspecified: false, curated: true };
       note(
@@ -1600,10 +1651,8 @@ export async function handleTurn(
     }
     // Adding a region this study lacks must not swap the others for another study's data.
     const cannotAdd = (region: string) =>
-      ask("review", `This study has no ${before.filters.variable} data for ${regionName(region) ?? region}, so it cannot be added and your query is unchanged.`, refineOptions);
+      ask("review", `This study has no ${both(before.filters.variable)} data for ${regionName(region) ?? region}, so it cannot be added and your query is unchanged.`, refineOptions);
     const before = structuredClone(draft);
-    if (extend && changes.includes("variable") && current)
-      draft.notice = `One variable is shown at a time, so this replaces ${current}.`;
     // A region this study lacks ("same for Germany" in the EU study) may exist in another one,
     // for the variable this message asks for ("how much energy does transport use in Germany?").
     if (picks.request.choice !== "new" && !changes.includes("region")) {
@@ -1629,9 +1678,11 @@ export async function handleTurn(
     const comparison = several.places.length + several.models.length > 0 && !named;
     if (!comparison && ((picks.request.choice === "new" && !elliptical(request)) || (!changes.length && !years.length))) return undefined;
     if (comparison) changes.splice(0, changes.length, ...changes.filter((d) => d !== "variable" || switched));
+    // "Also show wind in China" adds both; a new topic with "compare" ("compare GDP in…") does not.
+    const adds = /\b(add|also|plus|as well)\b/i.test(request);
     for (const d of changes) {
       draft.filters[d] =
-        extend && d !== "variable"
+        (d === "variable" ? adds : extend)
           ? [...new Set([...(draft.filters[d] ?? []), value(d)])]
           : [value(d)];
       draft.assumed = draft.assumed?.filter((a) => a !== d);
@@ -1645,7 +1696,7 @@ export async function handleTurn(
       const lost = several.places.filter((_, i) => !codes[i]);
       if (lost.length) {
         conversation.draft = before;
-        return ask("review", `This study has no ${draft.filters.variable} data for ${lost.map((p) => p.text).join(" or ")}, so your query is unchanged.`, refineOptions);
+        return ask("review", `This study has no ${both(draft.filters.variable)} data for ${lost.map((p) => p.text).join(" or ")}, so your query is unchanged.`, refineOptions);
       }
       draft.filters.region = [...new Set(codes)];
     }
@@ -1683,7 +1734,7 @@ export async function handleTurn(
       const study = workspaces.find((w) => w.code === before.filters.workspace_code?.[0])?.title;
       return ask(
         "review",
-        `There is no ${before.filters.variable} data for ${regionName(lost) ?? lost} in “${study}”, so your query is unchanged. Try another ${dimensionLabels[missing]} or variable.`,
+        `There is no ${both(before.filters.variable)} data for ${regionName(lost) ?? lost} in “${study}”, so your query is unchanged. Try another ${dimensionLabels[missing]} or variable.`,
         refineOptions,
       );
     }

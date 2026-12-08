@@ -44,8 +44,9 @@ export function buildPlan(draft: Draft, input: ResultRow[]): Plan {
     if (!rows.some((row) => row.scenario === scenario))
       throw new Error(`No data remains for ${scenario}. Change the scenario selection.`);
   }
-  const units = new Set(rows.map((row) => row.unit));
-  if (units.size > 1)
+  // Different variables may differ in unit (EJ and GW); one variable may not.
+  const units = new Map<string, string>();
+  if (rows.some((row) => (units.get(row.variable) ?? (units.set(row.variable, row.unit), row.unit)) !== row.unit))
     throw new Error(
       "These results use different units. Narrow the selection before comparing them.",
     );

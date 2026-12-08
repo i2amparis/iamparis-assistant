@@ -6,8 +6,9 @@
 import type { Plan, ResultRow } from "../shared/types.ts";
 import { regionName } from "../tools/catalog.ts";
 import { scenarioLabel } from "../tools/curation.ts";
+import { shortNames } from "./variables.ts";
 
-type Field = "modelName" | "scenario" | "region";
+type Field = "variable" | "modelName" | "scenario" | "region";
 export type Operation =
   | { kind: "change" }
   | { kind: "extreme"; highest: boolean }
@@ -18,6 +19,7 @@ const low = /\b(lower|lowest|least|smallest|minimum|min)\b/i;
 const extreme = /\b(higher|lower|highest|most|largest|biggest|maximum|max|lowest|least|smallest|minimum|min)\b/i;
 const fields: [RegExp, Field][] = [
   [/\b(?:which|what)\s+(?:\w+\s+)?models?\b/i, "modelName"],
+  [/\b(?:which|what)\s+(?:variable|source|fuel|technology|one)\b/i, "variable"],
   [/\b(?:which|what)\s+(?:\w+\s+)?scenarios?\b/i, "scenario"],
   [/\b(?:which|what)\s+(?:\w+\s+)?(?:countr(?:y|ies)|regions?)\b/i, "region"],
 ];
@@ -50,7 +52,7 @@ const number = (value: number) =>
   value.toLocaleString("en-US", Math.abs(value) >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 3 });
 const reported = (row: ResultRow, years: string[]) =>
   years.flatMap((y) => (typeof row.years[y] === "number" ? [[y, row.years[y]] as [string, number]] : []));
-const nameOf = (field: Field, value: string) =>
+const readable = (field: Field, value: string) =>
   (field === "scenario" ? scenarioLabel(value) : field === "region" ? regionName(value) : undefined) ?? value;
 
 /** `named` are the years the user typed; without them the plan's own span is used and said. */
@@ -58,8 +60,10 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
   const operation = operationOf(question);
   if (!operation || !plan.rows.length) return undefined;
   const { rows, years } = plan;
-  const unit = rows[0].unit;
-  const varying = (["region", "modelName", "scenario"] as const).filter((f) => new Set(rows.map((r) => r[f])).size > 1);
+  const short = shortNames([...new Set(rows.map((r) => r.variable))]);
+  const nameOf = (field: Field, value: string) => (field === "variable" ? short.get(value)! : readable(field, value));
+  const oneUnit = new Set(rows.map((r) => r.unit)).size === 1;
+  const varying = (["variable", "region", "modelName", "scenario"] as const).filter((f) => new Set(rows.map((r) => r[f])).size > 1);
   const label = (row: ResultRow) => {
     const names = varying.map((f) => {
       const name = nameOf(f, row[f]);
@@ -88,7 +92,7 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
     return {
       text: `From ${start} to ${end}: ${downs} of ${changes.length} series fall, ${ups} rise${range}.${open && typed.length < 2 ? ` No start year was named, so ${start} is used.` : ""}${changes.length < rows.length ? ` ${rows.length - changes.length} series lack one of these years.` : ""}`,
       facts: changes.map(({ row, a, b, share }) =>
-        `${label(row)}: ${b > a ? "+" : ""}${number(b - a)} ${unit}${share === undefined ? "" : ` (${share > 0 ? "+" : ""}${share.toFixed(Math.abs(share) < 10 ? 1 : 0)}%)`}, from ${number(a)} to ${number(b)}`),
+        `${label(row)}: ${b > a ? "+" : ""}${number(b - a)} ${row.unit}${share === undefined ? "" : ` (${share > 0 ? "+" : ""}${share.toFixed(Math.abs(share) < 10 ? 1 : 0)}%)`}, from ${number(a)} to ${number(b)}`),
     };
   }
   if (operation.kind === "extreme") {
@@ -102,7 +106,7 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
       const end = best[0] === values.at(-1)![0] ? "last" : best[0] === values[0][0] ? "first" : undefined;
       if (!end) turning.push(best[0]);
       const edge = end ? `, the ${end} year it reports, so ${operation.highest ? "no peak" : "no low point"} is seen` : "";
-      return [`${label(row)}: ${word} in ${best[0]} at ${number(best[1])} ${unit}${edge}`];
+      return [`${label(row)}: ${word} in ${best[0]} at ${number(best[1])} ${row.unit}${edge}`];
     });
     if (!facts.length) return undefined;
     turning.sort();
@@ -115,7 +119,8 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
   }
   if (operation.kind === "rank") {
     const { highest } = operation;
-    const field = operation.field ?? (["region", "modelName", "scenario"] as const).find((f) => varying.includes(f)) ?? "modelName";
+    const field = operation.field ?? (["variable", "region", "modelName", "scenario"] as const).find((f) => varying.includes(f)) ?? "modelName";
+    if (!oneUnit) return { text: `The variables have different units, so they cannot be ranked together. Ask about one of them, for example “only ${[...short.values()][0]}”.`, facts: [] };
     const word = highest ? "highest" : "lowest";
     const noun = field === "modelName" ? "model" : field;
     if (new Set(rows.map((r) => r[field])).size < 2)
@@ -128,11 +133,12 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
     const top = ranked[0];
     const others = varying.filter((f) => f !== field).map((f) => nameOf(f, top.row[f]));
     return {
-      text: `${nameOf(field, top.row[field])} is ${word} in ${year}${years.length > 1 ? ", the last year all series report" : ""}: ${number(top.value)} ${unit}${others.length ? ` (${others.join(", ")})` : ""}. This ranks only the ${rows.length} series shown.`,
-      facts: ranked.map(({ row, value }) => `${label(row)}: ${number(value)} ${unit}`),
+      text: `${nameOf(field, top.row[field])} is ${word} in ${year}${years.length > 1 ? ", the last year all series report" : ""}: ${number(top.value)} ${top.row.unit}${others.length ? ` (${others.join(", ")})` : ""}. This ranks only the ${rows.length} series shown.`,
+      facts: ranked.map(({ row, value }) => `${label(row)}: ${number(value)} ${row.unit}`),
     };
   }
-  if (years.length !== 1) return undefined;
+  if (years.length !== 1 || !oneUnit) return undefined;
+  const unit = rows[0].unit;
   const values = rows.flatMap((row) => (typeof row.years[years[0]] === "number" ? [{ row, value: row.years[years[0]]! }] : []))
     .sort((a, b) => a.value - b.value);
   if (!values.length) return undefined;

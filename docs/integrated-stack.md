@@ -12,6 +12,8 @@ The TypeScript assistant is the only user-facing application and owns all conver
 
 An empty Python answer is checked against the live API in the same scope, because the cache does not hold every study. The two datasets are not assumed to be equal; every reply names its source. Words that cannot be matched are reported, never dropped. Questions are supported in English only.
 
+Up to six variables can be shown together ("solar and wind electricity in India", "add wind", "remove solar"). Their values are never converted, and variables with different units are listed but not ranked. "And wind?" replaces a single variable; "add wind" keeps it. GraphMaker actions are offered for one variable only.
+
 ## Requirements
 
 - Node.js 24+, pnpm 11

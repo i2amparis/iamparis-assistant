@@ -295,6 +295,8 @@ export async function naturalDiscoveryTurn(
     delete chosen.filters.workspace_code;
     if (!bare) return unresolved("Ask which studies have this data without changing it in the same question.", "Compound study question.");
   }
+  if (target !== "variable" && (chosen.filters.variable?.length ?? 0) > 1)
+    return unresolved(`Two or more variables are shown, and their ${labels[target][1]} can differ. Name one, for example “which ${labels[target][1]} are available for ${chosen.filters.variable![0]} in India?”`, "Several variables in scope.");
   if (chosen.problem) return unresolved(chosen.problem, "A named value could not be used exactly.");
   const topic = target === "variable" ? chosen.leftover : [];
   // "Is there data on hydrogen in Japan?": showing it is the better answer.
