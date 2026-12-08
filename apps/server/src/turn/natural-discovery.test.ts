@@ -3,7 +3,7 @@ import { DiscoveryClientError } from "../integrations/discovery-v1/client.ts";
 import { requestDiscovery, type DiscoveryOutcome } from "../integrations/discovery-v1/request.ts";
 import type { DiscoveryRequest } from "../integrations/discovery-v1/schema.ts";
 import type { Conversation, Dimension, Filters, ResultRow } from "../shared/types.ts";
-import { unknownPlace } from "../tools/places.ts";
+import { codesOf, namedPlaces, unknownPlace } from "../tools/places.ts";
 import type { Results } from "../tools/results.ts";
 import { availabilityTarget, naturalDiscoveryTurn } from "./natural-discovery.ts";
 
@@ -99,6 +99,29 @@ describe("natural availability questions", () => {
       expect(await ask(text)).toMatchObject({ kind: "error", text: expect.stringContaining(word) });
     expect((await ask("Which models have primary energy data for India and Greece?"))?.text).toContain("one region at a time");
     expect((await ask("Which models provide this?"))?.kind).toBe("error");
+  });
+  it("answers without the word data only when every name is matched", async () => {
+    expect(await ask("Which models have primary energy for India?")).toMatchObject({ title: "Available models", facts: ["gcam", "tiam"] });
+    expect(await ask("Which countries have carbon taxes in Europe?")).toBeUndefined();
+  });
+  it("lists the studies that have the data, from the live API", async () => {
+    const discover = python(["world-headed"]);
+    const reply = await ask("Which studies have CO2 emissions data for Europe?", empty(), discover);
+    expect(reply?.facts).toHaveLength(2);
+    expect(discover).not.toHaveBeenCalled();
+    expect((await ask("Which studies have primary energy data for India?"))?.facts).toEqual(["Where is the world headed? (world-headed)"]);
+    expect((await ask("Which studies have primary energy data for Atlantis?"))?.text).toContain("no region called “Atlantis”");
+    expect((await ask("Which studies have primary energy data for India and Greece?"))?.text).toContain("one region at a time");
+    expect(await ask("Which studies have data on steel?")).toBeUndefined();
+  });
+  it("finds every code of a place, however it is typed", () => {
+    const regions = ["THE_NETHERLANDS", "NLD", "NL", "DEU"];
+    expect(codesOf(namedPlaces("for the Netherlands", regions)[0], regions).sort()).toEqual(["NL", "NLD", "THE_NETHERLANDS"]);
+  });
+  it("does not take South Africa for the southern part of the continent", () => {
+    const regions = ["Africa_Southern", "ZAF", "South Africa"];
+    expect(namedPlaces("in South Africa", regions)[0].ids.sort()).toEqual(["South Africa", "ZAF"]);
+    expect(namedPlaces("in Southern Africa", regions)[0].ids).toEqual(["Africa_Southern"]);
   });
   it("reads Europe as EU in a general study before moving to a specialised one", async () => {
     expect((await ask("Which models have CO2 emissions data for Europe?"))?.filters).toMatchObject({ workspace_code: ["world-headed"], region: ["EU"] });

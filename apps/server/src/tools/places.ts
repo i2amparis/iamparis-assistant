@@ -12,6 +12,11 @@ const spellings: Record<string, string[]> = {
 };
 /** Codes people type in lower case and that are not common words. */
 const lowercaseCodes = new Set(["EU", "USA", "UK"]);
+/** A region's name as people write it: "United Kingdom", not the list of its spellings. */
+export const placeName = (id: string) => {
+  const name = regionName(id);
+  return name ? (spellings[name]?.[0] ?? name) : undefined;
+};
 /** "German emissions", "the French power sector". "Polish" needs its capital: it is also a verb. */
 const adjectives: Record<string, string> = {
   Germany: "German", France: "French", Italy: "Italian", Spain: "Spanish", Greece: "Greek", Poland: "Polish", Sweden: "Swedish", Portugal: "Portuguese",
@@ -29,7 +34,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export type Span = { start: number; end: number };
 /** Where a phrase appears as whole words; underscores and hyphens may be typed as spaces. */
 export function findPhrase(text: string, phrase: string, exactCase = false): Span | undefined {
-  const pattern = phrase.split(/[\s_]+/).filter(Boolean).map(escape).join("[\\s_]+");
+  const pattern = phrase.split(/[\s_]+/).filter(Boolean).map(escape).join("[\\s_-]+");
   if (!pattern) return undefined;
   const match = new RegExp(`(?<![\\p{L}\\p{N}|])${pattern}(?![\\p{L}\\p{N}|])`, exactCase ? "u" : "iu").exec(text);
   return match ? { start: match.index, end: match.index + match[0].length } : undefined;
@@ -43,7 +48,9 @@ function phrases(id: string): { phrase: string; exactCase: boolean; alternative?
   return [
     { phrase: id, exactCase: code },
     // Africa_Eastern is typed as "Eastern Africa" or "East Africa".
-    ...(part ? [part[2], part[2].replace(/ern$/, "")] : []).map((side) => ({ phrase: `${side} ${part![1]}`, exactCase: false })),
+    ...(part ? [part[2], part[2].replace(/ern$/, "")] : [])
+      // South Africa is a country, not the southern part of the continent.
+      .filter((side) => !countries.includes(`${side} ${part![1]}`)).map((side) => ({ phrase: `${side} ${part![1]}`, exactCase: false })),
     ...(name ? (spellings[name] ?? [name]) : []).map((phrase) => ({ phrase, exactCase: false })),
     ...(name === "United States America" || id === "USA" ? ["US", "U.S.", "the us"] : []).map((phrase) => ({ phrase, exactCase: true })),
     ...(adjectives[name ?? id] ? [{ phrase: adjectives[name ?? id], exactCase: adjectives[name ?? id] === "Polish", adjective: true }] : []),
@@ -174,7 +181,8 @@ const alsoPublishedAs = (place: Place) =>
   place.ids.some((id) => id === "EU" || id === "EUR" || id === "Europe") ? european : [];
 /** Whether a published region is the named place, under any of its codes (GBR and UK; EU and EU27). */
 export function isPlace(region: string, place: Place): boolean {
-  const name = (id: string) => (regionName(id) ?? id).toLowerCase();
+  // THE_NETHERLANDS and NLD are one place, and so are United_States and USA.
+  const name = (id: string) => (placeName(id) ?? id).toLowerCase().replace(/_/g, " ").replace(/^the /, "");
   return alsoPublishedAs(place).includes(region) || place.ids.some((id) => id === region || name(id) === name(region));
 }
 /** The published regions that are the place, the usual code first. */

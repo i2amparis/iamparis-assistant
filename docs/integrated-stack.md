@@ -89,6 +89,10 @@ Pushing to `main` of this repository deploys to the EOSC VM automatically.
 
 "How much does it drop?", "when does it peak?" and "which model is highest?" are computed in `turn/insights.ts` from the values in the table shown, for each series separately. Nothing is averaged, interpolated or converted. A highest value in the first or last reported year is not called a peak.
 
+## Which studies have this data
+
+"Which studies have CO2 emissions data for Spain?" is answered from the live results API, under every code the place is published with (ES, ESP, Spain): the Python cache can lack newer studies. "Which studies cover steel?" is still a search by topic. Other availability questions go to Python as before.
+
 ## Follow-ups and descriptions
 
 A correction ("no, I meant France", "sorry, 2040", "not Germany, France") changes that part of the query and keeps the rest; "no GCAM" still removes GCAM. After a model is described, "show its CO2 emissions for China" shows that model's data only. When the data is published under another name, the reply says it may be another version.

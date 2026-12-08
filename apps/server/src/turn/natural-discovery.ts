@@ -17,7 +17,7 @@ import { dimensions, type Conversation, type Decision, type Dimension, type Filt
 import { knownRegions, matchOption, mentions, rankOptions, regionName, says, workspaceOptions, workspaces } from "../tools/catalog.ts";
 import { curatedPick, scenarioLabel } from "../tools/curation.ts";
 import { everydayVariables } from "./everyday.ts";
-import { findPhrase, namedPlaces, type Span } from "../tools/places.ts";
+import { codesOf, findPhrase, namedPlaces, placeName, unknownPlace, type Span } from "../tools/places.ts";
 import type { Results } from "../tools/results.ts";
 import { requestedYears } from "./analysis.ts";
 import { explicitWorkspace, lockWorkspace } from "./workspace-selection.ts";
@@ -37,6 +37,8 @@ const asksFor =
   /^\s*(?:(?:and|so|ok|okay|now|then|also|please)[\s,]+)*(?:(?:for|in)\s+)?(?:which|what|list(?:\s+(?:all|me))?(?:\s+the)?|show(?:\s+me)?(?:\s+the)?)\s+(?:available\s+)?((?:(?!(?:in|for|of|and|then|does|do|is|are)\b)[\p{L}|]+\s+){0,3}?)(models?|scenarios?|variables?|indicators?|regions?|countr(?:y|ies)|years?|stud(?:y|ies)|workspaces?)\b/iu;
 const availability =
   /\b(available|availability|exists?|are there|(?:have|has|with|reports?|provides?|covers?|includes?)\b.*\b(?:data|values|results|observations|this|that|it)|(?:report|provide|cover)s?)\b/i;
+/** "Which models have primary energy for India?": the same question, if every name in it is matched. */
+const bareHave = /\b(?:models?|scenarios?|regions?|countr(?:y|ies)|stud(?:y|ies)) (?:have|has|with)\b.+\b(?:for|in|from)\b/i;
 /** A question about the numbers themselves, or advice, is not an availability question. */
 const notAvailability =
   /\b(highest|lowest|most|least|largest|smallest|best|worst|above|below|under|over|exceeds?|more|less|fewer|than|compare|compared|versus|vs|increase|decrease|grow|growth|decline|reach|reaches|peak|negative|why|how|should|recommend|relevant|about|on this (?:site|platform)|site|platform|website|iam ?paris)\b/i;
@@ -57,10 +59,10 @@ export function availabilityTarget(text: string): Target | undefined {
   if (text.length > 500 || /[\r\n]/.test(text)) return undefined;
   if (anyData.test(text) && !notAvailability.test(text.replace(/\babout\b/i, ""))) return "variable";
   const match = asksFor.exec(text);
-  if (!match || !availability.test(text) || notAvailability.test(text)) return undefined;
-  // "Which studies cover steel?" is a study recommendation; only "which studies have this?" is ours.
+  if (!match || !(availability.test(text) || bareHave.test(text)) || notAvailability.test(text)) return undefined;
   const target = nouns[match[2].toLowerCase().replace(/s$/, "")];
-  return target === "workspace_code" && !refers.test(text) ? undefined : target;
+  // "Which studies cover steel?" is a study recommendation; "which studies have CO2 data for Spain?" is ours.
+  return target === "workspace_code" && !refers.test(text) && !/\b(?:have|has|with|contain|contains|publish|publishes|report|reports)\b/i.test(text) ? undefined : target;
 }
 
 type Scope = { filters: Filters; years: string[] };
@@ -100,6 +102,24 @@ function namedValue(text: string, values: string[], names: (value: string) => st
 
 const blank = (text: string, span: Span) =>
   text.slice(0, span.start) + " ".repeat(span.end - span.start) + text.slice(span.end);
+
+/** The variable and place a "which studies have…" question names, whatever each study calls the place. */
+async function studyScope(text: string, api: Results): Promise<Filters | string | undefined> {
+  // Every code any study uses: Spain is ESP in one and ES in another.
+  const regions = [...new Set([...(await api.distinct("region", {})), ...knownRegions.map((r) => r.id), "EU", "World"])];
+  const places = namedPlaces(text, regions);
+  if (places.length > 1) return `You named ${places.map((p) => p.text).join(" and ")}. Ask about one region at a time, so the list is exact.`;
+  const unknown = places.length ? undefined : unknownPlace(text);
+  if (unknown) return `IAMPARIS has no region called “${unknown}”.`;
+  const rest = places.length ? blank(text, places[0]) : text;
+  const region = places.length ? codesOf(places[0], regions) : undefined;
+  for (const code of ["world-headed", "eu-headed"]) {
+    const { filters, leftover, problem } = await resolveIn(code, rest, "year", {}, api);
+    if (problem || leftover.length || filters.modelName || filters.scenario || !(filters.variable || region)) continue;
+    return { ...(filters.variable ? { variable: filters.variable } : {}), ...(region ? { region } : {}) };
+  }
+  return undefined;
+}
 
 type Resolved = { filters: Filters; leftover: string[]; problem?: string; variables: string[] };
 /** Match every name in the question against what one study publishes. */
@@ -195,7 +215,7 @@ async function live(target: Target, { filters, years }: Scope, api: Results, obs
 
 function shown(target: Target, value: string) {
   const name =
-    target === "region" ? regionName(value)
+    target === "region" ? placeName(value)
     : target === "scenario" ? scenarioLabel(value)
     : target === "workspace_code" ? workspaces.find((w) => w.code === value)?.title
     : undefined;
@@ -206,9 +226,21 @@ const yearText = (years: string[]) =>
   : years[0] === "1900" ? `up to ${years.at(-1)}`
   : years.at(-1) === "2199" ? `from ${years[0]}`
   : `in ${years[0]}–${years.at(-1)}`;
+/** "Spain (ES, ESP)": one name with the codes it is published under. */
+function places(ids: string[]) {
+  const names = new Map<string, string[]>();
+  // Codes with a readable name lead, so it is "Netherlands", not "THE_NETHERLANDS".
+  for (const id of [...ids].sort((a, b) => Number(!placeName(a)) - Number(!placeName(b)))) {
+    const plain = (n: string) => n.toLowerCase().replace(/_/g, " ").replace(/^the /, "");
+    const name = [...names.keys()].find((n) => plain(n) === plain(placeName(id) ?? id)) ?? placeName(id) ?? id;
+    names.set(name, [...(names.get(name) ?? []), id]);
+  }
+  return [...names].map(([name, codes]) => (codes.length === 1 && codes[0] === name ? name : `${name} (${codes.join(", ")})`)).join(", ");
+}
 function describe({ filters, years }: Scope) {
   const part = (d: Dimension, before: string) =>
-    filters[d]?.length ? `${before}${filters[d]!.map((v) => (d === "workspace_code" ? `“${workspaces.find((w) => w.code === v)?.title ?? v}”` : shown(d, v))).join(", ")}` : "";
+    d === "region" && filters.region?.length ? `${before}${places(filters.region)}`
+    : filters[d]?.length ? `${before}${filters[d]!.map((v) => (d === "workspace_code" ? `“${workspaces.find((w) => w.code === v)?.title ?? v}”` : shown(d, v))).join(", ")}` : "";
   return [
     part("variable", "for "), part("region", "in "), part("modelName", "from model "), part("scenario", "under scenario "),
     years.length ? `with data ${yearText(years)}` : "", part("workspace_code", "in the study "),
@@ -277,7 +309,17 @@ export async function naturalDiscoveryTurn(
   const general = mentions(names, "eu") ? ["eu-headed", "world-headed"] : ["world-headed", "eu-headed"];
   let chosen: Resolved | undefined;
   let partial: Resolved | undefined;
-  if (target === "workspace_code") chosen = { filters: { ...base.filters }, leftover: [], variables: [] };
+  if (target === "workspace_code") {
+    const named = bare ? undefined : await studyScope(names, api);
+    if (typeof named === "string" && !referential) return unresolved(named, "The place cannot be used exactly.");
+    // Anything else it names (a topic, a model) is left to the study finder.
+    if (!bare && (!named || referential)) {
+      if (!referential) return undefined;
+      return unresolved("Ask which studies have this data without changing it in the same question.", "Compound study question.");
+    }
+    chosen = { filters: { ...(typeof named === "object" ? named : base.filters) }, leftover: [], variables: [] };
+    delete chosen.filters.workspace_code;
+  }
   else {
     const attempt = async (codes: string[]) => {
       const resolved = await Promise.all(codes.map((code) => resolveIn(code, names, target, base.filters, api)));
@@ -296,10 +338,8 @@ export async function naturalDiscoveryTurn(
         (await attempt(workspaces.filter((w) => !w.added && !general.includes(w.code)).map((w) => w.code)));
     chosen ??= partial!;
   }
-  if (target === "workspace_code") {
-    delete chosen.filters.workspace_code;
-    if (!bare) return unresolved("Ask which studies have this data without changing it in the same question.", "Compound study question.");
-  }
+  // Without the word "data" it may be another kind of question ("which countries have carbon taxes in…").
+  if (!availability.test(question) && (chosen.problem || chosen.leftover.length)) return undefined;
   if (target !== "variable" && (chosen.filters.variable?.length ?? 0) > 1)
     return unresolved(`Two or more variables are shown, and their ${labels[target][1]} can differ. Name one, for example “which ${labels[target][1]} are available for ${chosen.filters.variable![0]} in India?”`, "Several variables in scope.");
   if (chosen.problem) return unresolved(chosen.problem, "A named value could not be used exactly.");
@@ -323,7 +363,8 @@ export async function naturalDiscoveryTurn(
   const limits = timeSelection(scope.years);
   let request: DiscoveryRequest | undefined;
   try {
-    if (limits) request = parseRequest({ schema_version: "1.0", request_id: randomUUID(), target, filters, years: limits });
+    // The cache can lack newer studies, so a list of studies always comes from the live API.
+    if (limits && target !== "workspace_code") request = parseRequest({ schema_version: "1.0", request_id: randomUUID(), target, filters, years: limits });
   } catch { /* Contract v1 needs study, variable and region: the live API answers other scopes. */ }
   const outcome = request ? await discover(request) : undefined;
   if (outcome?.kind === "refused") {
@@ -363,6 +404,8 @@ export async function naturalDiscoveryTurn(
     conversation.brief = undefined;
     conversation.finder = undefined;
   }
+  // Codes outside the catalogue ("-") are not studies anyone can open.
+  if (target === "workspace_code") found = found.filter((o) => workspaces.some((w) => w.code === o.value));
   const matching = topic.length
     ? found.filter((o) => topic.every((w) => mentions(o.value.replace(/\|/g, " "), w.toLowerCase()))) : found;
   if (topic.length && found.length && !matching.length)

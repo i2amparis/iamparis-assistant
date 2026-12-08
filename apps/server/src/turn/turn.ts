@@ -1175,7 +1175,7 @@ export async function handleTurn(
             d,
             offered,
             outside
-              ? `No study has ${both(draft.filters.variable)} data for ${outside.detail ?? outside.id}. `
+              ? `No study searched by default has ${both(draft.filters.variable)} data for ${outside.detail ?? outside.id}. `
               : `IAMPARIS has no region called “${unknown}”. `,
           );
         }
@@ -1464,7 +1464,7 @@ export async function handleTurn(
       return askFor(
         "variable",
         values(variables, "variable"),
-        `No study has ${wanted} data for ${place}, but these ${family} variables do. `,
+        `No study searched by default has ${wanted} data for ${place}, but these ${family} variables do. `,
       );
     }
     return undefined;
