@@ -45,6 +45,19 @@ export function operationOf(text: string): Operation | undefined {
   return undefined;
 }
 
+const uncomputed: [RegExp, string][] = [
+  [/\b(average|mean|median)\b/i, "an average or median"],
+  [/\b(cumulative(ly)?|accumulated|(?:sum|total) (?:over|from|between))\b/i, "a cumulative total"],
+  [/\b(shares?|percent(age)?s?|proportion|fraction|ratio)\b|%/i, "a share"],
+  [/\bper (capita|person|head)\b/i, "a per-capita value"],
+];
+/** Says so when the question asks for a figure that is not worked out, so the rows are not taken for it. */
+export function notComputed(question: string, variables: string[]): string | undefined {
+  if (operationOf(question)?.kind === "change") return undefined;
+  const asked = uncomputed.filter(([pattern]) => pattern.test(question) && !variables.every((v) => pattern.test(v))).map(([, name]) => name);
+  return asked.length ? `I do not calculate ${asked.join(" or ")}. These are the published values of each series, not that figure.` : undefined;
+}
+
 /** "How much does it drop by 2050?" needs the years before 2050 too. */
 export const needsRange = (text: string) => ["change", "extreme"].includes(operationOf(text)?.kind ?? "");
 

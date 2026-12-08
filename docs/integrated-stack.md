@@ -14,6 +14,8 @@ An empty Python answer is checked against the live API in the same scope, becaus
 
 Up to six variables can be shown together ("solar and wind electricity in India", "add wind", "remove solar"). Their values are never converted, and variables with different units are listed but not ranked. "And wind?" replaces a single variable; "add wind" keeps it. GraphMaker actions are offered for one variable only.
 
+A place named in the request is never replaced by another region: without data the assistant asks. Every scenario named is shown, or the reply says which one has no data. Averages, cumulative totals, shares and per-capita values are not calculated, and the reply says so.
+
 ## Requirements
 
 - Node.js 24+, pnpm 11

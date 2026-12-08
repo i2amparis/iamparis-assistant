@@ -27,8 +27,11 @@ export function findPhrase(text: string, phrase: string, exactCase = false): Spa
 function phrases(id: string): { phrase: string; exactCase: boolean; alternative?: boolean }[] {
   const code = /^[A-Z0-9]{2,5}$/.test(id) && !lowercaseCodes.has(id);
   const name = regionName(id);
+  const part = /^(.+)_((?:East|West|North|South)ern)$/.exec(id);
   return [
     { phrase: id, exactCase: code },
+    // Africa_Eastern is typed as "Eastern Africa" or "East Africa".
+    ...(part ? [part[2], part[2].replace(/ern$/, "")] : []).map((side) => ({ phrase: `${side} ${part![1]}`, exactCase: false })),
     ...(name ? (spellings[name] ?? [name]) : []).map((phrase) => ({ phrase, exactCase: false })),
     ...(name === "United States America" || id === "USA" ? ["US", "U.S."] : []).map((phrase) => ({ phrase, exactCase: true })),
     ...(id === "EU" ? ["European Union"] : []).map((phrase) => ({ phrase, exactCase: false })),
@@ -37,16 +40,32 @@ function phrases(id: string): { phrase: string; exactCase: boolean; alternative?
   ];
 }
 
+const isoNames = new Intl.DisplayNames(["en"], { type: "region" });
+const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+/** Countries of the world, so one without published data is recognised as a place. */
+const countries = letters.flatMap((a) =>
+  letters.flatMap((b) => {
+    const name = isoNames.of(a + b);
+    return name && name !== a + b && name !== "Unknown Region" && name.length >= 4 ? [name] : [];
+  }),
+);
+const areas =
+  /\b(scandinavia|siberia|latin america|north america|south america|central america|caribbean|oceania|balkans|sahel|antarctica|arctic|sub-?\s?sahara[n]? africa|southeast asia|central asia|(?:western|eastern|northern|southern|central|north|east|west|middle) (?:europe|africa)|(?:western|eastern|northern|southern|east|west|north|south) asia)\b/i;
+/** Names that contain another place: "South America" is not America, "South Africa" not Africa. */
+const longer = new RegExp(`(?<![\\p{L}\\p{N}])(?:${countries.filter((c) => /\s/.test(c)).map(escape).join("|")})(?![\\p{L}\\p{N}])|${areas.source}`, "giu");
+
 export type Place = Span & { text: string; ids: string[] };
 /**
  * The places a text names, longest name first ("South Africa" is not also "Africa"). `ids` are the
  * offered codes for that place: the same country can be published as both CHN and China.
  */
 export function namedPlaces(text: string, regions: string[]): Place[] {
+  const around = [...text.matchAll(longer)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
+  const within = (hit: Span) => around.some((a) => a.start <= hit.start && hit.end <= a.end && a.end - a.start > hit.end - hit.start);
   const found = regions.flatMap((id) =>
     phrases(id).flatMap(({ phrase, exactCase, alternative }) => {
       const span = findPhrase(text, phrase, exactCase);
-      return span ? [{ ...span, id, alternative: Boolean(alternative) }] : [];
+      return span && !within(span) ? [{ ...span, id, alternative: Boolean(alternative) }] : [];
     }),
   );
   found.sort((a, b) => b.end - b.start - (a.end - a.start) || Number(a.alternative) - Number(b.alternative));
@@ -60,18 +79,6 @@ export function namedPlaces(text: string, regions: string[]): Place[] {
   }
   return places.map(({ alternative: _, ...place }) => place);
 }
-
-const isoNames = new Intl.DisplayNames(["en"], { type: "region" });
-const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-/** Countries of the world, so one without published data is recognised as a place. */
-const countries = letters.flatMap((a) =>
-  letters.flatMap((b) => {
-    const name = isoNames.of(a + b);
-    return name && name !== a + b && name !== "Unknown Region" && name.length >= 4 ? [name] : [];
-  }),
-);
-const areas =
-  /\b(scandinavia|siberia|latin america|north america|south america|central america|caribbean|oceania|balkans|sahel|antarctica|arctic|sub-saharan africa|southeast asia|central asia)\b/i;
 
 /** Words of variables, scenarios, definitions and study titles: "in transport", "for NDC". */
 const vocabulary = new Set(
@@ -103,6 +110,8 @@ const isOrdinary = (word: string) => {
 export function unknownPlace(text: string, except: string[] = []): string | undefined {
   const known = namedPlaces(text, [...knownRegions.map((r) => r.id), "EU", "World"]);
   if (known.length) {
+    const area = areas.exec(text);
+    if (area && !known.some((p) => p.start < area.index + area[0].length && area.index < p.end)) return area[0];
     // Beside a known place, only what is joined to it: "India vs Atlantis", "Fiji and India".
     let marked = text;
     for (const p of known) marked = marked.slice(0, p.start) + "#".repeat(p.end - p.start) + marked.slice(p.end);
@@ -126,3 +135,17 @@ export function unknownPlace(text: string, except: string[] = []): string | unde
   }
   return undefined;
 }
+
+const european = ["EU", "EU27", "EU28", "Europe"];
+/** "The EU" is published as EU, EU27 or EU28, and "Europe" is read as the EU first. */
+const alsoPublishedAs = (place: Place) =>
+  place.ids.some((id) => id === "EU" || id === "EUR" || id === "Europe") ? european : [];
+/** Whether a published region is the named place, under any of its codes (GBR and UK; EU and EU27). */
+export function isPlace(region: string, place: Place): boolean {
+  const name = (id: string) => (regionName(id) ?? id).toLowerCase();
+  return alsoPublishedAs(place).includes(region) || place.ids.some((id) => id === region || name(id) === name(region));
+}
+/** The published regions that are the place, the usual code first. */
+export const codesOf = (place: Place, regions: string[]) => [
+  ...new Set([...alsoPublishedAs(place), ...place.ids, ...regions.filter((id) => isPlace(id, place))]),
+].filter((id) => regions.includes(id));

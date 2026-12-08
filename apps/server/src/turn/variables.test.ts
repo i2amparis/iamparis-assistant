@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Conversation, Dimension, Filters, ResultRow } from "../shared/types.ts";
 import type { Results } from "../tools/results.ts";
+import { namedPlaces } from "../tools/places.ts";
+import { notComputed } from "./insights.ts";
 import { handleTurn } from "./turn.ts";
 import { severalVariables, unmatchedAddition, variableEdit } from "./variables.ts";
 
@@ -96,5 +98,51 @@ describe("a conversation with several variables", () => {
       expect(reply.text).toContain("Your query is unchanged");
       expect(filters?.variable).toEqual([solar]);
     }
+  });
+});
+
+describe("the named place, scenarios and figure are kept", () => {
+  const ask = async (extra: Partial<ResultRow>[], ...turns: string[]) => {
+    const added = extra.map((r) => ({ ...rows[0], ...r }));
+    rows.push(...added);
+    const result = await chat(...turns);
+    rows.splice(-added.length, added.length);
+    return result;
+  };
+  it("reads the US and never shows another region for it", async () => {
+    const world = { region: "World" };
+    expect((await ask([world, { region: "USA" }], "Solar electricity generation in the US")).filters?.region).toEqual(["USA"]);
+    expect((await ask([world, { region: "USA" }], start, "now for the US")).filters?.region).toEqual(["USA"]);
+    const only = [{ variable: "Population", region: "CHN" }];
+    const none = await ask([...only, { variable: "Trade", region: "World" }], "Show Trade in China");
+    expect(none.reply.kind).not.toBe("result");
+  });
+  it("shows every scenario named and says which one is missing", async () => {
+    const both = [{ scenario: "PR_CurPol_CP" }, { scenario: "PR_Baseline" }];
+    const text = "Compare NDC and current policies for solar electricity in India";
+    expect((await ask(both, text)).filters?.scenario?.sort()).toEqual(["PR_CurPol_CP", "PR_NDC_CP"]);
+    expect((await ask([], text)).reply.text).toContain("There is no “current policies” scenario");
+  });
+  it("adds several regions to the ones shown", async () => {
+    const more = ["DEU", "FRA"].map((region) => ({ region }));
+    expect((await ask(more, start, "add Germany and France")).filters?.region).toEqual(["IND", "DEU", "FRA"]);
+    expect((await ask(more, start, "compare Germany and France")).filters?.region).toEqual(["DEU", "FRA"]);
+  });
+  it("reads a part of the result as another variable", async () => {
+    const total = { variable: "Secondary Energy|Electricity" };
+    expect((await ask([total], "Show electricity generation in India", "how much of that is solar?")).filters?.variable).toEqual([solar]);
+  });
+  it("says when an average, total or share is not calculated", () => {
+    expect(notComputed("Average carbon price in 2030", ["Price|Carbon"])).toContain("average");
+    expect(notComputed("Cumulative CO2 emissions of China", ["Emissions|CO2"])).toContain("cumulative");
+    expect(notComputed("Renewables share in Germany", ["Secondary Energy"])).toContain("share");
+    expect(notComputed("How much does it drop in percent between 2030 and 2050?", ["Emissions|CO2"])).toBeUndefined();
+    expect(notComputed("CO2 emissions in China", ["Emissions|CO2"])).toBeUndefined();
+  });
+  it("does not read a longer place name as a shorter one", () => {
+    const ids = ["USA", "AFR", "EU", "ZAF"];
+    expect(namedPlaces("energy in South America", ids)).toEqual([]);
+    expect(namedPlaces("energy in Sub-Saharan Africa", ids)).toEqual([]);
+    expect(namedPlaces("energy in South Africa", ids)[0].ids).toEqual(["ZAF"]);
   });
 });

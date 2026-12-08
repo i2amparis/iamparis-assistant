@@ -51,11 +51,12 @@ import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears as typedYears, yearsUntil } from "./analysis.ts";
 import { modelAvailabilityTurn } from "./model-availability.ts";
 import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./natural-discovery.ts";
-import { asksRankOnly, insight, needsRange, operationOf } from "./insights.ts";
+import { inFamily, namedScenarios, scenarioFor } from "./scenarios.ts";
+import { asksRankOnly, insight, needsRange, notComputed, operationOf } from "./insights.ts";
 import { elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
 import { exampleOf, unmatchedAddition, severalVariables, switchedVariable, variableEdit, wordsOf } from "./variables.ts";
 import { knowledgeTurn, namedModels } from "./knowledge.ts";
-import { findPhrase, namedPlaces, unknownPlace } from "../tools/places.ts";
+import { codesOf, findPhrase, isPlace, namedPlaces, type Place, unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
 import { calculateScientific, calculationMessage } from "./scientific-calculation.ts";
@@ -604,7 +605,7 @@ export async function handleTurn(
       }
     const places = namedPlaces(rest, [...new Set([...regions, ...knownRegions.map((r) => r.id), "EU", "World"])]).sort((a, b) => a.start - b.start);
     const joined = joins.test(request);
-    return { models: joined && found.length > 1 ? found : [], places: joined && places.length > 1 ? places : [] };
+    return { models: joined && found.length > 1 ? found : [], places: joined && places.length > 1 ? places : [], place: places.length === 1 ? places[0] : undefined };
   }
   /** The text without places, models and years, so "India and China" is not read as variables. */
   function withoutNames(request: string, models: string[]) {
@@ -888,8 +889,14 @@ export async function handleTurn(
       ),
     ) as Record<SeriesDimension, string[]>;
     const open = missing.filter((d) => available[d].length > 1);
+    // The one place the request names, latest message first. Another region never stands in for it.
+    const place = missing.includes("region")
+      ? draft.goal.split("\n").reverse().map((line) => namesSeveral(line, available.region, available.modelName ?? []).place).find(Boolean)
+      : undefined;
+    const fits = (region: string) =>
+      !place || isPlace(region, place) || (mentions(region.replace(/_/g, " "), place.text.toLowerCase()) && says(draft.goal, region.replace(/_/g, " ")));
     for (const d of missing)
-      if (available[d].length === 1) {
+      if (available[d].length === 1 && (d !== "region" || fits(available[d][0]))) {
         draft.filters[d] = available[d];
         note(
           dimensionLabels[d],
@@ -940,16 +947,26 @@ export async function handleTurn(
           draft.notice = [draft.notice, `“${name}” does not match one variable here, so it is not shown. Use a full name, such as “add ${exampleOf(name, available.variable)}”.`].filter(Boolean).join(" ");
       }
     }
+    if (place && open.includes("region")) {
+      if (draft.filters.region && !fits(draft.filters.region[0])) delete draft.filters.region;
+      const codes = codesOf(place, available.region);
+      if (!draft.filters.region && codes.length) draft.filters.region = [codes[0]];
+    }
     const several = namesSeveral(first, available.region ?? [], available.modelName ?? []);
     if (several.models.length && open.includes("modelName")) {
       draft.filters.modelName = several.models;
       note("model", `The message names ${several.models.length} models.`, "All of them are used.", several.models[0]);
     }
     const words = await modelWords(available.modelName);
-    const stranger = open.includes("region") && draft.filters.region ? unknownPlace(draft.goal.split("\n")[0], words) : undefined;
+    // "Central Asia" is an area without a code of its own, but some studies publish it by name.
+    const strangeTo = (regions: string[]) => {
+      const name = unknownPlace(first, words);
+      return name && !namedPlaces(name, regions).length ? name : undefined;
+    };
+    const stranger = open.includes("region") && draft.filters.region ? strangeTo(available.region) : undefined;
     if (stranger) {
       delete draft.filters.region;
-      return askFor("region", values(available.region, "region"), `IAMPARIS has no region called “${stranger}”, so the comparison cannot be shown. `);
+      return askFor("region", values(available.region, "region"), `IAMPARIS has no region called “${stranger}”${several.places.length || place ? ", so the comparison cannot be shown" : ""}. `);
     }
     if (open.includes("region") && draft.filters.variable) {
       const within: Filters = { workspace_code: draft.filters.workspace_code, variable: draft.filters.variable };
@@ -980,14 +997,29 @@ export async function handleTurn(
         note("region", `The message names ${codes.length} regions.`, "All of them are used.", codes[0]);
       } else if (draft.filters.region?.length === 1 && !draft.lockedWorkspace) {
         const picked = draft.filters.region[0];
-        const place = (r: string) => (regionName(r) ?? r).toLowerCase();
-        const best = await bestCode(
-          [picked, ...here.filter((r) => r !== picked && place(r) === place(picked))], within);
-        if (best !== picked) {
+        const name = (r: string) => (regionName(r) ?? r).toLowerCase();
+        const twins = here.filter((r) => r !== picked && (name(r) === name(picked) || place?.ids.includes(r)));
+        const best = await bestCode([picked, ...twins], within);
+        if (best !== picked && !here.includes(picked)) draft.filters.region = [best];
+        else if (best !== picked) {
           draft.filters.region = [best];
           draft.notice = [draft.notice, `${regionName(best) ?? best} is published as both ${picked} and ${best}; this uses ${best}, which more models report.`].filter(Boolean).join(" ");
         }
       }
+    }
+    // "Compare NDC and current policies": every scenario named, not only the first.
+    const families = namedScenarios(first);
+    if (families.length > 1 && missing.includes("scenario")) {
+      delete draft.filters.scenario;
+      if (draft.filters.variable && draft.filters.region) {
+        const here = await api.distinct("scenario", others("scenario"));
+        const found = [...new Set(families.flatMap((f) => scenarioFor(f, here, draft.filters.workspace_code?.[0]) ?? []))];
+        if (found.length) {
+          draft.filters.scenario = found;
+          note("scenario", `The message names ${families.length} scenarios.`, "All that have data are used.", found[0]);
+        }
+      }
+      if (picks.scenario) picks.scenario = { unspecified: true };
     }
     const beforePrune = structuredClone(draft.filters);
     await prune();
@@ -1024,7 +1056,7 @@ export async function handleTurn(
           `No ${dimensionLabels[d]} has data with these selections. Change one of them.`,
           refineOptions.filter((o) => o.id !== "compare"),
         );
-      if (options.length === 1) {
+      if (options.length === 1 && (d !== "region" || fits(options[0]))) {
         draft.filters[d] = options;
         note(
           dimensionLabels[d],
@@ -1037,10 +1069,14 @@ export async function handleTurn(
       // Among values with data, a curated phrase or exact wording may now be unambiguous:
       // "China" is CHN once the name-only "China" region, without this variable, is gone.
       const offered = values(options, d);
-      const named =
-        curatedPick(d, offered, draft.goal, draft.filters.workspace_code?.[0]) ??
-        matchOption(offered, draft.goal);
-      if (named) {
+      const codes = d === "region" && place ? codesOf(place, options) : [];
+      // "Sub-Saharan Africa" is not Africa.
+      const stray = d === "region" && !place ? strangeTo(options) : undefined;
+      const covers = (id: string) => !stray || says(id.replace(/_/g, " "), stray);
+      const named = codes.length
+        ? offered.find((o) => o.id === codes[0])
+        : (curatedPick(d, offered, draft.goal, draft.filters.workspace_code?.[0]) ?? matchOption(offered, draft.goal));
+      if (named && (d !== "region" || (fits(named.id) && covers(named.id)))) {
         draft.filters[d] = [named.id];
         note(
           dimensionLabels[d],
@@ -1052,10 +1088,12 @@ export async function handleTurn(
       }
       // A region named outright but without data here ("Africa", "Greece" for solar capacity)
       // moves to a study that has it, as a follow-up would; failing that it is said and assumed.
-      const known = d === "region" ? matchOption(knownRegions, draft.goal) : undefined;
+      const known = d !== "region" ? undefined
+        : place ? { id: place.ids[0], label: place.ids[0], detail: regionName(place.ids[0]) ?? place.text }
+        : stray ? undefined : matchOption(knownRegions, draft.goal);
       const outside = known && !options.includes(known.id) ? known : undefined;
       if (outside) {
-        const moved = await moveToStudyWith(outside.id, draft.years);
+        const moved = await moveToStudyWith(outside.id, draft.years, place);
         if (moved) return moved;
         if (draft.lockedWorkspace)
           return ask(
@@ -1083,8 +1121,8 @@ export async function handleTurn(
       if (d === "region") {
         const fallback = defaultRegions.find((r) => options.includes(r));
         // A region was named but matches several ("Africa_Eastern", …): ask rather than guess.
-        if (!fallback || offered.some((o) => mentionsOption(o, draft.goal)))
-          return askFor(d, offered);
+        if (!outside && (!fallback || offered.some((o) => mentionsOption(o, draft.goal))))
+          return askFor(d, offered, stray ? `IAMPARIS has no “${stray}” region for this data. ` : "");
         // A place that was named is never replaced by another one's numbers.
         const unknown = outside ? undefined : unknownPlace(draft.goal, await modelWords(available.modelName));
         if (outside || unknown) {
@@ -1097,12 +1135,12 @@ export async function handleTurn(
               : `IAMPARIS has no region called “${unknown}”. `,
           );
         }
-        draft.filters.region = [fallback];
+        draft.filters.region = [fallback!];
         note(
           "region",
           "No region named.",
           `Assumed the first of ${defaultRegions.join(", ")} with data.`,
-          fallback,
+          fallback!,
         );
       } else if (
         d === "scenario" &&
@@ -1138,6 +1176,12 @@ export async function handleTurn(
       const absent = await missingModels(draft.goal.split("\n")[0], draft.filters.modelName ?? []);
       if (absent.length)
         draft.notice = [draft.notice, `${absent.join(" and ")} has no data for this selection and is left out.`].filter(Boolean).join(" ");
+    }
+    // A scenario named in the request but not shown is said, never silently replaced.
+    if (missing.includes("scenario")) {
+      const lost = families.filter((f) => !draft.filters.scenario?.some((s) => inFamily(s, f)));
+      if (lost.length && !draft.notice?.match(/has no .* data for/))
+        draft.notice = [draft.notice, `There is no ${lost.map((f) => `“${f}”`).join(" or ")} scenario for this data, so it shows ${scenarios(draft.filters.scenario)}.`].filter(Boolean).join(" ");
     }
     const series = (draft.filters.modelName?.length ?? 1) * (draft.filters.scenario?.length ?? 1);
     if (series > maxSeries && draft.assumed?.includes("modelName")) {
@@ -1234,10 +1278,12 @@ export async function handleTurn(
       conversation.previous = conversation.kept;
     conversation.kept = structuredClone(draft);
     conversation.subject = undefined;
-    const answer = insight(text || draft.goal.split("\n")[0], plan, draft.years);
+    const question = text || draft.goal.split("\n")[0];
+    const answer = insight(question, plan, draft.years);
     const reply = ask(
       "review",
       [
+        notComputed(question, f.variable ?? []),
         answer?.text,
         `${both(f.variable)} in ${list(f.region, "region")}, ${span}: ${plan.rows.length} series from ${list(f.modelName, "model")} and ${scenarios(f.scenario)}.`,
         notice,
@@ -1292,19 +1338,18 @@ export async function handleTurn(
    * "headed" studies, and say so. Models and scenarios are resolved again in the new study. The
    * same region under another code ("India" and IND) in the current study is used first, silently.
    */
-  async function moveToStudyWith(region: string, years: string[]): Promise<Reply | undefined> {
+  async function moveToStudyWith(region: string, years: string[], place?: Place): Promise<Reply | undefined> {
     const draft = conversation.draft!;
     const current = draft.filters.workspace_code![0];
     const order = studiesToTry(current);
     const name = (r: string) => (regionName(r) ?? r).toLowerCase();
     const found = await Promise.all(
-      order.map(async (code) =>
-        (
-          await api
-            .distinct("region", { workspace_code: [code], variable: draft.filters.variable })
-            .catch((): string[] => [])
-        ).find((r) => r === region || name(r) === name(region)),
-      ),
+      order.map(async (code) => {
+        const regions = await api
+          .distinct("region", { workspace_code: [code], variable: draft.filters.variable })
+          .catch((): string[] => []);
+        return place ? codesOf(place, regions)[0] : regions.find((r) => r === region || name(r) === name(region));
+      }),
     );
     const index = found.findIndex(Boolean);
     if (index < 0) return undefined;
@@ -1565,6 +1610,8 @@ export async function handleTurn(
     if (
       operationOf(request) &&
       (asksRankOnly(request) || /\b(it|this|that|they|these|those)\b/i.test(request)) &&
+      // "How much of that is electricity?" asks for a part of it: another variable.
+      !/\bof (?:it|this|that|these|those)\s+(?:is|are|was|will|comes?|goes)\b/i.test(request) &&
       draft.filters.variable && draft.filters.region && draft.filters.modelName && draft.filters.scenario &&
       !matchOption(knownRegions, request)
     ) {
@@ -1632,6 +1679,17 @@ export async function handleTurn(
       const eu = defaultRegions.find((r) => r !== "World" && available.region.includes(r));
       if (eu) picks.region = { choice: eu, unspecified: false };
     }
+    const several = namesSeveral(request, available.region, available.modelName);
+    // "Now for the US": the place decides its code.
+    if (several.place && !(picks.region.choice && isPlace(picks.region.choice, several.place))) {
+      const codes = codesOf(several.place, available.region);
+      if (codes.length) picks.region = { choice: codes[0], unspecified: false };
+    }
+    // "NDC and current policies": both, not only the first.
+    const families = namedScenarios(request);
+    const policies = families.length > 1
+      ? [...new Set(families.flatMap((f) => scenarioFor(f, available.scenario, draft.filters.workspace_code?.[0]) ?? []))] : [];
+    if (policies.length > 1) picks.scenario = { choice: policies[0], unspecified: false };
     const value = (d: SeriesDimension) =>
       d === "variable" && !picks[d].curated
         ? plainest(picks[d].choice!, available.variable, request)
@@ -1640,8 +1698,7 @@ export async function handleTurn(
     const changes = seriesDimensions.filter(
       (d) => picks[d].choice && draft.filters[d]?.join() !== picks[d].choice,
     );
-    const extend = /\b(add|also|compare|versus|vs|plus|as well)\b/i.test(request);
-    const several = namesSeveral(request, available.region, available.modelName);
+    const extend = /\b(add|also|include|compare|versus|vs|plus|as well)\b/i.test(request);
     // "Add China" publishes as China and CHN: take the code that has this data.
     if (changes.includes("region") && !several.places.length && !draft.lockedWorkspace) {
       const within: Filters = { ...study, variable: changes.includes("variable") ? [value("variable")] : draft.filters.variable };
@@ -1656,12 +1713,13 @@ export async function handleTurn(
     // A region this study lacks ("same for Germany" in the EU study) may exist in another one,
     // for the variable this message asks for ("how much energy does transport use in Germany?").
     if (picks.request.choice !== "new" && !changes.includes("region")) {
-      const outside = matchOption(knownRegions, request);
+      const outside = !several.place ? matchOption(knownRegions, request)
+        : codesOf(several.place, available.region).length ? undefined : { id: several.place.ids[0] };
       if (outside && !available.region.includes(outside.id)) {
         if (extend && !changes.includes("variable") && !several.places.length && draft.filters.region) return cannotAdd(outside.id);
         const beforeMove = structuredClone(draft);
         if (changes.includes("variable")) draft.filters.variable = [value("variable")];
-        const moved = await moveToStudyWith(outside.id, years);
+        const moved = await moveToStudyWith(outside.id, years, several.place);
         if (moved) return moved;
         if (draft.lockedWorkspace) {
           conversation.draft = beforeMove;
@@ -1679,7 +1737,7 @@ export async function handleTurn(
     if (!comparison && ((picks.request.choice === "new" && !elliptical(request)) || (!changes.length && !years.length))) return undefined;
     if (comparison) changes.splice(0, changes.length, ...changes.filter((d) => d !== "variable" || switched));
     // "Also show wind in China" adds both; a new topic with "compare" ("compare GDP in…") does not.
-    const adds = /\b(add|also|plus|as well)\b/i.test(request);
+    const adds = /\b(add|also|include|plus|as well)\b/i.test(request);
     for (const d of changes) {
       draft.filters[d] =
         (d === "variable" ? adds : extend)
@@ -1687,8 +1745,11 @@ export async function handleTurn(
           : [value(d)];
       draft.assumed = draft.assumed?.filter((a) => a !== d);
     }
-    // "Compare India and Japan": exactly those, whatever was shown before.
-    if (several.models.length) draft.filters.modelName = several.models;
+    if (policies.length > 1) draft.filters.scenario = policies;
+    // "Compare India and Japan": exactly those, whatever was shown before. "Add Spain and
+    // Portugal" and "compare it with Spain and Portugal" keep what is shown.
+    const joinsShown = adds || /\bcompare (?:(?:it|this|that|them) )?(?:with|to|against)\b/i.test(request);
+    if (several.models.length) draft.filters.modelName = [...new Set([...(joinsShown ? (before.filters.modelName ?? []) : []), ...several.models])];
     if (several.places.length) {
       const within: Filters = { ...study, variable: draft.filters.variable };
       const here = await api.distinct("region", within);
@@ -1698,7 +1759,7 @@ export async function handleTurn(
         conversation.draft = before;
         return ask("review", `This study has no ${both(draft.filters.variable)} data for ${lost.map((p) => p.text).join(" or ")}, so your query is unchanged.`, refineOptions);
       }
-      draft.filters.region = [...new Set(codes)];
+      draft.filters.region = [...new Set([...(joinsShown ? (before.filters.region ?? []) : []), ...codes])];
     }
     if (years.length) draft.years = years;
     draft.goal += `\nUser: ${request}`;
