@@ -5,6 +5,7 @@ import { cors } from "hono/cors";
 import { z } from "zod";
 import { config } from "./config.ts";
 import type { openStore } from "./db/store.ts";
+import { discoveryStatus } from "./integrations/discovery-v1/request.ts";
 import type { Choose } from "./jev/client.ts";
 import { classifierStatus } from "./jev/provider.ts";
 import type { Conversation } from "./shared/types.ts";
@@ -96,6 +97,7 @@ export function createApp(
     c.json({
       ...(await classifierStatus()),
       results: "live",
+      discovery: await discoveryStatus(),
       mode: "local",
     }),
   );

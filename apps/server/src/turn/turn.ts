@@ -50,6 +50,8 @@ import { facetNames, namedFacets } from "../tools/studies.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears } from "./analysis.ts";
 import { modelAvailabilityTurn } from "./model-availability.ts";
+import { naturalDiscoveryTurn } from "./natural-discovery.ts";
+import { unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
 import { calculateScientific, calculationMessage } from "./scientific-calculation.ts";
@@ -977,12 +979,22 @@ export async function handleTurn(
         // A region was named but matches several ("Africa_Eastern", …): ask rather than guess.
         if (!fallback || offered.some((o) => mentionsOption(o, draft.goal)))
           return askFor(d, offered);
-        if (outside)
-          draft.notice = `No study has ${draft.filters.variable} data for ${outside.detail ?? outside.id}, so this shows ${fallback}.`;
+        // A place that was named is never replaced by another one's numbers.
+        const unknown = outside ? undefined : unknownPlace(draft.goal);
+        if (outside || unknown) {
+          note("region", "The named region has no data.", "Asking rather than showing another region.");
+          return askFor(
+            d,
+            offered,
+            outside
+              ? `No study has ${draft.filters.variable} data for ${outside.detail ?? outside.id}. `
+              : `IAMPARIS has no region called “${unknown}”. `,
+          );
+        }
         draft.filters.region = [fallback];
         note(
           "region",
-          outside ? "The named region has no data in any study." : "No region named.",
+          "No region named.",
           `Assumed the first of ${defaultRegions.join(", ")} with data.`,
           fallback,
         );
@@ -1224,6 +1236,13 @@ export async function handleTurn(
   async function refine(request: string): Promise<Reply | undefined> {
     const draft = conversation.draft;
     if (!draft?.filters.workspace_code?.length) return undefined;
+    const unknown = unknownPlace(request);
+    if (unknown)
+      return ask(
+        "review",
+        `IAMPARIS has no region called “${unknown}”, so your query is unchanged. Try another region.`,
+        refineOptions,
+      );
     const study: Filters = { workspace_code: draft.filters.workspace_code };
     const available = Object.fromEntries(
       await Promise.all(
@@ -1996,6 +2015,8 @@ export async function handleTurn(
       // Exact model-scoped availability precedes general task and pending-option classification.
       const modelAvailability = await modelAvailabilityTurn(conversation, input, api, workspaceOptions);
       if (modelAvailability) return modelAvailability;
+      const available = await naturalDiscoveryTurn(conversation, input, text, api);
+      if (available) return { ...available, trace: [...trace, ...available.trace] };
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
       if (contents) return contents;

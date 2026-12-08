@@ -17,7 +17,7 @@ function sameFilters(a: unknown, b: unknown): boolean {
 function explicitDraft(x: unknown): x is Obj {
   return obj(x) && (!own(x,"assumed") || x.assumed===undefined || sameArray(x.assumed,[]));
 }
-function timeSelection(value: unknown): Years | null {
+export function timeSelection(value: unknown): Years | null {
   if (!Array.isArray(value) || value.length>1100 || !value.every(year) || new Set(value).size!==value.length) return null;
   if (!value.length) return {mode:"all"};
   const values=value.map(Number).sort((a,b)=>a-b);
