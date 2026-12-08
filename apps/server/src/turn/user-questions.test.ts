@@ -72,6 +72,20 @@ describe("user questions keep their whole scope", () => {
     expect(reply.text).toContain("cannot be added");
     expect(reply.filters?.region).toEqual(["IND"]);
   });
+  it("takes a correction as a change to the query shown", async () => {
+    const start = "Show primary energy in India";
+    expect((await chat([start, "no I meant China"], "analysis", "refine")).plan?.filters).toMatchObject({ variable: ["Primary Energy"], region: ["CHN"] });
+    expect((await chat([start, "not India, Japan"], "analysis", "refine")).plan?.filters.region).toEqual(["JPN"]);
+    expect((await chat([start, "no GCAM"], "analysis", "refine")).plan?.filters.modelName).toEqual(["tiam"]);
+  });
+  it("shows data of the model just described, also when an older query exists", async () => {
+    for (const before of [[], ["Show primary energy in Japan"]]) {
+      const turns = [...before, "Tell me about GCAM"];
+      expect((await chat([...turns, "show its primary energy in China"])).plan?.filters).toMatchObject({ modelName: ["gcam"], region: ["CHN"] });
+      expect((await chat([...turns, "who made it?"])).text).toContain("GCAM team");
+    }
+    expect((await chat(["Tell me about REMIND", "show its primary energy in China"])).plan).toBeUndefined();
+  });
   it("uses the region code most models report", async () => {
     expect((await chat(["Which model has the highest primary energy in India in 2030?"])).text).toContain("tiam is highest in 2030: 30 EJ/yr");
   });

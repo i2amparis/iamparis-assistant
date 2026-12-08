@@ -21,6 +21,40 @@ export const elliptical = (text: string) =>
   /^\s*(and|also|only|just|now|same|what about|how about|instead|add|remove|drop|exclude|without|with|under|for|in|but|switch|change|replace|go back|back to|both|all|then|ok(ay)?,? (now|and)|keep|use|try|plus|make it|until|since|from|between|by)\b/i.test(text) ||
   /\b(instead|only|as well|too)\s*[?.!]*$/i.test(text);
 
+/**
+ * "No, I meant France", "sorry, 2040", "not Germany, France": the correction as a plain change,
+ * "what about France" or "France instead of Germany". "No GCAM" and "no thanks" are not corrections.
+ */
+export function corrected(text: string): string | undefined {
+  const t = text.trim().replace(/[.!]+$/, "");
+  const meant = "i (?:meant|mean|wanted|was asking (?:about|for)|said)(?: to (?:say|ask(?: (?:about|for))?|type|write|see))?";
+  const opener = new RegExp(`^(?:(?:(?:no|nope|sorry|oops|wait|actually|my mistake|not that)\\b[\\s,.;:!-]+)*${meant}\\b[\\s,:]*|(?:(?:no|nope|sorry|oops|wait|my mistake|not that)\\s*[,.;:!-]+\\s*|(?:no\\s+)?(?:sorry|oops|wait|actually)\\b[\\s,:]*)+)`, "i").exec(t)?.[0] ?? "";
+  const rest = t.slice(opener.length).replace(/^(?:please |(?:show|give)(?: me)? )+/i, "").trim();
+  const swap = /^not (?:for |in )?([^,]+?)(?:\s*,\s*(?:but )?|\s+but )(?:for |in )?(.+)$/i.exec(rest);
+  if (swap && !/^(?:that|this|it|only|just|sure|really)\b/i.test(swap[1])) return `${swap[2]} instead of ${swap[1]}`;
+  if (!opener || !rest) return undefined;
+  const not = /^(?:for |in )?([^,]+?)\s*,?\s+(?:and )?not (?:for |in )?(.+)$/i.exec(rest);
+  if (not) return `${not[1]} instead of ${not[2]}`;
+  // "No, that's wrong", "sorry, I don't follow": nothing to change the query to.
+  if (/^(?:i|i'm|i’m|that|that's|that’s|this|it|it's|you|we|thanks?|thank|no|nothing|never ?mind|problem|worries|idea|stop)\b/i.test(rest)) return undefined;
+  if (elliptical(rest) || /^(?:what|which|who|how|when|where|why|is|are|does|do|can|could|tell|list|find|open|compare|not|explain|describe|define|undo)\b/i.test(rest)) return rest;
+  return `what about ${rest.replace(/^about /i, "")}`;
+}
+
+/** "Show its CO2 emissions for China" after a model was described, with the model named. */
+export function aboutModel(text: string, model: string): string | undefined {
+  const t = text.trim().replace(/[?.!\s]+$/, "");
+  const quantity = /\b(emissions?|co2|carbon|electricity|power|capacity|gdp|population|energy|solar|wind|coal|oil|gas|nuclear|hydro(?:power|gen)?|biomass|prices?|temperature|warming|demand|consumption)\b/i;
+  if (!quantity.test(t) || /\b(who|type|kind|sort|developed|page|link|documentation|cover|covers|include|includes|represent|represents|models? (?:the )?\w+ as)\b/i.test(t)) return undefined;
+  const said = /^(?:and |so |ok |but )?what (?:does|do|did) (?:it|they|this model|that model) (?:say|show|project|predict|expect|report|give)s?(?: (?:about|for|on))? (.+)$/i.exec(t);
+  if (said) return `show ${said[1]} from ${model}`;
+  if (/\b(?:its|their|(?:this|that|the) model['’]s)\b/i.test(t))
+    return `${t.replace(/\b(?:its|their|(?:this|that|the) model['’]s)\s+/i, "")} from ${model}`;
+  return /\b(?:from|by|with|in|of|does|has) (?:it|this model|that model)\b/i.test(t)
+    ? t.replace(/\b(from|by|with|in|of|does|has) (?:it|this model|that model)\b/i, `$1 ${model}`)
+    : undefined;
+}
+
 const filler =
   /^(and|or|the|a|an|please|models?|scenarios?|regions?|countr(y|ies)|series|results?|data|ones?|from|for|in|under|of|with|by|also|now|then|show|me|keep|use|just|only|both|it|this|that|these|those|chart|table|list|query|can|you|could|i|want|to|see|lines?|out|polic(y|ies)|pledges?)$/i;
 

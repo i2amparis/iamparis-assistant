@@ -91,5 +91,7 @@ Pushing to `main` of this repository deploys to the EOSC VM automatically.
 
 ## Follow-ups and descriptions
 
+A correction ("no, I meant France", "sorry, 2040", "not Germany, France") changes that part of the query and keeps the rest; "no GCAM" still removes GCAM. After a model is described, "show its CO2 emissions for China" shows that model's data only. When the data is published under another name, the reply says it may be another version.
+
 - The last query that gave a result is kept (`conversation.kept`) through side questions, pages and messages the assistant cannot read. "Start over" clears it. `turn/followups.ts` reads remove, only, replace, both and all by wording, without the classifier.
 - `turn/knowledge.ts` answers questions about models, projects and studies from the model registry, `data/projects.json` (copied verbatim from the IAMPARIS CMS) and `data/studies.json`. It quotes these sources and does not write or rank anything itself.

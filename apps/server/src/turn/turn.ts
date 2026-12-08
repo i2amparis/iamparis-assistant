@@ -54,7 +54,7 @@ import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./na
 import { everydayVariables } from "./everyday.ts";
 import { inFamily, namedScenarios, scenarioFor } from "./scenarios.ts";
 import { asksRankOnly, insight, needsRange, notComputed, operationOf } from "./insights.ts";
-import { elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
+import { aboutModel, corrected, elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
 import { exampleOf, unmatchedAddition, severalVariables, switchedVariable, variableEdit, wordsOf } from "./variables.ts";
 import { knowledgeTurn, namedModels } from "./knowledge.ts";
 import { codesOf, findPhrase, isPlace, namedPlaces, type Place, unknownPlace } from "../tools/places.ts";
@@ -344,6 +344,12 @@ function plainest(variable: string, available: string[], text: string) {
   }
 }
 
+/** The name people type for a registry model: "TIAM" for TIAM_Grantham, but not "EU" for EU-TIMES. */
+function spokenName(name: string) {
+  const first = name.trim().split(/[\s_-]/)[0];
+  return first.length > 3 && !namedPlaces(first, [...knownRegions.map((r) => r.id), "EU", "World"]).length ? first : name.trim();
+}
+
 /** Wording that asks for a definition: "what's an NDC?", "is that a forecast?". */
 const asksDefinition =
   /^\s*(what(?:'s|’s|s| is| are| does| do)|why (?:do|does|are|is)|define|explain|meaning of|(is|are) (that|this|it|these|those|they)\b)/i;
@@ -391,7 +397,14 @@ export async function handleTurn(
   // "Show X and then which scenarios are available": the data first; the rest is said to be open.
   const second = /^(.*\S)[\s,;]+and(?:\s+(?:then|also))?\s+((?:which|what)\s.+)$/i.exec(whole);
   const later = second && !availabilityTarget(second[1]) && availabilityTarget(second[2]) ? second[2] : undefined;
-  const text = later ? second![1] : whole;
+  const typed = later ? second![1] : whole;
+  // "No, I meant France" changes what came before; "its CO2 emissions" is about the model described.
+  const plainText = !scientific && !explicit && "text" in input;
+  const correction = plainText && conversation.messages.length ? corrected(typed) : undefined;
+  const described = plainText && conversation.subject?.kind === "model" && !lastAvailability(conversation)?.region
+    ? (await api.models?.().catch((): ModelProfile[] => []))?.find((m) => m.id === conversation.subject!.id) : undefined;
+  const ofModel = described ? aboutModel(correction ?? typed, spokenName(described.name)) : undefined;
+  const text = ofModel ?? correction ?? typed;
   const fixes = repaired.fixes;
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
   const availableRoutes = chart ? [...routes, chartRoute] : routes;
@@ -1571,6 +1584,8 @@ export async function handleTurn(
     if (!conversation.kept || !shown?.plan) return undefined;
     // "What is this?" after a model or definition is about that, not about older numbers.
     if (asked === "meaning" && !conversation.messages.at(-1)?.reply?.plan && conversation.messages.at(-1)?.reply?.title !== both(shown.plan.filters.variable) && !/variable|indicator/i.test(text)) return undefined;
+    // "Who made it?" after a model was described is about the model.
+    if (asked === "source" && /\bwho\b.*\b(?:it|this|that)\W*$/i.test(text) && conversation.subject && !conversation.messages.at(-1)?.reply?.plan) return undefined;
     if (asked === "undo") {
       if (!conversation.previous) return undefined;
       conversation.draft = structuredClone(conversation.previous);
@@ -1679,6 +1694,10 @@ export async function handleTurn(
         : `${request} ${draft.filters.variable?.join(" ").replace(/\|/g, " ") ?? ""}`,
     });
     if (keepAll) picks.variable = { unspecified: true };
+    // "What about primary energy in India" after solar: the full name is all it says.
+    const label = named && findPhrase(request, named.label);
+    if (label && /^\s*(?:(?:and|now|then|ok|what about|how about|show|me|the|for|in|of|from|under|to|by)\b\s*)*[\s?.!,]*$/i.test(withoutNames(request.slice(0, label.start) + " " + request.slice(label.end), available.modelName)))
+      picks.variable = { choice: named.id, unspecified: false, curated: true };
     if (switched) {
       picks.variable = { choice: switched, unspecified: false, curated: true };
       note(
@@ -1812,7 +1831,7 @@ export async function handleTurn(
       const study = workspaces.find((w) => w.code === before.filters.workspace_code?.[0])?.title;
       return ask(
         "review",
-        `There is no ${both(before.filters.variable)} data for ${regionName(lost) ?? lost} in “${study}”, so your query is unchanged. Try another ${dimensionLabels[missing]} or variable.`,
+        `There is no ${missing === "variable" ? lost : both(before.filters.variable)} data ${missing === "region" ? `for ${regionName(lost) ?? lost}` : `for ${list((draft.filters.region ?? before.filters.region)?.map((r) => regionName(r) ?? r), "region")}${missing === "variable" ? "" : ` from ${missing === "scenario" ? (scenarioLabel(lost) ?? lost) : lost}`}`} in “${study}”, so your query is unchanged. Try another ${missing === "variable" ? "variable or region" : `${dimensionLabels[missing]} or variable`}.`,
         refineOptions,
       );
     }
@@ -2544,6 +2563,15 @@ export async function handleTurn(
       }
       const available = await naturalDiscoveryTurn(conversation, input, text, api);
       if (available) return { ...available, trace: [...trace, ...available.trace] };
+      if (ofModel) {
+        note("task", `The message asks for data of ${described!.name.trim()}, the model just described.`, `Read as “${ofModel}”: a new data request. A wording rule in code.`);
+        const reply = await newRequest();
+        // Data is published under names of its own: "e3me" for the registry's E3ME 6.1.
+        const name = described!.name.trim();
+        const same = (m: string) => m.toLowerCase().replace(/[^a-z0-9]/g, "") === name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const used = reply.plan?.filters.modelName?.filter((m) => !same(m)) ?? [];
+        return used.length ? { ...reply, text: `${reply.text} The data is published under ${used.join(", ")}, which may be another version than the ${name} described above.` } : reply;
+      }
       // Questions asked on the side keep the analysis, study search or tool search in progress.
       const contents = await studyContents();
       if (contents) return contents;
