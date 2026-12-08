@@ -23,7 +23,11 @@ const select = (f: Filters) => rows.filter((r) => Object.entries(f).every(([d, v
 const api: Results = {
   distinct: async (d, f) => [...new Set(select(f).map((r) => r[d]!))].sort(),
   rows: async (f) => structuredClone(select(f)),
-  models: async () => ["GCAM", "TIAM", "REMIND", "China TIMES"].map((name) => ({ id: name, name })),
+  models: async () => [
+    ...["GCAM", "TIAM", "REMIND", "China TIMES", "FORECAST", "OPEN-PROM"].map((name) => ({ id: name, name, institute: `${name} team`, type: "Partial equilibrium" })),
+    { id: "mfa", name: "POLES-MFA", description: "Material flows." },
+    { id: "gem", name: "GEM-E3", type: "Computable General Equilibrium" },
+  ],
 };
 /** Only the task is classified; every value comes from wording. */
 const classify = (route: string, request: string): Choose => async (questions) =>
@@ -124,5 +128,68 @@ describe("direct answers", () => {
   });
   it("ranks series on one common year", () => {
     expect(insight("Which model is highest?", plan({ "2030": 3, "2050": null }, { "2030": 2, "2050": 9 }), [])!.text).toContain("m0 is highest in 2030");
+  });
+});
+
+describe("follow-ups keep the query", () => {
+  const start = "Show primary energy in India";
+  // The classifier calls everything new: wording alone must be enough.
+  const filters = async (...turns: string[]) => (await chat([start, ...turns])).plan?.filters;
+  it("removes, keeps and replaces by name", async () => {
+    expect((await filters("remove GCAM"))?.modelName).toEqual(["tiam"]);
+    expect((await filters("only GCAM"))?.modelName).toEqual(["gcam"]);
+    expect((await filters("only gcam", "only gcam"))?.modelName).toEqual(["gcam"]);
+    expect((await filters("replace India with Japan"))?.region).toEqual(["JPN"]);
+    expect((await filters("only GCAM", "all models"))?.modelName).toEqual(["gcam", "tiam"]);
+    expect((await filters("only GCAM", "go back"))?.modelName).toEqual(["gcam", "tiam"]);
+  });
+  it("never removes the last value or something not shown", async () => {
+    for (const [turns, why] of [[["only GCAM", "remove GCAM"], "only model shown"], [["remove nuclear"], "nothing was removed"], [["remove Japan"], "not in this query"]] as const) {
+      const reply = await chat([start, ...turns]);
+      expect(reply.plan).toBeUndefined();
+      expect(reply.text).toContain(why);
+      expect(reply.filters?.variable).toEqual(["Primary Energy"]);
+    }
+  });
+  it("survives side questions and messages it cannot read", async () => {
+    for (const aside of ["what is GCAM?", "what is the Paris Agreement?", "what unit is this?", "make it a bar chart", "thanks", "blah blah", "open the application library"])
+      expect((await filters(aside, "now 2030")), aside).toMatchObject({ variable: ["Primary Energy"], region: ["IND"] });
+  });
+  it("answers questions about the result shown", async () => {
+    expect((await chat([start, "what unit is this?"])).text).toContain("EJ/yr");
+    expect((await chat([start, "which is higher in 2050?"])).text).toContain("tiam is highest in 2050");
+    expect((await chat([start, "and the lowest?"])).text).toContain("gcam is lowest in 2050");
+  });
+  it("starts clean after a cancel", async () => {
+    expect((await chat([start, "start over", "remove GCAM"])).plan).toBeUndefined();
+  });
+});
+
+describe("models, projects and studies", () => {
+  const ask = (...turns: string[]) => chat(turns, "none");
+  it("counts, lists and filters models", async () => {
+    expect((await ask("How many models are there in IAM PARIS?")).text).toContain("8 models");
+    expect((await ask("Which models are general equilibrium?")).facts).toEqual(["GEM-E3 — Computable General Equilibrium"]);
+  });
+  it("puts two models side by side", async () => {
+    const reply = await ask("What's the difference between GCAM and TIAM?");
+    expect(reply.title).toBe("GCAM and TIAM");
+    expect((await ask("Who developed TIAM and GCAM?")).facts).toEqual(["TIAM: TIAM team", "GCAM: GCAM team"]);
+    expect((await ask("How does GCAM differ from MESSAGE?")).text).toContain("no model called “MESSAGE”");
+  });
+  it("says when a name is not exactly, or not at all, in the registry", async () => {
+    expect((await ask("What is POLES?")).text).toContain("no entry called exactly “POLES”");
+    expect((await ask("Tell me about the FOOBAR model")).text).toContain("no description of “FOOBAR”");
+  });
+  it("does not read everyday words as models", async () => {
+    expect((await ask("What is a forecast?")).source).not.toBe("IAMPARIS model registry");
+    expect((await ask("Open GraphMaker")).title).not.toBe("OPEN-PROM");
+  });
+  it("describes projects and studies in their own words, and follows up", async () => {
+    expect((await ask("Tell me about the IAM COMPACT project")).text).toContain("EU-funded research project");
+    expect((await ask("What is TRANSIENCE?")).title).toBe("TRANSIENCE");
+    const study = "What is the study Where is the world headed about?";
+    expect((await ask(study)).text).toContain("multi-model analysis");
+    expect((await ask(study, "which models does it use?")).facts).toEqual(["gcam", "tiam"]);
   });
 });

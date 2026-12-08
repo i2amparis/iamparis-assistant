@@ -11,21 +11,27 @@ type Field = "modelName" | "scenario" | "region";
 export type Operation =
   | { kind: "change" }
   | { kind: "extreme"; highest: boolean }
-  | { kind: "rank"; field: Field; highest: boolean }
+  /** Without a field ("which is higher?"), whatever differs between the series is ranked. */
+  | { kind: "rank"; field?: Field; highest: boolean }
   | { kind: "value" };
-const low = /\b(lowest|least|smallest|minimum|min)\b/i;
-const extreme = /\b(highest|most|largest|biggest|maximum|max|lowest|least|smallest|minimum|min)\b/i;
+const low = /\b(lower|lowest|least|smallest|minimum|min)\b/i;
+const extreme = /\b(higher|lower|highest|most|largest|biggest|maximum|max|lowest|least|smallest|minimum|min)\b/i;
 const fields: [RegExp, Field][] = [
   [/\b(?:which|what)\s+(?:\w+\s+)?models?\b/i, "modelName"],
   [/\b(?:which|what)\s+(?:\w+\s+)?scenarios?\b/i, "scenario"],
   [/\b(?:which|what)\s+(?:\w+\s+)?(?:countr(?:y|ies)|regions?)\b/i, "region"],
 ];
 
+/** "Which is higher in 2050?", "and the lowest?": a question about the series on screen. */
+const bareRank = /^\s*(?:and |so |but )?(?:(?:which|what)(?: one| of (?:them|these|those|the two))? ?(?:is|are|has|'s|’s|gives|shows)?|who is|show)? ?(?:the )?(?:higher|lower|highest|lowest|largest|smallest|biggest|most|least|maximum|minimum)(?: (?:one|value|values|series))?(?: (?:in|by) (?:19|20|21)\d\d)?\s*[?.!]*\s*$/i;
+export const asksRankOnly = (text: string) => bareRank.test(text);
+
 /** What the question asks to be worked out, if anything. */
 export function operationOf(text: string): Operation | undefined {
   const highest = !low.test(text);
   if (extreme.test(text))
     for (const [pattern, field] of fields) if (pattern.test(text)) return { kind: "rank", field, highest };
+  if (bareRank.test(text)) return { kind: "rank", highest };
   if (/\bpeak(s|ed|ing)?\b(?!\s+(load|demand|capacity|power))/i.test(text) || (/\b(when|(what|which) year)\b/i.test(text) && extreme.test(text)))
     return { kind: "extreme", highest };
   if (
@@ -108,7 +114,8 @@ export function insight(question: string, plan: Plan, named: string[]): { text: 
     };
   }
   if (operation.kind === "rank") {
-    const { field, highest } = operation;
+    const { highest } = operation;
+    const field = operation.field ?? (["region", "modelName", "scenario"] as const).find((f) => varying.includes(f)) ?? "modelName";
     const word = highest ? "highest" : "lowest";
     const noun = field === "modelName" ? "model" : field;
     if (new Set(rows.map((r) => r[field])).size < 2)

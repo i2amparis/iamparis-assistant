@@ -1,3 +1,5 @@
+import { knownRegions } from "../tools/catalog.ts";
+import { namedPlaces } from "../tools/places.ts";
 import type { Question } from "../jev/client.ts";
 import {
   facetKeys,
@@ -295,7 +297,7 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
       );
       return askFacet("tag", intro);
     }
-    return show(widened);
+    return show([intro, widened].filter(Boolean).join(" ") || undefined);
   }
 
   /** The matching studies, most specific first, with the changes on offer. */
@@ -387,8 +389,13 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
     conversation.draft = undefined;
     conversation.brief = { selection: {}, goal: request, settled: [], evidence: {} };
     const understood = await understand(request, asked);
+    // "Farming in Africa": a place the Results page cannot filter by is said, not dropped.
+    const place = brief().selection.region?.length ? undefined : namedPlaces(request, knownRegions.map((r) => r.id))[0];
     return advance(
-      understood.length ? "" : "I can pick the IAMPARIS studies most relevant to you.",
+      [
+        understood.length ? "" : "I can pick the IAMPARIS studies most relevant to you.",
+        place ? `No study is catalogued for ${place.text}, so the region is not used.` : "",
+      ].filter(Boolean).join(" "),
     );
   }
 
@@ -455,7 +462,9 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
       );
       return undefined;
     }
-    const changed = await understand(text, facet ? [facet] : []);
+    // "Also energy" under a list: the sector, though "energy" alone is too broad in a description.
+    const sector = /^\s*(?:and |also |add |plus |only |what about |how about )*energy(?: too| as well)?[?.!\s]*$/i.test(text);
+    const changed = await understand(sector ? `${text} (energy system)` : text, facet ? [facet] : []);
     if (!changed.length) return undefined;
     brief().goal = `${brief().goal}
 User: ${text}`.trim();

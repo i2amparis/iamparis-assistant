@@ -1,0 +1,60 @@
+{
+  "_comment": "Project descriptions, verbatim from the IAMPARIS CMS (https://cms.iamparis.eu/items/projects), the source of https://iamparis.eu/projects. Edit them there and copy again.",
+  "generated_on": "2026-12-08",
+  "projects": [
+    {
+      "name": "PARIS REINFORCE",
+      "slug": "paris-reinforce",
+      "website": "https://paris-reinforce.eu/",
+      "description": "The EU-funded PARIS REINFORCE project aims to underpin climate policymaking with authoritative scientific processes and results and enhance the science-policy interface."
+    },
+    {
+      "name": "NDC ASPECTS",
+      "slug": "ndc-aspects",
+      "website": "https://www.ndc-aspects.eu/",
+      "description": "NDC ASPECTS develops innovative and gender-responsive mitigation pathways and policy and governance options to support the implementation of the Global Stocktake under the Paris Agreement and the Nationally Determined Contributions (NDCs) of key countries."
+    },
+    {
+      "name": "IAM COMPACT",
+      "slug": "iam-compact",
+      "website": "https://iam-compact.eu/",
+      "description": "IAM COMPACT is an EU-funded research project aimed at effectively supporting the assessment of global climate goals, progress, and feasibility space, as well as the design of the next round of NDCs and policy planning beyond 2030 for major emitters and non-high-income countries."
+    },
+    {
+      "name": "DIAMOND",
+      "slug": "diamond",
+      "website": "https://climate-diamond.eu/",
+      "description": "The Horizon Europe project DIAMOND will update, upgrade, and fully open six integrated assessment models that are emblematic in scientific and policy processes, improving their sectoral and technological detail, spatiotemporal resolution, and geographic granularity. It will further enhance modelling capacity to assess the feasibility and desirability of Paris-compliant mitigation pathways."
+    },
+    {
+      "name": "ENCLUDE",
+      "slug": "enclude",
+      "website": "https://encludeproject.eu",
+      "description": "The overall vision of the Horizon 2020 project Energy Citizens for Inclusive Decarbonization (ENCLUDE) is to help the EU to fulfill its promise of a just and inclusive decarbonization pathway through sharing and co-creating new knowledge and practices that maximize the number and diversity of citizens who are willing and able to contribute to the energy transition."
+    },
+    {
+      "name": "DECIPHER",
+      "slug": "decipher",
+      "website": "https://decipher-horizon.eu/",
+      "description": "DECIPHER aims to improve decision-making on the areas of climate change and biodiversity by proposing a new assessment framework beyond mainstream economics, integrating advanced economic and biophysical models, empirical methods, and stakeholder participation."
+    },
+    {
+      "name": "TRANSIENCE",
+      "slug": "transience",
+      "website": "https://www.transience.eu",
+      "description": "The TRANSIENCE project will create an open, integrated, modular framework to simulate pathways toward achieving the transition of European industries to climate neutrality while fully integrating material efficiency and circular economy measures in energy and climate models."
+    },
+    {
+      "name": "EU-CHINA BRIDGE",
+      "slug": "eu-china-bridge",
+      "website": "https://eu-china-bridge.eu",
+      "description": "EU-CHINA BRIDGE will support the transition to a climate-neutral and resilient society in both Europe and China by jointly advancing knowledge on technology innovations and roadmaps for decarbonising energy intensive industries and by co-creating innovative modelling by combining cutting-edge bottom-up and integrated assessment modelling to quantify net-zero sustainable pathways."
+    },
+    {
+      "name": "ENTICE",
+      "slug": "entice",
+      "website": "https://enticeproject.eu",
+      "description": "The EU-funded ENTICE project aims to enhance understanding of the impacts of trade and trade policy on climate and the environment. By combining macroeconomic modelling with new trade theories, empirical analysis and detailed data, the project will primarily focus on emissions and climate change, while also addressing broader issues such as biodiversity, pollution and natural resource depletion."
+    }
+  ]
+}

@@ -263,8 +263,11 @@ export type Conversation = {
   /** The tool search in progress in the Application Library. */
   finder?: Finder;
   pending?: Pending;
-  /** The model last described, so "who developed it?" can be answered. */
-  subject?: { kind: "model"; id: string };
+  /** The model, study or project last described, so "who developed it?" can be answered. */
+  subject?: { kind: "model" | "models" | "study" | "project"; id: string };
+  /** The last data query that gave a result, and the one before it ("go back"). */
+  kept?: Draft;
+  previous?: Draft;
 };
 export type TurnInput = ({ text: string } | { token: string; option: string }) & {
   context?: PageContext;

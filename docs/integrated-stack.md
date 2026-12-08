@@ -80,3 +80,8 @@ Pushing to `main` of this repository deploys to the EOSC VM automatically.
 ## Direct answers
 
 "How much does it drop?", "when does it peak?" and "which model is highest?" are computed in `turn/insights.ts` from the values in the table shown, for each series separately. Nothing is averaged, interpolated or converted. A highest value in the first or last reported year is not called a peak.
+
+## Follow-ups and descriptions
+
+- The last query that gave a result is kept (`conversation.kept`) through side questions, pages and messages the assistant cannot read. "Start over" clears it. `turn/followups.ts` reads remove, only, replace, both and all by wording, without the classifier.
+- `turn/knowledge.ts` answers questions about models, projects and studies from the model registry, `data/projects.json` (copied verbatim from the IAMPARIS CMS) and `data/studies.json`. It quotes these sources and does not write or rank anything itself.

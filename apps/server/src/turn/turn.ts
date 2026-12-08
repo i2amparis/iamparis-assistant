@@ -51,7 +51,9 @@ import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears as typedYears, yearsUntil } from "./analysis.ts";
 import { modelAvailabilityTurn } from "./model-availability.ts";
 import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./natural-discovery.ts";
-import { insight, needsRange, operationOf } from "./insights.ts";
+import { asksRankOnly, insight, needsRange, operationOf } from "./insights.ts";
+import { elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
+import { knowledgeTurn, namedModels } from "./knowledge.ts";
 import { findPhrase, namedPlaces, unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
@@ -142,23 +144,7 @@ const asksAboutModel =
  * preferring the model called exactly that, then the shortest name.
  */
 function modelByName(models: ModelProfile[], text: string): ModelProfile | undefined {
-  const exact = matchOption(
-    models.map((m) => ({ id: m.id, label: m.name })),
-    text,
-  );
-  if (exact) return models.find((m) => m.id === exact.id);
-  const family = (m: ModelProfile) => m.name.split(/[\s_-]/)[0];
-  const named = models.filter(
-    (m) =>
-      family(m).length >= 3 &&
-      // "China" alone is the country, not China-MORE.
-      (m.name === family(m) || !namedPlaces(family(m), knownRegions.map((r) => r.id)).length) &&
-      new RegExp(`\\b${family(m).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text),
-  );
-  return named.sort(
-    (a, b) =>
-      Number(b.name === family(b)) - Number(a.name === family(a)) || a.name.length - b.name.length,
-  )[0];
+  return namedModels(text, models)[0]?.model;
 }
 /** Which part of a model profile a follow-up asks for. */
 function modelFacet(text: string) {
@@ -379,7 +365,7 @@ function switchedVariable(available: string[], request: string, current: string)
 }
 /** Wording that asks for a definition: "what's an NDC?", "is that a forecast?". */
 const asksDefinition =
-  /^\s*(what(?:'s|’s|s| is| are| does| do)|define|explain|meaning of|(is|are) (that|this|it|these|those|they)\b)/i;
+  /^\s*(what(?:'s|’s|s| is| are| does| do)|why (?:do|does|are|is)|define|explain|meaning of|(is|are) (that|this|it|these|those|they)\b)/i;
 /** Wording that asks what a study contains: "what scenarios are in this study?". */
 const asksContents =
   /\b(what|which|list( the)?|show( me)?( the)?)\s+(scenarios|models|regions|countries|variables|indicators)\b(?![^?]*\b(show|project|predict|say|expect)\b)/i;
@@ -731,9 +717,9 @@ export async function handleTurn(
   }
   /** A model profile from the registry, verbatim; a facet answers "who developed it?". */
   function profile(model: ModelProfile, facet?: "developer" | "type"): Reply {
+    // A question on the side: the data query or search in progress is kept.
     conversation.subject = { kind: "model", id: model.id };
-    conversation.pending = undefined;
-    conversation.draft = undefined;
+    if (!conversation.draft && !conversation.brief && !conversation.finder) conversation.pending = undefined;
     const name =
       model.longName && model.longName !== model.name
         ? `${model.name} (${model.longName})`
@@ -1168,6 +1154,14 @@ export async function handleTurn(
   async function run(): Promise<Reply> {
     const draft = conversation.draft!;
     if (draft.lockedWorkspace) lockWorkspace(draft, draft.lockedWorkspace);
+    // "All models with data" is worked out again for new data: the models that reported Brazil's
+    // GDP are not all the models that report China's carbon price.
+    const shown = conversation.kept?.filters;
+    if (shown && draft.assumed?.includes("modelName") && (["variable", "region", "workspace_code"] as const).some((d) => shown[d]?.join() !== draft.filters[d]?.join())) {
+      const models = await api.distinct("modelName", others("modelName"));
+      const size = models.length * (draft.filters.region?.length ?? 1) * (draft.filters.scenario?.length ?? 1);
+      if (models.length && size <= Math.max(maxSeries, 40)) draft.filters.modelName = models;
+    }
     let rows = await api.rows(draft.filters);
     // Models the user did not pick may report other units: keep the unit most of them use.
     const byUnit = new Map<string, Set<string>>();
@@ -1230,6 +1224,10 @@ export async function handleTurn(
       );
     const notes = assumed.length ? [`Not named, so assumed: ${assumed.join(", ")}.`] : [];
     draft.explained = [...(draft.assumed ?? [])];
+    if (JSON.stringify(conversation.kept?.filters) !== JSON.stringify(f) || conversation.kept?.years.join() !== draft.years.join())
+      conversation.previous = conversation.kept;
+    conversation.kept = structuredClone(draft);
+    conversation.subject = undefined;
     const answer = insight(text || draft.goal.split("\n")[0], plan, draft.years);
     const reply = ask(
       "review",
@@ -1317,11 +1315,12 @@ export async function handleTurn(
       return resolve();
     }
     const title = (c: string) => workspaces.find((w) => w.code === c)?.title;
+    const known = (await api.distinct("region", { workspace_code: [current] })).some((r) => name(r) === name(region));
     conversation.draft = {
       filters: { workspace_code: [code], variable: draft.filters.variable, region: [twin] },
       years: years.length ? years : draft.years,
       goal: draft.goal,
-      notice: `${regionName(region) ?? region} is not in “${title(current)}”, so this uses “${title(code)}”.`,
+      notice: `${regionName(region) ?? region} ${known ? `has no ${draft.filters.variable} data in` : "is not in"} “${title(current)}”, so this uses “${title(code)}”.`,
     };
     return resolve();
   }
@@ -1377,9 +1376,137 @@ export async function handleTurn(
    * Apply a typed change to the current draft in one classifier request: whether it is a change at
    * all, and which value of each dimension is now wanted. Returns nothing for a new request.
    */
+  /** A complete query: something "remove GCAM" or "what unit is this?" can be about. */
+  const complete = (draft = conversation.draft) =>
+    Boolean(draft?.filters.workspace_code?.length && seriesDimensions.every((d) => draft.filters[d]?.length));
+  const describeQuery = (f: Filters) =>
+    `${f.variable} in ${list(f.region?.map((r) => regionName(r) ?? r), "region")}`;
+  /** Go back to the last query that gave a result, ready for a typed change. */
+  function restore() {
+    conversation.draft = structuredClone(conversation.kept);
+    conversation.brief = undefined;
+    conversation.finder = undefined;
+    conversation.pending = { token: randomUUID(), kind: "review", options: refineOptions };
+  }
+
+  /** "Remove GCAM", "only e3me", "both scenarios": decided by wording, never by the classifier. */
+  async function applyEdit(request: string): Promise<Reply | undefined> {
+    const draft = conversation.draft!;
+    if (!complete()) return undefined;
+    const within: Filters = { workspace_code: draft.filters.workspace_code, variable: draft.filters.variable };
+    const available = Object.fromEntries(
+      await Promise.all(listedDimensions.map(async (d) => [d, await api.distinct(d, within)] as const)),
+    ) as Record<Listed, string[]>;
+    const edit = parseEdit(request, draft.filters, available);
+    if (!edit) return undefined;
+    note("change", `“${request}” changes the query on screen.`, "A wording rule in code; the classifier was not asked.");
+    const unchanged = (why: string) => ask("review", `${why} Your query is unchanged: ${describeQuery(draft.filters)}.`, refineOptions);
+    const say = (d: Listed, values: string[]) =>
+      values.map((v) => (d === "region" ? regionName(v) : d === "scenario" ? scenarioLabel(v) : undefined) ?? v).join(", ");
+    const next: Filters = structuredClone(draft.filters);
+    const notes: string[] = [];
+    const chosen: Listed[] = [];
+    if (edit.kind === "remove") {
+      if (edit.unknown) return unchanged(`“${edit.unknown}” is not one of the models, scenarios or regions shown, so nothing was removed.`);
+      for (const d of listedDimensions) {
+        const drop = edit.names[d];
+        if (!drop) continue;
+        const shown = drop.filter((v) => next[d]!.includes(v));
+        if (!shown.length) return unchanged(`${say(d, drop)} is not in this query, so there is nothing to remove.`);
+        next[d] = next[d]!.filter((v) => !shown.includes(v));
+        if (!next[d]!.length) return unchanged(`${say(d, shown)} is the only ${dimensionLabels[d]} shown, so it cannot be removed. Name another one to use instead.`);
+        notes.push(`Removed ${say(d, shown)}.`);
+        chosen.push(d);
+      }
+      if (!chosen.length) return unchanged("Say which model, scenario or region to remove.");
+    } else if (edit.kind === "replace") {
+      for (const d of listedDimensions) {
+        if (!edit.from[d]) continue;
+        if (!edit.from[d]!.some((v) => next[d]!.includes(v))) return unchanged(`${say(d, edit.from[d]!)} is not in this query.`);
+        next[d] = [...new Set([...next[d]!.filter((v) => !edit.from[d]!.includes(v)), ...edit.to[d]!])];
+        chosen.push(d);
+      }
+    } else if (edit.kind === "only") {
+      for (const d of listedDimensions)
+        if (edit.names[d]) {
+          if (next[d]!.join() === edit.names[d]!.join()) notes.push(`${say(d, next[d]!)} was already the only ${dimensionLabels[d]} shown.`);
+          next[d] = edit.names[d];
+          chosen.push(d);
+        }
+    } else if (edit.dimension === "years") {
+      draft.years = [];
+    } else {
+      const d = edit.dimension;
+      const { [d]: now, ...rest } = next;
+      const offered = await api.distinct(d, rest);
+      if (edit.both) {
+        const before = conversation.previous?.filters[d]?.filter((v) => offered.includes(v)) ?? [];
+        const main = d === "scenario" ? headlineScenarios(next.workspace_code?.[0], offered) : [];
+        next[d] = now!.length > 1 ? now : before.length === 2 ? before : main.length === 2 ? main : offered.length === 2 ? offered : now;
+        if (next[d]!.length < 2) return unchanged(`Only ${say(d, now!)} is shown. Name the other ${dimensionLabels[d]} to add.`);
+        if (now!.length > 1) notes.push(`${now!.length} ${dimensionLabels[d]}s are already shown.`);
+      } else {
+        const series = offered.length * listedDimensions.filter((x) => x !== d).reduce((n, x) => n * next[x]!.length, 1);
+        // The table shows 40 series: a longer list is offered by name instead.
+        if (series > 40 && offered.length > now!.length)
+          return { ...unchanged(`${offered.length} ${dimensionLabels[d]}s have this data, too many to show at once. Name the ones you want, for example “add ${say(d, [offered.find((v) => !now!.includes(v))!])}”.`), facts: offered.slice(0, 40).map((v) => say(d, [v]) === v ? v : `${say(d, [v])} (${v})`) };
+        if (offered.length === 1) notes.push(`${say(d, offered)} is the only ${dimensionLabels[d]} with this data.`);
+        next[d] = offered;
+      }
+      chosen.push(d);
+    }
+    if (!(await api.distinct("modelName", next)).length) return unchanged("There is no data for that combination.");
+    draft.filters = next;
+    draft.assumed = draft.assumed?.filter((a) => !chosen.includes(a as Listed));
+    const years = requestedYears(request);
+    if (years.length) draft.years = years;
+    draft.goal += `\nUser: ${request}`;
+    draft.notice = notes.join(" ") || undefined;
+    return run();
+  }
+
+  /** "What unit is this?", "what does this tell me?": about the result on screen, which stays. */
+  async function aboutResult(): Promise<Reply | undefined> {
+    const asked = questionAbout(text);
+    if (!asked || (chart && (asked === "display" || asked === "summary"))) return undefined;
+    const shown = conversation.messages.findLast((m) => m.reply?.plan)?.reply;
+    if (!conversation.kept || !shown?.plan) return undefined;
+    // "What is this?" after a model or definition is about that, not about older numbers.
+    if (asked === "meaning" && !conversation.messages.at(-1)?.reply?.plan && !/variable|indicator/i.test(text)) return undefined;
+    if (asked === "undo") {
+      if (!conversation.previous) return undefined;
+      conversation.draft = structuredClone(conversation.previous);
+      conversation.draft.notice = "Back to your previous query.";
+      return run();
+    }
+    const { rows, filters, years, validatedAt } = shown.plan;
+    if (!complete()) restore();
+    const variable = filters.variable![0];
+    const study = workspaces.find((w) => w.code === filters.workspace_code?.[0]);
+    const kept = "Your data query is unchanged.";
+    note("question", "A question about the result on screen.", "Answered from that result; the classifier was not asked.");
+    const reply = (body: string, extra: Partial<Reply> = {}): Reply => ({ kind: "answer", title: variable, text: `${body} ${kept}`, source: "IAMPARIS results API", trace, ...extra });
+    if (asked === "unit") return reply(`The values are in ${[...new Set(rows.map((r) => r.unit))].join(", ")}.`);
+    if (asked === "meaning") {
+      const meaning = variableDescription(variable);
+      return reply(meaning ? meaning.replace(/[^.!?]$/, "$&.") : `IAMPARIS has no definition for ${variable}.`, { source: "IAMC variable definitions (data/variables.json)" });
+    }
+    if (asked === "source")
+      return reply(`These are published results of the study “${study?.title}” from ${list(filters.modelName, "model")}, read from the live IAMPARIS results API on ${validatedAt.slice(0, 10)}.`,
+        { actions: study?.explorer_url ? [{ type: "navigate", label: "Open the study's graphs", path: sitePath(study.explorer_url) }] : undefined });
+    if (asked === "summary") {
+      const { workspace_code: _, ...series } = filters;
+      const summary = describeChart({ filters: series, years: [Number(years[0]), Number(years.at(-1))] }, rows);
+      return reply("What the published values show; nothing is interpolated.", { facts: summary.facts });
+    }
+    return reply("This chat shows results as a table and cannot draw a chart or make a CSV file yet. Under the table, “Data” downloads the values and “GraphMaker configuration” the settings for a chart, both as JSON.", { source: undefined });
+  }
+
   async function refine(request: string): Promise<Reply | undefined> {
     const draft = conversation.draft;
     if (!draft?.filters.workspace_code?.length) return undefined;
+    const edited = await applyEdit(request);
+    if (edited) return edited;
     const unknown = unknownPlace(request, await modelWords(draft.filters.modelName));
     if (unknown)
       return ask(
@@ -1390,7 +1517,7 @@ export async function handleTurn(
     // "When does it peak?" about the query on screen changes nothing but, perhaps, the years.
     if (
       operationOf(request) &&
-      /\b(it|this|that|they|these|those)\b/i.test(request) &&
+      (asksRankOnly(request) || /\b(it|this|that|they|these|those)\b/i.test(request)) &&
       draft.filters.variable && draft.filters.region && draft.filters.modelName && draft.filters.scenario &&
       !matchOption(knownRegions, request)
     ) {
@@ -1475,6 +1602,8 @@ export async function handleTurn(
     const cannotAdd = (region: string) =>
       ask("review", `This study has no ${before.filters.variable} data for ${regionName(region) ?? region}, so it cannot be added and your query is unchanged.`, refineOptions);
     const before = structuredClone(draft);
+    if (extend && changes.includes("variable") && current)
+      draft.notice = `One variable is shown at a time, so this replaces ${current}.`;
     // A region this study lacks ("same for Germany" in the EU study) may exist in another one,
     // for the variable this message asks for ("how much energy does transport use in Germany?").
     if (picks.request.choice !== "new" && !changes.includes("region")) {
@@ -1498,7 +1627,7 @@ export async function handleTurn(
     // Nothing recognisable to change: treat it as a new request rather than asking what to change.
     // "Compare India and Japan" without a variable is about the variable on screen.
     const comparison = several.places.length + several.models.length > 0 && !named;
-    if (!comparison && (picks.request.choice === "new" || (!changes.length && !years.length))) return undefined;
+    if (!comparison && ((picks.request.choice === "new" && !elliptical(request)) || (!changes.length && !years.length))) return undefined;
     if (comparison) changes.splice(0, changes.length, ...changes.filter((d) => d !== "variable" || switched));
     for (const d of changes) {
       draft.filters[d] =
@@ -1919,7 +2048,33 @@ export async function handleTurn(
     };
   }
 
+  /** A subject of the data, so an unclear variable is worth asking about. */
+  const namesTopic = () =>
+    /\b(emissions?|co2|carbon|ghg|greenhouse|methane|energy|electric\w*|power|capacity|solar|wind|nuclear|coal|oil|gas|hydrogen|biomass|renewables?|gdp|population|prices?|costs?|invest\w*|demand|consumption|production|supply|transport\w*|buildings?|industr\w*|land|forests?|agricultur\w*|temperature|warming|cars?|vehicles?|steel|cement|water|employment|trade)\b/i.test(text);
+
+  /**
+   * Anything that is not a change to the query on screen. The query is kept: after a page or a
+   * definition it is still there, and a message nothing here understands leaves it as it was.
+   */
   async function newRequest(): Promise<Reply> {
+    const reply = await startRequest();
+    if (!conversation.kept || explicit) return reply;
+    if (["answer", "navigation", "insight"].includes(reply.kind) && !conversation.draft) {
+      restore();
+      return reply;
+    }
+    const pending = conversation.pending;
+    const lost = reply.kind === "ask" && (pending?.kind === "route" || pending?.kind === "answer" || (pending?.dimension === "variable" && !namesTopic() && !conversation.draft?.filters.region));
+    if (!lost || describesUser.test(text)) return reply;
+    restore();
+    return ask(
+      "review",
+      `I could not read that as a change to your query or as a question I can answer. Your query is unchanged: ${describeQuery(conversation.draft!.filters)}. Try “only 2050”, “add China” or “remove GCAM”, or ask for other data.`,
+      refineOptions,
+    );
+  }
+
+  async function startRequest(): Promise<Reply> {
     // An unresolved referential edit must not silently become a new default-workspace request.
     if (!explicit && conversation.draft?.lockedWorkspace &&
         /^\s*(?:and|same|what about|how about|only|just)\b/i.test(text))
@@ -2009,6 +2164,7 @@ export async function handleTurn(
       );
       return studies.start(text);
     }
+    // Kept for questions the registry patterns above do not cover.
     // "Who developed it?" right after a model profile is about that model.
     if (
       conversation.subject?.kind === "model" &&
@@ -2018,7 +2174,7 @@ export async function handleTurn(
       if (model) return profile(model, modelFacet(text));
     }
     // A named model with "tell me about" or "who developed" is a model question.
-    if (asksAboutModel.test(text)) {
+    if (asksAboutModel.test(text) && !asksForData()) {
       const named = modelByName(await registry(), text);
       if (named) return execute("model", named.id);
     }
@@ -2096,10 +2252,13 @@ export async function handleTurn(
     if (route === "analysis") {
       // Without a confident study pick, stay in the charted study or use a general one.
       const study = picks.study.choice ?? chart?.workspace ?? defaultStudy(text);
+      const compared = conversation.subject?.kind === "models" && (elliptical(text) || /\b(them|both|they|these|those)\b/i.test(text));
+      const comparedModels = compared ? conversation.subject!.id : undefined;
       conversation.draft = {
         filters: { workspace_code: [study] },
         years: requestedYears(text),
-        goal: text,
+        // "For primary energy in India" after two models were compared is about those two.
+        goal: comparedModels ? `Compare ${comparedModels} ${text}` : text,
         assumed: picks.study.choice || chart ? [] : ["workspace_code"],
       };
       if (explicit?.option) lockWorkspace(conversation.draft, explicit.option.id);
@@ -2108,6 +2267,14 @@ export async function handleTurn(
       if (before?.region && !namedPlaces(text, [...knownRegions.map((r) => r.id), "EU", "World"]).length && !unknownPlace(text, await modelWords())) {
         conversation.draft.filters = { workspace_code: before.workspace_code ?? [study], region: before.region };
         conversation.draft.notice = `No region was named, so this keeps ${before.region.map((r) => regionName(r) ?? r).join(", ")} from your last question.`;
+      }
+      // "And gas?" when no variable was settled yet: the place and years asked about still hold.
+      const open = elliptical(text) && !explicit && !chart && !before?.region ? (draftBefore ?? conversation.kept) : undefined;
+      if (open?.filters.region && !namedPlaces(text, [...knownRegions.map((r) => r.id), "EU", "World"]).length) {
+        conversation.draft.filters = { workspace_code: open.filters.workspace_code, region: open.filters.region };
+        if (open.lockedWorkspace) conversation.draft.lockedWorkspace = open.lockedWorkspace;
+        if (!conversation.draft.years.length) conversation.draft.years = open.years;
+        conversation.draft.notice = `No region was named, so this keeps ${open.filters.region.map((r) => regionName(r) ?? r).join(", ")}.`;
       }
       return resolve();
     }
@@ -2142,6 +2309,9 @@ export async function handleTurn(
         conversation.brief = undefined;
         conversation.finder = undefined;
         conversation.pending = undefined;
+        conversation.kept = undefined;
+        conversation.previous = undefined;
+        conversation.subject = undefined;
         return {
           kind: "help",
           text: "Cancelled. You can ask for data, find a page or a tool, ask about a concept, or have studies picked for you.",
@@ -2223,6 +2393,26 @@ export async function handleTurn(
       // Exact model-scoped availability precedes general task and pending-option classification.
       const modelAvailability = await modelAvailabilityTurn(conversation, input, api, workspaceOptions);
       if (modelAvailability) return modelAvailability;
+      if (conversation.kept && /^\s*(thanks?( you)?( very much| a lot)?|ok(ay)?|great|cool|nice|perfect|got it|hi|hello|hey)[\s.!,]*$/i.test(text)) {
+        if (!complete()) restore();
+        return ask("review", `Your query is still here: ${describeQuery(conversation.draft!.filters)}. Type a change, or ask something else.`, refineOptions);
+      }
+      if (!explicit) {
+        const result = await aboutResult();
+        if (result) return result;
+        const known = await knowledgeTurn({
+          text, conversation, api, models: registry, profile,
+          findStudies: (request) => studies.start(request),
+          isTool: (t) => apps.wanted(t),
+        });
+        if (known) {
+          note("task", "A question about a model, project or study.", "Answered from what IAMPARIS publishes about it; the classifier was not asked.");
+          const open = complete() ? "Your data query is unchanged; type a change to carry on with it." : "";
+          return { ...known, text: [known.text, known.kind === "answer" ? open : ""].filter(Boolean).join(" "), trace };
+        }
+        // A change typed after something else took over the conversation.
+        if (conversation.kept && !complete() && elliptical(text) && !["dimension", "studies", "apps"].includes(conversation.pending?.kind ?? "")) restore();
+      }
       const available = await naturalDiscoveryTurn(conversation, input, text, api);
       if (available) return { ...available, trace: [...trace, ...available.trace] };
       // Questions asked on the side keep the analysis, study search or tool search in progress.

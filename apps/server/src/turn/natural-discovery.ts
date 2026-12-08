@@ -234,7 +234,7 @@ export async function naturalDiscoveryTurn(
   });
 
   // Right after a model's description, "it" is that model.
-  const described = !conversation.draft && conversation.messages.at(-1)?.reply?.source === "IAMPARIS model registry"
+  const described = conversation.messages.at(-1)?.reply?.source === "IAMPARIS model registry"
     ? conversation.messages.at(-1)!.reply!.title?.replace(/\s*\(.*$/, "") : undefined;
   if (described) question = question.replace(/\b(?:it|this model|that model)\b/i, () => described);
   // "The same scenario" could keep only the scenario or the whole query: never guess which.
