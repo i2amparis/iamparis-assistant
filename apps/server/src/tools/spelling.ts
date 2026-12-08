@@ -114,12 +114,6 @@ function isKnown(word: string) {
   return stems.some((stem) => known.has(stem));
 }
 
-/** Whether the assistant's data, its place names or its English word list use this word. */
-export const isKnownWord = (word: string) => {
-  const lower = word.toLowerCase();
-  return isKnown(lower) || english.has(lower) || anchors.includes(lower);
-};
-
 const cache = new Map<string, string | undefined>();
 /** The anchor a misspelled word stands for, if exactly one is close enough. */
 function repair(word: string): string | undefined {

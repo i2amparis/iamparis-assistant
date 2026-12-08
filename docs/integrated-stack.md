@@ -76,3 +76,7 @@ Pushing to `main` of this repository deploys to the EOSC VM automatically.
 
 1. Set `IAM_HYBRID_DISCOVERY_ENABLED=0` and restart the assistant. Availability questions are then answered from the live API, and Python can be stopped.
 2. To remove the code as well, return to the previous commits: assistant `7ad11d8`, Python `c13355b`. Stored conversations need no migration.
+
+## Direct answers
+
+"How much does it drop?", "when does it peak?" and "which model is highest?" are computed in `turn/insights.ts` from the values in the table shown, for each series separately. Nothing is averaged, interpolated or converted. A highest value in the first or last reported year is not called a peak.

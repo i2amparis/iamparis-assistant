@@ -1,5 +1,5 @@
+import { readFileSync } from "node:fs";
 import { knownRegions, regionName } from "./catalog.ts";
-import { isKnownWord } from "./spelling.ts";
 
 /** Names in data/regions.json that list several spellings of one place. */
 const spellings: Record<string, string[]> = {
@@ -30,6 +30,7 @@ function phrases(id: string): { phrase: string; exactCase: boolean; alternative?
   return [
     { phrase: id, exactCase: code },
     ...(name ? (spellings[name] ?? [name]) : []).map((phrase) => ({ phrase, exactCase: false })),
+    ...(name === "United States America" || id === "USA" ? ["US", "U.S."] : []).map((phrase) => ({ phrase, exactCase: true })),
     ...(id === "EU" ? ["European Union"] : []).map((phrase) => ({ phrase, exactCase: false })),
     ...(id === "EU" ? [{ phrase: "Europe", exactCase: false, alternative: true }] : []),
     ...(id === "World" ? ["global", "worldwide"] : []).map((phrase) => ({ phrase, exactCase: false })),
@@ -72,22 +73,56 @@ const countries = letters.flatMap((a) =>
 const areas =
   /\b(scandinavia|siberia|latin america|north america|south america|central america|caribbean|oceania|balkans|sahel|antarctica|arctic|sub-saharan africa|southeast asia|central asia)\b/i;
 
+/** Words of variables, scenarios, definitions and study titles: "in transport", "for NDC". */
+const vocabulary = new Set(
+  ["variables", "glossary", "curation", "regions", "workspaces"].flatMap(
+    (name) =>
+      readFileSync(new URL(`../../../../data/${name}.json`, import.meta.url), "utf8")
+        .toLowerCase()
+        .match(/\p{L}+/gu) ?? [],
+  ),
+);
+// The city, unless the words around it say otherwise ("Paris Agreement", "IAM PARIS").
+vocabulary.delete("paris");
+const everyday = new Set(
+  ("detail details general total numbers number figures chart charts graph table tables full short particular comparison order case" +
+    " future past year years decade decades century percent absolute relative terms line bar both each every these those that this them " +
+    "what which there here more less same other another context contrast addition practice theory reality brief depth mind place parallel " +
+    "thesis report paper presentation class project homework research article work school university please english greek january february march april may june july august september october november december").split(" "),
+);
+const isOrdinary = (word: string) => {
+  const w = word.toLowerCase();
+  return [w, w.replace(/s$/, ""), w.replace(/ies$/, "y")].some((x) => vocabulary.has(x) || everyday.has(x));
+};
+
 /**
  * A place the text names that IAMPARIS has no region code for ("in Atlantis", "for Fiji"). Such a
  * request must never be answered with another region's numbers. Returns the name as typed.
+ * `except` lists further words that are not places, such as model names.
  */
-export function unknownPlace(text: string): string | undefined {
-  if (namedPlaces(text, [...knownRegions.map((r) => r.id), "EU", "World"]).length) return undefined;
+export function unknownPlace(text: string, except: string[] = []): string | undefined {
+  const known = namedPlaces(text, [...knownRegions.map((r) => r.id), "EU", "World"]);
+  if (known.length) {
+    // Beside a known place, only what is joined to it: "India vs Atlantis", "Fiji and India".
+    let marked = text;
+    for (const p of known) marked = marked.slice(0, p.start) + "#".repeat(p.end - p.start) + marked.slice(p.end);
+    const joint = "\\s*(?:,|&|\\band\\b|\\bor\\b|\\bvs\\.?|\\bversus\\b|\\bwith\\b|\\bthan\\b|\\bto\\b)\\s*(?:the\\s+)?";
+    const name = "(\\p{Lu}\\p{Ll}{3,})(?![\\p{L}\\p{N}_-])";
+    const beside = new RegExp(`#${joint}${name}`, "u").exec(marked)?.[1] ?? new RegExp(`(?<!^\\s*)\\b${name}${joint}#`, "u").exec(marked)?.[1];
+    return beside && !isOrdinary(beside) && !except.includes(beside.toLowerCase()) ? beside : undefined;
+  }
   for (const country of countries) {
     const span = findPhrase(text, country);
     if (span) return text.slice(span.start, span.end);
   }
   const area = areas.exec(text);
   if (area) return area[0];
-  // "in Atlantis", "for Atlantis", "what about Narnia": a word the assistant's data never uses.
-  for (const match of text.matchAll(/\b(in|for|within|about)\s+(?:the\s+)?(\p{L}{4,})/giu)) {
+  // "in Athens", "for Atlantis", "what about Narnia": not a word of the data or everyday English.
+  const rest = text.replace(/\b(?:iam\s+paris|paris\s+(?:agreement|reinforce|climate|targets?|goals?))\b/gi, " ");
+  for (const match of rest.matchAll(/\b(in|for|within|about)\s+(?:the\s+)?(\p{L}{4,})(?![\p{L}\p{N}_-])/giu)) {
     const capitalised = /^\p{Lu}\p{Ll}/u.test(match[2]);
-    if ((capitalised || match[1].toLowerCase() === "in") && !isKnownWord(match[2])) return match[2];
+    if ((capitalised || match[1].toLowerCase() === "in") && !isOrdinary(match[2]) && !except.includes(match[2].toLowerCase()))
+      return match[2];
   }
   return undefined;
 }

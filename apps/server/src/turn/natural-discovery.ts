@@ -33,16 +33,18 @@ const labels: Record<Target, [string, string]> = {
   year: ["year", "years"], workspace_code: ["study", "studies"],
 };
 const asksFor =
-  /^\s*(?:(?:and|so|ok|okay|now|then|also|please)[\s,]+)*(?:(?:for|in)\s+)?(?:which|what|list(?:\s+(?:all|me))?(?:\s+the)?|show(?:\s+me)?(?:\s+the)?)\s+(?:available\s+)?([\p{L}\s|]*?)\b(models?|scenarios?|variables?|indicators?|regions?|countr(?:y|ies)|years?|stud(?:y|ies)|workspaces?)\b/iu;
+  /^\s*(?:(?:and|so|ok|okay|now|then|also|please)[\s,]+)*(?:(?:for|in)\s+)?(?:which|what|list(?:\s+(?:all|me))?(?:\s+the)?|show(?:\s+me)?(?:\s+the)?)\s+(?:available\s+)?((?:(?!(?:in|for|of|and|then|does|do|is|are)\b)[\p{L}|]+\s+){0,3}?)(models?|scenarios?|variables?|indicators?|regions?|countr(?:y|ies)|years?|stud(?:y|ies)|workspaces?)\b/iu;
 const availability =
   /\b(available|availability|exists?|are there|(?:have|has|with|reports?|provides?|covers?|includes?)\b.*\b(?:data|values|results|observations|this|that|it)|(?:report|provide|cover)s?)\b/i;
 /** A question about the numbers themselves, or advice, is not an availability question. */
 const notAvailability =
   /\b(highest|lowest|most|least|largest|smallest|best|worst|above|below|under|over|exceeds?|more|less|fewer|than|compare|compared|versus|vs|increase|decrease|grow|growth|decline|reach|reaches|peak|negative|why|how|should|recommend|relevant|about|on this (?:site|platform)|site|platform|website|iam ?paris)\b/i;
+/** "Do you have any data for Greece?" asks what there is, unless it names a variable. */
+const anyData = /^\s*(?:do you have|is there|are there|have you got)\s+(?:any\s+|some\s+)?(?:data|results|numbers)\s+(?:for|on|about|in|from)\b/i;
 const refers = /\b(this|that|it|these|those|same)\b/i;
 const refersToStudy = /\b(this|that|the|current|same) (study|workspace)\b/gi;
 const functionWords = new Set(
-  ("which what list show me the a an is are was were do does did has have having with for in of on at to from and also now so ok okay then please can i you use get see find tell any all " +
+  ("which what list show me the a an is are was were do does did has have having with for in of on at to from and also now so ok okay then please can i you use get see find tell any some all got numbers until till since before after up starting " +
     "data dataset values value results result observations series available availability report reports reported provide provides provided cover covers covered coverage include includes included exist exists there published " +
     "model models scenario scenarios region regions country countries variable variables indicator indicators year years study studies workspace workspaces " +
     "this that it these those same scope selection query analysis between through across within projections").split(" "),
@@ -52,6 +54,7 @@ const wordsIn = (text: string) => text.match(/[\p{L}\p{N}]+/gu) ?? [];
 /** The kind of thing asked for, or nothing when this is not an availability question. */
 export function availabilityTarget(text: string): Target | undefined {
   if (text.length > 500 || /[\r\n]/.test(text)) return undefined;
+  if (anyData.test(text) && !notAvailability.test(text.replace(/\babout\b/i, ""))) return "variable";
   const match = asksFor.exec(text);
   if (!match || !availability.test(text) || notAvailability.test(text)) return undefined;
   // "Which studies cover steel?" is a study recommendation; only "which studies have this?" is ours.
@@ -60,6 +63,11 @@ export function availabilityTarget(text: string): Target | undefined {
 }
 
 type Scope = { filters: Filters; years: string[] };
+/** The scope of the availability answer just given, if the last reply was one. */
+export function lastAvailability(conversation: Conversation): Filters | undefined {
+  const last = conversation.messages.at(-1)?.reply;
+  return last?.trace.some((t) => t.subject === subject && t.outcome !== "error") ? last.filters : undefined;
+}
 /** The scope "this" refers to: the availability answer just given, else the current data query. */
 function currentScope(conversation: Conversation): Scope | undefined {
   const last = conversation.messages.at(-1)?.reply;
@@ -188,12 +196,17 @@ function shown(target: Target, value: string) {
     : undefined;
   return name && name !== value ? `${name} (${value})` : value;
 }
+const yearText = (years: string[]) =>
+  years.length === 1 ? `in ${years[0]}`
+  : years[0] === "1900" ? `up to ${years.at(-1)}`
+  : years.at(-1) === "2199" ? `from ${years[0]}`
+  : `in ${years[0]}–${years.at(-1)}`;
 function describe({ filters, years }: Scope) {
   const part = (d: Dimension, before: string) =>
     filters[d]?.length ? `${before}${filters[d]!.map((v) => (d === "workspace_code" ? `“${workspaces.find((w) => w.code === v)?.title ?? v}”` : shown(d, v))).join(", ")}` : "";
   return [
     part("variable", "for "), part("region", "in "), part("modelName", "from model "), part("scenario", "under scenario "),
-    years.length ? `with data in ${years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0]}` : "", part("workspace_code", "in the study "),
+    years.length ? `with data ${yearText(years)}` : "", part("workspace_code", "in the study "),
   ].filter(Boolean).join(" ");
 }
 
@@ -207,7 +220,7 @@ export async function naturalDiscoveryTurn(
   if (!("text" in input)) return undefined;
   const explicit = explicitWorkspace(text, workspaceOptions);
   if (explicit && !explicit.option) return undefined;
-  const question = (explicit?.body ?? text).replace(/\bbetween (\d{4}) and (\d{4})\b/gi, "$1 to $2")
+  let question = (explicit?.body ?? text)
     // Every answer here already covers all source units.
     .replace(/\bacross all (?:source )?units\b/i, " ");
   const target = availabilityTarget(question);
@@ -220,6 +233,10 @@ export async function naturalDiscoveryTurn(
     kind: "error", text: message, facts, trace: [decision(reason, "error")],
   });
 
+  // Right after a model's description, "it" is that model.
+  const described = !conversation.draft && conversation.messages.at(-1)?.reply?.source === "IAMPARIS model registry"
+    ? conversation.messages.at(-1)!.reply!.title?.replace(/\s*\(.*$/, "") : undefined;
+  if (described) question = question.replace(/\b(?:it|this model|that model)\b/i, () => described);
   // "The same scenario" could keep only the scenario or the whole query: never guess which.
   if (/\b(?:same|current|this|that)\s+(?:scenario|model|region|country|variable|year)\b/i.test(question))
     return conversation.draft?.lockedWorkspace
@@ -280,6 +297,8 @@ export async function naturalDiscoveryTurn(
   }
   if (chosen.problem) return unresolved(chosen.problem, "A named value could not be used exactly.");
   const topic = target === "variable" ? chosen.leftover : [];
+  // "Is there data on hydrogen in Japan?": showing it is the better answer.
+  if (topic.length && anyData.test(question)) return undefined;
   if (chosen.leftover.length && !topic.length) {
     const words = chosen.leftover.join(" ");
     const close = chosen.filters.variable ? [] : rankOptions(chosen.variables.map((v) => ({ id: v, label: v })), words)
@@ -352,11 +371,11 @@ export async function naturalDiscoveryTurn(
     title: `Available ${many}`,
     text: [
       matching.length
-        ? `${matching.length} ${matching.length === 1 ? one : many}${topic.length ? ` matching “${topic.join(" ")}”` : ""} available ${describe(scope)}${target === "year" ? `: ${listed[0]}${listed.length > 1 ? ` to ${listed.at(-1)}` : ""}` : ""}.`
+        ? `${anyData.test(question) ? "Yes: " : ""}${matching.length} ${matching.length === 1 ? one : many}${topic.length ? ` matching “${topic.join(" ")}”` : ""} available ${describe(scope)}${target === "year" ? `: ${listed[0]}${listed.length > 1 ? ` to ${listed.at(-1)}` : ""}` : ""}.`
         : `No ${many} have data ${describe(scope)}. Nothing else was substituted.`,
       listed.length > limit ? `The first ${limit} are listed.` : "",
       !study && !base.filters.workspace_code && filters.workspace_code && preferred !== filters.workspace_code[0]
-        ? "No study was named, so this one is assumed." : "",
+        ? "No study was named, so this one is assumed; others may differ." : "",
       fromLive && !request && target !== "year" && !scope.years.length ? "Listed by the results service; some may lack values for particular years." : "",
       notice,
       kept ? "All source units are covered; your data query is unchanged." : "",

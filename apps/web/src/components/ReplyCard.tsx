@@ -117,6 +117,8 @@ export function ReplyCard({
   );
   const rowFields = varying.length ? varying : (["scenario"] as const);
   const pages = (reply.actions ?? []).flatMap((a) => (a.type === "navigate" ? [a] : []));
+  // "Until 2050" is stored as a long span of years: show the published ones it selected.
+  const span = reply.years?.length ? (reply.plan?.years ?? reply.years) : [];
   return (
     <>
       {reply.title && <h3>{reply.title}</h3>}
@@ -212,8 +214,12 @@ export function ReplyCard({
           <div>
             <dt>Years</dt>
             <dd>
-              {reply.years?.length
-                ? `${reply.years[0]}${reply.years.length > 1 ? ` – ${reply.years.at(-1)}` : ""}`
+              {span.length
+                ? span[0] === "1900"
+                  ? `Up to ${span.at(-1)}`
+                  : span.at(-1) === "2199"
+                    ? `From ${span[0]}`
+                    : `${span[0]}${span.length > 1 ? ` – ${span.at(-1)}` : ""}`
                 : "All published years"}
             </dd>
           </div>
