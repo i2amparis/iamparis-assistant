@@ -32,33 +32,64 @@ const rowSchema = z.object({
   years: z.record(z.string(), z.number().finite().nullable()),
 });
 
+/** The service could not be reached; nothing is known about the data that was asked for. */
+export class ServiceUnavailable extends Error {}
+/** For lookups where one study's failure may be skipped: an outage must not read as "no data". */
+export const noneUnlessDown = (error: unknown): string[] => {
+  if (error instanceof ServiceUnavailable) throw error;
+  return [];
+};
+const passing = new Set([429, 502, 503, 504]);
+const retryDelays = [300, 1000];
+
+/**
+ * Fetch and read a response, trying again after a dropped connection or a passing server error.
+ * A timeout is not repeated: the user has already waited. `read` consumes the body.
+ */
+async function request<T>(service: string, url: string, init: RequestInit, read: (response: Response) => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    let timedOut = false;
+    try {
+      const response = await fetch(url, { ...init, signal: AbortSignal.timeout(config.apiTimeout), redirect: "error" });
+      if (!passing.has(response.status)) return await read(response);
+      await response.body?.cancel();
+    } catch (error) {
+      timedOut = (error as Error).name === "TimeoutError";
+      // fetch reports a lost connection as TypeError, also while the body is read.
+      if (!timedOut && !(error instanceof TypeError)) throw error;
+    }
+    if (timedOut || attempt >= retryDelays.length)
+      throw new ServiceUnavailable(`${service} ${timedOut ? "is not responding" : "cannot be reached"} right now, so I could not check the data. Please send your question again in a minute.`);
+    await new Promise((done) => setTimeout(done, retryDelays[attempt]));
+  }
+}
+
 /** Read bounded JSON from the configured results service; redirects are refused. */
 async function post(path: string, body: unknown): Promise<unknown> {
-  const response = await fetch(`${config.resultsUrl.replace(/\/$/, "")}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(config.apiTimeout),
-    redirect: "error",
-  });
-  if (!response.ok || !response.body)
-    throw new Error(
-      "The IAMPARIS results service is unavailable. Your selections have been kept; try again.",
-    );
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > config.maxResponseBytes) {
-      await reader.cancel();
-      throw new Error("This query is too large. Choose a narrower study or variable.");
-    }
-    chunks.push(value);
-  }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  const text = await request(
+    "The IAMPARIS results service",
+    `${config.resultsUrl.replace(/\/$/, "")}${path}`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) },
+    async (response) => {
+      if (!response.ok || !response.body)
+        throw new Error("The IAMPARIS results service is unavailable. Your selections have been kept; try again.");
+      const reader = response.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > config.maxResponseBytes) {
+          await reader.cancel();
+          throw new Error("This query is too large. Choose a narrower study or variable.");
+        }
+        chunks.push(value);
+      }
+      return Buffer.concat(chunks).toString("utf8");
+    },
+  );
+  return JSON.parse(text);
 }
 
 /** Build a live API adapter; distinct values are cached for five minutes per filter combination. */
@@ -70,14 +101,18 @@ export function liveResults(): Results {
     async models() {
       if (registry && registry.expires > Date.now()) return registry.models;
       const url = `${config.modelsUrl}?limit=-1&filter[status][_eq]=active&fields=id,modelName,long_name,institute,model_type,description`;
-      const response = await fetch(url, {
-        signal: AbortSignal.timeout(config.apiTimeout),
-        redirect: "error",
-      });
-      if (!response.ok) throw new Error("The model registry is unavailable. Try again shortly.");
-      const data = z
-        .object({ data: z.array(modelSchema).max(2000) })
-        .parse(await response.json()).data;
+      let payload: unknown;
+      try {
+        payload = await request("The IAMPARIS model registry", url, {}, async (response) => {
+          if (!response.ok) throw new Error("The model registry is unavailable. Try again shortly.");
+          return response.json();
+        });
+      } catch (error) {
+        // Descriptions change rarely: an older copy is better than none.
+        if (registry) return registry.models;
+        throw error;
+      }
+      const data = z.object({ data: z.array(modelSchema).max(2000) }).parse(payload).data;
       const models = data.map((m) => ({
         id: String(m.id),
         name: m.modelName,

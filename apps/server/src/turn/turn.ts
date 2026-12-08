@@ -45,7 +45,7 @@ import {
   namesStudy,
   scenarioLabel,
 } from "../tools/curation.ts";
-import type { Results } from "../tools/results.ts";
+import { noneUnlessDown, type Results, ServiceUnavailable } from "../tools/results.ts";
 import { facetNames, namedFacets } from "../tools/studies.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears as typedYears, yearsUntil } from "./analysis.ts";
@@ -794,7 +794,7 @@ export async function handleTurn(
       const variables = await Promise.all(
         options.map(async (o) => {
           const offered = values(
-            await api.distinct("variable", { workspace_code: [o.id] }).catch((): string[] => []),
+            await api.distinct("variable", { workspace_code: [o.id] }).catch(noneUnlessDown),
             "variable",
           );
           return (
@@ -981,7 +981,7 @@ export async function handleTurn(
           // The study was only assumed: use one that has every place.
           if (draft.assumed?.includes("workspace_code") && !draft.lockedWorkspace)
             for (const code of studiesToTry(draft.filters.workspace_code![0])) {
-              const regions = await api.distinct("region", { workspace_code: [code], variable: draft.filters.variable }).catch((): string[] => []);
+              const regions = await api.distinct("region", { workspace_code: [code], variable: draft.filters.variable }).catch(noneUnlessDown);
               if (code === draft.filters.workspace_code![0] || !several.places.every((p) => namedPlaces(p.text, regions).length)) continue;
               note("study", "The assumed study lacks one of the named regions.", "Moved to the first study that has them all.", code);
               conversation.draft = { filters: { workspace_code: [code] }, years: draft.years, goal: draft.goal, assumed: ["workspace_code"] };
@@ -1347,7 +1347,7 @@ export async function handleTurn(
       order.map(async (code) => {
         const regions = await api
           .distinct("region", { workspace_code: [code], variable: draft.filters.variable })
-          .catch((): string[] => []);
+          .catch(noneUnlessDown);
         return place ? codesOf(place, regions)[0] : regions.find((r) => r === region || name(r) === name(region));
       }),
     );
@@ -1395,13 +1395,13 @@ export async function handleTurn(
     for (const code of order) {
       const regions = await api
         .distinct("region", { workspace_code: [code] })
-        .catch((): string[] => []);
+        .catch(noneUnlessDown);
       const twin = regions.find((r) => r === region.id || name(r) === name(region.id));
       if (!twin) continue;
       const variables = (
         await api
           .distinct("variable", { workspace_code: [code], region: [twin] })
-          .catch((): string[] => [])
+          .catch(noneUnlessDown)
       ).filter((v) => v.split("|")[0] === family);
       if (!variables.length) continue;
       const place = regionName(region.id) ?? region.id;
@@ -2638,7 +2638,10 @@ export async function handleTurn(
       return {
         kind: "error",
         text:
-          error instanceof Error && !error.message.startsWith("[")
+          error instanceof ServiceUnavailable
+            ? `${error.message}${complete() ? ` Your query is unchanged: ${describeQuery(conversation.draft!.filters)}.` : ""}`
+            : // Parser and runtime errors mean nothing to a user.
+              error instanceof Error && !error.message.startsWith("[") && !(error instanceof TypeError || error instanceof SyntaxError)
             ? error.message
             : "The data service returned an unexpected response. Your selections have been kept; try again.",
         options: pendingBefore?.options,

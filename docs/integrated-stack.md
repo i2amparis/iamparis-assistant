@@ -16,6 +16,8 @@ Up to six variables can be shown together ("solar and wind electricity in India"
 
 A place named in the request is never replaced by another region: without data the assistant asks. Every scenario named is shown, or the reply says which one has no data. Averages, cumulative totals, shares and per-capita values are not calculated, and the reply says so.
 
+A dropped connection to the IAMPARIS API, or a 429/502/503/504 reply, is tried twice more within about 1.5 seconds. If it still fails, or after a 20-second timeout, the reply says the service cannot be reached and the query is kept; an outage is never reported as missing data.
+
 ## Requirements
 
 - Node.js 24+, pnpm 11
