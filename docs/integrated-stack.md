@@ -14,6 +14,8 @@ An empty Python answer is checked against the live API in the same scope, becaus
 
 Up to six variables can be shown together ("solar and wind electricity in India", "add wind", "remove solar"). Their values are never converted, and variables with different units are listed but not ranked. "And wind?" replaces a single variable; "add wind" keeps it. GraphMaker actions are offered for one variable only.
 
+Common quantities can be named in plain words ("coal use", "oil and gas demand", "temperature rise"; rules in `apps/server/src/turn/everyday.ts`). They apply only when every word is understood, and the reply says how an ambiguous name was read: "emissions" is CO2, fuel use is primary energy. GDP still asks for MER or PPP.
+
 A place named in the request is never replaced by another region: without data the assistant asks. Every scenario named is shown, or the reply says which one has no data. Averages, cumulative totals, shares and per-capita values are not calculated, and the reply says so.
 
 A dropped connection to the IAMPARIS API, or a 429/502/503/504 reply, is tried twice more within about 1.5 seconds. If it still fails, or after a 20-second timeout, the reply says the service cannot be reached and the query is kept; an outage is never reported as missing data.

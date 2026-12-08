@@ -33,6 +33,7 @@ describe("several variables in one message", () => {
     ["add hydrogen", [solar], { kind: "add", variables: ["Secondary Energy|Hydrogen"] }],
     ["add hydrogen unicorns", [solar], undefined],
     ["add GDP", [solar], undefined],
+    ["instead of solar show nuclear", [solar], undefined],
   ])("%s", (text, current, edit) => expect(variableEdit(text, current, all)).toEqual(edit));
   it("offers full names for an unclear addition", () => {
     expect(unmatchedAddition("add GDP", all)).toEqual({ name: "GDP", examples: ["GDP|MER", "GDP|PPP"] });

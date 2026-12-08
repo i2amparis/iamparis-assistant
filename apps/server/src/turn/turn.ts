@@ -51,6 +51,7 @@ import { correctSpelling } from "../tools/spelling.ts";
 import { buildPlan, requestedYears as typedYears, yearsUntil } from "./analysis.ts";
 import { modelAvailabilityTurn } from "./model-availability.ts";
 import { availabilityTarget, lastAvailability, naturalDiscoveryTurn } from "./natural-discovery.ts";
+import { everydayVariables } from "./everyday.ts";
 import { inFamily, namedScenarios, scenarioFor } from "./scenarios.ts";
 import { asksRankOnly, insight, needsRange, notComputed, operationOf } from "./insights.ts";
 import { elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
@@ -905,6 +906,16 @@ export async function handleTurn(
           available[d][0],
         );
       }
+    const first = draft.goal.split("\n")[0];
+    // "Coal use", "oil and gas demand", "emissions": plain names, when no label or phrase matches.
+    const labelled = open.includes("variable") && (curatedPick("variable", values(available.variable), first) ?? matchOption(values(available.variable), first));
+    const plain = open.includes("variable") && !labelled ? everydayVariables(withoutNames(first, available.modelName ?? []), available.variable) : undefined;
+    if (plain) {
+      draft.filters.variable = plain.variables;
+      draft.notice = [draft.notice, plain.note].filter(Boolean).join(" ") || undefined;
+      open.splice(open.indexOf("variable"), 1);
+      note("variable", "The message names a common quantity in plain words.", "Every word of it is understood, so the classifier was not asked.", plain.variables[0]);
+    }
     const picks = open.length
       ? await decide(
           Object.fromEntries(
@@ -937,7 +948,6 @@ export async function handleTurn(
           );
         draft.filters[d] = [value];
       }
-    const first = draft.goal.split("\n")[0];
     if (open.includes("variable")) {
       const named = severalVariables(withoutNames(first, available.modelName ?? []), available.variable, draft.filters.variable?.[0]);
       if (named) {
@@ -1631,8 +1641,11 @@ export async function handleTurn(
     const named =
       matchOption(variableOptions, request) ?? curatedPick("variable", variableOptions, request);
     // "and wind", "installed capacity instead": decided by wording, so the classifier is not asked.
-    const switched =
-      !named && current ? switchedVariable(available.variable, request, current) : undefined;
+    const spoken = named ? undefined : everydayVariables(withoutNames(request, available.modelName), available.variable);
+    const swapped = !named && !spoken?.full && current ? switchedVariable(available.variable, request, current) : undefined;
+    // "Coal use" is a name of its own; a bare "coal" first changes part of what is shown.
+    const plain = swapped ? undefined : spoken;
+    const switched = swapped ?? plain?.variables[0];
     const questions = {
       request: {
         question: "Does the user change the current data query, or make a new unrelated request?",
@@ -1670,8 +1683,8 @@ export async function handleTurn(
       picks.variable = { choice: switched, unspecified: false, curated: true };
       note(
         "variable",
-        `The follow-up swaps part of ${current}.`,
-        "Its new words and the rest of the current variable name this one exactly; the classifier was not asked.",
+        plain ? "The follow-up names a common quantity in plain words." : `The follow-up swaps part of ${current}.`,
+        plain ? "Every word of it is understood; the classifier was not asked." : "Its new words and the rest of the current variable name this one exactly; the classifier was not asked.",
         switched,
       );
     }
@@ -1744,6 +1757,10 @@ export async function handleTurn(
           ? [...new Set([...(draft.filters[d] ?? []), value(d)])]
           : [value(d)];
       draft.assumed = draft.assumed?.filter((a) => a !== d);
+    }
+    if (plain && (changes.includes("variable") || plain.variables.length > 1)) {
+      draft.filters.variable = [...new Set([...(adds ? (before.filters.variable ?? []) : []), ...plain.variables])];
+      draft.notice = [draft.notice, plain.note].filter(Boolean).join(" ") || undefined;
     }
     if (policies.length > 1) draft.filters.scenario = policies;
     // "Compare India and Japan": exactly those, whatever was shown before. "Add Spain and

@@ -4,6 +4,7 @@
  */
 import { matchOption, mentions as mentionsWord, says } from "../tools/catalog.ts";
 import { curatedPick } from "../tools/curation.ts";
+import { everydayVariables } from "./everyday.ts";
 
 const mentions = (text: string, word: string) => mentionsWord(text, word.toLowerCase());
 export const wordsOf = (value: string): string[] => value.toLowerCase().match(/[a-z0-9]+/g) ?? [];
@@ -101,6 +102,8 @@ const spare = /\b(and|also|add|include|plus|now|please|show|me|the|too|as well|w
 export type VariableEdit = { kind: "add" | "set"; variables: string[] } | { kind: "remove"; variables: string[] };
 /** A change to which variables are shown, read only when every word of it names one. */
 export function variableEdit(text: string, current: string[], available: string[]): VariableEdit | undefined {
+  // One of the two names is to be left out: read as a swap by the general path.
+  if (/\b(instead of|rather than)\b/i.test(text)) return undefined;
   const bare = (part: string) => part.replace(spare, " ").replace(/\s+/g, " ").trim();
   /** The one shown variable whose own words the part uses: "solar" of solar and wind. */
   const shown = (part: string) => {
@@ -115,11 +118,15 @@ export function variableEdit(text: string, current: string[], available: string[
     return found && wordsOf(part).every((w) => mentions(plain(found), w) || pick(part.replace(new RegExp(`\\b${w}\\b`, "i"), " "), available) !== found) ? found : undefined;
   };
   const meant = (part: string): string[] => {
-    const here = exact(part) ?? shown(part);
+    const plainly = everydayVariables(part, available);
+    const here = exact(part) ?? (plainly?.full ? undefined : shown(part));
     if (here) return [here];
+    // "Coal use" is a name of its own; a bare "coal" first completes what is shown.
+    if (plainly?.full) return plainly.variables;
     // "Capacity" after solar and wind generation is the capacity of both.
     const found = [...new Set(current.map((v) => switchedVariable(available, part, v)).filter((v) => v !== undefined))];
-    return found.filter((v) => wordsOf(part).every((w) => mentions(plain(v), w)));
+    const completed = found.filter((v) => wordsOf(part).every((w) => mentions(plain(v), w)));
+    return completed.length ? completed : (plainly?.variables ?? []);
   };
   const removing = /^\s*(?:and |now |please |but |ok |can you |could you )*(?:remove|drop|exclude|without|except(?: for)?|hide|delete|take out|leave out|omit|no)\s+(.+)$/i.exec(text);
   const parts = (removing?.[1] ?? text).split(new RegExp(`${joiner}|^\\s*(?:and|also)\\s+`, "iu")).map((p) => bare(p ?? "")).filter(Boolean);

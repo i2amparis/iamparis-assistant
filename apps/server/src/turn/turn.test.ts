@@ -168,7 +168,7 @@ describe("curated analysis", () => {
     const c = conversation();
     const reply = await handleTurn(
       c,
-      { text: "emissions in the EU" },
+      { text: "sectoral emissions in the EU" },
       api,
       jev({ route: "analysis", study: "eu-headed", region: "EU" }, [], ["variable"]),
     );
@@ -550,7 +550,7 @@ describe("classifier guesses and model families", () => {
           ];
         }),
       );
-    const reply = await handleTurn(conversation(), { text: "emissions in the EU" }, api, unsure);
+    const reply = await handleTurn(conversation(), { text: "sectoral emissions in the EU" }, api, unsure);
     expect(reply.kind).toBe("ask");
     expect(reply.options?.[0].id).toBe("Emissions|CO2|Energy");
   });

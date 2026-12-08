@@ -16,6 +16,7 @@ import { parseRequest, type DiscoveryRequest, type Target } from "../integration
 import { dimensions, type Conversation, type Decision, type Dimension, type Filters, type Option, type Reply, type TurnInput } from "../shared/types.ts";
 import { knownRegions, matchOption, mentions, rankOptions, regionName, says, workspaceOptions, workspaces } from "../tools/catalog.ts";
 import { curatedPick, scenarioLabel } from "../tools/curation.ts";
+import { everydayVariables } from "./everyday.ts";
 import { findPhrase, namedPlaces, type Span } from "../tools/places.ts";
 import type { Results } from "../tools/results.ts";
 import { requestedYears } from "./analysis.ts";
@@ -145,7 +146,11 @@ async function resolveIn(study: string, text: string, target: Target, base: Filt
   }
   const pickVariable = (t: string) => {
     const options: Option[] = variables.map((v) => ({ id: v, label: v }));
-    return (curatedPick("variable", options, t) ?? matchOption(options, t))?.id;
+    const named = (curatedPick("variable", options, t) ?? matchOption(options, t))?.id;
+    if (named) return named;
+    // "CO2", "coal use": plain names with one meaning. "Emissions" or a bare "solar" is not assumed.
+    const plain = everydayVariables(wordsIn(t).filter((w) => /^us(e|ed|age)$/i.test(w) || !functionWords.has(w.toLowerCase())).join(" "), variables);
+    return plain?.variables.length === 1 && plain.full && (!plain.note || plain.variables[0] !== "Emissions|CO2") ? plain.variables[0] : undefined;
   };
   const pickScenario = (t: string) =>
     curatedPick("scenario", scenarios.map((s) => ({ id: s, label: s })), t, study)?.id;

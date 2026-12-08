@@ -64,7 +64,7 @@ const domain =
   "definition explain documentation application library dashboard interactive";
 /** English words one edit from an anchor that the data happens not to use. */
 const english = new Set(
-  "would words worlds mission missions police polices tower lower powder poker polar sonar prize pride prime grade trace carton modal motel steal steer steep later wafer sturdy ethane germane trance franc chins indie grease tirade flows below allow belong".split(
+  "capita saharan would words worlds mission missions police polices tower lower powder poker polar sonar prize pride prime grade trace carton modal motel steal steer steep later wafer sturdy ethane germane trance franc chins indie grease tirade flows below allow belong".split(
     " ",
   ),
 );
