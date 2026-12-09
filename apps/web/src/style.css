@@ -1369,3 +1369,58 @@ details[open] > summary .chevron {
     display: inline-flex;
   }
 }
+
+/* Discovery results are availability, not pending selections or chart data. */
+.discovery-results {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  color: rgb(var(--text-2));
+  font-size: 13px;
+  min-width: 0;
+}
+.discovery-results details {
+  border: 1px solid rgb(var(--ink) / 0.13);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.discovery-results summary {
+  cursor: pointer;
+  color: rgb(var(--text-1));
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.discovery-panel { margin-top: 12px; }
+.discovery-search { display: grid; gap: 5px; }
+.discovery-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  background: rgb(var(--surface-base));
+  border: 1px solid rgb(var(--ink) / 0.2);
+  border-radius: var(--radius-sm);
+}
+.discovery-count { margin: 10px 0 6px; }
+.discovery-options {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 6px 0 0;
+  max-height: 24rem;
+  overflow-y: auto;
+}
+.discovery-options li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgb(var(--ink) / 0.08);
+}
+.discovery-label, .discovery-id, .discovery-provenance dd { overflow-wrap: anywhere; white-space: pre-wrap; }
+.discovery-id { display: block; color: rgb(var(--text-3)); }
+.discovery-series { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.discovery-provenance { margin: 10px 0 0; }
+.discovery-provenance div { margin-top: 8px; }
+.discovery-provenance dt { font-weight: 600; }
+.discovery-provenance dd { margin: 2px 0 0; }

@@ -1,0 +1,15 @@
+# Phase 4E — explicit opt-in active pilot
+
+The Phase 4D commit must be clean, with exact known ancestry, file hashes and the corrected deterministic shadow test. No Python, schema, browser, dependency, DB migration or remote Git changes.
+
+## Routing
+
+Only server settings `IAM_HYBRID_DISCOVERY_ENABLED=1`, `IAM_HYBRID_DISCOVERY_MODE=active`, and `IAM_DISCOVERY_ACTIVE_ENABLED=1` enable this pilot. The only active grammar is `Which years have data for this across all source units?` (or `Which years are available for this across all source units?`). The existing policy still requires a verified explicit preceding native result, no unresolved selection, no chart context, no assumed filters, and all years. The longer explicit wording is deliberate: native Plan units are canonicalized and cannot be pinned to raw Python identifiers. No ordinary contextual question silently broadens scope. No new alias or dimension removal. Other turns follow the existing native/shadow behavior. Native `draft`, `pending`, and history are untouched by a successful active call. The native result is not claimed to have the same snapshot. The user-facing response says all source units and cached dataset. `discovery` contains the complete validated structured response, with snapshot and digest, not a Plan or numeric observations. The existing read-only mapper previews at most 20 options; no pending tokens, options, actions, charts or navigation are created. A subsequent turn cannot use this availability reply as proof of a new native scope: the existing context verifier requires the immediately preceding native result.
+
+## Failure policy
+
+Capacity (2 active executions per process), transport, timeout, rate limit, not ready and remote deadline fall back to the original native handler, explicitly prefixed with a notice that no Python availability result was returned. Native is not a validated substitute for Python availability. No automatic retry. Integrity, authorization, configuration, broad scope, source conflict, stale snapshot, invalid response and other failures are mapped to a sanitized error instead of offering unverified data. Valid no_data remains an authoritative cached result. A total deadline (`IAM_DISCOVERY_ACTIVE_BUDGET_MS`, 200–5000, default 1500) bounds added waiting; each SDK call is capped at half the budget, with capacity held until I/O settles. Capabilities and response fingerprint checked, no capability cache. Server keys never placed in the response.
+
+## Tests
+
+30 standalone active checks plus 210 previous standalone checks, 6 normal new handleTurn tests plus 1 optional live test. Live uses actual Python HTTP and actual handleTurn with a deterministic synthetic native prior result; not full conversation via browser or native upstream. Set `IAM_DISCOVERY_ACTIVE_LIVE=1` only for isolated live Vitest test. Test with existing feature flags off for regressions. Real end-to-end coverage and comparative evaluation are Phase 4F/G. Deployment and grammar expansion are not included.

@@ -1,3 +1,5 @@
+import type { DiscoveryResponse } from "../integrations/discovery-v1/schema.ts";
+
 export const dimensions = [
   "workspace_code",
   "variable",
@@ -108,6 +110,8 @@ export type Draft = {
   filters: Filters;
   years: string[];
   goal: string;
+  /** Exact workspace explicitly selected by the user; native resolution may not switch it. */
+  lockedWorkspace?: string;
   /** Dimensions filled by a default because the user named none (all models, World, …). */
   assumed?: Dimension[];
   /** Assumptions already explained to the user. */
@@ -214,6 +218,8 @@ export type Reply = {
   title?: string;
   source?: string;
   url?: string;
+  /** Validated read-only availability result; never a pending selection. */
+  discovery?: DiscoveryResponse;
   options?: Option[];
   /** How many leading options to show as suggestions; the rest stay behind search. */
   featured?: number;
@@ -257,8 +263,11 @@ export type Conversation = {
   /** The tool search in progress in the Application Library. */
   finder?: Finder;
   pending?: Pending;
-  /** The model last described, so "who developed it?" can be answered. */
-  subject?: { kind: "model"; id: string };
+  /** The model, study or project last described, so "who developed it?" can be answered. */
+  subject?: { kind: "model" | "models" | "study" | "project"; id: string };
+  /** The last data query that gave a result, and the one before it ("go back"). */
+  kept?: Draft;
+  previous?: Draft;
 };
 export type TurnInput = ({ text: string } | { token: string; option: string }) & {
   context?: PageContext;

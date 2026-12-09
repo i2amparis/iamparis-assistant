@@ -114,7 +114,8 @@ describe("curated analysis", () => {
     );
     expect(calls).toEqual([
       ["route", "study"],
-      ["variable", "region", "modelName", "scenario"],
+      // "CO2 emissions" is settled by wording, so no variable question.
+      ["region", "modelName", "scenario"],
     ]);
     expect(reply.kind).toBe("result");
     expect(reply.plan?.years).toEqual(["2050"]);
@@ -168,7 +169,7 @@ describe("curated analysis", () => {
     const c = conversation();
     const reply = await handleTurn(
       c,
-      { text: "emissions in the EU" },
+      { text: "sectoral emissions in the EU" },
       api,
       jev({ route: "analysis", study: "eu-headed", region: "EU" }, [], ["variable"]),
     );
@@ -550,7 +551,7 @@ describe("classifier guesses and model families", () => {
           ];
         }),
       );
-    const reply = await handleTurn(conversation(), { text: "emissions in the EU" }, api, unsure);
+    const reply = await handleTurn(conversation(), { text: "sectoral emissions in the EU" }, api, unsure);
     expect(reply.kind).toBe("ask");
     expect(reply.options?.[0].id).toBe("Emissions|CO2|Energy");
   });

@@ -1,9 +1,17 @@
 import { dimensions, type Draft, type Plan, type ResultRow } from "../shared/types.ts";
 import { workspaces } from "../tools/catalog.ts";
 
+const firstYear = 1900;
+const lastYear = 2199;
+const yearSpan = (start: number, end: number) =>
+  Array.from({ length: Math.max(0, end - start + 1) }, (_, i) => String(start + i));
+export const yearsUntil = (year: string) => yearSpan(firstYear, Number(year));
+
 /** Extract literal years and bounded year ranges without inventing a time horizon. */
 export function requestedYears(text: string): string[] {
-  const range = text.match(/\b((?:19|20|21)\d{2})\s*(?:to|through|[-–])\s*((?:19|20|21)\d{2})\b/i);
+  const range =
+    text.match(/\b((?:19|20|21)\d{2})\s*(?:to|through|until|till|up to|[-–])\s*((?:19|20|21)\d{2})\b/i) ??
+    text.match(/\bbetween\s+((?:19|20|21)\d{2})\s+and\s+((?:19|20|21)\d{2})\b/i);
   if (range) {
     const start = Number(range[1]),
       end = Number(range[2]);
@@ -11,7 +19,18 @@ export function requestedYears(text: string): string[] {
       throw new Error("Choose a year range in ascending order, at most 200 years long.");
     return Array.from({ length: end - start + 1 }, (_, i) => String(start + i));
   }
-  return [...new Set(text.match(/\b(?:19|20|21)\d{2}\b/g) ?? [])];
+  // One open end: "until 2050" is every year up to 2050, "after 2030" every later one.
+  const open = text.match(/\b(until|till|up to|through|before|since|after|from|starting(?: in)?)\s+((?:19|20|21)\d{2})\b/i);
+  if (open && text.match(/\b(?:19|20|21)\d{2}\b/g)?.length === 1) {
+    const word = open[1].toLowerCase();
+    const year = Number(open[2]);
+    return /^(until|till|up to|through|before)$/.test(word)
+      ? yearSpan(firstYear, word === "before" ? year - 1 : year)
+      : yearSpan(word === "after" ? year + 1 : year, lastYear);
+  }
+  // "In 1850" is a year too, so that it is said to have no data; "2300 MW" is not.
+  const far = [...text.matchAll(/\b(?:in|by|until|since|year)\s+(1[0-8]\d{2}|2[2-9]\d{2})(?=\s*(?:[?.!,;]|$|and\b|for\b|in\b|from\b|under\b|please\b))/gi)].map((m) => m[1]);
+  return [...new Set([...(text.match(/\b(?:19|20|21)\d{2}\b/g) ?? []), ...far])];
 }
 
 /** Validate each selected scenario and requested year against returned observations before export. */
@@ -27,8 +46,9 @@ export function buildPlan(draft: Draft, input: ResultRow[]): Plan {
     if (!rows.some((row) => row.scenario === scenario))
       throw new Error(`No data remains for ${scenario}. Change the scenario selection.`);
   }
-  const units = new Set(rows.map((row) => row.unit));
-  if (units.size > 1)
+  // Different variables may differ in unit (EJ and GW); one variable may not.
+  const units = new Map<string, string>();
+  if (rows.some((row) => (units.get(row.variable) ?? (units.set(row.variable, row.unit), row.unit)) !== row.unit))
     throw new Error(
       "These results use different units. Narrow the selection before comparing them.",
     );

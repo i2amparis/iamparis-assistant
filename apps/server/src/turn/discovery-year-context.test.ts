@@ -1,0 +1,39 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { handleTurn } from "./turn.ts";
+import { targets, type DiscoveryRequest, type DiscoveryResponse } from "../integrations/discovery-v1/schema.ts";
+import type { Conversation, Reply, ResultRow } from "../shared/types.ts";
+import { scientificRequest } from "./scientific-binding.ts";
+const bytes=readFileSync(new URL("../../../../integration/benchmark/freeze-v2/candidates-v2.json",import.meta.url));
+if(createHash("sha256").update(bytes).digest("hex")!=="7b372e81eeddc79a9c8f879c4e919bdab1812600824eb21a0beb50f4d56217e1")throw Error("Unexpected benchmark digest");
+type Case={id:string;turns:string[];scope:Record<string,string[]>;expected:string[]};
+const cases:Case[]=JSON.parse(bytes.toString()).scenarios;
+const yearCase=cases.find(c=>c.id==="YEAR-10")!, modelCase=cases.find(c=>c.id==="MODEL-09")!;
+const followup="And which years are available for the same scope across all source units?";
+const control="In workspace afolu, Which years are available across all source units for variable Agricultural Demand, region Africa_Eastern?";
+const digest="a".repeat(64), snapshot="00000000-0000-4000-8000-000000000001";
+const caps={schema_version:"1.0",engine:"iam-data-chatbot",discovery:{targets:[...targets],max_options:500,year_modes:["all","discrete","range"],stateful:false},source_digest:digest};
+const json=(value:unknown)=>new Response(JSON.stringify(value),{headers:{"Content-Type":"application/json"}});
+function config(mock=true){for(const k of ["IAM_HYBRID_DISCOVERY_ENABLED","IAM_DISCOVERY_ACTIVE_ENABLED","IAM_DISCOVERY_EXPLICIT_MODEL_SCENARIO_ENABLED","IAM_DISCOVERY_EXPLICIT_VARIABLE_REGION_ENABLED","IAM_DISCOVERY_EXPLICIT_YEAR_ENABLED","IAM_DISCOVERY_EXPLICIT_CONTEXT_ENABLED"])vi.stubEnv(k,"1");vi.stubEnv("IAM_HYBRID_DISCOVERY_MODE","active");vi.stubEnv("IAM_DISCOVERY_ACTIVE_BUDGET_MS","5000");if(mock){vi.stubEnv("IAM_DISCOVERY_API_KEY","local-mock-key");vi.stubEnv("IAM_DISCOVERY_BASE_URL","http://127.0.0.1:8000");}}
+const fresh=():Conversation=>({id:"year-context",title:"test",messages:[]});
+function remember(c:Conversation,text:string,r:Reply){c.messages.push({id:"user-1",role:"user",text},{id:"assistant-1",role:"assistant",text:r.text,reply:r});return JSON.parse(JSON.stringify(c)) as Conversation;}
+const denied=()=>vi.fn(async():Promise<never>=>{throw Error("unexpected native execution");});
+function setup(){const no=denied();return {no,api:{distinct:no,rows:no,exactRows:no,models:no}};}
+function mockRemote(){const requests:DiscoveryRequest[]=[];const remote=vi.fn(async(url:string,init?:RequestInit)=>{if(String(url).endsWith("/capabilities"))return json(caps);const req=JSON.parse(String(init?.body)) as DiscoveryRequest;requests.push(req);const {snapshot_id:_pin,...base}=req;const values=req.target==="year"?yearCase.expected:modelCase.expected;return json({...base,engine:"iam-data-chatbot",status:"ok",options:values.map(value=>({value,label:value,series_count:1})),provenance:{snapshot_id:snapshot,cache_timestamp:null,source_digest:digest,matched_series_count:1}});});vi.stubGlobal("fetch",remote);return {remote,requests};}
+function check(r:Reply,id:string,target:string,filters:Record<string,string[]>,expected?:string[]){if(r.kind!=="answer")console.log("PHASE4G6E5D-FAIL",JSON.stringify({id,kind:r.kind,error:"discovery_error" in r?r.discovery_error:null,active_reason:r.trace.find(t=>t.subject==="hybrid-discovery-active")?.reason??null}));expect(r.kind,id).toBe("answer");expect(r.trace.some(t=>t.subject==="hybrid-discovery-active"&&t.choice==="python-discovery"&&t.outcome==="accepted")).toBe(true);expect(r).toHaveProperty("discovery.target",target);expect(r).toHaveProperty("discovery.status","ok");expect(r).toHaveProperty("discovery.filters",filters);expect(r).toHaveProperty("discovery.years",{mode:"all"});if(!("discovery" in r))throw Error("missing discovery");const d=r.discovery as DiscoveryResponse;if(expected)expect(d.options.map(o=>o.value).sort()).toEqual([...expected].sort());for(const k of ["plan","token","options","actions"])expect(r).not.toHaveProperty(k);return d;}
+function log(id:string,r:Reply,d:DiscoveryResponse){console.log("PHASE4G6E5D-LIVE",JSON.stringify({id,target:d.target,filters:d.filters,years:d.years,options:d.options,provenance:d.provenance,trace:r.trace.find(t=>t.subject==="hybrid-discovery-active"),official_scoring_allowed:false}));}
+afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();});
+describe("Phase 4G.6e.5d year and same-scope context",()=>{
+  it("YEAR-10 full turn preserves scope",async()=>{config();const {remote}=mockRemote(),{no,api}=setup(),c=fresh(),before=structuredClone(c);const r=await handleTurn(c,{text:yearCase.turns[0]},api,no);check(r,"YEAR-10","year",yearCase.scope,yearCase.expected);expect(c).toEqual(before);expect(no).not.toHaveBeenCalled();expect(remote).toHaveBeenCalledTimes(2);});
+  it("context from serialized owned history preserves filters and pins snapshot",async()=>{config();const {remote,requests}=mockRemote(),{no,api}=setup(),c=fresh(),text=modelCase.turns[0];const r=await handleTurn(c,{text},api,no);check(r,"MODEL-09","modelName",modelCase.scope,modelCase.expected);const history=remember(c,text,r),before=structuredClone(history);const next=await handleTurn(history,{text:followup},api,no);check(next,"same-scope","year",modelCase.scope,yearCase.expected);expect(requests[1].snapshot_id).toBe(snapshot);expect(requests[1].filters.modelName).toBeUndefined();expect(history).toEqual(before);expect(no).not.toHaveBeenCalled();expect(remote).toHaveBeenCalledTimes(4);});
+  it("scientific route with all opt-ins stays deterministic",async()=>{config();const text="In workspace afolu, For model GCAM-PR 7.0, scenario Cons_All, variable Agricultural Demand, region Africa_Eastern, in source unit million t DM/yr: What is the value in 2005?";const req=scientificRequest(text)!;const row:ResultRow={...req.scope,years:{"2005":12}};const {no,api}=setup(),exactRows=vi.fn(async()=>[row]),remote=denied();vi.stubGlobal("fetch",remote);const c=fresh(),before=structuredClone(c);const r=await handleTurn(c,{text},{...api,exactRows},no);expect(r.kind).toBe("answer");expect(r.text).toContain("12 million t DM/yr");expect(r).not.toHaveProperty("discovery");expect(exactRows).toHaveBeenCalledTimes(1);expect(no).not.toHaveBeenCalled();expect(remote).not.toHaveBeenCalled();expect(c).toEqual(before);});
+  it.skipIf(process.env.IAM_DISCOVERY_YEAR_CONTEXT_LIVE!=="1")("four real discovery turns: frozen year and controlled same-scope comparison",async()=>{
+    config(false);const {no,api}=setup();const pause=()=>new Promise<void>(resolve=>setTimeout(resolve,5000));
+    const c1=fresh(),r1=await handleTurn(c1,{text:yearCase.turns[0]},api,no),d1=check(r1,"YEAR-10","year",yearCase.scope,yearCase.expected);log("YEAR-10",r1,d1);
+    await pause();const c2=fresh(),text=modelCase.turns[0],r2=await handleTurn(c2,{text},api,no),d2=check(r2,"MODEL-09-control","modelName",modelCase.scope,modelCase.expected);log("MODEL-09-control",r2,d2);
+    await pause();const history=remember(c2,text,r2),before=structuredClone(history),r3=await handleTurn(history,{text:followup},api,no),d3=check(r3,"SAME-SCOPE-YEAR","year",modelCase.scope);expect(history).toEqual(before);expect(d3.provenance.snapshot_id).toBe(d2.provenance.snapshot_id);log("SAME-SCOPE-YEAR",r3,d3);
+    await pause();const r4=await handleTurn(fresh(),{text:control},api,no),d4=check(r4,"EXPLICIT-YEAR-CONTROL","year",modelCase.scope);log("EXPLICIT-YEAR-CONTROL",r4,d4);
+    expect(d3.options).toEqual(d4.options);expect(d3.provenance).toEqual(d4.provenance);expect(new Set([d1,d2,d3,d4].map(d=>d.provenance.snapshot_id)).size).toBe(1);expect(new Set([d1,d2,d3,d4].map(d=>d.provenance.source_digest)).size).toBe(1);expect(no).not.toHaveBeenCalled();
+  },90000);
+});

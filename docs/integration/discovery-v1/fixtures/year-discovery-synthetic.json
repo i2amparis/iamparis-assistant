@@ -1,0 +1,78 @@
+{
+  "request": {
+    "schema_version": "1.0",
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "target": "year",
+    "filters": {
+      "workspace_code": [
+        "world-headed"
+      ],
+      "variable": [
+        "Capacity|Electricity|Wind"
+      ],
+      "region": [
+        "EU"
+      ],
+      "scenario": [
+        "PR_Baseline"
+      ],
+      "unit": [
+        "GW"
+      ],
+      "modelName": [
+        "gcam"
+      ]
+    },
+    "years": {
+      "mode": "all"
+    }
+  },
+  "response": {
+    "schema_version": "1.0",
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "engine": "iam-data-chatbot",
+    "status": "ok",
+    "target": "year",
+    "filters": {
+      "workspace_code": [
+        "world-headed"
+      ],
+      "variable": [
+        "Capacity|Electricity|Wind"
+      ],
+      "region": [
+        "EU"
+      ],
+      "scenario": [
+        "PR_Baseline"
+      ],
+      "unit": [
+        "GW"
+      ],
+      "modelName": [
+        "gcam"
+      ]
+    },
+    "years": {
+      "mode": "all"
+    },
+    "options": [
+      {
+        "value": "2030",
+        "label": "2030",
+        "series_count": 1
+      },
+      {
+        "value": "2050",
+        "label": "2050",
+        "series_count": 1
+      }
+    ],
+    "provenance": {
+      "snapshot_id": "00000000-0000-4000-8000-000000000002",
+      "cache_timestamp": "2026-12-02T13:59:24.744728+00:00",
+      "source_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "matched_series_count": 1
+    }
+  }
+}
