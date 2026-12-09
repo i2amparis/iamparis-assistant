@@ -122,6 +122,8 @@ Follow `docs/deployment.md` for the assistant. Run Python on the same machine on
 
 Pushing to `main` of this repository deploys to the EOSC VM automatically.
 
+For the assistant on EOSC calling the Python service on Dokku (settings, health checks, staging), see `docs/integration/hybrid-handover.md`.
+
 ## Rollback
 
 1. Set `IAM_HYBRID_DISCOVERY_ENABLED=0` and restart the assistant. Availability questions are then answered from the live API, and Python can be stopped.
