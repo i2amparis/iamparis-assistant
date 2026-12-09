@@ -33,8 +33,8 @@ function mode(m:string,live=false){
   vi.stubEnv("IAM_DISCOVERY_ACTIVE_ENABLED","1");
   vi.stubEnv("IAM_DISCOVERY_SHADOW_ENABLED","0");
   vi.stubEnv("IAM_DISCOVERY_ACTIVE_BUDGET_MS",live?"5000":"600");
-  vi.stubEnv("IAM_DISCOVERY_BASE_URL","http://127.0.0.1:8000");
-  if(!live)vi.stubEnv("IAM_DISCOVERY_API_KEY","local-mock-key");
+  // Live runs use the configured endpoint and key (any port); only mocked runs pin a fixed origin.
+  if(!live){vi.stubEnv("IAM_DISCOVERY_BASE_URL","http://127.0.0.1:8000");vi.stubEnv("IAM_DISCOVERY_API_KEY","local-mock-key");}
 }
 function mockRemote(fault:string){return vi.fn(async (url:string,init?:RequestInit)=>{
   const isCaps=String(url).endsWith("/capabilities");

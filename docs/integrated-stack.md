@@ -1,6 +1,6 @@
 # Integrated assistant: running and operating it
 
-The TypeScript assistant is the only user-facing application and owns all conversation state. The Python service (`iam-data-chatbot`, branch `feature/integrated-discovery`) is a stateless helper that answers one kind of question: which models, scenarios, variables, regions, years or studies have data for an exact scope.
+The TypeScript assistant is the only user-facing application and owns all conversation state. The Python service (`iam-data-chatbot`; integration branch `feature/chatbot-assistant-integration` on its remote, local work on `feature/canonical-scientific-identity`) is a stateless helper that answers one kind of question: which models, scenarios, variables, regions, years or studies have data for an exact scope.
 
 | Question | Answered by |
 |---|---|
@@ -25,7 +25,8 @@ A dropped connection to the IAMPARIS API, or a 429/502/503/504 reply, is tried t
 - Node.js 24+, pnpm 11
 - Python 3.12 (tested), and `uv` or another way to create a virtual environment
 - Ollama on port 11434 with `qwen3:4b`, `qwen3:0.6b-q4_K_M` and `nomic-embed-text`. No OpenAI key is needed.
-- Both repositories side by side, or `IAM_PYTHON_REPO` set to the Python one
+- `IAM_PYTHON_REPO` set to the Python repository to run. The script assumes no default location, so another checkout (for example an older copy beside this one) is never picked up by accident.
+- A Python interpreter with the Python requirements and `uvicorn`: `$IAM_PYTHON_REPO/.venv/bin/python`, or any other one named in `IAM_PYTHON_BIN` (for example a conda environment)
 
 ```bash
 cd iamparis-assistant && pnpm install --frozen-lockfile
@@ -35,18 +36,29 @@ cd ../iam-data-chatbot && uv venv --python 3.12 .venv && uv pip install --python
 ## Start, check, stop
 
 ```bash
+export IAM_PYTHON_REPO=/path/to/iam-data-chatbot
+export IAM_PYTHON_BIN=/path/to/python          # optional; default $IAM_PYTHON_REPO/.venv/bin/python
+export IAM_PYTHON_PORT=8001 PORT=8788          # optional; these are the defaults
+export DATABASE_PATH=/path/to/conversations.db # optional; default .run/conversations.db
+scripts/local-stack.sh config        # what would be used; prints no secret
 scripts/local-stack.sh start         # Python, then the UI build and the assistant
 scripts/local-stack.sh status
 scripts/local-stack.sh stop          # assistant, then Python
 scripts/local-stack.sh stop-python   # or start-python: the assistant keeps running
 ```
 
-Open http://127.0.0.1:8788. Start Ollama first. With a warm cache Python is ready in about 20 seconds; the first start downloads every study and can take several minutes. The script never stops a process it did not start. Logs, process ids and the generated service key are in `.run/` (ignored by git).
+Open http://127.0.0.1:8788. Start Ollama first. With a warm cache Python is ready in about 20 seconds; the first start downloads every study and can take several minutes.
+
+- **Ports.** Python uses 8001 by default, so a Python service already running on 8000 (for example a standalone `/query` instance) is left alone. A port that is already in use stops the start; nothing is taken over or killed.
+- **Processes.** `stop` stops only the processes this script started: it checks both the pid file in `.run/` and the process's command line before sending a signal.
+- **Cache.** The Results API and models URLs (`REST_API_FULL`, `REST_MODELS_URL`) and the local LLM come from the Python repository's own `.env`; the script does not set them. The results cache file is named after the Results URL, so the existing cache is reused and no new download starts. Setting either URL in the shell overrides the `.env` and can start a full download into a new cache file; `config` says which applies.
+- **Database.** The assistant stores conversations in `DATABASE_PATH`, by default `.run/conversations.db`, separate from the `data/conversations.db` used without the script.
+- **Files.** Logs, process ids, the generated service key, the Python evaluation-feedback log and monitoring counters are in `.run/` (ignored by git). The tracked evaluation log in the Python repository is not written.
 
 | Service | Port | Health check |
 |---|---|---|
 | Assistant and UI | 8788 (`PORT`) | `GET /api/status`: `discovery` is `ready`, `unavailable` or `off` |
-| Python Discovery | 8000 (`IAM_PYTHON_PORT`) | `GET /health`: `"status":"ready"` |
+| Python Discovery | 8001 (`IAM_PYTHON_PORT`) | `GET /health`: `"status":"ready"` |
 | Ollama | 11434 | `GET /api/tags` |
 
 ## Configuration
@@ -63,16 +75,36 @@ Python:
 
 - `IAM_DISCOVERY_API_KEY`: must match the assistant's; unset disables Discovery
 - `IAM_API_KEY`: protects `/query`, `/status` and `/monitoring`
-- `REST_MODELS_URL`, `REST_API_FULL`, `LOCAL_LLM_MODEL`, `LOCAL_LLM_REASONING_EFFORT`, `IAM_EMBEDDING_MODEL`
+- `REST_MODELS_URL`, `REST_API_FULL`, `LOCAL_LLM_MODEL`, `LOCAL_LLM_REASONING_EFFORT`, `IAM_EMBEDDING_MODEL`: read from the Python `.env`; the script passes them on only if set in the shell
 - `IAM_RATE_LIMIT_PER_MINUTE`: all users arrive from the assistant's address and each answer takes two calls, so the default of 30 allows only 15 answers a minute. The script sets 1200.
 - `IAM_CACHE_MAX_AGE_HOURS`: cache refresh
-- `IAM_EVAL_FEEDBACK_ENABLED=0`: keeps the tracked evaluation log unchanged
+- `IAM_EVAL_FEEDBACK_ENABLED=0`, `IAM_EVAL_FEEDBACK_LOG`, `IAM_MONITORING_STATE`: set by the script so the tracked evaluation log is unchanged
 
 ## Authentication boundaries
 
 - Browser to assistant: an opaque session id separates conversations; it is not a login. Origins and hosts are allow-listed.
 - Assistant to Python: `X-API-Key`, sent by the server only. The browser never reaches Python.
 - Both services listen on loopback.
+- The Discovery key is one shared secret for the whole assistant: it identifies the assistant, not a user, and is not rotated automatically. Delete `.run/discovery.key` and restart both services to change it. Python accepts any caller holding it; there is no per-user scope or rate limit behind it.
+
+## Live tests against a running stack
+
+The live tests use the configured endpoint and key, on any port:
+
+```bash
+export IAM_DISCOVERY_BASE_URL=http://127.0.0.1:8001
+export IAM_DISCOVERY_API_KEY="$(cat .run/discovery.key)"
+IAM_DISCOVERY_ACTIVE_LIVE=1 pnpm --filter server exec vitest run src/turn/benchmark-hybrid-policy.test.ts
+```
+
+## Known limitations
+
+- **Source model names that differ only in case** (`GCAM` in the net-zero study, `gcam` in "Where is the world headed?"; also E3ME/e3me, MUSE/muse, ALADIN/aladin, FORECAST/forecast, GEMINI-E3/Gemini-E3/gemini_e3) are different source models. Without a named study the assistant asks which study is meant, instead of assuming one; inside a named study the study's own model is used.
+- **Identifiers with outer whitespace.** Discovery v1 rejects identifiers with leading or trailing spaces, so 2,071 of the 658,336 cached rows (0.31%: for example `South Korea ` in decipher, `Benchmarking|Buildings|CO2 intensity ` in index-decomp) cannot be addressed through it. A trimmed name returns `no_data`; nothing is widened. A fix needs a contract decision (v1.1) and is not part of v1.
+- **Discovery key and scope.** The v1 key identifies series by six fields (study, model name, scenario, variable, region, unit), without `modelId` or `resultId`.
+- **Cache coverage.** The Python cache can lack newer studies, so empty Python answers are re-checked against the live API.
+- **Cache precision.** Values are kept as published (binary64); answers are not rounded before calculation, and a newer snapshot can differ from the cache until it refreshes (`IAM_CACHE_MAX_AGE_HOURS`).
+- **Golden tests.** Three Python golden conversations fail before and after the current changes (carbon-dioxide alias, renewable capacity components, electricity demand follow-up). They are known and tracked, not regressions.
 
 ## Deploying (needs approval)
 
@@ -83,7 +115,10 @@ Pushing to `main` of this repository deploys to the EOSC VM automatically.
 ## Rollback
 
 1. Set `IAM_HYBRID_DISCOVERY_ENABLED=0` and restart the assistant. Availability questions are then answered from the live API, and Python can be stopped.
-2. To remove the code as well, return to the previous commits: assistant `7ad11d8`, Python `c13355b`. Stored conversations need no migration.
+2. To undo only the latest identity and stack corrections, return to assistant `b39b808` and Python `6348191`.
+3. To remove the hybrid code as well, return to the commits before it: assistant `7ad11d8`, Python `c13355b`. Stored conversations need no migration.
+
+Rollback is a local checkout of an earlier commit; it does not delete caches, databases or `.run/`.
 
 ## Direct answers
 

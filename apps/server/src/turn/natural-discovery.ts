@@ -21,6 +21,7 @@ import { codesOf, findPhrase, namedPlaces, placeName, unknownPlace, type Span } 
 import type { Results } from "../tools/results.ts";
 import { requestedYears } from "./analysis.ts";
 import { explicitWorkspace, lockWorkspace } from "./workspace-selection.ts";
+import { collisionOptions, collisionQuestion, modelCaseCollision } from "../tools/model-identity.ts";
 
 export const subject = "natural-discovery";
 const nouns: Record<string, Target> = {
@@ -97,6 +98,9 @@ function namedValue(text: string, values: string[], names: (value: string) => st
     }
   const length = Math.max(0, ...hits.map((h) => h.end - h.start));
   hits = hits.filter((h) => h.end - h.start === length);
+  // An exact source name, letter case included, beats a family match: "GCAM" is GCAM, not GCAM-PR 5.3.
+  const exact = hits.filter((h) => text.slice(h.start, h.end) === h.value);
+  if (exact.length) hits = exact;
   return { span: hits[0], values: [...new Set(hits.map((h) => h.value))] };
 }
 
@@ -333,9 +337,15 @@ export async function naturalDiscoveryTurn(
       return undefined;
     };
     if (preferred) chosen = await attempt([preferred]);
-    else
+    else {
+      // "GCAM" and "gcam" are different source models in different studies: ask, never assume one.
+      const collision = await modelCaseCollision(names, api);
+      if (collision)
+        return unresolved(collisionQuestion(collision), "Model name shared by several source models; no study named.",
+          collisionOptions(collision).map((o) => `${o.label} — ${o.detail}`));
       chosen = (await attempt(general)) ??
         (await attempt(workspaces.filter((w) => !w.added && !general.includes(w.code)).map((w) => w.code)));
+    }
     chosen ??= partial!;
   }
   // Without the word "data" it may be another kind of question ("which countries have carbon taxes in…").

@@ -9,6 +9,7 @@ import {
   type Conversation,
   type Decision,
   type Dimension,
+  type Draft,
   type FacetKey,
   type Filters,
   type ModelProfile,
@@ -64,6 +65,7 @@ import { calculateScientific, calculationMessage } from "./scientific-calculatio
 import { appFlow, asksForTool } from "./apps.ts";
 import { chartFilters, describeChart, draftFromChart, planPatch, usableChart } from "./chart.ts";
 import { studyFlow } from "./studies.ts";
+import { collisionOptions, collisionQuestion, modelCaseCollision } from "../tools/model-identity.ts";
 import {
   explicitWorkspace,
   lockWorkspace,
@@ -877,6 +879,20 @@ export async function handleTurn(
     return resolve();
   }
 
+  /**
+   * "GCAM" (net-zero) and "gcam" (world-headed) are different source models. When the study would
+   * only be assumed, the assumed study would pick the model silently: ask for the study instead.
+   * The draft keeps the request; the chosen study then resolves the model exactly.
+   */
+  async function askStudyForModel(draft: Draft): Promise<Reply | undefined> {
+    const collision = await modelCaseCollision(draft.goal.split("\n")[0], api).catch(() => undefined);
+    if (!collision) return undefined;
+    delete draft.filters.workspace_code;
+    draft.assumed = draft.assumed?.filter((d) => d !== "workspace_code");
+    note("study", "The named model matches several source models in different studies.", "Asked instead of assuming a study.");
+    return ask("dimension", collisionQuestion(collision), collisionOptions(collision), { dimension: "workspace_code" });
+  }
+
   /** Fill the draft from the request, assume what was not named, and run as soon as it is complete. */
   async function resolve(): Promise<Reply> {
     const draft = conversation.draft!;
@@ -888,6 +904,12 @@ export async function handleTurn(
         { study: { question: dimensionQuestions.workspace_code, options: workspaceOptions } },
         draft.goal,
       );
+      // A model name that several source models share up to case ("GCAM", "gcam") is never
+      // settled by assuming a study: the assumed study would pick the model silently.
+      if (!study.choice) {
+        const asked = await askStudyForModel(draft);
+        if (asked) return asked;
+      }
       // Studies mean little to most users: without a confident pick, use a general one and say so.
       draft.filters.workspace_code = [study.choice ?? defaultStudy(draft.goal)];
       if (!study.choice) {
@@ -2448,6 +2470,10 @@ export async function handleTurn(
         if (open.lockedWorkspace) conversation.draft.lockedWorkspace = open.lockedWorkspace;
         if (!conversation.draft.years.length) conversation.draft.years = open.years;
         conversation.draft.notice = `No region was named, so this keeps ${open.filters.region.map((r) => regionName(r) ?? r).join(", ")}.`;
+      }
+      if (conversation.draft.assumed?.includes("workspace_code") && conversation.draft.filters.workspace_code?.[0] === study) {
+        const asked = await askStudyForModel(conversation.draft);
+        if (asked) return asked;
       }
       return resolve();
     }
