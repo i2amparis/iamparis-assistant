@@ -8,11 +8,12 @@
 #   IAM_PYTHON_PORT   Python service port (default 8001; an occupied port is never taken over).
 #   PORT              Assistant port (default 8788).
 #   DATABASE_PATH     Assistant conversation database (default: .run/conversations.db, isolated).
+#   IAM_STACK_RUN_DIR Run files (pids, logs, key, recorded launch configuration; default .run).
 # The Results API, models URL and local LLM come from the Python repository's own .env; they are
 # passed through only when set in this shell, so the existing results cache is reused.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RUN="$ROOT/.run"
+RUN="${IAM_STACK_RUN_DIR:-$ROOT/.run}"
 PYTHON_REPO="${IAM_PYTHON_REPO:-}"
 PYTHON_PORT="${IAM_PYTHON_PORT:-8001}"
 PORT="${PORT:-8788}"
@@ -27,16 +28,45 @@ need_python_repo() {
   [ -n "$(python_bin)" ] && "$(python_bin)" -c "import uvicorn" 2>/dev/null ||
     { echo "No Python with uvicorn at $(python_bin); set IAM_PYTHON_BIN." >&2; exit 2; }
 }
-# A pid file is trusted only if it still names the process this script started.
+# A pid file is trusted only if it still names the process this script started: the command
+# line matches and, when recorded, so does the process start time (a reused pid does not).
 running() {
-  local pid
+  local pid started
   [ -f "$RUN/$1.pid" ] || return 1
   pid="$(cat "$RUN/$1.pid")"
   kill -0 "$pid" 2>/dev/null || return 1
   case "$1" in
-    python) ps -p "$pid" -o command= | grep -q "uvicorn fastapi_app:app" ;;
-    web) ps -p "$pid" -o command= | grep -q "src/index.ts" ;;
+    python) ps -p "$pid" -o command= | grep -q "uvicorn fastapi_app:app" || return 1 ;;
+    web) ps -p "$pid" -o command= | grep -q "src/index.ts" || return 1 ;;
   esac
+  started="$(sed -n 's/^started=//p' "$RUN/$1.config" 2>/dev/null)"
+  [ -z "$started" ] || [ "$started" = "$(start_time "$pid")" ]
+}
+start_time() { ps -p "$1" -o lstart= | tr -s ' ' | sed 's/^ //; s/ $//'; }
+# The launch configuration that identifies an instance; paths and ports only, never a key.
+wanted_config() {
+  case "$1" in
+    python) printf 'repo=%s\nbin=%s\nport=%s\n' "$PYTHON_REPO" "$(python_bin)" "$PYTHON_PORT" ;;
+    web) printf 'port=%s\ndatabase=%s\npython_port=%s\n' "$PORT" "$DATABASE_PATH" "$PYTHON_PORT" ;;
+  esac
+}
+record_config() {
+  { wanted_config "$1"; echo "started=$(start_time "$(cat "$RUN/$1.pid")")"; } > "$RUN/$1.config"
+}
+# An instance already running is reused only if it was started with this exact configuration.
+# Anything else is refused and left running: this script never stops what it was not asked to.
+reuse_or_refuse() {
+  local pid
+  pid="$(cat "$RUN/$1.pid")"
+  if [ -f "$RUN/$1.config" ] && [ "$(grep -v '^started=' "$RUN/$1.config")" = "$(wanted_config "$1")" ]; then
+    echo "$1: already running with this configuration (pid $pid)"
+    return 0
+  fi
+  echo "$1: pid $pid is running with a different or unrecorded configuration; it was not reused and not stopped." >&2
+  [ -f "$RUN/$1.config" ] && grep -v '^started=' "$RUN/$1.config" | sed 's/^/  running: /' >&2
+  wanted_config "$1" | sed 's/^/  wanted:  /' >&2
+  echo "Stop it with 'scripts/local-stack.sh stop', or use another IAM_STACK_RUN_DIR and ports." >&2
+  exit 1
 }
 require_free() {
   if lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; then
@@ -73,7 +103,7 @@ show_config() {
 }
 
 start_python() {
-  if running python; then echo "python: already running"; return; fi
+  if running python; then reuse_or_refuse python; return; fi
   need_python_repo
   require_free "$PYTHON_PORT"
   # One random local secret shared by both services; never printed.
@@ -94,10 +124,12 @@ start_python() {
     exec nohup "$bin" -m uvicorn fastapi_app:app --host 127.0.0.1 --port "$PYTHON_PORT"
   ) > "$RUN/python.log" 2>&1 < /dev/null &
   echo $! > "$RUN/python.pid"
+  sleep 1
+  record_config python
   wait_for python 900 python_ready
 }
 start_web() {
-  if running web; then echo "web: already running"; return; fi
+  if running web; then reuse_or_refuse web; return; fi
   require_free "$PORT"
   (cd "$ROOT" && pnpm build > "$RUN/build.log" 2>&1) || { echo "Build failed; see $RUN/build.log" >&2; exit 1; }
   mkdir -p "$(dirname "$DATABASE_PATH")"
@@ -109,6 +141,8 @@ start_web() {
     exec nohup node --env-file-if-exists=../../.env --import tsx src/index.ts
   ) > "$RUN/web.log" 2>&1 < /dev/null &
   echo $! > "$RUN/web.pid"
+  sleep 1
+  record_config web
   wait_for web 30 web_ready
 }
 # Stops only a process this script started (its pid file and command line); never anything else.
@@ -123,7 +157,7 @@ stop() {
   else
     echo "$1: not running (from this script)"
   fi
-  rm -f "$RUN/$1.pid"
+  rm -f "$RUN/$1.pid" "$RUN/$1.config"
 }
 case "${1:-}" in
   start) show_config; start_python; start_web; echo "Open http://127.0.0.1:$PORT" ;;
@@ -133,7 +167,13 @@ case "${1:-}" in
   config) show_config ;;
   status)
     show_config
-    for name in python web; do running "$name" && echo "$name: running" || echo "$name: not running"; done
+    for name in python web; do
+      if running "$name"; then
+        if [ -f "$RUN/$name.config" ] && [ "$(grep -v '^started=' "$RUN/$name.config")" = "$(wanted_config "$name")" ]; then
+          echo "$name: running (this configuration)"
+        else echo "$name: running (different or unrecorded configuration)"; fi
+      else echo "$name: not running"; fi
+    done
     python_ready 2>/dev/null && echo "python: ready on $PYTHON_PORT" || true
     web_ready >/dev/null 2>&1 && echo "web: ready on $PORT" || true ;;
   *) sed -n '2,3p' "$0"; exit 2 ;;

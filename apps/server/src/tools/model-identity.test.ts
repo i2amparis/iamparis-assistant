@@ -68,6 +68,40 @@ describe("source model names that differ only in case", () => {
     expect(c.draft?.filters.workspace_code).toEqual(["world-headed"]);
   });
 
+  // Review finding 2: a failed identity lookup is not "no collision".
+  const failingIdentity = (): Results => ({
+    ...api,
+    distinct: async (d, filters) => {
+      if (d === "modelName" && !Object.keys(filters).length) throw new Error("identity source down");
+      return api.distinct(d, filters);
+    },
+  });
+  it("a failed identity lookup does not assume a study for a named model", async () => {
+    const c = fresh(), lookup = failingIdentity(), rows = vi.spyOn(lookup, "rows");
+    const reply = await handleTurn(c, { text: "Show CO2 emissions for model GCAM in World" }, lookup, classifier);
+    expect(reply.kind).toBe("error");
+    expect(reply.text).toContain("no study was assumed");
+    expect(c.draft?.filters.workspace_code ?? []).toEqual([]);
+    expect(rows).not.toHaveBeenCalled();
+  });
+  it("a failed identity lookup does not block a request that names no model", async () => {
+    const c = fresh();
+    const reply = await handleTurn(c, { text: "Show CO2 emissions in World" }, failingIdentity(), classifier);
+    expect(reply.kind).toBe("result");
+    expect(c.draft?.filters.workspace_code).toEqual(["world-headed"]);
+  });
+  it("availability fails closed when the identity lookup fails", async () => {
+    const discover = vi.fn(), c = fresh(), before = structuredClone(c);
+    const text = "Which scenarios have CO2 data for GCAM in World?";
+    await expect(naturalDiscoveryTurn(c, { text }, text, failingIdentity(), discover)).rejects.toThrow("identity source down");
+    expect(discover).not.toHaveBeenCalled();
+    // Through the full turn the failure becomes an error reply and the conversation is unchanged.
+    const reply = await handleTurn(c, { text }, failingIdentity(), classifier);
+    expect(reply.kind).toBe("error");
+    expect(reply.facts ?? []).toEqual([]);
+    expect(c.draft).toEqual(before.draft);
+  });
+
   it("availability without a study fails closed with both source models", async () => {
     const discover = vi.fn();
     const text = "Which scenarios have CO2 data for GCAM in World?";

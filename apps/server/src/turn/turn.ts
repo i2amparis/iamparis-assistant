@@ -710,6 +710,12 @@ export async function handleTurn(
     const known = await registry().catch((): ModelProfile[] => []);
     return [...models, ...known.flatMap((m) => [m.name, m.longName ?? ""])].flatMap(wordsOf);
   }
+  /** Whether the request names a model: "model X", or a registry model's name or family as written. */
+  async function namesAModel(text: string) {
+    if (/\bmodels?\s+[\p{L}\p{N}]/iu.test(text)) return true;
+    const known = await registry().catch((): ModelProfile[] => []);
+    return known.some((m) => [m.name, m.name.split(/[\s_-]/)[0]].some((n) => n.length > 2 && findPhrase(text, n, true)));
+  }
   /** Registry models the text names (capitalised, so not "remind me") that `models` lacks. */
   async function missingModels(request: string, models: string[]) {
     const here = new Set(models.flatMap(wordsOf));
@@ -885,7 +891,20 @@ export async function handleTurn(
    * The draft keeps the request; the chosen study then resolves the model exactly.
    */
   async function askStudyForModel(draft: Draft): Promise<Reply | undefined> {
-    const collision = await modelCaseCollision(draft.goal.split("\n")[0], api).catch(() => undefined);
+    const request = draft.goal.split("\n")[0];
+    let collision: Awaited<ReturnType<typeof modelCaseCollision>>;
+    try {
+      collision = await modelCaseCollision(request, api);
+    } catch {
+      // Not verified is not "no collision": a named model is not resolved by an assumed study.
+      if (!(await namesAModel(request))) return undefined;
+      delete draft.filters.workspace_code;
+      draft.assumed = draft.assumed?.filter((d) => d !== "workspace_code");
+      note("study", "The source models behind the named model could not be checked.", "No study was assumed.");
+      throw new ServiceUnavailable(
+        "I could not check which source model that model name refers to, so no study was assumed. Name the study, or try again.",
+      );
+    }
     if (!collision) return undefined;
     delete draft.filters.workspace_code;
     draft.assumed = draft.assumed?.filter((d) => d !== "workspace_code");
