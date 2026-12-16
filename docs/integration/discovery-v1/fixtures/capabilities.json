@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "engine": "iam-data-chatbot",
+  "discovery": {
+    "targets": [
+      "workspace_code",
+      "variable",
+      "region",
+      "modelName",
+      "scenario",
+      "year"
+    ],
+    "max_options": 500,
+    "year_modes": [
+      "all",
+      "discrete",
+      "range"
+    ],
+    "stateful": false
+  },
+  "source_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+}

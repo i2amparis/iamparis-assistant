@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iamparis.eu/contracts/discovery/v1/capabilities.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "engine": {
+      "const": "iam-data-chatbot"
+    },
+    "discovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "const": [
+            "workspace_code",
+            "variable",
+            "region",
+            "modelName",
+            "scenario",
+            "year"
+          ]
+        },
+        "max_options": {
+          "const": 500
+        },
+        "year_modes": {
+          "const": [
+            "all",
+            "discrete",
+            "range"
+          ]
+        },
+        "stateful": {
+          "const": false
+        }
+      },
+      "required": [
+        "targets",
+        "max_options",
+        "year_modes",
+        "stateful"
+      ]
+    },
+    "source_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "engine",
+    "discovery",
+    "source_digest"
+  ]
+}

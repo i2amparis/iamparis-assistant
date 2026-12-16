@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Reply, ResultRow, TurnInput } from "../../../server/src/shared/types.ts";
 import { Icon } from "./Icon.tsx";
+import { DiscoveryResults } from "./DiscoveryResults.tsx";
 
 const site = "https://iamparis.eu";
 const fieldLabels: Record<string, string> = {
@@ -114,12 +115,18 @@ export function ReplyCard({
   const varying = (["modelName", "scenario", "region", "variable"] as const).filter(
     (field) => new Set(reply.plan?.rows.map((row: ResultRow) => row[field])).size > 1,
   );
+  const units = [...new Set(reply.plan?.rows.map((row: ResultRow) => row.unit))];
   const rowFields = varying.length ? varying : (["scenario"] as const);
   const pages = (reply.actions ?? []).flatMap((a) => (a.type === "navigate" ? [a] : []));
+  // "Until 2050" is stored as a long span of years: show the published ones it selected.
+  const span = reply.years?.length ? (reply.plan?.years ?? reply.years) : [];
   return (
     <>
       {reply.title && <h3>{reply.title}</h3>}
       <p className={`reply-text ${reply.kind === "error" ? "notice" : ""}`}>{reply.text}</p>
+      {reply.kind === "answer" && reply.discovery && (
+        <DiscoveryResults key={reply.discovery.request_id} result={reply.discovery} />
+      )}
       {reply.selection && reply.selection.length > 0 && (
         <div className="selection" aria-label="Active filters">
           {reply.selection.map((facet) => (
@@ -208,8 +215,12 @@ export function ReplyCard({
           <div>
             <dt>Years</dt>
             <dd>
-              {reply.years?.length
-                ? `${reply.years[0]}${reply.years.length > 1 ? ` – ${reply.years.at(-1)}` : ""}`
+              {span.length
+                ? span[0] === "1900"
+                  ? `Up to ${span.at(-1)}`
+                  : span.at(-1) === "2199"
+                    ? `From ${span[0]}`
+                    : `${span[0]}${span.length > 1 ? ` – ${span.at(-1)}` : ""}`
                 : "All published years"}
             </dd>
           </div>
@@ -248,7 +259,10 @@ export function ReplyCard({
               <tbody>
                 {reply.plan.rows.slice(0, 40).map((r, i) => (
                   <tr key={i}>
-                    <td>{rowFields.map((f) => r[f]).join(" · ")}</td>
+                    <td>
+                      {rowFields.map((f) => r[f]).join(" · ")}
+                      {units.length > 1 && ` (${r.unit})`}
+                    </td>
                     {reply.plan!.years.map((y) => (
                       <td key={y}>
                         {r.years[y] === null
@@ -263,7 +277,7 @@ export function ReplyCard({
             </table>
           </div>
           <small className="source">
-            {reply.plan.rows[0]?.unit} · {reply.plan.rows.length} series · {reply.plan.years.length}{" "}
+            {units.join(" / ")} · {reply.plan.rows.length} series · {reply.plan.years.length}{" "}
             published years · validated {new Date(reply.plan.validatedAt).toLocaleString()}
             {reply.plan.rows.length > 40 && " · first 40 shown, the download has all"}
           </small>
@@ -271,9 +285,12 @@ export function ReplyCard({
             <button onClick={() => download(reply.plan, "iamparis-data.json")}>
               <Icon name="download" /> Data
             </button>
-            <button onClick={() => download(reply.plan!.graphConfig, "iamparis-analysis.json")}>
-              <Icon name="download" /> GraphMaker configuration
-            </button>
+            {/* GraphMaker would merge the lines of two variables. */}
+            {reply.plan.filters.variable?.length === 1 && (
+              <button onClick={() => download(reply.plan!.graphConfig, "iamparis-analysis.json")}>
+                <Icon name="download" /> GraphMaker configuration
+              </button>
+            )}
           </div>
         </>
       )}

@@ -103,3 +103,7 @@ node scripts/curation-check.mjs
 Unit tests require no API keys or network. They cover invalid model selections, probability gates, manual continuation, stale buttons, API failures, dependent filters, comparisons, year handling, unit compatibility, persistence/API boundaries, and import validation. The live smoke script checks EU CO2 emissions in 2050 for GCAM-PR 5.3 / PR_WWH_CP in eu-headed.
 
 Current scope: English, one variable/region/model per draft, multiple scenarios, public results, curated glossary and navigation. No model-profile generation, background autonomous browsing, platform account changes, or automatic publication is implemented.
+
+## Integrated stack
+
+To run the assistant together with the Python Discovery service, see [docs/integrated-stack.md](docs/integrated-stack.md).

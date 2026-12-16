@@ -1,0 +1,21 @@
+# Phase 4C — Discovery response mapping
+
+Local TypeScript baseline `9897e29`, parent `8b7314c`, Phase 3 `bbda9ba`, remote contract ancestor `d20e7293abbf8b8a150c70e5473d2a4ad8c172b3`. Python API unchanged at `882c936fc4d183fd45683662519b99d34ce7d090`. This phase adds a pure mapping boundary only. It is not connected to `handleTurn` yet; existing Phase 4B eligibility observation is unchanged.
+
+## Implementation
+
+`mapDiscoveryReply(request, payload, expectedDigest?)` revalidates the request and response using the existing SDK contract validators, checks scope echo, snapshot and optionally pinned source digest, and clones the validated response. It returns an ordinary `Reply` subtype (`kind: "answer"`) with a typed `discovery` extension containing the full response, including exact filters, year selection, raw option identifiers, labels, counts and provenance. The native UI renders title and plain text; the extra structured field is reserved for later integration. It is not an authoritative new conversation scope by itself. The adapter does not invent a snapshot or equate the Python cache with native live results.
+
+The answer explicitly identifies the cache, requested scope, timestamp (or unavailable), distinction between raw ID and display label, and distinct-series counts. Year counts may overlap; availability is not a measured or projected value. No-data remains an answer scoped to the cache, not a transport failure or a numerical zero. A 20-option display preview in raw order is explicitly disclosed when truncated; the full up-to-500 option list is retained in `discovery`. All exact filter values are shown; discrete years stay discrete, range stays inclusive, all stays all. Quotes and control/format character escaping protect the presentation without changing the stored raw identifiers. React ReplyCard currently renders `reply.text` as text, not HTML.
+
+`mapDiscoveryFailure(error)` maps the 15 typed SDK failure codes to fixed safe messages with a typed `discovery_error` extension. Invalid contract results map to INVALID_RESPONSE; unknown exceptions map to INTERNAL_ERROR. No upstream error text, stack, internal URL, API key or hidden numerical rows are emitted. Only permitted retryable server failures retain a true retryable bit, and no retry is attempted. No implicit fallback or broadened scope is implemented.
+
+The mapper deliberately emits no `Reply.options`, token, numerical Plan, chart actions, URL, native draft filters or native year array: the existing ReplyCard uses options as interactive pending choices and renders first/last native years as a range, which would misrepresent a discrete selection. It produces no pending/state mutation; the orchestrator must own that later. No new dependencies, shared type file changes, database migration, browser imports, network calls or live execution hook. The two typed extension fields are declared in mapper.ts, not in the shared Reply type yet; future integration can preserve them structurally or add shared types after review.
+
+## Verification
+
+51 new Node checks: common fixtures; all six target projections; exact scope, raw IDs and time modes; no_data; count semantics; timestamp; 20-option preview and full 500-option metadata; mutation isolation; display controls; bad scope/snapshot/digest/count; safe error mapping; mocked SDK-to-mapper integration. Combined with 141 previous checks, 192/192 passed in an isolated Node 22.16.0 environment. Targeted strict TypeScript 5.8.3 compile passed against the inspected native Reply/Decision type surface. Full local repo typecheck and Vitest regression (113 existing tests) are still required. No live server request was performed by this phase.
+
+## Next
+
+Phase 4D should make a single read-only shadow call only for an eligible, independently validated scope, retain native output and record comparison evidence; Phase 4E can enable an explicitly opt-in active route after evaluation. Existing native plans usually constrain the projected dimension, so most model/scenario/study discovery is not yet eligible; the initial path is fully explicit all-years scope for year discovery. Do not silently remove filters. A future explicit scope-release policy and independent holdout are required for broader coverage. No push to the other developer's repository without coordination.

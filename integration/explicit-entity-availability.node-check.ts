@@ -1,0 +1,24 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {explicitEntityAvailability,modelAvailabilityTurn,projectEntityAvailability} from '../apps/server/src/turn/model-availability.ts';
+import type {Conversation,Filters,ResultRow} from '../apps/server/src/shared/types.ts';
+import type {Results} from '../apps/server/src/tools/results.ts';
+const bytes=readFileSync(new URL('./benchmark/freeze-v2/candidates-v2.json',import.meta.url));
+assert.equal(createHash('sha256').update(bytes).digest('hex'),'7b372e81eeddc79a9c8f879c4e919bdab1812600824eb21a0beb50f4d56217e1');
+const cases:{id:string;turns:string[]}[]=JSON.parse(bytes.toString()).scenarios;
+const ids=['NOD-01','NOD-03','NOD-05','NOD-07','NOD-09'];
+const query=(d:string,v:string,w='w')=>`In workspace ${w}, What data are available for ${d} ${v}?`;
+const row:ResultRow={workspace_code:'w',modelName:'M',scenario:'S',variable:'V|X',region:'R',unit:'u',years:{'2030':0,'2035':null}};
+const fresh=():Conversation=>({id:'c',title:'c',messages:[],draft:{goal:'old',filters:{modelName:['old']},years:['2020']}});
+function fixture(raw:unknown=[]) {const calls:Filters[]=[];let denied=0; const deny=async():Promise<never>=>{denied++;throw Error('unexpected');}; const api:Results={distinct:deny,rows:deny,models:deny,exactRows:deny,exactAvailabilityRows:async f=>{calls.push(f);return raw as ResultRow[];}};return {api,calls,denied:()=>denied};}
+const invoke=(q:string,f=fixture(),c=fresh(),w='w')=>modelAvailabilityTurn(c,{text:q},f.api,[{id:w,label:w}]);
+test('new frozen grammar coverage, all other cases untouched',()=>assert.deepEqual(cases.flatMap(c=>c.turns.flatMap((q,i)=>explicitEntityAvailability(q)?[`${c.id}:${i+1}`]:[])),ids.map(x=>`${x}:1`)));
+for(const id of ids)test(`${id} exact no-data or invalid filter`,async()=>{const q=cases.find(x=>x.id===id)!.turns[0]!,s=explicitEntityAvailability(q)!,f=fixture(),c=fresh(),before=structuredClone(c);const r=await invoke(q,f,c,s.workspace);assert.ok(r?.text.includes(s.value));assert.deepEqual(c,before);assert.equal(f.denied(),0);if(s.dimension==='year'){assert.equal(r?.kind,'error');assert.ok(r?.text.includes('invalid_filter'));assert.deepEqual(r?.years,[s.value]);assert.equal(f.calls.length,0);}else{const expected={workspace_code:[s.workspace],[s.dimension==='model'?'modelName':s.dimension]:[s.value]};assert.deepEqual(f.calls,[expected]);assert.deepEqual(r?.filters,expected);assert.deepEqual(r?.facts,[]);assert.equal(r?.trace[0].outcome,'none');}});
+for(const [d,v] of [['model','M'],['scenario','S'],['variable','V|X'],['region','R'],['year','2030']])test(`positive zero ${d}`,async()=>{const f=fixture([row]),r=await invoke(query(d,v),f);assert.equal(r?.kind,'answer');assert.deepEqual(r?.facts,[v]);assert.equal(r?.trace[0].outcome,'accepted');assert.match(r!.text,/Found 1 series/);});
+test('null only year not available',async()=>assert.deepEqual((await invoke(query('year','2035'),fixture([row])))?.facts,[]));
+test('out of scope, malformed, saturation and unavailable fail closed',async()=>{for(const [raw,reason] of [[[{...row,region:'Other'}],'source_scope_mismatch'],[[{...row,years:{'2030':'bad'}}],'invalid_row'],[Array(10000).fill(row),'source_limit'],[null,'source_unavailable']] as const){const f=fixture(raw);const r=await invoke(query('region','R'),f);assert.equal(r?.kind,'error');assert.ok(r?.text.includes(reason));assert.equal(f.calls.length,1);assert.equal(f.denied(),0);}});
+test('source throw does not retry',async()=>{const f=fixture();f.api.exactAvailabilityRows=async()=>{throw Error('private');};const r=await invoke(query('model','M'),f);assert.match(r!.text,/source_unavailable/);assert.ok(!r!.text.includes('private'));assert.equal(f.denied(),0);});
+test('unknown workspace and out-of-domain year never query',async()=>{const f=fixture();for(const q of [query('model','M','other'),query('year','9999'),query('model','123')])assert.equal((await invoke(q,f))?.kind,'error');assert.equal(f.calls.length,0);});
+test('not broad grammar or implicit followup',()=>{for(const q of ['What data are available for model M?',query('model','M and model N'),query('year','2030 and 2040'),query('model','M')+' plot it'])assert.equal(explicitEntityAvailability(q),undefined);});

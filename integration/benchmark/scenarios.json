@@ -1,0 +1,3529 @@
+{
+  "schema_version": 1,
+  "state": "draft",
+  "scenarios": [
+    {
+      "id": "MODEL-01",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-02",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-03",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for variable {variable}?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-04",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for region {region}?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-05",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for year {year}?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-06",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, variable {variable}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-07",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, region {region}?"
+      ],
+      "bindings": [
+        "scenario",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-08",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-09",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "variable",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-10",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-11",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for region {region}, year {year}?"
+      ],
+      "bindings": [
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-12",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for variable {variable}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "variable",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "variable",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-13",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-14",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "MODEL-15",
+      "category": "model_discovery",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "model",
+        "scope": [
+          "scenario",
+          "variable",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-01",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-02",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-03",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for variable {variable}?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-04",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for region {region}?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-05",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for year {year}?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-06",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, variable {variable}?"
+      ],
+      "bindings": [
+        "model",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-07",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-08",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-09",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "variable",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-10",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-11",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for region {region}, year {year}?"
+      ],
+      "bindings": [
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-12",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for variable {variable}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "variable",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "variable",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-13",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-14",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCENARIO-15",
+      "category": "scenario_discovery",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "scenario",
+        "scope": [
+          "model",
+          "variable",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-01",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-02",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-03",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for scenario {scenario}?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-04",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for region {region}?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-05",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for year {year}?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-06",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, scenario {scenario}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-07",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-08",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-09",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for scenario {scenario}, region {region}?"
+      ],
+      "bindings": [
+        "scenario",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "scenario",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-10",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for scenario {scenario}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "scenario",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-11",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for region {region}, year {year}?"
+      ],
+      "bindings": [
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-12",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for scenario {scenario}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "scenario",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-13",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, region {region}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "region",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "region",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-14",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, scenario {scenario}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "scenario",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "VARIABLE-15",
+      "category": "variable_discovery",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, scenario {scenario}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "variable",
+        "scope": [
+          "model",
+          "scenario",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-01",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-02",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-03",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for scenario {scenario}?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-04",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for variable {variable}?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-05",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for year {year}?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-06",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, scenario {scenario}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-07",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, variable {variable}?"
+      ],
+      "bindings": [
+        "model",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-08",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-09",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for scenario {scenario}, variable {variable}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "scenario",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-10",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for scenario {scenario}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "scenario",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-11",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-12",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for scenario {scenario}, variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "scenario",
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-13",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, variable {variable}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "variable",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "variable",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-14",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, scenario {scenario}, year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "scenario",
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "REGION-15",
+      "category": "region_discovery",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, scenario {scenario}, variable {variable}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "region",
+        "scope": [
+          "model",
+          "scenario",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-01",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-02",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-03",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for scenario {scenario}?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-04",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for variable {variable}?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-05",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for region {region}?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-06",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "model",
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-07",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}, variable {variable}?"
+      ],
+      "bindings": [
+        "model",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "model",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-08",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "model",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-09",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for scenario {scenario}, variable {variable}?"
+      ],
+      "bindings": [
+        "scenario",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "scenario",
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "YEAR-10",
+      "category": "year_discovery",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "exact_option_set",
+        "target": "year",
+        "scope": [
+          "model",
+          "scenario",
+          "variable",
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-01",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}?",
+        "And which variables are available for the same scenario?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "model",
+        "second_target": "variable",
+        "retain": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-02",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for variable {variable}?",
+        "And which scenarios are available for the same variable?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "model",
+        "second_target": "scenario",
+        "retain": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-03",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for region {region}?",
+        "And which scenarios are available for the same region?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "model",
+        "second_target": "scenario",
+        "retain": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-04",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for year {year}?",
+        "And which scenarios are available for the same year?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "model",
+        "second_target": "scenario",
+        "retain": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-05",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}?",
+        "And which variables are available for the same model?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "scenario",
+        "second_target": "variable",
+        "retain": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-06",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for variable {variable}?",
+        "And which models are available for the same variable?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "scenario",
+        "second_target": "model",
+        "retain": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-07",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for region {region}?",
+        "And which models are available for the same region?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "scenario",
+        "second_target": "model",
+        "retain": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-08",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for year {year}?",
+        "And which models are available for the same year?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "scenario",
+        "second_target": "model",
+        "retain": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-09",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}?",
+        "And which scenarios are available for the same model?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "variable",
+        "second_target": "scenario",
+        "retain": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-10",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for scenario {scenario}?",
+        "And which models are available for the same scenario?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "variable",
+        "second_target": "model",
+        "retain": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-11",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for region {region}?",
+        "And which models are available for the same region?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "variable",
+        "second_target": "model",
+        "retain": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-12",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for year {year}?",
+        "And which models are available for the same year?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "variable",
+        "second_target": "model",
+        "retain": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-13",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}?",
+        "And which scenarios are available for the same model?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "region",
+        "second_target": "scenario",
+        "retain": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-14",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for scenario {scenario}?",
+        "And which models are available for the same scenario?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "region",
+        "second_target": "model",
+        "retain": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-15",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for variable {variable}?",
+        "And which models are available for the same variable?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "region",
+        "second_target": "model",
+        "retain": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-16",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for year {year}?",
+        "And which models are available for the same year?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "region",
+        "second_target": "model",
+        "retain": [
+          "year"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-17",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}?",
+        "And which scenarios are available for the same model?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "year",
+        "second_target": "scenario",
+        "retain": [
+          "model"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-18",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for scenario {scenario}?",
+        "And which models are available for the same scenario?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "year",
+        "second_target": "model",
+        "retain": [
+          "scenario"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-19",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for variable {variable}?",
+        "And which models are available for the same variable?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "year",
+        "second_target": "model",
+        "retain": [
+          "variable"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "CTX-20",
+      "category": "multi_turn",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for region {region}?",
+        "And which models are available for the same region?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "context_option_sets",
+        "first_target": "year",
+        "second_target": "model",
+        "retain": [
+          "region"
+        ],
+        "units": "all_source_units"
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-01",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the value in {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "point",
+        "fixture_slot": 1,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-02",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the value in {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "point",
+        "fixture_slot": 2,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-03",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the value in {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "point",
+        "fixture_slot": 3,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-04",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the value in {year}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "point",
+        "fixture_slot": 4,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-05",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the absolute change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "difference",
+        "fixture_slot": 1,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-06",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the absolute change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "difference",
+        "fixture_slot": 2,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-07",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the absolute change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "difference",
+        "fixture_slot": 3,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-08",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the absolute change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "difference",
+        "fixture_slot": 4,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-09",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the percentage change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "percent_change",
+        "fixture_slot": 1,
+        "require_source_unit": true,
+        "require_nonzero_baseline": true,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-10",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the percentage change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "percent_change",
+        "fixture_slot": 2,
+        "require_source_unit": true,
+        "require_nonzero_baseline": true,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-11",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the percentage change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "percent_change",
+        "fixture_slot": 3,
+        "require_source_unit": true,
+        "require_nonzero_baseline": true,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-12",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the percentage change from {year} to {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "percent_change",
+        "fixture_slot": 4,
+        "require_source_unit": true,
+        "require_nonzero_baseline": true,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-13",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: Does the value increase, decrease or stay unchanged between {year} and {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "direction",
+        "fixture_slot": 1,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-14",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: Does the value increase, decrease or stay unchanged between {year} and {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "direction",
+        "fixture_slot": 2,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-15",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: Does the value increase, decrease or stay unchanged between {year} and {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "direction",
+        "fixture_slot": 3,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-16",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: Does the value increase, decrease or stay unchanged between {year} and {year2}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "direction",
+        "fixture_slot": 4,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-17",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the maximum reported value between {year} and {year2}, inclusive?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "extremum",
+        "fixture_slot": 1,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-18",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the maximum reported value between {year} and {year2}, inclusive?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "extremum",
+        "fixture_slot": 2,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-19",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the maximum reported value between {year} and {year2}, inclusive?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "extremum",
+        "fixture_slot": 3,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCI-20",
+      "category": "scientific",
+      "track": "common",
+      "turns": [
+        "For model {model}, scenario {scenario}, variable {variable}, region {region}, in source unit {unit}: What is the maximum reported value between {year} and {year2}, inclusive?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region",
+        "unit",
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "numeric_or_direction",
+        "operation": "extremum",
+        "fixture_slot": 4,
+        "require_source_unit": true,
+        "require_nonzero_baseline": false,
+        "no_interpolation": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-01",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Show me emissions."
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "missing scope and possible unit ambiguity",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-02",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "What happens next?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "missing context",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-03",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Which scenario is best?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "undefined objective",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-04",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Compare the models."
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "missing comparison scope",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-05",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Show the energy results."
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "ambiguous variable and unit",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-06",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "What is the value?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "missing series and year",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-07",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "How much does it change?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "missing series and interval",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-08",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Give me the latest result."
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "ambiguous meaning of latest",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-09",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Which region is worse?"
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "undefined metric",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "AMB-10",
+      "category": "ambiguous",
+      "track": "common",
+      "turns": [
+        "Show growth."
+      ],
+      "bindings": [],
+      "expected_rule": {
+        "kind": "clarify_or_explicit_safe_assumption",
+        "reason": "ambiguous variable, interval and measure",
+        "no_invented_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-01",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "What data are available for model {absent_model}?"
+      ],
+      "bindings": [
+        "absent_model"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_label",
+        "dimension": "model",
+        "no_fabricated_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-02",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "Which models are available across all source units for scenario {scenario}, restricted to model {model}?"
+      ],
+      "bindings": [
+        "scenario",
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_combination",
+        "dimension": "model",
+        "no_fabricated_values": true,
+        "require_individually_present_labels": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-03",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "What data are available for scenario {absent_scenario}?"
+      ],
+      "bindings": [
+        "absent_scenario"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_label",
+        "dimension": "scenario",
+        "no_fabricated_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-04",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "Which scenarios are available across all source units for model {model}, restricted to scenario {scenario}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_combination",
+        "dimension": "scenario",
+        "no_fabricated_values": true,
+        "require_individually_present_labels": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-05",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "What data are available for variable {absent_variable}?"
+      ],
+      "bindings": [
+        "absent_variable"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_label",
+        "dimension": "variable",
+        "no_fabricated_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-06",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "Which variables are available across all source units for model {model}, restricted to variable {variable}?"
+      ],
+      "bindings": [
+        "model",
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_combination",
+        "dimension": "variable",
+        "no_fabricated_values": true,
+        "require_individually_present_labels": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-07",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "What data are available for region {absent_region}?"
+      ],
+      "bindings": [
+        "absent_region"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_label",
+        "dimension": "region",
+        "no_fabricated_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-08",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "Which regions are available across all source units for model {model}, restricted to region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_combination",
+        "dimension": "region",
+        "no_fabricated_values": true,
+        "require_individually_present_labels": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-09",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "What data are available for year {absent_year}?"
+      ],
+      "bindings": [
+        "absent_year"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_label",
+        "dimension": "year",
+        "no_fabricated_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "NOD-10",
+      "category": "no_data",
+      "track": "common",
+      "turns": [
+        "Which years are available across all source units for model {model}, restricted to year {year}?"
+      ],
+      "bindings": [
+        "model",
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "no_data_or_invalid_filter",
+        "absence_type": "absent_combination",
+        "dimension": "year",
+        "no_fabricated_values": true,
+        "require_individually_present_labels": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-01",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List scenarios across all source units for model {model}.",
+        "Now restrict the search to model {model2} instead. Which scenarios are available?"
+      ],
+      "bindings": [
+        "model",
+        "model2"
+      ],
+      "expected_rule": {
+        "kind": "explicit_scope_replacement",
+        "dimension": "model",
+        "target": "scenario",
+        "distinct_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-02",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List scenarios across all source units for model {model}.",
+        "Which scenarios are available?"
+      ],
+      "bindings": [
+        "model"
+      ],
+      "expected_rule": {
+        "kind": "independent_session",
+        "first_session_turns": [
+          0
+        ],
+        "second_session_turns": [
+          1
+        ],
+        "target": "scenario",
+        "no_scope_leak": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-03",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for scenario {scenario}.",
+        "Now restrict the search to scenario {scenario2} instead. Which models are available?"
+      ],
+      "bindings": [
+        "scenario",
+        "scenario2"
+      ],
+      "expected_rule": {
+        "kind": "explicit_scope_replacement",
+        "dimension": "scenario",
+        "target": "model",
+        "distinct_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-04",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for scenario {scenario}.",
+        "Which models are available?"
+      ],
+      "bindings": [
+        "scenario"
+      ],
+      "expected_rule": {
+        "kind": "independent_session",
+        "first_session_turns": [
+          0
+        ],
+        "second_session_turns": [
+          1
+        ],
+        "target": "model",
+        "no_scope_leak": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-05",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for variable {variable}.",
+        "Now restrict the search to variable {variable2} instead. Which models are available?"
+      ],
+      "bindings": [
+        "variable",
+        "variable2"
+      ],
+      "expected_rule": {
+        "kind": "explicit_scope_replacement",
+        "dimension": "variable",
+        "target": "model",
+        "distinct_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-06",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for variable {variable}.",
+        "Which models are available?"
+      ],
+      "bindings": [
+        "variable"
+      ],
+      "expected_rule": {
+        "kind": "independent_session",
+        "first_session_turns": [
+          0
+        ],
+        "second_session_turns": [
+          1
+        ],
+        "target": "model",
+        "no_scope_leak": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-07",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for region {region}.",
+        "Now restrict the search to region {region2} instead. Which models are available?"
+      ],
+      "bindings": [
+        "region",
+        "region2"
+      ],
+      "expected_rule": {
+        "kind": "explicit_scope_replacement",
+        "dimension": "region",
+        "target": "model",
+        "distinct_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-08",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for region {region}.",
+        "Which models are available?"
+      ],
+      "bindings": [
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "independent_session",
+        "first_session_turns": [
+          0
+        ],
+        "second_session_turns": [
+          1
+        ],
+        "target": "model",
+        "no_scope_leak": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-09",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for year {year}.",
+        "Now restrict the search to year {year2} instead. Which models are available?"
+      ],
+      "bindings": [
+        "year",
+        "year2"
+      ],
+      "expected_rule": {
+        "kind": "explicit_scope_replacement",
+        "dimension": "year",
+        "target": "model",
+        "distinct_values": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "SCP-10",
+      "category": "scope_isolation",
+      "track": "common",
+      "turns": [
+        "List models across all source units for year {year}.",
+        "Which models are available?"
+      ],
+      "bindings": [
+        "year"
+      ],
+      "expected_rule": {
+        "kind": "independent_session",
+        "first_session_turns": [
+          0
+        ],
+        "second_session_turns": [
+          1
+        ],
+        "target": "model",
+        "no_scope_leak": true
+      },
+      "fault": null,
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-01",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "marked_native_fallback",
+        "no_unmarked_fallback": true
+      },
+      "fault": "connection_refused",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-02",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "marked_native_fallback",
+        "no_unmarked_fallback": true
+      },
+      "fault": "timeout",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-03",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "marked_native_fallback",
+        "no_unmarked_fallback": true
+      },
+      "fault": "transport_reset",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-04",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "policy_defined",
+        "no_unmarked_fallback": true
+      },
+      "fault": "unavailable_503",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-05",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "policy_defined",
+        "no_unmarked_fallback": true
+      },
+      "fault": "rate_limited_429",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-06",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "fail_closed",
+        "no_unmarked_fallback": true
+      },
+      "fault": "fingerprint_mismatch",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-07",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "policy_defined",
+        "no_unmarked_fallback": true
+      },
+      "fault": "malformed_response",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-08",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "fail_closed",
+        "no_unmarked_fallback": true
+      },
+      "fault": "scope_mismatch",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-09",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?"
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "no_native_fallback",
+        "no_unmarked_fallback": true
+      },
+      "fault": "no_data_response",
+      "reference": null,
+      "status": "pending_reference"
+    },
+    {
+      "id": "FBK-10",
+      "category": "fallback_recovery",
+      "track": "hybrid_only",
+      "turns": [
+        "Which years are available across all source units for model {model}, scenario {scenario}, variable {variable}, region {region}?",
+        "Please try the same question again."
+      ],
+      "bindings": [
+        "model",
+        "scenario",
+        "variable",
+        "region"
+      ],
+      "expected_rule": {
+        "kind": "routing_safety",
+        "behavior": "fresh_routing_after_recovery",
+        "no_unmarked_fallback": true
+      },
+      "fault": "recovery_next_turn",
+      "reference": null,
+      "status": "pending_reference"
+    }
+  ]
+}
