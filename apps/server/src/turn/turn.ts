@@ -58,6 +58,7 @@ import { asksRankOnly, insight, needsRange, notComputed, operationOf } from "./i
 import { aboutModel, corrected, elliptical, listed as listedDimensions, parseEdit, questionAbout, type Listed } from "./followups.ts";
 import { exampleOf, unmatchedAddition, severalVariables, switchedVariable, variableEdit, wordsOf } from "./variables.ts";
 import { knowledgeTurn, namedModels } from "./knowledge.ts";
+import { catalogueTurn, everydayReply } from "./catalogue.ts";
 import { codesOf, findPhrase, isPlace, namedPlaces, type Place, unknownModel, unknownPlace } from "../tools/places.ts";
 import { scientificIntent } from "./scientific-intent.ts";
 import { bindScientific, bindingMessage, scientificRequest, type Binding } from "./scientific-binding.ts";
@@ -358,7 +359,7 @@ function spokenName(name: string) {
 
 /** Wording that asks for a definition: "what's an NDC?", "is that a forecast?". */
 const asksDefinition =
-  /^\s*(what(?:'s|’s|s| is| are| does| do)|why (?:do|does|are|is)|define|explain|meaning of|(is|are) (that|this|it|these|those|they)\b)/i;
+  /^\s*(what(?:'s|’s|s| is| are| does| do)|why (?:do|does|are|is)|define|explain|meaning of|tell me (?:more )?(?:about|abt)|(is|are) (that|this|it|these|those|they)\b)/i;
 /** Wording that asks what a study contains: "what scenarios are in this study?". */
 const asksContents =
   /\b(what|which|list( the)?|show( me)?( the)?)\s+(scenarios|models|regions|countries|variables|indicators)\b(?![^?]*\b(show|project|predict|say|expect)\b)/i;
@@ -410,7 +411,10 @@ export async function handleTurn(
   const described = plainText && conversation.subject?.kind === "model" && !lastAvailability(conversation)?.region
     ? (await api.models?.().catch((): ModelProfile[] => []))?.find((m) => m.id === conversation.subject!.id) : undefined;
   const ofModel = described ? aboutModel(correction ?? typed, spokenName(described.name)) : undefined;
-  const text = ofModel ?? correction ?? typed;
+  // "Show it for Germany" right after Final Energy was defined: "it" is that variable family.
+  const defined = plainText && !ofModel ? /variable family `([^`]+)`/.exec(conversation.messages.at(-1)?.reply?.text ?? "")?.[1] : undefined;
+  const ofTerm = defined && /\bits?\b/i.test(correction ?? typed) ? (correction ?? typed).replace(/\bits?\b/i, defined) : undefined;
+  const text = ofModel ?? ofTerm ?? correction ?? typed;
   const fixes = repaired.fixes;
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
   const availableRoutes = chart ? [...routes, chartRoute] : routes;
@@ -2011,7 +2015,7 @@ export async function handleTurn(
       return {
         kind: "navigation",
         title: link.title,
-        text: link.fallback_instruction || "Open this page on IAMPARIS.",
+        text: link.fallback_instruction || `Open the “${link.title}” page on IAMPARIS.`,
         url: link.url,
         source: "IAMPARIS curated link catalogue",
         actions: [{ type: "navigate", label: "Go to page", path: sitePath(link.url) }],
@@ -2143,6 +2147,8 @@ export async function handleTurn(
   const asksForData = () =>
     requestedYears(text).length > 0 ||
     Boolean(matchOption(knownRegions, text)) ||
+    // "South Korea" is a place even where no region's label says it.
+    namedPlaces(text, knownRegions.map((r) => r.id)).length > 0 ||
     /\b(world|global|worldwide|eu|europe)\b/i.test(text) ||
     /^\s*(show|plot|chart|graph|compare|display|give me)\b|\b(how (much|many)|trend)\b/i.test(text);
 
@@ -2203,7 +2209,9 @@ export async function handleTurn(
         refineOptions,
       );
     const named = explicit?.option ??
-      curatedPick("workspace_code", workspaceOptions, text) ?? matchOption(workspaceOptions, text);
+      curatedPick("workspace_code", workspaceOptions, text) ?? matchOption(workspaceOptions, text) ??
+      // "Which countries are in study-3?": a study by its code.
+      workspaceOptions.find((o) => findPhrase(text, o.id));
     const refers =
       /\b(this|that|the|current|my) (study|workspace|query|chart|analysis)\b|\b(in|for) (this|it|there)\b|\b(available|included)\b|\bare there\b|\b(has|have|include|includes|cover|covers)\b/i.test(
         text,
@@ -2440,6 +2448,11 @@ export async function handleTurn(
     );
     const guess = picks.route.choice ? undefined : guessRoute(text, Boolean(chart));
     let route = picks.route.choice ?? (noSuchTool && guess === "apps" ? undefined : guess);
+    // "Brazil wind energy" names a place and a topic but no tool: it asks for data.
+    if (route === "apps" && !apps.wanted(text) && asksForData() && namesTopic()) {
+      note("task", "The message names a place and a topic, and no tool.", "Read as a data request rather than a tool search.", "analysis");
+      route = "analysis";
+    }
     // "What is the carbon price in Europe in 2030?" wants the number, not the definition.
     if (route === "answer" && asksForData()) {
       const options = (await api.distinct("variable", { workspace_code: [defaultStudy(text)] })).map((v) => ({ id: v, label: v }));
@@ -2620,11 +2633,31 @@ export async function handleTurn(
         if (!complete()) restore();
         return ask("review", `Your query is still here: ${describeQuery(conversation.draft!.filters)}. Type a change, or ask something else.`, refineOptions);
       }
+      // A catalogue question reworded for the availability route, and what to say before its answer.
+      let asked = text;
+      let prefix: string | undefined;
       if (!explicit) {
         const result = await aboutResult();
         if (result) return result;
+        const everyday = everydayReply(text, conversation);
+        if (everyday) {
+          note("task", "A greeting, thanks, a correction or a request for help.", "Answered directly; the classifier was not asked.");
+          // Help keeps the task buttons, with examples of what to type.
+          if (everyday.kind === "help" && !conversation.draft) return { ...ask("route", everyday.text, availableRoutes), facts: everyday.facts };
+          return { ...everyday, text: [everyday.text, complete() ? "Your data query is unchanged." : ""].filter(Boolean).join(" "), trace };
+        }
+        const catalogue = await catalogueTurn(text, api, registry);
+        if (catalogue && "reply" in catalogue) {
+          note("task", "A question about what IAM PARIS contains.", "Answered from the catalogue; the classifier was not asked.");
+          return { ...catalogue.reply, trace };
+        }
+        if (catalogue) {
+          note("task", `Read as “${catalogue.rewrite}”.`, "A catalogue question in a wording the availability route reads exactly.");
+          asked = catalogue.rewrite;
+          prefix = catalogue.prefix;
+        }
         const known = await knowledgeTurn({
-          text, conversation, api, models: registry, profile,
+          text: asked, conversation, api, models: registry, profile,
           findStudies: (request) => studies.start(request),
           isTool: (t) => apps.wanted(t),
         });
@@ -2636,8 +2669,8 @@ export async function handleTurn(
         // A change typed after something else took over the conversation.
         if (conversation.kept && !complete() && elliptical(text) && !["dimension", "studies", "apps"].includes(conversation.pending?.kind ?? "")) restore();
       }
-      const available = await naturalDiscoveryTurn(conversation, input, text, api);
-      if (available) return { ...available, trace: [...trace, ...available.trace] };
+      const available = await naturalDiscoveryTurn(conversation, input, asked, api);
+      if (available) return { ...available, text: [prefix, available.text].filter(Boolean).join(" "), trace: [...trace, ...available.trace] };
       if (ofModel) {
         note("task", `The message asks for data of ${described!.name.trim()}, the model just described.`, `Read as “${ofModel}”: a new data request. A wording rule in code.`);
         const reply = await newRequest();

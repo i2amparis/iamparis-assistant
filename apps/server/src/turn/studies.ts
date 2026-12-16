@@ -394,7 +394,7 @@ export function studyFlow({ conversation, trace, decide, ask, note }: StudyConte
     return advance(
       [
         understood.length ? "" : "I can pick the IAMPARIS studies most relevant to you.",
-        place ? `No study is catalogued for ${place.text}, so the region is not used.` : "",
+        place ? `The Results page has no ${place.text} filter, so the region is not used here. For studies with published data there, ask “which studies have data for ${place.text}?”.` : "",
       ].filter(Boolean).join(" "),
     );
   }

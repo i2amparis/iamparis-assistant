@@ -138,7 +138,18 @@ Rollback is a local checkout of an earlier commit; it does not delete caches, da
 
 ## Which studies have this data
 
-"Which studies have CO2 emissions data for Spain?" is answered from the live results API, under every code the place is published with (ES, ESP, Spain): the Python cache can lack newer studies. "Which studies cover steel?" is still a search by topic. Other availability questions go to Python as before.
+"Which studies have CO2 emissions data for Spain?" is answered from the live results API, under every code the place is published with (ES, ESP, Spain): the Python cache can lack newer studies. "Which studies include Brazil?" and "is Greece available?" are the same question. "Which studies cover steel?" is still a search by topic. Other availability questions go to Python as before.
+
+## Short questions about what IAM PARIS contains
+
+`apps/server/src/turn/catalogue.ts` answers, before the classifier is asked:
+
+- "list studies": every study, by title and code.
+- "what is Capacity|Electricity|Wind?" (a variable typed as its code): its IAMC definition and the studies that publish it. "What is PR_Baseline?" (a scenario code): the studies that publish it.
+- "is there a hydrogen variable?", "variables for transport", "is Greece available?", "is Africa a region?", "what does EU mean?": reworded as availability questions, so names are resolved exactly as there. An unknown name ("is MESSAGE available?") is said to be unknown.
+- Greetings, help, thanks, "no thanks" and "that's wrong" get a short reply; help keeps the task buttons and adds example questions.
+
+An availability question that names no variable or study ("which countries are covered?", "what regions does TIAM have?") is answered for the main study, and the reply says it was assumed. During an analysis the same question stays with the query on screen. Right after an availability answer, "which models?" asks about the same scope and "and for China?" asks the same question for China; a study that was only assumed is not kept for the new place. A model name shared by two source models ("GCAM" and "gcam") is listed per source model, never merged and never one of them silently.
 
 ## Follow-ups and descriptions
 

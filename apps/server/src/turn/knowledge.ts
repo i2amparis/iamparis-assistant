@@ -195,10 +195,12 @@ export async function knowledgeTurn(context: Context): Promise<Reply | undefined
 
   // "Which models are general equilibrium?", "how many models are there?", "models by PIK".
   const list = /^\s*(?:please )?(?:can you )?(how many|which|what|list|show|give)(?: me)?(?: a list of)?(?: all)?(?: of (?:them|these|those|the models))?(?: of)?(?: the| your)?(?: are(?= .*models?\W*$))? ?([\w -]*?)\bmodels?\b\s*(.*?)[?.!\s]*$/i.exec(text);
-  if (list && !says(numbers) && !(it.test(list[3]) && subject)) {
+  // "Which models?" right after an availability answer is about that answer's scope.
+  const afterAvailability = last?.trace?.some((t) => t.subject === "natural-discovery" && t.outcome === "accepted") && text.split(/\s+/).length <= 4;
+  if (list && !says(numbers) && !(it.test(list[3]) && subject) && !afterAvailability) {
     const [, verb, before, tail] = list;
     const here = "(?:(?:in|on|at) (?:the )?(?:iam ?paris|i2am paris|registry|platform|site|website|catalogue))";
-    const bare = new RegExp(`^(?:(?:are|is) there(?: ${here})?|(?:do|does) (?:you|iam ?paris) (?:have|know|cover|include|offer)|exist|${here}|you have|(?:are )?(?:available|documented)(?: ${here})?)?$`, "i").test(tail);
+    const bare = new RegExp(`^(?:(?:are|is) there(?: ${here})?|(?:do|does) (?:you|iam ?paris) (?:have|know|cover|include|offer)|exist|(?:are |is )?${here}|you have|(?:are )?(?:available|documented)(?: ${here})?)?$`, "i").test(tail);
     const kind = normalType(before.trim() || (bare ? "" : /^(?:are|is|use|with type)\s+(?:an? )?(.+?)(?: models?)?$/i.exec(tail)?.[1]) || "").trim();
     const institute = /^(?:(?:are|were|is|was) )?(?:developed |made |built |created |run )?(?:by|from|at)\s+(?:the )?(.{2,40})$/i.exec(tail)?.[1];
     const did = /^(?:has|have|did|does)\s+(.{2,40}?)\s+(?:develop|developed|make|made|build|built)$/i.exec(tail)?.[1];
@@ -272,9 +274,14 @@ export async function knowledgeTurn(context: Context): Promise<Reply | undefined
   // A study by its title: "what is the study Where is the world headed about?"
   const titled = studies.filter((s) => s.title.length > 8 && findPhrase(text, s.title.replace(/\?$/, ""))).sort((a, b) => b.title.length - a.title.length)[0]
     ?? (says(/\b(?:world|eu)(?: headed)? study\b/i) ? studies.find((s) => s.code === (says(/\beu\b/i) ? "eu-headed" : "world-headed")) : undefined);
-  if (titled && !context.isTool(text)) {
-    const rest = text.replace(new RegExp(titled.title.replace(/\?$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), " ");
-    if (/\b(about|tell me|describe|explain|summary|summari[sz]e|what is|what's)\b/i.test(rest) && !numbers.test(rest) && !contents.some(([p]) => p.test(rest))) return describeStudy(titled);
+  // "What is the net-zero study?": a study by its code, called a study.
+  const coded = titled || !says(/\b(?:study|workspace)\b/i) ? undefined : studies.find((s) => findPhrase(text, s.code));
+  const study = titled ?? coded;
+  if (study && !context.isTool(text)) {
+    const typed = titled ? titled.title.replace(/\?$/, "") : study.code;
+    const span = findPhrase(text, typed);
+    const rest = span ? text.slice(0, span.start) + " " + text.slice(span.end) : text;
+    if (/\b(about|tell me|describe|explain|summary|summari[sz]e|what is|what's)\b/i.test(rest) && !numbers.test(rest) && !contents.some(([p]) => p.test(rest))) return describeStudy(study);
   }
 
   const all = asking || asksDifference.test(text) || wantsData ? await context.models().catch((): ModelProfile[] => []) : [];

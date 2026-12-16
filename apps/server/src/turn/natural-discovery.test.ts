@@ -151,3 +151,52 @@ describe("unknownPlace", () => {
       expect(unknownPlace(text)).toBeUndefined();
   });
 });
+
+describe("short availability questions and their follow-ups", () => {
+  /** Ask, then keep the reply in the conversation as the app does. */
+  const turn = async (conversation: Conversation, text: string) => {
+    const reply = await ask(text, conversation);
+    if (reply) conversation.messages.push({ id: "u", role: "user", text }, { id: "a", role: "assistant", text: reply.text, reply });
+    return reply;
+  };
+  it("reads more wordings as availability questions", () => {
+    expect(availabilityTarget("what regions does TIAM have?")).toBe("region");
+    expect(availabilityTarget("which countries are covered?")).toBe("region");
+    expect(availabilityTarget("which studies include Greece?")).toBe("workspace_code");
+    expect(availabilityTarget("Which studies cover steel?")).toBeUndefined();
+    // A project's studies are a catalogue question, even when its name holds two places.
+    expect(availabilityTarget("Which studies does EU-CHINA BRIDGE have?")).toBeUndefined();
+  });
+  it("answers a question that names nothing for the main study, and says it was assumed", async () => {
+    const reply = await ask("which countries are covered?");
+    expect(reply).toMatchObject({ kind: "answer", title: "Available regions" });
+    expect(reply!.facts!.join(" ")).toContain("GRC");
+    expect(reply!.text).toContain("No study was named");
+    expect(reply!.text).toContain("list studies");
+    // During an analysis the question stays with the query on screen.
+    expect(await ask("which countries are covered?", analysis())).toBeUndefined();
+  });
+  it("lists what one model publishes", async () => {
+    expect(await ask("what regions does TIAM have?")).toMatchObject({ facts: [expect.stringContaining("IND")], filters: { modelName: ["tiam"] } });
+  });
+  it("asks the same question with another place, leaving an assumed study behind", async () => {
+    const c = empty();
+    expect(await turn(c, "Which models have CO2 data for Greece?")).toMatchObject({ facts: ["gcam"] });
+    const next = await turn(c, "and for the EU?");
+    expect(next).toMatchObject({ kind: "answer", title: "Available models", facts: ["gcam"], filters: { region: ["EU"], variable: ["Emissions|CO2"] } });
+  });
+  it("asks about another part of the same scope", async () => {
+    const c = empty();
+    await turn(c, "Which models have primary energy data for India?");
+    expect(await turn(c, "which scenarios?")).toMatchObject({ title: "Available scenarios", facts: ["NDC pledges (PR_NDC_CP)"] });
+  });
+  it("leaves a place change to the data query on screen", async () => {
+    const c = analysis();
+    await turn(c, "Which models provide this?");
+    expect(await ask("what about Greece?", c)).toBeUndefined();
+  });
+  it("does not read a short message as a follow-up without an availability answer before it", async () => {
+    expect(await ask("and for the EU?")).toBeUndefined();
+    expect(await ask("which scenarios?", analysis())).toBeUndefined();
+  });
+});

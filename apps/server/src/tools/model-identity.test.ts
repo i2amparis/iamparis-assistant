@@ -102,12 +102,17 @@ describe("source model names that differ only in case", () => {
     expect(c.draft).toEqual(before.draft);
   });
 
-  it("availability without a study fails closed with both source models", async () => {
+  it("availability without a study lists each source model on its own, never one of them", async () => {
     const discover = vi.fn();
     const text = "Which scenarios have CO2 data for GCAM in World?";
     const reply = await naturalDiscoveryTurn(fresh(), { text }, text, api, discover);
-    expect(reply).toMatchObject({ kind: "error" });
-    expect(reply!.text).toContain("GCAM (net-zero), gcam (world-headed)");
+    expect(reply).toMatchObject({ kind: "answer" });
+    expect(reply!.text).toContain("not merged");
+    expect(reply!.facts).toEqual([
+      "GCAM in “EU path to net zero”: 1 scenario: Baseline",
+      "gcam in “Where is the world headed?”: 1 scenario: Baseline",
+    ]);
+    expect(reply!.filters).toBeUndefined();
     expect(discover).not.toHaveBeenCalled();
   });
   it("availability within a named study keeps that study's own model, not a family match", async () => {

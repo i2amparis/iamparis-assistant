@@ -21,7 +21,7 @@ import { codesOf, findPhrase, namedPlaces, placeName, unknownPlace, type Span } 
 import type { Results } from "../tools/results.ts";
 import { requestedYears } from "./analysis.ts";
 import { explicitWorkspace, lockWorkspace } from "./workspace-selection.ts";
-import { collisionOptions, collisionQuestion, modelCaseCollision } from "../tools/model-identity.ts";
+import { collisionOptions, collisionQuestion, modelCaseCollision, type ModelCollision } from "../tools/model-identity.ts";
 
 export const subject = "natural-discovery";
 const nouns: Record<string, Target> = {
@@ -37,7 +37,9 @@ const labels: Record<Target, [string, string]> = {
 const asksFor =
   /^\s*(?:(?:and|so|ok|okay|now|then|also|please)[\s,]+)*(?:(?:for|in)\s+)?(?:which|what|list(?:\s+(?:all|me))?(?:\s+the)?|show(?:\s+me)?(?:\s+the)?)\s+(?:available\s+)?((?:(?!(?:in|for|of|and|then|does|do|is|are)\b)[\p{L}|]+\s+){0,3}?)(models?|scenarios?|variables?|indicators?|regions?|countr(?:y|ies)|years?|stud(?:y|ies)|workspaces?)\b/iu;
 const availability =
-  /\b(available|availability|exists?|are there|(?:have|has|with|reports?|provides?|covers?|includes?)\b.*\b(?:data|values|results|observations|this|that|it)|(?:report|provide|cover)s?)\b/i;
+  /\b(available|availability|exists?|are there|(?:have|has|with|reports?|provides?|covers?|includes?)\b.*\b(?:data|values|results|observations|this|that|it)|(?:report|provide|cover)s?|covered|included|reported|published|(?:does|do|did)\b.+\b(?:have|has|report|cover|include|provide|publish)|(?:are|is) (?:in|part of))\b/i;
+const placeIds = [...knownRegions.map((r) => r.id), "EU", "World"];
+const assumedNote = "No study was named, so this one is assumed; others may differ.";
 /** "Which models have primary energy for India?": the same question, if every name in it is matched. */
 const bareHave = /\b(?:models?|scenarios?|regions?|countr(?:y|ies)|stud(?:y|ies)) (?:have|has|with)\b.+\b(?:for|in|from)\b/i;
 /** A question about the numbers themselves, or advice, is not an availability question. */
@@ -53,6 +55,10 @@ const functionWords = new Set(
     "model models scenario scenarios region regions country countries variable variables indicator indicators year years study studies workspace workspaces " +
     "this that it these those same scope selection query analysis between through across within projections").split(" "),
 );
+/** A variable on a topic word: "transport" also finds "Transportation". */
+const onTopic = (variable: string, word: string) =>
+  mentions(variable.replace(/\|/g, " "), word.toLowerCase()) ||
+  (word.length > 3 && new RegExp(`(?<![\\p{L}\\p{N}])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "iu").test(variable));
 const wordsIn = (text: string) => text.match(/[\p{L}\p{N}]+/gu) ?? [];
 
 /** The kind of thing asked for, or nothing when this is not an availability question. */
@@ -60,10 +66,14 @@ export function availabilityTarget(text: string): Target | undefined {
   if (text.length > 500 || /[\r\n]/.test(text)) return undefined;
   if (anyData.test(text) && !notAvailability.test(text.replace(/\babout\b/i, ""))) return "variable";
   const match = asksFor.exec(text);
-  if (!match || !(availability.test(text) || bareHave.test(text)) || notAvailability.test(text)) return undefined;
+  // "Which studies cover steel?" is a study recommendation; "which studies have CO2 data for Spain?"
+  // and "which studies include Brazil?" are ours.
+  const place = /\b(?:include|includes|included|cover|covers|covered)\b/i.test(text) && namedPlaces(text, placeIds).length === 1;
+  if (!match || !(availability.test(text) || bareHave.test(text) || place) || notAvailability.test(text)) return undefined;
   const target = nouns[match[2].toLowerCase().replace(/s$/, "")];
-  // "Which studies cover steel?" is a study recommendation; "which studies have CO2 data for Spain?" is ours.
-  return target === "workspace_code" && !refers.test(text) && !/\b(?:have|has|with|contain|contains|publish|publishes|report|reports)\b/i.test(text) ? undefined : target;
+  // "Which studies does EU-CHINA BRIDGE have?" asks for a project's studies, not for data.
+  if (target === "workspace_code" && /\b(?:does|do)\b/i.test(text) && !/\b(?:data|values|results)\b/i.test(text) && !place) return undefined;
+  return target === "workspace_code" && !refers.test(text) && !place && !/\b(?:have|has|with|contain|contains|publish|publishes|report|reports)\b/i.test(text) ? undefined : target;
 }
 
 type Scope = { filters: Filters; years: string[] };
@@ -264,6 +274,22 @@ export async function naturalDiscoveryTurn(
   let question = (explicit?.body ?? text)
     // Every answer here already covers all source units.
     .replace(/\bacross all (?:source )?units\b/i, " ");
+  // Right after an availability answer, "which models?" asks about the same scope and
+  // "and for China?" asks the same question with one part changed.
+  const previous = conversation.messages.at(-1)?.reply;
+  const after = previous?.trace.some((t) => t.subject === subject && t.outcome === "accepted") ? previous : undefined;
+  let changed = false;
+  if (after && !explicit && !availabilityTarget(question)) {
+    const noun = /^\s*(?:(?:and|so|ok|okay|then)[\s,]+)?(?:(?:what|how) about\s+)?(?:which|what|the)?\s*(models?|scenarios?|variables?|indicators?|regions?|countr(?:y|ies)|years?|stud(?:y|ies))(?:\s+(?:then|too|also))?[?.!\s]*$/i.exec(question)?.[1];
+    const other = /^\s*(?:and|what about|how about)\s+(?:for\s+|in\s+)?(?:the\s+)?(.{2,40}?)[?.!\s]*$/i.exec(question)?.[1];
+    const before = (Object.keys(labels) as Target[]).find((t) => after.title === `Available ${labels[t][1]}`);
+    if (noun) question = `which ${noun} are available for this`;
+    // With a data query on screen, "what about China?" changes that query instead.
+    else if (other && before && !conversation.draft) {
+      question = `which ${labels[before][1]} are available for this in ${other}`;
+      changed = true;
+    }
+  }
   const target = availabilityTarget(question);
   if (!target) return undefined;
   const decision = (reason: string, outcome: Decision["outcome"], choice?: string): Decision => ({
@@ -276,7 +302,8 @@ export async function naturalDiscoveryTurn(
 
   // Right after a model's description, "it" is that model.
   const described = conversation.messages.at(-1)?.reply?.source === "IAMPARIS model registry"
-    ? conversation.messages.at(-1)!.reply!.title?.replace(/\s*\(.*$/, "") : undefined;
+    // By its family name: the registry's "TIAM_Grantham" is published as "tiam".
+    ? conversation.messages.at(-1)!.reply!.title?.replace(/\s*\(.*$/, "").split(/[\s_-]/)[0] : undefined;
   if (described) question = question.replace(/\b(?:it|this model|that model)\b/i, () => described);
   // "The same scenario" could keep only the scenario or the whole query: never guess which.
   if (/\b(?:same|current|this|that)\s+(?:scenario|model|region|country|variable|year)\b/i.test(question))
@@ -287,7 +314,12 @@ export async function naturalDiscoveryTurn(
   const referential = refers.test(asked);
   // An open chart on the host page is a different "this".
   if (referential && input.context?.chart) return undefined;
-  const context = currentScope(conversation);
+  let context = currentScope(conversation);
+  // A study that was only assumed does not hold when another place or variable is asked about.
+  if (changed && context?.filters.workspace_code && after?.text.includes(assumedNote)) {
+    const { workspace_code: _, ...filters } = context.filters;
+    context = { filters, years: context.years };
+  }
   if (referential && !context)
     return unresolved(`I don't know what “this” refers to yet. Name a variable and a region, for example “which ${labels[target][1]} are available for primary energy in India?”`, "No scope to refer to.");
 
@@ -306,8 +338,35 @@ export async function naturalDiscoveryTurn(
   const bare = !wordsIn(names).some((w) => !functionWords.has(w.toLowerCase()) && !/^\d{4}$/.test(w));
   const base: Scope = context && !study && (referential || (bare && target === "year"))
     ? context : { filters: {}, years: [] };
-  // Nothing but a study: listing a study's contents is the existing catalogue answer.
-  if (bare && !Object.keys(base.filters).length && target !== "year") return undefined;
+  // Nothing but a study: listing a study's contents is the existing catalogue answer. With no study,
+  // query or chart, "which countries are covered?" is answered for the main study, said to be assumed.
+  const open = !study && !conversation.draft && !input.context?.chart && !/\b(?:this|that|the|current|same) (?:study|workspace)\b/i.test(question);
+  if (bare && !Object.keys(base.filters).length && target !== "year" && (!open || target === "workspace_code")) return undefined;
+
+  /** Each source model that shares the name, listed on its own: they are never merged. */
+  const perSource = async (collision: ModelCollision): Promise<Reply | undefined> => {
+    const parts: string[] = [];
+    for (const source of collision.sources)
+      for (const code of source.studies) {
+        const r = await resolveIn(code, names, target, base.filters, api);
+        if (r.problem || (r.leftover.length && target !== "variable")) continue;
+        let values = await api.distinct(target as Dimension, { ...r.filters, modelName: [source.name] });
+        if (target === "variable" && r.leftover.length)
+          values = values.filter((v) => r.leftover.every((w) => onTopic(v, w)));
+        const title = workspaces.find((w) => w.code === code)?.title ?? code;
+        const [one, many] = labels[target];
+        parts.push(`${source.name} in “${title}”: ${values.length} ${values.length === 1 ? one : many}${values.length ? `: ${values.slice(0, 12).map((v) => shown(target, v)).join(", ")}${values.length > 12 ? ", …" : ""}` : ""}`);
+      }
+    if (!parts.length) return undefined;
+    return {
+      kind: "answer",
+      title: `Available ${labels[target][1]}`,
+      text: `“${collision.phrase}” is published as ${collision.sources.length} different source models, which are not merged, so each is listed on its own.`,
+      facts: parts,
+      source: "IAMPARIS results API (live)",
+      trace: [decision("Model name shared by several source models; listed per source model.", "accepted", "native")],
+    };
+  };
 
   const preferred = study?.id ?? base.filters.workspace_code?.[0] ?? conversation.draft?.lockedWorkspace;
   const general = mentions(names, "eu") ? ["eu-headed", "world-headed"] : ["world-headed", "eu-headed"];
@@ -340,6 +399,8 @@ export async function naturalDiscoveryTurn(
     else {
       // "GCAM" and "gcam" are different source models in different studies: ask, never assume one.
       const collision = await modelCaseCollision(names, api);
+      const split = collision && target !== "year" ? await perSource(collision) : undefined;
+      if (split) return split;
       if (collision)
         return unresolved(collisionQuestion(collision), "Model name shared by several source models; no study named.",
           collisionOptions(collision).map((o) => `${o.label} — ${o.detail}`));
@@ -417,7 +478,7 @@ export async function naturalDiscoveryTurn(
   // Codes outside the catalogue ("-") are not studies anyone can open.
   if (target === "workspace_code") found = found.filter((o) => workspaces.some((w) => w.code === o.value));
   const matching = topic.length
-    ? found.filter((o) => topic.every((w) => mentions(o.value.replace(/\|/g, " "), w.toLowerCase()))) : found;
+    ? found.filter((o) => topic.every((w) => onTopic(o.value, w))) : found;
   if (topic.length && found.length && !matching.length)
     return unresolved(`None of the ${found.length} variables available ${describe(scope)} match “${topic.join(" ")}”.`, `Unmatched topic: ${topic.join(" ")}.`);
   const [one, many] = labels[target];
@@ -435,7 +496,8 @@ export async function naturalDiscoveryTurn(
         : `No ${many} have data ${describe(scope)}. Nothing else was substituted.`,
       listed.length > limit ? `The first ${limit} are listed.` : "",
       !study && !base.filters.workspace_code && filters.workspace_code && preferred !== filters.workspace_code[0]
-        ? "No study was named, so this one is assumed; others may differ." : "",
+        ? assumedNote : "",
+      bare && open ? "Ask “list studies” to see the others." : "",
       fromLive && !request && target !== "year" && !scope.years.length ? "Listed by the results service; some may lack values for particular years." : "",
       notice,
       kept ? "All source units are covered; your data query is unchanged." : "",
