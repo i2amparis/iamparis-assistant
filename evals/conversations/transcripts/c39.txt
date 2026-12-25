@@ -1,0 +1,40 @@
+c39 returning 
+
+1> take me to the paris reinforce studies
+  want: Lists or opens the PARIS REINFORCE studies.
+[studies 925ms] **6 studies fit PARIS REINFORCE; start with “Where is the world headed?”.** A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  actions: Open in Results /results?project=paris-reinforce
+  next: What did the first one find? {What did the study “Where is the world headed?” find?} | Studies about temperature & warming | Which models did it use? {Which models are in the study “Where is the world headed?”?}
+  read as: studies | - | Paris 2020 | - | - | - | -   [The model wrote: studies | - | Paris 2020 | - | - | - | -]
+
+2> the covid one
+  want: Goes to the COVID recovery packages study.
+[studies 532ms] **One study fits COVID-19 recovery: “COVID recovery packages”.** An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  actions: Open in Results /results?tag=covid-recovery
+  next: What did the first one find? {What did the study “COVID recovery packages” find?} | Studies about jobs & employment | Which models did it use? {Which models are in the study “COVID recovery packages”?}
+  read as: studies | - | Paris 2020 | - | - | - | -   [The model wrote: studies | - | Paris 2020 | - | - | - | -]
+
+3> jobs
+  want: What the COVID study says on jobs.
+[studies 486ms] **One study fits Jobs & employment: “COVID recovery packages”.** An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  actions: Open in Results /results?tag=jobs
+  next: What did the first one find? {What did the study “COVID recovery packages” find?} | Studies about covid-19 recovery | Which models did it use? {Which models are in the study “COVID recovery packages”?}
+  read as: studies | - | jobs | - | - | - | -   [The model wrote: studies | - | jobs | - | - | - | -]
+
+4> which country gained the most
+  want: Names the country with most jobs or says what is reported.
+[studies 413ms] **One study fits Jobs & employment: “COVID recovery packages”.** An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  actions: Open in Results /results?tag=jobs
+  next: What did the first one find? {What did the study “COVID recovery packages” find?} | Studies about covid-19 recovery | Which models did it use? {Which models are in the study “COVID recovery packages”?}
+  read as: studies | - | jobs | - | - | - | -   [The model wrote: studies | - | jobs | - | - | - | -]
+
+5> open it
+  want: Opens the COVID study page.
+[answer 4ms] **The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own.** The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.
+  sources: IAM PARIS Scenario Database on Zenodo | Contact
+  next: How do I cite the data? | How do I download the data? | How do I contact you?
+  read as: (fixed route) answer:licence

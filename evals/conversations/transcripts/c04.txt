@@ -1,0 +1,62 @@
+c04 badtyper 
+
+1> emisions in spian 2040
+  want: Reads it as emissions in Spain in 2040 and answers with a number.
+[result 939ms] **CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 24% lower than in 2020.
+
+Under NDC pledges the 2040 figure is lower, at 209 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2040   [The model wrote: data | value | CO2 emissions | Spain | - | - | 2040]
+
+2> n potugal
+  want: Same for Portugal.
+[result 547ms] **CO2 emissions in Portugal fall to about 45 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 23% lower than in 2020.
+
+Under NDC pledges the 2040 figure is lower, at 42 million tonnes.
+  chart: CO2 emissions in Portugal million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Portugal · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Portugal} | How does it change over time? {How do CO2 emissions in Portugal change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Portugal | - | - | 2040   [The model wrote: data | value | CO2 emissions | Portugal | - | - | 2040]
+
+3> no i ment greece
+  want: Same for Greece, replacing Portugal.
+[result 558ms] **CO2 emissions in Greece fall to about 55 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 25% lower than in 2020.
+
+Under NDC pledges the 2040 figure is lower, at 51 million tonnes.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | How does it change over time? {How do CO2 emissions in Greece change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Greece | - | - | 2040   [The model wrote: data | value | CO2 emissions | Greece | - | - | 2040]
+
+4> wat abt 2050
+  want: Greece in 2050, not Portugal or Spain.
+[result 1086ms] **CO2 emissions in Greece fall to about 49 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
+
+Under NDC pledges the 2050 figure is lower, at 43 million tonnes.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | How does it change over time? {How do CO2 emissions in Greece change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Greece | - | - | 2050   [The model wrote: data | value | CO2 emissions | Greece | - | - | 2050]
+
+5> wich modl is lowst
+  want: Names the lowest model for Greece in 2050.
+[result 326ms] **CO2 emissions in Greece in 2050 are lowest under NDC pledges, at 43 million tonnes.** Next is current policies with 49 million tonnes, 15% higher [1].
+
+All figures come from E3ME.
+  chart: CO2 emissions in Greece, 2050 million tonnes of CO2 a year 2 lines: NDC pledges; Current policies
+  table: Scenario , 2020 , 2050 , Change // NDC pledges , 74.1 , 42.9 , −42% // Current policies , 74.1 , 49.1 , −34%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | How does it change over time? {How do CO2 emissions in Greece change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | lowest | CO2 emissions | Greece | - | - | 2050   [The model wrote: data | lowest | CO2 emissions | Greece | - | - | 2050]

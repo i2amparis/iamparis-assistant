@@ -1,0 +1,56 @@
+c59 frustrated 
+
+1> coal
+  want: Useful coal result or a guided start.
+[result 3927ms] **Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies.** Across six models, the median goes from 162 to 173 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 154 to 200 EJ.
+
+Under NDC pledges the median is lower, at 149 EJ (range 133 to 178).
+  chart: Global primary energy from coal exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from coal · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global primary energy from coal in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global primary energy from coal} | How far do the models agree? {How far do the models agree on global primary energy from coal?}
+  read as: data | trend | coal | - | - | - | -   [The model wrote: data | trend | coal | - | - | - | -]
+
+2> no
+  want: Handles the refusal with a way on.
+[help 3460ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+3> i want to know when china stops using coal
+  want: China coal over time and when it ends or how low it gets.
+[result 3877ms] **Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and results for 2050 run from 46 to 122 EJ.
+
+Under NDC pledges the picture is almost the same.
+  chart: Primary energy from coal in China exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from coal · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest primary energy from coal in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from coal in China} | How far do the models agree? {How far do the models agree on primary energy from coal in China?}
+  read as: data | when | coal use | China | - | - | -   [The model wrote: data | when | coal use | China | - | - | -]
+
+4> you didnt answer
+  want: Answers more directly: does not reach zero by the end, or the year.
+[help 4ms] **Sorry, that answer missed.** Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the team from the contact page.
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  next: How do CO2 emissions change in India? | What can you do? | How do I contact the team?
+  read as: (fixed route) 
+
+5> which scenario gets there
+  want: Names the scenario with the lowest coal in China.
+[result 4207ms] **Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and results for 2050 run from 46 to 122 EJ.
+
+Under NDC pledges the picture is almost the same.
+  chart: Primary energy from coal in China exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from coal · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest primary energy from coal in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from coal in China} | How far do the models agree? {How far do the models agree on primary energy from coal in China?}
+  read as: data | when | coal use | China | - | - | -   [The model wrote: data | when | coal use | China | - | - | -]
+
+6> thanks
+  want: Short reply and a way on.
+[help 4ms] **You're welcome.** Ask another question whenever you like.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 

@@ -1,0 +1,51 @@
+c43 officer on /results/transience/decarbonising-the-port-of-rotterdam/policy_questions
+
+1> what are the main findings
+  want: Findings of the Rotterdam study.
+[answer 8304ms] **The study found that decarbonising Rotterdam's chemical cluster would work but would increase critical material demand.** Climate change impacts fall from 3.8 Mt CO₂-equivalent per year in 2025 to between 1.4 and 2.2 Mt in 2050 [2]. Polymer production under Carbon Looping drops from 1.5 Mt per year in 2025 to 0.8 Mt in 2050 [3].
+  list: What are the climate, human toxicity and critical material impacts of deeply decarbonising the Rotterdam petrochemical cluster, across the global supply chain?
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam: Findings | Decarbonising the Port of Rotterdam: Findings | Decarbonising the Port of Rotterdam: Findings
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | - | main findings | - | - | - | -   [The model wrote: study | - | main findings | - | - | - | -]
+
+2> which model
+  want: The model used in the Rotterdam study.
+[answer 3ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
+  sources: Models
+  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
+  read as: (fixed route) answer:how-many-models
+
+3> how much CO2 does the port emit
+  want: The port's emissions from the study or its data.
+[answer 2088ms] **No study here publishes CO2 emissions for port.** It is published for 96 other regions, such as World, EU, Argentina and Australia.
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  next: CO2 emissions for World | CO2 emissions for EU | CO2 emissions for Argentina
+  read as: data | trend | CO2 emissions | port | - | - | -   [The model wrote: data | trend | CO2 emissions | port | - | - | -]
+
+4> and in 2050
+  want: The port's emissions in 2050.
+[answer 3529ms] **No study here publishes CO2 emissions for port.** It is published for 96 other regions, such as World, EU, Argentina and Australia.
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  next: CO2 emissions for World | CO2 emissions for EU | CO2 emissions for Argentina
+  read as: data | value | CO2 emissions | port | - | - | 2050   [The model wrote: data | trend | CO2 emissions | port | - | - | 2050]
+
+5> any other ports?
+  want: Says no other port study, offers nearest.
+[result 3125ms] **Global CO2 emissions rise to about 39 billion tonnes by 2050 under current policies.** That is the median of four models, which run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3) [1]. The median is 7% higher than in 2020.
+
+Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"39","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"28 to 44","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"+7%","detail":"from 37"}]}
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | value | CO2 emissions | - | - | - | 2050   [The model wrote: data | value | CO2 emissions | - | - | - | 2050]
+
+6> who funded it
+  want: Names TRANSIENCE and its funder.
+[answer 4ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: (fixed route) answer:funding

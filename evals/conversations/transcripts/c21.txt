@@ -1,0 +1,65 @@
+c21 policy 
+
+1> I'm preparing a briefing on Spain
+  want: Offers what exists on Spain: studies and numbers.
+[studies 397ms] **16 studies fit Spain; start with “Industrial decarbonisation in the Basque Country”.** The first is about Spain; the others are EU-wide. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  actions: Open in Results /results?region=spain
+  next: What did the first one find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?}
+  read as: studies | - | energy policy | Spain | - | - | -   [The model wrote: studies | - | energy policy | Spain | - | - | -]
+
+2> start with emissions
+  want: Emissions for Spain.
+[studies 667ms] **16 studies fit Spain; start with “Industrial decarbonisation in the Basque Country”.** The first is about Spain; the others are EU-wide. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  actions: Open in Results /results?region=spain
+  next: What did the first one find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?}
+  read as: studies | - | emissions | Spain | - | - | -   [The model wrote: studies | - | emissions | Spain | - | - | -]
+
+3> renewables
+  want: Renewables in Spain.
+[studies 896ms] **2 studies fit Energy supply; start with “Power to the People transitions in EU cities”.** None is only about Spain, so these are EU-wide. Empowering prosumerism and citizen investments in photovoltaic and storage systems
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  actions: Open in Results /results?sector=energy-supply&region=eu
+  next: What did the first one find? {What did the study “Power to the People transitions in EU cities” find?} | Studies about solar pv | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?}
+  read as: studies | - | renewables | Spain | - | - | -   [The model wrote: studies | - | renewables | Spain | - | - | -]
+
+4> and how does it compare to Italy
+  want: Compares renewables in Spain and Italy.
+[studies 376ms] **2 studies fit Energy supply; start with “Power to the People transitions in EU cities”.** None is only about Spain, so these are EU-wide. Empowering prosumerism and citizen investments in photovoltaic and storage systems
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  actions: Open in Results /results?sector=energy-supply&region=eu
+  next: What did the first one find? {What did the study “Power to the People transitions in EU cities” find?} | Studies about solar pv | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?}
+  read as: studies | - | renewables | Spain, Italy | - | - | -   [The model wrote: studies | - | renewables | Spain, Italy | - | - | -]
+
+5> sorry, France not Italy
+  want: Compares Spain and France.
+[studies 450ms] **2 studies fit Energy supply and France; start with “Power to the People transitions in EU cities”.** The first is about France; the others are EU-wide. Empowering prosumerism and citizen investments in photovoltaic and storage systems
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  actions: Open in Results /results?sector=energy-supply&region=france
+  next: What did the first one find? {What did the study “Power to the People transitions in EU cities” find?} | Studies about solar pv | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?}
+  read as: studies | - | renewables | France, Italy | - | - | -   [The model wrote: studies | - | renewables | France | - | - | -]
+
+6> back to emissions
+  want: Emissions for Spain (and France), not another country.
+[result 601ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+
+Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: data | trend | CO2 emissions | - | - | - | -   [The model wrote: data | trend | CO2 emissions | - | - | - | -]
+
+7> summarise what we have
+  want: A short summary of the Spanish numbers.
+[result 105ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the middle result goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+
+Under NDC pledges the middle result is lower, at 33 billion tonnes (range 25 to 42). “Current policies” means that climate policies already in place continue.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: (fixed route) 

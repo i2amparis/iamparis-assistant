@@ -1,0 +1,65 @@
+c33 student 
+
+1> population of Nigeria in 2050
+  want: Nigeria's population or says nearest region (Africa).
+[result 1160ms] **Population in Nigeria rises to about 385 million people by 2050, according to ICES.** No other model covers this [1]. That is 87% higher than in 2020.
+  chart: Population in Nigeria million people 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Population · region=Nigeria · ~modelName=ICES · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Nigeria} | How does it change over time? {How does population in Nigeria change over time?} | And worldwide? {Show global population}
+  read as: data | value | population | Nigeria | - | - | 2050   [The model wrote: data | trend | population | Nigeria | - | - | 2050]
+
+2> and Africa
+  want: Africa's population in 2050.
+[result 1653ms] **Population in Africa rises to about 2.2 billion people by 2050, according to GEMINI-E3.** No other model covers this [1]. That is 63% higher than in 2020.
+  chart: Population in Africa billion people 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Population · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  notes: TIAM reports this in another unit and is left out.
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Africa} | How does it change over time? {How does population in Africa change over time?} | And worldwide? {Show global population}
+  read as: data | value | population | Africa | - | - | 2050   [The model wrote: data | value | population | Africa | - | - | 2050]
+
+3> gdp?
+  want: GDP for Africa in 2050.
+[result 1188ms] **GDP at purchasing power parity in Africa rises to about $23 trillion by 2050 under current policies, according to GEMINI-E3.** No other model covers this [1]. That is 4 times the 2020 level.
+
+Under NDC pledges the picture is almost the same.
+  chart: GDP at purchasing power parity in Africa trillion US dollars a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=GDP at purchasing power parity · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  notes: Money is in 2010 US dollars. / TIAM reports this in another unit and is left out.
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for GDP at purchasing power parity in Africa} | How does it change over time? {How does GDP at purchasing power parity in Africa change over time?} | And worldwide? {Show global GDP at purchasing power parity}
+  read as: data | value | gdp | Africa | - | - | 2050   [The model wrote: data | value | gdp | Africa | - | - | 2050]
+
+4> per capita
+  want: GDP per head or says how to get it.
+[answer 1500ms] **No study here publishes gdp per capita for Africa.** It is published for 1 other region, such as EU28.
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  next: Gdp per capita for EU28 | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | value | gdp per capita | Africa | - | - | 2050   [The model wrote: data | value | gdp per capita | Africa | - | - | 2050]
+
+5> and emissions
+  want: Emissions for Africa in 2050.
+[result 1576ms] **CO2 emissions in Africa rise to about 2.4 billion tonnes by 2050 under current policies, according to GEMINI-E3.** No other model covers this [1]. That is 75% higher than in 2020.
+
+Under NDC pledges the picture is almost the same.
+  chart: CO2 emissions in Africa billion tonnes of CO2 a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Africa} | How does it change over time? {How do CO2 emissions in Africa change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Africa | - | - | 2050   [The model wrote: data | value | CO2 emissions | Africa | - | - | 2050]
+
+6> go back to population
+  want: Population for Africa again.
+[result 1412ms] **Population in Africa rises to about 2.2 billion people by 2050, according to GEMINI-E3.** No other model covers this [1]. That is 63% higher than in 2020.
+  chart: Population in Africa billion people 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Population · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  notes: TIAM reports this in another unit and is left out.
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Africa} | How does it change over time? {How does population in Africa change over time?} | And worldwide? {Show global population}
+  read as: data | value | population | Africa | - | - | 2050   [The model wrote: data | value | population | Africa | - | - | 2050]

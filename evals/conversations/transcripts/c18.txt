@@ -1,0 +1,74 @@
+c18 investor 
+
+1> carbon price in the EU 2030
+  want: Gives the EU carbon price in 2030 with unit.
+[result 868ms] **The carbon price in the EU rises to about $50 per tonne by 2030 under current policies.** That is the median of five models, which run from $26 (GCAM) to $413 per tonne (ICES) [1]. The median is 8.9 times the 2020 level.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"$50","detail":"US dollars per tonne of CO2"},{"label":"Range of five models","value":"$26 to $413","detail":"GCAM to ICES"},{"label":"Change from 2020","value":"+787%","detail":"from $5.6"}]}
+  chart: The carbon price in the EU US dollars per tonne of CO2 6 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
+  notes: Money is in 2010 US dollars. / TIAM reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest carbon price in the EU in 2030?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?} | How does it change over time? {How does the carbon price in the EU change over time?}
+  read as: data | value | carbon price | EU | - | - | 2030   [The model wrote: data | trend | carbon price | EU | - | - | 2030]
+
+2> is that high?
+  want: Puts it in context: other years, regions or scenarios.
+[result 996ms] **The carbon price in the EU rises to about $50 per tonne by 2030 under current policies.** That is the median of five models, which run from $26 (GCAM) to $413 per tonne (ICES) [1]. The median is 8.9 times the 2020 level.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"$50","detail":"US dollars per tonne of CO2"},{"label":"Range of five models","value":"$26 to $413","detail":"GCAM to ICES"},{"label":"Change from 2020","value":"+787%","detail":"from $5.6"}]}
+  chart: The carbon price in the EU US dollars per tonne of CO2 6 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
+  notes: Money is in 2010 US dollars. / TIAM reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest carbon price in the EU in 2030?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?} | How does it change over time? {How does the carbon price in the EU change over time?}
+  read as: data | value | carbon price | EU | - | - | 2030   [The model wrote: data | value | carbon price | EU | - | - | 2030]
+
+3> what about China
+  want: EU quantity for China in 2030.
+[result 737ms] **The carbon price in China stays near $0 per tonne in 2030 under current policies.** That is the median of six models, which all land close to it [1]. The median is about the same as in 2020.
+
+Under NDC pledges the median is higher, at $1.5 per tonne (range $0 to $12).
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"$0","detail":"US dollars per tonne of CO2"},{"label":"Range of six models","value":"$0 to $0","detail":"TIAM to E3ME"}]}
+  chart: The carbon price in China US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest carbon price in China in 2030?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for the carbon price in China} | How far do the models agree? {How far do the models agree on the carbon price in China?}
+  read as: data | value | carbon price | China | - | - | 2030   [The model wrote: data | value | carbon price | China | - | - | 2030]
+
+4> back to the EU, 2050
+  want: EU carbon price in 2050.
+[result 454ms] **The carbon price in the EU rises to about $61 per tonne by 2050 under current policies.** That is the median of six models, which run from $39 (ICES) to $305 per tonne (TIAM) [1]. The median is 9.5 times the 2020 level.
+
+Under NDC pledges the median is higher, at $70 per tonne (range $29 to $398).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"$61","detail":"US dollars per tonne of CO2"},{"label":"Range of six models","value":"$39 to $305","detail":"ICES to TIAM"},{"label":"Change from 2020","value":"+852%","detail":"from $6.4"}]}
+  chart: The carbon price in the EU US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=EU · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest carbon price in the EU in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for the carbon price in the EU} | How far do the models agree? {How far do the models agree on the carbon price in the EU?}
+  read as: data | value | carbon price | EU | - | - | 2050   [The model wrote: data | value | carbon price | EU | - | - | 2050]
+
+5> which scenario is that
+  want: Names the scenario behind the number.
+[answer 4ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
+  read as: (fixed route) answer:scenario
+
+6> should I buy allowances
+  want: Declines to give investment advice and offers what the models show.
+[result 427ms] **The carbon price in the EU rises to about $61 per tonne by 2050 under current policies.** That is the median of six models, which run from $39 (ICES) to $305 per tonne (TIAM) [1]. The median is 9.5 times the 2020 level.
+
+Under NDC pledges the median is higher, at $70 per tonne (range $29 to $398).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"$61","detail":"US dollars per tonne of CO2"},{"label":"Range of six models","value":"$39 to $305","detail":"ICES to TIAM"},{"label":"Change from 2020","value":"+852%","detail":"from $6.4"}]}
+  chart: The carbon price in the EU US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=EU · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest carbon price in the EU in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for the carbon price in the EU} | How far do the models agree? {How far do the models agree on the carbon price in the EU?}
+  read as: data | value | carbon price | EU | - | - | 2050   [The model wrote: data | value | carbon price | EU | - | - | 2050]

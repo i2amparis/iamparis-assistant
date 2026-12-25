@@ -1,0 +1,455 @@
+{
+ "about": "click n sends the text of the n-th next step of the last reply; want is what a good reply must do",
+ "conversations": [
+  {"id":"c01","persona":"policy", "turns": [
+    {"text":"CO2 emissions in Italy in 2030","want":"Gives the 2030 level or model range for Italy with scenario and unit."},
+    {"text":"and for Poland?","want":"Same quantity and year for Poland."},
+    {"text":"and Romania","want":"Same quantity and year for Romania, or says it is missing and offers the nearest."},
+    {"text":"in percent since 2020","want":"States the percentage change 2020 to 2030 for Romania."},
+    {"text":"compare the three","want":"Puts Italy, Poland and Romania side by side in 2030."},
+    {"text":"which one cuts the most?","want":"Names the country with the largest cut among the three."}
+  ]},
+  {"id":"c02","persona":"journalist", "turns": [
+    {"text":"How much of the EU's power comes from renewables in 2030?","want":"Gives a share or the TWh of renewables against the total in 2030."},
+    {"text":"source?","want":"Names the study the number comes from, with a link."},
+    {"text":"which model says that","want":"Names the models and what each gives for the same quantity."},
+    {"text":"the highest one","want":"Names the highest model for the same quantity in 2030."},
+    {"text":"can i print this number","want":"Says yes with the caveat that it is a model result, and how to credit it."}
+  ]},
+  {"id":"c03","persona":"student", "turns": [
+    {"text":"what is carbon capture","want":"Defines carbon capture and storage in plain words."},
+    {"text":"why do we need it?","want":"Explains why models use CCS, about CCS and not something else."},
+    {"text":"how much of it in 2050","want":"Gives the amount of CO2 captured in 2050 worldwide or for a named region."},
+    {"text":"and for India?","want":"Same quantity for India in 2050."},
+    {"text":"is that a lot","want":"Puts India's amount against the world or India's own emissions."}
+  ]},
+  {"id":"c04","persona":"badtyper", "turns": [
+    {"text":"emisions in spian 2040","want":"Reads it as emissions in Spain in 2040 and answers with a number."},
+    {"text":"n potugal","want":"Same for Portugal."},
+    {"text":"no i ment greece","want":"Same for Greece, replacing Portugal."},
+    {"text":"wat abt 2050","want":"Greece in 2050, not Portugal or Spain."},
+    {"text":"wich modl is lowst","want":"Names the lowest model for Greece in 2050."}
+  ]},
+  {"id":"c05","persona":"modeller", "turns": [
+    {"text":"Final energy demand in industry, EU, GCAM vs TIAM","want":"Compares GCAM and TIAM for EU industry final energy."},
+    {"text":"why do they differ","want":"Explains reasons these two models differ, or where they differ in the numbers."},
+    {"text":"only TIAM","want":"Shows only TIAM for the same quantity."},
+    {"text":"add GEMINI-E3","want":"Adds GEMINI-E3 to TIAM, or says it does not report this."},
+    {"text":"what about after 2050","want":"Says whether results go beyond 2050 and gives them if they do."},
+    {"text":"go back to the two models","want":"Returns to GCAM and TIAM for the same quantity."}
+  ]},
+  {"id":"c06","persona":"ngo", "turns": [
+    {"text":"who emits more, India or the US?","want":"Compares India and the United States and names the higher one."},
+    {"text":"per person?","want":"Gives emissions per head, or says it is not published and offers emissions and population."},
+    {"text":"and in 2050","want":"Same comparison for 2050."},
+    {"text":"which is falling faster","want":"Names the one falling faster for the same two countries."},
+    {"text":"is that fair","want":"Says something useful on fairness or equity, tied to the comparison, with a source or tool."}
+  ]},
+  {"id":"c07","persona":"teacher", "turns": [
+    {"text":"I teach geography to 14 year olds, what can I use here?","want":"Offers suitable tools, games or simple charts for a class."},
+    {"text":"the second one","want":"Tells about the second item listed in the last reply."},
+    {"text":"is it in english","want":"Answers about that tool or says the listing does not say."},
+    {"text":"something easier","want":"Offers an easier alternative tool."},
+    {"text":"show me a simple chart of world temperature","want":"Shows a chart of global temperature."},
+    {"text":"what does it mean","want":"Explains the temperature chart in plain words."}
+  ]},
+  {"id":"c08","persona":"policy", "turns": [
+    {"text":"What did the EU path to net zero study find?","want":"States a finding of that study."},
+    {"text":"which countries does it cover","want":"Lists or summarises the regions in that study."},
+    {"text":"and the models?","want":"Lists the models in that same study."},
+    {"text":"the first one, what is it","want":"Describes the first model listed."},
+    {"text":"ok back to the study, what about hydrogen","want":"Answers on hydrogen in the EU net zero study."},
+    {"text":"show me","want":"Shows hydrogen numbers or a chart for the EU."}
+  ]},
+  {"id":"c09","persona":"modeller","context":{"path":"/models/6","title":"ALADIN"}, "turns": [
+    {"text":"what is this model good for","want":"Says what ALADIN covers or is used for."},
+    {"text":"who made it","want":"Names the institute behind ALADIN."},
+    {"text":"does it cover aviation?","want":"Says whether ALADIN covers aviation."},
+    {"text":"compare it with PRIMES","want":"Compares ALADIN with PRIMES, or says PRIMES is not documented."},
+    {"text":"which studies use it","want":"Lists studies using ALADIN or says none does."}
+  ]},
+  {"id":"c10","persona":"student","context":{"path":"/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions","title":"Behavioural changes for climate policy"}, "turns": [
+    {"text":"explain this in two sentences","want":"Summarises the behavioural changes study shortly."},
+    {"text":"which behaviours","want":"Names the behaviours studied."},
+    {"text":"how much does it save","want":"Gives the effect on emissions or energy that the study found."},
+    {"text":"which model says that","want":"Names the model or models used in the study."},
+    {"text":"what about flying less","want":"Says what the study says on flying, or that it does not."}
+  ]},
+  {"id":"c11","persona":"journalist", "turns": [
+    {"text":"Will we stay below 2 degrees?","want":"Yes, no or it depends, for global temperature against 2 °C."},
+    {"text":"under which scenario","want":"Names which scenarios stay below 2 °C and which do not."},
+    {"text":"and 1.5?","want":"Same for 1.5 °C."},
+    {"text":"why not","want":"Explains why 1.5 °C is passed in the models."},
+    {"text":"source?","want":"Names the study behind the temperature numbers."},
+    {"text":"one sentence for my article please","want":"One quotable sentence on temperature."}
+  ]},
+  {"id":"c12","persona":"policy", "turns": [
+    {"text":"electricity generation from coal in Germany","want":"Gives the trend of coal power in Germany."},
+    {"text":"no, I meant Greece","want":"Same for Greece."},
+    {"text":"and gas","want":"Gas power in Greece."},
+    {"text":"and solar","want":"Solar power in Greece."},
+    {"text":"which of these is biggest in 2030","want":"Ranks coal, gas and solar power in Greece in 2030."},
+    {"text":"in percent of the total","want":"Gives shares of Greek power generation in 2030."}
+  ]},
+  {"id":"c13","persona":"modeller", "turns": [
+    {"text":"Emissions|CO2|Energy, World, NDC_LTT, GCAM","want":"Gives energy CO2 for the world for that scenario and model."},
+    {"text":"same for TIAM","want":"Same with TIAM instead of GCAM."},
+    {"text":"same but EU","want":"TIAM, NDC_LTT, EU."},
+    {"text":"now current policies","want":"TIAM, EU, current policies."},
+    {"text":"difference in 2050?","want":"Gives the difference between the two scenarios in 2050 for the EU."}
+  ]},
+  {"id":"c14","persona":"firsttime", "turns": [
+    {"text":"hi","want":"Greets and offers concrete starting points."},
+    {"click":1,"want":"Gives a real answer to the offered step."},
+    {"text":"why?","want":"Explains the reason behind the last answer."},
+    {"click":1,"want":"Gives a real answer to the offered step."},
+    {"text":"what else","want":"Offers other things worth asking, not a repeat."}
+  ]},
+  {"id":"c15","persona":"ngo", "turns": [
+    {"text":"methane emissions worldwide","want":"Gives the trend in world methane."},
+    {"text":"where does it come from","want":"Names the sources of methane (farming, energy, waste) with numbers if there are any."},
+    {"text":"which country is worst","want":"Names the country with the highest methane emissions."},
+    {"text":"and per scenario","want":"Shows methane by scenario."},
+    {"text":"what can be done about it","want":"Answers from studies on methane or AFOLU measures."}
+  ]},
+  {"id":"c16","persona":"student", "turns": [
+    {"text":"Difference between net zero and carbon neutral?","want":"Explains the two terms."},
+    {"text":"and climate neutral?","want":"Explains climate neutrality in relation to them."},
+    {"text":"does the EU get there","want":"Says if the EU reaches net zero in the results."},
+    {"text":"when","want":"Gives the year or says it is not reached, for the EU."},
+    {"text":"which model is most optimistic","want":"Names the model with the lowest EU emissions or earliest net zero."}
+  ]},
+  {"id":"c17","persona":"utility", "turns": [
+    {"text":"offshore wind capacity EU 2030","want":"Gives GW in 2030 for offshore wind, or wind with a clear note."},
+    {"text":"onshore too","want":"Adds onshore wind."},
+    {"text":"in 2040","want":"Both for 2040."},
+    {"text":"what does that cost","want":"Gives investment or capital cost for wind, or says plainly what exists."},
+    {"text":"compare with nuclear","want":"Compares wind with nuclear for the EU."}
+  ]},
+  {"id":"c18","persona":"investor", "turns": [
+    {"text":"carbon price in the EU 2030","want":"Gives the EU carbon price in 2030 with unit."},
+    {"text":"is that high?","want":"Puts it in context: other years, regions or scenarios."},
+    {"text":"what about China","want":"EU quantity for China in 2030."},
+    {"text":"back to the EU, 2050","want":"EU carbon price in 2050."},
+    {"text":"which scenario is that","want":"Names the scenario behind the number."},
+    {"text":"should I buy allowances","want":"Declines to give investment advice and offers what the models show."}
+  ]},
+  {"id":"c19","persona":"city", "turns": [
+    {"text":"I work for the city of Milan, anything on buildings?","want":"Offers buildings studies and says there is no city level data."},
+    {"text":"the first one, what did it find","want":"Gives a finding of the first study listed."},
+    {"text":"for Italy?","want":"Buildings results or findings for Italy, or says it is not there."},
+    {"text":"energy use in buildings then","want":"Buildings energy use, for Italy."},
+    {"text":"and heat pumps","want":"Heat pumps in buildings, from studies or data."}
+  ]},
+  {"id":"c20","persona":"officer", "turns": [
+    {"text":"what did iam compact deliver","want":"Says what the project produced: studies, models or tools."},
+    {"text":"the steel one","want":"Turns to the EU steel relocation study."},
+    {"text":"what did it conclude","want":"Gives the conclusion of the steel study."},
+    {"text":"how sure are they","want":"Speaks to uncertainty or limits of that study."},
+    {"text":"other studies like it","want":"Lists similar studies on industry."},
+    {"click":1,"want":"Gives a real answer to the offered step."}
+  ]},
+  {"id":"c21","persona":"policy", "turns": [
+    {"text":"I'm preparing a briefing on Spain","want":"Offers what exists on Spain: studies and numbers."},
+    {"text":"start with emissions","want":"Emissions for Spain."},
+    {"text":"renewables","want":"Renewables in Spain."},
+    {"text":"and how does it compare to Italy","want":"Compares renewables in Spain and Italy."},
+    {"text":"sorry, France not Italy","want":"Compares Spain and France."},
+    {"text":"back to emissions","want":"Emissions for Spain (and France), not another country."},
+    {"text":"summarise what we have","want":"A short summary of the Spanish numbers."}
+  ]},
+  {"id":"c22","persona":"journalist", "turns": [
+    {"text":"is nuclear dead in europe","want":"Reads it as the trend of nuclear in the EU and answers."},
+    {"text":"says who","want":"Names models and study."},
+    {"text":"and france","want":"Nuclear in France."},
+    {"text":"how many reactors is that","want":"Says reactors are not reported; gives capacity or generation."},
+    {"text":"show me a graph","want":"Chart of nuclear in France."}
+  ]},
+  {"id":"c23","persona":"badtyper", "turns": [
+    {"text":"hw much solr in 2050","want":"Solar worldwide or EU in 2050 with a number."},
+    {"text":"eu","want":"Solar in the EU in 2050."},
+    {"text":"germny","want":"Solar in Germany in 2050."},
+    {"text":"an wind","want":"Wind in Germany in 2050."},
+    {"text":"togehter","want":"Solar and wind in Germany together."}
+  ]},
+  {"id":"c24","persona":"student","context":{"path":"/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions","title":"Implications of EU steel industry relocation"}, "turns": [
+    {"text":"what is this about","want":"Summarises the steel relocation study."},
+    {"text":"why would steel move","want":"Explains drivers of relocation from the study."},
+    {"text":"where to","want":"Names the regions steel would move to."},
+    {"text":"is that good for the climate","want":"Says what the study finds on emissions."},
+    {"text":"which scenarios are there","want":"Lists the scenarios in the study."},
+    {"text":"explain the second one","want":"Explains the second scenario listed."}
+  ]},
+  {"id":"c25","persona":"modeller", "turns": [
+    {"text":"which models cover land use?","want":"Lists models covering land use."},
+    {"text":"the second one","want":"Describes the second model listed."},
+    {"text":"what does it not cover","want":"Lists what that model lacks."},
+    {"text":"compare it with GCAM","want":"Compares that model with GCAM."},
+    {"text":"which of them is better","want":"Explains neither is right and what each suits."},
+    {"text":"who developed the first","want":"Names the developer of the first of the two compared."}
+  ]},
+  {"id":"c26","persona":"firsttime", "turns": [
+    {"text":"what is a scenario","want":"Defines scenario."},
+    {"text":"like what?","want":"Gives examples of scenarios used here."},
+    {"text":"which is the most realistic","want":"Says scenarios have no probabilities, and what current policies means."},
+    {"text":"show me that one for the world","want":"Shows world emissions under current policies."},
+    {"text":"and the best case","want":"World emissions under the most ambitious scenario."}
+  ]},
+  {"id":"c27","persona":"ngo", "turns": [
+    {"text":"deforestation in Brazil","want":"Forest or land use results for Brazil."},
+    {"text":"in hectares","want":"Same in hectares, or the unit used and its conversion."},
+    {"text":"no, Indonesia","want":"Same quantity for Indonesia."},
+    {"text":"is it getting better or worse","want":"Direction for Indonesia."},
+    {"text":"compare them","want":"Compares Brazil and Indonesia."},
+    {"text":"what about 2100","want":"Same comparison for 2100 or says where results end."}
+  ]},
+  {"id":"c28","persona":"policy", "turns": [
+    {"text":"how do I cite the post-glasgow targets study","want":"Gives the citation of that study."},
+    {"text":"and what did it find?","want":"Gives its finding."},
+    {"text":"for India specifically","want":"What it says or shows for India."},
+    {"text":"in 2030","want":"India in 2030 with a number."},
+    {"text":"source?","want":"Names the same study."}
+  ]},
+  {"id":"c29","persona":"analyst","context":{"path":"/analysis","title":"Studio","chart":{"filters":{"variable":["Emissions|CO2"],"region":["CHN"]},"workspace":"world-headed","study":"paris-reinforce","title":"China CO2"}}, "turns": [
+    {"text":"what am I looking at","want":"Describes the open chart: China CO2."},
+    {"text":"when does it peak","want":"Gives the peak year for China's CO2."},
+    {"text":"add India","want":"Adds India to China."},
+    {"text":"only after 2030","want":"Limits to years after 2030."},
+    {"text":"why is GCAM so different","want":"Says how GCAM differs here or why models differ."},
+    {"text":"drop India again","want":"Back to China only."}
+  ]},
+  {"id":"c30","persona":"teacher", "turns": [
+    {"text":"is there a game about climate?","want":"Names a game or simulation from the library."},
+    {"text":"is it free","want":"Says what the listing says on cost, about that game."},
+    {"text":"another one","want":"Offers a different game or simulation."},
+    {"text":"for younger kids","want":"Offers something simpler or says ages are not listed."},
+    {"text":"thanks! what about the results, is there anything pupils can read","want":"Points to readable findings or insight pages."}
+  ]},
+  {"id":"c31","persona":"utility", "turns": [
+    {"text":"electricity price in Germany","want":"Electricity price for Germany or says what exists."},
+    {"text":"for households","want":"Says whether household prices exist, offers nearest."},
+    {"text":"and in the EU","want":"Electricity price for the EU."},
+    {"text":"will it go down","want":"Direction of the EU electricity price."},
+    {"text":"why","want":"Reasons for that direction."}
+  ]},
+  {"id":"c32","persona":"investor", "turns": [
+    {"text":"hydrogen production in the EU by 2050","want":"Hydrogen in the EU to 2050 with numbers."},
+    {"text":"green or blue?","want":"Splits hydrogen by source or says what is reported."},
+    {"text":"which country leads","want":"Names the leading country or says results are EU-wide."},
+    {"text":"no I meant worldwide","want":"Hydrogen for the world or by world region."},
+    {"text":"in 2030","want":"World hydrogen in 2030."}
+  ]},
+  {"id":"c33","persona":"student", "turns": [
+    {"text":"population of Nigeria in 2050","want":"Nigeria's population or says nearest region (Africa)."},
+    {"text":"and Africa","want":"Africa's population in 2050."},
+    {"text":"gdp?","want":"GDP for Africa in 2050."},
+    {"text":"per capita","want":"GDP per head or says how to get it."},
+    {"text":"and emissions","want":"Emissions for Africa in 2050."},
+    {"text":"go back to population","want":"Population for Africa again."}
+  ]},
+  {"id":"c34","persona":"journalist", "turns": [
+    {"text":"hey can you tell me if the paris agreement is working","want":"Answers from results: current policies against the goals."},
+    {"text":"according to whom","want":"Names the study or models."},
+    {"text":"what if countries do more","want":"Shows effect of more ambitious scenarios."},
+    {"text":"how many degrees is that","want":"Temperature under the more ambitious scenario."},
+    {"text":"and if they do nothing","want":"Temperature under current policies or baseline."}
+  ]},
+  {"id":"c35","persona":"modeller", "turns": [
+    {"text":"Which studies use GCAM?","want":"Lists studies that use GCAM."},
+    {"text":"the last one","want":"Tells about the last study listed."},
+    {"text":"what variables does it have","want":"Lists the variables of that study."},
+    {"text":"the scenarios?","want":"Lists the scenarios of that study."},
+    {"text":"show me CO2 from it","want":"CO2 emissions from that study."},
+    {"text":"only for the EU","want":"Same for the EU, same study if it has it."}
+  ]},
+  {"id":"c36","persona":"policy", "turns": [
+    {"text":"transport emissions in France","want":"Transport CO2 for France."},
+    {"text":"no, freight only","want":"Freight transport emissions or energy, or says only what exists."},
+    {"text":"ok, passenger","want":"Passenger transport for France."},
+    {"text":"and buildings?","want":"Buildings emissions for France."},
+    {"text":"which sector is the biggest","want":"Ranks sectors of France's emissions."}
+  ]},
+  {"id":"c37","persona":"ngo", "turns": [
+    {"text":"are current pledges enough","want":"Says pledges fall short or not of the goals, with evidence."},
+    {"text":"what's missing","want":"Says how large the gap is or which action is missing."},
+    {"text":"which countries are behind","want":"Names countries or says it is not ranked, with nearest tool or data."},
+    {"text":"show me the gap","want":"Shows pledges against a 1.5 or 2 °C path or against current policies."},
+    {"text":"in 2035","want":"Same difference in 2035."}
+  ]},
+  {"id":"c38","persona":"partner", "turns": [
+    {"text":"how do I get my results on the site","want":"Explains the upload steps."},
+    {"text":"which file format","want":"Names the format."},
+    {"text":"where do i upload","want":"Names the page and links it."},
+    {"text":"what if a variable is not in the list","want":"Explains how unknown variables are handled."},
+    {"text":"can someone help me","want":"Points to contact."}
+  ]},
+  {"id":"c39","persona":"returning", "turns": [
+    {"text":"take me to the paris reinforce studies","want":"Lists or opens the PARIS REINFORCE studies."},
+    {"text":"the covid one","want":"Goes to the COVID recovery packages study."},
+    {"text":"jobs","want":"What the COVID study says on jobs."},
+    {"text":"which country gained the most","want":"Names the country with most jobs or says what is reported."},
+    {"text":"open it","want":"Opens the COVID study page."}
+  ]},
+  {"id":"c40","persona":"analyst", "turns": [
+    {"text":"primary energy China by source","want":"China's energy mix by source."},
+    {"text":"only fossil","want":"Coal, oil and gas in China."},
+    {"text":"as shares","want":"Shares of each in the total."},
+    {"text":"in 2050","want":"Shares in 2050."},
+    {"text":"vs 2020","want":"Compares 2050 with 2020 for the same."},
+    {"text":"and the same for India","want":"Same comparison for India."}
+  ]},
+  {"id":"c41","persona":"journalist", "turns": [
+    {"text":"What happened to emissions during covid?","want":"Speaks to the COVID period from study or data."},
+    {"text":"in italy?","want":"Same subject for Italy."},
+    {"text":"no, I meant Spain","want":"Same subject for Spain."},
+    {"text":"and after that","want":"What happens in Spain after covid."},
+    {"text":"which study is it","want":"Names the study used."}
+  ]},
+  {"id":"c42","persona":"student", "turns": [
+    {"text":"Why do the models give different answers?","want":"Explains why models differ."},
+    {"text":"give me an example","want":"Shows one real case where models differ."},
+    {"text":"which one is right","want":"Says none is right by itself and how to read the range."},
+    {"text":"so should I use the average","want":"Explains median and range use."},
+    {"text":"show me the range for EU emissions 2050","want":"Gives the range for EU emissions in 2050."}
+  ]},
+  {"id":"c43","persona":"officer","context":{"path":"/results/transience/decarbonising-the-port-of-rotterdam/policy_questions","title":"Decarbonising the Port of Rotterdam"}, "turns": [
+    {"text":"what are the main findings","want":"Findings of the Rotterdam study."},
+    {"text":"which model","want":"The model used in the Rotterdam study."},
+    {"text":"how much CO2 does the port emit","want":"The port's emissions from the study or its data."},
+    {"text":"and in 2050","want":"The port's emissions in 2050."},
+    {"text":"any other ports?","want":"Says no other port study, offers nearest."},
+    {"text":"who funded it","want":"Names TRANSIENCE and its funder."}
+  ]},
+  {"id":"c44","persona":"badtyper", "turns": [
+    {"text":"wat can u do","want":"Says what it can do with examples."},
+    {"text":"co2 wrld","want":"World CO2 emissions."},
+    {"text":"y does it go down","want":"Explains why, or corrects if it does not go down."},
+    {"text":"but in china its going up rite","want":"Checks the claim against China's results."},
+    {"text":"ok n usa","want":"United States CO2."},
+    {"text":"bk to china","want":"China CO2 again."}
+  ]},
+  {"id":"c45","persona":"teacher", "turns": [
+    {"text":"What's the difference between weather and climate models","want":"Explains climate models versus these energy-economy models."},
+    {"text":"and these models here?","want":"Explains what integrated assessment models do."},
+    {"text":"can a pupil run one?","want":"Points to runnable simulators such as En-ROADS or C-ROADS."},
+    {"text":"show me that","want":"Opens or shows that simulator."},
+    {"text":"what else is like it","want":"Lists similar simulators."}
+  ]},
+  {"id":"c46","persona":"investor", "turns": [
+    {"text":"investment in renewables EU","want":"Investment in renewables or power supply in the EU."},
+    {"text":"per year or total?","want":"States the unit: per year."},
+    {"text":"after 2040","want":"Same after 2040."},
+    {"text":"and in grids","want":"Investment in networks for the EU."},
+    {"text":"is that enough for net zero","want":"Links to net zero scenarios or says what the models show."}
+  ]},
+  {"id":"c47","persona":"policy", "turns": [
+    {"text":"Compare current policies and NDCs for Japan","want":"Compares the two scenarios for Japan."},
+    {"text":"in 2030 only","want":"The same for 2030."},
+    {"text":"what's the difference in percent","want":"Percentage difference between the two in 2030."},
+    {"text":"and for Korea","want":"Same comparison for South Korea in 2030."},
+    {"text":"which country has the bigger gap","want":"Names Japan or Korea by the gap."},
+    {"text":"go back to Japan, 2050","want":"The two scenarios for Japan in 2050."}
+  ]},
+  {"id":"c48","persona":"firsttime", "turns": [
+    {"text":"Greece","want":"Offers what exists for Greece."},
+    {"text":"emissions","want":"Emissions for Greece."},
+    {"text":"is that good","want":"Puts Greece's path in context."},
+    {"text":"what is net zero","want":"Defines net zero."},
+    {"text":"do they reach it","want":"Says if Greece reaches net zero."},
+    {"text":"when","want":"The year or that it does not by the end of results."}
+  ]},
+  {"id":"c49","persona":"modeller", "turns": [
+    {"text":"cost of capital study - what assumptions did they make","want":"Assumptions of the cost of capital study."},
+    {"text":"which regions","want":"Regions in that study."},
+    {"text":"what happens in Africa","want":"Finding or data for Africa in that study."},
+    {"text":"why","want":"Reason for that from the study."},
+    {"text":"show electricity from solar there","want":"Solar electricity for Africa."},
+    {"text":"which study is this from","want":"Names the study of the data shown."}
+  ]},
+  {"id":"c50","persona":"ngo", "turns": [
+    {"text":"Do poor countries pay more?","want":"Speaks to cost or equity from the studies."},
+    {"text":"of what","want":"Handles the unclear turn without a dead end."},
+    {"text":"climate policy costs, gdp loss","want":"GDP effect of climate policy."},
+    {"text":"in India","want":"GDP effect for India."},
+    {"text":"compare with the EU","want":"India and EU side by side."}
+  ]},
+  {"id":"c51","persona":"student", "turns": [
+    {"text":"can you explain GCAM like I'm five","want":"A plain explanation of GCAM."},
+    {"text":"and TIAM","want":"The same for TIAM."},
+    {"text":"so whats the difference","want":"The main difference between GCAM and TIAM."},
+    {"text":"which gives higher emissions for the world","want":"Names the higher of the two for world emissions."},
+    {"text":"show me the numbers","want":"Shows numbers for both."}
+  ]},
+  {"id":"c52","persona":"policy", "turns": [
+    {"text":"Has the EU a target for 2040?","want":"Says what is on the site about the EU 2040 target."},
+    {"text":"how far are the models from it","want":"Compares EU results in 2040 with that target."},
+    {"text":"in million tonnes","want":"Same in Mt."},
+    {"text":"only CO2 or everything?","want":"Says which gases the number covers."},
+    {"text":"give me all greenhouse gases then","want":"EU greenhouse gas emissions."},
+    {"text":"in 2040","want":"EU greenhouse gases in 2040."}
+  ]},
+  {"id":"c53","persona":"analyst", "turns": [
+    {"text":"wind and solar in Denmark 2030","want":"Wind and solar for Denmark in 2030."},
+    {"text":"capacity not generation","want":"Capacity in GW."},
+    {"text":"add Sweden","want":"Denmark and Sweden."},
+    {"text":"remove Denmark","want":"Sweden only."},
+    {"text":"download","want":"How to download these numbers."},
+    {"text":"what unit is it","want":"States the unit, GW."}
+  ]},
+  {"id":"c54","persona":"returning", "turns": [
+    {"text":"where can I find the insights","want":"Links the insight pages."},
+    {"click":1,"want":"Gives a real answer to the offered step."},
+    {"text":"tell me more","want":"More on the same subject."},
+    {"text":"no the other one","want":"Handles the alternative from the last list."},
+    {"text":"ok show me emissions for the UK","want":"UK emissions."},
+    {"text":"and scotland","want":"Says there is no Scotland, offers the UK."}
+  ]},
+  {"id":"c55","persona":"journalist", "turns": [
+    {"text":"Which country will be the biggest emitter in 2050?","want":"Names the country, not the world."},
+    {"text":"and today?","want":"Biggest emitter in 2020 or 2025."},
+    {"text":"who is second","want":"Names the second."},
+    {"text":"why is india growing","want":"Explains India's growth from the results or studies."},
+    {"text":"is it certain","want":"Speaks to model agreement."}
+  ]},
+  {"id":"c56","persona":"student","context":{"path":"/application_library/520","title":"En-ROADS"}, "turns": [
+    {"text":"what is this","want":"Describes the open tool."},
+    {"text":"how do I use it","want":"How to use or open it."},
+    {"text":"who made it","want":"Its creator."},
+    {"text":"are there others like it","want":"Similar tools."},
+    {"text":"what do your models say about world temperature","want":"World temperature results."}
+  ]},
+  {"id":"c57","persona":"modeller", "turns": [
+    {"text":"do you have Trade variables for steel","want":"Steel trade variable or nearest."},
+    {"text":"steel production then","want":"Steel production for the world or EU."},
+    {"text":"India","want":"Steel production in India."},
+    {"text":"China","want":"Steel production in China."},
+    {"text":"both","want":"India and China together."},
+    {"text":"until 2070","want":"Extends to 2070 or says where results end."},
+    {"text":"which model is this","want":"Names the models."}
+  ]},
+  {"id":"c58","persona":"policy", "turns": [
+    {"text":"¿Cuánto CO2 emite España en 2030?","want":"Gives Spain's CO2 in 2030."},
+    {"text":"¿y en 2050?","want":"Spain in 2050."},
+    {"text":"¿por qué?","want":"Reasons, in relation to Spain's decline."},
+    {"text":"in english please","want":"Same in English."},
+    {"text":"what about Portugal","want":"Portugal, same quantity."}
+  ]},
+  {"id":"c59","persona":"frustrated", "turns": [
+    {"text":"coal","want":"Useful coal result or a guided start."},
+    {"text":"no","want":"Handles the refusal with a way on."},
+    {"text":"i want to know when china stops using coal","want":"China coal over time and when it ends or how low it gets."},
+    {"text":"you didnt answer","want":"Answers more directly: does not reach zero by the end, or the year."},
+    {"text":"which scenario gets there","want":"Names the scenario with the lowest coal in China."},
+    {"text":"thanks","want":"Short reply and a way on."}
+  ]},
+  {"id":"c60","persona":"ngo", "turns": [
+    {"text":"meat and diets, anything?","want":"Studies on diets, AFOLU or behaviour."},
+    {"text":"how much would it cut emissions","want":"Effect size from that study or says it is not stated."},
+    {"text":"which study","want":"Names it."},
+    {"text":"and food waste","want":"What the studies say on food waste."},
+    {"text":"ok different topic: air pollution in India","want":"Air pollutants for India."},
+    {"text":"from cars","want":"Transport air pollution in India or nearest."},
+    {"text":"back to diets","want":"Returns to the diets subject."}
+  ]}
+ ]
+}

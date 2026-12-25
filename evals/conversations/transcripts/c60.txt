@@ -1,0 +1,73 @@
+c60 ngo 
+
+1> meat and diets, anything?
+  want: Studies on diets, AFOLU or behaviour.
+[studies 4112ms] **One study fits meat and diets: “Behavioural changes for climate policy”.** Picked by what they write about. Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Behavioural changes for climate policy” find?} | Studies about behavioural change | Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?}
+  read as: studies | - | meat and diets | - | - | - | -   [The model wrote: studies | - | meat and diets | - | - | - | -]
+
+2> how much would it cut emissions
+  want: Effect size from that study or says it is not stated.
+[answer 6286ms] **No page answers that directly; the closest is from “Behavioural changes for climate policy”.** Scenario Protocol: NDC_LTT_LIFE: Narrative: Behavioural mitigation measures in transport and building sector as mentioned in scenario 3 Change in dietary Preference: vegetable-based diet and less meat consumption; Current polices till 2030: Current Policies; Model used to apply the scenario: GCAM. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); WTMBT (/models/66)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | meat and diets | - | - | - | -   [The model wrote: studies | - | meat and diets | - | - | - | -]
+
+3> which study
+  want: Names it.
+[answer 11855ms] **The study is part of the IAM COMPACT project, which uses GCAM and WILLIAM models to explore economic impacts of behavioral changes and social innovations.** It aims to examine economic impacts of behavioral shifts and social innovations for climate change mitigation [2].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: About this study | Behavioural changes for climate policy: Introduction
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | meat and diets | - | - | - | -   [The model wrote: study | - | meat and diets | - | - | - | -]
+
+4> and food waste
+  want: What the studies say on food waste.
+[answer 6198ms] **No page answers that directly; the closest is from “Behavioural changes for climate policy”.** Scenario Protocol: NDC_LTT_LIFE: Narrative: Behavioural mitigation measures in transport and building sector as mentioned in scenario 3 Change in dietary Preference: vegetable-based diet and less meat consumption; Current polices till 2030: Current Policies; Model used to apply the scenario: GCAM. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); WTMBT (/models/66)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | meat and diets, food waste | - | - | - | -   [The model wrote: study | - | meat and diets, food waste | - | - | - | -]
+
+5> ok different topic: air pollution in India
+  want: Air pollutants for India.
+[result 3508ms] **Sulphur emissions in India rise by about 8% between 2020 and 2050 under current policies, according to GCAM.** It is the only model that covers this, going from 16 to 17 million tonnes of sulphur dioxide a year [1]. The high point comes earlier, around 2040.
+
+Under NDC pledges the picture is almost the same.
+  chart: Sulphur emissions in India million tonnes of sulphur dioxide a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Sulphur emissions · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for sulphur emissions in India} | And worldwide? {Show global sulphur emissions} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | air pollution | India | - | - | -   [The model wrote: data | trend | air pollution | India | - | - | -]
+
+6> from cars
+  want: Transport air pollution in India or nearest.
+[result 2750ms] **Sulphur emissions in India rise by about 8% between 2020 and 2050 under current policies, according to GCAM.** There are no separate numbers for cars, so this covers the whole sector.
+
+It is the only model that covers this, going from 16 to 17 million tonnes of sulphur dioxide a year [1]. The high point comes earlier, around 2040.
+
+Under NDC pledges the picture is almost the same.
+  chart: Sulphur emissions in India million tonnes of sulphur dioxide a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Sulphur emissions · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for sulphur emissions in India} | And worldwide? {Show global sulphur emissions} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | air pollution from cars | India | - | - | -   [The model wrote: data | trend | air pollution from cars | India | - | - | -]
+
+7> back to diets
+  want: Returns to the diets subject.
+[result 3420ms] **Sulphur emissions in India rise by about 8% between 2020 and 2050 under current policies, according to GCAM.** There are no separate numbers for cars, so this covers the whole sector.
+
+It is the only model that covers this, going from 16 to 17 million tonnes of sulphur dioxide a year [1]. The high point comes earlier, around 2040.
+
+Under NDC pledges the picture is almost the same.
+  chart: Sulphur emissions in India million tonnes of sulphur dioxide a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Sulphur emissions · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for sulphur emissions in India} | And worldwide? {Show global sulphur emissions} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | air pollution from cars | India | - | - | -   [The model wrote: data | trend | air pollution from cars | India | - | - | -]

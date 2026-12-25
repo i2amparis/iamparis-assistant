@@ -1,0 +1,39 @@
+c38 partner 
+
+1> how do I get my results on the site
+  want: Explains the upload steps.
+[answer 4ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
+  sources: Models
+  actions: Go to page /models
+  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
+  read as: (fixed route) answer:how-many-models
+
+2> which file format
+  want: Names the format.
+[answer 3ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) answer:iamc-format
+
+3> where do i upload
+  want: Names the page and links it.
+[answer 3ms] **Write to iamparis-contact@holisticsa.gr or use the form on the contact page.** The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.
+  sources: Contact
+  actions: Go to page /contact
+  next: Who is behind this? | How do I report a mistake?
+  read as: (fixed route) answer:contact
+
+4> what if a variable is not in the list
+  want: Explains how unknown variables are handled.
+[answer 2108ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: ICES-XPS 1.0 (/models/35); IAM PARIS (/); GEMINI-E3 (/models/32)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | what to do if a variable is missing | - | - | - | -   [The model wrote: model | - | what to do if a variable is missing | - | - | - | -]
+
+5> can someone help me
+  want: Points to contact.
+[answer 427ms] **I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.** Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.
+  sources: Results | Models
+  next: How much CO2 does the EU emit in 2050? | What did the EU path to net zero study find? | Compare GCAM and TIAM
+  read as: platform | - | help | - | - | - | -   [The model wrote: platform | - | help | - | - | - | -]

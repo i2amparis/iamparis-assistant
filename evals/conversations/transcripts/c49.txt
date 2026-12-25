@@ -1,0 +1,52 @@
+c49 modeller 
+
+1> cost of capital study - what assumptions did they make
+  want: Assumptions of the cost of capital study.
+[answer 11027ms] **The study assumed baseline empirical WACC values for the entire time horizon.** It also assumed that fossil-fuel investments would face increased risk and renewable energy technologies would become less risky over time [1].
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways: Scenario design
+  next: Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: study | - | assumptions in the cost of capital study | - | - | - | -   [The model wrote: study | - | assumptions in the cost of capital study | - | - | - | -]
+
+2> which regions
+  want: Regions in that study.
+[answer 3ms] **Most results are for the world, the EU and large economies; a smaller number of studies look at single countries.** The studies' region filter lists China, Denmark, France, Germany, Greece, India, the Netherlands, Poland, South Africa, Spain and the United States. Some multi-model studies report more regions, so ask for a country by name to see what exists.
+  sources: Results
+  next: Which studies cover Greece? | Which studies cover China? | CO2 emissions in India in 2050
+  read as: (fixed route) answer:countries
+
+3> what happens in Africa
+  want: Finding or data for Africa in that study.
+[answer 7059ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | Africa | Africa | - | - | -   [The model wrote: study | - | Africa | - | - | - | -]
+
+4> why
+  want: Reason for that from the study.
+[answer 5758ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: GEMINI-E3 (/models/32); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | why | Africa | - | - | -   [The model wrote: study | - | why | Africa | - | - | -]
+
+5> show electricity from solar there
+  want: Solar electricity for Africa.
+[result 350ms] **Solar electricity generation in Africa grows from 0.033 to 1.3 EJ between 2020 and 2050 under current policies.** GEMINI-E3 goes from 0.031 to 1.2 EJ; TIAM goes from 0.035 to 1.5 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Solar electricity generation in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Solar electricity generation · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in Africa} | And worldwide? {Show global solar electricity generation} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: (fixed route) study:post-glasgow, variable:Secondary Energy|Electricity|Solar
+
+6> which study is this from
+  want: Names the study of the data shown.
+[answer 14220ms] **The study is from the paper titled “Impact of land requirements on electricity system decarbonisation pathways” published in the journal Energy Policy.** Source: OSeMOSYS: Recent use cases [1].
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: OSeMOSYS: Recent use cases
+  next: Studies about electricity from solar | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | electricity from solar | Africa | - | - | -   [The model wrote: study | - | electricity from solar | Africa | - | - | -]
