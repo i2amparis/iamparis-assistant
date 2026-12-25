@@ -184,7 +184,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   /** An open question, answered from what the site says. */
   async function explain(request: Request, scope: { study?: string; model?: string } = {}): Promise<Draftless> {
-    remember(request, scope);
+    // A side question leaves the data, study or tool search it interrupted where it was.
+    if (scope.study || scope.model || !before || before.act === "explain") remember(request, scope);
     const query = `${text} ${request.topic}`;
     const term = matchOption(answerOptions, request.topic) ?? matchOption(answerOptions, text);
     const entry = term && mentionsOption(term, text) ? terms[Number(term.id.replace("term", ""))] : undefined;

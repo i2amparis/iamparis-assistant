@@ -20,7 +20,7 @@ const gases: [RegExp, string][] = [
 const sources: [RegExp, string][] = [
   [/\boffshore wind\b/, "Wind|Offshore"],
   [/\bonshore wind\b/, "Wind|Onshore"],
-  [/\bwind\b/, "Wind"],
+  [/\b(wind|windmills?|wind turbines?)\b/, "Wind"],
   [/\b(solar|pv|photovoltaics?)\b/, "Solar"],
   [/\bnuclear\b/, "Nuclear"],
   [/\b(hydro|hydropower|hydroelectric\w*)\b/, "Hydro"],
@@ -49,6 +49,27 @@ const widen = (path: string) => {
   const parts = path.split("|");
   return parts.map((_, i) => parts.slice(0, parts.length - i).join("|"));
 };
+
+/**
+ * The topic with the sector or measure the message names and the model left out: "final energy
+ * consumption in transport" must not become all final energy.
+ */
+export function enrich(topic: string, text: string): string {
+  const [t, said] = [topic.toLowerCase(), text.toLowerCase()];
+  const extra: string[] = [];
+  const add = (word: RegExp, name: string) => {
+    if (word.test(said) && !word.test(t)) extra.push(name);
+  };
+  if (!first(sectors, t) && candidatePaths(topic).length) {
+    const sector = sectors.find(([p]) => p.test(said));
+    if (sector) extra.push(sector[0].exec(said)![0]);
+  }
+  if (first(sources, t)) {
+    add(/\b(capacity|installed)\b/, "capacity");
+    if (extra.at(-1) === "capacity") return `${topic.replace(/\b(electricity )?generation\b/i, "").trim()} ${extra.join(" ")}`;
+  }
+  return [topic, ...extra].join(" ");
+}
 
 /** The variables a topic can mean, best first; empty when no part of it is recognised. */
 export function candidatePaths(topic: string): string[] {

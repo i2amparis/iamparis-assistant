@@ -5,6 +5,7 @@ import { asksForTool } from "../turn/apps.ts";
 import type { Complete } from "./llm.ts";
 import { modelIndex } from "./knowledge.ts";
 import { understandPrompt } from "./prompts.ts";
+import { candidatePaths, enrich } from "./variables.ts";
 
 export const acts = [
   "data",
@@ -177,6 +178,9 @@ export function byRules(text: string, before?: Request): Request {
   return act("explain");
 }
 
+/** Wording that adds to what is shown rather than replacing it. */
+export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |that )?(with|to))\b|\bas well\b/i;
+
 /**
  * Correct what a small model is known to get wrong, by facts it cannot know: a model, place or
  * year that neither the message nor the request before it contains was made up from the examples.
@@ -199,6 +203,56 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.years = Array.from({ length: Number(typed[0]) - 2000 + 1 }, (_, i) => String(2000 + i));
   }
   if (out.act === "data" && !out.ask) out.ask = typed.length === 1 ? "value" : "trend";
+  if (out.act === "data" && out.ask === "value" && out.years.length !== 1) out.ask = "trend";
+  // "Net zero emissions in the EU in the net zero study" wants the numbers, not the summary.
+  if (
+    out.act === "study" &&
+    out.places.length &&
+    candidatePaths(text).length &&
+    !/\b(find|found|findings?|conclu\w+|say|says|said|about|which|what)\b/i.test(text)
+  )
+    Object.assign(out, { act: "data", ask: "trend" });
+  const measured = candidatePaths(text).length > 0;
+  const howTo = /^\s*(how (do|can|to|would|should) |i (want|need|tried|assigned)\b.*\b(upload|batch|report))/i.test(text);
+  if (howTo && ["tool", "model", "studies"].includes(out.act) && !out.models.length && !measured) out.act = "platform";
+  // A ranking, a chart or a place turns models, tools and pages with a quantity into data.
+  const ranked = /\b(most|highest|largest|biggest|max\w*)\b/i.test(text) ? "highest" : /\b(least|lowest|smallest|min\w*)\b/i.test(text) ? "lowest" : undefined;
+  if (measured && !/\b(tools?|apps?|maps?|games?|datasets?|stud(y|ies)|market model|cover\w*|include\w*)\b/i.test(text)) {
+    const drawn = /\b(graphs?|charts?|plots?|curves?|trends?)\b/i.test(text);
+    if ((out.act === "tool" || out.act === "page") && (out.places.length || drawn)) Object.assign(out, { act: "data", ask: "trend" });
+    if (out.act === "model" && (ranked || (modelsNamed(text).length && byRules(text).places.length))) {
+      const topic = candidatePaths(out.topic).length ? out.topic : byRules(text).topic.replace(new RegExp(`\\b(${modelsNamed(text).join("|") || "~"})\\b`, "gi"), "");
+      Object.assign(out, { act: "data", ask: ranked ?? "compare", topic, places: byRules(text).places, models: modelsNamed(text) });
+    }
+  }
+  if (out.act === "model" && !out.models.length && /\bstudy\b/i.test(text)) out.act = "study";
+  // "Model" is the act a small model falls back to; without the word or a name it is not one.
+  if (out.act === "model" && !out.models.length && !/\bmodels?\b|\bmodell/i.test(text) && !before?.models.length)
+    Object.assign(out, measured && byRules(text).places.length ? { act: "data", ask: "trend" } : { act: "study" });
+  if (out.act === "platform" && /\bmodels\b/i.test(text) && !howTo && !/\b(upload|add|accura\w+|trust|reliab\w+|results?)\b/i.test(text)) out.act = "model";
+  if (/\bpeer[- ]review|\bharmoni[sz]/i.test(text) && out.act !== "study") out.act = "platform";
+  if (out.act === "study" && /\bprojects?\b/i.test(text) && !/\bstud(y|ies)\b/i.test(text)) out.act = "platform";
+  // Only a place: what is known about it.
+  if (["page", "explain"].includes(out.act) && wordsOf(text).length <= 3 && byRules(text).places.length && !measured)
+    Object.assign(out, { act: "studies", topic: "", places: byRules(text).places });
+  // "What does GCAM project for wind globally" is about its results, not about the model.
+  if (
+    out.act === "model" &&
+    out.models.length &&
+    candidatePaths(out.topic).length &&
+    (out.places.length || /\b(project(s|ed)?|expects?|predicts?|foresees?|globally|worldwide)\b/i.test(text))
+  )
+    Object.assign(out, { act: "data", ask: "trend" });
+  if (out.act === "data") {
+    out.topic = enrich(out.topic, text);
+    // "Add Germany", "also under NDC pledges": what was there stays.
+    if (before?.act === "data" && adds.test(text)) {
+      if (typed.length === 0) out.years = before.years;
+      out.places = [...new Set([...before.places, ...out.places])];
+      if (before.models.length) out.models = [...new Set([...before.models, ...out.models])];
+      if (before.scenarios.length) out.scenarios = [...new Set([...before.scenarios, ...out.scenarios])];
+    }
+  }
   // A named project is not a model ("who is behind DECIPHER").
   if (out.act === "model" && !modelsNamed(text).length) {
     const project = namedFacets("project", text)[0];

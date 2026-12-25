@@ -18,7 +18,7 @@ platform = asks about IAM PARIS itself: who runs it, trust, licence, citing, dow
 chat = greeting, thanks, complaint, small talk
 off = nothing to do with climate, energy, models or this website
 ask (only for data): trend, value (one year), highest, lowest, compare, when (a goal or zero is reached), agreement (do models agree)
-topic: what it is about in plain words, corrected spelling, in English, without places, models, scenarios or years
+topic: what it is about in plain words, corrected spelling, in English. Keep the sector, fuel and measure (transport, coal, capacity, demand). Leave out places, models, scenarios and years
 places, models, scenarios: only what the message says, separated by commas
 years: like 2050 or 2030-2050
 
@@ -32,6 +32,12 @@ Message: which model shows the most solar power in Europe in 2050?
 Line: data | highest | solar electricity generation | EU | - | - | 2050
 Message: will the world reach net zero with current policies
 Line: data | when | CO2 emissions | World | - | current policies | -
+Message: how much electricity do german buildings use
+Line: data | trend | electricity use in buildings | Germany | - | - | -
+Message: show me ccs worldwide
+Line: data | trend | carbon capture and storage | World | - | - | -
+Message: what does GCAM say about installed wind capacity in the EU
+Line: data | trend | installed wind capacity | EU | GCAM | - | -
 Message: coal india
 Line: data | trend | coal | India | - | - | -
 Message: does it cost more to follow the paris pledges than current policy in china? carbon price i mean
@@ -42,6 +48,10 @@ Message: what's an NDC
 Line: explain | - | NDC | - | - | - | -
 Message: what did the steel relocation study find
 Line: study | - | EU steel industry relocation | - | - | - | -
+Message: can recycling cut the plastic Europe needs?
+Line: study | - | recycling and plastic demand | EU | - | - | -
+Message: how do I read these charts
+Line: platform | - | reading charts | - | - | - | -
 Message: I work at the Greek energy ministry, anything useful for me?
 Line: studies | - | energy policy | Greece | - | - | -
 Message: compare GCAM and TIAM
@@ -67,6 +77,9 @@ Line: data | highest | CO2 emissions | EU | - | current policies | -
 Before: data | value | solar electricity generation | Spain | - | - | 2050
 Message: wind instead, only gcam
 Line: data | value | wind electricity generation | Spain | GCAM | - | 2050
+Before: data | trend | transport energy use | Italy | - | - | -
+Message: how much of that is oil
+Line: data | trend | oil use in transport | Italy | - | - | -
 Before: data | trend | CO2 emissions | World | - | - | -
 Message: what does NDC pledges mean
 Line: explain | - | NDC pledges | - | - | - | -

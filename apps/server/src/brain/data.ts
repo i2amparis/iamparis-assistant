@@ -4,7 +4,7 @@ import { curatedPick, headlineScenarios, isGeneralStudy, scenarioLabel } from ".
 import type { Results } from "../tools/results.ts";
 import { inEu, namedFacets } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
-import type { Request } from "./understand.ts";
+import { adds, type Request } from "./understand.ts";
 import { mixOf, onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
 export type Found = {
@@ -64,11 +64,11 @@ export function modelFor(name: string, available: string[]): string | undefined 
 export function scenarioFor(phrase: string, available: string[], study: string): string | undefined {
   const p = norm(phrase);
   const options: Option[] = available.map((s) => ({ id: s, label: s, detail: scenarioLabel(s) }));
-  const exact = available.find((s) => norm(s) === p);
-  if (exact) return exact;
   const headline = headlineScenarios(study, available);
   const labelled = available.filter((s) => norm(scenarioLabel(s) ?? "") === p);
   if (labelled.length) return labelled.find((s) => headline.includes(s)) ?? labelled[0];
+  const exact = available.find((s) => norm(s) === p);
+  if (exact) return exact;
   const curated = curatedPick("scenario", options, phrase, study)?.id ?? matchOption(options, phrase)?.id;
   if (curated) return curated;
   const like = (re: RegExp) => headline.find((s) => re.test(s)) ?? available.find((s) => re.test(s));
@@ -83,8 +83,10 @@ export function scenarioFor(phrase: string, available: string[], study: string):
 type Named = { codes?: string[]; name?: string };
 /** Studies the message names outright, or all studies of a project it names. */
 export function studiesNamed(text: string): Named {
-  const one = curatedPick("workspace_code", workspaceOptions, text) ?? matchOption(workspaceOptions, text);
   const projects = namedFacets("project", text).map((p) => p.id);
+  // A study called "Baseline" is meant only together with its project.
+  const options = projects.length ? workspaceOptions : workspaceOptions.filter((o) => /\S\s+\S/.test(o.label));
+  const one = curatedPick("workspace_code", options, text) ?? matchOption(options, text);
   if (one && !(projects.length && workspaces.filter((w) => projects.includes(w.projects[0])).length > 1 && matchOption([one], text) === undefined))
     return { codes: [one.id], name: one.label };
   if (!projects.length) return {};
@@ -208,8 +210,12 @@ export async function findData(
     modelName = models;
     assumed.push("modelName");
   }
-  const askedScenarios = request.scenarios.map((s) => [s, scenarioFor(s, scenarios, study)] as const);
+  // "The post-Glasgow targets" named the study, not one of its scenarios.
+  const phrases = request.scenarios.filter((s) => !(named.codes?.length === 1 && studiesNamed(s).codes?.[0] === named.codes[0]));
+  const askedScenarios = phrases.map((s) => [s, scenarioFor(s, scenarios, study)] as const);
   let scenario = [...new Set(askedScenarios.flatMap(([, s]) => (s ? [s] : [])))];
+  if (scenario.length && adds.test(text) && keep.previous?.filters.workspace_code?.[0] === study)
+    scenario = [...new Set([...(keep.previous.filters.scenario ?? []).filter((s) => scenarios.includes(s)), ...scenario])];
   const noScenario = askedScenarios.filter(([, s]) => !s).map(([s]) => s);
   const headline = headlineScenarios(study, scenarios);
   const main = headline.length ? headline : scenarios.slice(0, 4);
