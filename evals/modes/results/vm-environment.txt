@@ -1,0 +1,16 @@
+Fri Dec 25 04:13:42 UTC 2026
+5.15.0-204-generic
+CPU(s):                                  16
+Model name:                              AMD EPYC-Rome Processor
+Thread(s) per core:                      1
+Socket(s):                               16
+L3 cache:                                256 MiB (16 instances)
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi        11Gi        28Gi       5.0Mi        22Gi        50Gi
+v24.22.3
+ollama version is 0.40.13
+NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL   
+qwen3:4b    359d7dd4bcda    3.2 GB    100% CPU     4096       llamacpp    Forever    
+ 04:13:42 up 29 days, 10:46,  0 users,  load average: 0.18, 0.05, 0.01
+2235186981ed693cda956aff5b0d653615d93497
+ 04:16:05 up 29 days, 10:49,  0 users,  load average: 12.26, 4.34, 1.57
