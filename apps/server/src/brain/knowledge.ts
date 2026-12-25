@@ -294,7 +294,7 @@ const K1 = 1.2;
 const B = 0.55;
 const TITLE = 3;
 const HEADING = 2;
-type Posting = { at: number; tf: number };
+type Posting = { at: number; tf: number; said: boolean };
 const postings = new Map<string, Posting[]>();
 const lengths: number[] = [];
 passages.forEach((passage, at) => {
@@ -307,12 +307,14 @@ passages.forEach((passage, at) => {
   lengths[at] = count(passage.text, 1);
   count(passage.title, TITLE);
   if (passage.heading) count(passage.heading, HEADING);
+  const said = new Set(counts.keys());
   const ask = askedAs.get(passage.id);
   if (ask) for (const word of new Set(tokens(ask))) counts.set(word, (counts.get(word) ?? 0) + 1);
   for (const [word, tf] of counts) {
     const list = postings.get(word);
-    if (list) list.push({ at, tf });
-    else postings.set(word, [{ at, tf }]);
+    const posting = { at, tf, said: said.has(word) };
+    if (list) list.push(posting);
+    else postings.set(word, [posting]);
   }
 });
 const meanLength = lengths.reduce((sum, n) => sum + n, 0) / Math.max(1, lengths.length);
@@ -488,6 +490,7 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   const asked = apart.length ? apart : every;
   const scores = new Map<number, number>();
   const matched = new Map<number, number>();
+  const direct = new Map<number, number>();
   let total = 0;
   for (const word of asked) {
     const terms = new Map<string, number>();
@@ -514,7 +517,10 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
         if (score > (best.get(at) ?? 0)) best.set(at, score);
       }
       if (share >= 0.85)
-        for (const { at } of postings.get(term)!) matched.set(at, (matched.get(at) ?? 0) + weight);
+        for (const { at, said } of postings.get(term)!) {
+          matched.set(at, (matched.get(at) ?? 0) + weight);
+          if (said) direct.set(at, (direct.get(at) ?? 0) + 1);
+        }
       else
         for (const { at } of postings.get(term)!)
           if (!postings.get(base)?.some((p) => p.at === at))
@@ -549,7 +555,15 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   for (const [at, sum] of scores) {
     const passage = passages[at];
     if (!allowed(passage, options)) continue;
-    if (figures && passage.id.includes(":checked-") && passage.kind === "study") continue;
+    // Our own sentence on a study's subject needs a question on that subject: two words it says itself and
+    // a good part of what is asked. "How much garbage does the EU burn?" only shares "EU" and "burn".
+    if (
+      !options.study &&
+      passage.kind === "study" &&
+      passage.id.includes(":checked-") &&
+      (figures || (direct.get(at) ?? 0) < 2 || matched.get(at)! < total * 0.4)
+    )
+      continue;
     // Passages that answer the whole question beat those that repeat one word of it.
     let score = sum * (0.35 + 0.65 * Math.min(1, (matched.get(at) ?? 0) / (total || 1)));
     if (passage.model && models.has(passage.model)) {

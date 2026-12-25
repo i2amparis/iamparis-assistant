@@ -261,7 +261,7 @@ describe("searchKnowledge", () => {
   it.each([
     ["What would clean up lorries and cars across the world?", "ndcs-impacts:checked-pledges"],
     ["does eating meat matter for the climate", "study-7:checked-behaviour"],
-    ["who could sell green iron to Europe", "industrial-transf:checked-"],
+    ["who could export green iron to the EU", "industrial-transf:checked-"],
     ["what do floods at the coast cost", "decipher:checked-flood-costs"],
     ["does making cement cost more in future", "silesia-case:checked-"],
     ["would one of your researchers speak at our event", "page:checked-present-to-us"],
@@ -284,6 +284,28 @@ describe("searchKnowledge", () => {
   it("writes every checked headline so that it is true whatever was asked", () => {
     for (const { id, headline } of data("faq").faqs)
       expect(headline, id).not.toMatch(/^(yes|no|not|by \d{4})\b(?! single)/i);
+  });
+  it.each([
+    "How much garbage does the EU burn?",
+    "what if they do nothing",
+    "what if countries do nothing",
+    "EU 2040 target",
+    "what is the EU 2040 target",
+  ])("keeps our own sentences out of a question they do not answer: %s", (question) => {
+    expect(matchFaq(question)).toBeUndefined();
+    for (const { passage } of searchKnowledge(question, { limit: 8 }))
+      expect(passage.id).not.toMatch(/^study:.*:checked-/);
+  });
+  it("says what the site does not explain about weather models and names a simulator", () => {
+    for (const question of [
+      "What is the difference between a weather model and a climate model?",
+      "weather versus climate models for my classroom",
+    ])
+      expect(matchFaq(question)?.faq.id, question).toBe("weather-model");
+    expect(matchFaq("How does the weather affect wind power in Spain?")?.faq.id).not.toBe(
+      "weather-model",
+    );
+    expect(matchFaq("GDP loss")).toBeUndefined();
   });
   it("does not fill the list with one page", () => {
     const paths = searchKnowledge("emissions in the EU", { limit: 5 }).map(

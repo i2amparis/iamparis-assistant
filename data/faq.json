@@ -3210,6 +3210,53 @@
       ]
     },
     {
+      "id": "weather-model",
+      "ask": [
+        "what is the difference between a weather model and a climate model",
+        "weather models versus climate models",
+        "is a climate model the same as a weather forecast model",
+        "how do weather and climate models differ",
+        "do you have something on weather versus climate models for a classroom",
+        "why can climate models look decades ahead when weather models cannot"
+      ],
+      "patterns": [
+        "\\bweather\\b.*\\bclimate\\b.*\\bmodels?\\b",
+        "\\bclimate models?\\b.*\\bweather\\b"
+      ],
+      "headline": "IAM PARIS has no page that compares weather models with climate models.",
+      "text": "The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.",
+      "sources": [
+        {
+          "title": "En-ROADS",
+          "path": "/application_library/520"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is an integrated assessment model?",
+          "text": "What is an integrated assessment model?"
+        },
+        {
+          "label": "What is En-ROADS?",
+          "text": "What is En-ROADS?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "An integrated assessment model combines knowledge from several domains, typically the economy, energy system, land use, emissions and climate, in one consistent framework. IAMs produce scenarios that are conditional on their assumptions, not predictions."
+        },
+        {
+          "repo": "data/apps.json",
+          "quote": "En-ROADS is an online simulator that provides policymakers, educators, businesses, the media, and the public with the ability to test and explore cross-sector climate solutions."
+        }
+      ]
+    },
+    {
       "id": "embed-chart",
       "ask": [
         "can I embed a chart on my website",
@@ -4635,7 +4682,7 @@
     ],
     "energy-systems": [
       {
-        "text": "For Greece, a national plan with less rooftop solar is €4.8 billion cheaper by 2050 than a decentralised power system.",
+        "text": "For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan.",
         "evidence": [
           "Overall, the energy planning in the BAU case will lead to cost savings of 4.8 billion €"
         ]
@@ -4728,7 +4775,7 @@
         "Are the climate laws of the EU strong enough?",
         "Do European climate policies go far enough?"
       ],
-      "text": "With the policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.",
+      "text": "With the climate laws and policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.",
       "evidence": [
         "GHG emissions reduction in 2030 will range between −39% and −51%, compared to 1990 levels",
         "These figures are insufficient to comply with the new EU Green Deal objective of a 55% GHG reduction target"
@@ -4886,7 +4933,7 @@
       "study": "study-7",
       "id": "behaviour",
       "ask": ["Does it help the climate if people eat less meat and take the bus?"],
-      "text": "The study models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. Its text does not say how much they save; the results are on its Data page.",
+      "text": "The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.",
       "evidence": [
         "Preference for the public transportation like bus and railways for short and medium distance",
         "vegetable-based diet and less meat consumption",
