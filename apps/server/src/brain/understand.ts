@@ -343,6 +343,8 @@ export function guard(read: Request, text: string, before?: Request): Request {
   settle(out, text, before);
   out.places = out.places.filter((p) => spokenOf(p, `${text} ${earlier}`));
   takeBack(out, text, before);
+  // A shock, a crisis or recycling is what a study looks into, not a series of numbers.
+  if (/\b(shocks?|crisis|recycling)\b/i.test(text) && out.act === "data" && before?.act !== "data") Object.assign(out, { act: "study", topic: text });
   // "Only after 2030": from there on.
   const since = /\b(?:after|beyond|from|since|post)[- ]((?:19|20)\d\d)\b(?!\s*(?:to|until|-))/i.exec(text)?.[1];
   if (since && out.act === "data" && typed.length === 1 && Number(since) >= 2025) {
@@ -431,6 +433,8 @@ function settle(out: Request, text: string, before?: Request): void {
     out.places = said.length === 1 && extra.length ? [...new Set([...extra, ...said])] : said;
   }
   if (/^\s*what if\b/i.test(text) && out.act === "data") out.act = "study";
+  // "Which model is the highest" names no quantity: it stays the one under discussion.
+  if (out.act === "data" && before?.act === "data" && !measured && /^\s*(and |so |ok )*(which|what|who)( (model|country|scenario|region|one|study))? (is|has|shows?|gives?|goes|says?) (the )?(highest|lowest|most|least|biggest|smallest|largest|top|bottom)( one| of (all|them|these))?\W*$/i.test(text)) out.topic = before.topic;
   const toolWord = /\b(tools?|apps?|applications?|packages?|python|maps?|dashboards?|games?|datasets?|databases?|viewers?|explorers?|calculators?|simulators?|software|websites?|library|platforms?|quiz|trackers?|atlas)\b/i;
   if (out.act === "tool" && !toolWord.test(text) && before?.act !== "tool")
     Object.assign(out, measured && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) < 14 ? { act: "data", ask: out.ask ?? "trend", topic: candidatePaths(out.topic).length ? out.topic : text } : { act: "study" });

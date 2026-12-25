@@ -426,7 +426,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (scope.study || scope.model || !before || before.act === "explain") remember(request, scope);
     // A few words after a question belong to it: "max file size?" after one about uploading.
     const short = /\bCP\b/.test(text) ? " current policies scenario" : /\bLTTs?\b/.test(text) ? " long-term targets" : "";
-    const query = `${text}${short} ${request.topic}${before && (text.split(/\s+/).length <= 5 || /\b(it|that|they|those|this|them)\b/i.test(text)) ? ` ${before.topic}` : ""}`;
+    // A year at the end ("how reliable are projections to 2100") does not make trust another question.
+    const plain = (s: string) => (/\b(reliab\w+|certain\w*|accura\w+|trust\w*|uncertain\w*)\b/i.test(text) ? s.replace(/\s+(up to|to|for|until|in|by) (19|20|21)\d\d\W*$/i, "") : s);
+    const query = `${plain(text)}${short} ${plain(request.topic)}${before && (text.split(/\s+/).length <= 5 || /\b(it|that|they|those|this|them)\b/i.test(text)) ? ` ${before.topic}` : ""}`;
     const term = matchOption(answerOptions, request.topic) ?? matchOption(answerOptions, text);
     const entry = term && mentionsOption(term, text) ? terms[Number(term.id.replace("term", ""))] : undefined;
     status("Reading what the studies and guides say");
@@ -451,7 +453,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         blocks: scope.study ? [] : [{ type: "cards", title: "Related", items: unique(passageCards([open])) }],
         followups: nextFor(request, { study: open.study }),
       };
-    const written = await writeAnswer(text, passages, tools.write, trace, tools.delta, entry ? "always" : (hits[0]?.score ?? 0) >= 15 ? "offline" : "never");
+    const written = await writeAnswer(plain(text), passages, tools.write, trace, tools.delta, entry ? "always" : (hits[0]?.score ?? 0) >= 15 ? "offline" : "never");
     if (!written || !yesHolds(text, written.headline, passages)) return nothingSaid(request, passages, (hits[0]?.score ?? 0) >= 11);
     // "The study" would be read as the one being talked about.
     const from = written.sources?.[0];
@@ -856,6 +858,18 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
           followups: nextFor(request),
         };
     }
+    // "Sea level rise and coasts" is on no coverage list, but the text of one model speaks of it.
+    const stems = [...new Set(words.map((w) => w.slice(0, 5)))];
+    const spoken = stems.length < 2 ? [] : searchKnowledge(text, { limit: 8, kinds: ["model"] }).filter((h) => h.passage.model && stems.filter((w) => new RegExp(`\\b${w}`, "i").test(`${h.passage.title} ${h.passage.text}`)).length >= Math.max(2, Math.ceil(stems.length / 2)));
+    if (spoken.length)
+      return {
+        kind: "answer",
+        headline: `${spoken[0].passage.title.replace(/_/g, " ")} comes closest to ${lowerFirst(topic)}.`,
+        text: `${excerpt(spoken[0].passage.text, 40)} [1]`,
+        blocks: [{ type: "cards", items: unique(passageCards(spoken.map((h) => h.passage))).slice(0, 4), more: { label: "All models", path: "/models" } }],
+        sources: [{ n: 1, title: spoken[0].passage.title, kind: "model", path: spoken[0].passage.path }],
+        followups: nextFor(request),
+      };
     const types = new Map<string, number>();
     for (const m of all) if (m.type) types.set(m.type, (types.get(m.type) ?? 0) + 1);
     const top = [...types].sort((a, b) => b[1] - a[1]);
@@ -2239,6 +2253,11 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (before?.act === "tool" && /^(any |the |which |what |are there (any )?)?stud(y|ies) (on|about|for|with) (it|that|this|the same( subject| topic)?|them)$/.test(saidNow)) return listStudies(asked("studies", before.topic));
     const sayOf = before?.act === "study" && last?.study ? /^what (?:does|did) (?:it|this|the study|they) (?:say|find|show|conclude) (?:about|on) (.+)$/.exec(saidNow)?.[1] : undefined;
     if (sayOf) return aboutStudy(asked("study", sayOf), last!.study);
+    // After how to upload: "and how does it get on the site" is about publishing.
+    if (/\b(upload\w*|dashboard)\b/i.test(lastSays()) && /\b(get|gets|go|goes|appear\w*|show up|put|visible|public)\b.{0,20}\b(on(to)? (the|your) (web)?site|live|online|public)\b/.test(saidNow)) {
+      const own = matchFaq("can I publish my study here");
+      if (own) return fromFaq(own.faq);
+    }
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
     const named = await onSubject();

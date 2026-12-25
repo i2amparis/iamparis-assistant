@@ -64,7 +64,7 @@ const domain =
   "definition explain documentation application library dashboard interactive";
 /** English words one edit from an anchor that the data happens not to use. */
 const english = new Set(
-  "child worth forth taste paste haste tiger nicer religion legion stain would words worlds mission missions police polices tower lower powder poker polar sonar prize pride prime grade trace carton modal motel steal steer steep later wafer sturdy ethane germane trance franc chins indie farmland pastures grease tirade flows below allow belong looking talking walking booking printing capita working thinking asking making taking".split(
+  "shock shocks child worth forth taste paste haste tiger nicer religion legion stain would words worlds mission missions police polices tower lower powder poker polar sonar prize pride prime grade trace carton modal motel steal steer steep later wafer sturdy ethane germane trance franc chins indie farmland pastures grease tirade flows below allow belong looking talking walking booking printing capita working thinking asking making taking".split(
     " ",
   ),
 );

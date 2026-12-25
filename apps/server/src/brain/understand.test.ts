@@ -188,4 +188,11 @@ describe("what the message says stays in the request", () => {
     expect(guard(line("explain | - | global temperature | - | - | - | -"), "How does global temperature change?")).toMatchObject({ act: "data", topic: "global mean temperature", places: ["World"] });
     expect(guard(line("study | - | temperature and health | - | - | - | -"), "How does temperature affect health?").act).toBe("study");
   });
+  it("keeps the quantity when only the highest model is asked for", () => {
+    const before = line("data | trend | Carbon price | EU | - | - | 2050");
+    expect(guard(line("data | highest | CO2 emissions | EU | - | - | -"), "which model is the highest", before).topic).toBe("Carbon price");
+  });
+  it("reads a shock as the subject of a study", () => {
+    expect(guard(line("data | trend | oil price | Germany | - | - | -"), "chemical recycling germany oil price shock").act).toBe("study");
+  });
 });
