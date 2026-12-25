@@ -322,6 +322,25 @@ describe("follow-ups keep what is under discussion", () => {
     expect(c.last?.places).toEqual(expect.arrayContaining(["Germany", "EU"]));
     expect(c.draft?.filters.region).not.toContain("IND");
   });
+  it("stays with the tool just described, and finds the next one by subject", async () => {
+    expect((await talk("What is the Global Solar Atlas?")).reply.headline).toMatch(/^Global Solar Atlas/);
+    expect((await talk("What is the Global Solar Atlas?", "How do I open it?")).reply.headline).toMatch(/^Open Global Solar Atlas/);
+    expect((await talk("What is the Global Solar Atlas?", "Who runs it?")).reply.headline).toMatch(/^Global Solar Atlas was made by/);
+    expect((await talk("What is the Global Solar Atlas?", "And wind?")).reply.headline).toMatch(/Global Wind Atlas/);
+    expect((await talk("Which tool tracks deforestation?")).reply.headline).toMatch(/Global Forest Watch/);
+  });
+  it("lists models by a subject only when there is one", async () => {
+    for (const q of ["What models have you got", "What models have in common", "Which models are simple", "Is there a guide for models"])
+      expect((await talk(q)).reply.headline, q).not.toMatch(/comes closest to/);
+    expect((await talk("Is it possible to compare models here?")).reply.headline).toMatch(/^Yes, name two models/);
+    expect((await talk("Which models are open source?")).reply.headline).toMatch(/link to public source code/);
+  });
+  it("stays with the model just described for what it covers", async () => {
+    expect((await talk("What is GEM-E3?", "Does it cover employment?")).reply.headline).toMatch(/^Yes, GEM-E3 covers employment/);
+    expect((await talk("What is E3ME?", "What are its limitations?")).reply.headline).toMatch(/^E3ME.* does not cover/);
+    expect((await talk("What is E3ME?", "Which regions does it cover?")).reply.headline).toMatch(/61 regions/);
+    expect((await talk("What is EU-TIMES?")).reply.headline).toMatch(/E4SMA-EU-TIMES/);
+  });
   it("knows the tool whose page is open", async () => {
     const c = conversation();
     const reply = await say(c, "who made it", { path: "/application_library/520" });

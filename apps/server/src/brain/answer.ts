@@ -29,6 +29,7 @@ import { smallTalk, starters } from "./talk.ts";
 import { adds, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
 import { candidatePaths } from "./variables.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
+import { libraryWords, modelStep, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, yesHolds } from "./subject.ts";
 
 export type TurnTools = {
   api: Results;
@@ -89,6 +90,8 @@ const modelToCard = (id: string): Card | undefined => {
 /** A model id by full or family name; several versions of a family give the plainest one. */
 function modelId(name: string): string | undefined {
   const n = name.toLowerCase();
+  const said = modelIndex().find((m) => n.length > 5 && m.name.toLowerCase().includes(n));
+  if (said && /-/.test(n)) return said.id;
   const family = (s: string) => s.toLowerCase().split(/[\s_-]/)[0];
   const list = modelIndex();
   const exact = list.find((m) => m.name.toLowerCase() === n);
@@ -404,8 +407,18 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     // A definition leads when one was asked for; otherwise it only fills in.
     if (entry && !scope.study && !scope.model)
       passages[/\b(what('s| is| are| does)|mean\w*|defin\w+|explain|differ\w*|stand for)\b/i.test(text) || text.split(/\s+/).length <= 4 || (hits[0]?.score ?? 0) < 15 ? "unshift" : "push"]({ id: term!.id, kind: "glossary", title: entry.term, text: entry.definition });
+    const open = unstated(text, passages);
+    if (open)
+      return {
+        kind: "answer",
+        headline: `“${open.title}” looks at this, but its text does not state the result.`,
+        text: `${excerpt(open.text, 70)} [1]`,
+        sources: [{ n: 1, title: open.title, kind: "study", path: open.path }],
+        blocks: scope.study ? [] : [{ type: "cards", title: "Related", items: unique(passageCards([open])) }],
+        followups: nextFor(request, { study: open.study }),
+      };
     const written = await writeAnswer(text, passages, tools.write, trace, tools.delta, entry ? "always" : (hits[0]?.score ?? 0) >= 15 ? "offline" : "never");
-    if (!written) return nothingSaid(request, passages, (hits[0]?.score ?? 0) >= 11);
+    if (!written || !yesHolds(text, written.headline, passages)) return nothingSaid(request, passages, (hits[0]?.score ?? 0) >= 11);
     // "The study" would be read as the one being talked about.
     const from = written.sources?.[0];
     if (!scope.study && from?.kind === "study" && written.headline) written.headline = written.headline.replace(/^(The|This) study\b/, `“${from.title}”`);
@@ -458,7 +471,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   /** "Which scenarios are in this study?": listed from the results themselves. */
   async function contents(code: string, request?: Request, part?: string): Promise<Draftless | undefined> {
     const noun = part ?? /\b(?:which|what|list|show|how many)\b(?:\s+(?:me|the|all|of|are|its|their)\b)*\s+(scenarios?|models?|regions?|countries|variables?|indicators?)\b/i.exec(text)?.[1].toLowerCase();
-    if (!noun) return undefined;
+    // "Which countries would export green iron?" asks for a finding, not for the study's regions.
+    if (!noun || (!part && /\b(countries|regions?)\b.{0,40}\b(would|could|will|should|export|import|lead|gain|win|lose|benefit|need|suffer)\w*\b/i.test(text))) return undefined;
     const d = /^scen/.test(noun) ? "scenario" : /^model/.test(noun) ? "modelName" : /^(var|ind)/.test(noun) ? "variable" : "region";
     const found = await api.distinct(d, { workspace_code: [code] });
     if (!found.length) return undefined;
@@ -470,7 +484,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return {
       kind: "answer",
       headline: names.length <= 4 && d !== "variable" ? `“${study.title}” has results for ${names.length === 1 ? `one ${one}` : plural(names.length, one, many)}: ${joined(names.map(upper))}.` : `“${study.title}” has results for ${plural(names.length, one, many)}.`,
-      text: names.length > shown.length ? `The first ${shown.length} are listed; the study's data page has all of them [1].` : "They are read from the study's published results [1].",
+      text: names.length > shown.length ? `The first ${shown.length} are listed; the study's data page has all of them [1].` : `${names.length > 4 && names.length <= 15 && d !== "variable" ? `They are ${joined(names.map(upper))}. ` : ""}They are read from the study's published results [1].`,
       blocks: [{ type: "list", items: shown.map(upper) }],
       sources: [studySource(study)],
       followups: [
@@ -520,7 +534,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         };
     }
     const reply = await explain(request, { study: code });
-    if (/could not find|No page answers/.test(reply.headline ?? "") && brief && !named?.length && !here.study) {
+    if (/could not find|No page answers/.test(reply.headline ?? "") && brief && !named?.length && !here.study && !/\b(it|its|they|them|this|that)\b/i.test(text)) {
       const wider = await explain(request);
       if (!/could not find|No page answers/.test(wider.headline ?? "")) return wider;
     }
@@ -623,7 +637,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   }
 
   async function aboutModels(request: Request, given?: string): Promise<Draftless> {
-    const names = [...new Set([...request.models, ...modelsNamed(text)])];
+    const names = [...new Set([...request.models, ...modelsNamed(text)])].map((n) => (/^times$/i.test(n) && /\bEU-?\s?TIMES\b/i.test(text) ? "EU-TIMES" : n));
     let ids = given ? [given] : [...new Set(names.flatMap((n) => modelId(n) ?? []))];
     if (!ids.length && refersHere.test(text)) ids = [here.model ?? last?.model].filter((v): v is string => Boolean(v));
     const against = /\b(?:compare|differ\w*|versus|vs\.?)\b.*\b(?:with|to|from|and|vs\.?|versus) ([A-Z][A-Za-z]*[A-Z][\w-]*)\W*$/.exec(text)?.[1];
@@ -696,6 +710,10 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   function profileOf(id: string): Draftless {
     let sheet = modelSheet(id)!;
     const [first, rest] = [excerpt(sheet.summary ?? "", 24), sheet.summary ?? ""];
+    // A type or developer that is a whole sentence does not fit in one of ours.
+    const long = (s?: string) => !s || s.length > 100 || /\b(currently|including|same family)\b/i.test(s);
+    if (long(sheet.type) !== !sheet.type || long(sheet.institute) !== !sheet.institute) sheet = { ...sheet, type: long(sheet.type) ? sheet.type && /^model family/i.test(sheet.type) ? "family of models" : undefined : sheet.type, institute: long(sheet.institute) ? undefined : sheet.institute };
+    if (sheet.type && /^[^a-z]{12,}$/.test(sheet.type)) sheet = { ...sheet, type: sheet.type.toLowerCase() };
     const kind = sheet.type ? `${/^[aeiou]/i.test(sheet.type) ? "an" : "a"} ${sheet.type.toLowerCase().includes("model") ? sheet.type : `${sheet.type} model`}` : "a model";
     const facts = sheet.facts.filter((f) => f.value.length < 90).slice(0, 6);
     return {
@@ -750,9 +768,11 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   function listModels(request: Request): Draftless {
     remember(request);
     const all = modelIndex();
-    const topic = request.topic.toLowerCase().replace(/\b(models?|number of|list of|which|exist\w*|available|all|cover\w*|includ\w*|on iam paris|countr\w+|documented)\b/g, " ").replace(/\s+/g, " ").trim();
+    const topic = request.topic.toLowerCase().replace(/\b(models?|number of|list of|which|exist\w*|available|all|cover\w*|includ\w*|on iam paris|countr\w+|documented|how|far|are|is|was|were|from|it|its|did|does|do|the|modell?ed)\b/g, " ").replace(/\s+/g, " ").trim();
     const words = topic.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !["and", "the", "with"].includes(w));
-    if (words.length) {
+    // Only words that the coverage lists or the model types know are a subject; "you got" is none.
+    const known = subjectWords(words, [...all.flatMap((m) => { const sheet = modelSheet(m.id); return [...(sheet?.covers ?? []), ...(sheet?.lacks ?? []), m.type ?? ""]; })]);
+    if (known.length || placesIn(topic).length) {
       const fits = all
         .map((m) => {
           const sheet = modelSheet(m.id);
@@ -772,10 +792,10 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
           followups: [...(fits.length > 1 ? [say("Compare the first two", `Compare ${fits[0].m.name} and ${fits[1].m.name}`)] : []), say(`What is ${fits[0].m.name}?`), say(`Studies about ${topic}`)].slice(0, 3),
         };
       const near = searchKnowledge(text, { limit: 5, kinds: ["model"] }).filter((h) => h.passage.model);
-      if (near.length)
+      if (near.length && known.length * 2 >= words.length)
         return {
           kind: "answer",
-          headline: `${near[0].passage.title.replace(/_/g, " ")} comes closest to ${topic}.`,
+          headline: `${near[0].passage.title.replace(/_/g, " ")} comes closest to ${known.length === words.length || !known.length ? topic : joined(known)}.`,
           text: `${excerpt(near[0].passage.text, 40)} [1]`,
           blocks: [{ type: "cards", items: unique(passageCards(near.map((h) => h.passage))).slice(0, 4), more: { label: "All models", path: "/models" } }],
           sources: [{ n: 1, title: near[0].passage.title, kind: "model", path: near[0].passage.path }],
@@ -801,18 +821,134 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const card = appCard(app, {}, query.split(/\s+/));
     return { kind: "tool", title: card.title, summary: excerpt(card.summary, 26), path: card.path, url: card.link, meta: [card.creator, card.year].filter((m): m is string => Boolean(m)) };
   }
-  function findTools(request: Request): Draftless {
+  /** The tool shown last: the closest match of a list, or the one the last answer was about. */
+  function toolShown(): (typeof apps)[number] | undefined {
+    if (here.tool) return here.tool;
+    if (before?.act !== "tool") return undefined;
+    const reply = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
+    const path = reply?.apps?.[0]?.path ?? reply?.sources?.find((s) => s.path?.startsWith(`${libraryPath}/`))?.path;
+    return apps.find((a) => a.path === path);
+  }
+  /**
+   * Tools by name, near name and purpose, "how was it modelled", and short follow-ups that stay with
+   * the tool or model just described. Before every other rule: these questions say what they are about.
+   */
+  async function onSubject(): Promise<Draftless | undefined> {
+    const own = studiesNamed(text).codes;
+    if (own?.length === 1 && /^how (was|is|were)\b.*\b(modell?ed|done|made|carried out|studied)\W*$/i.test(text)) return aboutStudy(asked("study", ""), own[0]);
+    if (/^(is it possible to|can (i|you|we)|could (i|you|we)|how (can|do) i) compare (two |several |the |different )?models\b[^,]{0,20}$/i.test(text)) {
+      remember(asked("model"));
+      return { ...listModels(asked("model")), headline: "Yes, name two models and I compare them.", text: "I can compare what they cover, or their results for a place. These four appear in many of the studies.", followups: [say("Compare GCAM and TIAM"), say("Compare CO2 emissions in the EU from GCAM and TIAM"), say("Why do models give different results?")] };
+    }
+    if (/\bmodels\b.*\b(open[- ]source|(source )?code)\b/i.test(text) && /^(which|what|are there|list|show)\b/i.test(text)) {
+      const [place] = placesIn(text);
+      const results = place ? await modelsFor(place) : undefined;
+      const inPlace = results ? await api.distinct("modelName", { region: [/^(EU|Europe)$/i.test(place) ? "EU" : place] }).catch(() => [] as string[]) : [];
+      const ids = new Set(inPlace.flatMap((m) => modelId(modelLabel(m)) ?? []));
+      const open = modelIndex().filter((m) => modelSheet(m.id)?.facts.some((f) => f.label === "Source code") && (!ids.size || ids.has(m.id)));
+      remember(asked("model", "", { places: place ? [place] : [] }));
+      if (open.length)
+        return {
+          kind: "answer",
+          headline: `${upper(plural(open.length, "model"))}${ids.size ? ` with results for ${placeName(place)}` : ""} ${open.length === 1 ? "links" : "link"} to public source code: ${open.length > 6 ? `${open.slice(0, 6).map((m) => m.name).join(", ")} and more` : joined(open.map((m) => m.name))}.`,
+          text: "The link is on the page of each model. The terms of use are stated with the code, not here.",
+          blocks: [{ type: "cards", items: open.slice(0, 6).flatMap((m) => modelToCard(m.id) ?? []), more: { label: "All models", path: "/models" } }],
+          followups: [say(`What is ${open[0].name}?`), ...(open.length > 1 ? [say("Compare the first two", `Compare ${open[0].name} and ${open[1].name}`)] : []), say("Which models cover transport?")],
+        };
+    }
+    const tool = own?.length ? undefined : toolNamed(text);
+    if (tool) {
+      if (tool.whole) return findTools(asked("tool", tool.app.title), tool.app);
+      remember(asked("tool", tool.app.title));
+      return toolSays(tool.app);
+    }
+    const wanted = toolWanted(text);
+    if (wanted && searchApps(wanted).hits.length) return findTools(asked("tool", wanted));
+    const shown = toolShown();
+    if (shown && !own?.length) {
+      const instead = here.tool ? undefined : toolInstead(text);
+      if (instead && !placesIn(instead).length && !modelsNamed(instead).length && searchApps(instead).hits.length) return findTools(asked("tool", instead));
+      if (toolStep(text) && !placesIn(text).length) return toolSays(shown);
+    }
+    const step = before?.act === "model" && last?.model && !own?.length && !placesIn(text).length ? modelStep(text) : undefined;
+    return step ? modelScope(last!.model!, step) : undefined;
+  }
+  /** One thing asked about a tool, from what the library lists about it. */
+  async function toolSays(tool: (typeof apps)[number]): Promise<Draftless> {
+    const step = toolStep(text);
+    const path = `${libraryPath}/${tool.id}`;
+    const base = {
+      kind: "answer" as const,
+      blocks: [],
+      sources: [{ n: 1, title: tool.title, kind: "page" as const, path }],
+      actions: [{ type: "navigate" as const, label: "Open its page", path }],
+      followups: [say("Who made it?"), say("Find similar tools", `Is there a tool about ${(tool.topic[0] ?? "climate policy").toLowerCase()}?`)],
+    };
+    if (step === "open") return { ...base, headline: `Open ${tool.title} from its page in the app library.`, text: `${tool.link ? "The page links to the tool, which runs on its own site" : "The page shows what the library knows about it"} [1].` };
+    if (step === "same") return { ...base, headline: `${tool.title} is a separate tool${tool.creator && tool.creator.length <= 70 ? ` by ${tool.creator}` : ""}, with its own data.`, text: "The app library links to it and does not say whether any of its data are also in the results here [1]." };
+    if (step === "countries") {
+      const listed = tool.geographies.filter((g) => !/^(various|all|global|world\w*)$/i.test(g));
+      const wide = [...tool.geographies, ...tool.scales].some((g) => /^(all|global|world\w*)$/i.test(g));
+      return { ...base, headline: listed.length ? `${tool.title} is listed for ${joined(listed.slice(0, 12))}${listed.length > 12 ? " and more" : ""}.` : wide ? `${tool.title} is listed as global; the library does not name its countries.` : `The library does not say which countries ${tool.title} covers.`, text: `${excerpt(tool.description, 40)} Its own site has the full list [1].` };
+    }
+    if (step === "audience" && tool.audiences.length) {
+      const asks = (/\bfor (?:an? |the )?(.+?)\W*$/i.exec(text)?.[1] ?? "").toLowerCase();
+      const [money, firms] = [/\b(bank\w*|invest\w*|financ\w*)\b/, /\b(compan\w+|business\w*|firms?|corporat\w+|industr\w+)\b/];
+      const fits = tool.audiences.filter((a) => a.toLowerCase().includes(asks.slice(0, 6)) || (money.test(asks) && /investor|financ/i.test(a)) || (firms.test(asks) && /corporate|industr/i.test(a)));
+      return { ...base, headline: `${asks && fits.length ? `Yes, ` : ""}${tool.title} is listed for ${joined((fits.length ? [...fits, ...tool.audiences.filter((a) => !fits.includes(a))] : tool.audiences).slice(0, 4).map(lowerFirst))}.`, text: `${excerpt(tool.description, 45)} [1]` };
+    }
+    return aboutTool(tool);
+  }
+  /** What the model just described covers, leaves out or is made for, in its team's own words. */
+  async function modelScope(id: string, step: NonNullable<ReturnType<typeof modelStep>>): Promise<Draftless | undefined> {
+    const sheet = modelSheet(id);
+    if (!sheet) return undefined;
+    const keep = () => remember(asked("model", "", { models: [sheet.name] }), { model: id });
+    const base = { ...profileOf(id), blocks: [] };
+    const documented = "This is what the model's team documented [1].";
+    if (step === "limits" && sheet.lacks.length) {
+      keep();
+      return { ...base, headline: `${sheet.name} does not cover ${joined(sheet.lacks.slice(0, 4).map(lowerFirst))}.`, text: `It does cover ${joined(sheet.covers.slice(0, 5).map(lowerFirst))}. ${documented}` };
+    }
+    if (step === "regions") {
+      const where = sheet.facts.find((f) => /geograph|region/i.test(f.label))?.value;
+      if (where) {
+        keep();
+        const [first, rest] = splitHeadline(excerpt(where, 45));
+        return { ...base, headline: first.replace(/,? as shown in the following table:?$/i, "."), text: `${rest || "This is from its model page"} [1].`.replace(/\. \[1\]\.$/, " [1].") };
+      }
+    }
+    const words = step === "covers" ? scopeWords(text) : [];
+    const hit = (list: string[]) => list.filter((c) => words.some((w) => c.toLowerCase().includes(w.slice(0, 6))));
+    const [yes, no] = [hit(sheet.covers), hit(sheet.lacks)];
+    if (/^(and |so )*(does|do|can|is)\b/i.test(text) && (yes.length || no.length)) {
+      keep();
+      return { ...base, headline: yes.length ? `Yes, ${sheet.name} covers ${joined(yes.slice(0, 4).map(lowerFirst))}.` : `No, ${sheet.name} is not documented as covering ${joined(no.slice(0, 4).map(lowerFirst))}.`, text: `${yes.length && no.length ? `Not covered: ${joined(no.slice(0, 4).map(lowerFirst))}. ` : ""}${documented}` };
+    }
+    // Numbers of this model for the subject say more than "its page does not say".
+    const state = { last: conversation.last, draft: conversation.draft };
+    const reply = await explain(asked("model", words.join(" ")), { model: id });
+    if (!/^(I could not|No page answers)/.test(reply.headline ?? "")) {
+      keep();
+      return reply;
+    }
+    Object.assign(conversation, state);
+    if (step === "covers" && candidatePaths(text).length && /^(and |so )*(does|do|can)\b/i.test(text)) return undefined;
+    keep();
+    return { ...base, headline: `The model page of ${sheet.name} does not say.`, text: `${sheet.covers.length ? `Its team documents that it covers ${joined(sheet.covers.slice(0, 5).map(lowerFirst))} [1].` : `${excerpt(sheet.summary ?? "", 35)} [1]`}` };
+  }
+  function findTools(request: Request, exact?: (typeof apps)[number]): Draftless {
     remember(request);
     status("Searching the app library");
     const continues = before?.act === "tool" && request.topic === before.topic;
-    const named = namedApps(text).map((a) => a.app);
+    const named = exact ? [exact] : namedApps(text).map((a) => a.app);
     const types = namedAppTypes(`${text} ${request.topic}`).map((t) => t.id);
     const selection = types.length ? { type: types } : {};
     // "What about forests?" after a search for tools starts a new one.
     const instead = before?.act === "tool" ? /^(?:and |ok |what about |how about |something (?:about|on) )+(.+?)\W*$/i.exec(text)?.[1] : undefined;
     if (instead) request = { ...request, topic: instead };
     const query = instead ?? `${text} ${request.topic}${request.places.length ? ` ${request.places.join(" ")}` : ""}${continues ? ` ${before!.topic}` : ""}`;
-    let hits = named.length ? named : searchApps(query, selection).hits.map((h) => h.app);
+    let hits = named.length ? named : searchApps(libraryWords(query), selection).hits.map((h) => h.app);
     if (!hits.length && types.length) hits = apps.filter((a) => a.type.some((t) => types.includes(t)));
     if (!hits.length) hits = searchApps(request.topic).hits.map((h) => h.app);
     const shown = hits.slice(0, 5);
@@ -1928,6 +2064,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     }
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
+    const named = await onSubject();
+    if (named) return named;
     const leant = await leaning();
     if (leant) return leant;
     const onChart = await aboutChart();

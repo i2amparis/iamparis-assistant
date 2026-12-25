@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import {
+  modelStep,
+  scopeWords,
+  subjectWords,
+  toolInstead,
+  toolNamed,
+  toolStep,
+  toolWanted,
+  unstated,
+  yesHolds,
+} from "./subject.ts";
+
+describe("toolNamed", () => {
+  it.each([
+    ["What is the Climate Action Tracker?", "Climate Action Tracker"],
+    ["What is the NGFS Scenarios Portal?", "NGFS Scenarios Portal"],
+    ["Tell me about the Atlas of Climate Policy Barriers", "Atlas of Climate Policy Barriers"],
+    ["What is pyam?", "pyam – Analysis and Visualization"],
+  ])("%s", (question, title) => {
+    expect(toolNamed(question)?.app.title).toBe(title);
+    expect(toolNamed(question)?.whole).toBe(true);
+  });
+  it.each([
+    "What is GCAM?",
+    "What is the EU?",
+    "What is a scenario?",
+    "CO2 emissions in the EU",
+    "How does GCAM compare with MUSE?",
+  ])("names no tool: %s", (question) => expect(toolNamed(question)).toBeUndefined());
+});
+
+describe("toolWanted", () => {
+  it("looks for the subject, not for what a tool does", () => {
+    expect(toolWanted("Which tool tracks deforestation?")).toBe("forest");
+    expect(toolWanted("Where can I see which countries have emissions trading?")).toBe(
+      "emissions trading",
+    );
+  });
+  it.each([
+    "Where can I see CO2 emissions in the EU?",
+    "Where can I download the results?",
+    "Which model covers land use?",
+  ])("is no wish for a tool: %s", (question) => expect(toolWanted(question)).toBeUndefined());
+});
+
+describe("follow-ups on a tool or a model", () => {
+  it.each([
+    ["How do I open it?", "open"],
+    ["Is that the same data as here?", "same"],
+    ["Which countries does it cover?", "countries"],
+    ["Is it for banks?", "audience"],
+    ["Who runs it?", "more"],
+    ["Do I need to know Python?", "more"],
+    ["CO2 emissions in Greece", undefined],
+  ])("tool: %s", (question, step) => expect(toolStep(question)).toBe(step));
+  it("reads another subject for the same wish", () => {
+    expect(toolInstead("And wind?")).toBe("wind");
+    expect(toolInstead("What about it?")).toBeUndefined();
+  });
+  it.each([
+    ["Does it cover transport?", "covers"],
+    ["What are its limitations?", "limits"],
+    ["Which regions does it cover?", "regions"],
+    ["Which industries does it cover?", "covers"],
+    ["Who would use it?", "users"],
+    ["What does it say about emissions in 2050?", undefined],
+    ["Which studies used it?", undefined],
+  ])("model: %s", (question, step) => expect(modelStep(question)).toBe(step));
+  it("keeps the words of the subject", () =>
+    expect(scopeWords("Does it cover employment?")).toEqual(["employment"]));
+});
+
+describe("a yes or a no", () => {
+  const passage = (id: string, text: string) => ({
+    id,
+    kind: "study" as const,
+    title: "A study",
+    text,
+    path: "/results/a",
+  });
+  it("does not stand on a text that states no result", () => {
+    const open = passage(
+      "s:checked-1",
+      "The study tests cheaper loans. Its text does not say how much they help.",
+    );
+    expect(unstated("Do cheaper loans help?", [open])).toBe(open);
+    expect(unstated("What did the study test?", [open])).toBeUndefined();
+    expect(unstated("Do cheaper loans help?", [passage("s:finding-1", open.text)])).toBeUndefined();
+  });
+  it("needs a passage about the thing asked", () => {
+    const steel = [passage("s:f", "Hydrogen lowers emissions from steel plants.")];
+    expect(
+      yesHolds("Does hydrogen lower emissions from steel plants?", "Yes, it does.", steel),
+    ).toBe(true);
+    expect(
+      yesHolds("Does cycling improve childrens health outcomes?", "Yes, it does.", steel),
+    ).toBe(false);
+    expect(
+      yesHolds("Does cycling improve childrens health outcomes?", "Health is not covered.", steel),
+    ).toBe(true);
+  });
+});
+
+it("takes only words a coverage list knows for the subject of a list of models", () => {
+  const lists = ["Buildings measures", "Transportation", "General Equilibrium", "Land use change"];
+  for (const filler of [
+    "where are the",
+    "is this a normal",
+    "guide for",
+    "simple",
+    "you got",
+    "have in common",
+  ])
+    expect(subjectWords(filler.split(" "), lists), filler).toEqual([]);
+  expect(subjectWords(["transport"], lists)).toEqual(["transport"]);
+});

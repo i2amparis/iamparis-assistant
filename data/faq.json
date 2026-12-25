@@ -3903,6 +3903,9 @@
           "repo": "data/knowledge.json",
           "quote": "the global emissions for 2050 will be further reduced to a range of 10-13 Gt"
         }
+      ],
+      "patterns": [
+        "^(what|how (much|high|large))\\b.*\\b(global|world\\w*) emissions\\b.*\\bglasgow (pledges?|ndcs?|promises?)\\W*$"
       ]
     },
     {
@@ -3944,6 +3947,9 @@
           "repo": "data/knowledge.json",
           "quote": "some models emphasised ramping up the deployment of renewable sources while others suggested to retain and even grow nuclear power in Europe"
         }
+      ],
+      "patterns": [
+        "^(by )?(when|what year)\\b.*\\b(electricity|power)\\b.*\\b(carbon|co2|emissions?)[- ]free\\b.*$"
       ]
     },
     {
@@ -3985,7 +3991,8 @@
           "repo": "data/knowledge.json",
           "quote": "Hence, the scenarios do not differ in CO2 emissions"
         }
-      ]
+      ],
+      "patterns": ["^how much steel\\b.*\\b(traded|imported) green iron\\b.*$"]
     },
     {
       "id": "on-forests",
@@ -4259,7 +4266,10 @@
           "quote": "increased secondary steel production, hydrogen or natural gas-based iron ore reduction, and carbon capture and storage (CCS)"
         }
       ],
-      "heading": "Background"
+      "heading": "Background",
+      "patterns": [
+        "^(how much|what (share|part|percentage)) of (the )?(global|world'?s?|total) (co2|emissions|co2 emissions)\\b.{0,30}\\b(steel|steelmaking)\\W*$"
+      ]
     },
     {
       "id": "on-smaller-cars",
@@ -4636,6 +4646,48 @@
           "repo": "data/knowledge.json",
           "quote": "The burden associated with the relocated production does not disappear"
         }
+      ]
+    },
+    {
+      "id": "on-pledges-buildings",
+      "study": "ndcs-impacts",
+      "ask": [
+        "how much would national climate pledges cut emissions from buildings",
+        "what do climate pledges do for emissions from homes",
+        "how far do countries' pledges reduce CO2 from buildings",
+        "do the national pledges cut building emissions much",
+        "what do the NDCs mean for emissions from buildings"
+      ],
+      "headline": "National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies.",
+      "text": "The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+      "sources": [
+        {
+          "title": "Global impacts of NDCs",
+          "path": "/results/ndc-aspects/global-impacts-of-ndcs/policy_questions"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What did Global impacts of NDCs find?",
+          "text": "What did Global impacts of NDCs find?"
+        },
+        {
+          "label": "CO2 emissions from buildings worldwide under NDC pledges",
+          "text": "CO2 emissions from buildings worldwide under NDC pledges"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "a 12% reduction in the GCAM model in 2030 (in the NDC constrained scenarios relative to CP) and a more substantial 17% in PROMETHEUS"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "models showing a 31–39% reduction compared to CP levels in 2050"
+        }
+      ],
+      "patterns": [
+        "^how (much|far)\\b.*\\b(pledges?|ndcs?|promises?)\\b.*\\b(cut|reduce|lower)\\b.*\\b(buildings?|homes?)\\W*$"
       ]
     }
   ],

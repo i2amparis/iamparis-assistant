@@ -18,8 +18,17 @@ const response = await fetch(`${CMS}/items/Application_list?limit=-1`, {
 if (!response.ok) throw new Error(`${CMS} answered ${response.status}`);
 const rows = (await response.json()).data;
 
+// Some CMS text was saved as UTF-8 and read as Mac Roman: "f√ºr" is "für". The characters of Mac
+// Roman from byte 0x80, in order, give the bytes back.
+const MAC_ROMAN =
+  "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»… ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄€‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔ\uf8ffÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇ";
+const repaired = (text) =>
+  text.replace(/√(.)/gu, (pair, next) => {
+    const at = MAC_ROMAN.indexOf(next);
+    return at >= 0 && at < 64 ? Buffer.from([0xc3, 0x80 + at]).toString("utf8") : pair;
+  });
 const clean = (value) =>
-  String(value ?? "")
+  repaired(String(value ?? ""))
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
