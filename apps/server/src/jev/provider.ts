@@ -16,7 +16,7 @@ export function providerSettings(): ProviderSettings {
   const requested = process.env.IAM_CLASSIFIER_PROVIDER?.trim() || "ollama";
   if (!["ollama", "manual", "auto", "typesafe", "local"].includes(requested))
     throw new Error("Invalid IAM_CLASSIFIER_PROVIDER");
-  const seconds = Number(process.env.OLLAMA_TIMEOUT?.trim() || 60);
+  const seconds = Number(process.env.OLLAMA_TIMEOUT?.trim() || 25);
   if (!Number.isFinite(seconds) || seconds < 1 || seconds > 600)
     throw new Error("Invalid OLLAMA_TIMEOUT");
   return {

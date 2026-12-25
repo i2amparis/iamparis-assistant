@@ -18,12 +18,23 @@ export type CompleteOptions = {
   temperature?: number;
   onText?: (piece: string) => void;
   signal?: AbortSignal;
+  /** Milliseconds this call may take, instead of the configured limit. */
+  timeout?: number;
 };
 /** Write text with the local model. Rejects when it is not reachable; callers then use rules. */
 export type Complete = (options: CompleteOptions) => Promise<Completion>;
 
 /** Whether a generating model is configured at all (`manual` turns it off). */
 export const modelConfigured = () => providerSettings().provider === "ollama";
+
+/**
+ * After a call that ran out of time while no other call finished, the model is left alone for a
+ * minute: people get an answer by rules at once instead of each waiting for the limit. When others
+ * do finish, the model is only busy.
+ */
+const restMs = 60_000;
+let restUntil = 0;
+let lastFinished = 0;
 
 /** Text taken from outside must not end a chat turn early or start another. */
 const inert = (text: string) => text.replace(/<\|/g, "< |").replace(/<\/?think>/g, "");
@@ -37,7 +48,9 @@ const inert = (text: string) => text.replace(/<\|/g, "< |").replace(/<\/?think>/
 export const complete: Complete = async (options) => {
   const settings = providerSettings();
   if (settings.provider !== "ollama") throw new Error("No local model is configured.");
+  if (Date.now() < restUntil) throw new Error("The local model did not answer lately.");
   const started = performance.now();
+  const begun = Date.now();
   // One controller for the time limit and for a reader who leaves. A fetch can lose its own link to
   // a signal once the reply has begun, so every read is raced against it as well.
   const limit = new AbortController();
@@ -46,7 +59,10 @@ export const complete: Complete = async (options) => {
     limit.signal.addEventListener("abort", () => fail(limit.signal.reason), { once: true }),
   );
   stopped.catch(() => undefined);
-  const timer = setTimeout(stop, settings.timeout);
+  const timer = setTimeout(() => {
+    if (!options.timeout && lastFinished < begun) restUntil = Date.now() + restMs;
+    stop();
+  }, options.timeout ?? settings.timeout);
   options.signal?.addEventListener("abort", stop, { once: true });
   if (options.signal?.aborted) stop();
   try {
@@ -107,6 +123,7 @@ export const complete: Complete = async (options) => {
     }
     limit.signal.throwIfAborted();
     read(buffer);
+    lastFinished = Date.now();
     return {
       text: text.trim(),
       confidence,

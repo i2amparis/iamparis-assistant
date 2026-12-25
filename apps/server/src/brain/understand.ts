@@ -109,6 +109,8 @@ export function modelsNamed(text: string): string[] {
   return [...families].filter((f) => {
     const low = f.toLowerCase();
     if (low.length < 3 || !said.has(low)) return false;
+    // "China" is the country, unless a model is named in full ("China-MAPLE").
+    if (placesIn(f).length && !modelIndex().some((m) => m.name.toLowerCase().startsWith(`${low}-`) && text.toLowerCase().includes(m.name.toLowerCase()))) return false;
     return !everyday.has(low) || new RegExp(`\\b${f}\\b`).test(text) || wordsOf(text).length <= 4 || listsModels(text, everyday, families);
   });
 }
@@ -145,6 +147,29 @@ export function onlyScope(text: string): boolean {
   const names = places.reduce((n, p) => n + p.split(/\s+/).length, 0);
   const said = yearsIn(text).length || places.length || modelsNamed(text).length || text.match(scenarioWord) || topWord.test(text) || leastWord.test(text);
   return Boolean(said) && left.length <= names + (places.length ? 1 : 0);
+}
+
+const isoNames = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+/** Every country of the world by its English name, whether or not a study covers it. */
+const countries = letters.flatMap((a) => letters.flatMap((b) => isoNames.of(a + b) ?? [])).filter((n) => n.length > 3 && !/\b(world|region|zone|accents|bidi|union|nations|outlying)\b/i.test(n));
+/**
+ * A place that is named but that no study covers: any country, or a name with a capital after
+ * "of", "in" or "for" that means nothing else here. It must be said to be unknown, not left out.
+ */
+export function unknownPlace(text: string): string | undefined {
+  if (placesIn(text).length) return undefined;
+  const country = countries.find((n) => ` ${wordsOf(text).join(" ")} `.includes(` ${wordsOf(n).join(" ")} `));
+  if (country) return country;
+  for (const [, name] of text.matchAll(/\b(?:of|in|for|from)\s+(\p{Lu}\p{Ll}{2,}(?:[ -]\p{Lu}\p{Ll}+)*)/gu))
+    if (
+      (!/^Paris\b/.test(name) || (name === "Paris" && /\bin Paris\b(?! (goals?|targets?))/.test(text))) &&
+      !/^(January|February|March|April|May|June|July|August|September|October|November|December|English|Studio|Results|Excel|Glasgow)\b/.test(name) &&
+      !candidatePaths(name).length && !modelsNamed(name).length && !namedFacets("project", name).length &&
+      !(["sector", "tag"] as const).some((k) => namedFacets(k, name).length)
+    )
+      return name;
+  return undefined;
 }
 
 /** Read a message by its wording alone: used without a model, and to correct one. */
@@ -215,6 +240,33 @@ export function byRules(text: string, before?: Request): Request {
   return act("explain");
 }
 
+/** The rules' reading when no model answers, with the wordings that are common and mean one thing. */
+export function offline(text: string, before?: Request): Request {
+  const out = byRules(text, before);
+  const data = (topic: string) => Object.assign(out, { act: "data", ask: out.ask ?? (out.years.length === 1 ? "value" : "trend"), topic, models: [] });
+  const about = (act: Act, topic: string) => Object.assign(out, { act, topic, ask: undefined, models: [] });
+  if (/\b(make|made|making) (up|this up|that up|things up)\b.*|\binvent(ed|ing)?\b.*\b(numbers?|data|answers?)\b|\bhallucinat/i.test(text) && /\b(you|this|numbers?|data|answers?)\b/i.test(text)) return about("platform", "is this reliable");
+  if (/\bhow (reliable|certain|accurate|sure)\b/i.test(text)) return about("platform", "is this reliable");
+  if (/\b(buy|sell|invest in)\b.*\b(stocks?|shares|funds?|crypto|etfs?)\b|\b(stocks?|shares|funds?)\b.*\b(buy|sell|invest)\b/i.test(text)) return about("off", "");
+  if (/\bdifference between\b|^\s*(whats|what's|what is|explain|define)\b/i.test(text) && !out.places.length && !out.years.length && !out.models.length && /^(data|studies)$/.test(out.act)) return about("explain", out.topic);
+  if (/\bhow many people\b.*\b(live|be|are)\b/i.test(text)) data("population");
+  else if (/\bhow (hot|warm|much (hotter|warmer))\b|\bhow bad (is it going to|will it|does it) get\b|\btemperatures?\b/i.test(text) && !/\bstud(y|ies)\b/i.test(text)) data("global mean temperature");
+  else if (/\bpollut(es?|ers?|ing)\b/i.test(text) && !candidatePaths(text).length && (out.places.length || /\b(who|which|biggest|most)\b/i.test(text))) {
+    data("CO2 emissions");
+    if (out.places.length > 1) out.ask = "compare";
+  }
+  settle(out, text, before);
+  const unknown = unknownPlace(text);
+  // A longer question that names a town is one for the study about it.
+  if (unknown && text.split(/\s+/).length > 8 && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) >= 13) return about("study", out.topic);
+  if (unknown && (out.act === "data" || (before?.act === "data" && text.split(/\s+/).length <= 5))) {
+    const own: string[] = wordsOf(unknown);
+    const words = candidatePaths(text).length || out.act === "data" && !before ? out.topic.split(/\s+/).filter((w) => !own.includes(w) && !/^(19|20|21)\d\d$/.test(w)).join(" ").replace(/\bco2\b/, "CO2") : before!.topic;
+    Object.assign(out, { act: "data", ask: out.ask ?? "trend", topic: words || "CO2 emissions", places: [unknown] });
+  }
+  return out;
+}
+
 /** Wording that adds to what is shown rather than replacing it. */
 export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |that )?(with|to))\b|\bas well\b|\b(does|do) (it|that|this|they) compare (with|to)\b/i;
 
@@ -267,11 +319,12 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.ask = out.ask === "value" ? "trend" : out.ask;
     out.years = Array.from({ length: Number(typed[0]) - 2000 + 1 }, (_, i) => String(2000 + i));
   }
-  // A scenario nobody spoke of was made up.
+  const policy = /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i;
+  // A scenario nobody spoke of was made up; other words for one have to name one as well.
   out.scenarios = read.scenarios.filter((s) => {
     if (/^\d{4}$/.test(s.trim())) return false;
     const own = wordsOf(s).filter((w) => w.length > 2 && !["scenario", "scenarios", "the", "and", "with"].includes(w));
-    return !own.length || own.some((w) => wordsOf(text).some((t) => t.startsWith(w.slice(0, 5)) || w.startsWith(t) && t.length > 3)) || own.some((w) => earlier.includes(w)) || /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i.test(text);
+    return !own.length || own.some((w) => wordsOf(text).some((t) => t.startsWith(w.slice(0, 5)) || w.startsWith(t) && t.length > 3)) || own.some((w) => earlier.includes(w)) || (policy.test(text) && policy.test(s));
   });
   // A list of studies was shown and now a quantity is named: numbers for the same place.
   if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/^(and |what about |how about |for )*(the )?(transport\w*|buildings?|industry|agriculture|aviation|shipping|power|energy|land use|steel|cement)( sector)?\W*$/i.test(text) && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
@@ -413,12 +466,44 @@ const bare: [RegExp, string][] = [
   [/^(s[ií]|oui|ja|ναι)$/iu, "yes"],
   [/^(muchas )?(gracias|danke|merci|grazie|bedankt|ευχαριστ[ωώ])$/iu, "thanks"],
 ];
+const namesIn = ["el", "es", "de", "fr", "it"].map((l) => new Intl.DisplayNames([l], { type: "region", fallback: "none" }));
+/** Without accents, so that "Ελλάδας" and "ΕΛΛΑΔΑ" start alike. */
+const bald = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const subjects: [RegExp, string][] = [
+  [/ηλιακ|solar|solaire/, "solar electricity generation"],
+  [/αιολικ|eolic|eolien|windkraft|windenergie/, "wind electricity generation"],
+  [/εκπομπ|emision|emission|emissionen|emissioni/, "CO2 emissions"],
+  [/ηλεκτρ|electricidad|electricite|strom|elettric/, "electricity generation"],
+  [/θερμοκρασ|temperatur/, "global temperature"],
+  [/ενεργει|energi/, "final energy"],
+];
+/**
+ * The subject, places and years of a message in another language, in English, when no model can
+ * translate it. Left as it is when no subject is known: a guess would answer another question.
+ */
+export function roughly(text: string): string {
+  const said = bald(text);
+  const subject = subjects.find(([p]) => p.test(said))?.[1];
+  if (!subject) return text;
+  const heard = said.match(/\p{L}+/gu) ?? [];
+  const places = letters
+    .flatMap((a) => letters.map((b) => a + b))
+    .filter((code) => isoNames.of(code) && namesIn.some((names) => {
+      const name = bald(names.of(code) ?? "");
+      return name.length > 4 && !/\s/.test(name) && heard.some((w) => w.length > 4 && w.length - name.length < 3 && w.startsWith(name.slice(0, -1)));
+    }))
+    .map((code) => placesIn(isoNames.of(code)!)[0] ?? isoNames.of(code)!);
+  if (/(^|[^\p{L}])(εε|ευρωπ\p{L}*|ue|eu|europ\p{L}*)(?=$|[^\p{L}])/u.test(said)) places.push("EU");
+  return [subject, places.length ? `in ${[...new Set(places)].join(" and ")}` : "", yearsIn(text).length ? `${/(^|[^\p{L}])(bis|μεχρι|εως|hasta|jusqu|fino)/u.test(said) ? "until" : "in"} ${yearsIn(text).join(" and ")}` : ""].filter(Boolean).join(" ");
+}
+
 /** A message in another language, in English: every rule after it reads one language. */
 export async function translate(text: string, write: Complete | undefined, trace: Decision[]): Promise<string> {
   const short = text.replace(/[?¿!¡.\s]+$/u, "").trim();
   const known = bare.find(([p]) => p.test(short))?.[1];
   if (known) return known;
-  if (!isForeign(text) || !write) return text;
+  if (!isForeign(text)) return text;
+  if (!write) return roughly(text);
   const done = await write({
     system: "You translate messages to English. Keep names of places, models and numbers; give places their English names. Write only the translation, on one line.\n\nMessage: ¿Cuánta electricidad solar tiene Alemania?\nEnglish: How much solar electricity does Germany have?\nMessage: et en Italie ?\nEnglish: and in Italy?",
     user: `Message: ${text.slice(0, 400).replace(/\s*\n+\s*/g, " ")}`,
@@ -427,7 +512,7 @@ export async function translate(text: string, write: Complete | undefined, trace
     maxTokens: 80,
   }).catch(() => undefined);
   const english = done?.text.trim();
-  if (!english) return text;
+  if (!english) return roughly(text);
   trace.push({ subject: "language", question: "What does the message say in English?", options: [{ id: "english", label: english }], choice: "english", probabilities: {}, ms: done!.ms, source: "ollama", model: done!.model, tokens: done!.tokens, outcome: "accepted" });
   return english;
 }
@@ -478,7 +563,7 @@ export async function understand(
     } catch {
       // Not reachable or too slow: the rules below still answer.
     }
-  const request = takeBack({ ...byRules(text, before) }, text, before);
+  const request = takeBack(offline(text, before), text, before);
   step(request, { reason: "Read by wording rules; the local model was not available." });
   return request;
 }

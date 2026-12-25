@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
-import { byRules, guard, isForeign, lineOf, onlyScope, parseLine, understand, yearsIn, type Request } from "./understand.ts";
+import { byRules, guard, isForeign, lineOf, modelsNamed, offline, onlyScope, parseLine, roughly, understand, unknownPlace, yearsIn, type Request } from "./understand.ts";
 import { onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
 const line = (text: string) => parseLine(text)!;
@@ -117,5 +117,44 @@ describe("what a follow-up changes", () => {
   it("tells other languages from English", () => {
     for (const t of ["¿por qué?", "und in Polen?", "quante emissioni ha l'Italia?", "πόσο"]) expect(isForeign(t)).toBe(true);
     for (const t of ["CO2 emissions in Greece", "solar 2050", "En-ROADS", "per person", "and Côte d'Ivoire"]) expect(isForeign(t)).toBe(false);
+  });
+});
+
+describe("without a model", () => {
+  it.each(["Monaco", "Georgia", "Thessaloniki", "Paris"])("says %s is meant, not the world", (place) => {
+    expect(offline(`CO2 emissions in ${place} in 2040`)).toMatchObject({ act: "data", topic: "CO2 emissions", places: [place], years: ["2040"] });
+  });
+  it("finds no unknown place where there is none", () => {
+    for (const text of ["emissions in Germany", "emissions in January", "goals of the Paris Agreement", "results from GCAM", "how do I log in"])
+      expect(unknownPlace(text)).toBeUndefined();
+  });
+  it("reads China as the country", () => {
+    expect(modelsNamed("China's CO2 in 2030?")).toEqual([]);
+    expect(offline("Who pollutes more in 2030, China or the USA?")).toMatchObject({ act: "data", ask: "compare", topic: "CO2 emissions", models: [] });
+  });
+  it.each([
+    ["how hot will it get by 2100", "data", "global mean temperature"],
+    ["Are we on track for 1.5 degrees?", "data", "global mean temperature"],
+    ["How many people will live on Earth in 2050 according to these models?", "data", "population"],
+    ["do you make up numbers?", "platform", "is this reliable"],
+    ["which stocks should I buy for the energy transition", "off", ""],
+  ])("meets “%s”", (text, act, topic) => {
+    expect(offline(text)).toMatchObject({ act, topic });
+  });
+  it("knows subject, place and year in other languages, or leaves the message alone", () => {
+    expect(roughly("Εκπομπές της Ελλάδας το 2030")).toBe("CO2 emissions in Greece in 2030");
+    expect(roughly("Πόσες θα είναι οι εκπομπές CO2 της ΕΕ το 2050;")).toBe("CO2 emissions in EU in 2050");
+    expect(roughly("Wie entwickeln sich die Emissionen in Deutschland bis 2050?")).toBe("CO2 emissions in Germany until 2050");
+    expect(roughly("¿Dónde está la biblioteca?")).toBe("¿Dónde está la biblioteca?");
+  });
+});
+
+describe("names a model makes up", () => {
+  it("drops places and scenarios that are neither known nor in the message", () => {
+    for (const text of ["how much CO2 will the EU emit in 2050?", "do climate pledges cut CO2 in the EU?"]) {
+      const read = guard(line("data | value | CO2 emissions | Atlantis | - | purple | 2050"), text);
+      expect(read.places).not.toContain("Atlantis");
+      expect(read.scenarios).not.toContain("purple");
+    }
   });
 });

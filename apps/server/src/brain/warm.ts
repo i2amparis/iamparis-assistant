@@ -10,7 +10,7 @@ export async function warmUp(api: Results) {
       [understandPrompt, "Message: hello", "Line:"],
       [writePrompt, "Passages:\n[1] Test: Test.\nQuestion: test", "Answer:"],
     ])
-      await complete({ system, user, prefill, maxTokens: 1 }).catch(() => undefined);
+      await complete({ system, user, prefill, maxTokens: 1, timeout: 180_000 }).catch(() => undefined);
   for (const { code } of workspaces)
     await api.distinct("variable", { workspace_code: [code] }).catch(() => undefined);
 }

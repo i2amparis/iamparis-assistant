@@ -51,4 +51,29 @@ describe("the local model", () => {
     await ollama((_, r) => void r.write(line({ response: "Wind" })));
     await expect(complete({ system: "", user: "" })).rejects.toThrow("too slow");
   });
+  it("is left alone for a minute after that, then asked again", async () => {
+    let asked = 0;
+    await ollama((_, r) => (asked++, r.end(line({ response: "Wind", done: true }))));
+    await expect(complete({ system: "", user: "" })).rejects.toThrow("lately");
+    expect(asked).toBe(0);
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 61_000 });
+    expect((await complete({ system: "", user: "" })).text).toBe("Wind");
+    vi.useRealTimers();
+  });
+  it("is only busy when other calls do finish", async () => {
+    vi.stubEnv("OLLAMA_TIMEOUT", "1");
+    await ollama((q, r) => {
+      let body = "";
+      q.on("data", (d) => (body += d)).on("end", () => {
+        if (!body.includes("stuck")) r.end(line({ response: "Wind", done: true }));
+      });
+    });
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + 200_000 });
+    const stuck = complete({ system: "", user: "stuck" });
+    vi.setSystemTime(Date.now() + 10);
+    await complete({ system: "", user: "" });
+    await expect(stuck).rejects.toThrow("too slow");
+    expect((await complete({ system: "", user: "" })).text).toBe("Wind");
+    vi.useRealTimers();
+  });
 });

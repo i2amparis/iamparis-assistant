@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { createServer, type RequestListener } from "node:http";
+import type { AddressInfo } from "node:net";
+import { afterEach, describe, expect, it } from "vitest";
+import { config } from "../config.ts";
 import type { ResultRow } from "../shared/types.ts";
 import { canonicalUnit } from "./curation.ts";
-import { withoutDust, withoutGaps, yearsNotRun } from "./results.ts";
+import { liveResults, withoutDust, withoutGaps, yearsNotRun } from "./results.ts";
 
 const row = (variable: string, years: Record<string, number | null>, modelName = "TIAM"): ResultRow => ({
   workspace_code: "eu-headed",
@@ -46,5 +49,37 @@ describe("withoutDust", () => {
   it("reads what a solver leaves behind as 0 and keeps small results", () => {
     const row = (unit: string, v: number) => ({ workspace_code: "a", modelName: "m", scenario: "s", region: "DEU", variable: "x", unit, years: { 2050: v } });
     expect(withoutDust([row("EJ/yr", 0.000015), row("EJ/yr", 0.0003), row("million", 0.00001)]).map((r) => r.years[2050])).toEqual([0, 0.0003, 0.00001]);
+  });
+});
+
+describe("a results service that fails", () => {
+  const { resultsUrl, modelsUrl, apiTimeout } = config;
+  const stops: (() => void)[] = [];
+  afterEach(() => {
+    stops.splice(0).forEach((stop) => stop());
+    Object.assign(config, { resultsUrl, modelsUrl, apiTimeout });
+  });
+  async function service(answer: RequestListener) {
+    const server = createServer(answer);
+    await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
+    stops.push(() => (server.closeAllConnections(), server.close()));
+    const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    Object.assign(config, { resultsUrl: url, modelsUrl: url, apiTimeout: 200 });
+  }
+  const asks = [() => liveResults().distinct("variable", {}), () => liveResults().rows({}), () => liveResults().models!()];
+  it.each<[string, RequestListener]>([
+    ["never answers", () => undefined],
+    ["stops half way", (_, r) => void r.write('{"data":["Emis')],
+  ])("says it is slow when it %s, within the limit", async (_, answer) => {
+    await service(answer);
+    for (const ask of asks) await expect(ask()).rejects.toThrow(/^The .+ is taking too long to answer/);
+  });
+  it.each<[string, RequestListener]>([
+    ["returns an error", (_, r) => void r.writeHead(500).end("{}")],
+    ["returns a web page", (_, r) => void r.end("<html>Maintenance</html>")],
+    ["hangs up", (q) => void q.socket.destroy()],
+  ])("says it is not working when it %s", async (_, answer) => {
+    await service(answer);
+    for (const ask of asks) await expect(ask()).rejects.toThrow(/^The .+ is not working right now/);
   });
 });

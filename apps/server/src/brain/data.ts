@@ -232,8 +232,9 @@ export async function findData(
       source: "policy",
       outcome: "accepted",
     });
-  let failed = false;
-  const distinct = (d: Dimension, f: Filters) => api.distinct(d, f).catch((): string[] => ((failed = true), []));
+  /** What the results service said when a lookup failed. */
+  let failed = "";
+  const distinct = (d: Dimension, f: Filters) => api.distinct(d, f).catch((error: unknown): string[] => ((failed = error instanceof Error && /^The IAM PARIS/.test(error.message) ? error.message : "The IAM PARIS results service did not answer. Send the question again in a moment."), []));
   const loose = studiesNamed(text);
   // "Global steel production" shares words with a study title; that does not name the study.
   const outright = !loose.codes || namedFacets("project", text).length > 0 || /\b(stud(y|ies)|paper|report|dataset|workspace)\b/i.test(text) || norm(text).includes(norm(loose.name ?? "~"));
@@ -321,7 +322,7 @@ export async function findData(
     best.region = joined.flat();
   }
   // A lookup that failed must never read as "not published".
-  if (!best && failed) throw new Error("The IAM PARIS results service is slow to answer right now. Send the question again in a moment.");
+  if (!best && failed) throw new Error(failed);
   const notices: string[] = [];
   const euNote: string[] = [];
   if (!best) {
@@ -374,7 +375,7 @@ export async function findData(
 
   const base: Filters = { workspace_code: [study], variable: best.variables, region: best.region };
   const [models, scenarios] = await Promise.all([distinct("modelName", base), distinct("scenario", base)]);
-  if ((!models.length || !scenarios.length) && failed) throw new Error("The IAM PARIS results service is slow to answer right now. Send the question again in a moment.");
+  if ((!models.length || !scenarios.length) && failed) throw new Error(failed);
   if (!models.length || !scenarios.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
 
   const askedModels = request.models.map((m) => [m, modelFor(m, models)] as const);

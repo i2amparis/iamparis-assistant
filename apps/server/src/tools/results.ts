@@ -78,34 +78,52 @@ export function withoutDust<T extends ResultRow>(rows: T[]): T[] {
   });
 }
 
-/** Read bounded JSON from the configured results service; redirects are refused. */
-async function post(path: string, body: unknown): Promise<unknown> {
-  const response = await fetch(`${config.resultsUrl.replace(/\/$/, "")}${path}`, {
+/**
+ * Read bounded JSON within the time limit; redirects are refused. `service` names what is read, for
+ * the person: too slow and not working are said apart. A fetch can lose its link to a signal once
+ * the reply has begun, so every read is raced against the limit as well.
+ */
+async function readJson(service: string, url: string, init: RequestInit = {}): Promise<unknown> {
+  const limit = new AbortController();
+  const slow = new Error(`${service} is taking too long to answer. Send the question again in a moment.`);
+  const large = new Error("This query is too large. Choose a narrower study or variable.");
+  const stopped = new Promise<never>((_, fail) =>
+    limit.signal.addEventListener("abort", () => fail(slow), { once: true }),
+  );
+  stopped.catch(() => undefined);
+  const timer = setTimeout(() => limit.abort(slow), config.apiTimeout);
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  try {
+    const response = await Promise.race([
+      fetch(url, { ...init, signal: limit.signal, redirect: "error" }),
+      stopped,
+    ]);
+    if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
+    reader = response.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await Promise.race([reader.read(), stopped]);
+      if (done) break;
+      size += value.byteLength;
+      if (size > config.maxResponseBytes) throw large;
+      chunks.push(value);
+    }
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch (error) {
+    if (error === slow || error === large) throw error;
+    throw new Error(`${service} is not working right now. Send the question again later.`, { cause: error });
+  } finally {
+    clearTimeout(timer);
+    void reader?.cancel().catch(() => undefined);
+  }
+}
+const post = (path: string, body: unknown) =>
+  readJson("The IAM PARIS results service", `${config.resultsUrl.replace(/\/$/, "")}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(config.apiTimeout),
-    redirect: "error",
   });
-  if (!response.ok || !response.body)
-    throw new Error(
-      "The IAMPARIS results service is unavailable. Your selections have been kept; try again.",
-    );
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > config.maxResponseBytes) {
-      await reader.cancel();
-      throw new Error("This query is too large. Choose a narrower study or variable.");
-    }
-    chunks.push(value);
-  }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
-}
 
 /** Build a live API adapter; distinct values are kept for an hour per filter combination, and an old list still
  * serves when the results service does not answer. */
@@ -128,14 +146,9 @@ export function liveResults(): Results {
     async models() {
       if (registry && registry.expires > Date.now()) return registry.models;
       const url = `${config.modelsUrl}?limit=-1&filter[status][_eq]=active&fields=id,modelName,long_name,institute,model_type,description`;
-      const response = await fetch(url, {
-        signal: AbortSignal.timeout(config.apiTimeout),
-        redirect: "error",
-      });
-      if (!response.ok) throw new Error("The model registry is unavailable. Try again shortly.");
       const data = z
         .object({ data: z.array(modelSchema).max(2000) })
-        .parse(await response.json()).data;
+        .parse(await readJson("The model registry", url)).data;
       const models = data.map((m) => ({
         id: String(m.id),
         name: m.modelName,
