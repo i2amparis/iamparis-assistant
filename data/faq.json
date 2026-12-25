@@ -785,6 +785,9 @@
         "why do the models not agree",
         "why does GCAM give a different value than TIAM",
         "why do results vary so much between models",
+        "which model is right",
+        "the numbers from these models are all over the place, which one is right",
+        "if everyone uses the same data why isn't there one answer",
         "which model is right"
       ],
       "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
@@ -2996,6 +2999,82 @@
         {
           "repo": "data/faq.json",
           "quote": "different numbers"
+        }
+      ]
+    },
+    {
+      "id": "open-models",
+      "ask": [
+        "which models are open source",
+        "open source models on the platform",
+        "which models can I run myself",
+        "are any of the models open source",
+        "models with public code"
+      ],
+      "headline": "Several documented models describe themselves as open source, among them OSeMOSYS, Euro-Calliope, OPEN-PROM and OMNIA.",
+      "text": "TIMES-GEO, OnSSET and CLEWs say so too. Each model's page describes its access and licence where its team gave them.",
+      "sources": [
+        {
+          "title": "OSeMOSYS",
+          "path": "/models/52"
+        },
+        {
+          "title": "Euro-Calliope",
+          "path": "/models/25"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is OSeMOSYS?",
+          "text": "What is OSeMOSYS?"
+        },
+        {
+          "label": "Which model should I use?",
+          "text": "Which model should I use?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Calliope is an open-source energy modelling framework"
+        }
+      ]
+    },
+    {
+      "id": "stakeholder-questions",
+      "ask": [
+        "which policy questions did stakeholders bring",
+        "what did stakeholders ask the modellers",
+        "how many policy questions were there",
+        "which policy questions did the models take on",
+        "what questions came from stakeholders"
+      ],
+      "headline": "Modelling teams met stakeholders to scope 69 policy questions.",
+      "text": "At least two models have worked on 55 of them, so those answers can be compared. The data story shows which models took on which question.",
+      "sources": [
+        {
+          "title": "Which policy questions did the models actually take on?",
+          "path": "/datastories/insights/policy-questions"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is IAM COMPACT about?",
+          "text": "What is IAM COMPACT about?"
+        },
+        {
+          "label": "Which studies are there?",
+          "text": "Which studies are there?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "69 policy-relevant questions"
         }
       ]
     }
