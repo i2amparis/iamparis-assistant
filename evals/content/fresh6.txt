@@ -1,0 +1,31 @@
+# 30 more new questions, written before the choice between numbers and text was moved to one place. Run once at the end.
+r.s01 | How much steel does Europe produce in 2050?
+r.s02 | Why would Poland export clinker?
+r.s03 | What would it take for Europe to stop burning gas in homes?
+r.s04 | Is green hydrogen cheaper than blue in the studies?
+r.s05 | How does electricity demand change in India by 2040?
+r.s06 | Who loses if the EU puts limits on steel trade?
+r.s07 | Does less meat in our diet cut emissions?
+r.s08 | How many jobs did recovery packages save?
+r.s09 | What share of electricity is wind in Europe in 2030?
+r.s10 | Can carbon capture save the cement industry?
+r.s11 | What happens to oil use in transport worldwide?
+r.s12 | Why is lithium a problem for the port of Rotterdam?
+r.s13 | Will China's emissions peak before 2030?
+r.s14 | What do the studies say about flood damage?
+r.s15 | How expensive is it to electrify glass furnaces?
+r.s16 | Do richer countries borrow more cheaply for clean energy?
+r.m01 | Which models can look at water?
+r.m02 | What time steps does TIAM use?
+r.m03 | Does MUSE model how investors behave?
+r.m04 | Which model should I use for buildings?
+r.m05 | What is the MAgPIE model?
+r.m06 | Is GEMINI-E3 a general equilibrium model?
+r.m07 | Which model knows most about farming?
+r.t01 | Is there a map of coal plants?
+r.t02 | What does the Climate Action Tracker show?
+r.t03 | I need a calculator for my own footprint
+r.t04 | Which tool compares national climate pledges?
+r.g01 | What is an integrated assessment model?
+r.g02 | Can I upload my own results?
+r.g03 | What does net zero mean?
