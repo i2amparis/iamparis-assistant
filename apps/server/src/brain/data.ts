@@ -108,7 +108,7 @@ export function studiesNamed(text: string): Named {
   };
 }
 
-const ranksPlaces = /\b(which|what|top|biggest|largest|highest|lowest|most|least|main)\b[^?]*\b(countr(y|ies)|nations?|emitters?|polluters?|member states?)\b/i;
+const ranksPlaces = /\b(who|where)\b[^?]*\b(emits?|uses?|produces?|burns?|has|captures?|builds?|consumes?|is)\b[^?]*\b(most|least|highest|lowest|biggest|largest)\b(?![^?]*\b(models?|spend|spent)\b)|\b(which|what|top|biggest|largest|highest|lowest|most|least|main)\b[^?]*\b(countr(y|ies)|nations?|emitters?|polluters?|member states?)\b/i;
 const groups = /^(OECD|ASIA|LAM|MAF|REF|ROW|WEU|EEU|CPA|SAS|PAS|PAO|FSU|MEA|AFR|LAC)$/;
 const isCountry = (r: string) => {
   const name = regionName(r) ?? r;
@@ -131,7 +131,10 @@ export function oneUnit(all: ResultRow[]): { rows: ResultRow[]; notes: string[] 
   };
 }
 /** The countries with the highest (or lowest) median across models in one year. */
-function topPlaces(rows: ResultRow[], scenario: string, year: string, lowest: boolean, n: number): ResultRow[] {
+function topPlaces(rows: ResultRow[], scenario: string, wanted: string, lowest: boolean, n: number): ResultRow[] {
+  // Results come every few years: a year in between is read from the nearest one.
+  const published = [...new Set(rows.flatMap((r) => Object.entries(r.years).filter(([, v]) => v !== null).map(([y]) => y)))];
+  const year = published.includes(wanted) ? wanted : (published.sort((a, b) => Math.abs(Number(a) - Number(wanted)) - Math.abs(Number(b) - Number(wanted)))[0] ?? wanted);
   const at = new Map<string, number[]>();
   for (const r of rows) {
     const value = r.years[year];
@@ -279,6 +282,7 @@ export async function findData(
   const use = /\b(hot water|water heating|space heating|cooling|lighting|cooking|appliances)\b/i.exec(`${request.topic} ${text}`)?.[1].toLowerCase();
   if (use && !notices.length && !best.variables.some((v) => new RegExp(use === "hot water" || use === "water heating" ? "water" : use.split(" ")[0].slice(0, 5), "i").test(v)))
     notices.push(`${upperFirst(use)} is not reported separately${request.places.length ? ` for ${request.places.join(" and ")}` : ""}, so this shows the total it is part of.`);
+  if (failed) notices.push("Part of the results service did not answer, so another study may fit better.");
   const study = best.code;
   const assumed: Dimension[] = [];
   if (!named.codes || named.codes.length > 1) assumed.push("workspace_code");
@@ -288,6 +292,7 @@ export async function findData(
 
   const base: Filters = { workspace_code: [study], variable: best.variables, region: best.region };
   const [models, scenarios] = await Promise.all([distinct("modelName", base), distinct("scenario", base)]);
+  if ((!models.length || !scenarios.length) && failed) throw new Error("The IAM PARIS results service is slow to answer right now. Send the question again in a moment.");
   if (!models.length || !scenarios.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
 
   const askedModels = request.models.map((m) => [m, modelFor(m, models)] as const);

@@ -75,6 +75,8 @@ export type ModelSheet = {
 type StudyRecord = StudyBrief & { demo?: boolean; projects: string[] };
 type ModelRecord = ModelSheet & { projects: string[] };
 type FaqRecord = Omit<Faq, "sources"> & {
+  /** Set when the answer is about a study's subject rather than the platform: `code` of the study. */
+  study?: string;
   ask: string[];
   /** Regular expressions that settle the match, for wordings too short to compare. */
   patterns?: string[];
@@ -115,7 +117,10 @@ const PHRASES: [RegExp, string][] = [
   [/\bpolicy[\s-]makers?\b/g, " policymaker "],
   [/\be-?mail\b/g, " email "],
   [/\bopen[\s-]source\b/g, " opensource "],
-  [/\bfinanc(e|ing) costs?\b|\bcosts? of (finance|financing|borrowing)\b|\binterest rates?\b/g, " cost capital financing "],
+  [
+    /\bfinanc(e|ing) costs?\b|\bcosts? of (finance|financing|borrowing)\b|\binterest rates?\b/g,
+    " cost capital financing ",
+  ],
   [/\b(own|your|my) roofs?\b|\brooftop\b/g, " rooftop prosumer "],
   [/\blate\b/g, " delay "],
   [/\bsource code\b|\bgit ?hub\b/g, " sourcecode "],
@@ -179,6 +184,15 @@ const tokens = (text: string) =>
 const SYNONYMS = [
   "transport transportation car vehicle ev truck road mobility aviation shipping train rail plane flight ship bus",
   "afolu agriculture farming farm food land forest forestry livestock",
+  "forest tree reforestation afforestation deforestation",
+  "loan borrow borrowing lending capital wacc",
+  "renovate renovation retrofit retrofitting insulate insulation",
+  "diet meat vegetarian eat food",
+  "promise promised pledge pledged ndc",
+  "import imported abroad foreign",
+  "factory plant mill",
+  "household home citizen prosumer",
+  "relocate relocation leakage move abroad",
   "building house housing home heating cooling residential insulation",
   "industry industrial factory manufacturing steel cement chemical",
   "electricity power grid",
@@ -200,6 +214,12 @@ const SYNONYMS = [
   "fund funding funded grant finance",
   "behaviour behavioural lifestyle citizen",
   "barrier obstacle hurdle challenge",
+  "policy law legislation regulation",
+  "target goal objective",
+  "expensive cheap cheaper costly cost price",
+  "independent dependent dependence independence reliance rely",
+  "kill destroy cost lose",
+  "netzero zero neutral clean decarbonization",
   "finding result conclusion",
   "upload import submit",
   "delete remove",
@@ -388,6 +408,13 @@ const REFERENCE =
 const WHO = /\b(who|institut\w*|universit\w*|team|develop\w*)\b/i;
 const HOWTO =
   /\b(upload\w*|dashboard|folders?|boards?|batch\w*|drafts?|publish\w*|roles?|editors?|admin\w*|tutorial|docs|documentation|chart\w*|insight pages?|columns?|file|delete|how (do|can|to))\b/i;
+/** How a study was done, and the headings that say it. */
+const METHOD =
+  /\b(how (was|were|is|did|do|does)\b.*\b(done|made|model\w*|stud(y|ied)|carried|produced|calculated|work\w*)|method\w*|approach|assum\w+)\b/i;
+const METHODS =
+  /method|model+ed|modelling|scenario|approach|framework|introduction|harmoni|how this|co-?creation/i;
+const HEADLINE =
+  /\b(main|key|headline|biggest|most important|central)\b.*\b(numbers?|figures?|results?|findings?|messages?|takeaways?|points?|conclusions?)\b/i;
 /** Passages that hold a study's main findings. */
 const main = new Set(
   passages.flatMap((passage, at) => {
@@ -403,7 +430,11 @@ const main = new Set(
  */
 export function searchKnowledge(query: string, options: SearchOptions = {}): Hit[] {
   const limit = options.limit ?? 5;
-  const asked = [...new Set(tokens(query))];
+  const every = [...new Set(tokens(query))];
+  // Inside a study its own title says nothing about which passage answers.
+  const title = new Set(options.study ? tokens(knowledge.studies[options.study]?.title ?? "") : []);
+  const apart = every.filter((word) => !title.has(word));
+  const asked = apart.length ? apart : every;
   const scores = new Map<number, number>();
   const matched = new Map<number, number>();
   let total = 0;
@@ -448,6 +479,16 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   const compare = COMPARE.test(query);
   const reference = REFERENCE.test(query);
   const howto = HOWTO.test(query);
+  const method = Boolean(options.study) && METHOD.test(query);
+  // "How was it done?" and "what is the main number?" share no word with the passages that say it.
+  if (options.study && (method || HEADLINE.test(query)))
+    passages.forEach((passage, at) => {
+      if (passage.study !== options.study) return;
+      const wanted = method ? METHODS.test(passage.heading ?? "") : main.has(at);
+      if (!wanted || passage.path?.endsWith("/library")) return;
+      scores.set(at, (scores.get(at) ?? 0) + 4);
+      matched.set(at, Math.max(matched.get(at) ?? 0, total));
+    });
   const hits: Hit[] = [];
   for (const [at, sum] of scores) {
     const passage = passages[at];
@@ -469,6 +510,7 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
       if (!reference && passage.path?.endsWith("/library")) score *= 0.6;
       if (main.has(at)) score *= findings ? 1.5 : 1.15;
       score *= 1.15;
+      if (method && passage.heading && METHODS.test(passage.heading)) score *= 2.2;
       // Papers and data lists support an answer; the study's own words are the answer.
       if (findings && passage.path?.endsWith("/policy_questions")) score *= 1.25;
     }
@@ -561,6 +603,15 @@ const FAQ_STOP = new Set(
     "really actually exactly any all here hi hello hey thanks ok okay also much many very than then such come may might don doesn isn aren won each other anything something"
   ).split(" "),
 );
+/** Words in which two ways to ask the same thing about a subject often differ. */
+const SUBJECT_STOP = new Set(
+  (
+    "still ever really already possible possibl able enough today now then way best better take takes work " +
+    "happen matter effect impact role future have go come become there one two while actually really often quickly"
+  )
+    .split(" ")
+    .map(stem),
+);
 const faqTokens = (text: string) => [
   ...new Set(
     raw(text)
@@ -568,6 +619,10 @@ const faqTokens = (text: string) => [
       .map((w) => CONCEPTS.get(w) ?? stem(w)),
   ),
 ];
+/** The words of a question about a study's subject. */
+function subjectTokens(text: string) {
+  return [...new Set(tokens(text).filter((w) => !SUBJECT_STOP.has(w)))];
+}
 const fill = (text: string) =>
   text.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
     key === "builtAt"
@@ -578,8 +633,16 @@ const fill = (text: string) =>
         })
       : String(knowledge.totals[key] ?? ""),
   );
-const faqs = (read("faq") as { faqs: FaqRecord[] }).faqs.map((faq) => ({
-  asks: faq.ask.map(faqTokens),
+const curated = read("faq") as {
+  faqs: FaqRecord[];
+  /** Main findings of some studies in sentences that stand alone, in place of the page's own. */
+  findings: Record<string, { text: string }[]>;
+};
+const checked = curated.faqs.map((faq) => ({
+  study: faq.study,
+  asks: faq.ask.map(faq.study ? subjectTokens : faqTokens),
+  /** Every word its wordings and the answer itself use. */
+  vocabulary: new Set(subjectTokens(`${faq.ask.join(" ")} ${faq.headline} ${faq.text}`)),
   wordings: new Set(faq.ask.map((ask) => raw(ask).join(" "))),
   patterns: (faq.patterns ?? []).map((pattern) => new RegExp(pattern, "i")),
   faq: {
@@ -590,6 +653,8 @@ const faqs = (read("faq") as { faqs: FaqRecord[] }).faqs.map((faq) => ({
     followups: faq.followups,
   } satisfies Faq,
 }));
+const faqs = checked.filter(({ study }) => !study);
+const subjects = checked.filter(({ study }) => study);
 const faqFrequency = new Map<string, number>();
 for (const { asks } of faqs)
   for (const word of new Set(asks.flat()))
@@ -615,8 +680,66 @@ const CONFIDENT = 0.7;
 const LEAD = 0.03;
 
 /** Every curated answer, for menus and tests. */
-export const faqList = (): Faq[] => faqs.map(({ faq }) => faq);
-export const faqById = (id: string): Faq | undefined => faqs.find(({ faq }) => faq.id === id)?.faq;
+export const faqList = (): Faq[] => checked.map(({ faq }) => faq);
+export const faqById = (id: string): Faq | undefined =>
+  checked.find(({ faq }) => faq.id === id)?.faq;
+
+const subjectFrequency = new Map<string, number>();
+for (const { asks } of subjects)
+  for (const word of new Set(asks.flat()))
+    subjectFrequency.set(word, (subjectFrequency.get(word) ?? 0) + 1);
+/** A word none of these answers uses names something they do not talk about: another country, fuel or year. */
+const subjectWeight = (word: string) => {
+  const n = subjectFrequency.get(word);
+  if (!n) return /\d/.test(word) || related.has(word) || postings.has(word) ? 4 : 2;
+  return 0.5 + Math.log(1 + subjects.length / n);
+};
+const SUBJECT_CONFIDENT = 0.66;
+/** Asks for figures or a list: the data, the studies and the models answer that. */
+const ASKS_DATA =
+  /^\s*(show|plot|draw|chart|graph|list|compare|download|find)\b|\b(anything|something|have you|do you have|chart|graph|plot|table|stud(y|ies)|models?|scenarios?|tools?|compare|per capita|[tg]wh?|[mg]t|ej|19\d\d|20[0-24-9]\d)\b|\bhow (much|many)\b.*\b20\d\d\b/i;
+
+/**
+ * The checked answer to a question about the subject of a study, asked without naming the study:
+ * "do climate policies cost jobs". It takes nearly the same words, or a word of the same group.
+ */
+function matchSubject(plain: string): { faq: Faq; score: number } | undefined {
+  if (ASKS_DATA.test(plain) || raw(plain).length < 4) return undefined;
+  const said = subjectTokens(plain).map((word) => {
+    if (subjectFrequency.has(word) || postings.has(word)) return word;
+    return nearest(word, [...subjectFrequency.keys()], (w) => subjectFrequency.get(w) ?? 0) ?? word;
+  });
+  if (said.length < 2) return undefined;
+  const shared = (word: string, others: readonly string[]) =>
+    others.includes(word) ? 1 : others.some((other) => related.get(word)?.has(other)) ? 0.7 : 0;
+  const weight = (words: string[], others?: Iterable<string>) => {
+    const among = others && [...others];
+    let sum = 0;
+    for (const word of words) sum += subjectWeight(word) * (among ? shared(word, among) : 1);
+    return sum;
+  };
+  const whole = weight(said);
+  let best: { faq: Faq; score: number } | undefined;
+  let second = 0;
+  for (const { faq, asks, vocabulary } of subjects) {
+    let closest = 0;
+    for (const ask of asks) {
+      // The word that sets this wording apart has to be there, in itself or by a word of its group.
+      const key = ask.reduce((a, b) => (subjectWeight(b) > subjectWeight(a) ? b : a), ask[0]);
+      if ((subjectFrequency.get(key) ?? 0) > 2 || !shared(key, said)) continue;
+      closest = Math.max(closest, (weight(said, ask) + weight(ask, said)) / (whole + weight(ask)));
+    }
+    if (!closest) continue;
+    const covered = weight(said, vocabulary) / whole;
+    const score = (closest + covered) / 2;
+    if (score > (best?.score ?? 0)) {
+      second = best?.score ?? 0;
+      best = { faq, score };
+    } else if (score > second) second = score;
+  }
+  if (!best || best.score < SUBJECT_CONFIDENT || best.score - second < LEAD) return undefined;
+  return { faq: best.faq, score: Math.round(best.score * 1000) / 1000 };
+}
 
 /**
  * The curated answer to a question about the platform, only when the question is clearly that
@@ -627,9 +750,10 @@ export function matchFaq(text: string): { faq: Faq; score: number } | undefined 
   const plain = text.replace(/\s+/g, " ").trim();
   if (!plain || plain.length > 220) return undefined;
   const words = raw(plain).join(" ");
-  for (const { faq, patterns, wordings } of faqs)
-    if (wordings.has(words) || patterns.some((pattern) => pattern.test(plain)))
-      return { faq, score: 1 };
+  const exact =
+    checked.find(({ wordings }) => wordings.has(words)) ??
+    checked.find(({ patterns }) => patterns.some((pattern) => pattern.test(plain)));
+  if (exact) return { faq: exact.faq, score: 1 };
   // A question about one model or project is about that, whatever else it says.
   if (namedModels(plain).size || namedProjects(plain).size) return undefined;
   const said = new Set(
@@ -643,7 +767,7 @@ export function matchFaq(text: string): { faq: Faq; score: number } | undefined 
       return nearest(word, faqWords, (w) => faqFrequency.get(w) ?? 0) ?? word;
     }),
   );
-  if (!said.size) return undefined;
+  if (!said.size) return matchSubject(plain);
   const whole = weigh(said);
   let best: { faq: Faq; score: number } | undefined;
   let second = 0;
@@ -658,7 +782,7 @@ export function matchFaq(text: string): { faq: Faq; score: number } | undefined 
       best = { faq, score };
     } else if (score > second) second = score;
   }
-  if (!best || best.score < CONFIDENT || best.score - second < LEAD) return undefined;
+  if (!best || best.score < CONFIDENT || best.score - second < LEAD) return matchSubject(plain);
   return { faq: best.faq, score: Math.round(best.score * 1000) / 1000 };
 }
 
@@ -668,7 +792,10 @@ export function matchFaq(text: string): { faq: Faq; score: number } | undefined 
 export function studyBrief(code: string): StudyBrief | undefined {
   const study = Object.hasOwn(knowledge.studies, code) ? knowledge.studies[code] : undefined;
   if (!study) return undefined;
-  const { title, path, project, summary, findings, questions } = study;
+  const { title, path, project, summary, questions } = study;
+  const page = study.findings[0]?.path ?? path;
+  const findings =
+    curated.findings[code]?.map(({ text }) => ({ text, path: page })) ?? study.findings;
   const { models, years, status, licence, citation } = study;
   return {
     title,

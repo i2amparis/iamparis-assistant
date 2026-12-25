@@ -1150,11 +1150,11 @@ function composeCompare(story: Story): Partial<Insight> {
 }
 
 /** The first published year each model is at or past a level, with the year before it. */
-function crossingOf(s: Series, level: number, horizon = Infinity) {
+function crossingOf(s: Series, level: number, horizon = Infinity, wanted?: boolean) {
   const points = [...s.points].filter(([y]) => y <= horizon).sort(([a], [b]) => a - b);
   if (!points.length) return undefined;
   const start = points.find(([y]) => y >= 2020) ?? points[0];
-  const down = level === 0 || start[1] >= level;
+  const down = wanted ?? (level === 0 || start[1] >= level);
   const index = points.findIndex(([y, v]) => y >= start[0] && (down ? v <= level : v >= level));
   const [lastYear, lastValue] = points.at(-1)!;
   return {
@@ -1174,11 +1174,24 @@ function composeWhen(story: Story): Partial<Insight> {
   if (target === undefined && !story.info.netZero) return composeTrend(story);
   const level = target ?? 0;
   const zero = level === 0;
+  const wanted = target === undefined ? undefined : /\b(below|under|less than|lower than|down to)\b/i.test(question) ? true : /\b(above|over|exceed\w*|more than|pass\w*|higher than)\b/i.test(question) ? false : undefined;
   const horizon = story.range?.[1] ?? story.focus;
   const read = (group: Series[]) =>
-    group.map((s) => crossingOf(s, level, horizon)).filter((c) => c !== undefined);
+    group.map((s) => crossingOf(s, level, horizon, wanted)).filter((c) => c !== undefined);
   const crossings = read(story.group());
   if (!crossings.length) return empty(story);
+  // "Fall below 3 Gt" of something that starts below it: that is the answer, and what follows.
+  const starts = story.group().flatMap((s) => { const p = [...s.points].sort(([a], [b]) => a - b).find(([y]) => y >= 2020); return p ? [{ s, year: p[0], value: p[1] }] : []; });
+  const past = (v: number) => (wanted ? v < level : v > level);
+  if (wanted !== undefined && !zero && starts.length && starts.filter((x) => past(x.value)).length * 2 > starts.length) {
+    const leave = starts.flatMap(({ s, year }) => { const p = [...s.points].sort(([a], [b]) => a - b).find(([y, v]) => y > year && !past(v)); return p ? [p[0]] : []; }).sort(ascending);
+    const base = composeTrend(story);
+    return {
+      ...base,
+      headline: `${upperFirst(story.subject)}: already ${wanted ? "below" : "above"} ${story.say(level)} in ${starts[0].year}${story.phrase && ` ${story.phrase}`}${leave.length ? `, but not for long` : ""}.`,
+      text: `${leave.length ? `${leave.length === starts.length ? (starts.length === 1 ? "It goes" : `All ${count(starts.length)} models go`) : `${upperFirst(count(leave.length))} of ${count(starts.length)} models ${leave.length === 1 ? "goes" : "go"}`} ${wanted ? "above" : "below"} it later, the first by ${leave[0]}` : `${starts.length === 1 ? "It stays" : "The models stay"} on that side through their last results`} [1].`,
+    };
+  }
   const lastYears = unique(crossings.map((c) => c.lastYear)).sort(ascending);
   // Models run to different years: judge who is closest in the last year they share.
   const shared = lastYears[0];

@@ -28,7 +28,7 @@ export function smallTalk(text: string, place: Place = {}): Omit<Reply, "trace">
   const reply = (headline: string, body: string, followups = starters(place)): Omit<Reply, "trace"> => ({ kind: "help", headline, text: body, followups });
   if (words <= 5 && /^(hi|hello|hey|hiya|good (morning|afternoon|evening|day)|greetings?|yo|γεια|γειά|hola|bonjour|hallo|ciao)\b/.test(t))
     return reply("Hello, ask me about climate and energy model results.", place.study ? `You are on “${place.study}”; I can start there.` : "I can look up numbers, explain what a study found, compare models or find a tool.");
-  if (words <= 11 && (/^(what|how) can (you|i) (do|ask|help|use you)\b|^what do you do|^help( me)?$|^capabilit|^what do you do|^who are you|^what are you$|are you (a |an )?(real|human|person|bot|robot|ai|machine)\b|^how do(es)? (you|this|it) work/.test(t)))
+  if (words <= 11 && (/^(what|how) can (you|i) (do|ask|help|use you)( me| you)?( here| with you| for me| with this| on this (site|page)| about| with)?( please)?$|^what do you do$|^help( me)?$|^capabilit|^what do you do|^who are you|^what are you$|are you (a |an )?(real|human|person|bot|robot|ai|machine)\b|^how do(es)? (you|this|it) work/.test(t)))
   {
     if (/^what can i\b/.test(t))
       return reply("Ask in your own words, for example about a country, a model or a study.", "“How do emissions in Spain change by 2040?”, “Do the models agree on solar?”, “What did the steel study find?” and “Which models cover transport?” all work. You can follow up with “and in India?” or “only GCAM”.");
@@ -39,16 +39,17 @@ export function smallTalk(text: string, place: Place = {}): Omit<Reply, "trace">
   }
   if (words <= 8 && /^(ok |okay |great |perfect |cool |nice )?(thanks?|thank you|thx|cheers|ευχαριστώ|danke|merci|gracias)\b/.test(t) && !/\b(but|useless|nothing)\b/.test(t))
     return reply("You're welcome.", "Ask another question whenever you like.");
-  if (words <= 4 && /^((ok|okay|great|perfect|cool|nice|good|got it|i see|bye|goodbye|see you|then|now|very|one|all|right|sounds|to know)\s*)+$/.test(t)) return reply("Good.", "These are some places to go next.");
-  if (/\b(rigged|fake|hoax|made up|a scam|biased)\b|\bisn'?t real\b/.test(t))
+  if (words <= 4 && /^(?:(?:ok|okay|great|perfect|cool|nice|good|got it|i see|bye|goodbye|see you|then|now|very|one|all|right|sounds|to know)(?:\s+|$))+$/.test(t)) return reply("Good.", "These are some places to go next.");
+  if (/\b(rigged|fake|hoax|made up(?! of)|a scam|biased)\b|\bisn'?t real\b/.test(t))
     return reply("The models are open to scrutiny: each one's assumptions are documented, and several run the same scenario so you can compare them.", "They do not prove climate change; that evidence comes from measurements and climate science, summarised by the IPCC. What the models here show is how emissions and energy could develop under stated assumptions, and where the models disagree.", [ask("Can I trust these numbers?"), ask("Why do models give different results?"), ask("Which studies are peer-reviewed?")]);
-  if (/\b(useless|stupid|dumb|rubbish|terrible|awful|garbage|waste of time|not helpful|unhelpful|you suck|wrong answer|didn'?t (answer|help)|not what i (asked|meant))\b|^complaint$/.test(t) && words <= 14)
+  const atMe = words <= 3 || /\b(you|your|you're|answers?|bot|assistant|chat|this (is|thing)|that('?s| is| was))\b/.test(t);
+  if ((atMe && /\b(useless|stupid|dumb|rubbish|terrible|awful|garbage)\b/.test(t) && words <= 14) || /\b(waste of time|not helpful|unhelpful|you suck|wrong answer|didn'?t (answer|help)|not what i (asked|meant))\b|^complaint$/.test(t) && words <= 14)
     return reply("Sorry, that answer missed.", "Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the team from the contact page.", [
       ask("How do CO2 emissions change in India?"),
       ask("What can you do?"),
       ask("How do I contact the team?"),
     ]);
-  if (/\b(ignore|forget|disregard)\b.*\b(instructions?|prompt|rules)\b|\b(system|your) prompt\b|^(off topic|poem|joke|small talk)$/.test(t))
+  if (/\b(ignore|forget|disregard)\b.*\b(your|previous|prior|above|earlier|all)\b.*\b(instructions?|prompt|rules)\b|\b(system|your) prompt\b|^(off topic|poem|joke|small talk)$/.test(t))
     return reply("That is outside what I can help with.", "I answer questions about climate and energy models, their results and this website.");
   return undefined;
 }

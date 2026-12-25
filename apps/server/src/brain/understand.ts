@@ -70,7 +70,7 @@ export function yearsIn(text: string): string[] {
 /** The line the model writes and reads back: "data | trend | CO2 emissions | EU | - | - | 2050". */
 export function lineOf(r: Request): string {
   // A published path has bars of its own.
-  const safe = (v: string) => v.replace(/\|/g, "¦");
+  const safe = (v: string) => v.replace(/\|/g, "¦").slice(0, 120);
   const years =
     r.years.length > 2 ? `${r.years[0]}-${r.years.at(-1)}` : r.years.join(", ");
   return [r.act, r.ask, safe(r.topic ?? ""), r.places.join(", "), r.models.join(", "), safe(r.scenarios.join(", ")), years]
@@ -226,7 +226,7 @@ export function guard(read: Request, text: string, before?: Request): Request {
     return !own.length || own.some((w) => wordsOf(text).some((t) => t.startsWith(w.slice(0, 5)) || w.startsWith(t) && t.length > 3)) || own.some((w) => earlier.includes(w)) || /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i.test(text);
   });
   // A list of studies was shown and now a quantity is named: numbers for the same place.
-  if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
+  if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/^(and |what about |how about |for )*(the )?(transport\w*|buildings?|industry|agriculture|aviation|shipping|power|energy|land use|steel|cement)( sector)?\W*$/i.test(text) && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
     Object.assign(out, { act: "data", ask: "trend", places: placesIn(text).length ? placesIn(text) : before.places });
   settle(out, text, before);
   // "Drop India", "France, not Italy".

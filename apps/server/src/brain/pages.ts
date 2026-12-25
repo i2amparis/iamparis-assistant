@@ -6,7 +6,7 @@ const pages: [RegExp, SitePage][] = [
   [/\b(app(lication)? library|applications|tool library)\b/, { path: "/application_library", title: "Application library", purpose: "A catalogue of climate and energy tools: maps, dashboards, datasets, models and games.", next: ["Tools with interactive maps", "Is there a game about climate policy?"] }],
   [/\b(data ?stories|stories)\b/, { path: "/datastories", title: "Data stories", purpose: "Short illustrated pages that explain one finding with charts.", next: ["Where did the recovery money go?", "What stands in the way of mitigation in Kenya?"] }],
   [/\b(studio|chart (builder|editor)|configurable analysis|analysis page|visuali[sz]er)\b/, { path: "/analysis", title: "Studio", purpose: "Choose a study, variable, region, models and scenarios, and make your own chart from them.", next: ["How do I save a chart?", "How do I download the data?"] }],
-  [/\b(workspace|dashboard|scientific module|my charts|my uploads)\b/, { path: "/scientific_module", title: "My workspace", purpose: "Signed-in users find their uploads, studies and saved charts here.", next: ["How do I upload results?", "How do I get an account?"] }],
+  [/\b(workspace|my dashboard|scientific module|my charts|my uploads)\b/, { path: "/scientific_module", title: "My workspace", purpose: "Signed-in users find their uploads, studies and saved charts here.", next: ["How do I upload results?", "How do I get an account?"] }],
   [/\b(sign ?in|log ?in|login)\b/, { path: "/login", title: "Sign in", purpose: "Reading, charting and downloading need no account. An account lets a team save charts and publish studies.", next: ["How do I get an account?", "Do I need an account?"] }],
   [/\b(register|sign ?up|create an account)\b/, { path: "/register", title: "Register", purpose: "An account lets a team save charts, upload results and publish studies.", next: ["Do I need an account?", "How do I upload results?"] }],
   [/\b(docs?|documentation|manual|guides?|tutorial)\b/, { path: "/docs", title: "Documentation", purpose: "It explains uploading results, creating studies, charts and folders, with a tutorial.", next: ["What format do results need?", "How do I upload results?"] }],
@@ -26,7 +26,7 @@ export function pageAsked(text: string): SitePage | undefined {
   const hit = pages.find(([p]) => p.test(t));
   if (!hit) return undefined;
   // "Show me studies about hydrogen" is a search, not the way to a page.
-  const rest = t.replace(wantsPage, " ").replace(hit[0], " ").replace(/\b(the|a|an|all|your|list|of|page|pages|section|site|website|iam|paris|here|to|me|find|see|is|are|for|on)\b/g, " ").trim();
+  const rest = t.replace(wantsPage, " ").replace(hit[0], " ").replace(/\b(the|a|an|all|your|list|catalogue|catalog|overview|collection|of|page|pages|section|site|website|iam|paris|here|to|me|find|see|is|are|for|on)\b/g, " ").trim();
   return rest ? undefined : hit[1];
 }
 export const pageAt = (path: string) => pages.find(([, p]) => p.path === path)?.[1] ?? (/^\/visualiser/.test(path) ? pages.find(([, p]) => p.path === "/analysis")![1] : /^\/docs/.test(path) ? pages.find(([, p]) => p.path === "/docs")![1] : undefined);
