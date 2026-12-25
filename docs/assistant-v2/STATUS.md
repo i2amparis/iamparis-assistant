@@ -1,12 +1,29 @@
 # Where assistant v2 stands (25 December 2026, 18:25)
 
-Stopped at the owner's request in the middle of the last round. Nothing is pushed, merged or deployed.
+Stopped at the owner's request in the middle of the last round. The branches were pushed on
+26 December; nothing is merged or deployed. A push or merge to `main` deploys to the server by itself: do not use `main` before the owner agrees.
 
 | Where | What |
 | --- | --- |
 | `assistant-v2` at bc31806 (this branch) | The last finished state: typecheck clean, 583 tests pass |
 | `assistant-v2-wip` | Unfinished: numbers or text chosen in one place (`brain/side.ts`), labels for the reading prompt. One test fails |
 | `i2amparis-frontend`, branch `assistant/v2` at bb1c33b | The new panel, finished; must ship together with this branch |
+
+## Continue on another computer
+
+```
+git clone https://github.com/i2amparis/iamparis-assistant.git
+cd iamparis-assistant && git switch assistant-v2
+npx -y pnpm@11.25.0 install
+ollama pull qwen3:4b
+npx -y pnpm@11.25.0 typecheck
+npx -y pnpm@11.25.0 exec vitest run
+```
+
+Copy `.env.example` to `.env` and fill it in; `.env` files are not in Git. Ask the assistant something without the website:
+`PORT=8797 evals/with.sh node evals/talk.mjs --api http://127.0.0.1:8797/api "CO2 emissions in the EU" "why?"`
+
+The panel: clone `i2amparis/i2amparis-frontend`, `git switch assistant/v2`, with its own `.env` from the old computer.
 
 ## Scores
 
