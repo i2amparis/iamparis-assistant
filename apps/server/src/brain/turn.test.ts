@@ -329,6 +329,11 @@ describe("follow-ups keep what is under discussion", () => {
     expect((await talk("What is the Global Solar Atlas?", "And wind?")).reply.headline).toMatch(/Global Wind Atlas/);
     expect((await talk("Which tool tracks deforestation?")).reply.headline).toMatch(/Global Forest Watch/);
   });
+  it("stays with the study just described, and links its data", async () => {
+    const { reply } = await talk("What did the study “Buildings Transformation” find?", "Then where can I see its data?");
+    expect(reply.headline).toMatch(/“Buildings Transformation” are on its Data page/);
+    expect(reply.actions?.[0]).toMatchObject({ path: expect.stringMatching(/\/graphs$/) });
+  });
   it("lists models by a subject only when there is one", async () => {
     for (const q of ["What models have you got", "What models have in common", "Which models are simple", "Is there a guide for models"])
       expect((await talk(q)).reply.headline, q).not.toMatch(/comes closest to/);
@@ -384,5 +389,16 @@ describe("follow-ups keep what is under discussion", () => {
   it("points people who want to run a model to the simulators", async () => {
     const { reply } = await talk("What are integrated assessment models?", "can a pupil run one?");
     expect(reply.headline).toMatch(/En-ROADS/);
+  });
+  it("keeps a share as the measure until another one is asked", async () => {
+    const { c, reply } = await talk("what share of electricity is solar in the EU", "and in 2030?");
+    expect(reply.headline).toMatch(/%/);
+    expect(c.last?.measure).toMatch(/share of electricity is solar$/);
+    expect((await say(c, "CO2 emissions in the EU")).headline).not.toMatch(/share/);
+    expect(c.last?.measure).toBeUndefined();
+  });
+  it("reads a place in the order on the screen", async () => {
+    const { reply } = await talk("compare CO2 emissions in Germany and the World in 2030", "who is second?");
+    expect(reply.headline).toMatch(/is second of the 2 shown .* in 2030/);
   });
 });

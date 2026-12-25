@@ -212,3 +212,13 @@ export function subjectWords(words: string[], subjects: string[]): string[] {
     /^(model\w*|other|with|from|full|high|different|results?|measures?|same|family|modified|used)$/;
   return words.filter((w) => !generic.test(w) && known.has(w.slice(0, 6)));
 }
+
+/** A group from the library's list of audiences, as a word for people: "Academic" is academics. */
+export const audienceName = (audience: string) =>
+  ({
+    Academic: "academics",
+    Corporate: "companies",
+    "Advocacy Organizations/NGOs": "NGOs",
+    "General Public": "the general public",
+    "Media/journalists": "journalists",
+  })[audience] ?? audience.toLowerCase();

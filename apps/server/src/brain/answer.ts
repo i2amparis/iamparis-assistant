@@ -29,7 +29,7 @@ import { smallTalk, starters } from "./talk.ts";
 import { adds, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
 import { candidatePaths } from "./variables.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
-import { libraryWords, modelStep, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, yesHolds } from "./subject.ts";
+import { audienceName, libraryWords, modelStep, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, yesHolds } from "./subject.ts";
 
 export type TurnTools = {
   api: Results;
@@ -713,7 +713,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     // A type or developer that is a whole sentence does not fit in one of ours.
     const long = (s?: string) => !s || s.length > 100 || /\b(currently|including|same family)\b/i.test(s);
     if (long(sheet.type) !== !sheet.type || long(sheet.institute) !== !sheet.institute) sheet = { ...sheet, type: long(sheet.type) ? sheet.type && /^model family/i.test(sheet.type) ? "family of models" : undefined : sheet.type, institute: long(sheet.institute) ? undefined : sheet.institute };
-    if (sheet.type && /^[^a-z]{12,}$/.test(sheet.type)) sheet = { ...sheet, type: sheet.type.toLowerCase() };
+    if (sheet.type) sheet = { ...sheet, type: /^[^a-z]{12,}$/.test(sheet.type) ? sheet.type.toLowerCase() : sheet.type.replace(/\b[A-Z][a-z]+/g, (w) => w.toLowerCase()) };
     const kind = sheet.type ? `${/^[aeiou]/i.test(sheet.type) ? "an" : "a"} ${sheet.type.toLowerCase().includes("model") ? sheet.type : `${sheet.type} model`}` : "a model";
     const facts = sheet.facts.filter((f) => f.value.length < 90).slice(0, 6);
     return {
@@ -864,6 +864,24 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     }
     const wanted = toolWanted(text);
     if (wanted && searchApps(wanted).hits.length) return findTools(asked("tool", wanted));
+    // "According to the X study": its own text answers, when it gives a figure for a figure.
+    if (own?.length === 1 && /\baccording to\b/i.test(text)) {
+      const state = { last: conversation.last, draft: conversation.draft };
+      const reply = await explain(asked("study", ""), { study: own[0] });
+      if (!/^(I could not|No page answers)/.test(reply.headline ?? "") && (!/\bhow (much|many|warm|high|far)\b/i.test(text) || /\d/.test(reply.headline ?? ""))) {
+        remember(asked("study", ""), { study: own[0] });
+        return reply;
+      }
+      Object.assign(conversation, state);
+    }
+    // "Does it just move production elsewhere?" after a study is about that study.
+    const inHand = before?.act === "study" && !own?.length && !placesIn(text).length && !modelsNamed(text).length ? studyByCode(last?.study) : undefined;
+    if (inHand && /^(then |and |so )*where (can|do|could) i (see|find|get|open) (its|their|the study's) (data|numbers|figures|results|charts?)\W*$/i.test(text)) {
+      remember(asked("study", ""), { study: inHand.code });
+      const path = inHand.path.replace(/\/policy_questions$/, "/graphs");
+      return { kind: "answer", headline: `The numbers of “${inHand.title}” are on its Data page.`, text: "I can also chart them here: name what you want to see, such as emissions in the EU [1].", sources: [studySource(inHand)], blocks: [{ type: "cards", items: [studyToCard(inHand)] }], actions: [{ type: "navigate", label: "Open its data", path }], followups: nextFor(asked("study", ""), { study: inHand.code }) };
+    }
+    if (inHand && /^(and |so |but )?(does|do|did|is|are|will|would) (it|they)\b/i.test(text) && !candidatePaths(text).length && !matchFaq(text)) return aboutStudy(asked("study", ""), inHand.code);
     const shown = toolShown();
     if (shown && !own?.length) {
       const instead = here.tool ? undefined : toolInstead(text);
@@ -889,13 +907,13 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (step === "countries") {
       const listed = tool.geographies.filter((g) => !/^(various|all|global|world\w*)$/i.test(g));
       const wide = [...tool.geographies, ...tool.scales].some((g) => /^(all|global|world\w*)$/i.test(g));
-      return { ...base, headline: listed.length ? `${tool.title} is listed for ${joined(listed.slice(0, 12))}${listed.length > 12 ? " and more" : ""}.` : wide ? `${tool.title} is listed as global; the library does not name its countries.` : `The library does not say which countries ${tool.title} covers.`, text: `${excerpt(tool.description, 40)} Its own site has the full list [1].` };
+      return { ...base, headline: listed.length ? `${tool.title} is listed for ${joined(listed.slice(0, 12))}${listed.length > 12 ? " and more" : ""}.` : wide ? `${tool.title} is listed as global; the library does not name its countries.` : `The library does not say which countries ${tool.title} covers.`, text: `${excerpt(tool.description, 40)} Its own site is the place to check [1].` };
     }
     if (step === "audience" && tool.audiences.length) {
       const asks = (/\bfor (?:an? |the )?(.+?)\W*$/i.exec(text)?.[1] ?? "").toLowerCase();
       const [money, firms] = [/\b(bank\w*|invest\w*|financ\w*)\b/, /\b(compan\w+|business\w*|firms?|corporat\w+|industr\w+)\b/];
       const fits = tool.audiences.filter((a) => a.toLowerCase().includes(asks.slice(0, 6)) || (money.test(asks) && /investor|financ/i.test(a)) || (firms.test(asks) && /corporate|industr/i.test(a)));
-      return { ...base, headline: `${asks && fits.length ? `Yes, ` : ""}${tool.title} is listed for ${joined((fits.length ? [...fits, ...tool.audiences.filter((a) => !fits.includes(a))] : tool.audiences).slice(0, 4).map(lowerFirst))}.`, text: `${excerpt(tool.description, 45)} [1]` };
+      return { ...base, headline: `${asks && fits.length ? `Yes, ` : ""}${tool.title} is listed for ${joined((fits.length ? [...fits, ...tool.audiences.filter((a) => !fits.includes(a))] : tool.audiences).slice(0, 4).map(audienceName))}.`, text: `${excerpt(tool.description, 45)} [1]` };
     }
     return aboutTool(tool);
   }
@@ -923,8 +941,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const [yes, no] = [hit(sheet.covers), hit(sheet.lacks)];
     if (/^(and |so )*(does|do|can|is)\b/i.test(text) && (yes.length || no.length)) {
       keep();
-      return { ...base, headline: yes.length ? `Yes, ${sheet.name} covers ${joined(yes.slice(0, 4).map(lowerFirst))}.` : `No, ${sheet.name} is not documented as covering ${joined(no.slice(0, 4).map(lowerFirst))}.`, text: `${yes.length && no.length ? `Not covered: ${joined(no.slice(0, 4).map(lowerFirst))}. ` : ""}${documented}` };
+      return { ...base, headline: yes.length ? `Yes, ${sheet.name} covers ${joined(yes.slice(0, 4).map(lowerFirst))}.` : `No, ${sheet.name} is not documented as covering ${joined(no.slice(0, 4).map(lowerFirst))}.`, text: `${yes.length && no.length ? `Left out within that: ${joined(details(no).slice(0, 3).map(lowerFirst))}. ` : ""}${documented}` };
     }
+    if (/\b(python|code|coding|program\w*)\b/i.test(text) && /\bpython package\b/i.test(tool.description)) return { ...base, headline: `Yes: ${tool.title} is a Python package, so you use it from Python code.`, text: `${excerpt(tool.description, 45)} [1]` };
     // Numbers of this model for the subject say more than "its page does not say".
     const state = { last: conversation.last, draft: conversation.draft };
     const reply = await explain(asked("model", words.join(" ")), { model: id });
@@ -946,6 +965,13 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const selection = types.length ? { type: types } : {};
     // "What about forests?" after a search for tools starts a new one.
     const instead = before?.act === "tool" ? /^(?:and |ok |what about |how about |something (?:about|on) )+(.+?)\W*$/i.exec(text)?.[1] : undefined;
+    if (step === "users") {
+      keep();
+      const projects = sheet.facts.find((f) => f.label === "Projects")?.value;
+      return { ...base, headline: `The model page of ${sheet.name} does not say who uses it.`, text: `${sheet.institute ? `It was developed by ${sheet.institute}` : "Its page names no developer"}${projects ? ` and is listed for the ${projects.includes(",") ? "projects" : "project"} ${projects}` : ""} [1].` };
+    }
+    // "Transportation (Non-motorized)" beside a covered "Transportation" is a detail of it.
+    const details = (list: string[]) => list.flatMap((c) => /\((.+)\)$/.exec(c)?.[1] ?? c);
     if (instead) request = { ...request, topic: instead };
     const query = instead ?? `${text} ${request.topic}${request.places.length ? ` ${request.places.join(" ")}` : ""}${continues ? ` ${before!.topic}` : ""}`;
     let hits = named.length ? named : searchApps(libraryWords(query), selection).hits.map((h) => h.app);
