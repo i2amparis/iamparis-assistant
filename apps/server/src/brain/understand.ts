@@ -123,6 +123,7 @@ export function placesIn(text: string): string[] {
   const places = knownRegions.filter((r) => matchOption([r], text)).map((r) => regionLabel(r.id));
   if (/\b(US|USA|U\.S\.|America)\b/.test(text) && !places.some((p) => /united states/i.test(p))) places.push("United States");
   if (/\b(turkey|t[uü]rkiye)\b/i.test(text)) places.push("Turkey");
+  if (/\bkorea\b/i.test(text) && !/\bnorth korea\b/i.test(text) && !places.some((p) => /korea/i.test(p))) places.push(regionLabel("KOR"));
   if (/\b(UK|U\.K\.|Britain|Great Britain)\b/.test(text) && !places.some((p) => /united kingdom/i.test(p))) places.push("United Kingdom");
   if (/\b(eu|europe|european|european union)\b/i.test(text) && !places.some((p) => /^(eu|europe)/i.test(p))) places.push("EU");
   if (/\b(the world|world|worldwide|globally|global(?! (south|north|warming)))\b/i.test(text) && !places.some((p) => /^world$/i.test(p))) places.push("World");
@@ -141,11 +142,11 @@ export function onlyScope(text: string): boolean {
   const rest = text
     .replace(/\b(19|20|21)\d\d\b/g, " ")
     .replace(scenarioWord, " ")
-    .replace(/\b(highest|most|largest|biggest|top|lowest|least|smallest|bottom|only|just|same|show|me|now|and|or|for|in|by|under|with|the|a|what|how|about|to|from|then|ok|okay|please|instead|scenarios?|no|sorry|i|meant?|again|years?|countries|worldwide|globally|which|is|one|not)\b/gi, " ")
+    .replace(/\b(highest|most|largest|biggest|top|lowest|least|smallest|bottom|only|just|same|show|me|now|and|or|for|in|by|under|with|the|a|what|how|about|to|from|then|ok|okay|please|instead|today|currently|right|scenarios?|no|sorry|i|meant?|again|years?|countries|worldwide|globally|which|is|one|not)\b/gi, " ")
     .replace(new RegExp(`\\b(${modelsNamed(text).map((m) => `${m}[\\w-]*`).join("|") || "~"})\\b`, "gi"), " ");
   const left = rest.match(/\p{L}{2,}/gu) ?? [];
   const names = places.reduce((n, p) => n + p.split(/\s+/).length, 0);
-  const said = yearsIn(text).length || places.length || modelsNamed(text).length || text.match(scenarioWord) || topWord.test(text) || leastWord.test(text);
+  const said = yearsIn(text).length || /\b(today|currently)\b/i.test(text) || places.length || modelsNamed(text).length || text.match(scenarioWord) || topWord.test(text) || leastWord.test(text);
   return Boolean(said) && left.length <= names + (places.length ? 1 : 0);
 }
 
@@ -329,6 +330,13 @@ export function guard(read: Request, text: string, before?: Request): Request {
   // A list of studies was shown and now a quantity is named: numbers for the same place.
   if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/^(and |what about |how about |for )*(the )?(transport\w*|buildings?|industry|agriculture|aviation|shipping|power|energy|land use|steel|cement)( sector)?\W*$/i.test(text) && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
     Object.assign(out, { act: "data", ask: "trend", places: placesIn(text).length ? placesIn(text) : before.places });
+  // The same after one study, when a few words name a quantity: its own text is still read first.
+  if (["study", "explain"].includes(before?.act ?? "") && ["studies", "study", "explain"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 4 && !/\b(stud(y|ies)|find|found|why|how|what|is|are|does|do|can)\b/i.test(text))
+    Object.assign(out, { act: "data", ask: "trend", places: placesIn(text).length ? placesIn(text) : before!.places });
+  // "And buildings?" after emissions is about the emissions of buildings.
+  const sector = /^(?:and |ok |what about |how about |now |only |just )*(?:the |from |for |in )?(buildings?|transport\w*|industry|power|households|aviation|shipping|agriculture)(?: sector)?\W*$/i.exec(text)?.[1];
+  if (sector && before?.act === "data" && /\bemissions?\b|\bco2\b/i.test(before.topic) && ["data", "explain", "studies", "study"].includes(out.act))
+    Object.assign(out, { act: "data", ask: "trend", topic: `CO2 emissions from ${/^power/i.test(sector) ? "electricity generation" : /^(buildings?|households)/i.test(sector) ? "buildings" : /^transport/i.test(sector) ? "transport" : sector.toLowerCase()}`, places: before.places, scenarios: before.scenarios });
   settle(out, text, before);
   out.places = out.places.filter((p) => spokenOf(p, `${text} ${earlier}`));
   takeBack(out, text, before);
@@ -441,6 +449,8 @@ function settle(out: Request, text: string, before?: Request): void {
   }
   // The study texts, not a chart, say what happens when recycling, relocation or a delay comes in.
   if (out.act === "data" && !yearsIn(text).length && /\b(shock|recycl\w+|relocat\w+|pipelines?|reus\w+|circular\w*|prosumer\w*|citizens?)\b/i.test(text) && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) >= 18) out.act = "study";
+  // The pandemic has a study of its own.
+  if (["data", "explain"].includes(out.act) && /\b(covid\w*|corona\w*|pandemic|lockdowns?)\b/i.test(text)) out.act = "study";
   if (out.act !== "data") return;
   const added = before?.act === "data" ? /^\s*and (?!in\b|for\b|the\b|what\b|how\b)([a-z ]+)\??$/i.exec(text)?.[1] : undefined;
   if (added && candidatePaths(added).length && candidatePaths(out.topic)[0] === candidatePaths(before!.topic)[0]) out.topic = added.trim();

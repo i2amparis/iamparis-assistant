@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
 import { byRules, guard, isForeign, lineOf, modelsNamed, offline, onlyScope, parseLine, roughly, understand, unknownPlace, yearsIn, type Request } from "./understand.ts";
+import { placesIn } from "./understand.ts";
 import { onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
 const line = (text: string) => parseLine(text)!;
@@ -156,5 +157,20 @@ describe("names a model makes up", () => {
       expect(read.places).not.toContain("Atlantis");
       expect(read.scenarios).not.toContain("purple");
     }
+  });
+});
+
+describe("what a few words add to the talk", () => {
+  const before = line("data | trend | CO2 emissions from transport | France | - | - | -");
+  it("a sector after emissions means its emissions, for the same place", () => {
+    const read = guard(line("data | trend | buildings | - | - | - | -"), "and buildings?", before);
+    expect(read).toMatchObject({ act: "data", topic: "CO2 emissions from buildings", places: ["France"] });
+  });
+  it("Korea is South Korea", () => {
+    expect(placesIn("and for Korea")).toEqual(["South Korea"]);
+    expect(placesIn("North Korea")).toEqual([]);
+  });
+  it("today is a change of year and nothing else", () => {
+    expect(onlyScope("and today?")).toBe(true);
   });
 });

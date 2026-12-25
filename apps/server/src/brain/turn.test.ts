@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ChartContext, Conversation, Filters, Reply, ResultRow } from "../shared/types.ts";
 import type { Results } from "../tools/results.ts";
 import { filterStudies } from "../tools/studies.ts";
-import { answerTurn } from "./answer.ts";
+import { answerTurn, inFull } from "./answer.ts";
 
 /*
  * Whole turns without a model: what the wording rules and the data lookup must get right whoever
@@ -330,5 +330,40 @@ describe("follow-ups keep what is under discussion", () => {
   it("explains a named model in plain words", async () => {
     expect((await talk("can you explain GCAM like I'm five")).reply.headline).toMatch(/GCAM, simply put/);
     expect((await talk("explain TIAM to a child")).reply.headline).toMatch(/simply put/);
+  });
+  it("thanks that say why stay thanks", async () => {
+    expect((await talk("CO2 emissions in the EU", "thanks, that was helpful")).reply.headline).toMatch(/welcome/);
+  });
+  it("looks for tools for a class instead of offering a lesson", async () => {
+    expect((await talk("I need interactive maps for my pupils")).reply.kind).toBe("apps");
+  });
+  it("explains how to upload before it sends anyone to the team", async () => {
+    expect((await talk("How do I upload our model results?")).reply.headline).toMatch(/editor account|Upload results/);
+  });
+  it("reads chat spelling as the words it stands for", async () => {
+    expect(inFull("wat can u do")).toBe("what can you do");
+    expect(inFull("N2O in the U.S. y-axis")).toBe("N2O in the U.S. y-axis");
+    expect((await talk("wat can u do")).reply.headline).toMatch(/I am the IAM PARIS assistant/);
+  });
+  it("says that no study uses a model, and does not offer to look", async () => {
+    const { reply } = await talk("Which studies use CHANCE?");
+    expect(reply.headline).toMatch(/No published study here uses CHANCE/);
+    expect(reply.followups!.map((f) => f.text)).not.toContain("Which studies use CHANCE?");
+  });
+  it("does not offer the numbers that are already on the screen", async () => {
+    const { reply } = await talk("show CO2 emissions in the EU");
+    expect(reply.kind).toBe("result");
+    expect(reply.followups!.map((f) => f.text.toLowerCase())).not.toContain("show co2 emissions in the eu");
+  });
+  it("says what the numbers on the screen count", async () => {
+    expect((await talk("CO2 emissions in the EU", "only co2 or everything?")).reply.headline).toMatch(/^Only CO2/);
+  });
+  it("keeps the subject after a side question about the reasons", async () => {
+    const { c } = await talk("CO2 emissions in the EU", "why?");
+    expect(c.last?.line).toMatch(/\| co2 emissions( (in the )?eu)? \|/i);
+  });
+  it("points people who want to run a model to the simulators", async () => {
+    const { reply } = await talk("What are integrated assessment models?", "can a pupil run one?");
+    expect(reply.headline).toMatch(/En-ROADS/);
   });
 });
