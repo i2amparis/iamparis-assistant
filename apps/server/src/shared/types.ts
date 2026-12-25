@@ -335,7 +335,7 @@ export type Conversation = {
   finder?: Finder;
   pending?: Pending;
   /** The last request as one line (brain/understand.ts) and what it was about, for follow-ups. */
-  last?: { line: string; study?: string; model?: string; places?: string[]; /** The question that ranked countries, while its answer is under discussion. */ ranking?: string };
+  last?: { line: string; study?: string; model?: string; places?: string[]; /** The question that ranked countries, while its answer is under discussion. */ ranking?: string; /** "person", or the share asked for without its place and year: kept until another measure is asked. */ measure?: string };
   /** The model last described, so "who developed it?" can be answered. */
   subject?: { kind: "model"; id: string };
 };
