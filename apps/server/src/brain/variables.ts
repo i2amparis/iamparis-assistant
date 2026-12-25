@@ -100,6 +100,7 @@ export function candidatePaths(topic: string): string[] {
   if (has(/\bpopulation|inhabitants|how many people\b/)) return ["Population"];
   if (has(/\b(direct air capture|dac+s?)\b/)) return ["Carbon Sequestration|Direct Air Capture"];
   if (has(/\b(beccs)\b/)) return ["Carbon Sequestration|CCS|Biomass", "Carbon Sequestration|CCS"];
+  if (source === "Biomass" && has(/\b(ccu?s|captur\w*|sequest\w*)\b/)) return ["Carbon Sequestration|CCS|Biomass", "Carbon Sequestration|CCS"];
   if (has(/\b(ccu?s|carbon capture|carbon storage|captured|sequestration|carbon removal)\b/))
     return ["Carbon Sequestration|CCS", "Carbon Sequestration"];
   if (has(/\b(prices?|tax|cost of carbon|carbon cost)\b/)) {
@@ -122,6 +123,8 @@ export function candidatePaths(topic: string): string[] {
       "Investment",
       "Investment|Energy Supply",
     ];
+  if (sector?.startsWith("Transportation") && has(/\b(activity|(tonne|passenger|vehicle)[- ]?k(m|ilomet\w+)|[ptv]km)\b/)) return widen(sector).map((s) => `Energy Service|${s}`);
+  if (has(/\bhouseholds?\b/) && has(/\b(expenditures?|spend\w*)\b/)) return has(/\benergy\b/) ? ["Expenditure|household|Energy", "Expenditure|household"] : ["Expenditure|household"];
   const land = has(/\bforests?\b/) ? "Forest" : has(/\b(cropland|crops?|farmland|fields)\b/) ? "Cropland" : has(/\bpasture|grazing\b/) ? "Pasture" : has(/\bbuilt[- ]up\b/) ? "Built-up Area" : undefined;
   if (land && !has(/\b(emissions?|emit\w*|co2|carbon|capacity)\b/)) return [`Land Cover|${land}`, "Emissions|CO2|AFOLU"];
   // What a study measures of a product: "steel production".
@@ -193,7 +196,7 @@ const narrower: [RegExp, RegExp, string][] = [
   [/\bshipping|ships?\b/i, /Shipping|Maritime|Navigation/i, "shipping"],
   [/\b(trucks?|lorr(y|ies)|freight)\b/i, /Freight|Truck/i, "freight"],
   [/\b(heating)\b/i, /Heating/i, "heating"],
-  [/\b(households?|homes?|housing|residential)\b/i, /Commercial\|Residential/i, "households"],
+  [/\b(households?|homes?|housing|residential)\b/i, /Commercial\|Residential|household/i, "households"],
   [/\boffshore\b/i, /Offshore/i, "offshore wind"],
   [/\b(steel)\b/i, /Steel/i, "steel"],
   [/\b(cement)\b/i, /Cement|Minerals/i, "cement"],
@@ -211,10 +214,88 @@ export function mixOf(topic: string, available: string[]): string[] | undefined 
     const found = sectorPaths.filter((v) => available.includes(v));
     return found.length >= 3 ? found : undefined;
   }
-  if (!/\b(mix|by (source|fuel|technology)|(biggest|main|largest|top) sources?|sources of|source of (electricity|power|energy)|breakdown|shares? of|centrali[sz]ed|what replaces)\b/i.test(topic)) return undefined;
+  if (!/\b(mix|(which|what) (energy |power |electricity )?(sources?|fuels?|technolog(y|ies))|by (source|fuel|technology)|(biggest|main|largest|top) sources?|sources of|source of (electricity|power|energy)|breakdown|shares? of|centrali[sz]ed|what replaces)\b/i.test(topic)) return undefined;
   const root = /\b(electric\w*|power|generation)\b/i.test(topic) ? "Secondary Energy|Electricity" : "Primary Energy";
   const found = mixSources.map((s) => `${root}|${s}`).filter((v) => available.includes(v));
   return found.length >= 3 ? found : undefined;
+}
+
+const qualifiers: [RegExp, RegExp][] = [
+  [/\bcapacity additions?\b|\b(new|added) capacity\b/i, /\b(additions?|new|added)\b/i],
+  [/\b(freight|passenger|transport)( transport)? activity\b/i, /\bactivity\b/i],
+  [/\bhouseholds? (expenditures?|spending)\b/i, /\b(expenditures?|spending)\b/i],
+];
+/** A word that changes what is measured and that the topic lost: "additions", "activity", "with biomass", "greenhouse gas". */
+export function restore(topic: string, text: string): string {
+  for (const [said, kept] of qualifiers) {
+    const phrase = said.exec(text)?.[0];
+    if (phrase && !kept.test(topic)) return /additions|new|added/i.test(phrase) ? `${topic.replace(/\b(capacity|generation)\b/gi, "").trim()} capacity additions` : phrase;
+  }
+  if (/\b(captur\w+|ccs)\b[^?]*\b(biomass|bioenergy)\b/i.test(text) && !/\b(biomass|bioenergy|beccs)\b/i.test(topic)) return `${topic} with biomass`;
+  if (/\b(ghgs?|greenhouse)\b/i.test(text) && !/\b(co2|carbon dioxide)\b/i.test(text) && /\bco2\b/i.test(topic)) return topic.replace(/\bco2\b/i, "greenhouse gas");
+  return topic;
+}
+
+/** "The largest source" and "what replaces coal" are about the mix; "X overtakes Y" and "X versus Y" about two things. */
+export function pairOf(text: string): string[] | undefined {
+  const t = text.replace(/[?!.]+\s*$/, "").replace(/\s+/g, " ").trim();
+  const found =
+    /\b(?:when|what year|which year|year|does|do|will|did)\b (?:does |do |will |did |is |are )?(.+?) (?:overtakes?|pass(?:es)?|exceeds?|outgrows?|replaces?|beats?|surpass(?:es)?|(?:is |are |be |become |becomes )?(?:higher|larger|bigger|more) than) (.+)$/i.exec(t) ??
+    /^(?:(?:please |can you |now )?compare |show(?: me)? |what about )?(?:the )?(.+?) (?:versus|vs\.?|against|compared (?:with|to)) (.+)$/i.exec(t) ??
+    /\bcompare (?:the )?(.+?) (?:and|with|to) (.+)$/i.exec(t);
+  if (!found) return undefined;
+  const plain = (s: string) => s.replace(/\b(worldwide|globally|over time|in the world)\b.*$/i, "").replace(/ (in|for|by|until|between|under|from) (?=(the )?([A-Z]|\d|world)).*$/, "").replace(/^the /i, "").trim();
+  const [a, b] = [plain(found[1]), plain(found[2])];
+  if (!a || !b) return undefined;
+  const parts = splitTopics(`${a} and ${b}`);
+  if (parts.length !== 2) return undefined;
+  const [first, second] = parts.map((p) => candidatePaths(p)[0]);
+  return first && second && first !== second ? parts : undefined;
+}
+/** Set like against like: "solar" is electricity, so "coal" next to it is electricity from coal. */
+export function alike(variables: string[], available: string[], text: string): string[] {
+  const power = "Secondary Energy|Electricity|";
+  if (/\bprimary\b/i.test(text)) return variables;
+  if (variables.some((v) => v.startsWith(power)) && variables.some((v) => v.startsWith("Primary Energy|"))) {
+    const same = variables.map((v) => v.replace(/^Primary Energy\|/, power));
+    if (same.every((v) => available.includes(v))) return same;
+  }
+  // Electricity next to final energy is the electricity that is used.
+  if (variables.includes("Final Energy") && variables.includes("Secondary Energy|Electricity") && available.includes("Final Energy|Electricity") && !/\bgenerat/i.test(text))
+    return variables.map((v) => (v === "Secondary Energy|Electricity" ? "Final Energy|Electricity" : v));
+  return variables;
+}
+
+export const asksShare = /\b(shares?|percentage|per ?cent|proportion|fraction|how much of|what part of|part of)\b|%/i;
+const renewable = ["Wind", "Solar", "Hydro", "Biomass", "Geothermal"];
+/** "What share of electricity is solar?": the total first, then the parts of it. */
+export function shareOf(text: string, topic: string, available: string[]): string[] | undefined {
+  if (!asksShare.test(text) || /\b(change|increase|decrease|grow\w*|cuts?|reduc\w*|higher|lower|per year|largest|biggest|each|every)\b/i.test(text)) return undefined;
+  const t = `${text} ${topic}`.toLowerCase();
+  const source = first(sources, t.replace(/\b(greenhouse|natural) gas(es)?\b/g, (m) => (m.startsWith("green") ? "" : m)));
+  const sector = first(sectors, t);
+  const whole = /\bemissions?\b/.test(t)
+    ? "Emissions|CO2"
+    : /\bfinal energy\b/.test(t)
+      ? "Final Energy"
+      : /\b(electric\w*|power)\b/.test(t)
+        ? "Secondary Energy|Electricity"
+        : /\benergy\b/.test(t)
+          ? "Primary Energy"
+          : undefined;
+  if (!whole) return undefined;
+  const parts =
+    whole === "Emissions|CO2"
+      ? sector && sector !== "AFOLU" ? [`${whole}|Energy|Demand|${sector}`] : sector ? [`${whole}|AFOLU`] : /\b(electric\w*|power)\b/.test(t) ? [`${whole}|Energy|Supply|Electricity`] : []
+      : whole === "Final Energy"
+        ? sector ? [`${whole}|${sector}`] : /\belectric\w*/.test(t) ? [`${whole}|Electricity`] : /\bhydrogen\b/.test(t) ? [`${whole}|Hydrogen`] : []
+        : source === "Non-Biomass Renewables"
+          ? renewable.map((s) => `${whole}|${s}`)
+          : source === "Fossil"
+            ? ["Coal", "Gas", "Oil"].map((s) => `${whole}|${s}`)
+            : source ? [`${whole}|${source}`] : [];
+  const found = parts.filter((v) => available.includes(v));
+  return available.includes(whole) && found.length && (parts.length === 1 || found.length >= 3) ? [whole, ...found] : undefined;
 }
 
 const filler = new Set(
