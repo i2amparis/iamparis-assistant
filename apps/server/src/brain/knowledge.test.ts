@@ -254,8 +254,29 @@ describe("searchKnowledge", () => {
       searchKnowledge(question, { study, limit: 1 })[0].passage.heading;
     expect(first("How was Where is the world headed? done?", "world-headed")).toBe("Methods");
     expect(first("How was it modelled?", "transience-rotterdam-case")).toBe("What we modelled");
-    expect(first("What is the main number?", "afolu")).toMatch(/^Results/);
-    expect(first("What are the key figures?", "ndcs-impacts")).toMatch(/^Impacts/);
+    expect(first("What is the main number?", "afolu")).toBe("Main findings");
+    expect(first("How was it done?", "energy-systems")).toBe("How it was done");
+    expect(first("What are the key figures?", "ndcs-impacts")).toBe("Main findings");
+  });
+  it.each([
+    ["What would clean up lorries and cars across the world?", "ndcs-impacts:checked-pledges"],
+    ["does eating meat matter for the climate", "study-7:checked-behaviour"],
+    ["who could sell green iron to Europe", "industrial-transf:checked-"],
+    ["what do floods at the coast cost", "decipher:checked-flood-costs"],
+    ["does making cement cost more in future", "silesia-case:checked-"],
+    ["would one of your researchers speak at our event", "page:checked-present-to-us"],
+  ])("finds the fact in plain words: %s", (question, id) => {
+    expect(searchKnowledge(question, { limit: 1 })[0].passage.id).toContain(id);
+  });
+  it("leaves figures to the data: no sentence of ours for a year or a quantity with a place", () => {
+    for (const question of [
+      "CO2 emissions in Greece 2030",
+      "how far apart are the models on EU hydrogen in 2050",
+      "What does IAM PARIS say about global temperature?",
+      "electricity prices in Germany",
+    ])
+      for (const { passage } of searchKnowledge(question, { limit: 8, kinds: ["study"] }))
+        expect(passage.id, question).not.toContain(":checked-");
   });
   it("does not fill the list with one page", () => {
     const paths = searchKnowledge("emissions in the EU", { limit: 5 }).map(
@@ -318,6 +339,12 @@ describe("the curated answers", () => {
       for (const { repo, quote } of faq.evidence)
         if (repo === "data/knowledge.json")
           expect(said.includes(plain(quote)), `${faq.id}: ${quote}`).toBe(true);
+    for (const { study, id, evidence } of data("faq").notes) {
+      expect(studyBrief(study), study).toBeTruthy();
+      expect(evidence.length, id).toBeGreaterThan(0);
+      for (const quote of evidence)
+        expect(said.includes(plain(quote)), `${study} ${id}: ${quote}`).toBe(true);
+    }
     for (const [code, list] of Object.entries<{ text: string; evidence: string[] }[]>(
       data("faq").findings,
     )) {

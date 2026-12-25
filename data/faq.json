@@ -1,5 +1,5 @@
 {
-  "_comment": "Curated answers to questions about the platform itself, matched by apps/server/src/brain/knowledge.ts. `evidence` names where each fact is stated: `file` is a file of the website's source and `repo` a file of this repository, both with a `quote` that scripts/build_knowledge.mjs checks; `url` is a page on the web. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json. An answer with a `study` is about a study's subject, for people who ask without naming the study; it is matched more strictly. `findings` puts the main findings of some studies in sentences that stand alone, each with the words of the study's page it rests on.",
+  "_comment": "Curated answers to questions about the platform itself, matched by apps/server/src/brain/knowledge.ts. `evidence` names where each fact is stated: `file` is a file of the website's source and `repo` a file of this repository, both with a `quote` that scripts/build_knowledge.mjs checks; `url` is a page on the web. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json. An answer with a `study` is about a study's subject, for people who ask without naming the study; it is matched only in very nearly one of its wordings. `findings` puts the main findings of some studies in sentences that stand alone, each with the words of the study's page it rests on. `notes` are further facts of a study in plain sentences, found by the search like any other passage and never given as a ready answer.",
   "faqs": [
     {
       "id": "what-is-iam-paris",
@@ -696,7 +696,8 @@
         "which results are preliminary",
         "has anyone checked these results",
         "did other scientists review this",
-        "who verified these numbers"
+        "who verified these numbers",
+        "did experts review the numbers"
       ],
       "headline": "Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one.",
       "text": "Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.",
@@ -742,8 +743,8 @@
         "how likely is it that this scenario happens",
         "how probable are these scenarios"
       ],
-      "headline": "No, they are projections: what would happen if a scenario's assumptions held, not what will happen.",
-      "text": "No scenario here comes with a probability. The useful reading is the difference between two scenarios, which shows what a policy choice changes.",
+      "headline": "The results are projections, not forecasts: they show what would happen if a scenario's assumptions held.",
+      "text": "No scenario here comes with a probability, so nobody can tell you from this site how likely one is. The useful reading is the difference between two scenarios, which shows what a policy choice changes.",
       "sources": [
         {
           "title": "IPCC AR6 Working Group III, chapter 3",
@@ -2573,7 +2574,8 @@
         "do you save my messages",
         "are my questions used for training",
         "what happens to what I type in this chat",
-        "where does what I write here go"
+        "where does what I write here go",
+        "are my questions to you kept somewhere"
       ],
       "headline": "The assistant keeps the messages of a conversation on its server so that it can continue it.",
       "text": "The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept.",
@@ -3164,7 +3166,10 @@
         "iframe for a chart",
         "can I put this graph on our homepage"
       ],
-      "patterns": ["\\b(embed|iframe)\\b"],
+      "patterns": [
+        "\\b(embed|iframe)\\b",
+        "\\b(charts?|graphs?|figures?)\\b.*\\b(blog|homepage)\\b"
+      ],
       "headline": "The site offers no embed code for charts, but you can put one on your page as a picture.",
       "text": "In the Studio, choose Download figure and pick PNG, JPEG or SVG. To let readers explore the chart, link to a public folder in the Studio. Name the study as your source.",
       "sources": [
@@ -3255,7 +3260,8 @@
         "is my private folder really private",
         "can the administrators see my folders",
         "who can see my folders",
-        "can other people see the charts I save"
+        "can other people see the charts I save",
+        "who else can look at the charts I saved"
       ],
       "headline": "Only you and the site's administrators can see a private folder and the charts in it.",
       "text": "Folders start private. Anyone with the link can open a folder once you make it public. Without signing in, your folders stay in your own browser.",
@@ -3300,7 +3306,12 @@
         "are you biased",
         "who decides what is published here",
         "is this lobbying",
-        "do these results favour a policy"
+        "do these results favour a policy",
+        "is there bias in what you publish"
+      ],
+      "patterns": [
+        "\\bpolitically (neutral|biased)\\b",
+        "\\bbias(ed)?\\b.*\\b(you|site|website|platform|here)\\b"
       ],
       "headline": "The site presents research results and does not campaign for a policy, but judge its independence by who made and paid for each study.",
       "text": "The projects are funded by the European Union, whose Commission does not take responsibility for the content. Each study page names the project and the models behind it, so you can check the assumptions yourself.",
@@ -3345,7 +3356,7 @@
         "can I phone the team",
         "give me a number to call"
       ],
-      "patterns": ["\\b(phone|telephone) number\\b"],
+      "patterns": ["\\b(phone|telephone) (number|line)\\b", "\\bhotline\\b"],
       "headline": "The site gives no phone number, so write to iamparis-contact@holisticsa.gr or use the contact form.",
       "text": "The team replies by email. The postal address is HOLISTIC S.A., 507 Mesogion Avenue, Agia Paraskevi, 15343 Athens, Greece.",
       "sources": [
@@ -3419,7 +3430,8 @@
         "can we invite the researchers to a meeting",
         "do you offer a briefing for policy makers",
         "can the team give us a demo",
-        "could somebody explain this to our minister"
+        "could somebody explain this to our minister",
+        "would one of your researchers speak at our event"
       ],
       "headline": "The site describes no such service, so ask the team through the contact page.",
       "text": "Say which study you are interested in and who the audience is. For questions on one study, its Documents page lists the reports behind it.",
@@ -4631,5 +4643,223 @@
         ]
       }
     ]
-  }
+  },
+  "notes": [
+    {
+      "study": "eu-headed",
+      "id": "eu-2030-target",
+      "ask": ["Is the EU on track for its 55% climate target?"],
+      "text": "With the policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.",
+      "evidence": [
+        "GHG emissions reduction in 2030 will range between −39% and −51%, compared to 1990 levels",
+        "These figures are insufficient to comply with the new EU Green Deal objective of a 55% GHG reduction target"
+      ]
+    },
+    {
+      "study": "index-decomp",
+      "id": "power-levers",
+      "ask": ["What cuts emissions from electricity generation in Europe the most?"],
+      "text": "Renewables contribute a cut of 31% (NEMESIS) to 74% (GCAM) in power sector emissions under current policies. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES, and nothing in the other two models. Nuclear power's share shrinks in every model except GCAM.",
+      "evidence": [
+        "range from -31% relative emission reduction in NEMESIS to -74% in GCAM",
+        "CCS already has a large contribution to decarbonisation in WWH (-58%). In EU TIMES, it contributes -13% to emission reduction",
+        "The share of nuclear in the power mix decreases in all models except for GCAM"
+      ]
+    },
+    {
+      "study": "ndcs-impacts",
+      "id": "pledges-buildings",
+      "text": "National climate pledges cut CO2 emissions from buildings and homes by 12% (GCAM) to 17% (PROMETHEUS) in 2030 compared with current policies. With long-term targets the cut reaches 31% to 39% in 2050.",
+      "evidence": [
+        "a 12% reduction in the GCAM model in 2030 (in the NDC constrained scenarios relative to CP) and a more substantial 17% in PROMETHEUS",
+        "models showing a 31–39% reduction compared to CP levels in 2050"
+      ]
+    },
+    {
+      "study": "ndcs-impacts",
+      "id": "pledges-transport",
+      "text": "Cleaning up transport worldwide, such as cars, trucks and road transport: national pledges with long-term targets cut its CO2 emissions by 8% (GCAM) to 67% (PROMETHEUS) in 2050 compared with current policies. The large cut comes from electric vehicles, advanced biofuels, hydrogen and e-fuels.",
+      "evidence": [
+        "a mere 8% reduction in global transport CO2 emissions in GCAM (compared to CP levels), while the reduction is substantially higher in the PROMETHEUS model (67% below CP levels), largely driven by the restructuring of the transport sector through the uptake of electric vehicles as well as other clean energy options in specific transport segments (e.g., advanced biofuels, hydrogen, e-fuels)"
+      ]
+    },
+    {
+      "study": "industrial-transf",
+      "id": "green-iron-exporters",
+      "ask": ["Which countries would export green iron?"],
+      "text": "The study assumes that today's major iron ore exporters, Australia, Brazil and South Africa, become exporters of green iron. The EU, Japan and South Korea import up to 95 million tonnes a year by 2050.",
+      "evidence": [
+        "Today's major iron ore exporting countries (Australia, Brazil, South Africa) are assumed to become exporters of green iron",
+        "The volume of green iron imports into the EU 27, Japan and South Korea reaches 95 Mt/a by 2050"
+      ]
+    },
+    {
+      "study": "decarb-potentials",
+      "id": "greece-2030-pv",
+      "ask": ["Will Greece reach its 2030 target for solar panels on homes?"],
+      "text": "Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. The target is 1 GW and homes had about 435 MW. A feed-in tariff of €87 per MWh works best in Greece but is not enough by itself, so the study suggests combining schemes.",
+      "evidence": [
+        "installed capacity of approximately 435 MW, while the target of the Greek National Energy Climate Plan by 2030, is 1 GW",
+        "fixed price equal to 87 €/MWh has the greatest impact",
+        "it would not be enough to achieve the national target by 2030"
+      ]
+    },
+    {
+      "study": "decarb-potentials",
+      "id": "method",
+      "heading": "How it was done",
+      "text": "The study groups citizens into clusters with machine learning, based on their energy consumption and carbon emissions, then looks at each cluster's social profile and way of thinking. It turns the clusters into inputs for energy models and designs scenarios for Greece and the Netherlands.",
+      "evidence": [
+        "clusters of energy citizens are identified by utilizing data on energy consumption and carbon emissions for specific Member States",
+        "Citizen clusters are then analyzed based on sociodemographic characteristics and cognition-related attributes",
+        "by translating the clusters' characteristics and energy behaviors into inputs for the modeling ensemble"
+      ]
+    },
+    {
+      "study": "energy-systems",
+      "id": "method",
+      "heading": "How it was done",
+      "text": "The study uses the energy system model OSeMOSYS for Greece. It compares ways to plan the power system, such as national plans, a decentralised system and a centralised one, in three possible futures: a Familiar, a Unified and a Fragmented World.",
+      "evidence": [
+        "we employ the OSeMOSYS-GR model to analyze preference-led energy system planning alternatives under various future-world evolutions",
+        "BAU case and the Decentralized case respectively, under the “Familiar World” narrative",
+        "the Centralized case and the Decentralized case respectively, under the “Unified World” narrative",
+        "under the “Fragmented World” narrative"
+      ]
+    },
+    {
+      "study": "energy-systems",
+      "id": "capacity",
+      "ask": ["How much power capacity does Greece need by 2050?"],
+      "text": "With national plans, total capacity grows by 76.9 GW between 2025 and 2050; with a decentralised system, by 101.6 GW, because more of it is solar.",
+      "evidence": [
+        "the total capacity in the BAU case is expected to increase by 76.9 GW by 2050 compared to 2025, while the Decentralized case projects a higher growth of 101.6 GW"
+      ]
+    },
+    {
+      "study": "power-people",
+      "id": "method",
+      "heading": "How it was done",
+      "text": "The study covers the cities Aalborg and Copenhagen in Denmark, Marseille and Paris in France, and Athens and Thessaloniki in Greece. It uses the model DREEM for what solar panels earn a household and the model ATOM for how many households install them by 2030.",
+      "evidence": [
+        "Aalborg and Copenhagen in Denmark",
+        "Marseille and Paris in France",
+        "Athens and Thessaloniki in Greece",
+        "we employed DREEM",
+        "the ATOM model offers insights into the further diffusion of small-scale PV systems"
+      ]
+    },
+    {
+      "study": "decipher",
+      "id": "flood-costs",
+      "ask": ["What does flooding on coasts cost, and does adaptation help?"],
+      "text": "The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME. Their pages do not state a cost in words; the figures are on the study's Data page.",
+      "evidence": [
+        "specifically coastal and riverine floodings and adaptation actions",
+        "The data of Decipher modelling studies comes from 2 models (E3ME 6.1, DIVA)"
+      ]
+    },
+    {
+      "study": "study-1",
+      "id": "fit55-cheapest",
+      "ask": ["Is the EU's Fit for 55 package the cheapest way to cut emissions?"],
+      "text": "The study compares the Fit for 55 package with the cheapest way to reach the same cuts, in GCAM, TIAM and PROMETHEUS, but its text does not state the answer. Both scenarios are on its Data page.",
+      "evidence": [
+        "cost-optimal model scenarios to achieve the EU emissions mitigation targets are compared here to EU-wide modelling of the Fit-for-55 policy package",
+        "allowing the models to choose the cost-optimal pathway to reduce emissions"
+      ]
+    },
+    {
+      "study": "study-4",
+      "id": "steel-leakage",
+      "ask": ["Will high carbon prices drive steel plants out of Europe?"],
+      "text": "The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page.",
+      "evidence": [
+        "this could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations",
+        "Regions rich in renewable energy may attract these investments",
+        "steel imports to the EU are penalised based on their CO2 footprint",
+        "may not fall below its 2019 levels"
+      ]
+    },
+    {
+      "study": "study-6",
+      "id": "cheap-finance",
+      "ask": ["Would cheaper loans help poorer countries build clean energy?"],
+      "text": "The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive. Its text does not say how much it helps; the figures are on its Data page.",
+      "evidence": [
+        "future WACCs decrease for RES & green H2",
+        "we assume that differences between high-income & low-income countries intensify towards 2050",
+        "the total available subsidy (997.46 billion USD)"
+      ]
+    },
+    {
+      "study": "study-6",
+      "id": "method",
+      "heading": "How it was done",
+      "ask": ["Who took part in the survey, and where do the financing costs come from?"],
+      "text": "The study starts from measured costs of capital in 2018. For the future it asked 20 stakeholders, among them people from the European Commission's DG Trade and DG ECFIN, the European Central Bank and the National Bank of Belgium, in a survey.",
+      "evidence": [
+        "the 20 participating stakeholders—among others from DG Trade, DG ECFIN, the European Central Bank, and the National Bank of Belgium—were asked to also fill out a survey",
+        "We use baseline empirical WACCs (2018)"
+      ]
+    },
+    {
+      "study": "study-7",
+      "id": "behaviour",
+      "ask": ["Does it help the climate if people eat less meat and take the bus?"],
+      "text": "The study models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. Its text does not say how much they save; the results are on its Data page.",
+      "evidence": [
+        "Preference for the public transportation like bus and railways for short and medium distance",
+        "vegetable-based diet and less meat consumption",
+        "Reduction in final energy demand due to retrofitting"
+      ]
+    },
+    {
+      "study": "study-3",
+      "id": "tech-limits",
+      "ask": ["What if Europe cannot get enough solar panels and batteries from abroad?"],
+      "text": "One scenario of the study limits renewables, batteries and electric vehicles because of geopolitical trouble and material shortages. In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity.",
+      "evidence": [
+        "envisions challenges in adopting renewable energy, batteries, and electric vehicles due to geopolitical issues and material shortages",
+        "dictates early investments, due to earlier implementation of alternative mitigation technologies alongside energy efficiency measures, increasing electrification"
+      ]
+    },
+    {
+      "study": "study-3",
+      "id": "limits",
+      "ask": ["How much biomass and CCS does the study allow?"],
+      "text": "In the study's limited scenarios, biomass use in the EU stays at 5 to 6 EJ by 2050, and carbon capture (CCS) at 10 to 20 million tonnes of CO2 by 2050.",
+      "evidence": [
+        "Biomass consumption in the EU27 is projected to be limited to 5-6 EJ by 2050",
+        "We assume CCS deployment is limited to 10-20 MtCO2 by 2050"
+      ]
+    },
+    {
+      "study": "transience-germany-case",
+      "id": "emissions",
+      "text": "German greenhouse gas emissions fall from about 600 million tonnes a year in 2025 to about 200 million by 2050 under current policies. On the net-zero pathway they reach about 100 million tonnes in 2045 and drop below zero by 2050.",
+      "evidence": [
+        "German greenhouse gas emissions fall from roughly 600 MtCO₂e a year in 2025 to around 200 Mt by 2050; the net-zero pathway reaches about 100 Mt in 2045 and turns net-negative by 2050"
+      ]
+    },
+    {
+      "study": "transience-germany-case",
+      "id": "electricity-prices",
+      "ask": ["Does chemical recycling push up electricity prices in Germany?"],
+      "text": "Chemical recycling does not raise electricity prices in Germany: the extra demand is too small for the German power system, and electricity prices fall in every scenario as cheap solar and wind power grow.",
+      "evidence": [
+        "Electricity prices do not respond. They fall across every scenario as low-cost solar and wind are deployed",
+        "the additional demand is too small relative to the German power system"
+      ]
+    },
+    {
+      "study": "transience-silesia-case",
+      "id": "cement-cost",
+      "ask": ["What does clean cement cost?"],
+      "text": "Making cement in Europe costs about €80 per tonne in 2025 and peaks near €220 in 2035, because the carbon price climbs faster than carbon capture can be installed.",
+      "evidence": [
+        "Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035, as the carbon price penalises unabated emissions faster than capture can be installed"
+      ]
+    }
+  ]
 }

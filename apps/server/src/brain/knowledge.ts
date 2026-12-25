@@ -102,35 +102,37 @@ const curated = read("faq") as {
   /** Main findings of some studies in sentences that stand alone, in place of the page's own. */
   findings: Record<string, { text: string }[]>;
   /** Further facts of a study in plain sentences, for the search only. */
-  notes: { study: string; id: string; heading?: string; text: string }[];
+  notes: { study: string; id: string; heading?: string; ask?: string[]; text: string }[];
 };
 const CHECKED = "Main findings";
-/** What the site says, and with it the findings we put in plain sentences, each checked against its study's page. */
+/** How people ask for a checked answer: searched with its passage, not shown. */
+const askedAs = new Map<string, string>();
+const plainly = (study: string, id: string, text: string, ask?: string[], heading = CHECKED) => {
+  const { title, path, projects } = knowledge.studies[study];
+  const at = `study:${study}:checked-${id}`;
+  if (ask) askedAs.set(at, ask.join(" "));
+  const kind = "study" as const;
+  return { id: at, kind, title, heading, text, path, study, project: projects[0] };
+};
+const numbers = (text: string) =>
+  text.replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(knowledge.totals[key] ?? ""));
+/** What the site says, and with it the answers we put in plain sentences, each checked against its page. */
 const passages: Passage[] = [
   ...knowledge.passages,
-  ...[
-    ...Object.entries(curated.findings).map(([study, list]) => ({
-      study,
-      id: "findings",
-      heading: undefined,
-      text: list.map((finding) => finding.text).join(" "),
-    })),
-    ...curated.faqs.flatMap(({ study, id, headline, text }) =>
-      study ? [{ study, id, heading: undefined, text: `${headline} ${text}` }] : [],
-    ),
-    ...curated.notes,
-  ].map(({ study, id, heading, text }): Passage => {
-    const { title, path, projects } = knowledge.studies[study];
-    return {
-      id: `study:${study}:checked-${id}`,
-      kind: "study",
-      title,
-      heading: heading ?? CHECKED,
-      text,
-      path,
-      study,
-      project: projects[0],
-    };
+  ...Object.entries(curated.findings).map(([study, list]) =>
+    plainly(study, "findings", list.map((finding) => finding.text).join(" ")),
+  ),
+  ...curated.notes.map(({ study, id, text, ask, heading }) =>
+    plainly(study, id, text, ask, heading),
+  ),
+  ...curated.faqs.flatMap(({ study, id, ask, headline, text, sources }): Passage[] => {
+    const said = `${headline} ${text}`;
+    if (study) return [plainly(study, id, said, ask)];
+    const page = sources.find(({ path }) => path);
+    if (!page || said.includes("{{builtAt}}")) return [];
+    askedAs.set(`page:checked-${id}`, ask.join(" "));
+    const { title, path } = page;
+    return [{ id: `page:checked-${id}`, kind: "page", title, text: numbers(said), path }];
   }),
 ];
 /** When the knowledge was last read from the site, and how much there is of each thing. */
@@ -209,7 +211,7 @@ const STOP = new Set(
     "very want was we were what whats when where which who whom whose why will with would you your " +
     "about know explain describe say says said thing things something anything hi hello hey thanks ok okay " +
     "also between both vs versus actually really exactly mean means different much many help helps " +
-    "worth use uses used using good bad green difference compare made make makes"
+    "lot worth use uses used using good bad green difference compare made make makes"
   ).split(" "),
 );
 const raw = (text: string) => clean(text).match(/[a-z0-9]+/g) ?? [];
@@ -303,6 +305,8 @@ passages.forEach((passage, at) => {
   lengths[at] = count(passage.text, 1);
   count(passage.title, TITLE);
   if (passage.heading) count(passage.heading, HEADING);
+  const ask = askedAs.get(passage.id);
+  if (ask) for (const word of new Set(tokens(ask))) counts.set(word, (counts.get(word) ?? 0) + 1);
   for (const [word, tf] of counts) {
     const list = postings.get(word);
     if (list) list.push({ at, tf });
@@ -445,6 +449,20 @@ const METHODS =
   /method|it was done|model+ed|modelling|scenario|approach|framework|introduction|harmoni|how this|co-?creation/i;
 const HEADLINE =
   /\b(main|key|headline|biggest|most important|central)\b.*\b(numbers?|figures?|results?|findings?|messages?|takeaways?|points?|conclusions?)\b/i;
+const FIGURES =
+  /^\s*(show|plot|draw|chart|graph|download)\b|\b(per capita|[tg]wh?|[mg]t|ej|(19|20)\d\d)\b/i;
+/** Asks for a list, a comparison or an amount: the data, the studies and the models answer that. */
+const LISTS =
+  /^\s*(list|find)\b|\b(anything|something|have you|do you have|iam ?paris|chart|graph|plot|table|stud(y|ies)|models?|scenarios?|tools?|compare|how (much|many))\b/i;
+const QUANTITY =
+  /\b(emi(t|ts|tted|ssions?)|co2|temperatures?|warming|prices?|generation|capacity|demand|consumption|gdp)\b/i;
+const PLACE =
+  /\b(eu|europe\w*|gree(ce|k)|german\w*|chin(a|ese)|india\w*|pol(and|ish)|netherlands|dutch|france|french|world\w*|global\w*|countr(y|ies))\b/i;
+
+/** A year, a unit or a quantity with a place: figures answer it, not a sentence of ours. */
+const wantsFigures = (text: string) =>
+  FIGURES.test(text) || (QUANTITY.test(text) && PLACE.test(text));
+
 /** Passages that hold a study's main findings. */
 const main = new Set(
   passages.flatMap((passage, at) => {
@@ -506,6 +524,7 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   const models = options.model ? new Set<string>() : namedModels(query);
   const projects = options.project ? new Set<string>() : namedProjects(query);
   const gaps = GAPS.test(query);
+  const figures = !options.study && wantsFigures(query);
   const findings = FINDINGS.test(query);
   const compare = COMPARE.test(query);
   const reference = REFERENCE.test(query);
@@ -528,6 +547,7 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   for (const [at, sum] of scores) {
     const passage = passages[at];
     if (!allowed(passage, options)) continue;
+    if (figures && passage.id.includes(":checked-") && passage.kind === "study") continue;
     // Passages that answer the whole question beat those that repeat one word of it.
     let score = sum * (0.35 + 0.65 * Math.min(1, (matched.get(at) ?? 0) / (total || 1)));
     if (passage.model && models.has(passage.model)) {
@@ -724,21 +744,13 @@ const subjectWeight = (word: string) => {
   return n ? 0.5 + Math.log(1 + subjects.length / n) : 5;
 };
 const SUBJECT_CONFIDENT = 0.85;
-/** Asks for figures or a list: the data, the studies and the models answer that. */
-const ASKS_DATA =
-  /^\s*(show|plot|draw|chart|graph|list|compare|download|find)\b|\b(anything|something|have you|do you have|iam ?paris|chart|graph|plot|table|stud(y|ies)|models?|scenarios?|tools?|compare|per capita|[tg]wh?|[mg]t|ej|(19|20)\d\d|how (much|many))\b/i;
-const QUANTITY =
-  /\b(emi(t|ts|tted|ssions?)|co2|temperatures?|warming|prices?|generation|capacity|demand|consumption|gdp)\b/i;
-const PLACE =
-  /\b(eu|europe\w*|gree(ce|k)|german\w*|chin(a|ese)|india\w*|pol(and|ish)|netherlands|dutch|france|french|world\w*|global\w*|countr(y|ies))\b/i;
-
 /**
  * The checked finding that answers a question asked without naming the study, only in very nearly
  * one of its own wordings: a word it does not know, a year, or a quantity with a place leaves the
  * question to the data and the studies.
  */
 function matchSubject(plain: string): { faq: Faq; score: number } | undefined {
-  if (ASKS_DATA.test(plain) || (QUANTITY.test(plain) && PLACE.test(plain))) return undefined;
+  if (LISTS.test(plain) || wantsFigures(plain)) return undefined;
   const said = subjectTokens(plain);
   if (said.length < 2) return undefined;
   const shared = (word: string, others: string[]) =>

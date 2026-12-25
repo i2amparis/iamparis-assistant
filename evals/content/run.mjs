@@ -9,7 +9,7 @@ const api = arg("api", "http://127.0.0.1:8784/api");
 const name = arg("name", "try");
 const only = arg("only", "").split(",").filter(Boolean);
 const here = (file) => new URL(file, import.meta.url);
-const list = readFileSync(here("questions.txt"), "utf8")
+const list = readFileSync(here(arg("questions", "questions.txt")), "utf8")
   .split(/\r?\n/)
   .filter((l) => l && !l.startsWith("#"))
   .map((l) => l.split(" | ").map((s) => s.trim()))

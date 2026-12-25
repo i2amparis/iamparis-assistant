@@ -1,0 +1,31 @@
+# Asked once, after the fixes, in words nobody tuned for.
+f.01 | How much garbage does the EU burn?
+f.02 | What does IAM PARIS say about global temperature?
+f.03 | Our minister wants to know if climate action costs jobs. What do you have?
+f.04 | Is it realistic for Poland to have clean cement?
+f.05 | Could Europe's steel industry move abroad?
+f.06 | What would happen if we stopped cutting down forests?
+f.07 | Does a carbon price make glass factories switch to electricity?
+f.08 | Who loses if plastic recycling becomes mandatory?
+f.09 | Is hydrogen a realistic option for European industry?
+f.10 | What do the Glasgow promises change by 2050?
+f.11 | What was the result of the post-Glasgow study?
+f.12 | How did they do the study on forests?
+f.13 | What is the key result of Global impacts of NDCs?
+f.14 | How was Cost of capital evolution effects on regional mitigation pathways done?
+f.15 | What did Buildings Transformation find?
+f.16 | Tell me about the Basque industry study | How was it modelled?
+f.17 | What did the COVID recovery packages study conclude?
+f.18 | How warm does it get according to Where is the world headed?
+f.19 | Password reset please
+f.20 | Can I put your graph on my blog?
+f.21 | Could I use my own spreadsheet for a graph?
+f.22 | Who else can look at the charts I saved?
+f.23 | Do you have a telephone line for questions?
+f.24 | Is there bias in what you publish?
+f.25 | Did experts review the numbers?
+f.26 | Why did my file get refused?
+f.27 | What does the light coloured zone around a line mean?
+f.28 | Would one of your researchers speak at our event?
+f.29 | Are my questions to you kept somewhere?
+f.30 | What are the emissions of Greece in 2030?
