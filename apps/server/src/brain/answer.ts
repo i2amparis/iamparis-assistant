@@ -29,8 +29,10 @@ import { noAnswer, rewrite } from "./rewrite.ts";
 import { smallTalk, starters } from "./talk.ts";
 import { adds, byRules, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
 import { asksShare, candidatePaths } from "./variables.ts";
-import { excerpt, quoteAnswer, splitHeadline, writeAnswer } from "./write.ts";
-import { audienceName, fullModels, libraryWords, missingName, modelStep, speaksOf, uncovered, projectNamed, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, unstatedResult, yesHolds } from "./subject.ts";
+import { bestLine } from "./pick.ts";
+import { sideOf } from "./side.ts";
+import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
+import { audienceName, fullModels, libraryWords, missingName, modelStep, modelSubject, pageWords, projectNamed, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, unstatedResult, yesHolds } from "./subject.ts";
 
 export type TurnTools = {
   api: Results;
@@ -427,8 +429,6 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const study = studyByCode(code);
     const reply = await data(study && !request.places.length && study.region.length === 1 && study.region[0] === "eu" ? { ...request, places: ["EU"] } : request);
     const from = conversation.draft?.filters.workspace_code?.[0];
-    const said = reply.kind === "result" ? await saidInText(request, reply) : undefined;
-    if (said) return said;
     if (!study || chart || reply.kind !== "result" || from === code || placesIn(text).length || studiesNamed(text).codes) return reply;
     const kept = { last: conversation.last, draft: conversation.draft };
     const own = await explain({ ...request, act: "study", places: [] }, { study: code });
@@ -440,34 +440,53 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return { ...reply, text: `${reply.text}\n\n“${study.title}” does not publish this, so the numbers come from another study.` };
   }
 
-  /**
-   * A study's sentence beats a chart when it names what was asked for and the chart only has a
-   * neighbour of it: "heat pumps" is not "energy use of homes". The chart stays one click away.
-   */
-  async function saidInText(request: Request, reply: Draftless): Promise<Draftless | undefined> {
-    if (chart || request.models.length || (before?.act === "data" && request.scenarios.length) || /\b(show|chart|plot|graph|draw|compare|map|table)\b/i.test(text) || (before && text.split(/\s+/).length <= 5)) return undefined;
-    const { variable = [], region = [], scenario = [] } = reply.filters ?? {};
-    const lacking = uncovered(text, [...variable, ...variable.map(variableName), ...region, ...region.map(regionLabel), ...placesIn(text), ...scenario, ...scenario.map((x) => scenarioName(x)), "co2 carbon dioxide ghg greenhouse gas emissions electricity power energy net zero climate"].join(" "));
-    if (!lacking.length) return undefined;
+  /** What the other side has, as one block and one next step; the answer itself stays as it is. */
+  function withText(reply: Draftless): Draftless {
+    if (reply.kind !== "result" || chart || (before && text.split(/\s+/).length <= 5)) return reply;
+    const own = reply.filters?.workspace_code?.[0];
     const places = placesIn(text);
-    const there = (p: Passage) => {
-      const named = placesIn(`${p.title} ${p.heading ?? ""} ${p.text}`);
-      const regions = studyByCode(p.study)?.region ?? [];
-      return places.every((x) => named.includes(x) || (x === "EU" && regions.length === 1 && regions[0] === "eu"));
-    };
-    const hits = searchKnowledge(text, { limit: 6, kinds: ["study"] }).filter((h) => h.score >= 8 && there(h.passage));
-    if (!hits.length) return undefined;
-    const quote = await quoteAnswer(text, hits.map((h) => h.passage), tools.write, trace, (line) => speaksOf(line, lacking, hits[0].score >= 15));
-    const code = hits.find((h) => h.passage.path === quote?.sources?.[0]?.path)?.passage.study;
-    if (!quote || !code) return undefined;
-    conversation.draft = lastDraft;
-    remember({ ...request, act: "study" }, { study: code });
+    const hit = searchKnowledge(text, { limit: 6, kinds: ["study"] }).find((h) => h.score >= 8 && places.every((x) => placesIn(`${h.passage.title} ${h.passage.heading ?? ""} ${h.passage.text}`).includes(x)));
+    const study = studyByCode(hit?.passage.study ?? own);
+    const line = hit && bestLine(text, hit.passage);
+    if (!study || !line) return reply;
     return {
-      kind: "answer",
-      ...quote,
-      blocks: [],
-      followups: [say("Show the nearest numbers", `Show a chart of ${request.topic}${request.places.length ? ` for ${joined(request.places)}` : ""}`), ...nextFor({ ...request, act: "study" }, { study: code }).slice(0, 2)],
+      ...reply,
+      blocks: [...(reply.blocks ?? []), { type: "cards", title: `What the study “${study.title}” says about this`, items: [{ ...studyToCard(study), summary: line }] }],
+      followups: [say("What does the study say?", `What does the study “${study.title}” say about this: ${text}`), ...(reply.followups ?? [])],
     };
+  }
+  async function withNumbers(request: Request, reply: Draftless): Promise<Draftless> {
+    if (chart || reply.kind !== "answer" || !request.topic || !candidatePaths(text).length || (before && text.split(/\s+/).length <= 5) || modelsNamed(text).length) return reply;
+    const state = { last: conversation.last, draft: conversation.draft };
+    const numbers = await data({ ...request, act: "data", ask: request.ask ?? "trend" }).catch(() => undefined);
+    Object.assign(conversation, state);
+    const study = numbers?.kind === "result" ? studyByCode(numbers.filters?.workspace_code?.[0]) : undefined;
+    if (!study || !numbers?.headline) return reply;
+    const path = study.path.replace(/\/policy_questions$/, "/graphs");
+    return {
+      ...reply,
+      blocks: [...(reply.blocks ?? []), { type: "cards", title: "The numbers", items: [{ ...studyToCard(study), title: numbers.headline, summary: `From “${study.title}”.`, path }] }],
+      followups: [say("Show the numbers", `Show a chart of ${numbers.filters?.variable?.length === 1 ? variableName(numbers.filters.variable[0]) : request.topic}${request.places.length ? ` for ${joined(request.places)}` : ""}`), ...(reply.followups ?? [])],
+    };
+  }
+  /** Numbers or text (brain/side.ts), with the other one beside it. */
+  async function eitherSide(request: Request): Promise<Draftless> {
+    const follows = before?.act === "data" && (Boolean(last?.study) && text.split(/\s+/).length <= 6);
+    const side = follows || chart ? (request.act === "data" ? "numbers" : "text") : sideOf(text, { act: request.act as "data" | "study", places: [...request.places, ...placesIn(text)], score: searchKnowledge(text, { limit: 1, kinds: ["study", "story"] })[0]?.score ?? 0, named: studiesNamed(text).codes?.length === 1 && /\b(study|studies|according)\b/i.test(text) });
+    trace.push({ subject: "side", question: "Numbers from the data, or what a study says?", options: [{ id: "numbers", label: "Numbers" }, { id: "text", label: "What a study says" }], choice: side, probabilities: {}, ms: 0, source: "policy", outcome: "accepted", reason: "Chosen by the form of the question, whether the data has all it names, and the best passage." });
+    if (side === "numbers") return withText(await dataAbout(request));
+    const state = { last: conversation.last, draft: conversation.draft };
+    const said = await aboutStudy({ ...request, act: "study" });
+    // Nothing in the text, but there are numbers: those are better than a dead end.
+    if (request.act === "data" && deadEnd.test(said.headline ?? "")) {
+      const studied = { last: conversation.last, draft: conversation.draft };
+      Object.assign(conversation, state);
+      const numbers = await dataAbout(request);
+      if (numbers.kind === "result") return withText(numbers);
+      Object.assign(conversation, studied);
+      return said;
+    }
+    return withNumbers(request, said);
   }
 
   /** An open question, answered from what the site says. */
@@ -482,7 +501,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const term = matchOption(answerOptions, request.topic) ?? matchOption(answerOptions, text);
     const entry = term && mentionsOption(term, text) ? terms[Number(term.id.replace("term", ""))] : undefined;
     status("Reading what the studies and guides say");
-    const found = searchKnowledge(query, { limit: 6, ...scope });
+    const found = searchKnowledge(scope.model ? `${query} ${pageWords(text)}` : query, { limit: 6, ...scope });
     const hits = found.slice(0, 4);
     const passages = hits.map((h) => h.passage);
     // On a data story, its own words come first.
@@ -892,7 +911,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   function listModels(request: Request): Draftless {
     remember(request);
     const all = modelIndex();
-    const topic = request.topic.toLowerCase().replace(/\b(models?|number of|list of|which|exist\w*|available|all|cover\w*|includ\w*|on iam paris|countr\w+|documented|how|far|are|is|was|were|from|it|its|did|does|do|the|modell?ed)\b/g, " ").replace(/\s+/g, " ").trim();
+    let topic = request.topic.toLowerCase().replace(/\b(models?|number of|list of|which|exist\w*|available|all|cover\w*|includ\w*|on iam paris|countr\w+|documented|how|far|are|is|was|were|from|it|its|did|does|do|the|modell?ed)\b/g, " ").replace(/\s+/g, " ").trim();
+    const plain = /^(which|what) (modell?ing )?models?\b/i.test(text) ? modelSubject(topic) : "";
+    if (plain) topic = plain;
     const words = topic.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !["and", "the", "with"].includes(w));
     // Only words that the coverage lists or the model types know are a subject; "you got" is none.
     const known = subjectWords(words, [...all.flatMap((m) => { const sheet = modelSheet(m.id); return [...(sheet?.covers ?? []), ...(sheet?.lacks ?? []), m.type ?? ""]; })]);
@@ -2435,9 +2456,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     }
     switch (request.act) {
       case "data":
-        return dataAbout(request);
       case "study":
-        return aboutStudy(request);
+        return eitherSide(request);
       case "studies":
         return listStudies(request);
       case "model":

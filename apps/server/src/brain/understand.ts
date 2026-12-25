@@ -438,7 +438,7 @@ function settle(out: Request, text: string, before?: Request): void {
   const toolWord = /\b(tools?|apps?|applications?|packages?|python|maps?|dashboards?|games?|datasets?|databases?|viewers?|explorers?|calculators?|simulators?|software|websites?|library|platforms?|quiz|trackers?|atlas)\b/i;
   if (out.act === "tool" && !toolWord.test(text) && before?.act !== "tool")
     Object.assign(out, measured && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) < 14 ? { act: "data", ask: out.ask ?? "trend", topic: candidatePaths(out.topic).length ? out.topic : text } : { act: "study" });
-  if (["study", "studies"].includes(out.act) && measured && (/^\s*(and |now |ok |please )*(show|plot|draw|chart|graph)\b/i.test(text) || (before?.act !== undefined && /^\s*(and|what about|how about)\b/i.test(text))) && !/\bstud(y|ies)|report|finding|find\b/i.test(text)) {
+  if (["study", "studies"].includes(out.act) && measured && (/^\s*(and |now |ok |please )*(show|plot|draw|chart|graph)\b/i.test(text) || (before?.act !== undefined && /^\s*(and|what about|how about)\b/i.test(text))) && !/\bstud(y|ies)|report|finding|find\b|\b(evidence|proof|laws?|rules|jobs|employment|reasons?)\b|(?<!current |climate )\bpolic(y|ies) (on|for|about)\b/i.test(text)) {
     Object.assign(out, { act: "data", ask: "trend", topic: candidatePaths(out.topic).length ? out.topic : byRules(text).topic });
     if (!said.length && before?.places.length) out.places = before.places;
     if (before?.act === "model" && !out.models.length) out.models = before.models;

@@ -42,6 +42,14 @@ export function linesOf(question: string, passages: Passage[], most = 25): Line[
   return all.filter((l) => kept.has(l)).map(({ text, passage }) => ({ text, passage }));
 }
 
+/** The sentence of one passage that shares most words with the question, without asking the model. */
+export function bestLine(question: string, passage: Passage): string | undefined {
+  const asked = new Set(stems(question));
+  const shared = (l: Line) => new Set(stems(l.text).filter((w) => asked.has(w))).size;
+  const best = linesOf(question, [passage]).sort((a, b) => shared(b) - shared(a))[0];
+  return best && shared(best) ? headlineOf(best.text).headline : undefined;
+}
+
 /** Two sentences that say the same are shown once, as the first of them. */
 function distinct(lines: Line[]): Line[] {
   const out: Line[] = [];

@@ -168,6 +168,37 @@ export const scopeWords = (text: string) =>
     text.replace(/\bjobs?\b/gi, "employment").replace(/\b(cars?|vehicles?|trucks?)\b/gi, "road"),
   ).filter((w) => w.length > 2 && !FILLER.has(w));
 
+/** Everyday words for a subject, as the model pages and their coverage lists write them. */
+const PLAIN: [RegExp, string][] = [
+  [/\b(jobs?|unemployment|work(ers|force)|labou?r)\b/gi, "employment"],
+  [/\b(farm(s|ing|ers?)|crops?|livestock)\b/gi, "agriculture"],
+  [/\b(homes?|houses?|housing|households?)\b/gi, "buildings"],
+  [/\b(cars?|trucks?|lorries|vehicles?)\b/gi, "road"],
+  [/\b(planes?|flights?|flying)\b/gi, "aviation"],
+  [/\b(ships?|boats?)\b/gi, "shipping"],
+  [/\b(trains?|railways?)\b/gi, "rail"],
+  [/\b(factories|factory|manufacturing)\b/gi, "industry"],
+  [/\b(nature|wildlife|species)\b/gi, "biodiversity"],
+];
+/** The subject of "which model is good for studying jobs": "employment". */
+export const modelSubject = (topic: string): string =>
+  PLAIN.reduce((t, [from, to]) => t.replace(from, to), topic)
+    .replace(
+      /\b(good|best|better|right|suitable|useful|should|can|could|would|i|we|you|me|my|use|used|using|pick|choose|need|want|look(ing)?|at|for|to|on|of|in|a|an|with|and|about|stud(y|ying)|research(ing)?|analy[sz](e|ing)|simulat(e|ing)|knows?|most|more|much|good at|works?|say|tell)\b/gi,
+      " ",
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+/** Words a model page uses for what is asked in other words, added to the search on that page. */
+export const pageWords = (text: string): string =>
+  [
+    [/\bin time\b|\btime.?steps?\b|\b(yearly|hourly|annual)\b|\btime resolution\b|\bhow often\b/i, "annually yearly hourly periods time step"],
+    [/\b(behav\w*|rational\w*|decide|decisions?|perfect foresight|myopic)\b/i, "behaviour decision choice foresight households companies"],
+    [/\bhow (far|long)\b.*\b(run|go|look|future|ahead)|\btime horizon\b/i, "horizon period 2050 2100"],
+  ]
+    .flatMap(([asked, words]) => ((asked as RegExp).test(text) ? [words as string] : []))
+    .join(" ");
+
 /** "Its text does not say how much": a passage that states that there is no answer in it. */
 const UNSTATED = /\b(?:does|do) not (?:say|state)\b/i;
 /**
@@ -309,11 +340,3 @@ const has = (word: string, text: string) =>
   wordsOf(text.replace(/[|_]/g, " ")).some((w) => (word.length > 5 ? w.startsWith(word.slice(0, 5)) : w.replace(/s$/, "") === word.replace(/s$/, "")));
 /** The words of the question that a chart's variable, place, scenarios and study do not have. */
 export const uncovered = (text: string, shown: string): string[] => askedWords(text).filter((w) => !has(w, shown));
-/**
- * A sentence speaks of what the chart lacks: one such word when its page is a clear match for the
- * question, otherwise at least half of them.
- */
-export const speaksOf = (sentence: string, lacking: string[], clear: boolean): boolean => {
-  const told = lacking.filter((w) => has(w, sentence)).length;
-  return told > 0 && (clear || told * 2 >= lacking.length);
-};

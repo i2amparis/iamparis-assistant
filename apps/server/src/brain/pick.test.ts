@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
-import { headlineOf, linesOf, theirVoice } from "./pick.ts";
-import { quoteAnswer, writeAnswer } from "./write.ts";
+import { bestLine, headlineOf, linesOf, theirVoice } from "./pick.ts";
+import { writeAnswer } from "./write.ts";
 
 const passages: Passage[] = [
   {
@@ -75,11 +75,9 @@ describe("picked sentences", () => {
   });
   it("writes how a study was done", async () =>
     expect((await ask("How was the study done?", "1")).asked).not.toContain("Numbers:"));
-  it("quotes only a sentence that fits, where a chart is the other answer", async () => {
-    const quote = (fits: boolean) =>
-      quoteAnswer("Do heat pumps help?", passages, model("1").write, [], () => fits);
-    expect((await quote(true))?.headline).toContain("61%");
-    expect(await quote(false)).toBeUndefined();
+  it("finds the closest sentence of a passage without the model", () => {
+    expect(bestLine("How much heat is from heat pumps?", passages[0])).toContain("61%");
+    expect(bestLine("Who pays?", passages[1])).toBeUndefined();
   });
 });
 

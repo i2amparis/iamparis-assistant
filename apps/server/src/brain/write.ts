@@ -112,13 +112,12 @@ async function pickAnswer(
   write: Complete,
   trace: Decision[],
   onText?: (sentence: string, headline: boolean) => void,
-  fits: (line: string) => boolean = () => true,
 ): Promise<Written | "none" | undefined> {
   // A model's page says what the model can do, not what was found.
   passages = passages.filter((p) => p.kind === "study" || p.kind === "story");
   const picked = await pick(question, passages, write);
   const { lines } = picked;
-  const sure = picked.sure >= (lines.length ? 0.75 : 0.9) && (!lines.length || fits(lines[0].text));
+  const sure = picked.sure >= (lines.length ? 0.75 : 0.9);
   // A written yes or no was false in one of three cases, a picked sentence in none.
   const none = sure ? !lines.length : asksWhether.test(question.trim());
   trace.push({
@@ -146,13 +145,6 @@ async function pickAnswer(
   onText?.(headline, true);
   for (const l of cited) onText?.(l.text, false);
   return { headline, text: cited.map((l) => `${l.text} [${order.indexOf(l.passage) + 1}]`).join(" ") || `Source: ${sources[0].title} [1].`, sources };
-}
-
-/** Only a sentence of the site that `fits`, or nothing: used where a chart is the other answer. */
-export async function quoteAnswer(question: string, passages: Passage[], write: Complete | undefined, trace: Decision[], fits: (line: string) => boolean): Promise<Written | undefined> {
-  if (!write || !passages.length) return undefined;
-  const picked = await pickAnswer(question, passages, write, trace, undefined, fits).catch(() => undefined);
-  return picked === "none" ? undefined : picked;
 }
 
 /**
