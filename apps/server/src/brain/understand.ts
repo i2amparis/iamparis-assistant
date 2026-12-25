@@ -128,6 +128,25 @@ export function placesIn(text: string): string[] {
   return [...new Set(places.map((p) => (/^(the )?(world|global)/i.test(p) ? "World" : /^europe( |$)|^eu\b/i.test(p) ? "EU" : p)))];
 }
 
+/** Pieces of a chart a follow-up can change without naming a new subject. */
+const scenarioWord = /\b(current polic(y|ies)|ndcs?( pledges?)?|pledges?|baseline|long[- ]term targets?|ltts?)\b/gi;
+export const topWord = /\b(highest|most|largest|biggest|top)\b/i;
+export const leastWord = /\b(lowest|least|smallest|bottom)\b/i;
+/** "In 2050", "Germany", "same under NDC pledges", "and the lowest": a change of scope and nothing else. */
+export function onlyScope(text: string): boolean {
+  if (text.split(/\s+/).length > 8 || candidatePaths(text).length) return false;
+  const places = placesIn(text);
+  const rest = text
+    .replace(/\b(19|20|21)\d\d\b/g, " ")
+    .replace(scenarioWord, " ")
+    .replace(/\b(highest|most|largest|biggest|top|lowest|least|smallest|bottom|only|just|same|show|me|now|and|or|for|in|by|under|with|the|a|what|how|about|to|from|then|ok|okay|please|instead|scenarios?|no|sorry|i|meant?|again|years?|countries|worldwide|globally|which|is|one|not)\b/gi, " ")
+    .replace(new RegExp(`\\b(${modelsNamed(text).map((m) => `${m}[\\w-]*`).join("|") || "~"})\\b`, "gi"), " ");
+  const left = rest.match(/\p{L}{2,}/gu) ?? [];
+  const names = places.reduce((n, p) => n + p.split(/\s+/).length, 0);
+  const said = yearsIn(text).length || places.length || modelsNamed(text).length || text.match(scenarioWord) || topWord.test(text) || leastWord.test(text);
+  return Boolean(said) && left.length <= names + (places.length ? 1 : 0);
+}
+
 /** Read a message by its wording alone: used without a model, and to correct one. */
 export function byRules(text: string, before?: Request): Request {
   const t = text.toLowerCase();
@@ -200,6 +219,34 @@ export function byRules(text: string, before?: Request): Request {
 export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |that )?(with|to))\b|\bas well\b|\b(does|do) (it|that|this|they) compare (with|to)\b/i;
 
 /**
+ * Whether a place was spoken of. One that no study knows and nobody named ("Port of London" for
+ * "the port") was made up; a known one may be meant by other words ("the ministry in Athens").
+ */
+function spokenOf(place: string, said: string): boolean {
+  if (placesIn(place).length) return true;
+  const own = wordsOf(place).filter((w) => w.length > 2 && !/^(the|port|city|town|region|area|country|state|of|and)$/.test(w));
+  const heard = wordsOf(said);
+  return own.length > 0 && own.some((w) => heard.some((h) => h === w || (h.length > 3 && w.length > 3 && h.slice(0, 4) === w.slice(0, 4))));
+}
+
+/** Places and models a message takes back. */
+function takeBack(out: Request, text: string, before?: Request): Request {
+  // "Drop India", "France, not Italy".
+  const gone = /\b(not|drop|remove|without|except|excluding|exclude|minus|leave out|take out)\s+(.+)$/i.exec(text)?.[2];
+  if (gone && out.act === "data") {
+    const [places, models] = [placesIn(gone), modelsNamed(gone)];
+    if (places.length) {
+      // "France, not Italy" after Spain and Italy: Spain was not taken back.
+      const swaps = /\bnot\b/i.test(text) && !before?.places.some((p) => places.includes(p));
+      const kept = [...new Set([...(swaps ? [] : (before?.places ?? [])), ...placesIn(text)])].filter((p) => !places.includes(p));
+      if (kept.length) out.places = kept;
+    }
+    if (models.length) out.models = (out.models.length ? out.models : (before?.models ?? [])).filter((m) => !models.some((g) => m.toLowerCase().startsWith(g.toLowerCase())));
+  }
+  return out;
+}
+
+/**
  * Correct what a small model is known to get wrong, by facts it cannot know: a model, place or
  * year that neither the message nor the request before it contains was made up from the examples.
  */
@@ -222,6 +269,7 @@ export function guard(read: Request, text: string, before?: Request): Request {
   }
   // A scenario nobody spoke of was made up.
   out.scenarios = read.scenarios.filter((s) => {
+    if (/^\d{4}$/.test(s.trim())) return false;
     const own = wordsOf(s).filter((w) => w.length > 2 && !["scenario", "scenarios", "the", "and", "with"].includes(w));
     return !own.length || own.some((w) => wordsOf(text).some((t) => t.startsWith(w.slice(0, 5)) || w.startsWith(t) && t.length > 3)) || own.some((w) => earlier.includes(w)) || /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i.test(text);
   });
@@ -229,22 +277,16 @@ export function guard(read: Request, text: string, before?: Request): Request {
   if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/^(and |what about |how about |for )*(the )?(transport\w*|buildings?|industry|agriculture|aviation|shipping|power|energy|land use|steel|cement)( sector)?\W*$/i.test(text) && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
     Object.assign(out, { act: "data", ask: "trend", places: placesIn(text).length ? placesIn(text) : before.places });
   settle(out, text, before);
-  // "Drop India", "France, not Italy".
-  const gone = /\b(not|drop|remove|without|except|excluding|exclude|minus|leave out|take out)\s+(.+)$/i.exec(text)?.[2];
-  if (gone && out.act === "data") {
-    const [places, models] = [placesIn(gone), modelsNamed(gone)];
-    if (places.length) {
-      const kept = [...new Set([...placesIn(text), ...(/\bnot\b/i.test(text) ? [] : (before?.places ?? []))])].filter((p) => !places.includes(p));
-      if (kept.length) out.places = kept;
-    }
-    if (models.length) out.models = (out.models.length ? out.models : (before?.models ?? [])).filter((m) => !models.some((g) => m.toLowerCase().startsWith(g.toLowerCase())));
-  }
+  out.places = out.places.filter((p) => spokenOf(p, `${text} ${earlier}`));
+  takeBack(out, text, before);
   // "Only after 2030": from there on.
   const since = /\b(?:after|beyond|from|since|post)[- ]((?:19|20)\d\d)\b(?!\s*(?:to|until|-))/i.exec(text)?.[1];
   if (since && out.act === "data" && typed.length === 1 && Number(since) >= 2025) {
     out.years = Array.from({ length: 2100 - Number(since) + 1 }, (_, i) => String(Number(since) + i));
     out.ask = "trend";
   }
+  // "Now current policies", "in Poland": the subject is the one before, letter for letter.
+  if (before?.act === "data" && onlyScope(text) && ["data", "explain", "studies", "page"].includes(out.act)) Object.assign(out, { act: "data", topic: before.topic, ask: out.ask ?? before.ask });
   if (out.act === "data" && !out.ask) out.ask = typed.length === 1 ? "value" : "trend";
   if (out.act === "data" && out.ask === "value" && out.years.length !== 1) out.ask = "trend";
   // "Net zero emissions in the EU in the net zero study" wants the numbers, not the summary.
@@ -317,9 +359,11 @@ function settle(out: Request, text: string, before?: Request): void {
   out.places = [...new Set(out.places.map((p) => placesIn(p)[0] ?? p))];
   const measured = candidatePaths(text).length > 0;
   const about = ["data", "study", "studies", "tool"].includes(out.act);
-  if (about && said.length && !said.every((p) => out.places.some((q) => q.toLowerCase() === p.toLowerCase()))) {
+  if (about && said.length && (!said.every((p) => out.places.some((q) => q.toLowerCase() === p.toLowerCase())) || (before?.act === "data" && out.places.length > said.length))) {
     // A place that is named is meant: the model drops one now and then.
-    const extra = out.places.filter((q) => !said.some((p) => p.toLowerCase() === q.toLowerCase()) && !/^world$/i.test(q));
+    // The place before stays only when the message adds to it or compares.
+    const joins = adds.test(text) || /\b(compar\w*|vs|versus|than|with|against|both|too|also|as well|together)\b/i.test(text);
+    const extra = out.places.filter((q) => !said.some((p) => p.toLowerCase() === q.toLowerCase()) && !/^world$/i.test(q) && (joins || !before?.places.includes(q)));
     out.places = said.length === 1 && extra.length ? [...new Set([...extra, ...said])] : said;
   }
   if (/^\s*what if\b/i.test(text) && out.act === "data") out.act = "study";
@@ -356,6 +400,36 @@ function settle(out: Request, text: string, before?: Request): void {
     !/\b(chang\w*|trend|until|till|by|up to|evol\w*|develop\w*|over time|path\w*|grow\w*|fall\w*|ris\w+|since|from|through|graph|chart|plot|show)\b/i.test(text)
   )
     out.ask = "value";
+}
+
+const foreignWords = /(^|[^\p{L}])(qu[eé]|c[oó]mo|por|para|cu[aá]nt\w*|cu[aá]l|una?|los|las|del|y|und|ist|der|das|wie|warum|wieviel|welche[rs]?|nicht|f[uü]r|est|les|des|pourquoi|combien|quel(le)?s?|dans|avec|pour|quant[eoai]|perch[eé]|della|dell|delle|nel|nella|sono|scendono|grazie|merci|danke|gracias|oui|ja|nein|hoe|wat is de|het|een|waarom)(?=$|[^\p{L}])/iu;
+const englishWords = /\b(the|is|are|what|how|why|which|who|of|and|to|show|does|do|with|about|under|from|compare|only|same|for|it|that|this|me|you|i)\b/i;
+/** Whether a message is not in English; names and symbols do not count. */
+export const isForeign = (text: string) =>
+  !englishWords.test(text) && (/[\u0370-\u03ff\u0400-\u04ff\u0600-\u06ff\u4e00-\u9fff]/.test(text) || foreignWords.test(text) || /[¿¡]/.test(text));
+const bare: [RegExp, string][] = [
+  [/^(¿?\s*(y\s+)?por qu[eé]|e?\s*perch[eé]|pourquoi|(und )?warum|waarom|γιατ[ιί])$/iu, "why?"],
+  [/^(no|nein|non|nee|[oό]χι)$/iu, "no"],
+  [/^(s[ií]|oui|ja|ναι)$/iu, "yes"],
+  [/^(muchas )?(gracias|danke|merci|grazie|bedankt|ευχαριστ[ωώ])$/iu, "thanks"],
+];
+/** A message in another language, in English: every rule after it reads one language. */
+export async function translate(text: string, write: Complete | undefined, trace: Decision[]): Promise<string> {
+  const short = text.replace(/[?¿!¡.\s]+$/u, "").trim();
+  const known = bare.find(([p]) => p.test(short))?.[1];
+  if (known) return known;
+  if (!isForeign(text) || !write) return text;
+  const done = await write({
+    system: "You translate messages to English. Keep names of places, models and numbers; give places their English names. Write only the translation, on one line.\n\nMessage: ¿Cuánta electricidad solar tiene Alemania?\nEnglish: How much solar electricity does Germany have?\nMessage: et en Italie ?\nEnglish: and in Italy?",
+    user: `Message: ${text.slice(0, 400).replace(/\s*\n+\s*/g, " ")}`,
+    prefill: "English:",
+    stop: ["\n"],
+    maxTokens: 80,
+  }).catch(() => undefined);
+  const english = done?.text.trim();
+  if (!english) return text;
+  trace.push({ subject: "language", question: "What does the message say in English?", options: [{ id: "english", label: english }], choice: "english", probabilities: {}, ms: done!.ms, source: "ollama", model: done!.model, tokens: done!.tokens, outcome: "accepted" });
+  return english;
 }
 
 /** Read a message with the local model, falling back to wording rules when it cannot answer. */
@@ -404,7 +478,7 @@ export async function understand(
     } catch {
       // Not reachable or too slow: the rules below still answer.
     }
-  const request = byRules(text, before);
+  const request = takeBack({ ...byRules(text, before) }, text, before);
   step(request, { reason: "Read by wording rules; the local model was not available." });
   return request;
 }

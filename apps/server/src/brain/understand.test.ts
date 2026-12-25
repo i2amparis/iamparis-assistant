@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
-import { byRules, guard, lineOf, parseLine, understand, yearsIn } from "./understand.ts";
+import { byRules, guard, isForeign, lineOf, onlyScope, parseLine, understand, yearsIn, type Request } from "./understand.ts";
 import { onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
 const line = (text: string) => parseLine(text)!;
@@ -94,5 +94,28 @@ describe("topics and variables", () => {
   it("splits a comparison of topics", () => {
     expect(splitTopics("solar and wind electricity generation")).toEqual(["solar electricity generation", "wind electricity generation"]);
     expect(splitTopics("food and water")).toEqual(["food and water"]);
+  });
+});
+
+describe("what a follow-up changes", () => {
+  const before = { act: "data", ask: "trend", topic: "CO2 emissions", places: ["Spain", "Italy"], models: [], scenarios: [], years: [], by: "model", confidence: 1 } as const;
+  const read = (more: object) => ({ ...before, ...more }) as unknown as Request;
+  it("drops a place nobody named and no study knows", () => {
+    expect(guard(read({ places: ["Port of London"] }), "how much CO2 does the port emit").places).toEqual([]);
+    expect(guard(read({ places: ["Atlantis"] }), "and of Atlantis").places).toEqual(["Atlantis"]);
+  });
+  it("replaces the place that is taken back and keeps the rest", () => {
+    expect(guard(read({ places: ["France"] }), "sorry, France not Italy", read({})).places).toEqual(["Spain", "France"]);
+  });
+  it("keeps the subject when only the scope changes", () => {
+    expect(guard(read({ topic: "final energy", scenarios: ["current policies"] }), "now current policies", read({ topic: "Emissions|CO2|Energy" })).topic).toBe("Emissions|CO2|Energy");
+    expect(onlyScope("Same for Germany")).toBe(true);
+    expect(onlyScope("in 2050")).toBe(true);
+    expect(onlyScope("why is India growing")).toBe(false);
+    expect(onlyScope("solar in Germany")).toBe(false);
+  });
+  it("tells other languages from English", () => {
+    for (const t of ["¿por qué?", "und in Polen?", "quante emissioni ha l'Italia?", "πόσο"]) expect(isForeign(t)).toBe(true);
+    for (const t of ["CO2 emissions in Greece", "solar 2050", "En-ROADS", "per person", "and Côte d'Ivoire"]) expect(isForeign(t)).toBe(false);
   });
 });

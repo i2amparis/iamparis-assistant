@@ -297,3 +297,38 @@ describe("studies, tools, models and pages", () => {
     expect(reply.actions).toEqual([{ type: "navigate", label: "Go to page", path }]);
   });
 });
+
+describe("follow-ups keep what is under discussion", () => {
+  const talk = async (first: string, ...rest: string[]) => {
+    const c = conversation();
+    let reply = await say(c, first);
+    for (const t of rest) reply = await say(c, t);
+    return { c, reply };
+  };
+  it("declines personal advice and offers the results instead", async () => {
+    const { reply } = await talk("CO2 emissions in the EU", "should I buy allowances");
+    expect(reply.headline).toMatch(/cannot advise/);
+    expect(reply.followups!.length).toBeGreaterThan(1);
+  });
+  it("sends people who want to publish or need a person to the team", async () => {
+    for (const t of ["how do I get my results on the site", "I want to add my model to the platform", "can someone help me"])
+      expect((await talk(t)).reply.actions?.[0]).toMatchObject({ path: "/contact" });
+  });
+  it("asks what to change after a bare no, in any language", async () => {
+    for (const no of ["no", "nein"]) expect((await talk("CO2 emissions in the EU", no)).reply.headline).toMatch(/What should I change/);
+  });
+  it("swaps one place and keeps the other", async () => {
+    const { c } = await talk("CO2 emissions in Germany and India", "sorry, the EU not India");
+    expect(c.last?.places).toEqual(expect.arrayContaining(["Germany", "EU"]));
+    expect(c.draft?.filters.region).not.toContain("IND");
+  });
+  it("knows the tool whose page is open", async () => {
+    const c = conversation();
+    const reply = await say(c, "who made it", { path: "/application_library/520" });
+    expect(reply.headline).toMatch(/En-ROADS was made by Climate Interactive/);
+  });
+  it("explains a named model in plain words", async () => {
+    expect((await talk("can you explain GCAM like I'm five")).reply.headline).toMatch(/GCAM, simply put/);
+    expect((await talk("explain TIAM to a child")).reply.headline).toMatch(/simply put/);
+  });
+});
