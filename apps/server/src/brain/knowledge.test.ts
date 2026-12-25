@@ -118,6 +118,23 @@ const ASKED: [string, string][] = [
   ["which model is the best?", "which-model"],
   ["do you store my conversations", "chat-privacy"],
   ["found a mistake in the data", "report-error"],
+  ["What does the coloured area around the line in this chart mean?", "read-band"],
+  ["What do all these lines mean?", "chart-lines"],
+  ["I can't remember my password, help", "forgot-password"],
+  ["Is there an embed code for your graphs?", "embed-chart"],
+  ["do you have a telephone hotline", "phone-number"],
+  ["Is there an app for iPhone?", "mobile"],
+  ["Is this website biased?", "neutral"],
+  ["which study should I believe", "compare-studies"],
+];
+/** What a policy maker asks about a subject without naming the study, in nearly a known wording. */
+const SUBJECTS: [string, string][] = [
+  ["What's the role of hydrogen for Europe?", "on-hydrogen-eu"],
+  ["what year should Europe stop burning coal for electricity", "on-clean-power-date"],
+  ["does net metering work better than feed-in tariffs?", "on-pv-support"],
+  ["Does recycling plastic bottles really help?", "on-recycled-content"],
+  ["is green iron trade worth it?", "on-green-iron"],
+  ["Can cement become carbon neutral?", "on-cement-zero"],
 ];
 /** Questions with a subject of their own: never a stock answer. */
 const OTHER = [
@@ -167,6 +184,27 @@ const OTHER = [
   "is nuclear reliable",
   "which scenario has the lowest emissions",
   "make a chart of CO2 for the EU",
+  "How much garbage does the EU burn?",
+  "What does the EU burn?",
+  "What does IAM PARIS say about global temperature?",
+  "how much solar is there in Greece in 2040",
+  "how much CO2 will the EU emit in 2030?",
+  "how much forest is there in the world in 2030",
+  "will emissions in Europe fall under current policies",
+  "What is the price of hydrogen in 2050?",
+  "electricity demand in Germany",
+  "How do emissions trading systems work?",
+  "do you have anything on steel in europe",
+  "How much difference do the climate pledges make?",
+  "what is the best model for transport",
+  "Can the EU stop importing gas?",
+  "what happens to coal in europe",
+  "is electric car better than hydrogen car",
+  "what does it take in the power sector",
+  "cost of capital",
+  "net metering",
+  "solar panels",
+  "is carbon capture safe",
   "thanks",
   "2050",
   "",
@@ -211,6 +249,14 @@ describe("searchKnowledge", () => {
     expect(searchKnowledge("")).toEqual([]);
     expect(searchKnowledge("zxqv wkjh")).toEqual([]);
   });
+  it("finds how a study was done and its main findings without a shared word", () => {
+    const first = (question: string, study: string) =>
+      searchKnowledge(question, { study, limit: 1 })[0].passage.heading;
+    expect(first("How was Where is the world headed? done?", "world-headed")).toBe("Methods");
+    expect(first("How was it modelled?", "transience-rotterdam-case")).toBe("What we modelled");
+    expect(first("What is the main number?", "afolu")).toMatch(/^Results/);
+    expect(first("What are the key figures?", "ndcs-impacts")).toMatch(/^Impacts/);
+  });
   it("does not fill the list with one page", () => {
     const paths = searchKnowledge("emissions in the EU", { limit: 5 }).map(
       ({ passage }) => passage.path,
@@ -224,6 +270,17 @@ describe("matchFaq", () => {
     const asks: string[] = data("faq").faqs.find((f: { id: string }) => f.id === id).ask;
     expect(asks).not.toContain(question);
     expect(matchFaq(question)?.faq.id).toBe(id);
+  });
+  it.each(SUBJECTS)("%s -> %s", (question, id) => {
+    expect(matchFaq(question)?.faq.id).toBe(id);
+  });
+  it("gives findings that are true without the question, from the study's own page", () => {
+    for (const faq of data("faq").faqs.filter((f: { study?: string }) => f.study)) {
+      expect(faq.headline, faq.id).not.toMatch(
+        /^(yes|no|not|by|only|partly|hardly|about|it|they|between|a study here)\b/i,
+      );
+      expect(faqById(faq.id)?.sources[0].path, faq.id).toBe(studyBrief(faq.study)?.path);
+    }
   });
   it.each(OTHER)("leaves alone: %s", (question) => {
     expect(matchFaq(question)?.faq.id).toBeUndefined();
@@ -254,6 +311,25 @@ describe("the curated answers", () => {
     for (const faq of data("faq").faqs) {
       expect(faq.ask.length, faq.id).toBeGreaterThanOrEqual(5);
       expect(faq.evidence.length, faq.id).toBeGreaterThan(0);
+    }
+    const plain = (text: string) => text.replace(/\\"/g, '"').replace(/\s+/g, " ");
+    const said = plain(JSON.stringify(knowledge));
+    for (const faq of data("faq").faqs)
+      for (const { repo, quote } of faq.evidence)
+        if (repo === "data/knowledge.json")
+          expect(said.includes(plain(quote)), `${faq.id}: ${quote}`).toBe(true);
+    for (const [code, list] of Object.entries<{ text: string; evidence: string[] }[]>(
+      data("faq").findings,
+    )) {
+      expect(
+        studyBrief(code)?.findings.map((f) => f.text),
+        code,
+      ).toEqual(list.map((f) => f.text));
+      for (const { text, evidence } of list) {
+        expect(evidence.length, text).toBeGreaterThan(0);
+        for (const quote of evidence)
+          expect(said.includes(plain(quote)), `${code}: ${quote}`).toBe(true);
+      }
     }
     expect(faqById("how-many-models")?.headline).toContain(String(knowledgeTotals.models));
   });

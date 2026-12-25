@@ -1,0 +1,217 @@
+# One line per conversation: id | turn 1 | turn 2 ...   What a good answer holds is in verdicts.md.
+# ── Studies: finding + follow-up, main number, method, a policy question that names no study ──
+s.world-headed.find | What did the study "Where is the world headed?" find? | And what if countries keep their pledges instead?
+s.world-headed.number | How warm does it get by 2100 according to Where is the world headed?
+s.world-headed.how | How was the study Where is the world headed done?
+s.world-headed.policy | Do the climate policies we already have stop global warming?
+s.eu-headed.find | What does Where is the EU headed conclude? | Why do the models differ so much?
+s.eu-headed.number | By how much do EU emissions fall by 2030 in the study Where is the EU headed?
+s.eu-headed.how | Who was consulted for the Where is the EU headed study?
+s.eu-headed.policy | What happens to jobs and GDP in Europe under today's climate policies?
+s.index-decomp.find | What did the index decomposition analysis find? | What about nuclear?
+s.index-decomp.number | How much do renewables contribute to cutting emissions in the index decomposition study?
+s.index-decomp.how | How does the index decomposition analysis work?
+s.index-decomp.policy | Which measures do most of the work in cutting power sector emissions in Europe?
+s.covid-rec.find | What did the COVID recovery packages study find? | Which countries did it look at?
+s.covid-rec.number | How much could recovery spending help the EU reach its 2030 target in the COVID recovery study?
+s.covid-rec.how | How did the COVID recovery packages study choose the best technologies?
+s.covid-rec.policy | If we spend stimulus money on clean energy, which technology gives the most jobs and emission cuts?
+s.post-glasgow.find | What did the Post-Glasgow targets study find? | Is it peer reviewed?
+s.post-glasgow.number | What are global emissions in 2050 if countries keep their Glasgow pledges?
+s.post-glasgow.how | Which scenarios does the Post-Glasgow targets study compare and how?
+s.post-glasgow.policy | How big is the gap between what countries promised at COP26 and what their laws deliver?
+s.net-zero.find | What did EU path to net zero find? | What does it say about coal?
+s.net-zero.number | How much does the energy supply sector cut by 2030 in the EU path to net zero study?
+s.net-zero.how | How was the EU path to net zero study carried out?
+s.net-zero.policy | By when does Europe's electricity have to be carbon free to reach climate neutrality?
+s.ndcs-impacts.find | What did Global impacts of NDCs find? | What about transport?
+s.ndcs-impacts.number | How far do power sector emissions fall by 2050 in the study Global impacts of NDCs?
+s.ndcs-impacts.how | How was Global impacts of NDCs modelled?
+s.ndcs-impacts.policy | How much would national climate pledges cut emissions from buildings?
+s.industrial-transf.find | What did the Industrial transformation study find? | Which countries would export the green iron?
+s.industrial-transf.number | How much steel is made from traded green iron in 2050?
+s.industrial-transf.how | How was the Industrial transformation study done?
+s.industrial-transf.policy | Would importing green iron make steel cheaper to decarbonise?
+s.afolu.find | What did the AFOLU transformation study find? | What limits it?
+s.afolu.number | How much CO2 can forests take up according to the AFOLU transformation study?
+s.afolu.how | How was the AFOLU study modelled?
+s.afolu.policy | Can we count on planting trees to meet our climate targets?
+s.buildings-transf.find | What did the Buildings Transformation study find? | Then where can I see its data?
+s.buildings-transf.number | What is the main result of Buildings Transformation?
+s.buildings-transf.how | Which model was used in Buildings Transformation and how?
+s.buildings-transf.policy | How fast do we need to renovate homes to meet climate goals?
+s.transp-transf.find | What did the Transportation Transformation study find? | Does it have any results I can look at?
+s.transp-transf.number | What is the key number in Transportation Transformation?
+s.transp-transf.how | How was the Transportation Transformation study done?
+s.transp-transf.policy | What would it take to clean up road transport worldwide?
+s.energy-systems.find | What did People-centered national energy systems find? | Is the decentralised option more expensive?
+s.energy-systems.number | How much capacity does Greece need by 2050 in People-centered national energy systems?
+s.energy-systems.how | How was People-centered national energy systems done?
+s.energy-systems.policy | Should Greece bet on rooftop solar or on big wind farms?
+s.decarb-potentials.find | What did Decarbonization potentials of energy citizens find? | And for the Netherlands?
+s.decarb-potentials.number | What feed-in tariff works best in Greece?
+s.decarb-potentials.how | How did Decarbonization potentials of energy citizens group the citizens?
+s.decarb-potentials.policy | Will Greece reach its 2030 target for household solar panels?
+s.power-people.find | What did Power to the People transitions in EU cities find? | What about Denmark?
+s.power-people.number | How long until rooftop solar pays back in Athens?
+s.power-people.how | Which cities and models are in Power to the People transitions in EU cities?
+s.power-people.policy | Is net metering or a feed-in tariff better to get households to install solar panels?
+s.decipher.find | What did the DECIPHER modelling studies find? | What scenarios does it look at?
+s.decipher.number | What do the DECIPHER studies say adaptation costs?
+s.decipher.how | How were the DECIPHER modelling studies done?
+s.decipher.policy | What does flooding on our coasts cost and does adaptation help?
+s.study-1.find | What did the comparison of Fit-for-55 and cost optimal scenarios find? | Why did they not use the national plans?
+s.study-1.number | Which renewable energy target does the Fit-for-55 comparison study assume for 2030?
+s.study-1.how | How was the comparison of Fit-for-55 policy and cost optimal scenarios done?
+s.study-1.policy | Is the EU's Fit for 55 package the cheapest way to cut emissions?
+s.study-2.find | What did Enhancing renewable energy system metrics find? | What is the Smart Energy Europe scenario?
+s.study-2.number | How many scenarios does Enhancing renewable energy system metrics compare and which?
+s.study-2.how | How was Enhancing renewable energy system metrics done?
+s.study-2.policy | Could Europe run on renewables only without importing energy?
+s.study-4.find | What did Implications of EU steel industry relocation find? | What is the renewables pull effect?
+s.study-4.number | How much of global CO2 comes from making steel?
+s.study-4.how | How was the EU steel industry relocation study done?
+s.study-4.policy | Will high carbon prices drive steel plants out of Europe?
+s.study-6.find | What did the cost of capital study find? | Who took part in the survey?
+s.study-6.number | How much warming do we get if countries meet their long-term targets, according to the cost of capital study?
+s.study-6.how | How did the cost of capital study get its financing costs?
+s.study-6.policy | Would cheaper loans help poorer countries build clean energy?
+s.study-7.find | What did Behavioural changes for climate policy find? | What scenarios did it use?
+s.study-7.number | Give me the main figure from Behavioural changes for climate policy
+s.study-7.how | How was Behavioural changes for climate policy modelled?
+s.study-7.policy | Does it help the climate if people eat less meat and take the bus?
+s.study-3.find | What did Tech-constrained EU pathways to net zero find? | How much CCS do they allow?
+s.study-3.number | How much biomass can the EU use in Tech-constrained EU pathways to net zero?
+s.study-3.how | How was Tech-constrained EU pathways to net zero done?
+s.study-3.policy | What if Europe cannot get enough solar panels and batteries from abroad?
+s.eu_china.find | What did the EU-CHINA BRIDGE Baseline study find? | Which model did they use?
+s.eu_china.number | What is the main result of the EU-China Bridge baseline?
+s.eu_china.how | How was the EU-China Bridge baseline made?
+s.eu_china.policy | What does research here say about climate cooperation between the EU and China?
+s.cars.find | What did Circularity in EU passenger cars find? | Why does it barely change imports?
+s.cars.number | How much steel can circular measures save in EU cars?
+s.cars.how | How was Circularity in EU passenger cars modelled?
+s.cars.policy | Would smaller cars make Europe less dependent on imported steel?
+s.plastic.find | What did Circularity in EU plastic packaging find? | Why does reuse need more plastic?
+s.plastic.number | How much virgin PET can reuse and lighter packaging save?
+s.plastic.how | How was Circularity in EU plastic packaging modelled?
+s.plastic.policy | Do recycled content targets for bottles make Europe less dependent on imports?
+s.germany.find | What did Circularity in the German chemical industry find? | Does it push up electricity prices?
+s.germany.number | How far do German greenhouse gas emissions fall by 2050 under current policies?
+s.germany.how | How was Circularity in the German chemical industry modelled?
+s.germany.policy | Is chemical recycling good for the competitiveness of German industry?
+s.basque.find | What did Industrial decarbonisation in the Basque Country find? | At what carbon price does full electrification pay off?
+s.basque.number | What does it cost to cut CO2 in Basque glass furnaces?
+s.basque.how | How was Industrial decarbonisation in the Basque Country modelled?
+s.basque.policy | Can paper mills stop using natural gas?
+s.silesia.find | What did Decarbonising the Polish cement sector find? | What happens without pipelines?
+s.silesia.number | How low do cement emissions get by 2050 in the Polish cement study?
+s.silesia.how | How was Decarbonising the Polish cement sector modelled?
+s.silesia.policy | Should we build CO2 pipelines for cement plants, and what if they come late?
+s.rotterdam.find | What did Decarbonising the Port of Rotterdam find? | Does it just move production elsewhere?
+s.rotterdam.number | How much do climate impacts fall in the Port of Rotterdam study?
+s.rotterdam.how | How was Decarbonising the Port of Rotterdam modelled?
+s.rotterdam.policy | Does cleaning up the chemical industry need more lithium and other critical materials?
+# ── Models: what it is, what it covers or lacks, a practical question ──
+m.gcam | What is GCAM? | What does it not cover? | Who can use it, is it open?
+m.tiam | What kind of model is TIAM? | Which studies used it? | How far into the future does it run?
+m.prometheus | Tell me about PROMETHEUS | Does it cover transport? | Who developed it?
+m.e3me | What is E3ME good for? | Can it tell me about jobs? | What are its limitations?
+m.gemini | What is GEMINI-E3? | How many regions does it have? | Does it model carbon capture?
+m.nemesis | What is NEMESIS? | Does it cover the EU countries one by one? | What economic theory is it based on?
+m.muse | What is MUSE? | What makes it different from GCAM? | Which regions does it cover?
+m.aladin | What does ALADIN do? | Which vehicles does it cover? | Who built ALADIN?
+m.forecast | What is the FORECAST model? | Which sectors does it cover? | Does it do transport?
+m.eutimes | What is EU-TIMES? | Can it look at a single country? | Which studies used it?
+m.osemosys | What is OSeMOSYS? | Is it free to use? | Which countries has it been used for?
+m.wiliam | What is WILIAM? | Does it include behaviour and lifestyles? | What data does it need?
+m.enertyplan | What is EnergyPLAN? | What time step does it use? | Can I use it for a city?
+m.openprom | What is OPEN-PROM? | Where can I get the code? | Which studies used it?
+m.geme3 | What is GEM-E3? | Does it cover employment? | How does it differ from E3ME?
+m.diva | What is DIVA? | Does it cover adaptation costs? | Who made DIVA?
+m.atom | What does the ATOM model do? | Which policies can it test? | Where has it been applied?
+m.dreem | What is DREEM? | Can it calculate payback times for solar? | Who developed DREEM?
+m.mario | What is MARIO? | What can it not do? | Is MARIO open source?
+m.remindmfa | What is REMIND-MFA? | Which materials does it track? | Which studies used it?
+m.wisee | What is WISEE-EDM? | Which industries does it cover? | Who developed it?
+m.ices | What is ICES? | Does it cover climate damages? | How many regions?
+m.42 | What is the model called 42? | Which institute runs it? | Does it cover land use?
+m.climacred | What is CLIMACRED? | Who would use it? | Does it cover banks?
+m.calliope | What is Euro-Calliope? | Which sectors does it cover? | What resolution does it have?
+# ── Tools: what it is, and a need without a name ──
+t.actracker | What is the Climate Action Tracker? | How do I open it?
+t.enroads | What is En-ROADS? | Can I use it in a workshop with politicians?
+t.ndcexplorer | What does the NDC Explorer do? | Who made it?
+t.ar6 | Where do I find the IPCC AR6 scenarios? | Is that the same data as here?
+t.ngfs | What is the NGFS Scenarios Portal? | Is it for banks?
+t.barriers | Tell me about the Atlas of Climate Policy Barriers | Which countries does it cover?
+t.netzerotracker | Is there a tool that tracks net zero pledges? | What does it show?
+t.solar | Which tool shows how much sun a place gets? | And wind?
+t.adaptation | Which tools help with climate risk and adaptation? | Which one is best for a city?
+t.finance | Is there a tool to follow climate finance? | Who runs it?
+t.landuse | Which tool tracks deforestation? | Can I download data from it?
+t.ets | Where can I see which countries have emissions trading? | Is it a map?
+t.sbti | Is there a tool about company climate targets? | How do I open it?
+t.pyam | What is pyam? | Do I need to know Python?
+t.recovery | Is there a tool on COVID recovery policies in Europe? | Which countries are in it?
+# ── The platform: 60 single questions ──
+p.01 | I'm new here, where should I begin?
+p.02 | Who is responsible for the content of this website?
+p.03 | Who pays for all this?
+p.04 | Do I have to sign up to see the data?
+p.05 | I forgot my password, what now?
+p.06 | How do I make an account for my organisation?
+p.07 | Can I delete my account?
+p.08 | My confirmation email never arrived
+p.09 | How do I become an editor?
+p.10 | Our team has scenario results, how do we get them on the site?
+p.11 | My upload was rejected, why?
+p.12 | What format must my Excel file have?
+p.13 | How big can an upload be?
+p.14 | I uploaded a file but the numbers do not show up in the study
+p.15 | Can I publish my own study here?
+p.16 | Can I use these charts in a government report?
+p.17 | Can I use the data commercially?
+p.18 | What licence applies to the figures?
+p.19 | How should I reference a result in a policy brief?
+p.20 | Is there a DOI for the data?
+p.21 | How do I make my own chart?
+p.22 | How do I save a chart so I can come back to it?
+p.23 | Can I send a chart to a colleague?
+p.24 | How do I get a chart into PowerPoint?
+p.25 | Can I combine my own data with yours in a chart?
+p.26 | What does the coloured area around the line mean?
+p.27 | Why are there so many lines in this chart?
+p.28 | Can I embed a chart on our website?
+p.29 | How do I download everything in one go?
+p.30 | Can I open the download in Excel?
+p.31 | Is there an API for developers?
+p.32 | Can I get the data in Python?
+p.33 | Why should I believe a computer model?
+p.34 | Has anyone checked these results?
+p.35 | How old are these results?
+p.36 | Are these numbers real measurements?
+p.37 | Two studies give me different numbers, which one is right?
+p.38 | How likely is it that this scenario happens?
+p.39 | Is the site politically neutral?
+p.40 | Do you track me on this site?
+p.41 | What happens to what I type in this chat?
+p.42 | Who can see my private charts?
+p.43 | How do I turn off cookies?
+p.44 | How can I talk to a human?
+p.45 | Is there a phone number I can call?
+p.46 | I found an error in a study, who do I tell?
+p.47 | Can someone present this to our ministry?
+p.48 | How can I stay informed about new studies?
+p.49 | Can I use the site in French?
+p.50 | Answer me in German please
+p.51 | Are you a real person?
+p.52 | Can you make mistakes?
+p.53 | Can you run a scenario for my country?
+p.54 | What does Mt CO2/yr mean?
+p.55 | What is the difference between NDC and LTT scenarios?
+p.56 | Does this work on my phone?
+p.57 | Which EU projects are behind this?
+p.58 | Is there a training or tutorial?
+p.59 | What is a workspace?
+p.60 | Which country is covered best?

@@ -1,5 +1,5 @@
 {
-  "_comment": "Curated answers to questions about the platform itself, matched by apps/server/src/brain/knowledge.ts. `evidence` names where each fact is stated: `file` is a file of the website's source and `repo` a file of this repository, both with a `quote` that scripts/build_knowledge.mjs checks; `url` is a page on the web. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json.",
+  "_comment": "Curated answers to questions about the platform itself, matched by apps/server/src/brain/knowledge.ts. `evidence` names where each fact is stated: `file` is a file of the website's source and `repo` a file of this repository, both with a `quote` that scripts/build_knowledge.mjs checks; `url` is a page on the web. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json. An answer with a `study` is about a study's subject, for people who ask without naming the study; it is matched more strictly. `findings` puts the main findings of some studies in sentences that stand alone, each with the words of the study's page it rests on.",
   "faqs": [
     {
       "id": "what-is-iam-paris",
@@ -15,9 +15,7 @@
         "what is this",
         "what is the purpose of this platform"
       ],
-      "patterns": [
-        "^(so )?what( is|'s) (this|iam ?paris)( all)?( about)?\\W*$"
-      ],
+      "patterns": ["^(so )?what( is|'s) (this|iam ?paris)( all)?( about)?\\W*$"],
       "headline": "IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.",
       "text": "It holds {{studies}} studies from {{projects}} research projects, documentation of {{models}} models, and {{tools}} climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.",
       "sources": [
@@ -631,7 +629,10 @@
         "how good are the models",
         "is the data trustworthy",
         "how certain are the projections",
-        "how wrong can the models be"
+        "how wrong can the models be",
+        "why should I believe a computer model",
+        "are these numbers real measurements",
+        "can a computer model be right about the future"
       ],
       "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
       "text": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
@@ -692,9 +693,12 @@
         "what does the status of a study mean",
         "who checks the results",
         "are the results validated",
-        "which results are preliminary"
+        "which results are preliminary",
+        "has anyone checked these results",
+        "did other scientists review this",
+        "who verified these numbers"
       ],
-      "headline": "Some are: a study's page shows its status, such as peer-reviewed or preliminary, where the team has recorded one.",
+      "headline": "Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one.",
       "text": "Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.",
       "sources": [
         {
@@ -734,7 +738,9 @@
         "how likely is this scenario",
         "what is the probability of these scenarios",
         "difference between a projection and a forecast",
-        "which scenario is most likely"
+        "which scenario is most likely",
+        "how likely is it that this scenario happens",
+        "how probable are these scenarios"
       ],
       "headline": "No, they are projections: what would happen if a scenario's assumptions held, not what will happen.",
       "text": "No scenario here comes with a probability. The useful reading is the difference between two scenarios, which shows what a policy choice changes.",
@@ -980,10 +986,13 @@
         "how do I compare two studies",
         "can I mix numbers from two studies",
         "is it fair to compare these studies",
-        "why do two studies give different numbers"
+        "why do two studies give different numbers",
+        "two studies give me different numbers, which one is right",
+        "which study is right if they disagree",
+        "two studies contradict each other"
       ],
-      "headline": "Yes, with care: compare the same variable, region, unit and year, and check that the scenarios mean the same.",
-      "text": "Differences between studies often come from how a scenario was designed rather than from the models. Check also which model versions ran and whether the results were harmonised to common historical data.",
+      "headline": "Two studies can differ and both be sound, so compare like with like: the same variable, region, unit and year.",
+      "text": "Check first that the scenarios mean the same: differences between studies often come from how a scenario was designed rather than from the models. Then check which model versions ran and whether the results were harmonised to common historical data.",
       "sources": [
         {
           "title": "Results",
@@ -1539,7 +1548,10 @@
         "what is the range in the graph",
         "how to read the graph",
         "what does the band around the line mean",
-        "what is the coloured area around the line"
+        "what is the coloured area around the line",
+        "what does the coloured area around the line mean",
+        "what is the coloured band on the chart",
+        "what does the grey area show"
       ],
       "headline": "The line is the median of the models, and the band runs from the lowest to the highest model.",
       "text": "A wide band means the models disagree. It is not a margin of error or a probability. With a single model there is no band.",
@@ -1804,8 +1816,6 @@
         "can I send a chart to a colleague",
         "how do I get a link to my chart",
         "how do I make my folder public",
-        "who can see my charts",
-        "are my folders private",
         "can I share my analysis",
         "present my charts to others"
       ],
@@ -1890,7 +1900,9 @@
         "download the whole dataset",
         "is there a bulk download",
         "how do I get the data of a study",
-        "get the data as a spreadsheet"
+        "get the data as a spreadsheet",
+        "can I open the download in excel",
+        "does the download work in excel"
       ],
       "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
       "text": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
@@ -2001,7 +2013,10 @@
         "how should my data be formatted",
         "why was my file rejected",
         "file format for uploading results",
-        "template for results"
+        "template for results",
+        "my upload was rejected",
+        "what does my excel file have to look like",
+        "why does the site refuse my file"
       ],
       "headline": "One row for each model, scenario, region and variable with its unit, and one column for each year.",
       "text": "The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
@@ -2196,7 +2211,9 @@
         "I uploaded a file but cannot see it",
         "the study page does not show my data",
         "upload failed",
-        "my batch is missing from the results"
+        "my batch is missing from the results",
+        "I uploaded results but the numbers do not show up in the study",
+        "my numbers are not on the study page"
       ],
       "headline": "New data can take up to 30 minutes to appear in a study's filters.",
       "text": "If it is still missing, open the batch in the dashboard: its Study panel should name the study. If it says no study has this workspace code, assign it again. Errors marked as server or configuration problems are not caused by your file; try again and report the code if they return.",
@@ -2242,7 +2259,10 @@
         "why should I create an account",
         "is registration required",
         "what do I get with an account",
-        "can I use it without signing up"
+        "can I use it without signing up",
+        "do I have to sign up to see the data",
+        "can I see the results without an account",
+        "do I need to log in to read a study"
       ],
       "headline": "No, reading, charting and downloading need no account.",
       "text": "An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit.",
@@ -2282,8 +2302,9 @@
         "how to log in",
         "I cannot sign in",
         "I did not get the verification email",
-        "I forgot my password",
-        "sign in page"
+        "sign in page",
+        "my confirmation email never arrived",
+        "I got no confirmation email"
       ],
       "headline": "Create one on the registration page, then confirm your address with the link sent by email.",
       "text": "After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.",
@@ -2417,7 +2438,7 @@
         "is there a support address",
         "who can I ask for help",
         "where do I send feedback",
-        "phone number"
+        "how can I talk to a human"
       ],
       "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
       "text": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
@@ -2500,10 +2521,12 @@
         "how do I change my cookie settings",
         "is this gdpr compliant",
         "who can see my personal data",
-        "turn off cookies"
+        "turn off cookies",
+        "do you track me on this site",
+        "does this website track visitors"
       ],
-      "headline": "The site uses Google Analytics and Microsoft Clarity, and records IP addresses only in anonymised form.",
-      "text": "You can change your choice at any time under Cookie settings on the privacy page. HOLISTIC S.A. is responsible for personal data on the site.",
+      "headline": "The site uses Google Analytics and Microsoft Clarity to see how it is used, and you can change your choice at any time.",
+      "text": "Open Cookie settings on the privacy page to do so. IP addresses are recorded only in anonymised form. HOLISTIC S.A. is responsible for personal data on the site.",
       "sources": [
         {
           "title": "Privacy and cookies",
@@ -2548,9 +2571,11 @@
         "is this conversation private",
         "who reads my questions",
         "do you save my messages",
-        "are my questions used for training"
+        "are my questions used for training",
+        "what happens to what I type in this chat",
+        "where does what I write here go"
       ],
-      "headline": "Yes, the assistant keeps the messages of a conversation on its server so that it can continue it.",
+      "headline": "The assistant keeps the messages of a conversation on its server so that it can continue it.",
       "text": "The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept.",
       "sources": [
         {
@@ -2628,11 +2653,7 @@
         "give me example questions",
         "how do I use this assistant"
       ],
-      "patterns": [
-        "^(tell me )?what (do|can) you do\\W*$",
-        "^help( me)?( please)?\\W*$",
-        "^\\?+$"
-      ],
+      "patterns": ["^(tell me )?what (do|can) you do\\W*$", "^help( me)?( please)?\\W*$", "^\\?+$"],
       "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
       "text": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
       "sources": [
@@ -2680,7 +2701,10 @@
         "can you make a forecast for me",
         "can you simulate a policy",
         "can you calculate a new pathway",
-        "what are you not able to do"
+        "what are you not able to do",
+        "can you run a scenario for my country",
+        "can you model my country for me",
+        "can you run a simulation for my city"
       ],
       "headline": "I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.",
       "text": "If no study covers your question, the answer is not here, however good the question is. I also cannot say which policy is right or how likely a scenario is. Some apps in the library do let you try your own assumptions.",
@@ -2729,7 +2753,9 @@
         "what are you",
         "which AI model do you use",
         "how do you work",
-        "am I talking to a person"
+        "am I talking to a person",
+        "are you a real person or a robot",
+        "am I talking to a human or a machine"
       ],
       "headline": "I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages.",
       "text": "A language model helps me understand your question and word the answer; the numbers come straight from the results database. For a person, use the contact page.",
@@ -2895,7 +2921,9 @@
         "do you have social media",
         "are there any events",
         "how do I follow the project",
-        "any webinars or workshops"
+        "any webinars or workshops",
+        "how can I stay informed about new studies",
+        "can I get an alert when a new study appears"
       ],
       "headline": "The site has no newsletter or events page.",
       "text": "Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
@@ -2935,9 +2963,7 @@
         "is there a size limit for files",
         "max file size"
       ],
-      "patterns": [
-        "\\bmax(imum)? (file|upload) size\\b"
-      ],
+      "patterns": ["\\bmax(imum)? (file|upload) size\\b"],
       "headline": "An uploaded file can be up to 50 MB.",
       "text": "Excel (.xlsx, .xls) and CSV files work, with one sheet in the IAMC layout: a row per series and a column per year.",
       "sources": [
@@ -2974,7 +3000,7 @@
         "why does the graph have several lines"
       ],
       "patterns": [
-        "\\b(many|all these|each|the) lines?\\b.*\\b(chart|graph|plot|figure|mean)\\b",
+        "^(?!.*\\b(area|band|shad\\w+)\\b).*\\b(many|all these|each|the) lines?\\b.*\\b(chart|graph|plot|figure|mean)\\b",
         "\\bwhy\\b.*\\blines\\b"
       ],
       "headline": "Each line is one model in one scenario.",
@@ -3077,6 +3103,1533 @@
           "quote": "69 policy-relevant questions"
         }
       ]
+    },
+    {
+      "id": "forgot-password",
+      "ask": [
+        "I forgot my password",
+        "how do I reset my password",
+        "I lost my password",
+        "can I change my password",
+        "my password does not work",
+        "forgot my login",
+        "I cannot remember my password"
+      ],
+      "patterns": ["\\b(forgot|forgotten|remember|lost|reset|change)\\b.{0,20}\\bpassword\\b"],
+      "headline": "Write to iamparis-contact@holisticsa.gr and the team will help you back in.",
+      "text": "The site cannot reset a password by itself yet. You can still read, chart and download everything without signing in.",
+      "sources": [
+        {
+          "title": "Sign in",
+          "path": "/login"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Do I need an account?",
+          "text": "Do I need an account?"
+        },
+        {
+          "label": "How do I contact the team?",
+          "text": "How do I contact the team?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/auth/SignInForm.svelte",
+          "quote": "and we will help you back in"
+        },
+        {
+          "file": "src/lib/components/auth/SignInForm.svelte",
+          "quote": "There is no self-service reset yet"
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Reading, charting and downloading need no account."
+        }
+      ]
+    },
+    {
+      "id": "embed-chart",
+      "ask": [
+        "can I embed a chart on my website",
+        "can I place a graph on our own website",
+        "is there an embed code",
+        "can I show your charts on another site",
+        "embed a graph in a web page",
+        "iframe for a chart",
+        "can I put this graph on our homepage"
+      ],
+      "patterns": ["\\b(embed|iframe)\\b"],
+      "headline": "The site offers no embed code for charts, but you can put one on your page as a picture.",
+      "text": "In the Studio, choose Download figure and pick PNG, JPEG or SVG. To let readers explore the chart, link to a public folder in the Studio. Name the study as your source.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Folders",
+          "path": "/docs/folders",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I share a chart?",
+          "text": "How do I share a chart?"
+        },
+        {
+          "label": "How do I cite the data?",
+          "text": "How do I cite the data?"
+        },
+        {
+          "label": "Under what licence is the data?",
+          "text": "Under what licence is the data?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/charts/export/ChartExportModal.svelte",
+          "quote": "Size the chart for a slide, a paper or a poster."
+        }
+      ]
+    },
+    {
+      "id": "own-data-chart",
+      "ask": [
+        "can I combine my own data with yours in a chart",
+        "how do I use my own data in the studio",
+        "can I make a graph from my own file",
+        "plot my own numbers",
+        "can I add my own data to a chart"
+      ],
+      "headline": "Yes, the Studio can draw charts from your own files or from pasted data.",
+      "text": "Signed in, you can pick a file that you or your team uploaded. Without an upload, paste records as JSON in the site's data format. Each chart has one source, so to compare with a study, put two charts on the same board.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "File format",
+          "path": "/docs/file-format",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What format do results need?",
+          "text": "What format do results need?"
+        },
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/analysis/library/AnalysisPortal.svelte",
+          "quote": "Build charts from the results database, your own files or pasted data, and keep them in folders you can share."
+        },
+        {
+          "file": "src/lib/components/analysis/editor/tabs/DataTab.svelte",
+          "quote": "JSON in the IAMC format"
+        },
+        {
+          "file": "src/lib/components/analysis/editor/tabs/DataTab.svelte",
+          "quote": "Another study or upload clears the filters"
+        }
+      ]
+    },
+    {
+      "id": "private-charts",
+      "ask": [
+        "who can see my private charts",
+        "are my saved charts private",
+        "can others see my charts",
+        "is my private folder really private",
+        "can the administrators see my folders",
+        "who can see my folders",
+        "can other people see the charts I save"
+      ],
+      "headline": "Only you and the site's administrators can see a private folder and the charts in it.",
+      "text": "Folders start private. Anyone with the link can open a folder once you make it public. Without signing in, your folders stay in your own browser.",
+      "sources": [
+        {
+          "title": "Folders",
+          "path": "/docs/folders",
+          "kind": "docs"
+        },
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I share a chart?",
+          "text": "How do I share a chart?"
+        },
+        {
+          "label": "How do I save a chart?",
+          "text": "How do I save a chart?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Folders.svelte",
+          "quote": "folders are seen only by their owner and administrators."
+        },
+        {
+          "file": "src/lib/components/analysis/library/AnalysisGuide.svelte",
+          "quote": "Signed out, they stay in this browser."
+        }
+      ]
+    },
+    {
+      "id": "neutral",
+      "ask": [
+        "is the site politically neutral",
+        "is this platform independent",
+        "is there a political agenda behind this",
+        "are you biased",
+        "who decides what is published here",
+        "is this lobbying",
+        "do these results favour a policy"
+      ],
+      "headline": "The site presents research results and does not campaign for a policy, but judge its independence by who made and paid for each study.",
+      "text": "The projects are funded by the European Union, whose Commission does not take responsibility for the content. Each study page names the project and the models behind it, so you can check the assumptions yourself.",
+      "sources": [
+        {
+          "title": "Projects",
+          "path": "/projects"
+        },
+        {
+          "title": "Privacy and legal",
+          "path": "/privacy"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Who funds this?",
+          "text": "Who funds this?"
+        },
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "accept no responsibility for any use made of the information contained on this"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "provided for informational purposes only"
+        }
+      ]
+    },
+    {
+      "id": "phone-number",
+      "ask": [
+        "is there a phone number",
+        "can I call you",
+        "what is your telephone number",
+        "do you have a hotline",
+        "can I phone the team",
+        "give me a number to call"
+      ],
+      "patterns": ["\\b(phone|telephone) number\\b"],
+      "headline": "The site gives no phone number, so write to iamparis-contact@holisticsa.gr or use the contact form.",
+      "text": "The team replies by email. The postal address is HOLISTIC S.A., 507 Mesogion Avenue, Agia Paraskevi, 15343 Athens, Greece.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I report an error?",
+          "text": "How do I report an error?"
+        },
+        {
+          "label": "Who runs IAM PARIS?",
+          "text": "Who runs IAM PARIS?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/auth/contact.js",
+          "quote": "iamparis-contact@holisticsa.gr"
+        },
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "507 Mesogion Avenue"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "ask": [
+        "does this work on my phone",
+        "can I use this on a tablet",
+        "is there a mobile app",
+        "is there an app for my phone",
+        "does the site work on mobile",
+        "can I open it on a smartphone"
+      ],
+      "headline": "The site does not say, but it runs in a web browser, so you can open it on a phone and try.",
+      "text": "I know of no separate app to install. Large charts and tables are easier to read on a computer.",
+      "sources": [
+        {
+          "title": "IAM PARIS",
+          "path": "/"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I make a chart?",
+          "text": "How do I make a chart?"
+        },
+        {
+          "label": "How do I contact the team?",
+          "text": "How do I contact the team?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/StudyContent.svelte",
+          "quote": "fits on phones, where every image takes the full width"
+        }
+      ]
+    },
+    {
+      "id": "present-to-us",
+      "ask": [
+        "can someone present this to our ministry",
+        "can you give a talk to our team",
+        "can an expert explain the results to us",
+        "can we invite the researchers to a meeting",
+        "do you offer a briefing for policy makers",
+        "can the team give us a demo",
+        "could somebody explain this to our minister"
+      ],
+      "headline": "The site describes no such service, so ask the team through the contact page.",
+      "text": "Say which study you are interested in and who the audience is. For questions on one study, its Documents page lists the reports behind it.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Who runs IAM PARIS?",
+          "text": "Who runs IAM PARIS?"
+        },
+        {
+          "label": "Which studies are there?",
+          "text": "Which studies are there?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "We will reply to"
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "ask": [
+        "what is a workspace",
+        "what does workspace mean here",
+        "what is a workspace code",
+        "what are workspaces",
+        "is a workspace the same as a study"
+      ],
+      "headline": "A workspace is another name for a study.",
+      "text": "You meet it mostly in the dashboard. The workspace code is the short name that ties uploaded results to their study.",
+      "sources": [
+        {
+          "title": "Glossary",
+          "path": "/docs/glossary",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "Which studies are there?",
+          "text": "Which studies are there?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Workspace: The name Directus and the older tooling use for a study."
+        }
+      ]
+    },
+    {
+      "id": "on-warming",
+      "study": "world-headed",
+      "ask": [
+        "how hot will the planet be in 2100 if policies do not change",
+        "how warm will it get with the policies we have now",
+        "will existing policies keep warming below two degrees",
+        "is the world doing enough to stop climate change",
+        "will today's climate policies stop climate change",
+        "do existing climate policies keep us below two degrees"
+      ],
+      "headline": "Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study.",
+      "text": "That is the middle result for each case, from a study that ran several models. Keeping national pledges gives lower temperatures than current policies, but the Paris Agreement asks for well below 2 °C. These are model results for given assumptions, not forecasts.",
+      "sources": [
+        {
+          "title": "Where is the world headed?",
+          "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Global CO2 emissions under current policies",
+          "text": "Global CO2 emissions under current policies"
+        },
+        {
+          "label": "And if countries keep their pledges?",
+          "text": "What happens to emissions if countries keep their Glasgow pledges?"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Where is the world headed?” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "median 2100 temperature results at around 2.2-2.9°C"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "NDC constrained scenarios give lower 2100 temperatures than current policy constrained scenarios"
+        }
+      ]
+    },
+    {
+      "id": "on-eu-jobs-gdp",
+      "study": "eu-headed",
+      "ask": [
+        "is climate policy bad for the economy",
+        "do EU climate policies cost jobs",
+        "does climate policy hurt the European economy",
+        "what do climate policies do to employment in the EU",
+        "are climate policies good or bad for growth and jobs in Europe",
+        "what are the economic costs and gains of current EU climate policies",
+        "will climate policy create or destroy jobs in Europe",
+        "do climate policies cost jobs",
+        "does climate policy destroy jobs"
+      ],
+      "headline": "Models disagree on whether today's EU climate policies raise or lower GDP, but the two that report jobs find more of them in the long run.",
+      "text": "Two models (GEMINI-E3 and ICES) show a loss of GDP compared with no policy, NEMESIS shows almost no effect, and E3ME shows a gain. NEMESIS and E3ME both find a positive effect on total employment. The difference comes from how each model describes the economy.",
+      "sources": [
+        {
+          "title": "Where is the EU headed?",
+          "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "GDP in the EU to 2050",
+          "text": "GDP in the EU to 2050"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Where is the EU headed?” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "show negative GDP impacts of current policy efforts, relative to their no policy scenario"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "NEMESIS shows negligible GDP impacts, while E3ME projects positive impacts on GDP"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Both NEMESIS and E3ME models reveal positive impact of a long-term projection of current policy efforts on total employment"
+        }
+      ]
+    },
+    {
+      "id": "on-hydrogen-eu",
+      "study": "eu-headed",
+      "ask": [
+        "is green hydrogen going to happen in Europe",
+        "will the EU have enough green hydrogen",
+        "what role does hydrogen play in the EU's energy future",
+        "is hydrogen important for European industry",
+        "what is the future of hydrogen in Europe",
+        "does green hydrogen take off in Europe under current policies"
+      ],
+      "headline": "Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here.",
+      "text": "Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050.",
+      "sources": [
+        {
+          "title": "Where is the EU headed?",
+          "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Hydrogen production in the EU to 2050",
+          "text": "Hydrogen production in the EU to 2050"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Where is the EU headed?” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "current policies are not enough to drive a complete change from grey to green hydrogen in EU by 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Most hydrogen production in 2030 is expected to be grey"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "estimated at around 1% of total sector consumption in 2030 and 3.5% in 2050"
+        }
+      ]
+    },
+    {
+      "id": "on-stimulus",
+      "study": "covid-rec",
+      "ask": [
+        "what should governments fund to create green jobs",
+        "if we spend stimulus money on clean energy, which technology gives the most jobs and emission cuts",
+        "where should green recovery money go",
+        "which clean technology creates the most jobs",
+        "what is the best way to spend green stimulus money",
+        "does green recovery spending create jobs and cut emissions",
+        "which clean energy investments give jobs and lower emissions"
+      ],
+      "headline": "Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind.",
+      "text": "The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+      "sources": [
+        {
+          "title": "COVID recovery packages",
+          "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “COVID recovery packages” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "over 50% of their energy-focused green recovery packages in financing PV. over 10% in onshore wind"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "strongly depend on the country, preferred objective, and model applied"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "by 7%–48%, while mitigating the pandemic-related job losses by up to around 9% by the end of the decade"
+        }
+      ]
+    },
+    {
+      "id": "on-pledge-gap",
+      "study": "post-glasgow",
+      "ask": [
+        "how big is the gap between what countries promised at COP26 and what their laws deliver",
+        "do countries' climate promises match their policies",
+        "how far apart are climate pledges and actual policies",
+        "what is the gap between climate pledges and current policies worldwide",
+        "what would the Glasgow pledges achieve"
+      ],
+      "headline": "Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept.",
+      "text": "In 2030 the gap is smaller: 33 to 38 Gt with existing policies and 30 to 33 Gt if countries meet their 2030 targets. The study compares policies legislated before the Glasgow climate summit with what countries promised there, in four models.",
+      "sources": [
+        {
+          "title": "Post-Glasgow targets",
+          "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Global CO2 emissions under current policies and pledges",
+          "text": "Compare global CO2 emissions under current policies and NDC pledges"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Post-Glasgow targets” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "emissions are further reduced to 24-30 Gt by 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "reaching 30-33 Gt by 2030 and 19-23 Gt by 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the global emissions for 2050 will be further reduced to a range of 10-13 Gt"
+        }
+      ]
+    },
+    {
+      "id": "on-clean-power-date",
+      "study": "net-zero",
+      "ask": [
+        "by when does Europe's electricity have to be carbon free to reach climate neutrality",
+        "when should the EU phase out coal power",
+        "when must European power plants be carbon free",
+        "by when should the EU decarbonise its power sector",
+        "what year should Europe stop burning coal for power",
+        "what is the deadline for clean electricity in the EU"
+      ],
+      "headline": "The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes.",
+      "text": "All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+      "sources": [
+        {
+          "title": "EU path to net zero",
+          "path": "/results/paris-reinforce/eu-path-to-net-zero/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Coal power in the EU to 2050",
+          "text": "Electricity from coal in the EU to 2050"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “EU path to net zero” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "some models emphasised ramping up the deployment of renewable sources while others suggested to retain and even grow nuclear power in Europe"
+        }
+      ]
+    },
+    {
+      "id": "on-green-iron",
+      "study": "industrial-transf",
+      "ask": [
+        "would importing green iron make steel cheaper to decarbonise",
+        "does trade in green iron help the steel industry",
+        "is it cheaper to import green iron than to make it at home",
+        "what is the benefit of a global green iron market",
+        "should Europe import green iron",
+        "is trading green iron worth it"
+      ],
+      "headline": "Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds.",
+      "text": "The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+      "sources": [
+        {
+          "title": "Industrial transformation",
+          "path": "/results/ndc-aspects/industrial-transformation/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Industrial transformation” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "12-21% of global crude steel is produced from traded green iron in 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "resulting in cost savings of 2.2-3.9% of the global annual steel production costs"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Hence, the scenarios do not differ in CO2 emissions"
+        }
+      ]
+    },
+    {
+      "id": "on-forests",
+      "study": "afolu",
+      "ask": [
+        "can we count on planting trees to meet our climate targets",
+        "can planting trees solve climate change",
+        "is reforestation enough to reach net zero",
+        "is planting trees enough to stop climate change",
+        "can new forests solve climate change"
+      ],
+      "headline": "Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050.",
+      "text": "Limits on land decide how much. The low figure means 86 million hectares more forest, the high one 146 million, with no limits on how fast forests grow, on turning unused farmland into forest or on land for bioenergy. The study warns that models often overlook these limits. For comparison, another study here has the world emitting 32 to 36 billion tonnes in 2030.",
+      "sources": [
+        {
+          "title": "AFOLU transformation",
+          "path": "/results/ndc-aspects/afolu-transformation/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “AFOLU transformation” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "increases from 738 MtCO2.yr−1 through a forestland increase of 86 Mha in the fully constrained scenario to 1394 MtCO2.yr−1 through a forestland increase of 146 Mha when all constraints are relaxed"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "These factors, often overlooked in modelling exercises"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "reach levels of emissions between 32-36 GtCO2 in 2030"
+        }
+      ]
+    },
+    {
+      "id": "on-greece-solar-wind",
+      "study": "energy-systems",
+      "ask": [
+        "should Greece bet on rooftop solar or on big wind farms",
+        "is solar or wind better for Greece",
+        "is decentralised energy more expensive for Greece",
+        "what is better for Greece, rooftop solar or large wind parks",
+        "does local solar cost more than big renewable projects in Greece",
+        "should Greece go for centralised or decentralised renewables"
+      ],
+      "headline": "In Greece, more solar on roofs costs the power system more, but the people who own the panels gain.",
+      "text": "If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+      "sources": [
+        {
+          "title": "People-centered national energy systems",
+          "path": "/results/enclude/people-centered-national-energy-systems/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Solar and wind capacity in Greece to 2050",
+          "text": "Solar and wind capacity in Greece to 2050"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “People-centered national energy systems” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "solar and wind capacities reach 33 GW and 23.9 GW by 2050, respectively, compared to 50.5 GW for solar and 27.7 GW for wind in the Decentralized case"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "additional 22.5 billion € of capital investments, while 21.6 billion € of variable cost expenditures will be saved"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "will lead to cost savings of 4.8 billion €"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the Decentralized case shows higher profitability compared to the BAU case"
+        }
+      ]
+    },
+    {
+      "id": "on-pv-support",
+      "study": "power-people",
+      "ask": [
+        "what subsidy should households get for solar panels",
+        "is net metering or a feed-in tariff better to get households to install solar panels",
+        "which support scheme works best for rooftop solar",
+        "net metering versus feed-in tariff",
+        "how should governments support home solar panels",
+        "what policy gets more people to put solar on their roof",
+        "is a feed-in tariff better than net metering"
+      ],
+      "headline": "A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner.",
+      "text": "In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+      "sources": [
+        {
+          "title": "Power to the People transitions in EU cities",
+          "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How long until solar pays back?",
+          "text": "How long until rooftop solar pays back?"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Power to the People transitions in EU cities” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "a FiT policy with a fixed rate of 87 €/MWh is projected to drive the highest adoption of small-scale solar PV in the residential sector by 2030"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "more than double the emission reduction compared to either net metering or net metering with BESS"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Athens. Familiar World: Net metering payback period (years): 3.9; FiT payback period (years): 7.4. Unified World: Net metering payback period (years): 5.5; FiT payback period (years): 9.2. Fragmented World: Net metering payback period (years): 3.0; FiT payback period (years): 5.8"
+        }
+      ]
+    },
+    {
+      "id": "on-pv-payback",
+      "study": "power-people",
+      "ask": [
+        "how soon do rooftop panels pay for themselves in Athens",
+        "how long until rooftop solar pays back in Athens",
+        "how long until rooftop solar pays back",
+        "what is the payback time of solar panels at home",
+        "when do home solar panels pay off in Greece",
+        "payback period of rooftop PV in Paris"
+      ],
+      "headline": "Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices.",
+      "text": "With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+      "sources": [
+        {
+          "title": "Power to the People transitions in EU cities",
+          "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Net metering or a feed-in tariff?",
+          "text": "Is net metering or a feed-in tariff better to get households to install solar panels?"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Power to the People transitions in EU cities” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Athens. Familiar World: Net metering payback period (years): 3.9"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Fragmented World: Net metering payback period (years): 1.6; FiT payback period (years): 4.1"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Net metering payback period (years): 6.7; FiT payback period (years): 10.4. Fragmented World: Net metering payback period (years): 3.5"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Marseille. Familiar World: Payback period (years): 8.2. Unified World: Payback period (years): 8.5. Fragmented World: Payback period (years): 7.9"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Paris. Familiar World: Payback period (years): 10.1. Unified World: Payback period (years): 10.5. Fragmented World: Payback period (years): 9.6"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Copenhagen. Familiar World: Net metering payback period (years): 2.9; FiT payback period (years): 9.5. Unified World: Net metering payback period (years): 4.3"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Net metering payback period (years): 1.9; FiT payback period (years): 4.5"
+        }
+      ]
+    },
+    {
+      "id": "on-eu-independence",
+      "study": "study-2",
+      "ask": [
+        "could Europe run on renewables only without importing energy",
+        "can Europe be energy independent",
+        "is a 100% renewable energy system possible in Europe",
+        "can the EU live without energy imports",
+        "does renewable energy make Europe less dependent on other countries",
+        "is Europe able to run on wind and sun alone"
+      ],
+      "headline": "A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority.",
+      "text": "The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+      "sources": [
+        {
+          "title": "Enhancing renewable energy system metrics",
+          "path": "/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Enhancing renewable energy system metrics” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "it is feasible to construct 100% renewable energy system scenarios without relying on energy imports if this is a political priority. This finding arises from the Smart Energy Europe scenario"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "renewable energy systems are less reliant on foreign supply chains than fossil-fuel-based energy systems"
+        }
+      ]
+    },
+    {
+      "id": "on-steel-share",
+      "study": "study-4",
+      "ask": [
+        "is steel bad for the climate",
+        "what share of emissions does the steel industry cause",
+        "how polluting is steel production",
+        "does the steel industry pollute a lot",
+        "how bad is steel for the climate"
+      ],
+      "headline": "Making steel in blast furnaces causes about 7% of the world's CO2 emissions.",
+      "text": "The figure is from the IPCC and quoted in a study on European steel. Making more steel from scrap, using hydrogen instead of coal, and capturing the CO2 could each lower it a lot.",
+      "sources": [
+        {
+          "title": "Implications of EU steel industry relocation",
+          "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Would importing green iron help?",
+          "text": "Would importing green iron make steel cheaper to decarbonise?"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Implications of EU steel industry relocation” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "This process is responsible for 7% of global CO2 emissions (IPCC, 2022)"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "increased secondary steel production, hydrogen or natural gas-based iron ore reduction, and carbon capture and storage (CCS)"
+        }
+      ]
+    },
+    {
+      "id": "on-smaller-cars",
+      "study": "circularity-in-eu-passenger-cars",
+      "ask": [
+        "would smaller cars make Europe less dependent on imported steel",
+        "do smaller cars reduce steel imports",
+        "does making lighter cars cut Europe's steel dependence",
+        "can circular car design reduce EU steel imports",
+        "do smaller cars cut steel imports"
+      ],
+      "headline": "Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%.",
+      "text": "Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+      "sources": [
+        {
+          "title": "Circularity in EU passenger cars",
+          "path": "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Circularity in EU passenger cars” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "would stay effectively unchanged at about 17%"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "by up to 13%"
+        }
+      ]
+    },
+    {
+      "id": "on-recycled-content",
+      "study": "circularity-in-eu-plastic-packaging",
+      "ask": [
+        "do recycled content targets for bottles make Europe less dependent on imports",
+        "do recycling targets reduce plastic imports",
+        "does recycling plastic make Europe independent",
+        "are recycled plastic quotas good for European independence",
+        "is reuse better than recycling for plastic bottles",
+        "do recycled content targets reduce imports"
+      ],
+      "headline": "Targets for recycled content in packaging replace imports of new PET plastic with imports of recycled PET, so they do not make Europe independent.",
+      "text": "From the mid-2030s Europe would need more recycled PET than it can produce, by about 0.7 to 0.8 million tonnes a year in 2050. Reuse and lighter packaging go further, because less material has to be made. Dependence falls only if Europe also protects its own production.",
+      "sources": [
+        {
+          "title": "Circularity in EU plastic packaging",
+          "path": "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Circularity in EU plastic packaging” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "finds the EU becoming a net importer of recyclate from the mid-2030s under every scenario, including the baseline: around 0.79 Mt by 2050 under R1, 0.83 Mt under R2, 0.72 Mt under R3"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Reuse and lightweighting genuinely reduce the material that must be produced"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the balance only improves if domestic primary production is deliberately defended"
+        }
+      ]
+    },
+    {
+      "id": "on-chemical-recycling",
+      "study": "transience-germany-case",
+      "ask": [
+        "is chemical recycling good for the competitiveness of German industry",
+        "does chemical recycling help the German economy",
+        "is chemical recycling worth it for Germany",
+        "does chemical recycling of plastic pay off",
+        "does chemical recycling cut emissions"
+      ],
+      "headline": "Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken.",
+      "text": "Chemical recycling does make Germany less exposed to oil price shocks, because it replaces oil-based naphtha. It does not raise electricity prices, and it saves few emissions by itself: those depend on climate policy.",
+      "sources": [
+        {
+          "title": "Circularity in the German chemical industry",
+          "path": "/results/transience/circularity-in-the-german-chemical-industry/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Circularity in the German chemical industry” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "would reduce exposure to oil-price shocks by replacing fossil naphtha. However, without additional investment, the higher demand for capital and inputs would raise production costs and weaken competitiveness"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Electricity prices do not respond"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "The deepest cuts come from ambitious climate policy and high oil prices, not from recycling"
+        }
+      ]
+    },
+    {
+      "id": "on-paper-mills",
+      "study": "transience-basque-case",
+      "ask": [
+        "can paper be made without fossil fuels",
+        "how can paper factories get rid of gas",
+        "can paper mills stop using natural gas",
+        "how can the paper industry decarbonise",
+        "how does the pulp and paper industry get off gas",
+        "what replaces gas in paper production",
+        "can the paper industry run on heat pumps"
+      ],
+      "headline": "Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035.",
+      "text": "Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. Heat pumps supply the low-temperature steam, with biomass boilers behind them. The study does not limit how much biomass is available, so it may count on too much.",
+      "sources": [
+        {
+          "title": "Industrial decarbonisation in the Basque Country",
+          "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Industrial decarbonisation in the Basque Country” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Natural gas falls from around 7.21 million GJ a year in 2025 to about 2.54 million GJ in 2030 and to zero from 2035"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "heat pumps as the most competitive technology for low-temperature steam"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "contains no explicit sustainability, availability or competing-use constraints on biomass"
+        }
+      ]
+    },
+    {
+      "id": "on-glass-electric",
+      "study": "transience-basque-case",
+      "ask": [
+        "how do we clean up glass production",
+        "what does it cost to cut CO2 in Basque glass furnaces",
+        "at what carbon price does full electrification of glass pay off",
+        "is it cheaper to electrify glass furnaces",
+        "how can glass making be decarbonised",
+        "what does it cost to decarbonise the glass industry",
+        "what does cleaner glass production cost"
+      ],
+      "headline": "Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.",
+      "text": "Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+      "sources": [
+        {
+          "title": "Industrial decarbonisation in the Basque Country",
+          "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Industrial decarbonisation in the Basque Country” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "at abatement costs below 50 €/t CO₂"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "only above a CO₂ price of roughly 100 €/t"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "it is cheaper than the conventional furnace"
+        }
+      ]
+    },
+    {
+      "id": "on-co2-pipelines",
+      "study": "transience-silesia-case",
+      "ask": [
+        "what if the CO2 pipeline network is not ready in time",
+        "should we build CO2 pipelines for cement plants, and what if they come late",
+        "does cement need CO2 pipelines",
+        "what happens if CO2 pipelines are delayed",
+        "what if carbon transport and storage comes late",
+        "are CO2 pipelines worth it for the cement industry",
+        "does delaying carbon storage save money"
+      ],
+      "headline": "Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest 60% more by 2040.",
+      "text": "That is €820 million instead of €510 million, because plants have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
+      "sources": [
+        {
+          "title": "Decarbonising the Polish cement sector",
+          "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "CO2 emissions from cement in Poland",
+          "text": "CO2 emissions from cement in Poland"
+        },
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Decarbonising the Polish cement sector” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "cumulative capital investment under delayed infrastructure reaches €820 million against €510 million in the baseline — 60% higher"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Poland becomes a competitive net exporter of low-carbon clinker"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "The binding constraint on cement decarbonisation is carbon logistics, not fuel choice"
+        }
+      ]
+    },
+    {
+      "id": "on-cement-zero",
+      "study": "transience-silesia-case",
+      "ask": [
+        "can cement become climate neutral",
+        "can the European cement industry reach net zero",
+        "is carbon neutral cement possible",
+        "how does cement get to zero emissions",
+        "can cement production reach net zero"
+      ],
+      "headline": "Europe's cement industry can go below zero: in one study its net CO2 emissions fall from 97 million tonnes in 2025 to minus 16 million by 2050.",
+      "text": "That needs carbon capture at every kiln, and CO2 pipelines and storage built on time. The balance drops below zero because CO2 from waste biomass is captured too. The industry would use about 15% more energy.",
+      "sources": [
+        {
+          "title": "Decarbonising the Polish cement sector",
+          "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Decarbonising the Polish cement sector” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Net emissions fall from 97 Mt CO₂ in 2025 to a net-negative balance of −16 Mt CO₂ by 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "with carbon capture at every kiln"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "aggregate energy consumption rises about 15%"
+        }
+      ]
+    },
+    {
+      "id": "on-critical-materials",
+      "study": "transience-rotterdam-case",
+      "ask": [
+        "will there be enough lithium for clean industry",
+        "does cleaning up the chemical industry need more lithium and other critical materials",
+        "does decarbonising industry raise demand for critical raw materials",
+        "which critical materials does green chemistry need",
+        "does a clean chemical industry need more metals",
+        "does green hydrogen need rare metals"
+      ],
+      "headline": "Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045.",
+      "text": "Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+      "sources": [
+        {
+          "title": "Decarbonising the Port of Rotterdam",
+          "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Decarbonising the Port of Rotterdam” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Lithium extraction rises by more than an order of magnitude between 2025 and 2045"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Iridium shows one of the strongest relative increases"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Copper and nickel rise moderately to 2045"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "assessing industrial decarbonisation on greenhouse gases alone will systematically miss where the burden goes"
+        }
+      ]
+    },
+    {
+      "id": "on-relocated-chemicals",
+      "study": "transience-rotterdam-case",
+      "ask": [
+        "will chemical companies leave Rotterdam",
+        "does cleaning up Rotterdam just move production elsewhere",
+        "does decarbonising chemicals push production abroad",
+        "does the port of Rotterdam lose its chemical industry",
+        "does decarbonisation move pollution to other countries",
+        "is the climate gain in Rotterdam only from producing less"
+      ],
+      "headline": "In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it.",
+      "text": "Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly.",
+      "sources": [
+        {
+          "title": "Decarbonising the Port of Rotterdam",
+          "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+          "kind": "study"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What else did this study find?",
+          "text": "What did “Decarbonising the Port of Rotterdam” find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "total polymer production at the port falls from about 1.5 Mt per year in 2025 to around 0.8 Mt in 2050"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "reflects producing less in Rotterdam, not producing more cleanly"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "The burden associated with the relocated production does not disappear"
+        }
+      ]
     }
-  ]
+  ],
+  "findings": {
+    "world-headed": [
+      {
+        "text": "Under the policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 (middle results of the models).",
+        "evidence": ["median 2100 temperature results at around 2.2-2.9°C"]
+      },
+      {
+        "text": "Under current policies the world still emits 32 to 36 billion tonnes of CO2 a year in 2030 and 26 to 40 billion tonnes in 2050.",
+        "evidence": [
+          "reach levels of emissions between 32-36 GtCO2 in 2030 and 26-40 GtCO2 in 2050"
+        ]
+      },
+      {
+        "text": "If countries keep their national pledges (NDCs), emissions are slightly lower than under current policies, and so is the temperature in 2100.",
+        "evidence": [
+          "slightly lower than the Current Policy scenarios",
+          "NDC constrained scenarios give lower 2100 temperatures than current policy constrained scenarios"
+        ]
+      }
+    ],
+    "eu-headed": [
+      {
+        "text": "With current policies, EU CO2 emissions fall by 33% to 45% by 2030 compared with 1990: the old 40% target is within reach, the 55% target is not.",
+        "evidence": [
+          "reaching in 2030 -33% to -45% of CO2 emissions compared to 1990",
+          "not yet the new EU Green Deal objective of a 55% GHG reduction target"
+        ]
+      },
+      {
+        "text": "By 2050, EU CO2 emissions are 43% to 76% below 1990 in the models, which is not climate neutrality.",
+        "evidence": ["−43% to −76% compared to 1990"]
+      },
+      {
+        "text": "Energy supply, such as power plants, brings the largest part of the emission cuts between 2020 and 2050, 47% on average.",
+        "evidence": [
+          "Energy supply is the largest contributor of emissions cuts between 2020 and 2050 in almost all models (with an average of 47%)"
+        ]
+      }
+    ],
+    "covid-rec": [
+      {
+        "text": "In the EU, recovery money spent in the best way on clean power would close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+        "evidence": [
+          "by 7%–48%, while mitigating the pandemic-related job losses by up to around 9% by the end of the decade"
+        ]
+      },
+      {
+        "text": "The best packages put over half of their clean energy money into solar power and over a tenth into onshore wind.",
+        "evidence": [
+          "over 50% of their energy-focused green recovery packages in financing PV. over 10% in onshore wind"
+        ]
+      },
+      {
+        "text": "Recovery packages in the United States and India would contribute much less to their climate targets, 0% to 3%.",
+        "evidence": ["contribute significantly less, with contributions in the range of 0%–3%"]
+      }
+    ],
+    "afolu": [
+      {
+        "text": "Forests could remove or save 738 to 1,394 million tonnes of CO2 a year on average between 2020 and 2050, depending on how freely land use can change.",
+        "evidence": [
+          "increases from 738 MtCO2.yr−1 through a forestland increase of 86 Mha in the fully constrained scenario to 1394 MtCO2.yr−1"
+        ]
+      },
+      {
+        "text": "The low figure needs 86 million hectares more forest, the high one 146 million hectares.",
+        "evidence": ["86 Mha", "146 Mha when all constraints are relaxed"]
+      },
+      {
+        "text": "In northern regions such as North America the gain comes from forests that can expand faster; in tropical regions such as Southeast Asia it comes from less deforestation, when unused farmland can become forest and little land is needed for bioenergy.",
+        "evidence": [
+          "unconstrained forest expansion rates mostly increase A/R potentials in northern regions",
+          "unconstrained UAL conversion and low bioenergy demand mostly increase RDF potentials in tropical regions"
+        ]
+      }
+    ],
+    "transience-silesia-case": [
+      {
+        "text": "Without CO2 pipelines, Poland's cement industry would spend more on decarbonisation, not less: €820 million by 2040 instead of €510 million.",
+        "evidence": [
+          "Poland's cement industry would spend more on decarbonisation, not less",
+          "reaches €820 million against €510 million in the baseline"
+        ]
+      },
+      {
+        "text": "For the European cement industry as a whole, net CO2 emissions fall from 97 million tonnes in 2025 to 16 million tonnes below zero by 2050, if pipelines and storage arrive on time.",
+        "evidence": [
+          "Net emissions fall from 97 Mt CO₂ in 2025 to a net-negative balance of −16 Mt CO₂ by 2050"
+        ]
+      },
+      {
+        "text": "The cost of making cement rises from around €80 a tonne in 2025 to a peak near €220 in 2035, because the carbon price climbs faster than carbon capture can be installed.",
+        "evidence": [
+          "Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035"
+        ]
+      }
+    ],
+    "transience-basque-case": [
+      {
+        "text": "In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100 per tonne.",
+        "evidence": [
+          "at abatement costs below 50 €/t CO₂",
+          "only above a CO₂ price of roughly 100 €/t"
+        ]
+      },
+      {
+        "text": "Paper mills use no natural gas from 2035: heat pumps and biomass replace it.",
+        "evidence": [
+          "to zero from 2035",
+          "heat pumps as the most competitive technology for low-temperature steam"
+        ]
+      },
+      {
+        "text": "In cement no single technology is enough: plants first change fuel, then add carbon capture in steps from about 2035.",
+        "evidence": [
+          "Cement is where the screening step is least able to answer on its own",
+          "Around 2035 it adds Leilac calcination"
+        ]
+      }
+    ],
+    "study-6": [
+      {
+        "text": "If countries keep their pledges and long-term targets, the results match scenarios that keep warming to about 2 °C; with less ambition they match scenarios above 2 °C.",
+        "evidence": [
+          "are aligned with AR6 SSP2 C2 and C3 futures",
+          "are within the range of >2°C futures"
+        ]
+      },
+      {
+        "text": "The two models differ more when ambition is low: TIAM then cuts emissions more than GCAM.",
+        "evidence": ["TIAM projects higher emissions reductions that GCAM"]
+      }
+    ],
+    "study-3": [
+      {
+        "text": "When a technology is limited, the TIAM model invests early in other clean technologies, saves energy and uses more electricity, because it can see the whole future.",
+        "evidence": [
+          "dictates early investments, due to earlier implementation of alternative mitigation technologies alongside energy efficiency measures, increasing electrification"
+        ]
+      },
+      {
+        "text": "GCAM and PROMETHEUS, which decide step by step, differ less from each other.",
+        "evidence": [
+          "Differences between GCAM and PROMETHEUS are less pronounced, which can be attributed to the myopic nature of the models"
+        ]
+      }
+    ],
+    "ndcs-impacts": [
+      {
+        "text": "National pledges and long-term targets cut CO2 emissions from power generation by 90% to 94% by 2050 compared with current policies.",
+        "evidence": ["reaching reductions of 90–94% by 2050"]
+      },
+      {
+        "text": "In industry, pledges cut emissions by 3% to 7% in 2030, and by more than 25% in 2050 once long-term targets are added.",
+        "evidence": [
+          "would lead to a 3–7% reduction in industry-related emissions compared to CP scenario in 2030",
+          "reductions larger than 25% from CP levels in both models"
+        ]
+      },
+      {
+        "text": "In buildings the cut is 31% to 39% by 2050; in transport it is 8% to 67%, depending on the model.",
+        "evidence": [
+          "models showing a 31–39% reduction compared to CP levels in 2050",
+          "a mere 8% reduction in global transport CO2 emissions in GCAM"
+        ]
+      }
+    ],
+    "index-decomp": [
+      {
+        "text": "Renewables do most to cut CO2 from the EU's power sector: between 31% (NEMESIS) and 74% (GCAM), depending on the model.",
+        "evidence": ["range from -31% relative emission reduction in NEMESIS to -74% in GCAM"]
+      },
+      {
+        "text": "Carbon capture helps only from 2035 and only in two models, GCAM and EU-TIMES.",
+        "evidence": [
+          "The application of CCS to reduce emissions starts in 2035 for GCAM and EU TIMES, it is not used in the other two models"
+        ]
+      },
+      {
+        "text": "Nuclear power's share shrinks in every model except GCAM, where it stays at about 27%.",
+        "evidence": [
+          "The share of nuclear in the power mix decreases in all models except for GCAM, where the share of nuclear stays almost constant at around 27%"
+        ]
+      }
+    ]
+  }
 }

@@ -189,10 +189,6 @@ const SYNONYMS = [
   "renovate renovation retrofit retrofitting insulate insulation",
   "diet meat vegetarian eat food",
   "promise promised pledge pledged ndc",
-  "import imported abroad foreign",
-  "factory plant mill",
-  "household home citizen prosumer",
-  "relocate relocation leakage move abroad",
   "building house housing home heating cooling residential insulation",
   "industry industrial factory manufacturing steel cement chemical",
   "electricity power grid",
@@ -216,10 +212,6 @@ const SYNONYMS = [
   "barrier obstacle hurdle challenge",
   "policy law legislation regulation",
   "target goal objective",
-  "expensive cheap cheaper costly cost price",
-  "independent dependent dependence independence reliance rely",
-  "kill destroy cost lose",
-  "netzero zero neutral clean decarbonization",
   "finding result conclusion",
   "upload import submit",
   "delete remove",
@@ -486,7 +478,7 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
       if (passage.study !== options.study) return;
       const wanted = method ? METHODS.test(passage.heading ?? "") : main.has(at);
       if (!wanted || passage.path?.endsWith("/library")) return;
-      scores.set(at, (scores.get(at) ?? 0) + 4);
+      scores.set(at, (scores.get(at) ?? 0) + (passage.heading === "Introduction" ? 2.5 : 4));
       matched.set(at, Math.max(matched.get(at) ?? 0, total));
     });
   const hits: Hit[] = [];
@@ -641,8 +633,6 @@ const curated = read("faq") as {
 const checked = curated.faqs.map((faq) => ({
   study: faq.study,
   asks: faq.ask.map(faq.study ? subjectTokens : faqTokens),
-  /** Every word its wordings and the answer itself use. */
-  vocabulary: new Set(subjectTokens(`${faq.ask.join(" ")} ${faq.headline} ${faq.text}`)),
   wordings: new Set(faq.ask.map((ask) => raw(ask).join(" "))),
   patterns: (faq.patterns ?? []).map((pattern) => new RegExp(pattern, "i")),
   faq: {
@@ -688,50 +678,44 @@ const subjectFrequency = new Map<string, number>();
 for (const { asks } of subjects)
   for (const word of new Set(asks.flat()))
     subjectFrequency.set(word, (subjectFrequency.get(word) ?? 0) + 1);
-/** A word none of these answers uses names something they do not talk about: another country, fuel or year. */
+/** A word none of these wordings uses names something they do not talk about. */
 const subjectWeight = (word: string) => {
   const n = subjectFrequency.get(word);
-  if (!n) return /\d/.test(word) || related.has(word) || postings.has(word) ? 4 : 2;
-  return 0.5 + Math.log(1 + subjects.length / n);
+  return n ? 0.5 + Math.log(1 + subjects.length / n) : 5;
 };
-const SUBJECT_CONFIDENT = 0.66;
+const SUBJECT_CONFIDENT = 0.85;
 /** Asks for figures or a list: the data, the studies and the models answer that. */
 const ASKS_DATA =
-  /^\s*(show|plot|draw|chart|graph|list|compare|download|find)\b|\b(anything|something|have you|do you have|chart|graph|plot|table|stud(y|ies)|models?|scenarios?|tools?|compare|per capita|[tg]wh?|[mg]t|ej|19\d\d|20[0-24-9]\d)\b|\bhow (much|many)\b.*\b20\d\d\b/i;
+  /^\s*(show|plot|draw|chart|graph|list|compare|download|find)\b|\b(anything|something|have you|do you have|iam ?paris|chart|graph|plot|table|stud(y|ies)|models?|scenarios?|tools?|compare|per capita|[tg]wh?|[mg]t|ej|(19|20)\d\d|how (much|many))\b/i;
+const QUANTITY =
+  /\b(emi(t|ts|tted|ssions?)|co2|temperatures?|warming|prices?|generation|capacity|demand|consumption|gdp)\b/i;
+const PLACE =
+  /\b(eu|europe\w*|gree(ce|k)|german\w*|chin(a|ese)|india\w*|pol(and|ish)|netherlands|dutch|france|french|world\w*|global\w*|countr(y|ies))\b/i;
 
 /**
- * The checked answer to a question about the subject of a study, asked without naming the study:
- * "do climate policies cost jobs". It takes nearly the same words, or a word of the same group.
+ * The checked finding that answers a question asked without naming the study, only in very nearly
+ * one of its own wordings: a word it does not know, a year, or a quantity with a place leaves the
+ * question to the data and the studies.
  */
 function matchSubject(plain: string): { faq: Faq; score: number } | undefined {
-  if (ASKS_DATA.test(plain) || raw(plain).length < 4) return undefined;
-  const said = subjectTokens(plain).map((word) => {
-    if (subjectFrequency.has(word) || postings.has(word)) return word;
-    return nearest(word, [...subjectFrequency.keys()], (w) => subjectFrequency.get(w) ?? 0) ?? word;
-  });
+  if (ASKS_DATA.test(plain) || (QUANTITY.test(plain) && PLACE.test(plain))) return undefined;
+  const said = subjectTokens(plain);
   if (said.length < 2) return undefined;
-  const shared = (word: string, others: readonly string[]) =>
+  const shared = (word: string, others: string[]) =>
     others.includes(word) ? 1 : others.some((other) => related.get(word)?.has(other)) ? 0.7 : 0;
-  const weight = (words: string[], others?: Iterable<string>) => {
-    const among = others && [...others];
-    let sum = 0;
-    for (const word of words) sum += subjectWeight(word) * (among ? shared(word, among) : 1);
-    return sum;
-  };
-  const whole = weight(said);
+  const weight = (words: string[], others?: string[]) =>
+    words.reduce((sum, word) => sum + subjectWeight(word) * (others ? shared(word, others) : 1), 0);
   let best: { faq: Faq; score: number } | undefined;
   let second = 0;
-  for (const { faq, asks, vocabulary } of subjects) {
-    let closest = 0;
+  for (const { faq, asks } of subjects) {
+    let score = 0;
     for (const ask of asks) {
-      // The word that sets this wording apart has to be there, in itself or by a word of its group.
-      const key = ask.reduce((a, b) => (subjectWeight(b) > subjectWeight(a) ? b : a), ask[0]);
-      if ((subjectFrequency.get(key) ?? 0) > 2 || !shared(key, said)) continue;
-      closest = Math.max(closest, (weight(said, ask) + weight(ask, said)) / (whole + weight(ask)));
+      if (said.filter((word) => ask.includes(word)).length < 2) continue;
+      score = Math.max(
+        score,
+        (weight(said, ask) + weight(ask, said)) / (weight(said) + weight(ask)),
+      );
     }
-    if (!closest) continue;
-    const covered = weight(said, vocabulary) / whole;
-    const score = (closest + covered) / 2;
     if (score > (best?.score ?? 0)) {
       second = best?.score ?? 0;
       best = { faq, score };
