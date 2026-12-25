@@ -4,7 +4,7 @@ import { buildPlan } from "../turn/analysis.ts";
 import { tidy, topPlaces } from "./data.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import type { Request } from "./understand.ts";
-import { alike, mixOf, pairOf, restore, shareOf } from "./variables.ts";
+import { alike, candidatePaths, mixOf, pairOf, restore, shareOf } from "./variables.ts";
 
 const row = (modelName: string, years: Record<string, number>, over: Partial<ResultRow> = {}): ResultRow => ({
   workspace_code: "world-headed",
@@ -105,5 +105,12 @@ describe("what is said about the models", () => {
     const a = answer([row("gcam", { "2020": 10, "2050": 20 }), row("gcam", { "2020": 0.5, "2050": 5 }, solar), row("muse", { "2020": 10, "2050": 10 }), row("muse", { "2020": 0.5, "2050": 1 }, solar)], "value", "What share of electricity is solar in 2050?", ["2050"]);
     expect(a.headline).toMatch(/^Solar makes up about 18% of electricity generation in the EU in 2050/);
     expect(a.text).toContain("from 10% (MUSE) to 25% (GCAM)");
+  });
+});
+
+describe("candidatePaths", () => {
+  it("does not read the gas in F-gas as a fuel", () => {
+    expect(candidatePaths("F-gas emissions")).toContain("Emissions|F-Gases");
+    expect(candidatePaths("natural gas emissions")[0]).toContain("Electricity");
   });
 });

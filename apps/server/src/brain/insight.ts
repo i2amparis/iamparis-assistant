@@ -297,9 +297,15 @@ class Story {
     const sign = value < 0 ? "−" : "";
     return `${sign}${unit.before}${formatValue(Math.abs(value) * unit.scale, 2)}${unit.after}`;
   }
+  /** One more digit when two rounded ends tell another change: 17.4 to 17.9 is level, "17 to 18" is not. */
+  finer(a: number, b: number) {
+    if (a <= 0 || b <= 0 || b / a > 1.9 || b / a < 0.02) return 0;
+    const shown = (v: number, extra: number) => Number((v * this.unit.scale).toPrecision((v * this.unit.scale >= 99.5 ? 3 : 2) + extra));
+    return Math.abs(shown(b, 0) / shown(a, 0) - b / a) > 0.03 ? 1 : 0;
+  }
   /** "from 3.3 to 2.3 billion tonnes". */
   path(a: number, b: number) {
-    const extra = this.extraFor([a, b]);
+    const extra = Math.max(this.extraFor([a, b]), this.finer(a, b));
     if (this.alone(b) !== this.say(b)) return `from ${this.say(a)} to ${this.alone(b)}`;
     const start = Math.abs(a) < Math.abs(b) * 0.02 ? "almost nothing" : this.bare(a, extra);
     return `from ${start} to ${this.say(b, extra)}`;
@@ -624,12 +630,17 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
   const yearly = story.unit.long.endsWith("a year") && !story.unit.before ? " a year" : "";
   const first =
     n === 1
-      ? `${story.lone}, going ${path}${yearly} [1].`.replace("It, going", "It goes")
+      ? `${story.lone}, going ${path}${yearly} [1].`
+          .replace("It, going", "It goes")
+          // The headline had no room for the name.
+          .replace(/^It (is|goes) /, headline.includes(story.model(kept[0].model)) ? "It $1 " : `${story.model(kept[0].model)} $1 `)
       : n === 2
         ? `${kept
             .map(
-              (s) =>
-                `${story.model(s.model)} goes from ${story.bare(at(s, base))} to ${story.say(at(s, end))}`,
+              (s) => {
+                const extra = Math.max(...kept.map((k) => story.finer(at(k, base), at(k, end))));
+                return `${story.model(s.model)} goes from ${story.bare(at(s, base), extra)} to ${story.say(at(s, end), extra)}`;
+              },
             )
             .join("; ")} [1].`
         : / from /.test(move.text)
@@ -1227,6 +1238,7 @@ function composeCompare(story: Story): Partial<Insight> {
           rank: 1,
         },
       uneven(by, items, shared),
+      items.length > 2 && n === 1 && { text: `All figures come from ${story.model(shared[0])}.`, rank: 1 },
       agree ? { text: agree, rank: 3 } : undefined,
       n > 2 &&
         !torn &&

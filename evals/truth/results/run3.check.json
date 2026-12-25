@@ -6,9 +6,9 @@
  "withNumbers": 242,
  "sentences": 835,
  "claims": 835,
- "numbers": 1196,
- "unread": 0,
- "flagged": 114,
+ "numbers": 1194,
+ "unread": 1,
+ "flagged": 120,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
@@ -16,21 +16,24 @@
   "not-published": 1,
   "words": 8,
   "rounding": 3,
-  "zero-gap": 19,
+  "claim": 22,
+  "zero-gap": 15,
   "outlier": 5,
   "two-models": 4,
+  "count": 19,
+  "number": 20,
   "variable": 10,
   "region": 3,
-  "unit-spelling": 12,
+  "unit-spelling": 16,
   "horizon": 2,
   "only": 2,
-  "ranking": 8,
+  "ranking": 12,
   "asked": 15,
   "note": 9,
-  "claim": 4,
   "scenario": 1,
   "year": 1,
-  "place-code": 1
+  "place-code": 1,
+  "sign": 1
  },
  "results": [
   {
@@ -353,6 +356,10 @@
    "q": "Nuclear power in the EU over time",
    "faults": [
     {
+     "kind": "claim",
+     "text": "low point in 2030"
+    },
+    {
      "kind": "zero-gap",
      "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
     }
@@ -363,6 +370,14 @@
    "id": "q023b",
    "q": "Only TIAM",
    "faults": [
+    {
+     "kind": "claim",
+     "text": "low point in 2050"
+    },
+    {
+     "kind": "claim",
+     "text": "at an end of the period"
+    },
     {
      "kind": "zero-gap",
      "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
@@ -456,12 +471,36 @@
    "q": "Final energy in buildings in the EU between 2025 and 2045",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 20.3, 2020: 20.9, 2025: 0, 2030: 17.7, 2035: 0; counted as a value. Median in 2025: 16.98 EJ/yr, without the gap 17.44 EJ/yr"
+     "kind": "count",
+     "text": "says five models, 4 have 2025 and 2045"
+    },
+    {
+     "kind": "number",
+     "text": "median end: says 16 EJ a year, is 17.62 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 16.15 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 16.15 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "high point in 2045"
+    },
+    {
+     "kind": "claim",
+     "text": "at an end of the period"
     },
     {
      "kind": "rounding",
      "text": "“roughly level”, but the printed ends 17 and 16 differ by 6%"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -533,7 +572,12 @@
   {
    "id": "q039",
    "q": "How does the carbon price in the EU develop?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    }
+   ],
    "unread": []
   },
   {
@@ -932,10 +976,6 @@
    "q": "What is the carbon price in China in 2050?",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "tiam has 0 in 2050 between 2040: 8.76, 2050: 0, 2060: 6.14; counted as a value. Median in 2050: 5.456 US$2010/tCO2, without the gap 5.456 US$2010/tCO2"
-    },
-    {
      "kind": "words",
      "text": "In 2020 the figure was $0 per tonne"
     }
@@ -971,8 +1011,32 @@
    "q": "Which country emits the most CO2 in 2050?",
    "faults": [
     {
+     "kind": "claim",
+     "text": "highest is China with 8075 Mt CO2/yr, not India"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 7.5 billion tonnes under current , is 8075 Mt CO2/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is India, not China"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 7.4 billion tonnes, is 6369 Mt CO2/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "not level"
+    },
+    {
+     "kind": "claim",
+     "text": ""
+    },
+    {
      "kind": "ranking",
-     "text": "first by the median of all models is CHN: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
     }
    ],
    "unread": []
@@ -1008,7 +1072,28 @@
   {
    "id": "q087",
    "q": "Top 5 countries by CO2 emissions in 2030",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "number",
+     "text": "second: says 4.3 billion tonnes, is 4379 Mt CO2/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 2.7, is 2.57 times"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 3.9 billion tonnes, is 3984 Mt CO2/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 11300 (4), USA 4380 (4), IND 3980 (4), RUS 1840 (4), JPN 1060 (3), KOR 768 (3), IDN 747 (2)"
+    }
+   ],
    "unread": []
   },
   {
@@ -1025,13 +1110,71 @@
   {
    "id": "q089",
    "q": "Which country has the most wind power in 2040?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 360 TWh, is 372"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 0.87 EJ, is 1.199 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "gap: says 48%, is 11.7% (1.199 EJ/yr to 1.339 EJ/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 0.77 EJ, is 0.8589 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: USA 1.34 (6), CHN 1.2 (6), IND 0.859 (6), DEU 0.774 (2), POL 0.539 (2), ESP 0.444 (2), GBR 0.356 (2)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q090",
    "q": "Which country uses the most final energy in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 110 EJ under current policies., is 103.3 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is USA, not India"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 72 EJ, is 62.21 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.5, is 1.66 times"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 10 EJ, is 11.84 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 68 EJ, is 54.52 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": ""
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
+    }
+   ],
    "unread": []
   },
   {
@@ -1039,8 +1182,32 @@
    "q": "Which country has the highest GDP in 2050?",
    "faults": [
     {
+     "kind": "number",
+     "text": "first: says $53 trillion under current polici, is 56840 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second: says $46 trillion, is 42210 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "gap: says 16%, is 34.6% (42210 billion US$2010/yr to 56840 billion US$2010/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says $5.4 trillion, is 6072 billion US$2010/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
      "kind": "unit-spelling",
      "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 55900 (6), IND 41500 (6), USA 29300 (6), IDN 10400 (3), RUS 7190 (5), JPN 6070 (5), BRA 6040 (5)"
     }
    ],
    "unread": []
@@ -1080,8 +1247,48 @@
    "q": "Which country has the most nuclear power in 2050?",
    "faults": [
     {
+     "kind": "claim",
+     "text": "highest is China with 4.264 EJ/yr, not The United States"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 1,400 TWh, is 1184"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 5 EJ (1,400 TWh) under current , is 4.264 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is USA, not China"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 3 EJ, is 2.797 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "first is China, not the United States"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.6, is 1.52 times"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 1 EJ, is 0.849 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 2.7 EJ, is 1.156 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
      "kind": "ranking",
-     "text": "first by the median of all models is CHN: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)"
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)"
     }
    ],
    "unread": []
@@ -1111,6 +1318,10 @@
     {
      "kind": "note",
      "text": "not ranked: TIAM_Grantham 3.2 655.5868904828026 M$2010/tCO2"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
     }
    ],
    "unread": []
@@ -1633,6 +1844,10 @@
    "q": "When is the carbon price in the EU highest?",
    "faults": [
     {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    },
+    {
      "kind": "outlier",
      "text": "ICES-XPS 1.1 gives 668.6 US$2010/t CO2, over three times the next, 132 US$2010/t CO2; the reply does not name it"
     }
@@ -1776,7 +1991,12 @@
   {
    "id": "q170",
    "q": "Do models agree on the carbon price in the EU in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    }
+   ],
    "unread": []
   },
   {
@@ -1987,12 +2207,28 @@
    "q": "GDP of the EU in 2025",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 19000, 2020: 20900, 2025: 0, 2030: 23800, 2035: 0; counted as a value. Median in 2025: 20880 billion US$2010/yr, without the gap 20990 billion US$2010/yr"
+     "kind": "count",
+     "text": "says five, 4 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says $0 trillion, is 19370 billion US$2010/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 19370 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 6%, is 6.7% (19660 billion US$2010/yr to 20990 billion US$2010/yr)"
     },
     {
      "kind": "unit-spelling",
      "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2002,8 +2238,24 @@
    "q": "Final energy in the EU in 2035",
    "faults": [
     {
+     "kind": "count",
+     "text": "says eight, 7 have 2035"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 37.81 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 7%, is 5.5% (48 EJ/yr to 45.36 EJ/yr)"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2013,8 +2265,32 @@
    "q": "Which model gives the lowest?",
    "faults": [
     {
+     "kind": "claim",
+     "text": "lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM"
+    },
+    {
+     "kind": "number",
+     "text": "first: says zero, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is GCAM-PR 5.3, not NEMESIS"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 38 EJ, is 42.83 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "5 others"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 43 EJ, is 44.99 EJ/yr"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2024,8 +2300,28 @@
    "q": "Primary energy in the EU in 2045",
    "faults": [
     {
+     "kind": "number",
+     "text": "median: says 59 EJ, is 60.84 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says seven, 6 have 2045"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 52.53 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 52.53 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 13%, is 8.5% (66.48 EJ/yr to 60.84 EJ/yr)"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 52.8, 2045: 0, 2050: 58.2; counted as a value. Median in 2045: 58.72 EJ/yr, without the gap 60.84 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2035,8 +2331,32 @@
    "q": "Wind power in the EU in 2035",
    "faults": [
     {
+     "kind": "number",
+     "text": "median: says 900 TWh, is 964"
+    },
+    {
+     "kind": "number",
+     "text": "median: says 3.2 EJ (900 TWh), is 3.47 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says five, 4 have 2035"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 1.874 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 1.874 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 4.96, 2035: 0, 2040: 8.4, 2045: 0; counted as a value. Median in 2035: 3.234 EJ/yr, without the gap 3.47 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2046,8 +2366,36 @@
    "q": "Electricity generation in the EU in 2025",
    "faults": [
     {
+     "kind": "number",
+     "text": "median: says 3,500 TWh, is 3718"
+    },
+    {
+     "kind": "claim",
+     "text": "“fall”, but 13.37 EJ/yr in 2020 and 13.39 EJ/yr in 2025"
+    },
+    {
+     "kind": "count",
+     "text": "says six, 5 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.72 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 11.72 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 5%, is 0.1% (13.37 EJ/yr to 13.39 EJ/yr)"
+    },
+    {
+     "kind": "sign",
+     "text": "change"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 13.4, 2020: 14.7, 2025: 0, 2030: 13.1, 2035: 0; counted as a value. Median in 2025: 12.73 EJ/yr, without the gap 13.39 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2057,8 +2405,28 @@
    "q": "Coal use in the EU in 2045",
    "faults": [
     {
+     "kind": "number",
+     "text": "median: says 4.8 EJ, is 5.296 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says eight, 7 have 2045"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 3.638 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 3.638 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 44%, is 40.7% (8.931 EJ/yr to 5.296 EJ/yr)"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 1.23, 2045: 0, 2050: 1.2; counted as a value. Median in 2045: 4.834 EJ/yr, without the gap 5.296 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2068,8 +2436,24 @@
    "q": "Oil demand in the EU between 2025 and 2045",
    "faults": [
     {
+     "kind": "number",
+     "text": "headline: says 28%, is 29.0% (22.98 EJ/yr to 16.32 EJ/yr)"
+    },
+    {
+     "kind": "count",
+     "text": "says eight models, 7 have 2025 and 2045"
+    },
+    {
+     "kind": "number",
+     "text": "median start: says 22 EJ a year, is 22.98 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.88 EJ/yr"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 26.2, 2020: 25.1, 2025: 0, 2030: 16.2, 2035: 0; counted as a value. Median in 2025: 22.98 EJ/yr, without the gap 23.1 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2079,8 +2463,32 @@
    "q": "Which model gives the lowest final energy in the EU in 2035?",
    "faults": [
     {
+     "kind": "claim",
+     "text": "lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM"
+    },
+    {
+     "kind": "number",
+     "text": "first: says zero, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is GCAM-PR 5.3, not NEMESIS"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 38 EJ, is 42.83 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "5 others"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 43 EJ, is 44.99 EJ/yr"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2090,8 +2498,32 @@
    "q": "How far do the models agree on wind power in the EU in 2045?",
    "faults": [
     {
+     "kind": "number",
+     "text": "low: says 0 EJ., is 2.018 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lowest: says 0 EJ, is 2.018 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 2.018 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "4"
+    },
+    {
+     "kind": "number",
+     "text": "median: says 3.5 EJ, is 3.907 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "[{\"m\":\"E3ME\",\"d\":1},{\"m\":\"GCAM\",\"d\":1},{\"m\":\"ICES\",\"d\":1},{\"m\":\"NEMESIS\",\"d\":1}]"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 8.4, 2045: 0, 2050: 13.3; counted as a value. Median in 2045: 3.474 EJ/yr, without the gap 3.907 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2101,8 +2533,28 @@
    "q": "Energy use in transport in the EU in 2025",
    "faults": [
     {
+     "kind": "claim",
+     "text": "“fall”, but 15.67 EJ/yr in 2020 and 15.26 EJ/yr in 2025"
+    },
+    {
+     "kind": "count",
+     "text": "says seven, 6 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.88 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 11.88 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 8%, is 2.7% (15.67 EJ/yr to 15.26 EJ/yr)"
+    },
+    {
      "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 16.6, 2020: 15.9, 2025: 0, 2030: 8.62, 2035: 0; counted as a value. Median in 2025: 14.63 EJ/yr, without the gap 15.26 EJ/yr"
+     "text": "the 0 of a year that was not run is used"
     }
    ],
    "unread": []
@@ -2112,8 +2564,44 @@
    "q": "Compare solar and wind power in the EU in 2035",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 0.247, 2035: 0, 2040: 3.68, 2045: 0; counted as a value. Median in 2035: 0.948 EJ/yr, without the gap 1.486 EJ/yr"
+     "kind": "number",
+     "text": "higher: says 3.2 EJ under current policies., is 3.47 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lower: says 0.95 EJ under current policies., is 1.486 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 3.4, is 2.33 times"
+    },
+    {
+     "kind": "count",
+     "text": "4 models cover both"
+    },
+    {
+     "kind": "number",
+     "text": "first median: says 0.95 EJ, is 1.486 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second median: says 3.2 EJ, is 3.47 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "first low: says 0 EJ, is 0.8439 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second low: says 0 EJ, is 1.874 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "since 2020, Secondary Energy|Electricity|Wind: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "since 2020, Secondary Energy|Electricity|Solar: says 83%, is 161.0% (0.5693 EJ/yr to 1.486 EJ/yr)"
     }
    ],
    "unread": []
@@ -2123,8 +2611,44 @@
    "q": "What is the electricity mix of the EU in 2035?",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 0.0911, 2035: 0, 2040: 0.788, 2045: 0; counted as a value. Median in 2035: 1.534 EJ/yr, without the gap 1.534 EJ/yr"
+     "kind": "claim",
+     "text": "highest is Secondary Energy|Electricity|Wind with 3.705 EJ/yr, not Nuclear"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 780 TWh, is 1029"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 2.8 EJ (780 TWh), is 3.705 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lowest: says 0.2 EJ, is 0.2126 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "between 1: says 2.8 EJ, is 2.995 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "Secondary Energy|Electricity|Nuclear, not wind"
+    },
+    {
+     "kind": "number",
+     "text": "between 2: says 1.8 EJ, is 2.519 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "between 3: says 1.5 EJ, is 1.956 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "3 models cover all"
+    },
+    {
+     "kind": "claim",
+     "text": "they do not"
     }
    ],
    "unread": []
@@ -2133,6 +2657,10 @@
    "id": "q204",
    "q": "When does nuclear power in the EU reach its low point?",
    "faults": [
+    {
+     "kind": "claim",
+     "text": "low point in 2030"
+    },
     {
      "kind": "zero-gap",
      "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
@@ -2145,11 +2673,13 @@
    "q": "Only TIAM: final energy in the EU in 2035",
    "faults": [
     {
-     "kind": "zero-gap",
-     "text": "TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 0 EJ/yr, without the gap 0 EJ/yr"
+     "kind": "count",
+     "text": "0 models"
     }
    ],
-   "unread": []
+   "unread": [
+    "Final energy use in the EU falls to almost nothing by 2035 under current policies, according to TIAM."
+   ]
   },
   {
    "id": "q206",

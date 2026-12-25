@@ -218,6 +218,77 @@ When do greenhouse gas emissions peak worldwide? | ^Emissions\|Kyoto | World
 Final energy use in Poland over time | ^Final Energy$ | Poland >> in 2050 | = | Poland | | 2050 >> Same for Spain | = | Spain | | 2050
 Compare coal and gas power in the EU in 2030 | Electricity\|(Coal|Gas) | EU | | 2030 >> in 2050 | = | EU | | 2050
 How much CO2 do buildings in the EU emit in 2030? | ^Emissions\|CO2.*(Residential|Commercial) | EU | | 2030 >> Only NEMESIS | = | EU | | 2030 | NEMESIS >> Same for industry | ^Emissions\|CO2.*Industr | EU | | 2030
+How much does Italy emit in 2040? | ^Emissions\|CO2 | Italy | | 2040 >> and Spain? | = | Spain | | 2040 >> compare them | = | Italy,Spain
+CO2 emissions in Canada until 2050 | ^Emissions\|CO2 | Canada | | 2050
+What happens to emissions in Mexico? | ^Emissions\|CO2 | Mexico >> under NDC pledges | = | Mexico | ndc
+How much CO2 did the EU emit in 2020? | ^Emissions\|CO2 | EU | | 2020
+By how much do EU emissions fall between 2030 and 2050? | ^Emissions\|CO2 | EU | | 2030,2050
+Methane emissions in India in 2030 | ^Emissions\|CH4 | India | | 2030
+Methane from agriculture worldwide | ^Emissions\|CH4\|AFOLU | World
+NOx emissions in the EU | ^Emissions\|NOx | EU
+Transport emissions in China | ^Emissions\|CO2.*Transportation | China >> and in India? | = | India
+Power sector emissions in India until 2050 | ^Emissions\|CO2.*Electricity | India | | 2050
+Wind electricity in China in 2030 | Electricity\|Wind | China | | 2030 >> and in 2050 | = | China | | 2050
+Solar power in the USA | Electricity\|Solar | USA >> what about wind? | Electricity\|Wind | USA
+Nuclear power in France in 2050 | Electricity\|Nuclear | France | | 2050
+Coal electricity worldwide in 2030 | Electricity\|Coal | World | | 2030
+Hydropower in Brazil | Electricity\|Hydro | Brazil
+Offshore wind in the EU | Wind | EU
+How much hydrogen does the EU produce in 2050? | Hydrogen | EU | | 2050
+Hydrogen use in transport in the EU | Hydrogen | EU
+Electricity use in buildings in the EU | ^Final Energy.*(Residential|Commercial).*Electricity | EU
+Electricity demand in India in 2050 | ^(Final|Secondary) Energy\|Electricity$ | India | | 2050
+Oil use worldwide until 2050 | Oil | World | | 2050
+Natural gas in the EU in 2030 | Gas | EU | | 2030
+Primary energy in China | ^Primary Energy$ | China
+Final energy demand in industry in India | ^Final Energy\|Industry | India
+Final energy use in transport in the USA in 2050 | ^Final Energy\|Transportation | USA | | 2050
+Solar capacity in the EU in 2030 | ^Capacity\|Electricity\|Solar | EU | | 2030
+Wind capacity in India | ^Capacity\|Electricity\|Wind | India
+What is the carbon price in China in 2030? | ^Price\|Carbon | China | | 2030 >> and in 2050? | = | China | | 2050
+Carbon price in the USA under NDC pledges | ^Price\|Carbon | USA | ndc
+Electricity price in the EU | ^Price.*Electricity | EU
+GDP of India in 2050 | ^GDP | India | | 2050 >> and China? | = | China | | 2050
+Population of Nigeria in 2050 | ^Population | Nigeria | | 2050
+Will the world population peak? | ^Population | World
+How warm does it get by 2050? | ^Temperature | World | | 2050
+Global warming in 2100 under current policies | ^Temperature | World | cp | 2100
+CCS worldwide in 2050 | ^Carbon Sequestration | World | | 2050
+How much carbon is captured in the EU in 2050? | ^Carbon Sequestration | EU | | 2050
+Compare CO2 emissions in the USA and the EU in 2030 | ^Emissions\|CO2 | USA,EU | | 2030
+Compare wind and solar power worldwide in 2050 | Electricity\|(Wind|Solar) | World | | 2050
+Compare coal and gas power in India in 2040 | Electricity\|(Coal|Gas) | India | | 2040
+Compare GCAM and TIAM on wind power in the EU in 2050 | Electricity\|Wind | EU | | 2050 | GCAM,TIAM
+Compare NDC pledges and current policies for global CO2 emissions in 2030 | ^Emissions\|CO2 | World | cp,ndc | 2030
+When does solar overtake gas in electricity in the EU? | Electricity\|(Solar|Gas) | EU
+When does wind overtake coal in China? | Electricity\|(Wind|Coal) | China
+When do CO2 emissions in China peak? | ^Emissions\|CO2 | China
+When do emissions in India peak under NDC pledges? | ^Emissions\|CO2 | India | ndc
+When does the EU reach net zero? | ^Emissions\|CO2 | EU
+When does the USA reach net zero under long-term targets? | ^Emissions\|CO2 | USA
+When does the world pass 1.5 degrees? | ^Temperature | World
+Which country has the most wind power in 2050? | Electricity\|Wind | * | | 2050
+Which country has the highest carbon price in 2030? | ^Price\|Carbon | * | | 2030
+Top 5 emitters in 2030 | ^Emissions\|CO2 | * | | 2030 >> and in 2050? | = | * | | 2050
+Which EU country emits the most CO2 in 2030? | ^Emissions\|CO2 | * | | 2030
+Which country uses the most energy in 2050? | ^(Final|Primary) Energy$ | * | | 2050
+Which model gives the lowest emissions for China in 2050? | ^Emissions\|CO2 | China | | 2050
+Which model is most optimistic about solar in India in 2050? | Electricity\|Solar | India | | 2050
+Which scenario has the highest carbon price in the EU in 2050? | ^Price\|Carbon | EU | | 2050
+Which sector emits the most in the EU in 2050? | ^Emissions\|CO2 | EU | | 2050
+What is the largest source of electricity in China in 2030? | ^Secondary Energy\|Electricity | China | | 2030
+Share of wind in EU electricity in 2030 | ^Secondary Energy\|Electricity | EU | | 2030 >> and in 2050 | = | EU | | 2050
+What share of electricity in India comes from coal in 2050? | ^Secondary Energy\|Electricity | India | | 2050
+Share of renewables in electricity worldwide in 2050 | ^Secondary Energy\|Electricity | World | | 2050
+Share of electricity in final energy in the EU in 2050 | ^Final Energy | EU | | 2050
+Do models agree on coal power in China in 2050? | Electricity\|Coal | China | | 2050
+How sure are models about CO2 emissions in India? | ^Emissions\|CO2 | India
+Does E3ME expect EU emissions to fall? | ^Emissions\|CO2 | EU | | | E3ME
+What does TIAM say about nuclear power in the world in 2050? | Electricity\|Nuclear | World | | 2050 | TIAM
+CO2 emissions per person in China in 2030 | ^Emissions\|CO2 | China | | 2030
+Energy use per person in the EU | ^(Final|Primary) Energy | EU
+Steel production in the EU | Steel | EU
+Cement production worldwide | Cement | World
 `;
 export const conversations = lines.trim().split("\n").map((line, c) => {
   let before = {};

@@ -80,7 +80,8 @@ export function candidatePaths(topic: string): string[] {
     .replace(/₂/g, "2")
     .replace(/carbon dioxide/g, "co2");
   const gas = first(gases, t);
-  const source = first(sources, t);
+  // The gas in "F-gas emissions" is no fuel.
+  const source = first(sources, t.replace(/\b(f-?|fluorinated |greenhouse |kyoto )gas(es)?\b/g, ""));
   const sector = first(sectors, t);
   const electric = /\b(electric\w*|power)\b/.test(t);
   const hydrogen = /\b(hydrogen|h2)\b/.test(t);

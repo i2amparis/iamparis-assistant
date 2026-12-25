@@ -485,6 +485,8 @@ const exceptions: Record<string, Named> = {
   "Investments|Mitigation Investments": named("investment in cutting emissions", "money"),
   "Housing Electricity Demand": named("household electricity demand", "energy", false, true),
   "Mobility Electricity Demand": named("electricity demand for mobility", "energy", false, true),
+  "Expenditure|household": named("household spending", "money"),
+  "Expenditure|household|Energy": named("household spending on energy", "money"),
   "Policy Cost|GDP Loss": named("the GDP loss from climate policy", "money"),
   "Policy Cost|GDP Loss|w/o transfers": named(
     "the GDP loss from climate policy, before transfers",

@@ -8,9 +8,9 @@
  "withNumbers": 242,
  "sentences": 835,
  "claims": 835,
- "numbers": 1196,
- "unread": 0,
- "flagged": 114,
+ "numbers": 1194,
+ "unread": 1,
+ "flagged": 120,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
@@ -18,21 +18,24 @@
   "not-published": 1,
   "words": 8,
   "rounding": 3,
-  "zero-gap": 19,
+  "claim": 22,
+  "zero-gap": 15,
   "outlier": 5,
   "two-models": 4,
+  "count": 19,
+  "number": 20,
   "variable": 10,
   "region": 3,
-  "unit-spelling": 12,
+  "unit-spelling": 16,
   "horizon": 2,
   "only": 2,
-  "ranking": 8,
+  "ranking": 12,
   "asked": 15,
   "note": 9,
-  "claim": 4,
   "scenario": 1,
   "year": 1,
-  "place-code": 1
+  "place-code": 1,
+  "sign": 1
  }
 }
 
@@ -165,6 +168,7 @@
 >
 > Across six models, the median goes from 2.9 to 3.1 EJ a year [1]. Three show a rise and two a fall; in 2050 they run from 1.4 (TIAM) to 6.8 EJ (GCAM). The low point comes earlier, around 2025.
 
+- claim: low point in 2030
 - zero-gap: the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value
 
 **q023b Only TIAM** ()
@@ -173,6 +177,8 @@
 >
 > It goes from 2.7 to 1.4 EJ a year [1]. The low point comes earlier, around 2025.
 
+- claim: low point in 2050
+- claim: at an end of the period
 - zero-gap: the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value
 
 **q026 Hydropower generation in the world** (data | trend | hydropower generation | World | - | - | -)
@@ -205,8 +211,14 @@
 >
 > Across five models, the median goes from 17 to 16 EJ a year [1]. Results for 2045 run from 0 (TIAM) to 21 EJ (ICES). The high point comes earlier, around 2040.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2025 between 2015: 20.3, 2020: 20.9, 2025: 0, 2030: 17.7, 2035: 0; counted as a value. Median in 2025: 16.98 EJ/yr, without the gap 17.44 EJ/yr
+- count: says five models, 4 have 2025 and 2045
+- number: median end: says 16 EJ a year, is 17.62 EJ/yr
+- number: low: says 0 EJ, is 16.15 EJ/yr
+- claim: TIAM is not the one with 16.15 EJ/yr
+- claim: high point in 2045
+- claim: at an end of the period
 - rounding: “roughly level”, but the printed ends 17 and 16 differ by 6%
+- zero-gap: the 0 of a year that was not run is used
 
 **q035 Oil demand worldwide until 2050** (data | trend | oil demand | World | - | - | 2000-2050)
 
@@ -241,6 +253,14 @@
 - variable: asked Hydrogen, shown Emissions|CO2
 - region: asked EU, shown World
 - region: not asked: World
+
+**q039 How does the carbon price in the EU develop?** (data | trend | carbon price | EU | - | - | -)
+
+> The carbon price in the EU rises from $5.6 to $120 per tonne between 2020 and 2050 under current policies, but models differ widely.
+>
+> That is the median of five models [1]. Results for 2050 run from $56 (GEMINI-E3) to $669 per tonne (ICES).
+
+- unit-spelling: left out although in the same unit and scenario: TIAM (M$2010/tCO2)
 
 **q040 World carbon price until 2050** (data | trend | carbon price | World | - | - | 2000-2050)
 
@@ -423,7 +443,6 @@
 >
 > That is the median of six models, which run from $0.052 (ICES) to $63 per tonne (MUSE) [1]. In 2020 the figure was $0 per tonne. / Under NDC pledges the median is higher, at $11 per tonne (range $0 to $82).
 
-- zero-gap: tiam has 0 in 2050 between 2040: 8.76, 2050: 0, 2060: 6.14; counted as a value. Median in 2050: 5.456 US$2010/tCO2, without the gap 5.456 US$2010/tCO2
 - words: In 2020 the figure was $0 per tonne
 
 **q084 Which country emits the most CO2 in 2050?** (data | highest | CO2 emissions | - | - | - | 2050)
@@ -432,7 +451,13 @@
 >
 > Next is China with 7.4 billion tonnes; the two are practically level [1]. The other four are between 1 and 3.9 billion tonnes. / All figures come from E3ME.
 
-- ranking: first by the median of all models is CHN: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)
+- claim: highest is China with 8075 Mt CO2/yr, not India
+- number: first: says 7.5 billion tonnes under current , is 8075 Mt CO2/yr
+- claim: second is India, not China
+- number: second: says 7.4 billion tonnes, is 6369 Mt CO2/yr
+- claim: not level
+- claim: 
+- ranking: the countries are not covered by the same models and the reply does not say so: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)
 
 **q084b and in 2030?** (data | highest | CO2 emissions | - | - | - | 2030)
 
@@ -450,6 +475,18 @@
 
 - ranking: missing from the list: ITA; DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)
 
+**q087 Top 5 countries by CO2 emissions in 2030** (data | highest | CO2 emissions | - | - | - | 2030)
+
+> China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies.
+>
+> Next is the United States with 4.3 billion tonnes; China is 2.7 times as high [1]. The other three are between 1.1 and 3.9 billion tonnes. / Each figure is the median of the three models that cover all of them; the table gives their range.
+
+- number: second: says 4.3 billion tonnes, is 4379 Mt CO2/yr
+- number: ratio: says 2.7, is 2.57 times
+- number: others high: says 3.9 billion tonnes, is 3984 Mt CO2/yr
+- count: 0 models cover all
+- ranking: the countries are not covered by the same models and the reply does not say so: CHN 11300 (4), USA 4380 (4), IND 3980 (4), RUS 1840 (4), JPN 1060 (3), KOR 768 (3), IDN 747 (2)
+
 **q088 Which country has the most solar power in 2050?** (data | highest | solar electricity generation | - | - | - | 2050)
 
 > Germany has the highest solar electricity generation in 2050: 10 EJ (2,900 TWh) under current policies.
@@ -458,13 +495,47 @@
 
 - ranking: the countries are not covered by the same models and the reply does not say so: DEU 10.3 (2), CHN 6.2 (6), USA 3.77 (6), PAK 1.21 (1), JPN 0.934 (5), IND 0.869 (6), KOR 0.548 (5)
 
+**q089 Which country has the most wind power in 2040?** (data | highest | wind electricity generation | - | - | - | 2040)
+
+> The United States has the highest wind electricity generation in 2040: 1.3 EJ (360 TWh) under current policies.
+>
+> Next is China with 0.87 EJ; the United States is 48% higher [1]. The other four are between 0.44 and 0.77 EJ. / Each figure is the midpoint of the two models that cover all of them; the table gives their range.
+
+- number: first: says 360 TWh, is 372
+- number: second: says 0.87 EJ, is 1.199 EJ/yr
+- number: gap: says 48%, is 11.7% (1.199 EJ/yr to 1.339 EJ/yr)
+- number: others high: says 0.77 EJ, is 0.8589 EJ/yr
+- count: 0 models cover all
+- ranking: the countries are not covered by the same models and the reply does not say so: USA 1.34 (6), CHN 1.2 (6), IND 0.859 (6), DEU 0.774 (2), POL 0.539 (2), ESP 0.444 (2), GBR 0.356 (2)
+
+**q090 Which country uses the most final energy in 2050?** (data | highest | final energy use | - | - | - | 2050)
+
+> China has the highest final energy use in 2050: 110 EJ under current policies.
+>
+> Next is India with 72 EJ; China is 1.5 times as high [1]. The other four are between 10 and 68 EJ. / All figures come from E3ME.
+
+- number: first: says 110 EJ under current policies., is 103.3 EJ/yr
+- claim: second is USA, not India
+- number: second: says 72 EJ, is 62.21 EJ/yr
+- number: ratio: says 1.5, is 1.66 times
+- number: others low: says 10 EJ, is 11.84 EJ/yr
+- number: others high: says 68 EJ, is 54.52 EJ/yr
+- claim: 
+- ranking: the countries are not covered by the same models and the reply does not say so: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)
+
 **q091 Which country has the highest GDP in 2050?** (data | highest | GDP | - | - | - | 2050)
 
 > China has the highest GDP at purchasing power parity in 2050: $53 trillion under current policies.
 >
 > Next is India with $46 trillion; China is 16% higher [1]. The other four are between $5.4 and $29 trillion. / Each figure is the midpoint of the two models that cover all of them; the table gives their range.
 
+- number: first: says $53 trillion under current polici, is 56840 billion US$2010/yr
+- number: second: says $46 trillion, is 42210 billion US$2010/yr
+- number: gap: says 16%, is 34.6% (42210 billion US$2010/yr to 56840 billion US$2010/yr)
+- number: others low: says $5.4 trillion, is 6072 billion US$2010/yr
+- count: 0 models cover all
 - unit-spelling: left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)
+- ranking: the countries are not covered by the same models and the reply does not say so: CHN 55900 (6), IND 41500 (6), USA 29300 (6), IDN 10400 (3), RUS 7190 (5), JPN 6070 (5), BRA 6040 (5)
 
 **q092 Which country has the largest population in 2050?** (data | highest | population | - | - | - | 2050)
 
@@ -490,7 +561,17 @@
 >
 > Next is China with 3 EJ; the United States is 1.6 times as high [1]. The other four are between 1 and 2.7 EJ. / Each figure is the midpoint of the two models that cover all of them; the table gives their range.
 
-- ranking: first by the median of all models is CHN: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)
+- claim: highest is China with 4.264 EJ/yr, not The United States
+- number: first: says 1,400 TWh, is 1184
+- number: first: says 5 EJ (1,400 TWh) under current , is 4.264 EJ/yr
+- claim: second is USA, not China
+- number: second: says 3 EJ, is 2.797 EJ/yr
+- claim: first is China, not the United States
+- number: ratio: says 1.6, is 1.52 times
+- number: others low: says 1 EJ, is 0.849 EJ/yr
+- number: others high: says 2.7 EJ, is 1.156 EJ/yr
+- count: 0 models cover all
+- ranking: the countries are not covered by the same models and the reply does not say so: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)
 
 **q098 Which model gives the highest carbon price in the EU in 2050?** (data | highest | carbon price | EU | - | - | 2050)
 
@@ -499,6 +580,7 @@
 > Next is MUSE with $132 per tonne; ICES is 5.1 times as high [1]. The other three are between $56 and $120 per tonne. That makes it an outlier: the median of all five is $120 per tonne.
 
 - note: not ranked: TIAM_Grantham 3.2 655.5868904828026 M$2010/tCO2
+- unit-spelling: left out although in the same unit and scenario: TIAM (M$2010/tCO2)
 
 **q103 Which model shows the most wind power in the EU in 2030?** (data | highest | wind electricity generation | EU | - | - | 2030)
 
@@ -698,6 +780,7 @@
 >
 > That is the median of five models; one by one, their highest years run from 2045 to 2050 [1]. In 2050 they give $56 to $669 per tonne. Results are published for set years, so the exact year can lie in between.
 
+- unit-spelling: left out although in the same unit and scenario: TIAM (M$2010/tCO2)
 - outlier: ICES-XPS 1.1 gives 668.6 US$2010/t CO2, over three times the next, 132 US$2010/t CO2; the reply does not name it
 
 **q160 Which source gives the most electricity in the EU in 2040?** (data | highest | electricity generation | EU | - | - | 2040)
@@ -749,6 +832,14 @@
 
 - variable: asked ^Final Energy, shown Secondary Energy|Electricity
 - asked: a share is asked for, no percentage is given
+
+**q170 Do models agree on the carbon price in the EU in 2050?** (data | agreement | carbon price | EU | - | - | 2050)
+
+> Under current policies, all five models show the carbon price in the EU rising by 2050, but they are far apart on how much.
+>
+> In 2050, GEMINI-E3 is lowest at $56 per tonne and ICES highest at $669 per tonne, 12 times as much [1]. The median of the five is $120 per tonne. / Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
+
+- unit-spelling: left out although in the same unit and scenario: TIAM (M$2010/tCO2)
 
 **q175 World CO2 emissions between 2050 and 2100** (data | trend | CO2 emissions | World | - | - | 2050-2100)
 
@@ -863,8 +954,12 @@
 >
 > That is the median of five models, which run from $0 (TIAM) to $28 trillion (NEMESIS) [1]. The median is 6% higher than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2025 between 2015: 19000, 2020: 20900, 2025: 0, 2030: 23800, 2035: 0; counted as a value. Median in 2025: 20880 billion US$2010/yr, without the gap 20990 billion US$2010/yr
+- count: says five, 4 have 2025
+- number: low: says $0 trillion, is 19370 billion US$2010/yr
+- claim: TIAM is not the one with 19370 billion US$2010/yr
+- number: change: says 6%, is 6.7% (19660 billion US$2010/yr to 20990 billion US$2010/yr)
 - unit-spelling: left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)
+- zero-gap: the 0 of a year that was not run is used
 
 **q193 Final energy in the EU in 2035** (data | value | final energy | EU | - | - | 2035)
 
@@ -872,7 +967,11 @@
 >
 > That is the median of eight models, which run from 0 (TIAM) to 49 EJ (ICES) [1]. The median is 7% lower than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr
+- count: says eight, 7 have 2035
+- number: low: says 0 EJ, is 37.81 EJ/yr
+- claim: TIAM is not the one with 37.81 EJ/yr
+- number: change: says 7%, is 5.5% (48 EJ/yr to 45.36 EJ/yr)
+- zero-gap: the 0 of a year that was not run is used
 
 **q193b Which model gives the lowest?** (data | lowest | final energy | EU | - | - | 2035)
 
@@ -880,7 +979,13 @@
 >
 > Next is NEMESIS with 38 EJ [1]. The other six are between 43 and 49 EJ.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr
+- claim: lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM
+- number: first: says zero, is 37.81 EJ/yr
+- claim: second is GCAM-PR 5.3, not NEMESIS
+- number: second: says 38 EJ, is 42.83 EJ/yr
+- count: 5 others
+- number: others low: says 43 EJ, is 44.99 EJ/yr
+- zero-gap: the 0 of a year that was not run is used
 
 **q194 Primary energy in the EU in 2045** (data | value | primary energy | EU | - | - | 2045)
 
@@ -888,7 +993,12 @@
 >
 > That is the median of seven models, which run from 0 (TIAM) to 85 EJ (E3ME) [1]. The median is 13% lower than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 52.8, 2045: 0, 2050: 58.2; counted as a value. Median in 2045: 58.72 EJ/yr, without the gap 60.84 EJ/yr
+- number: median: says 59 EJ, is 60.84 EJ/yr
+- count: says seven, 6 have 2045
+- number: low: says 0 EJ, is 52.53 EJ/yr
+- claim: TIAM is not the one with 52.53 EJ/yr
+- number: change: says 13%, is 8.5% (66.48 EJ/yr to 60.84 EJ/yr)
+- zero-gap: the 0 of a year that was not run is used
 
 **q195 Wind power in the EU in 2035** (data | value | wind electricity generation | EU | - | - | 2035)
 
@@ -896,7 +1006,13 @@
 >
 > That is the median of five models, which run from 0 (TIAM) to 3.9 EJ (E3ME) [1]. The median is 64% higher than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 4.96, 2035: 0, 2040: 8.4, 2045: 0; counted as a value. Median in 2035: 3.234 EJ/yr, without the gap 3.47 EJ/yr
+- number: median: says 900 TWh, is 964
+- number: median: says 3.2 EJ (900 TWh), is 3.47 EJ/yr
+- count: says five, 4 have 2035
+- number: low: says 0 EJ, is 1.874 EJ/yr
+- claim: TIAM is not the one with 1.874 EJ/yr
+- number: change: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)
+- zero-gap: the 0 of a year that was not run is used
 
 **q196 Electricity generation in the EU in 2025** (data | value | electricity generation | EU | - | - | 2025)
 
@@ -904,7 +1020,14 @@
 >
 > That is the median of six models, which run from 0 (TIAM) to 25 EJ (ICES) [1]. The median is 5% lower than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2025 between 2015: 13.4, 2020: 14.7, 2025: 0, 2030: 13.1, 2035: 0; counted as a value. Median in 2025: 12.73 EJ/yr, without the gap 13.39 EJ/yr
+- number: median: says 3,500 TWh, is 3718
+- claim: “fall”, but 13.37 EJ/yr in 2020 and 13.39 EJ/yr in 2025
+- count: says six, 5 have 2025
+- number: low: says 0 EJ, is 11.72 EJ/yr
+- claim: TIAM is not the one with 11.72 EJ/yr
+- number: change: says 5%, is 0.1% (13.37 EJ/yr to 13.39 EJ/yr)
+- sign: change
+- zero-gap: the 0 of a year that was not run is used
 
 **q197 Coal use in the EU in 2045** (data | value | coal use | EU | - | - | 2045)
 
@@ -912,7 +1035,12 @@
 >
 > That is the median of eight models, which run from 0 (TIAM) to 7.9 EJ (MUSE) [1]. The median is 44% lower than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 1.23, 2045: 0, 2050: 1.2; counted as a value. Median in 2045: 4.834 EJ/yr, without the gap 5.296 EJ/yr
+- number: median: says 4.8 EJ, is 5.296 EJ/yr
+- count: says eight, 7 have 2045
+- number: low: says 0 EJ, is 3.638 EJ/yr
+- claim: TIAM is not the one with 3.638 EJ/yr
+- number: change: says 44%, is 40.7% (8.931 EJ/yr to 5.296 EJ/yr)
+- zero-gap: the 0 of a year that was not run is used
 
 **q198 Oil demand in the EU between 2025 and 2045** (data | trend | oil demand | EU | - | - | 2025-2045)
 
@@ -920,7 +1048,11 @@
 >
 > Across eight models, the median goes from 22 to 16 EJ a year [1]. ICES shows a rise instead, and results for 2045 run from 0 to 31 EJ.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2025 between 2015: 26.2, 2020: 25.1, 2025: 0, 2030: 16.2, 2035: 0; counted as a value. Median in 2025: 22.98 EJ/yr, without the gap 23.1 EJ/yr
+- number: headline: says 28%, is 29.0% (22.98 EJ/yr to 16.32 EJ/yr)
+- count: says eight models, 7 have 2025 and 2045
+- number: median start: says 22 EJ a year, is 22.98 EJ/yr
+- number: low: says 0 EJ, is 11.88 EJ/yr
+- zero-gap: the 0 of a year that was not run is used
 
 **q199 Which model gives the lowest final energy in the EU in 2035?** (data | lowest | final energy use | EU | - | - | 2035)
 
@@ -928,7 +1060,13 @@
 >
 > Next is NEMESIS with 38 EJ [1]. The other six are between 43 and 49 EJ.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 45.18 EJ/yr, without the gap 45.36 EJ/yr
+- claim: lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM
+- number: first: says zero, is 37.81 EJ/yr
+- claim: second is GCAM-PR 5.3, not NEMESIS
+- number: second: says 38 EJ, is 42.83 EJ/yr
+- count: 5 others
+- number: others low: says 43 EJ, is 44.99 EJ/yr
+- zero-gap: the 0 of a year that was not run is used
 
 **q200 How far do the models agree on wind power in the EU in 2045?** (data | agreement | wind electricity generation | EU | - | - | 2045)
 
@@ -936,7 +1074,13 @@
 >
 > In 2045, TIAM is lowest at 0 EJ and ICES highest at 5.2 EJ [1]. The median of the five is 3.5 EJ. Most move the same way from 2020; TIAM goes the other way. / Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2045 between 2035: 0, 2040: 8.4, 2045: 0, 2050: 13.3; counted as a value. Median in 2045: 3.474 EJ/yr, without the gap 3.907 EJ/yr
+- number: low: says 0 EJ., is 2.018 EJ/yr
+- number: lowest: says 0 EJ, is 2.018 EJ/yr
+- claim: TIAM is not the one with 2.018 EJ/yr
+- count: 4
+- number: median: says 3.5 EJ, is 3.907 EJ/yr
+- claim: [{"m":"E3ME","d":1},{"m":"GCAM","d":1},{"m":"ICES","d":1},{"m":"NEMESIS","d":1}]
+- zero-gap: the 0 of a year that was not run is used
 
 **q201 Energy use in transport in the EU in 2025** (data | value | transport energy use | EU | - | - | 2025)
 
@@ -944,7 +1088,12 @@
 >
 > That is the median of seven models, which run from 0 (TIAM) to 19 EJ (ICES) [1]. The median is 8% lower than in 2020.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2025 between 2015: 16.6, 2020: 15.9, 2025: 0, 2030: 8.62, 2035: 0; counted as a value. Median in 2025: 14.63 EJ/yr, without the gap 15.26 EJ/yr
+- claim: “fall”, but 15.67 EJ/yr in 2020 and 15.26 EJ/yr in 2025
+- count: says seven, 6 have 2025
+- number: low: says 0 EJ, is 11.88 EJ/yr
+- claim: TIAM is not the one with 11.88 EJ/yr
+- number: change: says 8%, is 2.7% (15.67 EJ/yr to 15.26 EJ/yr)
+- zero-gap: the 0 of a year that was not run is used
 
 **q202 Compare solar and wind power in the EU in 2035** (data | compare | solar electricity generation, wind electricity generation | EU | - | - | 2035)
 
@@ -952,7 +1101,16 @@
 >
 > Across the five models that cover both, the median is 0.95 EJ (range 0 to 3.5) for solar and 3.2 (0 to 3.9) for wind [1]. Four of the five models give the higher figure for wind. / Models differ from each other by more than that, so read the difference with care. From 2020, wind grows by 64% and solar grows by 83%.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 0.247, 2035: 0, 2040: 3.68, 2045: 0; counted as a value. Median in 2035: 0.948 EJ/yr, without the gap 1.486 EJ/yr
+- number: higher: says 3.2 EJ under current policies., is 3.47 EJ/yr
+- number: lower: says 0.95 EJ under current policies., is 1.486 EJ/yr
+- number: ratio: says 3.4, is 2.33 times
+- count: 4 models cover both
+- number: first median: says 0.95 EJ, is 1.486 EJ/yr
+- number: second median: says 3.2 EJ, is 3.47 EJ/yr
+- number: first low: says 0 EJ, is 0.8439 EJ/yr
+- number: second low: says 0 EJ, is 1.874 EJ/yr
+- number: since 2020, Secondary Energy|Electricity|Wind: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)
+- number: since 2020, Secondary Energy|Electricity|Solar: says 83%, is 161.0% (0.5693 EJ/yr to 1.486 EJ/yr)
 
 **q203 What is the electricity mix of the EU in 2035?** (data | value | electricity mix | EU | - | - | 2035)
 
@@ -960,7 +1118,16 @@
 >
 > In between: wind at 2.8, gas at 1.8 and coal at 1.5 EJ [1]. Each figure is the median of the same four models; the table gives their range. / Models differ from each other by more than that, so read the difference with care.
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 0.0911, 2035: 0, 2040: 0.788, 2045: 0; counted as a value. Median in 2035: 1.534 EJ/yr, without the gap 1.534 EJ/yr
+- claim: highest is Secondary Energy|Electricity|Wind with 3.705 EJ/yr, not Nuclear
+- number: first: says 780 TWh, is 1029
+- number: first: says 2.8 EJ (780 TWh), is 3.705 EJ/yr
+- number: lowest: says 0.2 EJ, is 0.2126 EJ/yr
+- number: between 1: says 2.8 EJ, is 2.995 EJ/yr
+- claim: Secondary Energy|Electricity|Nuclear, not wind
+- number: between 2: says 1.8 EJ, is 2.519 EJ/yr
+- number: between 3: says 1.5 EJ, is 1.956 EJ/yr
+- count: 3 models cover all
+- claim: they do not
 
 **q204 When does nuclear power in the EU reach its low point?** (data | when | nuclear power | EU | - | - | -)
 
@@ -968,6 +1135,7 @@
 >
 > Across six models, the median goes from 2.9 to 3.1 EJ a year [1]. Three show a rise and two a fall; in 2050 they run from 1.4 (TIAM) to 6.8 EJ (GCAM). The low point comes earlier, around 2025.
 
+- claim: low point in 2030
 - zero-gap: the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value
 
 **q205 Only TIAM: final energy in the EU in 2035** (data | compare | final energy | EU | TIAM | - | 2035)
@@ -976,7 +1144,8 @@
 >
 > It goes from 52 to 0 EJ a year [1].
 
-- zero-gap: TIAM_Grantham 3.2 has 0 in 2035 between 2025: 0, 2030: 39.7, 2035: 0, 2040: 42.7, 2045: 0; counted as a value. Median in 2035: 0 EJ/yr, without the gap 0 EJ/yr
+- count: 0 models
+- unread: Final energy use in the EU falls to almost nothing by 2035 under current policies, according to TIAM.
 
 **q206 GDP of China in 2050** (data | value | GDP | China | - | - | 2050)
 
