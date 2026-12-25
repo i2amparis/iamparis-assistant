@@ -3257,6 +3257,85 @@
       ]
     },
     {
+      "id": "eu-2040-target",
+      "ask": [
+        "what is the EU 2040 target",
+        "EU 2040 target",
+        "does the EU have a climate target for 2040",
+        "what is Europe's 2040 climate goal",
+        "which 2040 target did the EU set"
+      ],
+      "patterns": [
+        "^(what('s| is| are) )?(the )?(EU|Europe|European)('s|n)?( Union)?('s)? (climate )?(targets?|goals?) (for|in|by) 2040\\W*$",
+        "^(what('s| is) )?(the )?(EU|Europe|European)('s|n)?( Union)?('s)? 2040 (climate |emissions? )?(target|goal)\\W*$"
+      ],
+      "headline": "The study pages here do not describe an EU climate target for 2040.",
+      "text": "The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+      "sources": [
+        {
+          "title": "EU path to net zero",
+          "path": "/results/paris-reinforce/eu-path-to-net-zero"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What did EU path to net zero find?",
+          "text": "What did EU path to net zero find?"
+        },
+        {
+          "label": "CO2 emissions in the EU in 2040",
+          "text": "CO2 emissions in the EU in 2040"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040 in order to achieve its climate policy goals"
+        }
+      ]
+    },
+    {
+      "id": "do-nothing",
+      "ask": [
+        "what if countries do nothing",
+        "what happens if we do nothing",
+        "what if they do nothing",
+        "what if nobody does anything about climate change",
+        "which scenario means doing nothing"
+      ],
+      "patterns": [
+        "\\bwhat (if|happens if|happens when|would happen if)\\b.{0,30}\\b(do|does|did) nothing( more| new| else| at all)?( about (it|climate change|the climate|emissions))?\\W*$"
+      ],
+      "headline": "The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones.",
+      "text": "In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place.",
+      "sources": [
+        {
+          "title": "Where is the world headed?",
+          "path": "/results/paris-reinforce/where-is-the-world-headed"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How warm does it get under current policies?",
+          "text": "How warm does it get under current policies?"
+        },
+        {
+          "label": "How do emissions change worldwide?",
+          "text": "How do emissions change worldwide?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added."
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "median 2100 temperature results at around 2.2-2.9°C"
+        }
+      ]
+    },
+    {
       "id": "embed-chart",
       "ask": [
         "can I embed a chart on my website",

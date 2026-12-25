@@ -285,16 +285,24 @@ describe("searchKnowledge", () => {
     for (const { id, headline } of data("faq").faqs)
       expect(headline, id).not.toMatch(/^(yes|no|not|by \d{4})\b(?! single)/i);
   });
+  it.each(["How much garbage does the EU burn?", "how much of its waste does Greece burn"])(
+    "keeps our own sentences out of a question they do not answer: %s",
+    (question) => {
+      expect(matchFaq(question)).toBeUndefined();
+      for (const { passage } of searchKnowledge(question, { limit: 8 }))
+        expect(passage.id).not.toMatch(/^study:.*:checked-/);
+    },
+  );
   it.each([
-    "How much garbage does the EU burn?",
-    "what if they do nothing",
-    "what if countries do nothing",
-    "EU 2040 target",
-    "what is the EU 2040 target",
-  ])("keeps our own sentences out of a question they do not answer: %s", (question) => {
-    expect(matchFaq(question)).toBeUndefined();
-    for (const { passage } of searchKnowledge(question, { limit: 8 }))
-      expect(passage.id).not.toMatch(/^study:.*:checked-/);
+    ["EU 2040 target", "eu-2040-target"],
+    ["What is the EU 2040 target?", "eu-2040-target"],
+    ["what if they do nothing", "do-nothing"],
+    ["What happens if countries do nothing about climate change?", "do-nothing"],
+    ["EU emissions in 2040", undefined],
+    ["is Germany on track for its 2040 target", undefined],
+    ["what if we do nothing about cement in Poland", undefined],
+  ])("%s -> %s", (question, id) => {
+    expect(matchFaq(question)?.faq.id).toBe(id);
   });
   it("says what the site does not explain about weather models and names a simulator", () => {
     for (const question of [
