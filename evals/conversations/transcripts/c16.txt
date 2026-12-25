@@ -2,7 +2,7 @@ c16 student
 
 1> Difference between net zero and carbon neutral?
   want: Explains the two terms.
-[answer 1621ms] **Net zero emissions balance emissions with removals, while carbon neutral means emissions are balanced by removals or offsets.** Source: Net zero emissions [1].
+[answer 2054ms] **Net zero emissions balance CO2 emissions with CO2 removals, while carbon neutral means that emissions are balanced by carbon sinks such as forests.** Carbon neutral is a broader term that includes all greenhouse gases, not just CO2 [2].
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
   sources: Net zero emissions | Net zero emissions: net zero, net-zero, net zero emissions, net zero co2
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -10,38 +10,41 @@ c16 student
 
 2> and climate neutral?
   want: Explains climate neutrality in relation to them.
-[answer 1319ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 1830ms] **Net zero greenhouse gas emissions means balancing all greenhouse gases with removals over a specified period, weighted by a metric such as GWP100.** Source: Net zero emissions: net zero, net-zero, net zero emissions, net zero co2 [1].
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
-  actions: Contact the team /contact
+  sources: Net zero emissions: net zero, net-zero, net zero emissions, net zero co2
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: explain | - | difference between net zero and climate neutral | - | - | - | -   [The model wrote: explain | - | difference between net zero and climate neutral | - | - | - | -]
+  read as: explain | - | difference between net zero and carbon neutral | - | - | - | -   [The model wrote: explain | - | difference between net zero and carbon neutral | - | - | - | -]
 
 3> does the EU get there
   want: Says if the EU reaches net zero in the results.
-[result 515ms] **None of the four models reaches net zero CO2 emissions in the EU by 2050 under NDC pledges.** The closest, GCAM, still emits 1.2 billion tonnes in 2050 [1]. GEMINI-E3 is furthest away, at 2.3 billion tonnes. Those that run to 2100 do not get there later either.
-  chart: CO2 emissions in the EU billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
-  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2100 , 0.67 in 2100 // MUSE , Not by 2100 , 0.58 in 2100 // E3ME , Not by 2050 , 2.1 in 2050 // GEMINI-E3 , Not by 2050 , 2.3 in 2050
-  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=EU · ~modelName=4 models · scenario=NDC pledges · ~years=2005 to 2100
-  sources: Where is the world headed?
+[result 628ms] **None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies.** The closest, GCAM, still emits 0.94 billion tonnes in 2050 [1]. EU-TIMES is furthest away, at 2.4 billion tonnes.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2050 , 0.94 in 2050 // MUSE , Not by 2050 , 1.1 in 2050 // NEMESIS , Not by 2050 , 2.2 in 2050 // GEMINI-E3 , Not by 2050 , 2.3 in 2050 // E3ME , Not by 2050 , 2.4 in 2050 // EU-TIMES , Not by 2050 , 2.4 in 2050
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | Compare NDC pledges and current policies {Compare NDC pledges and current policies for CO2 emissions in the EU} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
-  read as: data | when | CO2 emissions | EU | - | NDC pledges | -   [The model wrote: data | when | CO2 emissions | EU | - | NDC pledges | -]
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | when | CO2 emissions | EU | - | - | -   [The model wrote: data | when | CO2 emissions | EU | - | - | -]
 
 4> when
   want: Gives the year or says it is not reached, for the EU.
-[result 496ms] **None of the four models reaches net zero CO2 emissions in the EU by 2050 under NDC pledges.** The closest, GCAM, still emits 1.2 billion tonnes in 2050 [1]. GEMINI-E3 is furthest away, at 2.3 billion tonnes. Those that run to 2100 do not get there later either.
-  chart: CO2 emissions in the EU billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
-  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2100 , 0.67 in 2100 // MUSE , Not by 2100 , 0.58 in 2100 // E3ME , Not by 2050 , 2.1 in 2050 // GEMINI-E3 , Not by 2050 , 2.3 in 2050
-  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=EU · ~modelName=4 models · scenario=NDC pledges · ~years=2005 to 2100
-  sources: Where is the world headed?
+[result 140ms] **The results show no year for it under current policies.** None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies. Scenarios that are built to reach net zero get there by their target year.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2050 , 0.94 in 2050 // MUSE , Not by 2050 , 1.1 in 2050 // NEMESIS , Not by 2050 , 2.2 in 2050 // GEMINI-E3 , Not by 2050 , 2.3 in 2050 // E3ME , Not by 2050 , 2.4 in 2050 // EU-TIMES , Not by 2050 , 2.4 in 2050
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | Compare NDC pledges and current policies {Compare NDC pledges and current policies for CO2 emissions in the EU} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
-  read as: data | when | CO2 emissions | EU | - | NDC pledges | -   [The model wrote: data | when | CO2 emissions | EU | - | NDC pledges | -]
+  next: Which studies reach net zero? {Studies about net zero} | Compare with NDC pledges {Compare CO2 emissions in EU under current policies and NDC pledges}
+  read as: (fixed route) study:eu-headed, variable:Emissions|CO2
 
 5> which model is most optimistic
   want: Names the model with the lowest EU emissions or earliest net zero.
-[answer 364ms] **LEAP comes closest to most optimistic.** Emodi et al., (2017): Topic: Energy policy for low carbon development in Nigeria: A LEAP model application; Key findings: This paper applied a scenario-based analysis to explore Nigeria's future energy demand, supply and associated GHG emissions from 2010 to 2040 through the analysis of a reference scenario, a low-carbon moderate scenario, a low-carbon advanced scenario, and a green optimistic scenario. [1]
-  cards: LEAP (/models/38); AIM/Enduse India 3.3 (/models/5); MENA-EDS model (/models/43); WISEE-EDM (/models/63)
-  sources: LEAP
-  next: Studies about most optimistic model | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: model | - | most optimistic model | - | - | - | -   [The model wrote: model | - | most optimistic model | - | - | - | -]
+[result 144ms] **GCAM gives the lowest CO2 emissions in the EU in 2050: 0.94 billion tonnes under current policies.** Next is MUSE with 1.1 billion tonnes; GCAM is 12% lower [1]. The other four are between 2.2 and 2.4 billion tonnes.
+  chart: CO2 emissions in the EU, 2050 billion tonnes of CO2 a year 6 lines: GCAM; MUSE; NEMESIS; GEMINI-E3; E3ME; EU-TIMES
+  table: Model , 2020 , 2050 , Change // GCAM , 3.12 , 0.941 , −70% // MUSE , 3.09 , 1.07 , −65% // NEMESIS , 3.45 , 2.24 , −35% // GEMINI-E3 , 3.2 , 2.34 , −27% // E3ME , 3.44 , 2.36 , −32% // EU-TIMES , 3.47 , 2.45 , −29%
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: (fixed route) study:eu-headed, variable:Emissions|CO2

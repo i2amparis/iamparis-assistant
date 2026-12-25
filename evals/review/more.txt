@@ -1,0 +1,63 @@
+
+# a new subject keeps the study, model and years?
+  > Show me coal in China 
+      [result] Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and results for 2050 run from 46 to 122 EJ. Under NDC pledges the pic
+  > only GCAM 
+      [result] Primary energy from coal in China falls by about 25% between 2020 and 2050 under current policies, according to GCAM. || It goes from 82 to 62 EJ a year [1]. Under NDC pledges the picture is almost the same.
+  > Show me solar 
+      [result] Solar electricity generation in China grows about sevenfold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 0.83 to 6.2 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 0.033 to 26 EJ. Under NDC pledges th
+      [ 'e3me', 'gcam', 'gemini_e3', 'ices', 'muse', 'tiam' ]
+
+# one failed lookup moves the answer to another study
+  > Show me CO2 emissions in India 
+      [result] Models disagree on whether CO2 emissions in India rise or fall by 2050 under current policies. || GEMINI-E3 goes from 2.3 to 3.2 billion tonnes; MUSE goes from 3 to 2 billion tonnes [1]. The high point comes earlier, around 2030. Under NDC pledges the two gi
+      [ 'post-glasgow' ] notes [] failed lookups 1
+
+# years in the future of the data, or before it
+  > Which countries emit the most CO2 in 2024? 
+      [answer] IAM PARIS has no published results on countries emit most co2 2024. || These come closest.
+  > Which country has the highest CO2 emissions in 2015? 
+      [result] China has the highest CO2 emissions in 2015: 9.4 billion tonnes under current policies. || Next is the United States with 5.4 billion tonnes; China is 1.8 times as high [1]. The other four are between 0.87 and 2.3 billion tonnes. All figures come from
+  > Which countries emit the most CO2 in 2033? 
+      [answer] IAM PARIS has no published results on countries emit most co2 2033. || These come closest.
+  > CO2 emissions in the EU in 2023 
+      [result] CO2 emissions in the EU fall to about 3.1 billion tonnes by 2025 under current policies. || Results are published for 2020 and 2025 but not 2023, so this uses 2025. That is the median of six models, which run from 2.7 (GCAM) to 3.2 billion tonnes (EU-T
+  > CO2 emissions in the EU in 1990 
+      [result] CO2 emissions in the EU are about 4.2 billion tonnes in 2005 under current policies, according to GCAM. || Results start in 2005, so this uses 2005 instead of 1990. No other model covers this [1].
+
+# error, then the same conversation
+  > Show me CO2 emissions in India 
+      [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonne
+  > same for China 
+      [error] The results service did not answer properly. || Nothing is lost: send the question again in a moment. I can still answer questions about studies, models and tools.
+      state changed by the failed turn: false
+  > is that a lot? 
+      [result] The world has 6.2 times the CO2 emissions of India in 2050: 39 against 6.4 billion tonnes under current policies. || Across the four models that cover both, the median is 6.4 billion tonnes (range 2.3 to 7.5) for India and 39 (28 to 44) for the world [1]. All four models give 
+
+# target with a thousands separator
+  > When do CO2 emissions in India fall below 3,000 Mt? 
+      [result] None of the four models reaches 0.003 billion tonnes for CO2 emissions in India by 2050 under current policies. || The closest, MUSE, still emits 2.3 billion tonnes in 2050 [1]. E3ME is furthest away, at 7.5 billion tonnes. Those that run to 2100 do not get there later eithe
+  > When do CO2 emissions in India fall below 3000 Mt? 
+      [result] All four models reach 3 billion tonnes for CO2 emissions in India, by 2025 under current policies. || E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1]. Under NDC pledges all fou
+
+# short and long topic before the same follow-up
+  > Studies about renewable energy in the european union and heat pumps  
+      [studies] 2 studies fit Energy supply and EU; start with “Power to the People transitions in EU cities”. || Empowering prosumerism and citizen investments in photovoltaic and storage systems
+  > and in India? 
+      [studies] 2 studies fit Energy supply, EU and India; start with “Power to the People transitions in EU cities”. || Empowering prosumerism and citizen investments in photovoltaic and storage systems
+      The model wrote: studies | - | renewable energy in the european union and heat pumps | India | - | - | -
+  > Studies about renewable energy in the european union and heat pumps renewable en 
+      [studies] 2 studies fit Energy supply and EU; start with “Power to the People transitions in EU cities”. || Empowering prosumerism and citizen investments in photovoltaic and storage systems
+  > and in India? 
+      [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonne
+      The model wrote: data | trend | CO2 emissions | India | - | current policies | -
+
+# the last model named on a page
+  > What did the first one find? 
+      [answer] No page answers that directly; the closest is from “Enhancing renewable energy system metrics”. || Methods and key findings: Flexibility is explored through an assessment of peak electricity demands and residual electricity demands relative to dispatchable an
+  > Which studies are about Greece? 
+      [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Greece
+  > Show me the second study 
+      [answer] Decarbonization potentials of energy citizens is a study of the ENCLUDE project: Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens. || It asks: How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems in Greece and the Netherlands by 2030 for
+  > What did the second one find? 
+      [answer] Our results show that the application of a FiT scheme with a fixed price equal to 87 €/MWh has the greatest impact on the adoption of small-scale solar PV systems in the residential sector. || More on this in the source [1].

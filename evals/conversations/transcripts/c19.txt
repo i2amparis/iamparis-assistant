@@ -2,7 +2,7 @@ c19 city
 
 1> I work for the city of Milan, anything on buildings?
   want: Offers buildings studies and says there is no city level data.
-[studies 405ms] **One study fits Buildings: “Buildings Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Buildings sector
+[studies 397ms] **One study fits Buildings: “Buildings Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Buildings sector
   cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
   actions: Open in Results /results?sector=buildings
   next: What did the first one find? {What did the study “Buildings Transformation” find?} | Studies about heat pumps | Which models did it use? {Which models are in the study “Buildings Transformation”?}
@@ -10,23 +10,30 @@ c19 city
 
 2> the first one, what did it find
   want: Gives a finding of the first study listed.
-[answer 2429ms] **The first one found that it is feasible to construct 100% renewable energy system scenarios without relying on energy imports if this is a political priority.** This finding comes from the Smart Energy Europe scenario [1].
-  cards: Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
-  sources: Enhancing renewable energy system metrics: Methods and key findings
-  next: Studies about buildings energy use | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: study | - | buildings energy use | Milan | - | - | -   [The model wrote: studies | - | buildings energy use | Milan | - | - | -]
+[answer 1114ms] **No page answers that directly; the closest is from “Buildings Transformation”.** Buildings Transformation is a study of the NDC ASPECTS project: An analysis of opportunities and constraints for decarbonisation in the Buildings sector. [1]
+  cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  sources: Buildings Transformation
+  next: Which models did it use? {Which models are in the study “Buildings Transformation”?} | What scenarios does it compare? {Which scenarios are in the study “Buildings Transformation”?} | Find similar studies {Studies about Heat pumps}
+  read as: (fixed route) answer:Write an answer from these passages only.
 
 3> for Italy?
   want: Buildings results or findings for Italy, or says it is not there.
-[answer 3591ms] **For Italy, the Euro-Calliope model shows that electrifying residential cooking is beneficial only if there is a high share of renewables, otherwise it increases natural gas use.** In a business-as-usual scenario, Italy's well-being would not improve much, but with targeted policies by 2030, it could improve significantly [2].
-  cards: Euro-Calliope (/models/25); ICES-XPS 1.0 (/models/35)
-  sources: Euro-Calliope: Recent use cases | ICES-XPS 1.0: Recent use cases
-  next: Studies about buildings energy use | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: study | - | buildings energy use | Italy | - | - | -   [The model wrote: study | - | buildings energy use | Italy | - | - | -]
+[result 196ms] **CO2 emissions in Italy fall by about 22% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 362 to 282 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 247 million tonnes.
+
+These numbers come from another study than “Buildings Transformation”.
+  chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Italy · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Italy?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Italy} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
 
 4> energy use in buildings then
   want: Buildings energy use, for Italy.
-[result 670ms] **Energy use in buildings in Italy falls by about 19% between 2020 and 2050 under current policies.** E3ME goes from 1.8 to 1.8 EJ; ICES goes from 1.6 to 0.96 EJ [1].
+[result 814ms] **Energy use in buildings in Italy falls by about 19% between 2020 and 2050 under current policies.** E3ME goes from 1.8 to 1.8 EJ; ICES goes from 1.6 to 0.96 EJ [1].
 
 Under NDC pledges the picture is almost the same.
   chart: Energy use in buildings in Italy exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
@@ -34,11 +41,11 @@ Under NDC pledges the picture is almost the same.
   sources: Where is the world headed?
   actions: Open in the Studio
   next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in buildings in Italy} | And worldwide? {Show energy use in buildings worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
-  read as: data | trend | buildings energy use | Italy | - | - | -   [The model wrote: study | - | buildings energy use | Italy | - | - | -]
+  read as: data | trend | energy use in buildings | Italy | - | - | -   [The model wrote: data | trend | energy use in buildings | Italy | - | - | -]
 
 5> and heat pumps
   want: Heat pumps in buildings, from studies or data.
-[answer 468ms] **IAM PARIS has no published results on heat pumps in buildings.** These come closest.
+[answer 245ms] **IAM PARIS has no published results on heat pumps in buildings.** These come closest.
   cards: FORECAST (/models/27); Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions); Global Climate Risk Index (/application_library/536)
   next: What data does IAM PARIS have? | Studies about heat pumps in buildings
   read as: data | trend | heat pumps in buildings | Italy | - | - | -   [The model wrote: data | trend | heat pumps in buildings | Italy | - | - | -]

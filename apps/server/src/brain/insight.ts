@@ -986,7 +986,7 @@ function composeCompare(story: Story): Partial<Insight> {
     return composeTrend(
       story,
       false,
-      story.input.ask === "compare" && story.input.years.length < 2
+      story.input.ask === "compare" && story.input.years.length < 2 && /\b(compar\w*|vs|versus|against|than|differ\w*|both|scenarios?)\b/i.test(story.input.question ?? "")
         ? {
             text: `Only the ${lowerFirst(scenarioName(story.scenarios[0]))} scenario has results here, so there is nothing to set it against.`,
             rank: 0,

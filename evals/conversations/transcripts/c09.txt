@@ -18,16 +18,21 @@ c09 modeller on /models/6
 
 3> does it cover aviation?
   want: Says whether ALADIN covers aviation.
-[answer 3ms] **No, ALADIN is not documented as covering Aviation measures.** This is what the model's team documented [1].
-  table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
-  sources: ALADIN
-  actions: Open model page /models/6
-  next: What does ALADIN cover? | Which studies use ALADIN? | How does it differ from GCAM? {Compare ALADIN and GCAM}
-  read as: (fixed route) 
+[result 457ms] **Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.** There are no separate numbers for aviation, so this covers the whole sector. ALADIN has no results for this, so these are the models that do.
+
+Across six models, the median goes from 111 to 131 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 90 to 150 EJ.
+
+Under NDC pledges the median is lower, at 124 EJ (range 88 to 148).
+  chart: Energy use in transport worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport · region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in transport worldwide in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in transport worldwide} | How far do the models agree? {How far do the models agree on energy use in transport worldwide?}
+  read as: (fixed route) study:world-headed, variable:Final Energy|Transportation
 
 4> compare it with PRIMES
   want: Compares ALADIN with PRIMES, or says PRIMES is not documented.
-[answer 768ms] **The model page of ALADIN does not say.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
+[answer 630ms] **The model page of ALADIN does not say.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
   table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
   sources: ALADIN
   actions: Open model page /models/6

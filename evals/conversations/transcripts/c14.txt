@@ -2,13 +2,13 @@ c14 firsttime
 
 1> hi
   want: Greets and offers concrete starting points.
-[help 4ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+[help 3ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
   next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
   read as: (fixed route) 
 
 2> (click 1) How do CO2 emissions change in the EU under current policies?
   want: Gives a real answer to the offered step.
-[result 631ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+[result 698ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
   chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
   scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · scenario=Current policies · ~years=2005 to 2050
   sources: Where is the EU headed?
@@ -18,28 +18,32 @@ c14 firsttime
 
 3> why?
   want: Explains the reason behind the last answer.
-[answer 1360ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
-  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
-  actions: Contact the team /contact
-  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: explain | - | why | - | - | - | -   [The model wrote: explain | - | why | - | - | - | -]
+[result 707ms] **The results show where the change happens, not one cause: transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion tonnes, against 0.26 for industry.** In between: electricity (supply) at 0.43 and buildings at 0.42 billion tonnes [1]. Each figure is the median of the same seven models; the table gives their range.
 
-4> (click 1) How do CO2 emissions change in the world under current policies?
-  want: Gives a real answer to the offered step.
-[result 725ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
-  chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
-  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
-  sources: Where is the world headed?
+Models differ from each other by more than that, so read the difference with care.
+
+Each model reaches this in its own way, from what it assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in the EU billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 1.14 , 0.779 , −32% , 0.388 to 0.912 // Electricity (supply) , 0.968 , 0.433 , −55% , −0.241 to 0.813 // Buildings , 0.515 , 0.418 , −19% , 0.254 to 0.624 // Industry , 0.433 , 0.26 , −40% , −0.0192 to 0.451
+  scope: ~workspace_code=Where is the EU headed? · variable=4 variables · region=EU · ~modelName=10 models · scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
   actions: Open in the Studio
-  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
-  read as: data | trend | CO2 emissions | World | - | current policies | -   [The model wrote: data | trend | CO2 emissions | World | - | current policies | -]
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) study:eu-headed, variable:Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|Demand|Industry, Emissions|C
+
+4> (click 1) What do the studies say about cutting CO2 emissions?
+  want: Gives a real answer to the offered step.
+[answer 2720ms] **The study found that between 2020 and 2030, EU emissions could fall by 33% to 45% compared to 1990.** Source: Where is the EU headed?: Findings [1].
+  list: What is the role of import dependency in Europe?; What is the role of Carbon Capture and Storage (CCS)?; What will the role of electrification be in the transport sector?; What is the future of hydrogen in the EU?; What are the costs and gains of current policies?
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?: Findings
+  next: Which models did it use? {Which models are in the study “Where is the EU headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the EU headed?”?} | Find similar studies {Studies about Current policies}
+  read as: study | - | cutting CO2 emissions | EU | - | - | -   [The model wrote: study | - | cutting CO2 emissions | EU | - | - | -]
 
 5> what else
   want: Offers other things worth asking, not a repeat.
-[result 1048ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
-  chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
-  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
-  sources: Where is the world headed?
-  actions: Open in the Studio
-  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
-  read as: data | trend | CO2 emissions | World | - | current policies | -   [The model wrote: data | trend | CO2 emissions | World | - | current policies | -]
+[answer 1903ms] **“Where is the EU headed?” does not say this in its published text.** A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. [1]
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?
+  next: Which models did it use? {Which models are in the study “Where is the EU headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the EU headed?”?} | Find similar studies {Studies about Current policies}
+  read as: study | - | other studies | EU | - | - | -   [The model wrote: study | - | other studies | EU | - | - | -]

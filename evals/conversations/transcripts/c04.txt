@@ -2,7 +2,7 @@ c04 badtyper
 
 1> emisions in spian 2040
   want: Reads it as emissions in Spain in 2040 and answers with a number.
-[result 939ms] **CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 24% lower than in 2020.
+[result 2003ms] **CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 24% lower than in 2020.
 
 Under NDC pledges the 2040 figure is lower, at 209 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -14,7 +14,7 @@ Under NDC pledges the 2040 figure is lower, at 209 million tonnes.
 
 2> n potugal
   want: Same for Portugal.
-[result 547ms] **CO2 emissions in Portugal fall to about 45 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 23% lower than in 2020.
+[result 886ms] **CO2 emissions in Portugal fall to about 45 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 23% lower than in 2020.
 
 Under NDC pledges the 2040 figure is lower, at 42 million tonnes.
   chart: CO2 emissions in Portugal million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -26,7 +26,7 @@ Under NDC pledges the 2040 figure is lower, at 42 million tonnes.
 
 3> no i ment greece
   want: Same for Greece, replacing Portugal.
-[result 558ms] **CO2 emissions in Greece fall to about 55 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 25% lower than in 2020.
+[result 766ms] **CO2 emissions in Greece fall to about 55 million tonnes by 2040 under current policies, according to E3ME.** No other model covers this [1]. That is 25% lower than in 2020.
 
 Under NDC pledges the 2040 figure is lower, at 51 million tonnes.
   chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -38,7 +38,7 @@ Under NDC pledges the 2040 figure is lower, at 51 million tonnes.
 
 4> wat abt 2050
   want: Greece in 2050, not Portugal or Spain.
-[result 1086ms] **CO2 emissions in Greece fall to about 49 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
+[result 655ms] **CO2 emissions in Greece fall to about 49 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
 
 Under NDC pledges the 2050 figure is lower, at 43 million tonnes.
   chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -50,7 +50,7 @@ Under NDC pledges the 2050 figure is lower, at 43 million tonnes.
 
 5> wich modl is lowst
   want: Names the lowest model for Greece in 2050.
-[result 326ms] **CO2 emissions in Greece in 2050 are lowest under NDC pledges, at 43 million tonnes.** Next is current policies with 49 million tonnes, 15% higher [1].
+[result 704ms] **CO2 emissions in Greece in 2050 are lowest under NDC pledges, at 43 million tonnes.** Next is current policies with 49 million tonnes, 15% higher [1].
 
 All figures come from E3ME.
   chart: CO2 emissions in Greece, 2050 million tonnes of CO2 a year 2 lines: NDC pledges; Current policies

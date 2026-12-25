@@ -243,7 +243,7 @@ export function guard(read: Request, text: string, before?: Request): Request {
   const since = /\b(?:after|beyond|from|since|post)[- ]((?:19|20)\d\d)\b(?!\s*(?:to|until|-))/i.exec(text)?.[1];
   if (since && out.act === "data" && typed.length === 1 && Number(since) >= 2025) {
     out.years = Array.from({ length: 2100 - Number(since) + 1 }, (_, i) => String(Number(since) + i));
-    if (out.ask === "value" || out.ask === "when") out.ask = "trend";
+    out.ask = "trend";
   }
   if (out.act === "data" && !out.ask) out.ask = typed.length === 1 ? "value" : "trend";
   if (out.act === "data" && out.ask === "value" && out.years.length !== 1) out.ask = "trend";

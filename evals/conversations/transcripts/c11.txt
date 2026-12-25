@@ -2,19 +2,19 @@ c11 journalist
 
 1> Will we stay below 2 degrees?
   want: Yes, no or it depends, for global temperature against 2 °C.
-[result 1348ms] **Models disagree: 3 of 5 pass 2 °C under current policies.** Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1].
+[result 1030ms] **Models disagree: 3 of 5 pass 2 °C under current policies.** Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1].
 
 These are model results, not forecasts.
-  chart: Global mean temperature degrees Celsius 6 lines: E3ME; GCAM; GEMINI-E3; MUSE; TIAM; Median
-  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · scenario=Current policies · ~years=2005 to 2100
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
   sources: Where is the world headed?
   actions: Open in the Studio
   next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
-  read as: data | trend | global mean temperature | World | - | current policies | -   [The model wrote: data | when | CO2 emissions | World | - | current policies | 2050]
+  read as: data | trend | global mean temperature | World | - | - | -   [The model wrote: data | when | CO2 emissions | World | - | current policies | 2050]
 
 2> under which scenario
   want: Names which scenarios stay below 2 °C and which do not.
-[result 426ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+[result 798ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
 
 Under NDC pledges the picture is almost the same.
   chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
@@ -26,9 +26,9 @@ Under NDC pledges the picture is almost the same.
 
 3> and 1.5?
   want: Same for 1.5 °C.
-[result 951ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+[result 1344ms] **No: all 5 models that report temperature pass 1.5 °C under current policies.** Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1].
 
-Under NDC pledges the picture is almost the same.
+These are model results, not forecasts.
   chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -38,7 +38,7 @@ Under NDC pledges the picture is almost the same.
 
 4> why not
   want: Explains why 1.5 °C is passed in the models.
-[answer 1018ms] **No page answers that directly; the closest is from “Where is the world headed?”.** What are the global temperature estimates across models until 2100?: This figure shows global temperature estimates until the year 2100. (The bars show ranges including all scenarios runs.). Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. [1]
+[answer 743ms] **No page answers that directly; the closest is from “Where is the world headed?”.** What are the global temperature estimates across models until 2100?: This figure shows global temperature estimates until the year 2100. (The bars show ranges including all scenarios runs.). Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. [1]
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
   sources: Where is the world headed?
   next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
@@ -46,14 +46,15 @@ Under NDC pledges the picture is almost the same.
 
 5> source?
   want: Names the study behind the temperature numbers.
-[answer 4ms] **The numbers are model results, produced by the research teams behind each study, not measurements.** Each value names its model, scenario and study, and a study's page lists its models and documents. For measured emissions or energy use, go to official statistics.
-  sources: Results | Models
-  next: Can I trust these numbers? | Which projects are on the platform?
-  read as: (fixed route) answer:observed-data
+[answer 5ms] **That comes from “Where is the world headed?”.** Open it to read the whole passage.
+  sources: Where is the world headed?
+  actions: Open the page /results/paris-reinforce/where-is-the-world-headed/policy_questions
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?}
+  read as: (fixed route) 
 
 6> one sentence for my article please
   want: One quotable sentence on temperature.
-[result 102ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the middle result goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+[result 95ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the middle result goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
 
 Under NDC pledges the picture is almost the same. “Current policies” means that climate policies already in place continue.
   chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges

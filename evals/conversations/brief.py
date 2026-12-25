@@ -13,5 +13,5 @@ for f in sorted(glob.glob("evals/conversations/transcripts/*.txt")):
     out = []
     for line in open(f, encoding="utf8"):
         line = line.rstrip()
-        if line.startswith((">", "[")) or not out: out.append(line[:330])
+        if (line and not line.startswith("  ")) or not out: out.append(line[:int(sys.argv[3]) if len(sys.argv) > 3 else 230])
     print("\n".join(out), "\n")

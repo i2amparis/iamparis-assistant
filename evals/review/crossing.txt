@@ -1,0 +1,22 @@
+When do CO2 emissions in India fall below 3000 Mt? 
+   [result] All four models reach 3 billion tonnes for CO2 emissions in India, by 2025 under current policies. || E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1]. Under NDC pledges all fou 
+   E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1].
+
+Under NDC pledges all four do.
+     e3me PR_CurPol_CP 2015: 2265  2020: 2736  2025: 3238  2030: 3918  2050: 7504
+     e3me PR_NDC_CP 2015: 2265  2020: 2736  2025: 3147  2030: 3677  2050: 4694
+     gcam PR_CurPol_CP 2015: 2316  2020: 2702  2025: 3540  2030: 4049  2050: 6064
+     gcam PR_NDC_CP 2015: 2316  2020: 2702  2025: 3539  2030: 4051  2050: 6094
+     gemini_e3 PR_CurPol_CP 2015: 2257  2020: 2862  2025: 3488  2030: 4281  2050: 6675
+     gemini_e3 PR_NDC_CP 2015: 2257  2020: 2869  2025: 3507  2030: 4322  2050: 6598
+     muse PR_CurPol_CP 2015: 2393  2020: 2856  2025: 3040  2030: 3198  2050: 2324
+     muse PR_NDC_CP 2015: 2393  2020: 2856  2025: 3040  2030: 3199  2050: 2310
+When do CO2 emissions in the EU fall below 2500 Mt? 
+   [result] All six models reach 2.5 billion tonnes for CO2 emissions in the EU, the first by 2030 and the last by 2050 under current policies. || GCAM gets there between 2025 and 2030, MUSE between 2030 and 2035, NEMESIS between 2030 and 2035 and GEMINI-E3 between 2040 and 2045 [1]. 
+   GCAM gets there between 2025 and 2030, MUSE between 2030 and 2035, NEMESIS between 2030 and 2035 and GEMINI-E3 between 2040 and 2045 [1].
+     E3ME 6.1 PR_WWH_CP 2015: 3999  2020: 3444  2025: 3188  2030: 3033  2050: 2359
+     E4SMA-EU-TIMES 1.0 PR_WWH_CP 2015: NaN  2020: 3472  2025: 3192  2030: 2737  2050: 2448
+     GCAM-PR 5.3 PR_WWH_CP 2015: 3490  2020: 3119  2025: 2686  2030: 2256  2050: 941
+     GEMINI-E3 7.0 PR_WWH_CP 2015: 3411  2020: 3197  2025: 3006  2030: 2733  2050: 2342
+     MUSE PR_WWH_CP 2015: 3188  2020: 3095  2025: 3123  2030: 2652  2050: 1069
+     NEMESIS 5.0 PR_WWH_CP 2015: 3514  2020: 3450  2025: 3031  2030: 2614  2050: 2236
