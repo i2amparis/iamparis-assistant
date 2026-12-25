@@ -568,7 +568,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       return {
         kind: "answer",
         headline: none ? `The page of “${study.title}” does not state its results in words yet.` : first,
-        text: none ? `${excerpt(none.text, 60)} [1]` : `${rest || `That is how the page of “${study.title}” puts it`}${rest ? "" : "."} [1]`,
+        text: none ? `${excerpt(none.text.replace(/^[^.]*does not state its results in words\. /, ""), 60)} [1]` : `${rest || `That is how the page of “${study.title}” puts it`}${rest ? "" : "."} [1]`,
         sources: [studySource(study)],
         blocks: [{ type: "cards", items: [studyToCard(study)] }],
         actions: [{ type: "navigate", label: "Open its data", path: study.path.replace(/\/policy_questions$/, "/graphs") }],
@@ -1007,13 +1007,13 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       return { ...base, headline: `The model page of ${sheet.name} does not say who uses it.`, text: `${sheet.institute ? `It was developed by ${sheet.institute}` : "Its page names no developer"}${projects ? ` and is listed for the ${projects.includes(",") ? "projects" : "project"} ${projects}` : ""} [1].` };
     }
     // "Transportation (Non-motorized)" beside a covered "Transportation" is a detail of it.
-    const details = (list: string[]) => list.flatMap((c) => /\((.+)\)$/.exec(c)?.[1] ?? c);
+    const details = (list: string[]) => list.flatMap((c) => (/\((.+)\)$/.exec(c)?.[1] ?? c).split(/, (?![^(]*\))/));
     const words = step === "covers" ? scopeWords(text) : [];
     const hit = (list: string[]) => list.filter((c) => words.some((w) => c.toLowerCase().includes(w.slice(0, 6))));
     const [yes, no] = [hit(sheet.covers), hit(sheet.lacks)];
     if (/^(and |so )*(does|do|can|is)\b/i.test(text) && (yes.length || no.length)) {
       keep();
-      return { ...base, headline: yes.length ? `Yes, ${sheet.name} covers ${joined(yes.slice(0, 4).map(lowerFirst))}.` : `No, ${sheet.name} is not documented as covering ${joined(no.slice(0, 4).map(lowerFirst))}.`, text: `${yes.length && no.length ? `Left out within that: ${joined(details(no).slice(0, 3).map(lowerFirst))}. ` : ""}${documented}` };
+      return { ...base, headline: yes.length ? `Yes, ${sheet.name} covers ${joined(yes.slice(0, 4).map(lowerFirst))}.` : `No, ${sheet.name} is not documented as covering ${joined(no.slice(0, 4).map(lowerFirst))}.`, text: `${yes.length && no.length ? `Left out within that: ${joined(details(no).slice(0, 4).map(lowerFirst))}. ` : ""}${documented}` };
     }
     // Numbers of this model for the subject say more than "its page does not say".
     const state = { last: conversation.last, draft: conversation.draft };
