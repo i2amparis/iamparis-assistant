@@ -329,6 +329,17 @@ describe("follow-ups keep what is under discussion", () => {
     expect((await talk("What is the Global Solar Atlas?", "And wind?")).reply.headline).toMatch(/Global Wind Atlas/);
     expect((await talk("Which tool tracks deforestation?")).reply.headline).toMatch(/Global Forest Watch/);
   });
+  it("tells a project, a full model name and a study without results from a subject", async () => {
+    const first = async (q: string) => (await talk(q)).reply;
+    expect((await first("Which models does ENTICE use?")).headline).toMatch(/listed for the project ENTICE: /);
+    expect((await first("Which models does EU-CHINA BRIDGE use?")).headline).toMatch(/listed for the project EU-CHINA BRIDGE: /);
+    for (const [q, name] of [["Compare CLEWs - Kenya and GCAM", "CLEWs - Kenya"], ["Compare AIM/Enduse India 3.3 and GCAM", "AIM/Enduse India 3.3"]])
+      expect(JSON.stringify(await first(q)), q).toContain(name);
+    expect((await first("What does the study “Implications of EU steel industry relocation” find?")).headline).toMatch(/does not state its results in words/);
+    expect((await first("What is the study “DEMO – Tech-constrained EU pathways” about?")).headline).toMatch(/^Showcase copy/);
+    expect((await first("Studies about industry")).headline).toMatch(/studies are about industry/);
+    expect((await first("What is GCAM?")).headline).toMatch(/^GCAM is a partial equilibrium model/);
+  });
   it("stays with the study just described, and links its data", async () => {
     const { reply } = await talk("What did the study “Buildings Transformation” find?", "Then where can I see its data?");
     expect(reply.headline).toMatch(/“Buildings Transformation” are on its Data page/);

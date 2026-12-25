@@ -29,7 +29,7 @@ import { smallTalk, starters } from "./talk.ts";
 import { adds, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
 import { asksShare, candidatePaths } from "./variables.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
-import { audienceName, libraryWords, modelStep, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, yesHolds } from "./subject.ts";
+import { audienceName, fullModels, libraryWords, modelStep, projectNamed, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, unstatedResult, yesHolds } from "./subject.ts";
 
 export type TurnTools = {
   api: Results;
@@ -561,6 +561,20 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const broad = !/\b(what|how) about\b/i.test(text) && /\b(find|found|findings?|conclu\w+|results?|say|says|said|about|summar\w+|main|key|takeaways?|tell me|learn\w*|show\w*)\b/i.test(text) && request.topic.split(/\s+/).length <= 9;
     if (brief && broad && brief.findings.length) {
       status(`Reading “${study.title}”`);
+    const none = !brief?.findings.length && /\b(find|found|findings?|conclu\w+|results?)\b/i.test(text) ? unstatedResult(code) : undefined;
+    const about = !none && brief?.summary && /\babout\b|^(describe|summar\w+)\b/i.test(text) && !/\b(say|said|says|find|found|what about|how about)\b/i.test(text) && (named?.length || /\b(it|this|that|study)\b/i.test(text)) ? brief.summary : undefined;
+    if (none || about) {
+      const [first, rest] = splitHeadline(excerpt(about ?? "", 60));
+      return {
+        kind: "answer",
+        headline: none ? `The page of “${study.title}” does not state its results in words yet.` : first,
+        text: none ? `${excerpt(none.text, 60)} [1]` : `${rest || `That is how the page of “${study.title}” puts it`}${rest ? "" : "."} [1]`,
+        sources: [studySource(study)],
+        blocks: [{ type: "cards", items: [studyToCard(study)] }],
+        actions: [{ type: "navigate", label: "Open its data", path: study.path.replace(/\/policy_questions$/, "/graphs") }],
+        followups: nextFor(request, { study: code }),
+      };
+    }
       const passages: Passage[] = [
         ...brief.findings.slice(0, 3).map((f, i): Passage => ({ id: `finding${i}`, kind: "study", title: study.title, heading: "Findings", text: f.text, path: f.path, study: code })),
       ];
@@ -638,6 +652,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       if (!codes.length && topical.length && before) return nothingFor(request.topic);
       found = codes.flatMap((c) => studyByCode(c) ?? []);
       if (found.length) why = "Picked by what they write about.";
+    const plainWord = (label: string) => label.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase());
+    // "8 studies are about industry", but "6 studies fit TRANSIENCE".
+    const [one, many] = selection.project?.length ? ["fits", "fit"] : ["is about", "are about"];
     }
     if (!found.length) {
       const main = studies.filter((s) => ["world-headed", "eu-headed", "net-zero", "post-glasgow"].includes(s.code));
@@ -651,8 +668,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       };
     }
     const about = joined([
-      ...(selection.sector ?? []).map((v) => facetLabel("sector", v)),
-      ...(selection.tag ?? []).map((v) => facetLabel("tag", v)),
+      ...(selection.sector ?? []).map((v) => plainWord(facetLabel("sector", v))),
+      ...(selection.tag ?? []).map((v) => plainWord(facetLabel("tag", v))),
       ...(why.startsWith("None") ? [] : place),
       ...(selection.project ?? []).map((v) => facetLabel("project", v)),
     ]) || request.topic;
@@ -661,7 +678,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const tag = [...new Set(others)][0];
     return {
       kind: "studies",
-      headline: found.length === 1 ? `One study fits ${about}: “${found[0].title}”.` : `${upper(plural(found.length, "study", "studies"))} fit ${about}; start with “${shown[0].title}”.`,
+      headline: found.length === 1 ? `One study ${one} ${about}: “${found[0].title}”.` : `${upper(plural(found.length, "study", "studies"))} ${many} ${about}; start with “${shown[0].title}”.`,
       text: [why, excerpt(shown[0].summary, 32)].filter(Boolean).join(" "),
       blocks: [{ type: "cards", items: shown.map((s) => studyToCard(s, selection)), more: { label: found.length > shown.length ? `All ${found.length} studies` : "Open in Results", path: `/results${selectionQuery(selection)}` } }],
       studies: shown.map((s) => studyCard(s, selection)),
@@ -678,7 +695,10 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   async function aboutModels(request: Request, given?: string): Promise<Draftless> {
     const names = [...new Set([...request.models, ...modelsNamed(text)])].map((n) => (/^times$/i.test(n) && /\bEU-?\s?TIMES\b/i.test(text) ? "EU-TIMES" : n));
-    let ids = given ? [given] : [...new Set(names.flatMap((n) => modelId(n) ?? []))];
+    // "CLEWs - Kenya", "AIM/Enduse India 3.3": a full name is that model, not the first of its family.
+    const full = fullModels(text);
+    const others = full.models.length ? modelsNamed(full.rest) : names;
+    let ids = given ? [given] : [...new Set([...full.models.map((m) => m.id), ...others.flatMap((n) => modelId(n) ?? [])])];
     if (!ids.length && refersHere.test(text)) ids = [here.model ?? last?.model].filter((v): v is string => Boolean(v));
     const against = /\b(?:compare|differ\w*|versus|vs\.?)\b.*\b(?:with|to|from|and|vs\.?|versus) ([A-Z][A-Za-z]*[A-Z][\w-]*)\W*$/.exec(text)?.[1];
     if (against && !modelsNamed(against).length && !candidatePaths(against).length && !placesIn(against).length) {
@@ -835,7 +855,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       if (near.length && known.length * 2 >= words.length)
         return {
           kind: "answer",
-          headline: `${near[0].passage.title.replace(/_/g, " ")} comes closest to ${known.length === words.length || !known.length ? topic : joined(known)}.`,
+          headline: `${near[0].passage.title.replace(/_/g, " ")} ${known.length ? `comes closest to ${known.length === words.length ? topic : joined(known)}` : `is the closest documented model for ${joined(placesIn(topic).map((p) => placeName(p)))}`}.`,
           text: `${excerpt(near[0].passage.text, 40)} [1]`,
           blocks: [{ type: "cards", items: unique(passageCards(near.map((h) => h.passage))).slice(0, 4), more: { label: "All models", path: "/models" } }],
           sources: [{ n: 1, title: near[0].passage.title, kind: "model", path: near[0].passage.path }],
@@ -864,6 +884,22 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   /** The tool shown last: the closest match of a list, or the one the last answer was about. */
   function toolShown(): (typeof apps)[number] | undefined {
     if (here.tool) return here.tool;
+    const full = fullModels(text);
+    if (full.models.length && /^compare\b/i.test(text) && full.models.length + modelsNamed(full.rest).length > 1 && !candidatePaths(full.rest).length && !placesIn(full.rest).length) return aboutModels(asked("model", ""));
+    // "Which models does ENTICE use?": a project, not a subject that models cover.
+    const project = /^(which|what) (modell?ing )?models?\b.*\b(use[ds]?|using|in|part of|has|have|involved)\b/i.test(text) && !/\bstudy\b/i.test(text) ? projectNamed(text) : undefined;
+    const members = project ? modelIndex().filter((m) => m.projects.includes(project)) : [];
+    if (project && members.length) {
+      remember(asked("model"));
+      const name = project === "eu-china-bridge" ? "EU-CHINA BRIDGE" : project.replace(/-/g, " ").toUpperCase();
+      return {
+        kind: "answer",
+        headline: `${upper(plural(members.length, "model"))} ${members.length === 1 ? "is" : "are"} listed for the project ${name}: ${members.length > 8 ? `${members.slice(0, 8).map((m) => m.name.replace(/_/g, "-")).join(", ")} and more` : joined(members.map((m) => m.name.replace(/_/g, "-")))}.`,
+        text: "The list is from the pages of the models. A single study of the project may use only some of them.",
+        blocks: [{ type: "cards", items: members.slice(0, 6).flatMap((m) => modelToCard(m.id) ?? []), more: { label: "All models", path: "/models" } }],
+        followups: [say(`Studies of ${name}`), say(`What is ${members[0].name}?`), ...(members.length > 1 ? [say("Compare the first two", `Compare ${members[0].name} and ${members[1].name}`)] : [])],
+      };
+    }
     if (before?.act !== "tool") return undefined;
     const reply = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
     const path = reply?.apps?.[0]?.path ?? reply?.sources?.find((s) => s.path?.startsWith(`${libraryPath}/`))?.path;

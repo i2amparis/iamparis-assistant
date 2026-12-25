@@ -1,5 +1,5 @@
 import { apps, namedApps, searchApps, type App } from "../tools/apps.ts";
-import type { Passage } from "./knowledge.ts";
+import { modelIndex, searchKnowledge, type Passage } from "./knowledge.ts";
 import { modelsNamed } from "./understand.ts";
 
 /**
@@ -222,3 +222,37 @@ export const audienceName = (audience: string) =>
     "General Public": "the general public",
     "Media/journalists": "journalists",
   })[audience] ?? audience.toLowerCase();
+
+/** The sentence that says a study's page states no result, if it has one. */
+export const unstatedResult = (study: string): Passage | undefined =>
+  searchKnowledge("results findings text state", { limit: 12, study })
+    .map((h) => h.passage)
+    .filter((p) => p.id.includes(":checked-") && UNSTATED.test(p.text))
+    .sort(
+      (a, b) => Number(b.id.endsWith("checked-results")) - Number(a.id.endsWith("checked-results")),
+    )[0];
+
+const flat = (text: string) =>
+  ` ${text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()} `;
+/** Models written with a full name of several words, and the text without those names. */
+export function fullModels(text: string): { models: { id: string; name: string }[]; rest: string } {
+  const models: { id: string; name: string }[] = [];
+  let rest = text;
+  const several = modelIndex()
+    .filter((m) => flat(m.name).trim().includes(" "))
+    .sort((a, b) => b.name.length - a.name.length);
+  for (const m of several) {
+    if (!flat(rest).includes(flat(m.name))) continue;
+    const words = flat(m.name).trim().split(" ");
+    models.push({ id: m.id, name: m.name });
+    rest = rest.replace(new RegExp(words.join("[^\\p{L}\\p{N}]+"), "iu"), " ");
+  }
+  return { models, rest };
+}
+
+/** The project a text names, as the model pages spell it: "ENTICE" has models but no study yet. */
+export const projectNamed = (text: string): string | undefined =>
+  [...new Set(modelIndex().flatMap((m) => m.projects))].find((p) => flat(text).includes(flat(p)));
