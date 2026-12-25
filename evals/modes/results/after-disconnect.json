@@ -1,0 +1,76 @@
+[
+ {
+  "name": "real model, leaves at once",
+  "text": "How can the EU cut emissions from heavy industry?",
+  "leftAfter": 150,
+  "modelCallsStartedAfterLeaving": 4,
+  "modelCallsFinishedAfterLeaving": 5,
+  "modelCallsCancelled": 1,
+  "storedAtOnce": 1,
+  "nextMessageAtOnce": 200,
+  "nextMessageWords": "A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system.",
+  "conversationFreeAfterMs": 0,
+  "storedLater": [
+   "user: How can the EU cut emissions from heavy industry?",
+   "user: What is a carbon price?",
+   "assistant: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions"
+  ]
+ },
+ {
+  "name": "real model, leaves at the first sentence",
+  "text": "How can the EU cut emissions from heavy industry?",
+  "leftAfter": "headline",
+  "modelCallsStartedAfterLeaving": 5,
+  "modelCallsFinishedAfterLeaving": 4,
+  "modelCallsCancelled": 1,
+  "storedAtOnce": 1,
+  "nextMessageAtOnce": 200,
+  "nextMessageWords": "A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system.",
+  "conversationFreeAfterMs": 0,
+  "storedLater": [
+   "user: How can the EU cut emissions from heavy industry?",
+   "user: What is a carbon price?",
+   "assistant: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions"
+  ]
+ },
+ {
+  "name": "real model, data question",
+  "text": "how much CO2 will Poland emit in 2040?",
+  "leftAfter": 100,
+  "modelCallsStartedAfterLeaving": 4,
+  "modelCallsFinishedAfterLeaving": 4,
+  "modelCallsCancelled": 1,
+  "storedAtOnce": 1,
+  "nextMessageAtOnce": 200,
+  "nextMessageWords": "A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system.",
+  "conversationFreeAfterMs": 0,
+  "storedLater": [
+   "user: how much CO2 will Poland emit in 2040?",
+   "user: What is a carbon price?",
+   "assistant: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions"
+  ]
+ },
+ {
+  "name": "model hangs, leaves after 2 s",
+  "text": "How can the EU cut emissions from heavy industry?",
+  "leftAfter": 2000,
+  "modelCallsStartedAfterLeaving": 3,
+  "modelCallsFinishedAfterLeaving": 0,
+  "modelCallsCancelled": 5,
+  "storedAtOnce": 1,
+  "nextMessageAtOnce": 200,
+  "nextMessageWords": "A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system.",
+  "conversationFreeAfterMs": 0,
+  "storedLater": [
+   "user: How can the EU cut emissions from heavy industry?",
+   "user: What is a carbon price?",
+   "assistant: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions"
+  ]
+ },
+ {
+  "name": "eight people leave while the model hangs",
+  "ninthPerson": 200,
+  "words": "Hello, ask me about climate and energy model results.",
+  "othersGetInAfterMs": 0
+ }
+]
