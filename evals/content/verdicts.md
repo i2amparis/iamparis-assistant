@@ -1,100 +1,115 @@
 # Verdicts
 
-One reader (Claude) judged every reply; the scale is in the README. The two runs also differ by other people's changes to the assistant.
+One reader (Claude) judged every reply; the scale is in the README. The runs also differ by other people's changes to the assistant.
 
-| | Replies | Before: good / weak / wrong | After: good / weak / wrong |
-|---|---|---|---|
-| Studies | 140 | 52 / 43 / 45 | 94 / 27 / 19 |
-| Models | 75 | 44 / 11 / 20 | 50 / 14 / 11 |
-| Tools | 30 | 13 / 3 / 14 | 15 / 1 / 14 |
-| Platform | 60 | 36 / 11 / 13 | 57 / 3 / 0 |
+| | Replies | Before: good / weak / wrong | After the content work | After the routing work |
+|---|---|---|---|---|
+| Studies | 140 | 52 / 43 / 45 | 94 / 27 / 19 | 108 / 24 / 8 |
+| Models | 75 | 44 / 11 / 20 | 50 / 14 / 11 | 60 / 11 / 4 |
+| Tools | 30 | 13 / 3 / 14 | 15 / 1 / 14 | 30 / 0 / 0 |
+| Platform | 60 | 36 / 11 / 13 | 57 / 3 / 0 | not run again |
 
-`fresh3.txt`, first run, never tuned for: 15 good, 3 weak, 7 wrong of 25. Weak: h.02, h.05, h.08. Wrong: h.01, h.03, h.12, h.14, h.15, h.18, h.21; the last two were fixed afterwards.
+The studies, models and tools above were read again and again while fixing, so those counts flatter. The honest number is `fresh4.txt`: 40 new questions, 51 replies, written before the code was opened, judged on the first run, nothing fixed after.
 
-Studies, models and tools: `results/after.*`, run on 25 December at 17:12. Platform: `results/after-platform.*`, run at 07:00 the same day, before the later changes. After the 17:12 run only one reply was asked again: s.study-3.policy is now good, and still counts as wrong above.
+| fresh4 | Replies | Good | Weak | Wrong |
+|---|---|---|---|---|
+| Tools | 19 | 15 | 1 | 3 |
+| Models | 16 | 7 | 4 | 5 |
+| Studies | 16 | 5 | 4 | 7 |
+| All | 51 | 27 | 9 | 15 |
 
+Weak: k.t06.1, k.m02.1, k.m05.2, k.m07.2, k.m09.2, k.s02.1, k.s03.1, k.s07.1, k.s10.1. Wrong: k.t09.1, k.t10.1, k.t12.1, k.m01.1, k.m01.2, k.m02.2, k.m03.1, k.m04.1, k.s01.1, k.s06.1, k.s08.1, k.s09.1, k.s12.1, k.s13.1, k.s15.1.
+
+The worst is k.s08: "Yes, circular economy measures could reduce EU steel imports by up to 13%". The study says that steel demand for cars falls by up to 13% and that net import dependence stays the same.
+
+`fresh3.txt`, an earlier set, first run: 15 good, 3 weak, 7 wrong of 25.
+
+Runs: `results/after.*` 25 December 17:12, `results/after2.*` 17:31, `results/fresh4.*` 17:32, `results/after-platform.*` 07:00. After `after2` only the wording of two sentences changed. The runs used the working tree, with other people's unfinished changes in it.
+
+
+The tables below compare the first run with the last.
 
 ## Studies
 
 | | found | follow-up | number | how | policy question |
 |---|---|---|---|---|---|
-| world-headed | wrong → good | good | weak | weak → good | weak |
+| world-headed | wrong → good | good | weak → good | weak → good | weak |
 | eu-headed | weak → good | good | weak | good | weak |
 | index-decomp | good | wrong → good | wrong → good | weak → good | weak → wrong |
-| covid-rec | wrong → good | good → weak | good | weak → good | weak → good |
-| post-glasgow | good | weak | wrong | weak | wrong → good |
-| net-zero | good | good | good | good | wrong → weak |
-| ndcs-impacts | weak → good | weak | weak | weak → good | weak → wrong |
-| industrial-transf | good | wrong | wrong | wrong → good | wrong → good |
+| covid-rec | wrong → good | good | good | weak → good | weak → good |
+| post-glasgow | good | weak | wrong → good | weak → good | wrong → good |
+| net-zero | good | good | good | good | wrong → good |
+| ndcs-impacts | weak → good | weak | weak | weak → good | weak → good |
+| industrial-transf | good | wrong → good | wrong → weak | wrong → good | wrong → good |
 | afolu | wrong → good | wrong → good | wrong → good | good | wrong → good |
 | buildings-transf | wrong → weak | wrong → good | weak | weak → good | weak → wrong |
-| transp-transf | wrong → weak | wrong → good | weak → wrong | good → weak | weak → good |
+| transp-transf | wrong → weak | wrong → good | weak → wrong | good → weak | weak |
 | energy-systems | weak → good | good | wrong | wrong → good | weak → good |
 | decarb-potentials | good | wrong → weak | wrong → weak | weak → good | wrong |
 | power-people | good | wrong → weak | wrong → good | weak → good | wrong → good |
-| decipher | weak → good | good → weak | weak → good | good | wrong |
-| study-1 | weak | good | good | good | weak → good |
+| decipher | weak → good | good | weak → good | good | wrong → good |
+| study-1 | weak → good | good | good | good | weak → good |
 | study-2 | good | good | good | good | good |
-| study-4 | wrong → weak | good | wrong | good | weak → wrong |
-| study-6 | weak → good | wrong → good | good | good | wrong |
-| study-7 | wrong → good | good → weak | weak | wrong | weak → wrong |
+| study-4 | wrong → good | good | wrong → good | good | weak → wrong |
+| study-6 | weak → good | wrong → good | good | good | wrong → good |
+| study-7 | wrong → good | good → weak | weak | wrong → weak | weak → good |
 | study-3 | weak → good | wrong → good | weak | good | wrong |
 | eu_china | weak | good | weak | weak | weak → wrong |
 | cars | good | good | good | weak → good | wrong → good |
 | plastic | weak → good | good | good | good | good |
 | germany | good | wrong → good | wrong → weak | wrong → good | good |
-| basque | weak → good | wrong → good | wrong → good | good | good |
+| basque | weak | wrong → good | wrong → good | good | good |
 | silesia | wrong → good | good | good | good | good |
-| rotterdam | good | wrong | good | wrong | good |
+| rotterdam | good | wrong → good | good | wrong → good | good |
 
 ## Models
 
 | | first | second | third |
 |---|---|---|---|
-| gcam | good | weak | wrong → weak |
+| gcam | good | weak → good | wrong → weak |
 | tiam | weak | good | good |
-| prometheus | good | wrong | wrong → good |
+| prometheus | good | wrong → good | wrong → good |
 | e3me | weak → good | good | wrong |
 | gemini | good | wrong → good | good |
 | nemesis | good | weak | weak → good |
-| muse | good | good | wrong |
+| muse | good | good | wrong → good |
 | aladin | good | good | good |
-| forecast | good | wrong → weak | wrong |
-| eutimes | wrong | wrong | wrong |
+| forecast | good | wrong → good | wrong → good |
+| eutimes | wrong → good | wrong → good | wrong → good |
 | osemosys | good | wrong → good | weak |
-| wiliam | good | good | good |
+| wiliam | good | good | good → weak |
 | energyplan | good | good | good |
 | openprom | good | weak → good | good |
-| geme3 | good | wrong | good |
-| diva | good | good | good |
+| geme3 | good | wrong → good | good |
+| diva | good | good → weak | good |
 | atom | good | good | weak |
 | dreem | good | wrong | good |
-| mario | good | good → weak | wrong → weak |
+| mario | good | good | wrong → weak |
 | remindmfa | good | good | good |
-| wisee | good | wrong | wrong → good |
-| ices | good | weak | wrong → weak |
+| wisee | good | wrong → weak | wrong → good |
+| ices | good | weak → wrong | wrong → weak |
 | 42 | good | good | good |
 | climacred | good | wrong | weak |
-| calliope | weak | wrong → weak | good |
+| calliope | weak → good | wrong → good | good |
 
 ## Tools
 
 | | first | second |
 |---|---|---|
-| actracker | wrong | wrong |
+| actracker | wrong → good | wrong → good |
 | enroads | good | good |
 | ndcexplorer | good | wrong → good |
-| ar6 | good | weak → wrong |
-| ngfs | wrong | wrong |
-| barriers | wrong | wrong |
+| ar6 | good | weak → good |
+| ngfs | wrong → good | wrong → good |
+| barriers | wrong → good | wrong → good |
 | netzerotracker | good | wrong → good |
-| solar | good | good → wrong |
+| solar | good | good |
 | adaptation | good | good |
-| finance | good | wrong |
-| landuse | wrong | weak → wrong |
-| ets | wrong | good |
-| sbti | good | wrong |
-| pyam | wrong → weak | weak → wrong |
+| finance | good | wrong → good |
+| landuse | wrong → good | weak → good |
+| ets | wrong → good | good |
+| sbti | good | wrong → good |
+| pyam | wrong → good | weak → good |
 | recovery | good | wrong → good |
 
 ## Platform
@@ -103,12 +118,10 @@ Before, wrong: p.04, p.08, p.26, p.28, p.30, p.33, p.34, p.39, p.40, p.41, p.42,
 
 ## Why the rest is not good yet
 
-- A chart is drawn where the study's text answers: world-headed number and policy, eu-headed number and policy, net-zero policy, ndcs-impacts follow-up and policy, buildings policy, decarb-potentials follow-up and policy, power-people follow-up, study-4 number and policy, study-3 number, post-glasgow number, industrial-transf number, germany number (153 Mt in one scenario of the data; the page says around 200 Mt under current policies).
-- The list behind a count is missing: covid-rec and decipher follow-ups, post-glasgow how; industrial-transf follow-up answers another question with it.
-- The model that writes says yes where the study states no result: study-6 and study-7 policy, decipher policy.
-- "How was ... modelled?" goes to a model's page: study-7 and rotterdam how.
-- The follow-up leaves the study or the model: rotterdam, prometheus 2, e3me 3, muse 3, forecast 3, geme3 2, dreem 2, wisee 2, climacred 2.
-- The page is found but the wrong passage is quoted, or none: index-decomp policy, energy-systems number, transp number.
-- The studies have no findings in words: buildings, transp, eu_china, study-1, study-4. The answer says so, which is the best it can do.
-- EU-TIMES opens TIMES-CAC instead of E4SMA-EU-TIMES.
-- Tools not found by their name: actracker, ngfs, barriers. Their follow-ups then answer about the platform or a study.
+- A chart is drawn where the study's text answers: world-headed and buildings policy, decarb-potentials follow-up and policy, power-people follow-up, study-4 policy, study-3 number, k.s01, k.s03, k.s06, k.s07, k.s09.
+- The model that writes turns a passage into a claim it does not make: k.s08, climacred 2 (the page names no users), k.m01.
+- A model that is not on the site (IMAGE, PRIMES, GLOBIOM) is not said to be missing.
+- "What are its limitations?" in a third turn still gives the limits of the assistant: e3me 3, k.m02.2.
+- A tool is not found by a short form of its name (k.t09) or by everyday words for its subject (k.t10, k.t12); a model neither (k.m04, "farming").
+- A subject that the study does not treat gets its general findings (k.s12, jobs); a study described loosely gives a list or the wrong study (k.s13, k.s15).
+- buildings-transf, transp-transf and eu_china have no findings in words, and the answer to "main result" does not say so clearly.

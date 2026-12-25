@@ -1,0 +1,5936 @@
+[
+ {
+  "id": "k.t01.1",
+  "text": "What is Climate Watch?",
+  "ms": 40,
+  "reply": {
+   "kind": "apps",
+   "headline": "Climate Watch is in the app library.",
+   "text": "Climate Watch is an online platform designed to share open climate data, visualizations and resources on national and global progress on climate change.Climate Watch brings together dozens of datasets to let users analyze and compare the Nationally Determined Contributions (NDCs)…",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Climate Watch",
+       "summary": "Climate Watch is an online platform designed to share open climate data, visualizations and resources on national and global progress on climate change.Climate Watch brings together…",
+       "path": "/application_library/504",
+       "url": "https://www.climatewatchdata.org/",
+       "meta": [
+        "World Resources Institute",
+        "2016"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 504,
+     "title": "Climate Watch",
+     "summary": "Climate Watch is an online platform designed to share open climate data, visualizations and resources on national and global progress on climate change.Climate Watch brings together dozens of datasets to let users analyze and compare the Nationally Determined Contributions (NDCs) under the Paris Agreement, access…",
+     "path": "/application_library/504",
+     "url": "https://iamparis.eu/application_library/504",
+     "link": "https://www.climatewatchdata.org/",
+     "creator": "World Resources Institute",
+     "year": "2016",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Climate Watch"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/504"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "Climate Watch is in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t01.2",
+  "text": "Who runs it?",
+  "ms": 17,
+  "reply": {
+   "kind": "answer",
+   "headline": "Climate Watch was made by World Resources Institute.",
+   "text": "It is listed with the year 2016. The app library links to the tool's own site [1].",
+   "blocks": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Climate Watch",
+     "kind": "page",
+     "path": "/application_library/504"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/504"
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do I use it?",
+     "text": "How do I use it?"
+    },
+    {
+     "label": "Find similar tools",
+     "text": "Is there a tool about mitigation?"
+    }
+   ],
+   "title": "Climate Watch was made by World Resources Institute.",
+   "ms": 6
+  }
+ },
+ {
+  "id": "k.t02.1",
+  "text": "Tell me about the Global Forest Watch",
+  "ms": 17,
+  "reply": {
+   "kind": "apps",
+   "headline": "Global Forest Watch (GFW) is in the app library.",
+   "text": "Global Forest Watch (GFW) is an online platform that allows anyone to access near real-time information about where and how forests are changing around the world.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Global Forest Watch (GFW)",
+       "summary": "Global Forest Watch (GFW) is an online platform that allows anyone to access near real-time information about where and how forests are changing around the world.",
+       "path": "/application_library/541",
+       "url": "https://www.globalforestwatch.org/",
+       "meta": [
+        "World Resources Institute (WRI)",
+        "2014"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 541,
+     "title": "Global Forest Watch (GFW)",
+     "summary": "Global Forest Watch (GFW) is an online platform that allows anyone to access near real-time information about where and how forests are changing around the world.",
+     "path": "/application_library/541",
+     "url": "https://iamparis.eu/application_library/541",
+     "link": "https://www.globalforestwatch.org/",
+     "creator": "World Resources Institute (WRI)",
+     "year": "2014",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Forest & Agriculture",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Global Forest Watch (GFW)"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/541"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "Global Forest Watch (GFW) is in the app library.",
+   "ms": 6
+  }
+ },
+ {
+  "id": "k.t03.1",
+  "text": "Is there a map of coal power plants?",
+  "ms": 3213,
+  "reply": {
+   "kind": "apps",
+   "headline": "4 tools of type interactive maps fit; Global Energy Monitor Trackers is the closest match.",
+   "text": "Global Energy Monitor (GEM) develops and shares information in support of the worldwide movement for clean energy. The GEM website contains regularly updated tools including the Global Coal Trackers; Global Oil and Gas Trackers; renewable power trackers; and similar.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Global Energy Monitor Trackers",
+       "summary": "Global Energy Monitor (GEM) develops and shares information in support of the worldwide movement for clean energy.",
+       "path": "/application_library/538",
+       "url": "https://globalenergymonitor.org/projects/",
+       "meta": [
+        "Global Energy Monitor (GEM)",
+        "2014"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Renewable Ninja",
+       "summary": "This tool allows users to run simulations of the hourly power output from wind and solar power plants located anywhere in the world.",
+       "path": "/application_library/601",
+       "url": "https://www.renewables.ninja/",
+       "meta": [
+        "Imperial College London and ETH Zurich",
+        "2018"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "NASA Prediction Of Worldwide Energy Resources (POWER) Project",
+       "summary": "The project provides solar and meteorological data sets from NASA research for support of renewable energy, building energy efficiency and agricultural needs.",
+       "path": "/application_library/575",
+       "url": "https://power.larc.nasa.gov/",
+       "meta": [
+        "NASA",
+        "2003"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Power for All",
+       "summary": "Power for All translates dense energy access reports and datasets into searchable and categorized insights that are easy to share, enabling countless benefits to the environment and climate, to increased development finance, and to social impacts.",
+       "path": "/application_library/590",
+       "url": "https://www.powerforall.org/peak/",
+       "meta": [
+        "Power for All, Renewable & Appropriate Energy Laboratory (RAEL).",
+        "2016"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 538,
+     "title": "Global Energy Monitor Trackers",
+     "summary": "Global Energy Monitor (GEM) develops and shares information in support of the worldwide movement for clean energy. The GEM website contains regularly updated tools including the Global Coal Trackers; Global Oil and Gas Trackers; renewable power trackers; and similar.",
+     "path": "/application_library/538",
+     "url": "https://iamparis.eu/application_library/538",
+     "link": "https://globalenergymonitor.org/projects/",
+     "creator": "Global Energy Monitor (GEM)",
+     "year": "2014",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 601,
+     "title": "Renewable Ninja",
+     "summary": "This tool allows users to run simulations of the hourly power output from wind and solar power plants located anywhere in the world. The tool helps make scientific-quality weather and energy data available to a wider community.",
+     "path": "/application_library/601",
+     "url": "https://iamparis.eu/application_library/601",
+     "link": "https://www.renewables.ninja/",
+     "creator": "Imperial College London and ETH Zurich",
+     "year": "2018",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 575,
+     "title": "NASA Prediction Of Worldwide Energy Resources (POWER) Project",
+     "summary": "The project provides solar and meteorological data sets from NASA research for support of renewable energy, building energy efficiency and agricultural needs.",
+     "path": "/application_library/575",
+     "url": "https://iamparis.eu/application_library/575",
+     "link": "https://power.larc.nasa.gov/",
+     "creator": "NASA",
+     "year": "2003",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Forest & Agriculture",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 590,
+     "title": "Power for All",
+     "summary": "Power for All translates dense energy access reports and datasets into searchable and categorized insights that are easy to share, enabling countless benefits to the environment and climate, to increased development finance, and to social impacts.",
+     "path": "/application_library/590",
+     "url": "https://iamparis.eu/application_library/590",
+     "link": "https://www.powerforall.org/peak/",
+     "creator": "Power for All, Renewable & Appropriate Energy Laboratory (RAEL).",
+     "year": "2016",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Global Energy Monitor Trackers",
+    "Renewable Ninja",
+    "NASA Prediction Of Worldwide Energy Resources (POWER) Project",
+    "Power for All"
+   ],
+   "selection": [
+    {
+     "key": "type",
+     "label": "type",
+     "values": [
+      {
+       "id": "Interactive Maps",
+       "label": "Interactive Maps"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about coal power plants",
+     "text": "Studies about coal power plants"
+    },
+    {
+     "label": "What do models say about coal power plants?",
+     "text": "What do models say about coal power plants?"
+    }
+   ],
+   "title": "4 tools of type interactive maps fit; Global Energy Monitor Trackers is the closest match.",
+   "ms": 2325
+  }
+ },
+ {
+  "id": "k.t04.1",
+  "text": "What does the Green Economy Tracker do?",
+  "ms": 37,
+  "reply": {
+   "kind": "apps",
+   "headline": "Green Economy Tracker is in the app library.",
+   "text": "Green Economy Tracker tracks green economy policy ambition across 41 countries (and growing), over 21 policy themes.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Green Economy Tracker",
+       "summary": "Green Economy Tracker tracks green economy policy ambition across 41 countries (and growing), over 21 policy themes.",
+       "path": "/application_library/551",
+       "url": "https://greeneconomytracker.org/",
+       "meta": [
+        "Green Economy Coalition, ecodes",
+        "2020"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 551,
+     "title": "Green Economy Tracker",
+     "summary": "Green Economy Tracker tracks green economy policy ambition across 41 countries (and growing), over 21 policy themes. It covers climate policy, but also biodiversity and wider environmental themes, and economic and social policies linked to climate mitigation and adaptation - such as just transition. It is a civil…",
+     "path": "/application_library/551",
+     "url": "https://iamparis.eu/application_library/551",
+     "link": "https://greeneconomytracker.org/",
+     "creator": "Green Economy Coalition, ecodes",
+     "year": "2020",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Green Economy Tracker"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/551"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "Green Economy Tracker is in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t04.2",
+  "text": "How do I open it?",
+  "ms": 18,
+  "reply": {
+   "kind": "answer",
+   "blocks": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Green Economy Tracker",
+     "kind": "page",
+     "path": "/application_library/551"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/551"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Who made it?",
+     "text": "Who made it?"
+    },
+    {
+     "label": "Find similar tools",
+     "text": "Is there a tool about policy?"
+    }
+   ],
+   "headline": "Open Green Economy Tracker from its page in the app library.",
+   "text": "The page links to the tool, which runs on its own site [1].",
+   "title": "Open Green Economy Tracker from its page in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t05.1",
+  "text": "Which tool compares countries on how vulnerable they are to climate change?",
+  "ms": 25,
+  "reply": {
+   "kind": "apps",
+   "headline": "5 tools fit; ND-GAIN Climate Vulnerability Indexes is the closest match.",
+   "text": "ND-GAIN’s tool measures 181 countries on their climate risk and readiness to successfully adapt.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "ND-GAIN Climate Vulnerability Indexes",
+       "summary": "ND-GAIN’s tool measures 181 countries on their climate risk and readiness to successfully adapt.",
+       "path": "/application_library/577",
+       "url": "https://gain.nd.edu/",
+       "meta": [
+        "Notre Dame Environmental Change Initiative",
+        "2013"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "SSP Database",
+       "summary": "The Shared Socioeconomic Pathways (SSPs) and the related integrated assessment scenarios are part of a framework that the climate change research community has adopted to facilitate the integrated analysis of future climate impacts, vulnerabilities, adaptation, and mitigation.",
+       "path": "/application_library/608",
+       "url": "https://tntcat.iiasa.ac.at/SspDb/",
+       "meta": [
+        "IAMC & IIASA",
+        "2013"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Climate Change Knowledge Portal (CCKP)",
+       "summary": "The Climate Change Knowledge Portal (CCKP) provides global data on historical and future climate, vulnerabilities, and impacts, and the relationship between climate and development",
+       "path": "/application_library/491",
+       "url": "https://climateknowledgeportal.worldbank.org/",
+       "meta": [
+        "World Bank",
+        "2011"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Global Hotspots Explorer",
+       "summary": "The Global Hotspots Explorer maps and presents information about impacts, vulnerabilities and risks arising from development, climate change in the water, energy and land sectors.",
+       "path": "/application_library/542",
+       "url": "https://hotspots-explorer.org/",
+       "meta": []
+      },
+      {
+       "kind": "tool",
+       "title": "UNEP Emissions Gap Report",
+       "summary": "The UNEP Emissions Gap Report (EGR) series tracks our progress in limiting global warming well below 2°C and pursuing 1.5°C in line with the Paris Agreement.",
+       "path": "/application_library/621",
+       "url": "https://www.unep.org/resources/emissions-gap-report",
+       "meta": [
+        "UN Environment Programme",
+        "2010"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 577,
+     "title": "ND-GAIN Climate Vulnerability Indexes",
+     "summary": "ND-GAIN’s tool measures 181 countries on their climate risk and readiness to successfully adapt.",
+     "path": "/application_library/577",
+     "url": "https://iamparis.eu/application_library/577",
+     "link": "https://gain.nd.edu/",
+     "creator": "Notre Dame Environmental Change Initiative",
+     "year": "2013",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 608,
+     "title": "SSP Database",
+     "summary": "The Shared Socioeconomic Pathways (SSPs) and the related integrated assessment scenarios are part of a framework that the climate change research community has adopted to facilitate the integrated analysis of future climate impacts, vulnerabilities, adaptation, and mitigation. The framework is built around a matrix…",
+     "path": "/application_library/608",
+     "url": "https://iamparis.eu/application_library/608",
+     "link": "https://tntcat.iiasa.ac.at/SspDb/",
+     "creator": "IAMC & IIASA",
+     "year": "2013",
+     "chips": []
+    },
+    {
+     "id": 491,
+     "title": "Climate Change Knowledge Portal (CCKP)",
+     "summary": "The Climate Change Knowledge Portal (CCKP) provides global data on historical and future climate, vulnerabilities, and impacts, and the relationship between climate and development",
+     "path": "/application_library/491",
+     "url": "https://iamparis.eu/application_library/491",
+     "link": "https://climateknowledgeportal.worldbank.org/",
+     "creator": "World Bank",
+     "year": "2011",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 542,
+     "title": "Global Hotspots Explorer",
+     "summary": "The Global Hotspots Explorer maps and presents information about impacts, vulnerabilities and risks arising from development, climate change in the water, energy and land sectors. State-of-the art models were used to assess the future trends of 14 indicators of development- and climate-induced challenges linked to…",
+     "path": "/application_library/542",
+     "url": "https://iamparis.eu/application_library/542",
+     "link": "https://hotspots-explorer.org/",
+     "chips": []
+    },
+    {
+     "id": 621,
+     "title": "UNEP Emissions Gap Report",
+     "summary": "The UNEP Emissions Gap Report (EGR) series tracks our progress in limiting global warming well below 2°C and pursuing 1.5°C in line with the Paris Agreement. Since 2010, it has provided an annual science-based assessment of the gap between estimated future global greenhouse gas (GHG) emissions if countries implement…",
+     "path": "/application_library/621",
+     "url": "https://iamparis.eu/application_library/621",
+     "link": "https://www.unep.org/resources/emissions-gap-report",
+     "creator": "UN Environment Programme",
+     "year": "2010",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "ND-GAIN Climate Vulnerability Indexes",
+    "SSP Database",
+    "Climate Change Knowledge Portal (CCKP)",
+    "Global Hotspots Explorer",
+    "UNEP Emissions Gap Report"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Only maps",
+     "text": "Interactive maps about countries on how vulnerable they are to climate change"
+    },
+    {
+     "label": "Which studies are there?",
+     "text": "Which studies are on IAM PARIS?"
+    }
+   ],
+   "title": "5 tools fit; ND-GAIN Climate Vulnerability Indexes is the closest match.",
+   "ms": 7
+  }
+ },
+ {
+  "id": "k.t06.1",
+  "text": "I need something to see air pollution on a map",
+  "ms": 3155,
+  "reply": {
+   "kind": "apps",
+   "headline": "4 tools of type interactive maps fit; EDGAR (Emissions Database for Global Atmospheric Research) is the closest match.",
+   "text": "EDGAR is a multipurpose, independent, global database of anthropogenic emissions of greenhouse gases and air pollution on Earth.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "EDGAR (Emissions Database for Global Atmospheric Research)",
+       "summary": "EDGAR is a multipurpose, independent, global database of anthropogenic emissions of greenhouse gases and air pollution on Earth.",
+       "path": "/application_library/517",
+       "url": "https://edgar.jrc.ec.europa.eu/",
+       "meta": [
+        "European Commission",
+        "2012"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Global Infrastructure Emission Database",
+       "summary": "The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and air pollution-emitting infrastructure worldwide The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and air pollution-emitting infrastructure worldwide",
+       "path": "/application_library/543",
+       "url": "http://gidmodel.org.cn/",
+       "meta": [
+        "Tsinghua University",
+        "2020"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Resource Watch",
+       "summary": "The platform features hundreds of data sets all in one place on the state of the planet’s resources and citizens.",
+       "path": "/application_library/602",
+       "url": "https://resourcewatch.org/",
+       "meta": [
+        "World Resources Institute",
+        "2018"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Open Air Quality Datasets",
+       "summary": "A nonprofit organization that provides universal access to air quality data to empower a global community of changemakers to solve air inequality—the unequal access to clean air.",
+       "path": "/application_library/584",
+       "url": "https://openaq.org/#/locations?page=1",
+       "meta": [
+        "OpenAQ",
+        "2015"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 517,
+     "title": "EDGAR (Emissions Database for Global Atmospheric Research)",
+     "summary": "EDGAR is a multipurpose, independent, global database of anthropogenic emissions of greenhouse gases and air pollution on Earth. EDGAR provides independent emission estimates compared to what reported by European Member States or by Parties under the United Nations Framework Convention on Climate Change (UNFCCC),…",
+     "path": "/application_library/517",
+     "url": "https://iamparis.eu/application_library/517",
+     "link": "https://edgar.jrc.ec.europa.eu/",
+     "creator": "European Commission",
+     "year": "2012",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 543,
+     "title": "Global Infrastructure Emission Database",
+     "summary": "The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and air pollution-emitting infrastructure worldwide The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and air pollution-emitting infrastructure worldwide",
+     "path": "/application_library/543",
+     "url": "https://iamparis.eu/application_library/543",
+     "link": "http://gidmodel.org.cn/",
+     "creator": "Tsinghua University",
+     "year": "2020",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 602,
+     "title": "Resource Watch",
+     "summary": "The platform features hundreds of data sets all in one place on the state of the planet’s resources and citizens. Data can be used to visualize challenges faced by people and the planet, from climate change to poverty, water risk to state instability, air pollution to human migration, and more.",
+     "path": "/application_library/602",
+     "url": "https://iamparis.eu/application_library/602",
+     "link": "https://resourcewatch.org/",
+     "creator": "World Resources Institute",
+     "year": "2018",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Forest & Agriculture",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Equity",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 584,
+     "title": "Open Air Quality Datasets",
+     "summary": "A nonprofit organization that provides universal access to air quality data to empower a global community of changemakers to solve air inequality—the unequal access to clean air.",
+     "path": "/application_library/584",
+     "url": "https://iamparis.eu/application_library/584",
+     "link": "https://openaq.org/#/locations?page=1",
+     "creator": "OpenAQ",
+     "year": "2015",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "EDGAR (Emissions Database for Global Atmospheric Research)",
+    "Global Infrastructure Emission Database",
+    "Resource Watch",
+    "Open Air Quality Datasets"
+   ],
+   "selection": [
+    {
+     "key": "type",
+     "label": "type",
+     "values": [
+      {
+       "id": "Interactive Maps",
+       "label": "Interactive Maps"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about air pollution",
+     "text": "Studies about air pollution"
+    },
+    {
+     "label": "What do models say about air pollution?",
+     "text": "What do models say about air pollution?"
+    }
+   ],
+   "title": "4 tools of type interactive maps fit; EDGAR (Emissions Database for Global Atmospheric Research) is the closest match.",
+   "ms": 3139
+  }
+ },
+ {
+  "id": "k.t07.1",
+  "text": "What is the ICAP emissions trading map?",
+  "ms": 15,
+  "reply": {
+   "kind": "apps",
+   "headline": "ICAP Emissions Trading Systems Map is in the app library.",
+   "text": "The Emissions Trading Scheme (ETS) map provides and visualizes up-to-date information on ETSs around the world – including systems that are in force, under development and under consideration.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "ICAP Emissions Trading Systems Map",
+       "summary": "The Emissions Trading Scheme (ETS) map provides and visualizes up-to-date information on ETSs around the world – including systems that are in force, under development and under consideration.",
+       "path": "/application_library/558",
+       "url": "https://icapcarbonaction.com/en/ets",
+       "meta": [
+        "International Carbon Action Partnership (ICAP)",
+        "2021"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 558,
+     "title": "ICAP Emissions Trading Systems Map",
+     "summary": "The Emissions Trading Scheme (ETS) map provides and visualizes up-to-date information on ETSs around the world – including systems that are in force, under development and under consideration. It is an interactive map that features downloadable factsheets and gives granular information on individual emissions trading…",
+     "path": "/application_library/558",
+     "url": "https://iamparis.eu/application_library/558",
+     "link": "https://icapcarbonaction.com/en/ets",
+     "creator": "International Carbon Action Partnership (ICAP)",
+     "year": "2021",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Finance",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "ICAP Emissions Trading Systems Map"
+   ],
+   "selection": [
+    {
+     "key": "type",
+     "label": "type",
+     "values": [
+      {
+       "id": "Interactive Maps",
+       "label": "Interactive Maps"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/558"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "ICAP Emissions Trading Systems Map is in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t07.2",
+  "text": "Is it for companies?",
+  "ms": 14,
+  "reply": {
+   "kind": "answer",
+   "blocks": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "ICAP Emissions Trading Systems Map",
+     "kind": "page",
+     "path": "/application_library/558"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/558"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Who made it?",
+     "text": "Who made it?"
+    },
+    {
+     "label": "Find similar tools",
+     "text": "Is there a tool about mitigation?"
+    }
+   ],
+   "headline": "Yes, ICAP Emissions Trading Systems Map is listed for companies, NGOs and government ministries.",
+   "text": "The Emissions Trading Scheme (ETS) map provides and visualizes up-to-date information on ETSs around the world – including systems that are in force, under development and under consideration. [1]",
+   "title": "Yes, ICAP Emissions Trading Systems Map is listed for companies, NGOs and government ministries.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t08.1",
+  "text": "Do you have a calculator for my city's emissions?",
+  "ms": 22,
+  "reply": {
+   "kind": "apps",
+   "headline": "One tool fits: Data Portal for Cities.",
+   "text": "An open data platform that provides estimates of previously unavailable data (sectoral activity data and emission factor sets relevant to a location) drawn from national and regional sources that helps cities to calculate emissions and shape their community priorities.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Data Portal for Cities",
+       "summary": "An open data platform that provides estimates of previously unavailable data (sectoral activity data and emission factor sets relevant to a location) drawn from national and regional sources that helps cities to calculate emissions and shape their community priorities.",
+       "path": "/application_library/513",
+       "url": "https://dataportalforcities.org/",
+       "meta": [
+        "Global Covenant of Mayors",
+        "2018"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 513,
+     "title": "Data Portal for Cities",
+     "summary": "An open data platform that provides estimates of previously unavailable data (sectoral activity data and emission factor sets relevant to a location) drawn from national and regional sources that helps cities to calculate emissions and shape their community priorities.",
+     "path": "/application_library/513",
+     "url": "https://iamparis.eu/application_library/513",
+     "link": "https://dataportalforcities.org/",
+     "creator": "Global Covenant of Mayors",
+     "year": "2018",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Data Portal for Cities"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Only maps",
+     "text": "Interactive maps about city's emissions"
+    },
+    {
+     "label": "What do models say about city's emissions?",
+     "text": "What do models say about city's emissions?"
+    }
+   ],
+   "title": "One tool fits: Data Portal for Cities.",
+   "ms": 6
+  }
+ },
+ {
+  "id": "k.t09.1",
+  "text": "What is the ND-GAIN index?",
+  "ms": 3914,
+  "reply": {
+   "kind": "answer",
+   "headline": "I could not find an answer to that on IAM PARIS.",
+   "text": "These pages are the closest. The team can answer the rest through the contact page.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Index decomposition analysis",
+       "summary": "An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise",
+       "path": "/results/paris-reinforce/index-decomposition-analysis/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "6 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Where is the EU headed?",
+       "summary": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+       "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "11 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Industrial decarbonisation in the Basque Country",
+       "summary": "Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.",
+       "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Contact the team",
+     "path": "/contact"
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "I could not find an answer to that on IAM PARIS.",
+   "ms": 3907
+  }
+ },
+ {
+  "id": "k.t10.1",
+  "text": "Is there a tool for farmers or agriculture emissions?",
+  "ms": 9,
+  "reply": {
+   "kind": "apps",
+   "headline": "3 tools fit; Google Environmental Insights Explorer (EIE) is the closest match.",
+   "text": "Environmental Insights Explorer (EIE) is a freely available data and insights tool that uses exclusive data sources and modeling capabilities to help cities and regions measure emissions sources, run analyses, and identify strategies to reduce emissions — creating a foundation for effective action.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Google Environmental Insights Explorer (EIE)",
+       "summary": "Environmental Insights Explorer (EIE) is a freely available data and insights tool that uses exclusive data sources and modeling capabilities to help cities and regions measure…",
+       "path": "/application_library/549",
+       "url": "https://insights.sustainability.google/",
+       "meta": [
+        "Google",
+        "2018"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Climate Risk Dashboard",
+       "summary": "The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on different future global warming scenarios and their expected impacts on the climate, natural, and human systems.",
+       "path": "/application_library/501",
+       "url": "https://climate-risk-dashboard.climateanalytics.org/",
+       "meta": [
+        "2022"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "PROVIDE Climate Risk Dashboard",
+       "summary": "The PROVIDE Climate Risk Dashboard is an interactive online tool providing detailed information on different future global warming scenarios and expected impacts on the climate, natural, and human systems.",
+       "path": "/application_library/596",
+       "url": "https://climate-risk-dashboard.climateanalytics.org/",
+       "meta": [
+        "2020"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 549,
+     "title": "Google Environmental Insights Explorer (EIE)",
+     "summary": "Environmental Insights Explorer (EIE) is a freely available data and insights tool that uses exclusive data sources and modeling capabilities to help cities and regions measure emissions sources, run analyses, and identify strategies to reduce emissions — creating a foundation for effective action.",
+     "path": "/application_library/549",
+     "url": "https://iamparis.eu/application_library/549",
+     "link": "https://insights.sustainability.google/",
+     "creator": "Google",
+     "year": "2018",
+     "chips": [
+      {
+       "key": "topic",
+       "label": "Forest & Agriculture",
+       "matched": true
+      },
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "id": 501,
+     "title": "Climate Risk Dashboard",
+     "summary": "The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on different future global warming scenarios and their expected impacts on the climate, natural, and human systems. It will eventually provide information on a suite of future climate impacts such as: extreme events,…",
+     "path": "/application_library/501",
+     "url": "https://iamparis.eu/application_library/501",
+     "link": "https://climate-risk-dashboard.climateanalytics.org/",
+     "year": "2022",
+     "chips": []
+    },
+    {
+     "id": 596,
+     "title": "PROVIDE Climate Risk Dashboard",
+     "summary": "The PROVIDE Climate Risk Dashboard is an interactive online tool providing detailed information on different future global warming scenarios and expected impacts on the climate, natural, and human systems. It allows users to explore future climate change impacts and (un)avoidable risks from cities to the global scale.…",
+     "path": "/application_library/596",
+     "url": "https://iamparis.eu/application_library/596",
+     "link": "https://climate-risk-dashboard.climateanalytics.org/",
+     "year": "2020",
+     "chips": []
+    }
+   ],
+   "facts": [
+    "Google Environmental Insights Explorer (EIE)",
+    "Climate Risk Dashboard",
+    "PROVIDE Climate Risk Dashboard"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Only maps",
+     "text": "Interactive maps about agriculture or agriculture emissions"
+    },
+    {
+     "label": "Studies about agriculture or agriculture emissions",
+     "text": "Studies about agriculture or agriculture emissions"
+    },
+    {
+     "label": "What do models say about agriculture or agriculture emissions?",
+     "text": "What do models say about agriculture or agriculture emissions?"
+    }
+   ],
+   "title": "3 tools fit; Google Environmental Insights Explorer (EIE) is the closest match.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t11.1",
+  "text": "What is ClimateScope?",
+  "ms": 4,
+  "reply": {
+   "kind": "apps",
+   "headline": "ClimateScope is in the app library.",
+   "text": "Climatescope is an online market assessment tool, report and index that evaluates the relative readiness of individual nations to put energy transition investment to work effectively.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "ClimateScope",
+       "summary": "Climatescope is an online market assessment tool, report and index that evaluates the relative readiness of individual nations to put energy transition investment to work effectively.",
+       "path": "/application_library/505",
+       "url": "https://global-climatescope.org/",
+       "meta": [
+        "Bloomberg New Energy Finance (BNEF)",
+        "2011"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 505,
+     "title": "ClimateScope",
+     "summary": "Climatescope is an online market assessment tool, report and index that evaluates the relative readiness of individual nations to put energy transition investment to work effectively. It provides snapshots of current clean energy policy and finance conditions that can lead to future capital deployment and project…",
+     "path": "/application_library/505",
+     "url": "https://iamparis.eu/application_library/505",
+     "link": "https://global-climatescope.org/",
+     "creator": "Bloomberg New Energy Finance (BNEF)",
+     "year": "2011",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Finance",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "ClimateScope"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/505"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "ClimateScope is in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t11.2",
+  "text": "Which countries does it cover?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "blocks": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "ClimateScope",
+     "kind": "page",
+     "path": "/application_library/505"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/505"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Who made it?",
+     "text": "Who made it?"
+    },
+    {
+     "label": "Find similar tools",
+     "text": "Is there a tool about finance?"
+    }
+   ],
+   "headline": "ClimateScope is listed as global; the library does not name its countries.",
+   "text": "Climatescope is an online market assessment tool, report and index that evaluates the relative readiness of individual nations to put energy transition investment to work effectively. Its own site is the place to check [1].",
+   "title": "ClimateScope is listed as global; the library does not name its countries.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.t12.1",
+  "text": "Where can I follow money given to climate funds?",
+  "ms": 4020,
+  "reply": {
+   "kind": "answer",
+   "headline": "I could not find an answer to that on IAM PARIS.",
+   "text": "These pages are the closest. The team can answer the rest through the contact page.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "page",
+       "title": "Where did the world’s recovery money go?",
+       "summary": "Low-carbon categories took 62% of 2020–21.",
+       "path": "/datastories/insights/recovery-spending"
+      },
+      {
+       "kind": "study",
+       "title": "Circularity in the German chemical industry",
+       "summary": "Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.",
+       "path": "/results/transience/circularity-in-the-german-chemical-industry/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Decarbonising the Port of Rotterdam",
+       "summary": "A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain.",
+       "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Contact the team",
+     "path": "/contact"
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "I could not find an answer to that on IAM PARIS.",
+   "ms": 4015
+  }
+ },
+ {
+  "id": "k.t13.1",
+  "text": "Open the IMF climate dashboard",
+  "ms": 1063,
+  "reply": {
+   "kind": "apps",
+   "headline": "IMF Climate Dashboard is in the app library.",
+   "text": "The IMF has identified and developed a range of distinctive indicators that demonstrate the impact economic activity is having on climate change.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "IMF Climate Dashboard",
+       "summary": "The IMF has identified and developed a range of distinctive indicators that demonstrate the impact economic activity is having on climate change.",
+       "path": "/application_library/560",
+       "url": "https://climatedata.imf.org/",
+       "meta": [
+        "International Monetary Fund (IMF)",
+        "2021"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 560,
+     "title": "IMF Climate Dashboard",
+     "summary": "The IMF has identified and developed a range of distinctive indicators that demonstrate the impact economic activity is having on climate change. These indicators have been grouped into five categories: Economic Activity, Cross-Border, Financial and Risks, Government Ministries Policy, and Climate Change Data. The…",
+     "path": "/application_library/560",
+     "url": "https://iamparis.eu/application_library/560",
+     "link": "https://climatedata.imf.org/",
+     "creator": "International Monetary Fund (IMF)",
+     "year": "2021",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Raw Data",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Finance",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Energy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Forest & Agriculture",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "IMF Climate Dashboard"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/560"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "IMF Climate Dashboard is in the app library.",
+   "ms": 1052
+  }
+ },
+ {
+  "id": "k.t14.1",
+  "text": "Is there a tool that shows sea level rise?",
+  "ms": 11,
+  "reply": {
+   "kind": "apps",
+   "headline": "One tool fits: Local Sea-Level Rise Projections.",
+   "text": "This website allows you to browse through local sea-level projections for different global warming trajectories.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Local Sea-Level Rise Projections",
+       "summary": "This website allows you to browse through local sea-level projections for different global warming trajectories.",
+       "path": "/application_library/570",
+       "url": "http://localslr.climateanalytics.org/",
+       "meta": [
+        "Climate Analytics",
+        "2008"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 570,
+     "title": "Local Sea-Level Rise Projections",
+     "summary": "This website allows you to browse through local sea-level projections for different global warming trajectories.",
+     "path": "/application_library/570",
+     "url": "https://iamparis.eu/application_library/570",
+     "link": "http://localslr.climateanalytics.org/",
+     "creator": "Climate Analytics",
+     "year": "2008",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Interactive Charts",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Interactive Maps",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Adaptation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Local Sea-Level Rise Projections"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open the app library",
+     "path": "/application_library"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Only maps",
+     "text": "Interactive maps about sea level rise"
+    },
+    {
+     "label": "Which studies are there?",
+     "text": "Which studies are on IAM PARIS?"
+    }
+   ],
+   "title": "One tool fits: Local Sea-Level Rise Projections.",
+   "ms": 3
+  }
+ },
+ {
+  "id": "k.t15.1",
+  "text": "What is the Climate Policy Database?",
+  "ms": 5,
+  "reply": {
+   "kind": "apps",
+   "headline": "Climate Policy Database is in the app library.",
+   "text": "This database collects information on climate mitigation policies and creates a comprehensive policy package to mitigate the effects of climate change.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "tool",
+       "title": "Climate Policy Database",
+       "summary": "This database collects information on climate mitigation policies and creates a comprehensive policy package to mitigate the effects of climate change.",
+       "path": "/application_library/498",
+       "url": "https://climatepolicydatabase.org/",
+       "meta": [
+        "2019"
+       ]
+      }
+     ],
+     "more": {
+      "label": "App library",
+      "path": "/application_library"
+     }
+    }
+   ],
+   "apps": [
+    {
+     "id": 498,
+     "title": "Climate Policy Database",
+     "summary": "This database collects information on climate mitigation policies and creates a comprehensive policy package to mitigate the effects of climate change.",
+     "path": "/application_library/498",
+     "url": "https://iamparis.eu/application_library/498",
+     "link": "https://climatepolicydatabase.org/",
+     "year": "2019",
+     "chips": [
+      {
+       "key": "type",
+       "label": "Report",
+       "matched": false
+      },
+      {
+       "key": "type",
+       "label": "Resource aggregator",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Policy",
+       "matched": false
+      },
+      {
+       "key": "topic",
+       "label": "Mitigation",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "Climate Policy Database"
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open its page",
+     "path": "/application_library/498"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Tools with interactive maps",
+     "text": "Tools with interactive maps"
+    },
+    {
+     "label": "Tools with data to download",
+     "text": "Datasets about emissions"
+    }
+   ],
+   "title": "Climate Policy Database is in the app library.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.m01.1",
+  "text": "What is PRIMES?",
+  "ms": 7141,
+  "reply": {
+   "kind": "answer",
+   "headline": "PRIMES is a model that is linked to GEM-E3 through a soft link.",
+   "text": "It is used for economic and environmental impact assessments of future energy projects [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "GEM-E3: Key features",
+     "kind": "model",
+     "path": "/models/75?tab=docs&section=key-features"
+    },
+    {
+     "n": 2,
+     "title": "NATEM: Policy questions and SDGs: Key policies that can be addressed",
+     "kind": "model",
+     "path": "/models/46?tab=docs&section=policy-questions-and-sdgs"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Enhancing renewable energy system metrics",
+       "summary": "This study utilises energy system model EnergyPLAN, as well as the IAMs MARIO and WILIAM to assess EU's energy security and resilience.",
+       "path": "/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "GEM-E3",
+       "summary": "The GEM-E3 model is a multi-regional, multi-sectoral, recursive dynamic computable general equilibrium (CGE) model which provides details on the macro-economy and its interaction with the environment and the energy system.",
+       "path": "/models/75",
+       "meta": [
+        "Recursive Dynamic Computable General Equilibrium",
+        "E3Modelling - RICARDO"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "PRIMES is a model that is linked to GEM-E3 through a soft link.",
+   "ms": 7137
+  }
+ },
+ {
+  "id": "k.m01.2",
+  "text": "Which countries does it cover?",
+  "ms": 855,
+  "reply": {
+   "kind": "answer",
+   "headline": "Most results are for the world, the EU and large economies; a smaller number of studies look at single countries.",
+   "text": "The studies' region filter lists China, Denmark, France, Germany, Greece, India, the Netherlands, Poland, South Africa, Spain and the United States. Some multi-model studies report more regions, so ask for a country by name to see what exists.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "Results",
+     "path": "/results"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which studies cover Greece?",
+     "text": "Which studies cover Greece?"
+    },
+    {
+     "label": "Which studies cover China?",
+     "text": "Which studies cover China?"
+    },
+    {
+     "label": "CO2 emissions in India in 2050",
+     "text": "CO2 emissions in India in 2050"
+    }
+   ],
+   "blocks": [],
+   "title": "Most results are for the world, the EU and large economies; a smaller number of studies look at single countries.",
+   "ms": 852
+  }
+ },
+ {
+  "id": "k.m02.1",
+  "text": "Tell me about GLOBIOM",
+  "ms": 3645,
+  "reply": {
+   "kind": "answer",
+   "headline": "I could not find an answer to that on IAM PARIS.",
+   "text": "These pages are the closest. The team can answer the rest through the contact page.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "model",
+       "title": "GLOBIO",
+       "summary": "Human activities are causing major changes in biodiversity and ecosystems across the globe.",
+       "path": "/models/74",
+       "meta": [
+        "Statistical",
+        "PBL Netherlands Environmental Assessment Agency in collaboration with various partners such as the Radboud University"
+       ]
+      },
+      {
+       "kind": "page",
+       "title": "DECIPHER",
+       "summary": "DECIPHER has 1 published study on IAM PARIS: Decipher modelling studies. Its 4 models: E3ME 6.1, DIVA, CLIMACRED, GLOBIO.",
+       "path": "/decipher"
+      },
+      {
+       "kind": "page",
+       "title": "EU-CHINA BRIDGE",
+       "summary": "EU-CHINA BRIDGE has 1 published study on IAM PARIS: Baseline. Its 3 models: GLOBIO, GEM-E3, OPEN-PROM.",
+       "path": "/eu-china-bridge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Contact the team",
+     "path": "/contact"
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "I could not find an answer to that on IAM PARIS.",
+   "ms": 3321
+  }
+ },
+ {
+  "id": "k.m02.2",
+  "text": "What is it not able to do?",
+  "ms": 13,
+  "reply": {
+   "kind": "answer",
+   "headline": "I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.",
+   "text": "If no study covers your question, the answer is not here, however good the question is. I also cannot say which policy is right or how likely a scenario is. Some apps in the library do let you try your own assumptions.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "Apps",
+     "path": "/application_library"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "Results",
+     "path": "/results"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which tools let me build my own scenario?",
+     "text": "Which tools let me build my own scenario?"
+    },
+    {
+     "label": "What can you do?",
+     "text": "What can you do?"
+    }
+   ],
+   "blocks": [],
+   "title": "I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.m03.1",
+  "text": "What is the IMAGE model?",
+  "ms": 1601,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS documents 70 models.",
+   "text": "The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "model",
+       "title": "GCAM",
+       "summary": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore…",
+       "path": "/models/30",
+       "meta": [
+        "Partial equilibrium",
+        "Joint Global Change Research Institute"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "TIAM_Grantham",
+       "summary": "ETSAP is recalibrating and improving the geographical resolution of the TIAM model.",
+       "path": "/models/59",
+       "meta": [
+        "Partial Equilibrium",
+        "Grantham, E4SMA"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "GEMINI-E3",
+       "summary": "GEMINI-E3 is a standard worldwide computable general equilibrium model.",
+       "path": "/models/32",
+       "meta": [
+        "General Equilibrium",
+        "EPFL"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "MUSE",
+       "summary": "MUSE is a partial equilibrium global integrated assessment model. It uses an agent-based modelling approach to model each sector of the energy system.",
+       "path": "/models/45",
+       "meta": [
+        "Energy System",
+        "Grantham"
+       ]
+      }
+     ],
+     "more": {
+      "label": "All models",
+      "path": "/models"
+     }
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models cover transport?",
+     "text": "Which models cover transport?"
+    },
+    {
+     "label": "Compare GCAM and TIAM",
+     "text": "Compare GCAM and TIAM"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "IAM PARIS documents 70 models.",
+   "ms": 1597
+  }
+ },
+ {
+  "id": "k.m04.1",
+  "text": "Which model should I look at for farming and land?",
+  "ms": 1546,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS documents 70 models.",
+   "text": "The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "model",
+       "title": "GCAM",
+       "summary": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore…",
+       "path": "/models/30",
+       "meta": [
+        "Partial equilibrium",
+        "Joint Global Change Research Institute"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "TIAM_Grantham",
+       "summary": "ETSAP is recalibrating and improving the geographical resolution of the TIAM model.",
+       "path": "/models/59",
+       "meta": [
+        "Partial Equilibrium",
+        "Grantham, E4SMA"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "GEMINI-E3",
+       "summary": "GEMINI-E3 is a standard worldwide computable general equilibrium model.",
+       "path": "/models/32",
+       "meta": [
+        "General Equilibrium",
+        "EPFL"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "MUSE",
+       "summary": "MUSE is a partial equilibrium global integrated assessment model. It uses an agent-based modelling approach to model each sector of the energy system.",
+       "path": "/models/45",
+       "meta": [
+        "Energy System",
+        "Grantham"
+       ]
+      }
+     ],
+     "more": {
+      "label": "All models",
+      "path": "/models"
+     }
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models cover transport?",
+     "text": "Which models cover transport?"
+    },
+    {
+     "label": "Compare GCAM and TIAM",
+     "text": "Compare GCAM and TIAM"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "IAM PARIS documents 70 models.",
+   "ms": 1542
+  }
+ },
+ {
+  "id": "k.m05.1",
+  "text": "What is TIAM?",
+  "ms": 1910,
+  "reply": {
+   "kind": "answer",
+   "headline": "TIAM_Grantham is a partial equilibrium model developed by Grantham, E4SMA.",
+   "text": "ETSAP is recalibrating and improving the geographical resolution of the TIAM model. The new version of the model will be available in 2020 and will cover 31 regions, with the same details and general approach of the existing version of the model. [1]",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "TIAM_Grantham"
+      },
+      {
+       "label": ""
+      }
+     ],
+     "rows": [
+      [
+       "Type",
+       "Partial Equilibrium"
+      ],
+      [
+       "Developed by",
+       "Grantham, E4SMA"
+      ],
+      [
+       "Projects",
+       "PARIS REINFORCE, IAM COMPACT"
+      ],
+      [
+       "Sectors",
+       "6 of 7 topics covered"
+      ],
+      [
+       "Mitigation and adaptation",
+       "14 of 15 topics covered"
+      ],
+      [
+       "Emissions",
+       "3 of 10 topics covered"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "TIAM_Grantham",
+     "kind": "model",
+     "path": "/models/59"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/59"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does TIAM_Grantham cover?",
+     "text": "What does TIAM_Grantham cover?"
+    },
+    {
+     "label": "Which studies use TIAM_Grantham?",
+     "text": "Which studies use TIAM_Grantham?"
+    },
+    {
+     "label": "How does it differ from GCAM?",
+     "text": "Compare TIAM_Grantham and GCAM"
+    }
+   ],
+   "title": "TIAM_Grantham is a partial equilibrium model developed by Grantham, E4SMA.",
+   "ms": 1902
+  }
+ },
+ {
+  "id": "k.m05.2",
+  "text": "Does it include nuclear power?",
+  "ms": 4398,
+  "reply": {
+   "kind": "answer",
+   "headline": "TIAM_Grantham can be used to model scenarios without nuclear power.",
+   "text": "It allows constraints like “no nuclear” to be set [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "TIAM_Grantham: Policy questions and SDGs: Key policies that can be addressed",
+     "kind": "model",
+     "path": "/models/59?tab=docs&section=policy-questions-and-sdgs"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What does TIAM_Grantham cover?",
+     "text": "What does TIAM_Grantham cover?"
+    },
+    {
+     "label": "Which studies use TIAM_Grantham?",
+     "text": "Which studies use TIAM_Grantham?"
+    },
+    {
+     "label": "Which other models are there?",
+     "text": "Which models are on IAM PARIS?"
+    }
+   ],
+   "title": "TIAM_Grantham can be used to model scenarios without nuclear power.",
+   "ms": 4387
+  }
+ },
+ {
+  "id": "k.m06.1",
+  "text": "What is GEMINI-E3?",
+  "ms": 6,
+  "reply": {
+   "kind": "answer",
+   "headline": "GEMINI-E3 is a general equilibrium model developed by EPFL.",
+   "text": "GEMINI-E3 is a standard worldwide computable general equilibrium model. [1]",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "GEMINI-E3"
+      },
+      {
+       "label": ""
+      }
+     ],
+     "rows": [
+      [
+       "Type",
+       "General Equilibrium"
+      ],
+      [
+       "Developed by",
+       "EPFL"
+      ],
+      [
+       "Projects",
+       "PARIS REINFORCE, ENTICE"
+      ],
+      [
+       "Sectors",
+       "5 of 7 topics covered"
+      ],
+      [
+       "Mitigation and adaptation",
+       "8 of 15 topics covered"
+      ],
+      [
+       "Emissions",
+       "4 of 10 topics covered"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "GEMINI-E3",
+     "kind": "model",
+     "path": "/models/32"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/32"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does GEMINI-E3 cover?",
+     "text": "What does GEMINI-E3 cover?"
+    },
+    {
+     "label": "Which studies use GEMINI-E3?",
+     "text": "Which studies use GEMINI-E3?"
+    },
+    {
+     "label": "How does it differ from GCAM?",
+     "text": "Compare GEMINI-E3 and GCAM"
+    }
+   ],
+   "title": "GEMINI-E3 is a general equilibrium model developed by EPFL.",
+   "ms": 3
+  }
+ },
+ {
+  "id": "k.m06.2",
+  "text": "What are its limitations?",
+  "ms": 5,
+  "reply": {
+   "kind": "answer",
+   "headline": "GEMINI-E3 does not cover energy storage, agriculture, forestry and land use, adaptation measures and land use change and forestry measures.",
+   "text": "It does cover energy sources, energy transformation, industry, transportation and buildings. This is what the model's team documented [1].",
+   "blocks": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "GEMINI-E3",
+     "kind": "model",
+     "path": "/models/32"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/32"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does GEMINI-E3 cover?",
+     "text": "What does GEMINI-E3 cover?"
+    },
+    {
+     "label": "Which studies use GEMINI-E3?",
+     "text": "Which studies use GEMINI-E3?"
+    },
+    {
+     "label": "How does it differ from GCAM?",
+     "text": "Compare GEMINI-E3 and GCAM"
+    }
+   ],
+   "title": "GEMINI-E3 does not cover energy storage, agriculture, forestry and land use, adaptation measures and land use change and forestry measures.",
+   "ms": 2
+  }
+ },
+ {
+  "id": "k.m07.1",
+  "text": "What is ICES?",
+  "ms": 1772,
+  "reply": {
+   "kind": "answer",
+   "headline": "ICES-XPS 1.0 is a general equilibrium model developed by CMCC.",
+   "text": "ICES is a recursive-dynamic computational general equilibrium model. The model describes a stylised world economy where agents optimise their choices (rational agents maximising profit and utility; perfect competition), markets are interconnected by input-output relations in each country and by international trade across countries. [1]",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "ICES-XPS 1.0"
+      },
+      {
+       "label": ""
+      }
+     ],
+     "rows": [
+      [
+       "Type",
+       "General Equilibrium"
+      ],
+      [
+       "Developed by",
+       "CMCC"
+      ],
+      [
+       "Projects",
+       "PARIS REINFORCE, ENTICE"
+      ],
+      [
+       "Geography",
+       "The ICES model has worldwide coverage."
+      ],
+      [
+       "Sectors",
+       "6 of 7 topics covered"
+      ],
+      [
+       "Mitigation and adaptation",
+       "3 of 15 topics covered"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "ICES-XPS 1.0",
+     "kind": "model",
+     "path": "/models/35"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/35"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does ICES-XPS 1.0 cover?",
+     "text": "What does ICES-XPS 1.0 cover?"
+    },
+    {
+     "label": "Which studies use ICES-XPS 1.0?",
+     "text": "Which studies use ICES-XPS 1.0?"
+    },
+    {
+     "label": "How does it differ from GCAM?",
+     "text": "Compare ICES-XPS 1.0 and GCAM"
+    }
+   ],
+   "title": "ICES-XPS 1.0 is a general equilibrium model developed by CMCC.",
+   "ms": 1769
+  }
+ },
+ {
+  "id": "k.m07.2",
+  "text": "Which industries does it cover?",
+  "ms": 4431,
+  "reply": {
+   "kind": "answer",
+   "headline": "ICES-XPS 1.0 covers industries such as Agriculture, Food processing, and Forestry.",
+   "text": "It does not cover Energy storage, Adaptation measures, Industry measures, Agriculture measures, Land use change and forestry measures, Synthetic fuel production, Hydrogen production, Heat generation, Road measures, Rail measures, Aviation measures, Shipping measures, Modal shifts, Particulates (BC, OC, PM2.5), Sulphur oxides, Nitrogen oxides, Ammonia, CO and VOCs [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "ICES-XPS 1.0: Coverage: Sectors",
+     "kind": "model",
+     "path": "/models/35?tab=coverage"
+    },
+    {
+     "n": 2,
+     "title": "ICES-XPS 1.0: Coverage gaps: what it does not cover",
+     "kind": "model",
+     "path": "/models/35?tab=coverage"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What does ICES-XPS 1.0 cover?",
+     "text": "What does ICES-XPS 1.0 cover?"
+    },
+    {
+     "label": "Which studies use ICES-XPS 1.0?",
+     "text": "Which studies use ICES-XPS 1.0?"
+    },
+    {
+     "label": "Which other models are there?",
+     "text": "Which models are on IAM PARIS?"
+    }
+   ],
+   "title": "ICES-XPS 1.0 covers industries such as Agriculture, Food processing, and Forestry.",
+   "ms": 4421
+  }
+ },
+ {
+  "id": "k.m08.1",
+  "text": "How do NEMESIS and E3ME differ?",
+  "ms": 2919,
+  "reply": {
+   "kind": "answer",
+   "headline": "NEMESIS 5.0 and E3ME 6.1 are the same kind of model but cover different things.",
+   "text": "Both cover Energy sources, Industry, Transportation and Electricity generation. Only NEMESIS 5.0 is documented as covering Energy transformation, Buildings and Agriculture, forestry and land use [1].",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": ""
+      },
+      {
+       "label": "NEMESIS 5.0"
+      },
+      {
+       "label": "E3ME 6.1"
+      }
+     ],
+     "rows": [
+      [
+       "Type",
+       "Macro-Econometric",
+       "Macro-Econometric"
+      ],
+      [
+       "Developed by",
+       "SEURECO",
+       "Cambridge Econometrics"
+      ],
+      [
+       "Projects",
+       "PARIS REINFORCE",
+       "PARIS REINFORCE, DECIPHER"
+      ],
+      [
+       "Geography",
+       "NEMESIS models each Member State of the European Union (including the United-Kingdom).",
+       "The E3ME model covers the entire globe in 61 regions, which comprise most major economies (including China, India, Russia, Brazil, Japan, Canada, Mexico, Indonesia, and the United States of America), the EU, at the regional level as well as at the national level (Member States plus candidate countries), and other countries’ economies separately or regionally grouped."
+      ],
+      [
+       "Sectors",
+       "6 of 7 topics covered",
+       "3 of 7 topics covered"
+      ],
+      [
+       "Mitigation and adaptation",
+       "10 of 15 topics covered",
+       "2 of 15 topics covered"
+      ],
+      [
+       "Emissions",
+       "5 of 10 topics covered",
+       "9 of 10 topics covered"
+      ],
+      [
+       "Policy",
+       "3 of 4 topics covered",
+       "3 of 4 topics covered"
+      ],
+      [
+       "Only it covers",
+       "Energy transformation, Buildings, Agriculture, forestry and land use, Behavioural changes and Buildings measures",
+       "Synthetic fuel production, Particulates (BC, OC, PM2.5), Sulphur oxides, Nitrogen oxides and CO and VOCs"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "NEMESIS 5.0",
+     "kind": "model",
+     "path": "/models/47"
+    },
+    {
+     "n": 2,
+     "title": "E3ME 6.1",
+     "kind": "model",
+     "path": "/models/18"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Compare on the Models page",
+     "path": "/models"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Compare their results",
+     "text": "Compare CO2 emissions in the EU from NEMESIS and E3ME"
+    },
+    {
+     "label": "What is NEMESIS 5.0?",
+     "text": "What is NEMESIS 5.0?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "NEMESIS 5.0 and E3ME 6.1 are the same kind of model but cover different things.",
+   "ms": 2914
+  }
+ },
+ {
+  "id": "k.m09.1",
+  "text": "What is DREEM?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "DREEM is a simulation model developed by Technoeconomics of Energy Systems laboratory (TEESlab), University of Piraeus Research Centre (UPRC).",
+   "text": "Energy demand and demand-side management modelling in the building sector. [1]",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "DREEM"
+      },
+      {
+       "label": ""
+      }
+     ],
+     "rows": [
+      [
+       "Type",
+       "Simulation"
+      ],
+      [
+       "Projects",
+       "IAM COMPACT, ENCLUDE"
+      ],
+      [
+       "Sectors",
+       "1 of 7 topics covered"
+      ],
+      [
+       "Mitigation and adaptation",
+       "3 of 15 topics covered"
+      ],
+      [
+       "Emissions",
+       "1 of 10 topics covered"
+      ],
+      [
+       "Policy",
+       "2 of 4 topics covered"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "DREEM",
+     "kind": "model",
+     "path": "/models/16"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/16"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does DREEM cover?",
+     "text": "What does DREEM cover?"
+    },
+    {
+     "label": "Which studies use DREEM?",
+     "text": "Which studies use DREEM?"
+    },
+    {
+     "label": "How does it differ from GCAM?",
+     "text": "Compare DREEM and GCAM"
+    }
+   ],
+   "title": "DREEM is a simulation model developed by Technoeconomics of Energy Systems laboratory (TEESlab), University of Piraeus Research Centre (UPRC).",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.m09.2",
+  "text": "Who can use it?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "DREEM: https://github.com/TEESlab-UPRC/DREEM",
+   "text": "Its developer, Technoeconomics of Energy Systems laboratory (TEESlab), University of Piraeus Research Centre (UPRC), can tell you how to get it [1]. Its published results can be charted here without running anything.",
+   "sources": [
+    {
+     "n": 1,
+     "title": "DREEM",
+     "kind": "model",
+     "path": "/models/16"
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open model page",
+     "path": "/models/16"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "Show its results",
+     "text": "CO2 emissions in the EU from DREEM"
+    },
+    {
+     "label": "Which studies use DREEM?",
+     "text": "Which studies use DREEM?"
+    },
+    {
+     "label": "Compare it with another",
+     "text": "Compare DREEM and GCAM"
+    }
+   ],
+   "title": "DREEM: https://github.com/TEESlab-UPRC/DREEM",
+   "ms": 1
+  }
+ },
+ {
+  "id": "k.m10.1",
+  "text": "Does WILIAM look at health?",
+  "ms": 5286,
+  "reply": {
+   "kind": "answer",
+   "headline": "WILIAM does look at health because it models PM2.5 emissions and annual premature deaths as indicators for SDG 3.",
+   "text": "It also considers health impacts through the lens of climate change and energy transitions [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "WILIAM: Sustainable Development Goals",
+     "kind": "model",
+     "path": "/models/62?tab=goals"
+    },
+    {
+     "n": 2,
+     "title": "WILIAM: Socioeconomic dimensions",
+     "kind": "model",
+     "path": "/models/62?tab=docs&section=socioeconomic-dimensions"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What does WILIAM cover?",
+     "text": "What does WILIAM cover?"
+    },
+    {
+     "label": "Which studies use WILIAM?",
+     "text": "Which studies use WILIAM?"
+    },
+    {
+     "label": "Which other models are there?",
+     "text": "Which models are on IAM PARIS?"
+    }
+   ],
+   "title": "WILIAM does look at health because it models PM2.5 emissions and annual premature deaths as indicators for SDG 3.",
+   "ms": 5282
+  }
+ },
+ {
+  "id": "k.s01.1",
+  "text": "How much would a carbon border charge protect European steelmakers?",
+  "ms": 1961,
+  "reply": {
+   "kind": "result",
+   "headline": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+   "text": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "CO2 emissions in the EU",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_WWH_CP|E3ME 6.1",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        4.3044,
+        3.9988,
+        3.4445,
+        3.1882,
+        3.0326,
+        2.8693,
+        2.7054,
+        2.5393,
+        2.3585
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES",
+       "group": "EU-TIMES",
+       "values": [
+        null,
+        3.7832,
+        null,
+        3.4716,
+        3.1924,
+        2.737,
+        null,
+        2.5316,
+        null,
+        2.448
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GCAM-PR 5.3",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        4.19,
+        3.7899,
+        3.4904,
+        3.1186,
+        2.6862,
+        2.2564,
+        1.9903,
+        1.6943,
+        1.3285,
+        0.94067
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GEMINI-E3 7.0",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        3.4108,
+        3.1966,
+        3.0057,
+        2.7328,
+        2.6296,
+        2.5452,
+        2.4408,
+        2.3418
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|MUSE",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        3.1877,
+        3.0947,
+        3.1235,
+        2.6524,
+        2.3104,
+        1.953,
+        1.5734,
+        1.0689
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|NEMESIS 5.0",
+       "label": "NEMESIS",
+       "group": "NEMESIS",
+       "values": [
+        null,
+        3.9429,
+        3.5137,
+        3.4503,
+        3.0309,
+        2.6137,
+        2.4609,
+        2.3627,
+        2.277,
+        2.2359
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        null,
+        3.3206,
+        3.0772,
+        2.6926,
+        null,
+        2.4471,
+        null,
+        2.2888
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the EU headed?",
+     "exact": [
+      "eu-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "EU",
+     "exact": [
+      "EU"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "6 models",
+     "exact": [
+      "E3ME 6.1",
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "GEMINI-E3 7.0",
+      "MUSE",
+      "NEMESIS 5.0"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      },
+      {
+       "label": "Only NEMESIS",
+       "text": "Only NEMESIS"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_WWH_CP"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2050",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does the study conclude?",
+     "text": "What does the study “Where is the EU headed?” conclude?"
+    },
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest CO2 emissions in the EU in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on CO2 emissions in the EU?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "MUSE",
+     "NEMESIS 5.0"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · EU",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "eu-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "EU"
+       ],
+       "modelName": [
+        "E3ME 6.1",
+        "E4SMA-EU-TIMES 1.0",
+        "GCAM-PR 5.3",
+        "GEMINI-E3 7.0",
+        "MUSE",
+        "NEMESIS 5.0"
+       ],
+       "scenario": [
+        "PR_WWH_CP"
+       ],
+       "years": [
+        2005,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+   "ms": 1507,
+   "rows": 6
+  }
+ },
+ {
+  "id": "k.s02.1",
+  "text": "How many hectares of new forest does the forest study need?",
+  "ms": 6168,
+  "reply": {
+   "kind": "answer",
+   "headline": "“AFOLU transformation: Main findings” needs 86 million hectares more forest for the low figure.",
+   "text": "It also needs 146 million hectares for the high figure [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "AFOLU transformation: Main findings",
+     "kind": "study",
+     "path": "/results/ndc-aspects/afolu-transformation/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "AFOLU transformation",
+       "summary": "An analysis of opportunities and constraints for decarbonisation in the AFOLU sector",
+       "path": "/results/ndc-aspects/afolu-transformation/policy_questions",
+       "meta": [
+        "NDC ASPECTS",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "SISGEMA",
+       "summary": "SISGEMA is hybrid environmental- economic model built to assess economic and environmental impacts of alternative land uses in Brazil.",
+       "path": "/models/57",
+       "meta": [
+        "Sectoral Focus",
+        "CDS/UnB"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about forest area",
+     "text": "Studies about forest area"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "“AFOLU transformation: Main findings” needs 86 million hectares more forest for the low figure.",
+   "ms": 6165
+  }
+ },
+ {
+  "id": "k.s03.1",
+  "text": "What would Glasgow pledges mean for emissions in 2030?",
+  "ms": 1986,
+  "reply": {
+   "kind": "result",
+   "headline": "Global CO2 emissions stay near 36 billion tonnes in 2030 under NDC pledges.",
+   "text": "That is the median of four models, which run from 35 (GCAM) to 37 billion tonnes (MUSE) [1]. The median is about the same as in 2020.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Median in 2030",
+       "value": "36",
+       "detail": "billion tonnes of CO2 a year"
+      },
+      {
+       "label": "Range of four models",
+       "value": "35 to 37",
+       "detail": "GCAM to MUSE"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Global CO2 emissions",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_NDC_CP|e3me",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        31.521,
+        34.433,
+        34.381,
+        34.617,
+        35.314,
+        35.532,
+        34.813,
+        33.66,
+        33.018
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|gcam",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        31.426,
+        36.147,
+        39.196,
+        36.891,
+        36.234,
+        35.221,
+        35.376,
+        35.48,
+        34.601,
+        33.106
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|gemini_e3",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        34.859,
+        36.411,
+        36.477,
+        36.801,
+        37.916,
+        39.585,
+        40.741,
+        41.731
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|muse",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        36.322,
+        37.758,
+        37.803,
+        36.999,
+        34.28,
+        31.704,
+        29.062,
+        25.043
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        35.591,
+        36.651,
+        36.355,
+        36.058,
+        35.454,
+        35.147,
+        34.131,
+        33.062
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "NDC pledges, one line per model. The answer is about 2030."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "Germany",
+       "text": "Same for Germany"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "4 models",
+     "exact": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "muse"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "NDC pledges",
+     "exact": [
+      "PR_NDC_CP"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "Current policies",
+       "text": "Same under current policies"
+      },
+      {
+       "label": "NDC pledges with long-term targets",
+       "text": "Same under NDC pledges with long-term targets"
+      },
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2030",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2030?",
+     "text": "Which model gives the highest global CO2 emissions in 2030?"
+    },
+    {
+     "label": "Compare NDC pledges and current policies",
+     "text": "Compare NDC pledges and current policies for global CO2 emissions"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on global CO2 emissions?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_NDC_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "e3me",
+        "gcam",
+        "gemini_e3",
+        "muse"
+       ],
+       "scenario": [
+        "PR_NDC_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Global CO2 emissions stay near 36 billion tonnes in 2030 under NDC pledges.",
+   "ms": 1982,
+   "rows": 4
+  }
+ },
+ {
+  "id": "k.s04.1",
+  "text": "How was Decarbonising the Polish cement sector done?",
+  "ms": 6607,
+  "reply": {
+   "kind": "answer",
+   "headline": "The analysis uses a site-level optimisation model of the cement industry (ITOMv2.0), newly developed within the project and applied across the EU27 plus the United Kingdom, Switzerland and Norway.",
+   "text": "It represents individual plant capacities, kiln types and local technical characteristics, then minimises total system cost across the fleet [1]. Carbon transport and storage is resolved geographically, with site-specific costs from a European dataset covering pipeline, rail, barge and maritime routes [1]. Fuel switching is bounded by physics: at least 30% of thermal energy at the main burner must come from high-calorific fuels [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Decarbonising the Polish cement sector: What we modelled",
+     "kind": "study",
+     "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Decarbonising the Polish cement sector: What we modelled",
+     "kind": "study",
+     "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Polish cement sector",
+       "summary": "Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure.",
+       "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Decarbonising the Polish cement sector”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Decarbonising the Polish cement sector”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Cement"
+    }
+   ],
+   "title": "The analysis uses a site-level optimisation model of the cement industry (ITOMv2.0), newly developed within the project and applied across the EU27 plus the United Kingdom, Switzerland and Norway.",
+   "ms": 6602
+  }
+ },
+ {
+  "id": "k.s05.1",
+  "text": "How was Index decomposition analysis modelled?",
+  "ms": 5335,
+  "reply": {
+   "kind": "answer",
+   "headline": "Index decomposition analysis breaks down emissions over time into factors like energy efficiency, CO2 intensity, and sectoral activity.",
+   "text": "It uses the WWH and NZE scenarios to identify key drivers of emissions and emission reduction levers across models [1]. The method compares results from different models to see how they perform on indicators like electrification rates and CO2 intensity [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Index decomposition analysis: Methods",
+     "kind": "study",
+     "path": "/results/paris-reinforce/index-decomposition-analysis/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Index decomposition analysis: Methods",
+     "kind": "study",
+     "path": "/results/paris-reinforce/index-decomposition-analysis/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Index decomposition analysis",
+       "summary": "An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise",
+       "path": "/results/paris-reinforce/index-decomposition-analysis/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "6 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Index decomposition analysis”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Index decomposition analysis”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Net zero"
+    }
+   ],
+   "title": "Index decomposition analysis breaks down emissions over time into factors like energy efficiency, CO2 intensity, and sectoral activity.",
+   "ms": 5331
+  }
+ },
+ {
+  "id": "k.s06.1",
+  "text": "Does heating homes with heat pumps save money for families?",
+  "ms": 1978,
+  "reply": {
+   "kind": "result",
+   "headline": "Energy use in buildings worldwide in 2050 is about 4% lower under NDC pledges than under current policies.",
+   "text": "There are no separate numbers for heating, so this covers the whole sector. This study has no “heat pumps” scenario for this, so its main ones are shown.\n\nAcross the six models that cover both, the median is 173 EJ (range 136 to 255) under current policies and 166 (136 to 248) under NDC pledges [1].",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Energy use in buildings worldwide",
+     "unit": "exajoules a year",
+     "unitShort": "EJ/yr",
+     "years": [
+      2020,
+      2030,
+      2040,
+      2050
+     ],
+     "series": [
+      {
+       "id": "median|PR_CurPol_CP",
+       "label": "Current policies",
+       "group": "Current policies",
+       "values": [
+        123.98,
+        139.99,
+        154.91,
+        172.52
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "median|PR_NDC_CP",
+       "label": "NDC pledges",
+       "group": "NDC pledges",
+       "values": [
+        123.88,
+        136.61,
+        150.38,
+        166.39
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "group": "Current policies",
+       "low": [
+        109.17,
+        128.17,
+        132.75,
+        136.31
+       ],
+       "high": [
+        133.83,
+        152.85,
+        197.01,
+        255.15
+       ]
+      },
+      {
+       "group": "NDC pledges",
+       "low": [
+        108.22,
+        122.25,
+        131.81,
+        135.93
+       ],
+       "high": [
+        133.83,
+        150.51,
+        192.44,
+        247.97
+       ]
+      }
+     ],
+     "caption": "Lines are medians across models; bands show the full range."
+    },
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "Scenario"
+      },
+      {
+       "label": "2020",
+       "numeric": true
+      },
+      {
+       "label": "2050",
+       "numeric": true
+      },
+      {
+       "label": "Change",
+       "numeric": true
+      },
+      {
+       "label": "Range in 2050",
+       "numeric": true
+      }
+     ],
+     "rows": [
+      [
+       "Current policies",
+       "124",
+       "173",
+       "+39%",
+       "136 to 255"
+      ],
+      [
+       "NDC pledges",
+       "124",
+       "166",
+       "+34%",
+       "136 to 248"
+      ]
+     ],
+     "caption": "Medians across models, in exajoules a year."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "Energy use in buildings",
+     "exact": [
+      "Final Energy|Residential and Commercial"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "Germany",
+       "text": "Same for Germany"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "6 models",
+     "exact": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "ices",
+      "muse",
+      "tiam"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only ICES",
+       "text": "Only ICES"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      },
+      {
+       "label": "Only TIAM",
+       "text": "Only TIAM"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenarios",
+     "value": "Current policies, NDC pledges",
+     "exact": [
+      "PR_CurPol_CP",
+      "PR_NDC_CP"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      },
+      {
+       "label": "NDC pledges, carbon price only",
+       "text": "Same under NDC pledges, carbon price only"
+      },
+      {
+       "label": "NDC pledges, energy intensity",
+       "text": "Same under NDC pledges, energy intensity"
+      },
+      {
+       "label": "Baseline, not harmonised",
+       "text": "Same in the “Baseline, not harmonised” scenario"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2100",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does the study conclude?",
+     "text": "What does the study “Where is the world headed?” conclude?"
+    },
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest energy use in buildings worldwide in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on energy use in buildings worldwide?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Final Energy|Residential and Commercial"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Final Energy|Residential and Commercial · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Final Energy|Residential and Commercial"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "e3me",
+        "gcam",
+        "gemini_e3",
+        "ices",
+        "muse",
+        "tiam"
+       ],
+       "scenario": [
+        "PR_CurPol_CP",
+        "PR_NDC_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Energy use in buildings worldwide in 2050 is about 4% lower under NDC pledges than under current policies.",
+   "ms": 1972,
+   "rows": 12
+  }
+ },
+ {
+  "id": "k.s07.1",
+  "text": "How much do climate pledges cut emissions from industry?",
+  "ms": 1418,
+  "reply": {
+   "kind": "result",
+   "headline": "Global CO2 emissions from industry in 2050 are about 13% higher under current policies than under NDC pledges.",
+   "text": "Across the six models that cover both, the median is 6.6 billion tonnes (range 3.8 to 9.2) under NDC pledges and 7.4 (5.7 to 9.8) under current policies [1]. All six models give the higher figure under current policies.\n\nModels differ from each other by more than that, so read the difference with care.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Global CO2 emissions from industry",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2020,
+      2030,
+      2040,
+      2050
+     ],
+     "series": [
+      {
+       "id": "median|PR_NDC_CP",
+       "label": "NDC pledges",
+       "group": "NDC pledges",
+       "values": [
+        6.5905,
+        6.6276,
+        6.2646,
+        6.6004
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "median|PR_CurPol_CP",
+       "label": "Current policies",
+       "group": "Current policies",
+       "values": [
+        6.604,
+        7.0792,
+        7.0859,
+        7.4462
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "group": "NDC pledges",
+       "low": [
+        4.9951,
+        4.9962,
+        4.8953,
+        3.8422
+       ],
+       "high": [
+        8.0014,
+        8.9035,
+        9.4345,
+        9.1741
+       ]
+      },
+      {
+       "group": "Current policies",
+       "low": [
+        5.0036,
+        5.3101,
+        5.3536,
+        5.7153
+       ],
+       "high": [
+        8.0014,
+        9.4767,
+        9.8341,
+        9.8457
+       ]
+      }
+     ],
+     "caption": "Lines are medians across models; bands show the full range."
+    },
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "Scenario"
+      },
+      {
+       "label": "2020",
+       "numeric": true
+      },
+      {
+       "label": "2050",
+       "numeric": true
+      },
+      {
+       "label": "Change",
+       "numeric": true
+      },
+      {
+       "label": "Range in 2050",
+       "numeric": true
+      }
+     ],
+     "rows": [
+      [
+       "Current policies",
+       "6.6",
+       "7.45",
+       "+13%",
+       "5.72 to 9.85"
+      ],
+      [
+       "NDC pledges",
+       "6.59",
+       "6.6",
+       "0%",
+       "3.84 to 9.17"
+      ]
+     ],
+     "caption": "Medians across models, in billion tonnes of CO2 a year."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions from industry",
+     "exact": [
+      "Emissions|CO2|Energy|Demand|Industry"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "Germany",
+       "text": "Same for Germany"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "6 models",
+     "exact": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "ices",
+      "muse",
+      "tiam"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only ICES",
+       "text": "Only ICES"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      },
+      {
+       "label": "Only TIAM",
+       "text": "Only TIAM"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenarios",
+     "value": "NDC pledges, Current policies",
+     "exact": [
+      "PR_NDC_CP",
+      "PR_CurPol_CP"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "NDC pledges with long-term targets",
+       "text": "Same under NDC pledges with long-term targets"
+      },
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2100",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "What does the study conclude?",
+     "text": "What does the study “Where is the world headed?” conclude?"
+    },
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest global CO2 emissions from industry in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on global CO2 emissions from industry?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2|Energy|Demand|Industry"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_NDC_CP",
+     "PR_CurPol_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2|Energy|Demand|Industry · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2|Energy|Demand|Industry"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "e3me",
+        "gcam",
+        "gemini_e3",
+        "ices",
+        "muse",
+        "tiam"
+       ],
+       "scenario": [
+        "PR_NDC_CP",
+        "PR_CurPol_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Global CO2 emissions from industry in 2050 are about 13% higher under current policies than under NDC pledges.",
+   "ms": 1413,
+   "rows": 12
+  }
+ },
+ {
+  "id": "k.s08.1",
+  "text": "Do circular economy measures reduce steel imports?",
+  "ms": 5464,
+  "reply": {
+   "kind": "answer",
+   "headline": "Yes, circular economy measures could reduce EU steel imports by up to 13%.",
+   "text": "This is because smaller cars and other measures save steel, but the study marks these results as preliminary [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Circularity in EU passenger cars: Main findings",
+     "kind": "study",
+     "path": "/results/transience/circularity-in-eu-passenger-cars/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Circularity in EU passenger cars",
+       "summary": "Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.",
+       "path": "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Circularity in EU plastic packaging",
+       "summary": "Circular economy measures in PET packaging and their effects on EU polymer demand, trade flows, and import dependence.",
+       "path": "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about circular economy and steel imports",
+     "text": "Studies about circular economy and steel imports"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Yes, circular economy measures could reduce EU steel imports by up to 13%.",
+   "ms": 5460
+  }
+ },
+ {
+  "id": "k.s09.1",
+  "text": "Is hydrogen in Europe going to be green by 2050?",
+  "ms": 1500,
+  "reply": {
+   "kind": "result",
+   "headline": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
+   "text": "That is the median of three models, which run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES) [1]. The median is 5.4 times the 2030 level.\n\nThese are model results, not forecasts.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Median in 2050",
+       "value": "1.3",
+       "detail": "exajoules a year"
+      },
+      {
+       "label": "Range of three models",
+       "value": "0.81 to 1.4",
+       "detail": "TIAM to EU-TIMES"
+      },
+      {
+       "label": "Change from 2030",
+       "value": "+443%",
+       "detail": "from 0.23"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Hydrogen production in the EU",
+     "unit": "exajoules a year",
+     "unitShort": "EJ/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_WWH_CP|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES",
+       "group": "EU-TIMES",
+       "values": [
+        null,
+        null,
+        null,
+        null,
+        0.019168,
+        0.23183,
+        null,
+        1.0413,
+        null,
+        1.4459
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GCAM-PR 5.3",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        0,
+        0,
+        0,
+        0.1006,
+        0.25162,
+        0.45198,
+        0.68728,
+        0.91434,
+        1.1326,
+        1.2597
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|TIAM_Grantham 3.2",
+       "label": "TIAM",
+       "group": "TIAM",
+       "values": [
+        0,
+        0,
+        0,
+        0.17584,
+        null,
+        0.17584,
+        null,
+        0.12845,
+        null,
+        0.81316
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        0.23183,
+        null,
+        0.91434,
+        null,
+        1.2597
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the EU headed?",
+     "exact": [
+      "eu-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "Hydrogen production",
+     "exact": [
+      "Secondary Energy|Hydrogen"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "EU",
+     "exact": [
+      "EU"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "EU-TIMES, GCAM, TIAM",
+     "exact": [
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "TIAM_Grantham 3.2"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only TIAM",
+       "text": "Only TIAM"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_WWH_CP"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2050",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest hydrogen production in the EU in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on hydrogen production in the EU?"
+    },
+    {
+     "label": "How does it change over time?",
+     "text": "How does hydrogen production in the EU change over time?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Hydrogen"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Secondary Energy|Hydrogen · EU",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "eu-headed",
+      "queryFilters": {
+       "variable": [
+        "Secondary Energy|Hydrogen"
+       ],
+       "region": [
+        "EU"
+       ],
+       "modelName": [
+        "E4SMA-EU-TIMES 1.0",
+        "GCAM-PR 5.3",
+        "TIAM_Grantham 3.2"
+       ],
+       "scenario": [
+        "PR_WWH_CP"
+       ],
+       "years": [
+        2005,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
+   "ms": 1496,
+   "rows": 3
+  }
+ },
+ {
+  "id": "k.s10.1",
+  "text": "Which regions does Industrial transformation cover?",
+  "ms": 95,
+  "reply": {
+   "kind": "answer",
+   "headline": "“Industrial transformation” has results for 15 regions.",
+   "text": "They are Australia, Brazil, China, EU27, EU 27, India, Iran, Japan, RoW, Russia, South Africa, South Korea, United States America, United States and World. They are read from the study's published results [1].",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Australia",
+      "Brazil",
+      "China",
+      "EU27",
+      "EU 27",
+      "India",
+      "Iran",
+      "Japan",
+      "RoW",
+      "Russia",
+      "South Africa",
+      "South Korea",
+      "United States America",
+      "United States",
+      "World"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Industrial transformation",
+     "kind": "study",
+     "path": "/results/ndc-aspects/industrial-transformation/policy_questions"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What did the study find?",
+     "text": "What did the study “Industrial transformation” find?"
+    },
+    {
+     "label": "What does it measure?",
+     "text": "Which variables are in the study “Industrial transformation”?"
+    },
+    {
+     "label": "Which scenarios?",
+     "text": "Which scenarios are in the study “Industrial transformation”?"
+    }
+   ],
+   "title": "“Industrial transformation” has results for 15 regions.",
+   "ms": 90
+  }
+ },
+ {
+  "id": "k.s11.1",
+  "text": "What did COVID recovery packages find?",
+  "ms": 4897,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study found that in the EU, clean energy investments could close 7% to 48% of the gap to the 2030 CO2 target.",
+   "text": "In the US and India, recovery packages would contribute only 0% to 3% to climate targets [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "COVID recovery packages: Findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "COVID recovery packages: Findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Questions the study answers",
+     "items": [
+      "What are the impacts of the optimal allocation of COVID-19 recovery packages over power-sector technologies?",
+      "Which technology portfolios maximize greenhouse gas emissions cuts and jobs?"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "COVID recovery packages",
+       "summary": "An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions",
+       "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "3 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “COVID recovery packages”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “COVID recovery packages”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Jobs & employment"
+    }
+   ],
+   "title": "The study found that in the EU, clean energy investments could close 7% to 48% of the gap to the 2030 CO2 target.",
+   "ms": 4893
+  }
+ },
+ {
+  "id": "k.s11.2",
+  "text": "What about India?",
+  "ms": 354,
+  "reply": {
+   "kind": "result",
+   "headline": "CO2 emissions cuts in India are about 90 million tonnes in 2030 in the “COVID Recovery - Average portfolio” scenario.",
+   "text": "That is the median of three models, which run from 43 (GCAM) to 877 million tonnes (TIAM) [1].",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Median in 2030",
+       "value": "90",
+       "detail": "million tonnes of CO2"
+      },
+      {
+       "label": "Range of three models",
+       "value": "43 to 877",
+       "detail": "GCAM to TIAM"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "kind": "bar",
+     "title": "CO2 emissions cuts in India, 2030",
+     "unit": "million tonnes of CO2",
+     "unitShort": "Mt CO2",
+     "years": [
+      2030
+     ],
+     "series": [
+      {
+       "id": "0|TIAM",
+       "label": "TIAM",
+       "values": [
+        877
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "1|GEMINI-E3",
+       "label": "GEMINI-E3",
+       "values": [
+        90
+       ]
+      },
+      {
+       "id": "2|GCAM",
+       "label": "GCAM",
+       "values": [
+        43
+       ]
+      }
+     ],
+     "caption": "From 877 million tonnes (TIAM) to 43 million tonnes (GCAM)."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "COVID recovery packages",
+     "exact": [
+      "covid-rec"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions cuts",
+     "exact": [
+      "CO2 emissions cuts|Absolute"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "India",
+     "exact": [
+      "India"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "GCAM, TIAM, GEMINI-E3",
+     "exact": [
+      "GCAM-PR",
+      "TIAM_Grantham",
+      "GEMINI-E3"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only TIAM",
+       "text": "Only TIAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "COVID Recovery - Average portfolio",
+     "exact": [
+      "COVID Recovery - Average portfolio"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2030",
+     "exact": [
+      "2030"
+     ],
+     "assumed": true
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2030?",
+     "text": "Which model gives the highest CO2 emissions cuts in India in 2030?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on CO2 emissions cuts in India?"
+    },
+    {
+     "label": "And in the EU?",
+     "text": "Show CO2 emissions cuts in the EU"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "COVID recovery packages",
+     "kind": "study",
+     "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/covid-recovery-packages/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "covid-rec"
+    ],
+    "variable": [
+     "CO2 emissions cuts|Absolute"
+    ],
+    "region": [
+     "India"
+    ],
+    "modelName": [
+     "GCAM-PR",
+     "GEMINI-E3",
+     "TIAM_Grantham"
+    ],
+    "scenario": [
+     "COVID Recovery - Average portfolio"
+    ]
+   },
+   "years": [
+    "2030"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "CO2 emissions cuts|Absolute · India",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "covid-rec",
+      "queryFilters": {
+       "variable": [
+        "CO2 emissions cuts|Absolute"
+       ],
+       "region": [
+        "India"
+       ],
+       "modelName": [
+        "GCAM-PR",
+        "GEMINI-E3",
+        "TIAM_Grantham"
+       ],
+       "scenario": [
+        "COVID Recovery - Average portfolio"
+       ],
+       "years": [
+        2030,
+        2030
+       ]
+      },
+      "visualizationType": "bar",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "CO2 emissions cuts in India are about 90 million tonnes in 2030 in the “COVID Recovery - Average portfolio” scenario.",
+   "ms": 350,
+   "rows": 3
+  }
+ },
+ {
+  "id": "k.s12.1",
+  "text": "What does Where is the EU headed say about jobs?",
+  "ms": 7455,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.",
+   "text": "The 40% target is within reach, but the 55% target is not [1]. By 2050, emissions are 43% to 76% below 1990, but this is not climate neutrality [2]. Energy supply, like power plants, accounts for 47% of emission cuts between 2020 and 2050 [3].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?: Findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Where is the EU headed?: Findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    },
+    {
+     "n": 3,
+     "title": "Where is the EU headed?: Findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Questions the study answers",
+     "items": [
+      "What is the role of import dependency in Europe?",
+      "What is the role of Carbon Capture and Storage (CCS)?",
+      "What will the role of electrification be in the transport sector?",
+      "What is the future of hydrogen in the EU?",
+      "What are the costs and gains of current policies?"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Where is the EU headed?",
+       "summary": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+       "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "11 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Where is the EU headed?”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Where is the EU headed?”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Current policies"
+    }
+   ],
+   "title": "The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.",
+   "ms": 7451
+  }
+ },
+ {
+  "id": "k.s13.1",
+  "text": "What share of cars' steel could be saved?",
+  "ms": 3384,
+  "reply": {
+   "kind": "answer",
+   "headline": "“Implications of EU steel industry relocation” does not say this in its published text.",
+   "text": "This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Implications of EU steel industry relocation",
+     "kind": "study",
+     "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Implications of EU steel industry relocation",
+       "summary": "This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU.",
+       "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "3 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Implications of EU steel industry relocation”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Implications of EU steel industry relocation”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Steel"
+    }
+   ],
+   "title": "“Implications of EU steel industry relocation” does not say this in its published text.",
+   "ms": 3380
+  }
+ },
+ {
+  "id": "k.s14.1",
+  "text": "How do heat pumps help paper mills?",
+  "ms": 4620,
+  "reply": {
+   "kind": "answer",
+   "headline": "Heat pumps supply low-temperature steam to paper mills from 2035.",
+   "text": "They replace natural gas, which falls from 7.21 million GJ in 2025 to zero by 2035 [1]. Biomass boilers follow heat pumps in the system [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Industrial decarbonisation in the Basque Country: Main findings",
+     "kind": "study",
+     "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Industrial decarbonisation in the Basque Country",
+       "summary": "Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.",
+       "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Circularity in EU passenger cars",
+       "summary": "Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.",
+       "path": "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about heat pumps in paper mills",
+     "text": "Studies about heat pumps in paper mills"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Heat pumps supply low-temperature steam to paper mills from 2035.",
+   "ms": 4616
+  }
+ },
+ {
+  "id": "k.s15.1",
+  "text": "Does the Greek energy study recommend central planning?",
+  "ms": 1399,
+  "reply": {
+   "kind": "studies",
+   "headline": "3 studies are about Greece; start with “People-centered national energy systems”.",
+   "text": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "People-centered national energy systems",
+       "summary": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+       "path": "/results/enclude/people-centered-national-energy-systems/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "1 model"
+       ],
+       "reason": "Greece"
+      },
+      {
+       "kind": "study",
+       "title": "Decarbonization potentials of energy citizens",
+       "summary": "Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens",
+       "path": "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "2 models"
+       ],
+       "reason": "Greece"
+      },
+      {
+       "kind": "study",
+       "title": "Power to the People transitions in EU cities",
+       "summary": "Empowering prosumerism and citizen investments in photovoltaic and storage systems",
+       "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "2 models"
+       ],
+       "reason": "Greece"
+      }
+     ],
+     "more": {
+      "label": "Open in Results",
+      "path": "/results?region=greece"
+     }
+    }
+   ],
+   "studies": [
+    {
+     "code": "energy-systems",
+     "title": "People-centered national energy systems",
+     "summary": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+     "path": "/results/enclude/people-centered-national-energy-systems/policy_questions",
+     "url": "https://iamparis.eu/results/enclude/people-centered-national-energy-systems/policy_questions",
+     "projects": [
+      "ENCLUDE"
+     ],
+     "question": "How does citizen participation in the power sector's planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future?",
+     "facets": [
+      {
+       "key": "sector",
+       "id": "energy-supply",
+       "label": "Energy supply",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "greece",
+       "label": "Greece",
+       "matched": true
+      },
+      {
+       "key": "tag",
+       "id": "citizens",
+       "label": "Citizens & prosumers",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "investment",
+       "label": "Investment & finance",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "solar",
+       "label": "Solar PV",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "code": "decarb-potentials",
+     "title": "Decarbonization potentials of energy citizens",
+     "summary": "Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens",
+     "path": "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+     "url": "https://iamparis.eu/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+     "projects": [
+      "ENCLUDE"
+     ],
+     "question": "How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems in Greece and the Netherlands by 2030 for the different citizen clusters that have been defined?",
+     "facets": [
+      {
+       "key": "sector",
+       "id": "energy-supply",
+       "label": "Energy supply",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "greece",
+       "label": "Greece",
+       "matched": true
+      },
+      {
+       "key": "region",
+       "id": "netherlands",
+       "label": "Netherlands",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "citizens",
+       "label": "Citizens & prosumers",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "investment",
+       "label": "Investment & finance",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "solar",
+       "label": "Solar PV",
+       "matched": false
+      }
+     ]
+    },
+    {
+     "code": "power-people",
+     "title": "Power to the People transitions in EU cities",
+     "summary": "Empowering prosumerism and citizen investments in photovoltaic and storage systems",
+     "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+     "url": "https://iamparis.eu/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+     "projects": [
+      "ENCLUDE"
+     ],
+     "question": "What are the potential economic and environmental benefits of prosumerism for European citizens under different potential evolutions of the future?",
+     "facets": [
+      {
+       "key": "sector",
+       "id": "energy-supply",
+       "label": "Energy supply",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "eu",
+       "label": "EU",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "denmark",
+       "label": "Denmark",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "france",
+       "label": "France",
+       "matched": false
+      },
+      {
+       "key": "region",
+       "id": "greece",
+       "label": "Greece",
+       "matched": true
+      },
+      {
+       "key": "tag",
+       "id": "solar",
+       "label": "Solar PV",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "storage",
+       "label": "Energy storage",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "investment",
+       "label": "Investment & finance",
+       "matched": false
+      },
+      {
+       "key": "tag",
+       "id": "citizens",
+       "label": "Citizens & prosumers",
+       "matched": false
+      }
+     ]
+    }
+   ],
+   "facts": [
+    "People-centered national energy systems",
+    "Decarbonization potentials of energy citizens",
+    "Power to the People transitions in EU cities"
+   ],
+   "selection": [
+    {
+     "key": "region",
+     "label": "region",
+     "values": [
+      {
+       "id": "greece",
+       "label": "Greece"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Open in Results",
+     "path": "/results?region=greece"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What did the first one find?",
+     "text": "What did the study “People-centered national energy systems” find?"
+    },
+    {
+     "label": "Studies about citizens & prosumers",
+     "text": "Studies about citizens & prosumers"
+    },
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “People-centered national energy systems”?"
+    }
+   ],
+   "title": "3 studies are about Greece; start with “People-centered national energy systems”.",
+   "ms": 1395
+  }
+ }
+]

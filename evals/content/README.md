@@ -6,7 +6,8 @@
     PORT=8784 bash evals/with.sh node evals/content/run.mjs --name fresh3 --questions fresh3.txt
 
 - `results/before.*`: before any change. `results/after.*` (studies, models, tools) and `results/after-platform.*` (platform; its other replies are older): after the changes to `data/faq.json` and the search. Other people changed other parts of the assistant between the two, so the difference is not the work on these two files alone.
-- `questions.txt` was read while fixing, so its "after" count is flattering. `fresh.txt` and `fresh2.txt` were new when first run and then used for fixes. `fresh3.txt` is the honest one: judged on its first run only.
+- `results/after2.*`: studies, models and tools once more, after tools, models and studies under discussion were recognised by rules (`brain/subject.ts`).
+- `questions.txt` was read while fixing, so its "after" count is flattering. `fresh.txt` and `fresh2.txt` were new when first run and then used for fixes. `fresh3.txt` and `fresh4.txt` are the honest ones: judged on their first run only. `fresh4.txt` was written before the code it tests was opened.
 - `unrelated.txt`: questions a ready answer must not take over, such as "How much garbage does the EU burn?".
 - `search.ts` shows what the search finds for a question, without a model.
 
