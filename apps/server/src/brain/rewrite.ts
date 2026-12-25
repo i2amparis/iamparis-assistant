@@ -68,6 +68,8 @@ export function exchanges(conversation: Conversation): string {
 export function faithful(full: string, said: string): boolean {
   const has = (list: string[], all: string[]) => list.every((x) => all.includes(x));
   const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(",", "."));
+  const names = (s: string) => (s.match(/\b[A-Z][\w-]*[A-Z][\w-]*/g) ?? []).map((x) => x.toLowerCase()).filter((x) => !/^(co2|eu|eu27|ndc|ndcs|iam|paris|gdp|us|uk)$/.test(x));
+  if (!names(full).every((x) => said.toLowerCase().includes(x))) return false;
   return has(numbers(full.replace(/CO2/gi, "")), numbers(said)) && has(placesIn(full).filter((p) => !/^world$/i.test(p)), placesIn(said)) && has(modelsNamed(full), modelsNamed(said));
 }
 

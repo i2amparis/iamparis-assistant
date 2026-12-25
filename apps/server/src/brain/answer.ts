@@ -2322,7 +2322,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   /** Answer the message as the full question it stands for, the way a first question is answered. */
   async function inWhole(aside = false): Promise<Reply | undefined> {
-    if (tools.whole || !conversation.messages.length || trace.some((t) => t.subject === "rewrite")) return undefined;
+    if (process.env.REWRITE === "off" || tools.whole || !conversation.messages.length || trace.some((t) => t.subject === "rewrite")) return undefined;
     const full = await rewrite(text, conversation, tools.write, trace);
     if (!full) return undefined;
     const own: Conversation = { ...conversation, messages: [], last: undefined, draft: undefined };
@@ -2421,7 +2421,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     // numbers or a study, or after an answer that missed, say nothing without what came before.
     const prior = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
     const points = text.split(/\s+/).length <= 10 && !placesIn(text).length && !yearsIn(text).length && !modelsNamed(text).length && !candidatePaths(text).length;
-    if (mode === "first" || (mode === "gate" && prior && points && (noAnswer(prior) || !(before?.act === "data" || (before?.act === "study" && last?.study) || (before?.act === "model" && last?.model))))) {
+    if (mode === "first" || (mode === "gate" && prior && points && (noAnswer(prior) || !(before?.act === "data" || (before?.act === "study" && (last?.study || here.study)) || (before?.act === "model" && last?.model))))) {
       const reply = await inWhole();
       if (reply) return reply;
     }

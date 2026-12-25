@@ -22,12 +22,24 @@ describe("a follow-up as a full question", () => {
     expect(await rewrite("double by when?", talk, writes("When does solar electricity generation in India double?"), [])).toBe("When does solar electricity generation in India double?");
   });
   it("refuses places, models and numbers nobody named", async () => {
-    for (const full of ["When does solar in China double?", "Does GCAM show solar in India doubling?", "Does solar in India double by 2040?"]) expect(await rewrite("double by when?", talk, writes(full), [])).toBeUndefined();
+    for (const full of ["When does solar in China double?", "Does GCAM show solar in India doubling?", "Does solar in India double by 2040?", "Does the IAMC show solar in India doubling?"]) expect(await rewrite("double by when?", talk, writes(full), [])).toBeUndefined();
     expect(faithful("Solar in India in 2050", "solar in India, 2050")).toBe(true);
   });
   it("leaves a message that stands alone, and works without a model", async () => {
     expect(await rewrite("what is GCAM", talk, writes("same"), [])).toBeUndefined();
     expect(await rewrite("double by when?", talk, undefined, [])).toBeUndefined();
+  });
+  it("is off when the switch says so", async () => {
+    const seen: string[] = [];
+    process.env.REWRITE = "off";
+    try {
+      const { answerTurn } = await import("./answer.ts");
+      const reply = await answerTurn(structuredClone(talk), { text: "zzz qqq?" } as never, { write: async (p: { system?: string }) => (seen.push(p.system ?? ""), { text: "outside", confidence: 0.1, ms: 1, tokens: { input: 1, output: 1 }, model: "test" }) } as never);
+      expect(reply.trace.some((t) => t.subject === "rewrite")).toBe(false);
+      expect(seen.some((x) => x.includes("Full:"))).toBe(false);
+    } finally {
+      delete process.env.REWRITE;
+    }
   });
   it("knows a reply that has no answer", () => {
     expect(noAnswer({ headline: "I could not find an answer to that on IAM PARIS." })).toBe(true);
