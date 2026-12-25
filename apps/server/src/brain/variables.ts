@@ -119,6 +119,7 @@ export function candidatePaths(topic: string): string[] {
     return has(/\bmer|market\b/) ? ["GDP|MER", "GDP|PPP"] : ["GDP|PPP", "GDP|MER"];
   if (has(/\binvest\w*/))
     return [
+      ...(has(/\b(grids?|networks?|transmission)\b/) ? ["Investment|Energy Supply|Electricity|Transmission and Distribution"] : []),
       ...(electric || source ? [`Investment|Energy Supply|Electricity${source ? `|${source}` : ""}`, "Investment|Energy Supply|Electricity"] : []),
       ...(has(/\benergy\b/) ? ["Investment|Energy Supply"] : []),
       "Investment",

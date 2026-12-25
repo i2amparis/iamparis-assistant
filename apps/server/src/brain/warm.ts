@@ -2,12 +2,14 @@ import type { Results } from "../tools/results.ts";
 import { workspaces } from "../tools/catalog.ts";
 import { complete, modelConfigured } from "./llm.ts";
 import { understandPrompt, writePrompt } from "./prompts.ts";
+import { rewritePrompt } from "./rewrite.ts";
 
-/** Evaluate both fixed prompts and fetch each study's variables; failures are left for later. */
+/** Evaluate the fixed prompts and fetch each study's variables; failures are left for later. */
 export async function warmUp(api: Results) {
   if (modelConfigured())
     for (const [system, user, prefill] of [
       [understandPrompt, "Message: hello", "Line:"],
+      [rewritePrompt.trimEnd(), "Q: test\nA: Test.\nM: test", "Full:"],
       [writePrompt, "Passages:\n[1] Test: Test.\nQuestion: test", "Answer:"],
     ])
       await complete({ system, user, prefill, maxTokens: 1, timeout: 180_000 }).catch(() => undefined);

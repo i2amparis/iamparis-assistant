@@ -180,3 +180,17 @@ export function goalVerdict(text: string, rows: Row[], under: string, by?: strin
   const open = stopped.length ? ` ${listed} ${stopped.length === 1 ? "stops" : "stop"} in ${stopped.map((p) => p.end).sort().at(-1)}, still below ${(high && high.stopped.length ? high : low).limit} °C, so ${stopped.length === 1 ? "it does" : "they do"} not settle it.` : "";
   return { headline, text: `${n === 1 ? "Its" : "Their"} highest warming${by ? ` up to ${end}` : ""} is ${least === most ? `${most} °C` : `between ${least} and ${most} °C`} [1].${open}\n\nThese are model results, not forecasts.` };
 }
+
+/** The first year in which the middle model is at so many times its 2020 level, or how far it gets. */
+export function timesReached(rows: Row[], factor: number): { year?: string; last: string; ratio: number } | undefined {
+  const base = levels(rows, "variable", "2020")[0]?.value;
+  if (!base || base < 0) return undefined;
+  const years = [...new Set(rows.flatMap((r) => Object.keys(r.years)))].filter((y) => y > "2020").sort();
+  const path = years.flatMap((year) => {
+    const value = levels(rows, "variable", year)[0]?.value;
+    return value === undefined ? [] : [{ year, ratio: value / base }];
+  });
+  if (!path.length) return undefined;
+  const hit = path.find((x) => (factor > 1 ? x.ratio >= factor : x.ratio <= factor));
+  return { year: hit?.year, last: path.at(-1)!.year, ratio: path.at(-1)!.ratio };
+}
