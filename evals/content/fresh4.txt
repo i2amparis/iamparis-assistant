@@ -1,0 +1,41 @@
+# 40 new questions (15 tools, 10 models, 15 studies), written before the code they test was opened. Judged on the first run, nothing fixed after.
+k.t01 | What is Climate Watch? | Who runs it?
+k.t02 | Tell me about the Global Forest Watch
+k.t03 | Is there a map of coal power plants?
+k.t04 | What does the Green Economy Tracker do? | How do I open it?
+k.t05 | Which tool compares countries on how vulnerable they are to climate change?
+k.t06 | I need something to see air pollution on a map
+k.t07 | What is the ICAP emissions trading map? | Is it for companies?
+k.t08 | Do you have a calculator for my city's emissions?
+k.t09 | What is the ND-GAIN index?
+k.t10 | Is there a tool for farmers or agriculture emissions?
+k.t11 | What is ClimateScope? | Which countries does it cover?
+k.t12 | Where can I follow money given to climate funds?
+k.t13 | Open the IMF climate dashboard
+k.t14 | Is there a tool that shows sea level rise?
+k.t15 | What is the Climate Policy Database?
+k.m01 | What is PRIMES? | Which countries does it cover?
+k.m02 | Tell me about GLOBIOM | What is it not able to do?
+k.m03 | What is the IMAGE model?
+k.m04 | Which model should I look at for farming and land? 
+k.m05 | What is TIAM? | Does it include nuclear power?
+k.m06 | What is GEMINI-E3? | What are its limitations?
+k.m07 | What is ICES? | Which industries does it cover?
+k.m08 | How do NEMESIS and E3ME differ?
+k.m09 | What is DREEM? | Who can use it?
+k.m10 | Does WILIAM look at health?
+k.s01 | How much would a carbon border charge protect European steelmakers?
+k.s02 | How many hectares of new forest does the forest study need?
+k.s03 | What would Glasgow pledges mean for emissions in 2030?
+k.s04 | How was Decarbonising the Polish cement sector done?
+k.s05 | How was Index decomposition analysis modelled?
+k.s06 | Does heating homes with heat pumps save money for families?
+k.s07 | How much do climate pledges cut emissions from industry?
+k.s08 | Do circular economy measures reduce steel imports?
+k.s09 | Is hydrogen in Europe going to be green by 2050?
+k.s10 | Which regions does Industrial transformation cover?
+k.s11 | What did COVID recovery packages find? | What about India?
+k.s12 | What does Where is the EU headed say about jobs?
+k.s13 | What share of cars' steel could be saved?
+k.s14 | How do heat pumps help paper mills?
+k.s15 | Does the Greek energy study recommend central planning?
