@@ -14,6 +14,10 @@ export const placeName = (region: string) => {
   const name = regionLabel(region);
   return /^(United|EU$|Netherlands|Philippines|Czech R|Middle)/.test(name) ? `the ${name}` : /^world$/i.test(name) ? "the world" : name;
 };
+/** One place can have two codes, each from other models ("CHN" and "China"): the first stands for both. */
+const onePlace = (codes: string[]) => codes.filter((r, i) => codes.findIndex((c) => placeName(c) === placeName(r)) === i);
+const keysOf = (rows: Row[], by: "region" | "variable" | "modelName") => { const all = [...new Set(rows.map((r) => r[by]))]; return by === "region" ? onePlace(all) : all; };
+const isOf = (r: Row, by: "region" | "variable" | "modelName", value: string) => r[by] === value || (by === "region" && placeName(r.region) === placeName(value));
 const at = (r: Row, year: string) => (typeof r.years[year] === "number" ? (r.years[year] as number) : undefined);
 export type Figure = { of: string; value: number; models: number };
 
@@ -37,24 +41,24 @@ const perHeadUnit = (unit: string): { factor: number; unit: string } | undefined
 export function perHead(rows: Row[], people: Row[], regions: string[], year: string): { figures: Figure[]; unit: string } | undefined {
   const unit = rows[0] && perHeadUnit(rows[0].unit);
   if (!unit) return undefined;
-  const figures = regions.flatMap((region) => {
-    const heads = people.filter((p) => p.region === region).flatMap((p) => { const n = at(p, year); return n ? [{ model: p.modelName, n: /billion/i.test(p.unit) ? n * 1000 : n }] : []; });
+  const figures = onePlace(regions).flatMap((region) => {
+    const heads = people.filter((p) => isOf(p, "region", region)).flatMap((p) => { const n = at(p, year); return n ? [{ model: p.modelName, n: /billion/i.test(p.unit) ? n * 1000 : n }] : []; });
     if (!heads.length) return [];
-    const values = rows.filter((r) => r.region === region).flatMap((r) => { const v = at(r, year); return v === undefined ? [] : [(v * unit.factor) / (heads.find((h) => h.model === r.modelName)?.n ?? middle(heads.map((h) => h.n)))]; });
+    const values = rows.filter((r) => isOf(r, "region", region)).flatMap((r) => { const v = at(r, year); return v === undefined ? [] : [(v * unit.factor) / (heads.find((h) => h.model === r.modelName)?.n ?? middle(heads.map((h) => h.n)))]; });
     return values.length ? [{ of: region, value: middle(values), models: values.length }] : [];
   });
   return figures.length ? { figures, unit: unit.unit } : undefined;
 }
 /** The change in percent between two years, by place or variable, the middle of the models. */
 export function changes(rows: Row[], by: "region" | "variable" | "modelName", from: string, to: string): Figure[] {
-  return [...new Set(rows.map((r) => r[by]))].flatMap((of) => {
-    const values = rows.filter((r) => r[by] === of).flatMap((r) => { const a = at(r, from), b = at(r, to); return a && a > 0 && b !== undefined ? [(b / a - 1) * 100] : []; });
+  return keysOf(rows, by).flatMap((of) => {
+    const values = rows.filter((r) => isOf(r, by, of)).flatMap((r) => { const a = at(r, from), b = at(r, to); return a && a > 0 && b !== undefined ? [(b / a - 1) * 100] : []; });
     return values.length ? [{ of, value: middle(values), models: values.length }] : [];
   });
 }
 export function levels(rows: Row[], by: "region" | "variable", year: string): Figure[] {
-  return [...new Set(rows.map((r) => r[by]))].flatMap((of) => {
-    const values = rows.filter((r) => r[by] === of).flatMap((r) => at(r, year) ?? []);
+  return keysOf(rows, by).flatMap((of) => {
+    const values = rows.filter((r) => isOf(r, by, of)).flatMap((r) => at(r, year) ?? []);
     return values.length ? [{ of, value: middle(values), models: values.length }] : [];
   });
 }

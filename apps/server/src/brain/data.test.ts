@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Dimension, Plan, ResultRow } from "../shared/types.ts";
 import { buildPlan } from "../turn/analysis.ts";
+import { levels, perHead } from "./again.ts";
 import { tidy, topPlaces } from "./data.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import type { Request } from "./understand.ts";
@@ -112,5 +113,14 @@ describe("candidatePaths", () => {
   it("does not read the gas in F-gas as a fuel", () => {
     expect(candidatePaths("F-gas emissions")).toContain("Emissions|F-Gases");
     expect(candidatePaths("natural gas emissions")[0]).toContain("Electricity");
+  });
+});
+
+describe("sums after an answer", () => {
+  it("counts a place with two codes once, with the models of both", () => {
+    const rows = [row("gcam", { 2050: 4000 }, { region: "CHN", unit: "Mt CO2/yr" }), row("muse", { 2050: 6000 }, { region: "China", unit: "Mt CO2/yr" })];
+    const people = [row("gcam", { 2050: 1000 }, { region: "CHN", variable: "Population", unit: "million" })];
+    expect(perHead(rows, people, ["CHN", "China"], "2050")?.figures).toEqual([{ of: "CHN", value: 5, models: 2 }]);
+    expect(levels(rows, "region", "2050")).toEqual([{ of: "CHN", value: 5000, models: 2 }]);
   });
 });
