@@ -70,3 +70,17 @@ The checks read words, not meaning. A pass means nothing required is missing and
 answer is well written. `mentions` can fail a good answer that uses other words: read the failures, and if a sensible person would
 accept the reply, fix the check, not the assistant. Answers in other languages are checked for the right data, not for the language.
 The numeric check trusts the study and scenario the reply says it used; `filters` catches the wrong region or variable.
+
+## Baseline: the old assistant, 25 December 2026
+
+| | dev | heldout |
+| --- | --- | --- |
+| Turns that do what was asked | 90/401 (22%) | 26/183 (14%) |
+| ... and keep every rule | 57/401 (14%) | 20/183 (11%) |
+| Conversations right in every turn | 1/40 | 0/20 |
+| Follow-ups clicked that led to a real answer | 14/26 | 1/9 |
+| Time per turn, median | 1.4 s | 1.4 s |
+
+Times were measured while other programs used the same GPU, so they are only a rough guide.
+Replies: `results/baseline-dev.*` and `results/baseline-heldout.*`. The checks were adjusted after reading replies of the old
+assistant (both sets) and of the first v2 run (dev only), then both baselines were scored again with the final checks.

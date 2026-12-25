@@ -10,7 +10,7 @@ Set `dev` against http://127.0.0.1:8796/api, 2026-12-25 01:56 UTC. 300 cases, 40
 | Time per turn | median 1430 ms, 90% within 2833 ms |
 | Follow-ups clicked that led to a real answer | 14/26 (54%) |
 
-Not what was asked (turns): mentions 176, act 175, asks-back 124, numeric 83, generic 69, filter-variable 60, filter-region 29, years 15, path-missing 14, chart 6, filter-modelName 2, filter-scenario 2
+Not what was asked (turns): mentions 178, act 176, asks-back 124, numeric 83, generic 69, filter-variable 60, filter-region 29, years 15, path-missing 14, chart 6, filter-scenario 3, filter-modelName 2
 Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-twice 26
 
 ## By goal
@@ -168,6 +168,18 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **numeric** direction: 8 of 33 lines fall, 20 rise; the answer does not say so
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
+### dev-compare-scenarios-03: What changes for the EU if it goes for net zero instead of current policies?
+
+- Wanted: Net zero against current policies for the EU
+- Got (1442 ms): Which variable do you mean? These are the closest matches; search for others.
+- **act** not data
+- **asks-back** Which variable do you mean? These are the closest matches; search for others.
+- **filter-variable** got nothing; wanted Emissions|CO2 or Emissions|Kyoto Gases or Emissions|CO2|Energy and Industrial Processes or Emissions|CO2|Energy
+- **filter-scenario** got PR_WWH_CP; wanted /nze|net.?zero|ltt|lts/
+- **mentions** net zero / net-zero
+- **mentions** current polic / where we are / where is the world
+- **bare-menu** Which variable do you mean? These are the closest matches; search for others.
+
 ### dev-compare-regions-02: compare germany france and italy emissions
 
 - Wanted: Three countries in one answer
@@ -190,6 +202,18 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **mentions** eu
 - **mentions** world / global
 - **numeric** no stated number lies in 2256 to 3033 Mt CO2/yr
+- **bare-menu** Which variable do you mean? These are the closest matches; search for others.
+
+### dev-why-differ-02: Why does GCAM show so little reduction in transport compared to PROMETHEUS?
+
+- Wanted: From the NDC impacts study: GCAM is conservative on transport and puts effort in energy supply
+- Got (2483 ms): Which variable do you mean? These are the closest matches; search for others.
+- **act** not study or trust or model
+- **asks-back** Which variable do you mean? These are the closest matches; search for others.
+- **mentions** gcam
+- **mentions** prometheus
+- **mentions** transport
+- **mentions** conservative / supply / efficien / structure / electri
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
 ### dev-chat-correction turn 3/4: compare both
@@ -255,7 +279,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (694 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not data
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **filter-variable** got nothing; wanted Primary Energy|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
+- **filter-variable** got nothing; wanted Primary Energy|Coal or Capacity|Electricity|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
 - **years** 2050 not covered
 - **numeric** direction: 16 of 17 lines fall, 1 rise; the answer does not say so
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
@@ -266,7 +290,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (620 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not data
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **filter-variable** got nothing; wanted Primary Energy|Gas or Secondary Energy|Electricity|Gas or Final Energy|Gases
+- **filter-variable** got nothing; wanted Primary Energy|Gas or Capacity|Electricity|Gas or Secondary Energy|Electricity|Gas or Final Energy|Gases
 - **years** 2050 not covered
 - **numeric** direction: 12 of 19 lines fall, 6 rise; the answer does not say so
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
@@ -354,7 +378,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (1490 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not data
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **filter-variable** got nothing; wanted Primary Energy|Gas or Secondary Energy|Electricity|Gas or Final Energy|Gases
+- **filter-variable** got nothing; wanted Primary Energy|Gas or Capacity|Electricity|Gas or Secondary Energy|Electricity|Gas or Final Energy|Gases
 - **years** 2050 not covered
 - **numeric** direction: 12 of 19 lines fall, 6 rise; the answer does not say so
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
@@ -366,7 +390,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **act** not data
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
 - **chart** no chart
-- **filter-variable** got nothing; wanted Primary Energy|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
+- **filter-variable** got nothing; wanted Primary Energy|Coal or Capacity|Electricity|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
 - **filter-region** got nothing; wanted Poland or POL or PL
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
@@ -410,6 +434,17 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **filter-region** got nothing; wanted Greece or GRC or GR or GREECE
 - **years** 2030 not covered
 
+### dev-compare-regions-03: Where will solar grow faster, India or China?
+
+- Wanted: Compares the growth in both
+- Got (chart, 1629 ms): Capacity Additions|Electricity|Solar in IND, 2005–2100: 2 series from gcam and Current policies (PR_CurPol_CP), NDC pledges (PR_NDC_CP). Not named, so assumed: the “Where is the world headed?” study, the study's main scenarios. Type a change, such as a model, scenario or “2030 to 2050”.
+- **filter-variable** got Capacity Additions|Electricity|Solar; wanted Secondary Energy|Electricity|Solar or Capacity|Electricity|Solar or Secondary Energy|Electricity|Solar|PV or Capacity|Electricity|Solar|PV
+- **mentions** india
+- **mentions** china
+- **mentions** /grow|fold|rise|increas|times/
+- **raw-code** Capacity Additions|Electricity
+- **type-a-change** 
+
 ### dev-chat-net-zero-europe turn 2/3: what does it take in the power sector
 
 - Wanted: Decarbonised power sector
@@ -427,7 +462,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (1285 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not data
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **filter-variable** got nothing; wanted Primary Energy|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
+- **filter-variable** got nothing; wanted Primary Energy|Coal or Capacity|Electricity|Coal or Secondary Energy|Electricity|Coal or Final Energy|Solids|Coal
 - **numeric** no stated number lies in 0.0610 to 45.7 EJ/yr
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
@@ -541,16 +576,6 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **mentions** tiam
 - **bare-menu** Which page are you looking for?
 
-### dev-compare-scenarios-03: What changes for the EU if it goes for net zero instead of current policies?
-
-- Wanted: Net zero against current policies for the EU
-- Got (1442 ms): Which variable do you mean? These are the closest matches; search for others.
-- **act** not data or study
-- **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **mentions** net zero / net-zero
-- **mentions** current polic / where we are
-- **bare-menu** Which variable do you mean? These are the closest matches; search for others.
-
 ### dev-compare-scenarios-06: greece power mix: centralised or decentralised?
 
 - Wanted: The ENCLUDE Greek study compares both
@@ -559,16 +584,6 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
 - **mentions** decentrali
 - **mentions** people-centered / greece / greek
-- **bare-menu** Which variable do you mean? These are the closest matches; search for others.
-
-### dev-why-differ-02: Why does GCAM show so little reduction in transport compared to PROMETHEUS?
-
-- Wanted: From the NDC impacts study: GCAM is conservative on transport and puts effort in energy supply
-- Got (2483 ms): Which variable do you mean? These are the closest matches; search for others.
-- **act** not study or trust or model
-- **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **mentions** gcam
-- **mentions** prometheus
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
 ### dev-study-finding-07: what happens to polish cement if the CO2 pipelines are late
@@ -707,7 +722,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (2567 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not howto
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **mentions** range
+- **mentions** range / band
 - **mentions** median
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
@@ -1001,16 +1016,6 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - **filter-variable** got nothing; wanted Emissions|CO2 or Emissions|CO2|Energy and Industrial Processes or Emissions|CO2|Energy
 - **filter-region** got nothing; wanted World or WORLD
 
-### dev-compare-regions-03: Where will solar grow faster, India or China?
-
-- Wanted: Compares the growth in both
-- Got (chart, 1629 ms): Capacity Additions|Electricity|Solar in IND, 2005–2100: 2 series from gcam and Current policies (PR_CurPol_CP), NDC pledges (PR_NDC_CP). Not named, so assumed: the “Where is the world headed?” study, the study's main scenarios. Type a change, such as a model, scenario or “2030 to 2050”.
-- **filter-variable** got Capacity Additions|Electricity|Solar; wanted Secondary Energy|Electricity|Solar or Capacity|Electricity|Solar or Secondary Energy|Electricity|Solar|PV or Capacity|Electricity|Solar|PV
-- **mentions** india
-- **mentions** china
-- **raw-code** Capacity Additions|Electricity
-- **type-a-change** 
-
 ### dev-target-07: is fit for 55 achieved in the scenarios
 
 - Wanted: Whether the EU reaches 55% below 1990 by 2030, or which studies look at it
@@ -1053,7 +1058,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (2537 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not trust
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **mentions** assum / structure / input / represent / paradigm / method
+- **mentions** assum / structure / input / represent / paradigm / method / describe / simulate
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
 ### dev-why-differ-03: the numbers from these models are all over the place, which one is right?
@@ -1071,7 +1076,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 - Got (2512 ms): Which variable do you mean? These are the closest matches; search for others.
 - **act** not trust
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
-- **mentions** model / assum
+- **mentions** assum / differ / structure / represent / own way
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.
 
 ### dev-study-finding-02: main findings of 'EU path to net zero'
@@ -1096,7 +1101,7 @@ Rules broken (turns): bare-menu 127, type-a-change 105, raw-code 90, same-reply-
 
 - Wanted: NDC explorer tools or Climate Watch
 - Got (2746 ms): Which variable do you mean? These are the closest matches; search for others.
-- **act** not tools or studies
+- **act** not tools
 - **asks-back** Which variable do you mean? These are the closest matches; search for others.
 - **mentions** ndc / climate watch / climate action tracker / pledge
 - **bare-menu** Which variable do you mean? These are the closest matches; search for others.

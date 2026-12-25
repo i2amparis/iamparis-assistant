@@ -63,9 +63,17 @@ async function rows(query) {
       });
       if (!response.ok) throw new Error(`results API: HTTP ${response.status}`);
       const data = (await response.json()).data ?? [];
-      const small = data.map(({ workspace_code, variable, region, modelName, scenario, unit, years }) => ({
-        workspace_code, variable, region, modelName, scenario, unit, years,
-      }));
+      const small = data.map(
+        ({ workspace_code, variable, region, modelName, scenario, unit, years }) => ({
+          workspace_code,
+          variable,
+          region,
+          modelName,
+          scenario,
+          unit,
+          years,
+        }),
+      );
       writeFileSync(cache, JSON.stringify(small));
       return small;
     });
@@ -106,23 +114,48 @@ async function truth(spec, reply) {
   if (over !== "scenario") narrow("scenario", spec.scenario ?? used.scenario);
   if (over !== "variable") narrow("variable", used.variable);
   if (over !== "region") narrow("region", used.region);
-  if (over !== "modelName" || spec.op !== "rank") narrow("modelName", spec.modelName ?? used.modelName);
+  if (over !== "modelName" || spec.op !== "rank")
+    narrow("modelName", spec.modelName ?? used.modelName);
   const at = (r, year) => (typeof r.years?.[year] === "number" ? r.years[year] : undefined);
   found = found.filter((r) => at(r, spec.year) !== undefined && (!spec.from || at(r, spec.from)));
-  const units = Object.entries(Object.groupBy(found, (r) => r.unit)).sort((a, b) => b[1].length - a[1].length);
+  const units = Object.entries(Object.groupBy(found, (r) => r.unit)).sort(
+    (a, b) => b[1].length - a[1].length,
+  );
   if (!units.length) return { values: [] };
   const [unit, kept] = units[0];
   if (spec.op === "rank") {
     const groups = spec.items
-      ? Object.entries(spec.items).map(([label, exact]) => [label, [label, ...(spec.aliases?.[label] ?? [])], kept.filter((r) => exact.includes(r[over]))])
-      : Object.entries(Object.groupBy(kept, (r) => r[over])).map(([label, g]) => [label, over === "modelName" ? modelAliases(label) : [label], g]);
-    const ranked = groups.filter(([, , g]) => g.length).map(([label, aliases, g]) => ({
-      label, aliases, value: median(g.map((r) => (spec.from ? (at(r, spec.year) - at(r, spec.from)) / Math.abs(at(r, spec.from)) : at(r, spec.year)))),
-    }));
+      ? Object.entries(spec.items).map(([label, exact]) => [
+          label,
+          [label, ...(spec.aliases?.[label] ?? [])],
+          kept.filter((r) => exact.includes(r[over])),
+        ])
+      : Object.entries(Object.groupBy(kept, (r) => r[over])).map(([label, g]) => [
+          label,
+          over === "modelName" ? modelAliases(label) : [label],
+          g,
+        ]);
+    const ranked = groups
+      .filter(([, , g]) => g.length)
+      .map(([label, aliases, g]) => ({
+        label,
+        aliases,
+        value: median(
+          g.map((r) =>
+            spec.from
+              ? (at(r, spec.year) - at(r, spec.from)) / Math.abs(at(r, spec.from))
+              : at(r, spec.year),
+          ),
+        ),
+      }));
     ranked.sort((a, b) => (spec.dir === "min" ? a.value - b.value : b.value - a.value));
     return { ranked, unit };
   }
-  return { unit, values: kept.map((r) => at(r, spec.year)), starts: spec.from ? kept.map((r) => at(r, spec.from)) : undefined };
+  return {
+    unit,
+    values: kept.map((r) => at(r, spec.year)),
+    starts: spec.from ? kept.map((r) => at(r, spec.from)) : undefined,
+  };
 }
 const specsOf = (expect) => (expect?.numeric ? [expect.numeric].flat() : []);
 
@@ -140,7 +173,9 @@ if (args.verify) {
           ? found.ranked.map((x) => `${x.label} ${x.value.toPrecision(3)}`).join(", ")
           : `${found.values.length} lines, ${Math.min(...found.values).toPrecision(4)} to ${Math.max(...found.values).toPrecision(4)} ${found.unit ?? ""}`;
         if (!(found.ranked ?? found.values).length) bad++;
-        console.log(`${(found.ranked ?? found.values).length ? "ok " : "NONE"} ${c.id} ${t.text.slice(0, 60)} | ${spec.op ?? "value"} ${shown}`);
+        console.log(
+          `${(found.ranked ?? found.values).length ? "ok " : "NONE"} ${c.id} ${t.text.slice(0, 60)} | ${spec.op ?? "value"} ${shown}`,
+        );
       }
     }
   }
@@ -156,7 +191,11 @@ async function call(session, path, body) {
       headers: { "Content-Type": "application/json", "X-IAMPARIS-Session": session },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(180_000),
-    }).catch((error) => ({ ok: false, status: 0, json: async () => ({ error: String(error.cause?.code ?? error) }) }));
+    }).catch((error) => ({
+      ok: false,
+      status: 0,
+      json: async () => ({ error: String(error.cause?.code ?? error) }),
+    }));
     if (response.status === 429 && attempt < 20) {
       await new Promise((done) => setTimeout(done, 500));
       continue;
@@ -174,12 +213,19 @@ const slim = ({ trace, state, options, plan, ...reply }) => ({
     plan: {
       filters: plan.filters,
       years: plan.years,
-      rows: plan.rows.map(({ modelName, scenario, region, unit, years }) => ({ modelName, scenario, region, unit, years })),
+      rows: plan.rows.map(({ modelName, scenario, region, unit, years }) => ({
+        modelName,
+        scenario,
+        region,
+        unit,
+        years,
+      })),
     },
   }),
 });
 const started = performance.now();
-const saved = args.rescore && JSON.parse(readFileSync(here(`./results/${args.rescore}.json`), "utf8"));
+const saved =
+  args.rescore && JSON.parse(readFileSync(here(`./results/${args.rescore}.json`), "utf8"));
 const runs = saved
   ? saved.cases.filter((c) => cases.some((x) => x.id === c.id))
   : cases.map((c) => ({ id: c.id, persona: c.persona, goal: c.goal, turns: [] }));
@@ -190,22 +236,47 @@ if (saved) {
   let done = 0;
   await pool(cases, Number(args.jobs), async (c, i) => {
     const run = runs[i];
-    run.session = crypto.randomUUID();
-    try {
-      run.conversation = (await call(run.session, "/conversations", {})).id;
-      for (const turn of c.turns) {
-        const from = performance.now();
-        const next = await call(run.session, `/conversations/${run.conversation}/turn`, {
-          text: turn.text,
-          context: turn.context ?? { path: "/" },
-        });
-        run.turns.push({ text: turn.text, ms: Math.round(performance.now() - from), reply: slim(next.messages.at(-1).reply) });
+    for (let attempt = 1; ; attempt++) {
+      await ask(c, run);
+      // The server restarted under us (it is being worked on): wait for it and ask this case again.
+      if (attempt > 3 || !run.turns.some((t) => /ECONN|socket/i.test(t.error ?? ""))) break;
+      for (let wait = 0; wait < 60; wait++) {
+        await new Promise((ready) => setTimeout(ready, 1000));
+        if (
+          await fetch(`${args.api}/status`).then(
+            (r) => r.ok,
+            () => false,
+          )
+        )
+          break;
       }
-    } catch (error) {
-      run.turns.push({ text: c.turns[run.turns.length]?.text, error: String(error.message ?? error) });
     }
     if (++done % 25 === 0) console.log(`${done}/${cases.length} asked`);
   });
+}
+async function ask(c, run) {
+  run.session = crypto.randomUUID();
+  run.turns = [];
+  try {
+    run.conversation = (await call(run.session, "/conversations", {})).id;
+    for (const turn of c.turns) {
+      const from = performance.now();
+      const next = await call(run.session, `/conversations/${run.conversation}/turn`, {
+        text: turn.text,
+        context: turn.context ?? { path: "/" },
+      });
+      run.turns.push({
+        text: turn.text,
+        ms: Math.round(performance.now() - from),
+        reply: slim(next.messages.at(-1).reply),
+      });
+    }
+  } catch (error) {
+    run.turns.push({
+      text: c.turns[run.turns.length]?.text,
+      error: String(error.message ?? error),
+    });
+  }
 }
 
 // ---- Scoring ----
@@ -222,7 +293,8 @@ for (const run of runs) {
       continue;
     }
     const truths = [];
-    for (const spec of specsOf(turn.expect)) truths.push(await truth(spec, got.reply).catch((e) => ({ error: String(e) })));
+    for (const spec of specsOf(turn.expect))
+      truths.push(await truth(spec, got.reply).catch((e) => ({ error: String(e) })));
     // `problems`: it did not do what was asked. `general`: it broke a rule every reply must keep.
     got.problems = specific(got.reply, turn.expect, truths);
     got.general = universal(got.reply, { question: turn.text, previous, v2 });
@@ -239,27 +311,45 @@ if (Number(args.followups) && !saved) {
     if (!last?.reply || last.problems.length) continue;
     const r = last.reply;
     for (const f of r.followups ?? []) offers.push({ run, label: f.label, body: { text: f.text } });
-    for (const s of r.scope ?? []) for (const f of s.choices ?? []) offers.push({ run, label: `${s.label}: ${f.label}`, body: { text: f.text } });
-    if (r.token) for (const o of (r.options ?? []).slice(0, r.featured ?? 6)) offers.push({ run, label: o.label, body: { token: r.token, option: o.id }, option: true });
+    for (const s of r.scope ?? [])
+      for (const f of s.choices ?? [])
+        offers.push({ run, label: `${s.label}: ${f.label}`, body: { text: f.text } });
+    if (r.token)
+      for (const o of (r.options ?? []).slice(0, r.featured ?? 6))
+        offers.push({ run, label: o.label, body: { token: r.token, option: o.id }, option: true });
   }
   let state = Number(args.seed);
-  const random = () => ((state = (state * 48271) % 2147483647) / 2147483647);
+  const random = () => (state = (state * 48271) % 2147483647) / 2147483647;
   // One click per conversation, so each is made in the state it was offered in.
   const used = new Set();
   for (let i = offers.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [offers[i], offers[j]] = [offers[j], offers[i]];
   }
-  const picked = offers.filter((o) => !used.has(o.run.id) && used.add(o.run.id)).slice(0, Number(args.followups));
+  const picked = offers
+    .filter((o) => !used.has(o.run.id) && used.add(o.run.id))
+    .slice(0, Number(args.followups));
   await pool(picked, Number(args.jobs), async ({ run, label, body, option }) => {
     const last = run.turns.at(-1);
     const click = { id: run.id, after: last.text, label, sent: body.text ?? label };
     try {
-      const next = await call(run.session, `/conversations/${run.conversation}/turn`, { ...body, context: { path: "/" } });
+      const next = await call(run.session, `/conversations/${run.conversation}/turn`, {
+        ...body,
+        context: { path: "/" },
+      });
       click.reply = slim(next.messages.at(-1).reply);
       const r = click.reply;
-      click.problems = universal(r, { question: click.sent, previous: { question: last.text, reply: last.reply }, v2 });
-      if (/\b(did not understand|didn[’']t understand|not sure what|rephrase|expired)\b/i.test(prose(r))) click.problems.push({ id: "dead-end", detail: prose(r).slice(0, 80) });
+      click.problems = universal(r, {
+        question: click.sent,
+        previous: { question: last.text, reply: last.reply },
+        v2,
+      });
+      if (
+        /\b(did not understand|didn[’']t understand|not sure what|rephrase|expired)\b/i.test(
+          prose(r),
+        )
+      )
+        click.problems.push({ id: "dead-end", detail: prose(r).slice(0, 80) });
       if (!option && isBareMenu(r)) click.problems.push({ id: "dead-end", detail: "a menu" });
     } catch (error) {
       click.problems = [{ id: "no-reply", detail: String(error.message ?? error) }];
@@ -269,32 +359,71 @@ if (Number(args.followups) && !saved) {
 }
 
 // ---- Report ----
-const turns = runs.flatMap((run) => run.turns.map((t, i) => ({ ...t, id: run.id, n: i + 1, of: run.turns.length, persona: run.persona, goal: byId.get(run.id).turns[i].goal ?? run.goal, want: byId.get(run.id).turns[i].want })));
+const turns = runs.flatMap((run) =>
+  run.turns.map((t, i) => ({
+    ...t,
+    id: run.id,
+    n: i + 1,
+    of: run.turns.length,
+    persona: run.persona,
+    goal: byId.get(run.id).turns[i].goal ?? run.goal,
+    want: byId.get(run.id).turns[i].want,
+  })),
+);
 const good = (t) => !t.problems.length;
 const clean = (t) => good(t) && !t.general.length;
-const share = (list, ok) => `${list.filter(ok).length}/${list.length} (${Math.round((100 * list.filter(ok).length) / (list.length || 1))}%)`;
-const times = turns.filter((t) => t.ms).map((t) => t.ms).sort((a, b) => a - b);
+const share = (list, ok) =>
+  `${list.filter(ok).length}/${list.length} (${Math.round((100 * list.filter(ok).length) / (list.length || 1))}%)`;
+const times = turns
+  .filter((t) => t.ms)
+  .map((t) => t.ms)
+  .sort((a, b) => a - b);
 const at = (q) => times[Math.min(times.length - 1, Math.floor(times.length * q))] ?? 0;
 const tableBy = (key) =>
-  [`| ${key} | does what was asked | and keeps every rule | median ms |`, "| --- | --- | --- | --- |",
-    ...Object.entries(Object.groupBy(turns, (t) => t[key])).sort((a, b) => a[1].filter(good).length / a[1].length - b[1].filter(good).length / b[1].length)
+  [
+    `| ${key} | does what was asked | and keeps every rule | median ms |`,
+    "| --- | --- | --- | --- |",
+    ...Object.entries(Object.groupBy(turns, (t) => t[key]))
+      .sort(
+        (a, b) => a[1].filter(good).length / a[1].length - b[1].filter(good).length / b[1].length,
+      )
       .map(([k, g]) => {
         const ms = g.map((t) => t.ms ?? 0).sort((a, b) => a - b);
         return `| ${k} | ${share(g, good)} | ${share(g, clean)} | ${ms[ms.length >> 1]} |`;
-      })].join("\n");
+      }),
+  ].join("\n");
 const count = (key) => {
   const n = {};
-  for (const t of turns) for (const id of new Set(t[key].map((p) => p.id))) n[id] = (n[id] ?? 0) + 1;
-  return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([id, k]) => `${id} ${k}`).join(", ") || "none";
+  for (const t of turns)
+    for (const id of new Set(t[key].map((p) => p.id))) n[id] = (n[id] ?? 0) + 1;
+  return (
+    Object.entries(n)
+      .sort((a, b) => b[1] - a[1])
+      .map(([id, k]) => `${id} ${k}`)
+      .join(", ") || "none"
+  );
 };
 const quote = (s, n = 420) => s.replace(/\s*\n\s*/g, " ⏎ ").slice(0, n);
 const chats = runs.filter((r) => r.turns.length > 1);
-const failed = turns.filter((t) => !clean(t)).sort((a, b) => b.problems.length * 3 + b.general.length - (a.problems.length * 3 + a.general.length));
+const unanswered = turns.filter((t) => t.error).length;
+const failed = turns
+  .filter((t) => !clean(t))
+  .sort(
+    (a, b) => b.problems.length * 3 + b.general.length - (a.problems.length * 3 + a.general.length),
+  );
 const summary = {
-  set: args.set, api: saved?.summary.api ?? args.api, at: saved?.summary.at ?? new Date().toISOString(),
-  turns: turns.length, asked: turns.filter(good).length, clean: turns.filter(clean).length,
-  conversations: chats.length, conversationsAsked: chats.filter((r) => r.turns.every(good)).length,
-  medianMs: at(0.5), p90Ms: at(0.9), clicks: clicks.length, clicksOk: clicks.filter((c) => !c.problems.length).length,
+  set: args.set,
+  api: saved?.summary.api ?? args.api,
+  at: saved?.summary.at ?? new Date().toISOString(),
+  turns: turns.length,
+  asked: turns.filter(good).length,
+  clean: turns.filter(clean).length,
+  conversations: chats.length,
+  conversationsAsked: chats.filter((r) => r.turns.every(good)).length,
+  medianMs: at(0.5),
+  p90Ms: at(0.9),
+  clicks: clicks.length,
+  clicksOk: clicks.filter((c) => !c.problems.length).length,
 };
 const report = `# ${name}
 ${args.set === "heldout" ? "\n**Held-out results. Whoever writes or tunes the assistant reads the totals the runner prints, not this file.**\n" : ""}
@@ -306,7 +435,7 @@ Set \`${args.set}\` against ${summary.api}, ${summary.at.slice(0, 16).replace("T
 | ... and keep every rule | ${share(turns, clean)} |
 | Conversations where every turn does what was asked | ${share(chats, (r) => r.turns.every(good))} |
 | Time per turn | median ${at(0.5)} ms, 90% within ${at(0.9)} ms |
-${clicks.length ? `| Follow-ups clicked that led to a real answer | ${share(clicks, (c) => !c.problems.length)} |\n` : ""}
+${clicks.length ? `| Follow-ups clicked that led to a real answer | ${share(clicks, (c) => !c.problems.length)} |\n` : ""}${unanswered ? `\n**${unanswered} turns got no reply** (server down or error); they count as failed.\n` : ""}
 Not what was asked (turns): ${count("problems")}
 Rules broken (turns): ${count("general")}
 
@@ -319,15 +448,35 @@ ${tableBy("goal")}
 ${tableBy("persona")}
 
 ## Failures, worst first
-${failed.slice(0, args.set === "heldout" ? 400 : 150).map((t) => `
+${failed
+  .slice(0, args.set === "heldout" ? 400 : 150)
+  .map(
+    (t) => `
 ### ${t.id}${t.of > 1 ? ` turn ${t.n}/${t.of}` : ""}: ${quote(t.text ?? "", 200)}
 
 - Wanted: ${t.want}
 - Got${t.reply ? ` (${hasChart(t.reply) ? "chart, " : ""}${t.ms} ms)` : ""}: ${t.reply ? quote(prose(t.reply)) : "nothing"}
-${[...t.problems, ...t.general].map((p) => `- **${p.id}** ${quote(String(p.detail), 200)}`).join("\n")}`).join("\n")}
-${clicks.length ? `\n## Clicked follow-ups that failed\n${clicks.filter((c) => c.problems.length).map((c) => `\n- ${c.id}: “${c.label}” after “${quote(c.after, 100)}”: ${c.problems.map((p) => `${p.id} ${p.detail}`).join("; ")}. Reply: ${quote(c.reply ? prose(c.reply) : "", 200)}`).join("")}\n` : ""}`;
-writeFileSync(here(`./results/${name}.json`), `{"summary":${JSON.stringify(summary)},\n"cases":[\n${runs.map((r) => JSON.stringify(r)).join(",\n")}\n],\n"clicks":[\n${clicks.map((c) => JSON.stringify(c)).join(",\n")}\n]}\n`);
+${[...t.problems, ...t.general].map((p) => `- **${p.id}** ${quote(String(p.detail), 200)}`).join("\n")}`,
+  )
+  .join("\n")}
+${
+  clicks.length
+    ? `\n## Clicked follow-ups that failed\n${clicks
+        .filter((c) => c.problems.length)
+        .map(
+          (c) =>
+            `\n- ${c.id}: “${c.label}” after “${quote(c.after, 100)}”: ${c.problems.map((p) => `${p.id} ${p.detail}`).join("; ")}. Reply: ${quote(c.reply ? prose(c.reply) : "", 200)}`,
+        )
+        .join("")}\n`
+    : ""
+}`;
+writeFileSync(
+  here(`./results/${name}.json`),
+  `{"summary":${JSON.stringify(summary)},\n"cases":[\n${runs.map((r) => JSON.stringify(r)).join(",\n")}\n],\n"clicks":[\n${clicks.map((c) => JSON.stringify(c)).join(",\n")}\n]}\n`,
+);
 writeFileSync(here(`./results/${name}.md`), report);
 console.log(report.split("## Failures")[0]);
-console.log(`${Math.round((performance.now() - started) / 1000)} s. Failures and replies: evals/results/${name}.md and .json`);
+console.log(
+  `${Math.round((performance.now() - started) / 1000)} s. Failures and replies: evals/results/${name}.md and .json`,
+);
 if (args.strict && (failed.length || clicks.some((c) => c.problems.length))) process.exit(1);

@@ -436,6 +436,7 @@
     "filters": {
      "variable": [
       "Primary Energy|Coal",
+      "Capacity|Electricity|Coal",
       "Secondary Energy|Electricity|Coal",
       "Final Energy|Solids|Coal"
      ],
@@ -451,6 +452,7 @@
      "op": "value",
      "variable": [
       "Primary Energy|Coal",
+      "Capacity|Electricity|Coal",
       "Secondary Energy|Electricity|Coal",
       "Final Energy|Solids|Coal"
      ],
@@ -1047,6 +1049,7 @@
     "filters": {
      "variable": [
       "Primary Energy|Coal",
+      "Capacity|Electricity|Coal",
       "Secondary Energy|Electricity|Coal",
       "Final Energy|Solids|Coal"
      ],
@@ -1068,6 +1071,7 @@
      "op": "direction",
      "variable": [
       "Primary Energy|Coal",
+      "Capacity|Electricity|Coal",
       "Secondary Energy|Electricity|Coal",
       "Final Energy|Solids|Coal"
      ],
@@ -1098,6 +1102,7 @@
     "filters": {
      "variable": [
       "Primary Energy|Gas",
+      "Capacity|Electricity|Gas",
       "Secondary Energy|Electricity|Gas",
       "Final Energy|Gases"
      ],
@@ -1119,6 +1124,7 @@
      "op": "direction",
      "variable": [
       "Primary Energy|Gas",
+      "Capacity|Electricity|Gas",
       "Secondary Energy|Electricity|Gas",
       "Final Energy|Gases"
      ],
@@ -1966,7 +1972,15 @@
      ],
      "year": "2050",
      "target": 5000
-    }
+    },
+    "mentions": [
+     [
+      "5 billion",
+      "5 gt",
+      "5,000",
+      "5000"
+     ]
+    ]
    }
   },
   {
@@ -2401,6 +2415,9 @@
      [
       "tiam"
      ]
+    ],
+    "notMentions": [
+     "no results for this"
     ]
    }
   },
@@ -2734,11 +2751,29 @@
    "text": "What changes for the EU if it goes for net zero instead of current policies?",
    "want": "Net zero against current policies for the EU",
    "expect": {
-    "act": [
-     "data",
-     "study"
-    ],
+    "act": "data",
     "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2",
+      "Emissions|Kyoto Gases",
+      "Emissions|CO2|Energy and Industrial Processes",
+      "Emissions|CO2|Energy"
+     ],
+     "region": [
+      "EU",
+      "EU27",
+      "EU28",
+      "EU-27",
+      "EU27+UK",
+      "EU_27",
+      "EU_UK",
+      "EU27noUK"
+     ],
+     "scenario": [
+      "/nze|net.?zero|ltt|lts/"
+     ]
+    },
     "mentions": [
      [
       "net zero",
@@ -2746,7 +2781,8 @@
      ],
      [
       "current polic",
-      "where we are"
+      "where we are",
+      "where is the world"
      ]
     ]
    }
@@ -2979,6 +3015,9 @@
      ],
      [
       "china"
+     ],
+     [
+      "/grow|fold|rise|increas|times/"
      ]
     ]
    }
@@ -3244,7 +3283,9 @@
       "input",
       "represent",
       "paradigm",
-      "method"
+      "method",
+      "describe",
+      "simulate"
      ]
     ]
    }
@@ -3268,6 +3309,16 @@
      ],
      [
       "prometheus"
+     ],
+     [
+      "transport"
+     ],
+     [
+      "conservative",
+      "supply",
+      "efficien",
+      "structure",
+      "electri"
      ]
     ]
    }
@@ -3303,8 +3354,11 @@
     "asksBack": false,
     "mentions": [
      [
-      "model",
-      "assum"
+      "assum",
+      "differ",
+      "structure",
+      "represent",
+      "own way"
      ]
     ]
    }
@@ -3928,10 +3982,7 @@
    "text": "where can i compare countries' climate pledges",
    "want": "NDC explorer tools or Climate Watch",
    "expect": {
-    "act": [
-     "tools",
-     "studies"
-    ],
+    "act": "tools",
     "asksBack": false,
     "mentions": [
      [
@@ -4212,7 +4263,8 @@
      [
       "land",
       "water",
-      "agricult"
+      "agricult",
+      "industry"
      ]
     ],
     "path": "/models/"
@@ -4533,7 +4585,9 @@
     "mentions": [
      [
       "socioeconomic",
-      "socio-economic"
+      "socio-economic",
+      "middle of the road",
+      "narrative"
      ]
     ]
    }
@@ -5102,7 +5156,8 @@
     "asksBack": false,
     "mentions": [
      [
-      "range"
+      "range",
+      "band"
      ],
      [
       "median"
@@ -6831,8 +6886,8 @@
     "asksBack": false,
     "filters": {
      "variable": [
-      "Emissions|CO2|Energy|Demand|Transportation",
-      "/transport/"
+      "/transport/",
+      "/sulfur|nox|emissions/"
      ],
      "region": [
       "EU",
@@ -6844,7 +6899,15 @@
       "EU_UK",
       "EU27noUK"
      ]
-    }
+    },
+    "mentions": [
+     [
+      "transport",
+      "car",
+      "sulphur",
+      "sulfur"
+     ]
+    ]
    }
   },
   {
@@ -10013,6 +10076,7 @@
       "filters": {
        "variable": [
         "Primary Energy|Gas",
+        "Capacity|Electricity|Gas",
         "Secondary Energy|Electricity|Gas",
         "Final Energy|Gases"
        ],
@@ -10034,6 +10098,7 @@
        "op": "change",
        "variable": [
         "Primary Energy|Gas",
+        "Capacity|Electricity|Gas",
         "Secondary Energy|Electricity|Gas",
         "Final Energy|Gases"
        ],
@@ -10192,6 +10257,7 @@
       "filters": {
        "variable": [
         "Primary Energy|Coal",
+        "Capacity|Electricity|Coal",
         "Secondary Energy|Electricity|Coal",
         "Final Energy|Solids|Coal"
        ],
@@ -10216,6 +10282,7 @@
       "filters": {
        "variable": [
         "Primary Energy|Coal",
+        "Capacity|Electricity|Coal",
         "Secondary Energy|Electricity|Coal",
         "Final Energy|Solids|Coal"
        ],
@@ -10232,6 +10299,7 @@
        "op": "change",
        "variable": [
         "Primary Energy|Coal",
+        "Capacity|Electricity|Coal",
         "Secondary Energy|Electricity|Coal",
         "Final Energy|Solids|Coal"
        ],
@@ -10255,6 +10323,7 @@
       "filters": {
        "variable": [
         "Primary Energy|Coal",
+        "Capacity|Electricity|Coal",
         "Secondary Energy|Electricity|Coal",
         "Final Energy|Solids|Coal"
        ],
