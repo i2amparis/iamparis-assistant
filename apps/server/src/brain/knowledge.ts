@@ -56,6 +56,8 @@ export type StudyBrief = {
   /** Absent when the site states none. */
   licence?: string;
   citation?: string;
+  /** When its page last changed. */
+  updated?: string;
 };
 export type ModelSheet = {
   name: string;
@@ -95,7 +97,42 @@ type Knowledge = {
 const read = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../../data/${name}.json`, import.meta.url), "utf8"));
 const knowledge = read("knowledge") as Knowledge;
-const passages = knowledge.passages;
+const curated = read("faq") as {
+  faqs: FaqRecord[];
+  /** Main findings of some studies in sentences that stand alone, in place of the page's own. */
+  findings: Record<string, { text: string }[]>;
+  /** Further facts of a study in plain sentences, for the search only. */
+  notes: { study: string; id: string; heading?: string; text: string }[];
+};
+const CHECKED = "Main findings";
+/** What the site says, and with it the findings we put in plain sentences, each checked against its study's page. */
+const passages: Passage[] = [
+  ...knowledge.passages,
+  ...[
+    ...Object.entries(curated.findings).map(([study, list]) => ({
+      study,
+      id: "findings",
+      heading: undefined,
+      text: list.map((finding) => finding.text).join(" "),
+    })),
+    ...curated.faqs.flatMap(({ study, id, headline, text }) =>
+      study ? [{ study, id, heading: undefined, text: `${headline} ${text}` }] : [],
+    ),
+    ...curated.notes,
+  ].map(({ study, id, heading, text }): Passage => {
+    const { title, path, projects } = knowledge.studies[study];
+    return {
+      id: `study:${study}:checked-${id}`,
+      kind: "study",
+      title,
+      heading: heading ?? CHECKED,
+      text,
+      path,
+      study,
+      project: projects[0],
+    };
+  }),
+];
 /** When the knowledge was last read from the site, and how much there is of each thing. */
 export const knowledgeBuiltAt = knowledge.builtAt;
 export const knowledgeTotals = knowledge.totals;
@@ -138,6 +175,7 @@ function clean(text: string) {
 const SUFFIXES: [RegExp, string][] = [
   [/isation(s)?$|ization(s)?$/, "iz"],
   [/ising$|izing$|ised$|ized$|ise$|ize$|ises$|izes$/, "iz"],
+  [/([bdgmnprt])\1(ing|ed)$/, "$1"],
   [/(ement|ment|ness|ation|ition)s?$/, ""],
   [/(at|it)(ed|ing|ive|es|e)$/, ""],
   [/ically$|ical$|ics$|ic$/, "ic"],
@@ -154,7 +192,7 @@ function stem(word: string): string {
   let out = word.endsWith("s") && !/(ss|us|is)$/.test(word) ? word.slice(0, -1) : word;
   for (const [suffix, by] of SUFFIXES) {
     const cut = out.replace(suffix, by);
-    if (cut !== out && cut.length >= 4) {
+    if (cut !== out && cut.length >= (/(.)\1(ing|ed)$/.test(out) ? 3 : 4)) {
       out = cut;
       break;
     }
@@ -402,14 +440,15 @@ const HOWTO =
   /\b(upload\w*|dashboard|folders?|boards?|batch\w*|drafts?|publish\w*|roles?|editors?|admin\w*|tutorial|docs|documentation|chart\w*|insight pages?|columns?|file|delete|how (do|can|to))\b/i;
 /** How a study was done, and the headings that say it. */
 const METHOD =
-  /\b(how (was|were|is|did|do|does)\b.*\b(done|made|model\w*|stud(y|ied)|carried|produced|calculated|work\w*)|method\w*|approach|assum\w+)\b/i;
+  /\b(how (was|were|is|did|do|does)\b.*\b(done|made|model\w*|stud(y|ied)|carried|produced|calculated|group\w*|work\w*)|method\w*|approach|assum\w+)\b/i;
 const METHODS =
-  /method|model+ed|modelling|scenario|approach|framework|introduction|harmoni|how this|co-?creation/i;
+  /method|it was done|model+ed|modelling|scenario|approach|framework|introduction|harmoni|how this|co-?creation/i;
 const HEADLINE =
   /\b(main|key|headline|biggest|most important|central)\b.*\b(numbers?|figures?|results?|findings?|messages?|takeaways?|points?|conclusions?)\b/i;
 /** Passages that hold a study's main findings. */
 const main = new Set(
   passages.flatMap((passage, at) => {
+    if (passage.heading === CHECKED) return [at];
     const found = passage.study ? knowledge.studies[passage.study]?.findings : undefined;
     return found?.some(({ text }) => passage.text.includes(text.slice(12))) ? [at] : [];
   }),
@@ -478,7 +517,11 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
       if (passage.study !== options.study) return;
       const wanted = method ? METHODS.test(passage.heading ?? "") : main.has(at);
       if (!wanted || passage.path?.endsWith("/library")) return;
-      scores.set(at, (scores.get(at) ?? 0) + (passage.heading === "Introduction" ? 2.5 : 4));
+      scores.set(
+        at,
+        (scores.get(at) ?? 0) +
+          (passage.heading === "Introduction" ? 2.5 : /was done/.test(passage.heading!) ? 6 : 4),
+      );
       matched.set(at, Math.max(matched.get(at) ?? 0, total));
     });
   const hits: Hit[] = [];
@@ -501,6 +544,8 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
       if (projects.has(passage.project!)) score *= 1.15;
       if (!reference && passage.path?.endsWith("/library")) score *= 0.6;
       if (main.has(at)) score *= findings ? 1.5 : 1.15;
+      // Said in plain words and to the point, unlike most of the pages.
+      if (options.study && passage.heading === CHECKED && !method) score *= 1.4;
       score *= 1.15;
       if (method && passage.heading && METHODS.test(passage.heading)) score *= 2.2;
       // Papers and data lists support an answer; the study's own words are the answer.
@@ -625,11 +670,6 @@ const fill = (text: string) =>
         })
       : String(knowledge.totals[key] ?? ""),
   );
-const curated = read("faq") as {
-  faqs: FaqRecord[];
-  /** Main findings of some studies in sentences that stand alone, in place of the page's own. */
-  findings: Record<string, { text: string }[]>;
-};
 const checked = curated.faqs.map((faq) => ({
   study: faq.study,
   asks: faq.ask.map(faq.study ? subjectTokens : faqTokens),
@@ -780,7 +820,7 @@ export function studyBrief(code: string): StudyBrief | undefined {
   const page = study.findings[0]?.path ?? path;
   const findings =
     curated.findings[code]?.map(({ text }) => ({ text, path: page })) ?? study.findings;
-  const { models, years, status, licence, citation } = study;
+  const { models, years, status, licence, citation, updated } = study;
   return {
     title,
     path,
@@ -792,6 +832,7 @@ export function studyBrief(code: string): StudyBrief | undefined {
     years,
     status,
     licence,
+    updated,
     citation,
   };
 }

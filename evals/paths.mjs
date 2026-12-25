@@ -108,8 +108,7 @@ if (args.map) {
 let random = Number(args.seed);
 const roll = () => ((random = (random * 16807) % 2147483647) / 2147483647);
 const chosen = starts.filter((s) => (!args.only || args.only.split(",").includes(s.area)) && (Number(args.sample) >= 1 || roll() < Number(args.sample)));
-const session = crypto.randomUUID();
-const post = async (path, body) => {
+const post = async (session, path, body) => {
   for (let tries = 0; ; tries++) {
     const r = await fetch(args.api + path, { method: "POST", headers: { "Content-Type": "application/json", "X-IAMPARIS-Session": session }, body: JSON.stringify(body) });
     if (r.status === 429 && tries < 60) await new Promise((f) => setTimeout(f, 300));
@@ -120,12 +119,13 @@ const seen = new Set();
 const log = [];
 const queue = chosen.map((s) => ({ ...s, depth: 0, trail: [] }));
 async function walk(step) {
-  let conversation = await post("/conversations", {});
+  const me = crypto.randomUUID(); // each walk is its own visitor
+  let conversation = await post(me, "/conversations", {});
   let previous;
   // A follow-up is clicked in the conversation that offered it, so its history is replayed.
   for (const said of [...step.trail, step.text]) {
     previous = conversation.messages?.at(-1)?.reply;
-    conversation = await post(`/conversations/${conversation.id}/turn`, { text: said, context: step.context });
+    conversation = await post(me, `/conversations/${conversation.id}/turn`, { text: said, context: step.context });
     if (conversation.error) return void log.push({ area: step.area, trail: step.trail, text: step.text, depth: step.depth, problems: [`HTTP: ${conversation.error}`] });
   }
   const r = conversation.messages.at(-1).reply;
