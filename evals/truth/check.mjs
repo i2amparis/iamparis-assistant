@@ -1,0 +1,426 @@
+// Recompute what the assistant said from the published rows, with its own code: nothing is imported from apps/.
+//   node evals/truth/check.mjs [run name] [--all]      reads results/<name>.json, writes results/<name>.check.json and .md
+// Every sentence is matched against the claim it makes (CLAIMS); a sentence nobody can check is listed as "unread", never as right.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const name = process.argv[2] ?? "run1";
+const here = new URL("./results/", import.meta.url);
+const cacheDir = new URL("../.cache/truth/", import.meta.url);
+mkdirSync(cacheDir, { recursive: true });
+const results = process.env.IAM_RESULTS_URL || "https://api.iamparis.eu";
+
+// ---------- the published rows
+async function post(path, body) {
+  const file = new URL(`${createHash("sha1").update(path + JSON.stringify(body)).digest("hex")}.json`, cacheDir);
+  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
+  const response = await fetch(results + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!response.ok) throw new Error(`${path} ${response.status}`);
+  const { data } = await response.json();
+  writeFileSync(file, JSON.stringify(data));
+  return data;
+}
+const number = (v) => (v === null || v === undefined || String(v).trim() === "" || !Number.isFinite(Number(v)) ? undefined : Number(v));
+
+// ---------- units: what is measured, and how many of the plainest unit one is
+const MAG = { thousand: 1e3, million: 1e6, billion: 1e9, trillion: 1e12, quadrillion: 1e15 };
+const GAS = [["CO2e", /^CO2-?(eq|ed)/i], ["CO2", /^CO2/i], ["CH4", /^CH4/], ["N2O", /^N2O/], ["SO2", /^SO2/], ["NOx", /^NO2/]];
+function published(unit) {
+  const u = unit.replace(/["Â]/g, "").replace(/\s+/g, " ").trim().replace(/\/(y|Yr|year)$/, "/yr");
+  const mass = /^(Gt|Mt|kt|million t)(?: ?(.*?))?(\/yr)?$/i.exec(u);
+  if (mass && !/^GTKM/i.test(u) && !/\//.test(mass[2] ?? "")) return { dim: "t", gas: GAS.find(([, p]) => p.test(mass[2] ?? ""))?.[0] ?? mass[2], size: { gt: 1e9, mt: 1e6, "million t": 1e6, kt: 1e3 }[mass[1].toLowerCase()] };
+  if (/^EJ(\/yr)?$/.test(u)) return { dim: "EJ", size: 1 };
+  if (/^GW(\/yr)?$/.test(u)) return { dim: "GW", size: 1 };
+  if (/^(°C|ºC)$/.test(u)) return { dim: "°C", size: 1 };
+  if (u === "%") return { dim: "%", size: 1 };
+  if (/^Index/.test(u)) return { dim: "index", size: 1 };
+  if (u === "ppm") return { dim: "ppm", size: 1 };
+  if (/^W\/m2$/.test(u)) return { dim: "W/m²", size: 1 };
+  const money = /^(billion |Billion |million |M|k )?(US\$|USD_?|US|\$)(\d{4})?(?: or local currency)?(?: ?\/ ?(.*))?$/i.exec(u.replace(/ or local currency.*$/i, "").replace(/US\$ /, "US$"));
+  if (money) {
+    const per = (money[4] ?? "").trim();
+    const size = { b: 1e9, m: 1e6, k: 1e3 }[(money[1] ?? "").trim()[0]?.toLowerCase()] ?? 1;
+    return { dim: per === "yr" || !per ? "$" : /^t ?CO2/i.test(per) ? "$/t" : /^GJ/.test(per) ? "$/GJ" : `$/${per}`, size };
+  }
+  const count = /^(1000|millions?|billion|bn) ?(.*?)(\/yr)?$/i.exec(u);
+  if (count) return { dim: { "": "n", pkm: "pkm", tkm: "tkm", vkm: "vkm", ha: "ha" }[count[2]] ?? count[2], size: /^1000/.test(count[1]) ? 1e3 : /^m/i.test(count[1]) ? 1e6 : 1e9 };
+  return { dim: u, size: 1 };
+}
+/** What follows a number in a sentence: " billion tonnes of CO2", " EJ", " per tonne of CO2". */
+function said(before, after) {
+  const m = /^ ?(thousand|million|billion|trillion|quadrillion)?\b ?(.*)$/.exec(after) ?? [];
+  const mult = MAG[m[1]] ?? 1;
+  const rest = m[2] ?? "";
+  if (before === "$" || before === "€") return { mult, dim: /^per tonne of CO2/.test(rest) ? "$/t" : /^per GJ/.test(rest) ? "$/GJ" : /^per (\S+)/.test(rest) ? `$/${/^per (\S+)/.exec(rest)[1]}` : m[1] || !rest ? "$" : undefined };
+  if (/^tonne-kilometres/.test(rest)) return { mult, dim: "tkm" };
+  const mass = /^tonnes(?: of (CO2 equivalent|CO2|methane|nitrous oxide|sulphur dioxide|nitrogen oxides|\w+))?/.exec(rest);
+  if (mass) return { mult, dim: "t", gas: { "CO2 equivalent": "CO2e", CO2: "CO2", methane: "CH4", "nitrous oxide": "N2O", "sulphur dioxide": "SO2", "nitrogen oxides": "NOx" }[mass[1]] };
+  if (/^EJ/.test(rest)) return { mult, dim: "EJ" };
+  if (/^TWh/.test(rest)) return { mult: mult / 277.778, dim: "EJ" };
+  if (/^GW/.test(rest)) return { mult, dim: "GW" };
+  if (/^°C/.test(rest)) return { mult, dim: "°C" };
+  if (/^%/.test(rest)) return { mult, dim: "%" };
+  if (/^(percentage )?points/.test(rest)) return { mult, dim: "%" };
+  if (/^people/.test(rest)) return { mult, dim: "n" };
+  if (/^passenger-kilometres/.test(rest)) return { mult, dim: "pkm" };
+  if (/^hectares/.test(rest)) return { mult, dim: "ha" };
+  if (/^(ppm|parts per million)/.test(rest)) return { mult, dim: "ppm" };
+  if (/^W\/m²/.test(rest)) return { mult, dim: "W/m²" };
+  return m[1] ? { mult, dim: "n?" } : undefined;
+}
+
+// ---------- names, kept here on purpose instead of taken from the assistant
+const short = (m) => {
+  const k = m.toLowerCase().replace(/[_ ]/g, "-");
+  for (const [p, n] of [["e3me", "E3ME"], ["e4sma-eu-times", "EU-TIMES"], ["eu-times", "EU-TIMES"], ["gcam", "GCAM"], ["gemini", "GEMINI-E3"], ["ices", "ICES"], ["muse", "MUSE"], ["nemesis", "NEMESIS"], ["tiam", "TIAM"], ["aladin", "ALADIN"], ["forecast", "FORECAST"], ["prometheus", "PROMETHEUS"], ["gem-e3", "GEM-E3"], ["open-prom", "OPEN-PROM"], ["globiom", "GLOBIOM"], ["primes", "PRIMES"]]) if (k.startsWith(p)) return n;
+  return m === "42" ? "Model “42”" : m;
+};
+const sameModel = (a, b) => a.toUpperCase().replace(/[^A-Z0-9]/g, "") === b.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const PLACE = { World: ["World", "WORLD"], EU: ["EU", "EU27", "EU28", "EU27+UK"], India: ["IND", "India", "INDIA"], China: ["CHN", "China", "CHI", "CHA"], USA: ["USA"], Germany: ["DEU", "DE", "Germany"], France: ["FRA", "FR", "France"], Italy: ["ITA", "IT", "Italy"], Spain: ["ESP", "ES", "Spain"], Greece: ["GRC", "GR", "Greece"], Poland: ["POL", "PL", "Poland"], Brazil: ["BRA", "Brazil"], Indonesia: ["IDN", "Indonesia"], Japan: ["JPN", "Japan"] };
+const placeOf = (code) => Object.keys(PLACE).find((p) => PLACE[p].includes(code)) ?? code;
+const kindOf = (s) => (/^NZE|^NDC_LT[TS]/.test(s) ? (/^NZE/.test(s) ? "nz" : "ltt") : /NDC/.test(s) ? "ndc" : /CurPol|WWH_CP|^CP_|^WWH/.test(s) ? "cp" : /baseline/i.test(s) ? "base" : s);
+const kindSaid = (t) => (/long-term/i.test(t) ? "ltt" : /NDC/.test(t) ? "ndc" : /current policies|where is the world headed/i.test(t) ? "cp" : /baseline/i.test(t) ? "base" : /net[- ]zero/i.test(t) ? "nz" : undefined);
+
+// ---------- arithmetic
+const sorted = (a) => [...a].sort((x, y) => x - y);
+const mid = (a) => { const s = sorted(a), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const NUM = "[−-]?[$€]?\\d[\\d,]*(?:\\.\\d+)?";
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const counted = (w) => { const i = WORDS.indexOf(w.toLowerCase()); return i >= 0 ? i : Number(w); };
+/** A printed number with the half unit it may be off by; two digits are always meant ("2" for 2.0). */
+function printed(text) {
+  const neg = /^[−-]/.test(text), t = text.replace(/[−\-$€,]/g, "");
+  const v = Number(t), digits = t.replace(".", "").replace(/^0+/, "");
+  const sig = Math.max(2, t.includes(".") ? digits.length : digits.replace(/0+$/, "").length);
+  const step = v === 0 ? 0.005 : 10 ** (Math.floor(Math.log10(v)) - sig + 1);
+  return { v: neg ? -v : v, half: step / 2, money: /[$€]/.exec(text)?.[0] };
+}
+
+const data = JSON.parse(readFileSync(new URL(`${name}.json`, here), "utf8"));
+const out = [];
+let claims = 0, sentences = 0, numbers = 0;
+
+async function check(turn) {
+  const faults = [], unread = [];
+  const fault = (kind, text) => faults.push({ kind, text });
+  const r = turn.reply;
+  const say = `${r?.headline ?? ""}`;
+  if (!r) return { turn, faults: [{ kind: "error", text: turn.error }], unread };
+  const f = r.filters;
+  if (!f) { fault("no-numbers", "answered without data"); return { turn, faults, unread }; }
+
+  // ----- scope: is this about what was asked?
+  const vRe = turn.variable && new RegExp(turn.variable);
+  if (vRe && !f.variable.some((v) => vRe.test(v))) fault("variable", `asked ${turn.variable}, shown ${f.variable.join(", ")}`);
+  else if (vRe && f.variable.some((v) => !vRe.test(v))) fault("variable", `also shows ${f.variable.filter((v) => !vRe.test(v)).join(", ")}`);
+  const places = f.region.map(placeOf);
+  if (turn.regions[0] !== "*") {
+    for (const p of turn.regions) if (!places.includes(p)) fault("region", `asked ${p}, shown ${f.region.join(", ")}`);
+    if (turn.regions.length) for (const p of places) if (!turn.regions.includes(p)) fault("region", `not asked: ${p}`);
+  } else if (places.some((p) => /^(World|EU)$/.test(p) || /rest|other/i.test(p))) fault("region", `not a country: ${places.join(", ")}`);
+  const kinds = [...new Set(f.scenario.map(kindOf))];
+  for (const s of turn.scenarios) if (!kinds.includes(s)) fault("scenario", `asked ${s}, shown ${f.scenario.join(", ")}`);
+  if (turn.scenarios.length === 1 && kindOf(f.scenario[0]) !== turn.scenarios[0]) fault("scenario", `leads with ${f.scenario[0]}`);
+  for (const m of turn.models) if (!f.modelName.some((x) => sameModel(short(x), m))) fault("model", `asked ${m}, shown ${f.modelName.join(", ")}`);
+  if (turn.models.length) for (const x of f.modelName) if (!turn.models.some((m) => sameModel(short(x), m))) fault("model", `not asked: ${x}`);
+  const all = `${say} ${r.text}`;
+  for (const y of turn.years) if (!all.includes(String(y))) fault("year", `${y} is not in the reply`);
+
+  // ----- the rows, for every model and scenario of the study, so that "only model" can be tested
+  const base = { workspace_code: f.workspace_code, variable: f.variable };
+  const codes = [...new Set(f.region.flatMap((x) => PLACE[placeOf(x)] ?? [x]))].sort();
+  const raw = (await post("/results/", { ...base, region: codes })).map((x) => ({ m: x.modelName, s: x.scenario, r: placeOf(x.region), code: x.region, v: x.variable, unit: x.unit, y: new Map(Object.entries(x.years).map(([k, v]) => [Number(k), number(v)]).filter(([, v]) => v !== undefined)) })).filter((x) => x.y.size);
+  const mine = raw.filter((x) => f.region.includes(x.code) && f.scenario.includes(x.s) && f.modelName.includes(x.m));
+  if (!mine.length) { fault("rows", "no rows for the stated selection"); return { turn, faults, unread }; }
+  const units = new Map();
+  for (const x of mine) { const p = published(x.unit), k = `${p.dim}|${p.gas ?? ""}|${p.size}`; units.set(k, [...(units.get(k) ?? []), x]); }
+  let rows = [...units.values()].sort((a, b) => new Set(b.map((x) => x.m)).size - new Set(a.map((x) => x.m)).size)[0];
+  if (units.size > 1 && f.variable.length === 1) {
+    const lost = [...new Set(mine.map((x) => x.m))].filter((m) => !rows.some((x) => x.m === m));
+    const unsaid = lost.filter((m) => !(r.notes ?? []).some((n) => n.includes(short(m))));
+    if (unsaid.length) fault("unit", `left out without a word, other unit: ${unsaid.join(", ")} (${[...units.keys()].join(" / ")})`);
+  }
+  if (units.size > 1 && f.variable.length > 1) {
+    const dims = new Set(f.variable.map((v) => published(mine.find((x) => x.v === v)?.unit ?? "").dim + (published(mine.find((x) => x.v === v)?.unit ?? "").gas ?? "")));
+    if (dims.size > 1) fault("unit", `compares different units: ${[...dims].join(" and ")}`);
+  }
+  const doubled = new Map();
+  for (const x of rows) { const k = [x.m, x.s, x.r, x.v].join("|"); if (doubled.has(k)) { const o = doubled.get(k); for (const [y, v] of x.y) if (o.y.has(y) && Math.abs(o.y.get(y) - v) > Math.abs(v) * 0.03) { fault("duplicate", `${k} has two values in ${y}: ${o.y.get(y)} and ${v}`); break; } } else doubled.set(k, { ...x, y: new Map(x.y) }); }
+  rows = [...doubled.values()];
+  const U = published(rows[0].unit);
+  const by = (w = {}) => rows.filter((x) => x.s === (w.s ?? f.scenario[0]) && x.r === (w.r ?? places[0]) && x.v === (w.v ?? f.variable[0]) && (!w.m || x.m === w.m));
+  const at = (g, y) => g.filter((x) => x.y.has(y));
+  const med = (g, y) => mid(at(g, y).map((x) => x.y.get(y)));
+  const range = (g, y) => { const v = at(g, y).map((x) => x.y.get(y)); return [Math.min(...v), Math.max(...v)]; };
+  const byName = (g, n) => g.find((x) => sameModel(short(x.m), n) || sameModel(x.m, n));
+  const lead = by();
+  const show = (v) => `${Number((v).toPrecision(4))} ${rows[0].unit}`;
+
+  // ----- a printed amount against a true one
+  const amount = (text, unitText) => {
+    const p = printed(text);
+    const u = said(p.money, unitText ?? "");
+    return { ...p, text: `${text}${(unitText ?? "").slice(0, 30)}`, u };
+  };
+  const same = (a, truth, what) => {
+    numbers++;
+    if (truth === undefined || Number.isNaN(truth)) return fault("claim", `${what}: nothing published to compare “${a.text}” with`);
+    if (!a.u) { if (U.dim !== "index" && !/capita|share/.test(U.dim)) fault("unit", `${what}: “${a.text}” has no unit I know (published ${rows[0].unit})`); a.u = { mult: U.size, dim: U.dim }; }
+    if (a.u.dim !== U.dim && !(a.u.dim === "n?" )) return fault("unit", `${what}: “${a.text}” but published in ${rows[0].unit}`);
+    if (a.u.gas && U.gas && a.u.gas !== U.gas) fault("unit", `${what}: “${a.text}” is of another gas than ${rows[0].unit}`);
+    const want = (truth * U.size) / a.u.mult;
+    if (Math.abs(want - a.v) > a.half * 1.02 + 1e-9) return fault("number", `${what}: says ${a.text}, is ${show(truth)}`);
+    if (want * a.v < 0) fault("sign", `${what}: says ${a.text}, is ${show(truth)}`);
+  };
+  const percent = (text, a, b, what, slack = 0.55) => {
+    numbers++;
+    const p = Number(text), real = Math.abs((b / a - 1) * 100);
+    if (!(Math.abs(p - real) <= slack)) fault("number", `${what}: says ${text}%, is ${real.toFixed(1)}% (${show(a)} to ${show(b)})`);
+  };
+  const times = (text, real, what) => {
+    numbers++;
+    const p = text === "twice" ? { v: 2, half: 0.051 } : printed(text);
+    if (Math.abs(p.v - real) > p.half * 1.02) fault("number", `${what}: says ${text}, is ${real.toFixed(2)} times`);
+  };
+  /** Up, down or level: under 3% (2% or 0.05 for degrees and shares) is level. */
+  const dir = (a, b) => { const size = Math.max(Math.abs(a), Math.abs(b)); const d = Math.abs(b - a); return d < ( /^(%|°C)$/.test(U.dim) ? Math.max(0.05, size * 0.02) : size * 0.0301) ? 0 : b > a ? 1 : -1; };
+
+  // ----- years and models the sentences are about
+  const ys = [...say.matchAll(/\b(19|20|21)\d\d\b/g)].map((m) => Number(m[0]));
+  const pair = /between (\d{4}) and (\d{4})/.exec(say);
+  const known = [...new Set(lead.flatMap((x) => [...x.y.keys()]))].sort((a, b) => a - b);
+  const end = pair ? Number(pair[2]) : (ys.at(-1) ?? Number(/In (\d{4}),|for (\d{4}) run/.exec(r.text)?.slice(1).find(Boolean)));
+  // The start year is only written in "between A and B" or "than in A"; otherwise it is the one the sentence can be about.
+  const stated = pair ? Number(pair[1]) : Number(/(?:than in|as in|In|from|From|the) (\d{4})\b(?=(?: level|\.| the figure| it was|,|;))/.exec(r.text)?.[1]) || undefined;
+  const begin = stated && stated < end ? stated : known.includes(2020) ? 2020 : known.find((y) => y >= 2015);
+  const both = lead.filter((x) => x.y.has(begin) && x.y.has(end));
+  const there = at(lead, end);
+  const text = r.text;
+
+  const phraseAt = (t) => kindSaid(t.replace(/^.*?(?=\b(under|in the .*(scenario|net-zero))\b)/, ""));
+  const kindHead = /\b(under|in the [^,]*scenario)/.test(say) ? phraseAt(say) : undefined;
+  if (kindHead && f.scenario.length && !/than|to .*(under|in the)/.test(say.split(/under|in the/).slice(1).join(" ")) && kindHead !== kindOf(f.scenario[0]) && !/ is (highest|lowest)| are (highest|lowest)/.test(say)) fault("scenario", `headline says ${kindHead}, rows are ${f.scenario[0]}`);
+
+  const headMove = (a, b, t, what) => {
+    let m;
+    if ((m = /(fall|rise|grow)s? by about half/.exec(t))) { if (Math.abs(b / a - 0.5) > 0.025) fault("number", `${what}: half, is ${(b / a).toFixed(3)}`); }
+    else if ((m = /(fall|rise|grow)s? by about ([\d,]+)%/.exec(t))) { percent(m[2].replace(",", ""), a, b, what); if ((m[1] === "fall") !== b < a) fault("sign", `${what}: ${m[1]}, is ${show(a)} to ${show(b)}`); if (a < 0) fault("sign", `${what}: a percentage from a negative value`); }
+    else if ((m = /(fall|rise|grow)s? by about ([\d.,]+) (percentage points|°C)/.exec(t))) { same(amount(m[2], ` ${m[3]}`), Math.abs(b - a), what); if ((m[1] === "fall") !== b < a) fault("sign", what); }
+    else if ((m = /(more than|roughly) (doubles?|triples?)/.exec(t))) { const w = /doub/.test(m[2]) ? 2 : 3; const q = b / a; if (m[1] === "roughly" ? Math.abs(q - w) > 0.11 : q <= w || q >= w + 1.01) fault("number", `${what}: ${m[0]}, is ${q.toFixed(2)} times`); }
+    else if ((m = /(?:rise|grow)s? about (\w+)fold/.exec(t))) { if (Math.abs(b / a - counted(m[1])) > 0.51) fault("number", `${what}: ${m[0]}, is ${(b / a).toFixed(2)} times`); }
+    else if (/stays? roughly level/.test(t)) { if (dir(a, b)) fault("claim", `${what}: level, is ${show(a)} to ${show(b)}`); }
+    else if ((m = new RegExp(`stays? close to (${NUM})(.*)`).exec(t))) { if (dir(a, b)) fault("claim", `${what}: level, is ${show(a)} to ${show(b)}`); same(amount(m[1], m[2]), b, what); }
+    else if (/almost nothing( |$|\.)(by|$)/.test(t) && /falls? to almost/.test(t)) { if (Math.abs(b) > Math.abs(a) * 0.021) fault("claim", `${what}: almost nothing, is ${show(a)} to ${show(b)}`); }
+    else if ((m = new RegExp(`falls? below zero, to (${NUM})(.*)`).exec(t))) { same(amount(m[1], m[2]), b, what); if (a < 0) fault("claim", `${what}: was below zero already, ${show(a)}`); }
+    else if ((m = new RegExp(`from almost nothing to (${NUM})(.*)`).exec(t))) { same(amount(m[1], m[2]), b, what); if (Math.abs(a) > Math.abs(b) * 0.021) fault("claim", `${what}: from almost nothing, is ${show(a)}`); }
+    else if ((m = new RegExp(`from below zero to (${NUM})(.*)`).exec(t))) { same(amount(m[1], m[2]), b, what); if (a >= 0) fault("claim", what); }
+    else if ((m = new RegExp(`(rise|grow|go|fall)(?:e?s)? from (${NUM})(.*?) to (${NUM}|about zero)(.*)`).exec(t))) {
+      if (m[4] !== "about zero") same(amount(m[4], m[5]), b, what);
+      const unitOf = said(printed(m[2]).money, m[3]) ? m[3] : m[5];
+      same(amount(m[2], unitOf), a, `${what} (start)`);
+      if (m[1] !== "go" && (m[1] === "fall") !== b < a) fault("sign", what);
+    } else return false;
+    return true;
+  };
+
+  // ----- compared things: medians over the models that have all of them
+  const label = { variable: f.variable, region: places };
+  const dimension = f.variable.length > 1 ? "v" : places.length > 1 ? "r" : undefined;
+  const itemsFor = (d, y) => {
+    const vals = d === "v" ? f.variable : d === "r" ? [...new Set(places)] : d === "s" ? f.scenario : [...new Set(lead.map((x) => x.m))];
+    let g = vals.map((v) => ({ v, g: at(by({ [d]: v }), y) })).filter((x) => x.g.length);
+    if (d !== "m") {
+      const common = [...new Set(g.flatMap((x) => x.g.map((z) => z.m)))].filter((m) => g.every((x) => x.g.some((z) => z.m === m)));
+      if (common.length) g = g.map((x) => ({ ...x, g: x.g.filter((z) => common.includes(z.m)) }));
+      g.common = common;
+    }
+    g.list = g.map((x) => ({ v: x.v, g: x.g, value: med(x.g, y) })).sort((a, b) => b.value - a.value);
+    return g;
+  };
+  const table = r.blocks?.find((b) => b.type === "table");
+  const labelOf = (d, v) => {
+    if (d === "r") return (t) => ({ USA: "United States", World: "World" }[v] ?? v).toLowerCase() === t.replace(/^the /i, "").toLowerCase() || placeOf(t) === v;
+    if (d === "m") return (t) => sameModel(short(v), t);
+    if (d === "s") return (t) => kindSaid(t) === kindOf(v);
+    const last = v.split("|").at(-1).toLowerCase();
+    const words = { "residential and commercial": "building", transportation: "transport", "non-biomass renewables": "renewable", "co2": "co2", ch4: "methane", electricity: "electric", gdp: "gdp", population: "population", "final energy": "final energy", "gdp|mer": "gdp", "ppp": "gdp", "industrial processes": "industr", "afolu": "land" };
+    return (t) => t.toLowerCase().includes((words[last] ?? last).replace(/s$/, "")) || last.includes(t.toLowerCase());
+  };
+
+  // ----- each sentence as the claim it makes
+  const heads = [
+    [/^(.*) (?:falls?|fall) by (\d+) to (\d+)% between (\d{4}) and (\d{4})/, (m) => { const p = both.map((x) => (1 - x.y.get(end) / x.y.get(begin)) * 100); percent(m[2], 100, 100 - Math.min(...p), "smallest fall"); percent(m[3], 100, 100 - Math.max(...p), "largest fall"); if (both.length !== 2) fault("count", `${both.length} models, not two`); }],
+    [/^Models disagree on whether/, () => { const d = both.map((x) => dir(x.y.get(begin), x.y.get(end))); if (!d.includes(1) || !d.includes(-1)) fault("claim", `models do not disagree: ${d}`); }],
+    [new RegExp(`^(.*?) (?:is|are) between (${NUM}) and (${NUM})(.*?) in (\\d{4})`), (m) => { const [lo, hi] = range(lead, end); same(amount(m[2], m[4]), lo, "low"); same(amount(m[3], m[4]), hi, "high"); if (there.length !== 2) fault("count", `${there.length} models, two are meant`); }],
+    [new RegExp(`^(.*?) (?:(rise|grow|fall)s? to about|(stay)s? near|(?:is|are) about) (${NUM}|zero)(.*?) (?:by|in) (\\d{4})`), (m) => { const v = med(lead, end); if (m[4] === "zero") { if (Math.abs(v) > 1e-9) fault("number", `zero, is ${show(v)}`); } else { same(amount(m[4], m[5]), v, "median"); const twh = /\(([\d.,]+) TWh\)/.exec(m[5]); if (twh) same(amount(twh[1], " TWh"), v, "TWh"); } const d = dir(med(there, begin), v); if ((m[2] || m[3]) && at(there, begin).length === there.length && d !== (m[3] ? 0 : m[2] === "fall" ? -1 : 1)) fault("claim", `“${m[2] ?? m[3]}”, but ${show(med(there, begin))} in ${begin} and ${show(v)} in ${end}`); }],
+    [/^(No|Yes|Models disagree): |^(No|Yes), /, (m) => { const limit = Number(/(1\.5|2) °C/.exec(say)[1]); const tops = lead.map((x) => Math.max(...x.y.values())); const over = tops.filter((t) => t > limit).length; const w = /all (\d+) models|(\d+) of (\d+)|the one model/.exec(say); if (w[1] && Number(w[1]) !== tops.length) fault("count", `${tops.length} models`); if (w[2] && (Number(w[2]) !== over || Number(w[3]) !== tops.length)) fault("count", `${over} of ${tops.length}`); if (/^No/.test(say) && over !== tops.length) fault("claim", "not all pass"); if (/^Yes/.test(say) && over) fault("claim", "some pass"); const t = /between ([\d.]+) and ([\d.]+) °C/.exec(text); same(amount(t[1], " °C"), Math.min(...tops), "lowest peak"); same(amount(t[2], " °C"), Math.max(...tops), "highest peak"); }],
+    [new RegExp(`^(.+?) and (.+?) share the (highest|lowest|most|least) (.*?) in (\\d{4}): (${NUM}|zero)(.*)$`), (m) => { const d = dimension ?? "m"; const l = itemsFor(d, end).list; const top = /highest|most/.test(m[3]) ? l : [...l].reverse(); same(amount(m[6] === "zero" ? "0" : m[6], m[7]), top[0].value, "top"); }],
+    [new RegExp(`^(.+?) (gives|has) the (highest|lowest|most|least) (.*?) in (\\d{4}): (${NUM}|zero)(.*)$`), (m) => rank(m[2] === "gives" ? "m" : "r", m[1], /highest|most/.test(m[3]), m[6], m[7])],
+    [new RegExp(`^(.+?) (?:is|are) the (largest|smallest|larger|smaller) of the (\\w+) (.*?) in (\\d{4}), at (${NUM}|zero)(.*)$`), (m) => { const l = rank("v", m[1], /larg/.test(m[2]), m[6], m[7]); if (counted(m[3]) !== l) fault("count", `of the ${m[3]}, are ${l}`); }],
+    [new RegExp(`^(.+?) (?:is|are) the (highest|largest) of the (\\w+) (.*?) in (\\d{4}), at (${NUM})(.*?), against (${NUM}) for (.+?)(?= under| in the|\\.)`), (m) => { const d = m[2] === "largest" ? "v" : dimension ?? (/scenario/.test(m[4]) ? "s" : "m"); const l = rank(d, m[1], true, m[6], m[7]); if (counted(m[3]) !== l) fault("count", `of the ${m[3]}, are ${l}`); const low = itemsOf(d).list.at(-1); same(amount(m[8], m[7]), low.value, "lowest"); if (!labelOf(d, low.v)(m[9])) fault("claim", `lowest is ${low.v}, not ${m[9]}`); }],
+    [new RegExp(`^(.+?) in (\\d{4}) (?:is|are) (highest|lowest) (.*), at (${NUM})(.*)$`), (m) => rank("s", m[4], m[3] === "highest", m[5], m[6])],
+    [/^(.*) do(?:es)? not (peak|bottom out) by (\d{4}): (it is|they are) still (rising|falling)/, (m) => { const p = path(end); const last = p.at(-1).v, best = m[2] === "peak" ? Math.max(...p.map((x) => x.v)) : Math.min(...p.map((x) => x.v)); if (last !== best) fault("claim", `the extreme is not in ${end}`); if (p.length > 1 && dir(p.at(-2).v, last) === 0) fault("claim", `“still ${m[5]}”, but level from ${p.at(-2).y} (${show(p.at(-2).v)}) to ${end} (${show(last)})`); const later = lead.flatMap((x) => [...x.y.keys()]).filter((y) => y > end); if (later.length) note(`published on to ${Math.max(...later)}`); }],
+    [/^(.*) (?:is|are) (highest|lowest) at the start, in (\d{4}), and (lower|higher) from then on/, (m) => { const E = Number(/By (\d{4})|In (\d{4})/.exec(text)?.slice(1).find(Boolean)); const p = path(E); const v = p.map((x) => x.v); const ex = m[2] === "highest" ? Math.max(...v) : Math.min(...v); if (p[0].y !== Number(m[3]) || v[0] !== ex) fault("claim", `starts ${p[0]?.y}, extreme ${show(ex)}`); const next = p[1]; if (next && dir(v[0], next.v) === 0) note(`${next.y} is nearly the same: ${show(v[0])}, ${show(next.v)}`); }],
+    [new RegExp(`^(.*) (peak|peaks|reach(?:es)? (?:its|their) low point) around (\\d{4}), at about (${NUM})(.*)$`), (m) => { const E = Number(/By (\d{4})|In (\d{4})/.exec(text)?.slice(1).find(Boolean)); const p = path(E); const high = /^peak/.test(m[2]); const ex = p.reduce((a, b) => ((high ? b.v > a.v : b.v < a.v) ? b : a)); if (ex.y !== Number(m[3])) fault("claim", `extreme is in ${ex.y}, ${show(ex.v)}`); same(amount(m[4], m[5]), ex.v, "peak"); }],
+    [new RegExp(`^(.*) in (\\d{4}) ranges? from (${NUM}) (.*?) to (${NUM})(.*)$`), (m) => { const l = itemsOf("s").list; same(amount(m[5], m[6]), l[0].value, "highest scenario"); same(amount(m[3], m[6]), l.at(-1).value, "lowest scenario"); if (/under|in the/.test(m[4]) && kindSaid(m[4]) !== kindOf(l.at(-1).v)) fault("claim", `lowest is ${l.at(-1).v}`); if (/across the (\w+) scen/.test(m[6]) && counted(/across the (\w+) scen/.exec(m[6])[1]) !== l.length) fault("count", `${l.length} scenarios`); }],
+    [/^(.*) in (\d{4}) (?:is|are) (?:almost the same (.*) and (.*)|(twice|[\d.]+ times) as high (.*) as (.*)|(?:about (\d+)% )?(higher|lower) (.*) than (.*))\.$/, (m) => { const g = itemsOf("s"); const get = (t) => g.list.find((x) => kindOf(x.v) === kindSaid(t))?.value; if (m[3]) { if (Math.abs(get(m[3]) - get(m[4])) > Math.max(Math.abs(get(m[3])), Math.abs(get(m[4]))) * 0.031) fault("claim", `not the same: ${show(get(m[3]))}, ${show(get(m[4]))}`); numbers++; } else if (m[5]) times(m[5].replace(" times", ""), get(m[6]) / get(m[7]), "ratio"); else { const a = get(m[11]), b = get(m[10]); if (m[8]) percent(m[8], a, b, "scenario gap"); if ((m[9] === "higher") !== b > a) fault("sign", `${m[9]}: ${show(b)} against ${show(a)}`); } }],
+    [new RegExp(`^The two scenarios put (.*) in (\\d{4}) at (${NUM}) and (${NUM})(.*)$`), (m) => { const g = itemsOf("s"); const v = f.scenario.map((s) => g.list.find((x) => x.v === s)?.value).filter((x) => x !== undefined); same(amount(m[3], m[5]), v[0], "first scenario"); same(amount(m[4], m[5]), v[1], "second scenario"); }],
+    [/^Models are split on whether (.*) or (.*) (?:is|are) higher/, () => { const d = dimension ?? "m"; const g = itemsOf(d); const [a, b] = g.list; const n = g.common.length, up = g.common.filter((x) => a.g.find((z) => z.m === x).y.get(end) > b.g.find((z) => z.m === x).y.get(end)).length; if (up === n || up === 0) fault("claim", `not split: ${up} of ${n}`); }],
+    [new RegExp(`^(.+?) and (.+?) are practically level in (\\d{4})(.*?): (${NUM}) against (${NUM})(.*)$`), (m) => { const l = itemsOf(dimension ?? "m").list; same(amount(m[5], m[7]), l[0].value, "higher"); same(amount(m[6], m[7]), l.at(-1).value, "lower"); if (l[0].value - l.at(-1).value > Math.abs(l[0].value) * 0.031) fault("claim", "not level"); }],
+    [new RegExp(`^(.+?) (is|are|has|gives) (.*) in (\\d{4}): (${NUM}) against (${NUM})(.*)$`), (m) => { const d = m[2] === "has" ? "r" : m[2] === "gives" ? "m" : "v"; const l = itemsOf(d).list; const [a, b] = [l[0], l.at(-1)]; same(amount(m[5], m[7]), a.value, "higher"); same(amount(m[6], m[7]), b.value, "lower"); if (!labelOf(d, a.v)(m[1])) fault("claim", `highest is ${a.v}, not ${m[1]}`); const t = /(twice|[\d.]+ times) (as large as|the)/.exec(m[3]); if (t) times(t[1].replace(" times", ""), a.value / b.value, "ratio"); const p = /(\d+)% above/.exec(m[3]); if (p) percent(p[1], b.value, a.value, "gap"); }],
+    [/^(.*) do(?:es)? not overtake (.*?)(?: on | in | world)(.*)by (\d{4})/, (m) => { const g = cross(end); if (g.some((x) => Math.sign(x.d) !== Math.sign(g.at(-1).d))) fault("claim", `order changes: ${g.map((x) => `${x.y}:${Number(x.d.toPrecision(3))}`).join(" ")}`); const w = g.at(-1).d > 0 ? g.a : g.b; if (!labelOf(dimension, w)(m[2])) fault("claim", `ahead is ${w}, not ${m[2]}`); }],
+    [/^(.*?) overtakes? (.*?)(?: on | in | world)(.*)between (\d{4}) and (\d{4})/, (m) => { const g = cross(itemEnd() ?? end); const i = g.findIndex((x) => x.y === Number(m[5])); if (i < 1 || Math.sign(g[i].d) === Math.sign(g[i - 1].d)) fault("claim", `no crossing there: ${g.map((x) => `${x.y}:${Number(x.d.toPrecision(3))}`).join(" ")}`); else { const w = g[i].d > 0 ? g.a : g.b; if (!labelOf(dimension, w)(m[1])) fault("claim", `${w} goes ahead, not ${m[1]}`); } }],
+    [/reach(es)? /, () => when()],
+    [/^(?:.*, )?(?:m|M)odels (agree closely|do not agree|differ|are far apart)|^(?:.*, )?(both|all \w+) models show/i, (m) => agreement()],
+    [/^Only (.*) covers (.*) here, so there is no second model/, (m) => { if (at(lead, end).length !== 1 && lead.length !== 1) fault("only", `${lead.map((x) => x.m)}`); only(end); }],
+    [/./, () => { const a = med(both, begin), b = med(both, end); if (!both.length || !headMove(a, b, say, "headline")) unread.push(say); }],
+  ];
+  const note = (t) => faults.push({ kind: "note", text: t });
+  const path = (E) => { const g = at(lead, E); const y = known.filter((q) => q <= E && g.every((x) => x.y.has(q)) && (turn.years.length < 2 || q >= turn.years[0])); return y.map((q) => ({ y: q, v: med(g, q) })); };
+  const itemEnd = () => { const c = table?.columns?.map((x) => Number(x.label)).filter((x) => x > 1900) ?? []; return c.at(-1); };
+  const itemsOf = (d) => itemsFor(d, itemEnd() ?? end);
+  function rank(d, who, highest, n, u) {
+    const l = itemsOf(d).list.filter((x) => d !== "r" || x.v !== "World");
+    if (!l.length) { fault("claim", "nothing to rank"); return 0; }
+    const best = highest ? l[0] : l.at(-1);
+    if (!labelOf(d, best.v)(who)) fault("claim", `${highest ? "highest" : "lowest"} is ${best.v} with ${show(best.value)}, not ${who}`);
+    same(amount(n === "zero" ? "0" : n, u), best.value, "first");
+    if (d === "m" && highest) { const all = at(raw.filter((x) => x.s === f.scenario[0] && x.r === places[0] && x.v === f.variable[0]), itemEnd() ?? end); const skipped = all.filter((x) => !l.some((z) => z.v === x.m)); if (skipped.length) note(`not ranked: ${skipped.map((x) => `${x.m} ${x.y.get(itemEnd() ?? end)} ${x.unit}`).join("; ")}`); }
+    return l.length;
+  }
+  function cross(E) {
+    const [a, b] = dimension === "v" ? f.variable : [...new Set(places)];
+    const g = itemsFor(dimension, E);
+    const ga = g.find((x) => x.v === a).g, gb = g.find((x) => x.v === b).g;
+    const y = [...ga[0].y.keys()].filter((q) => q <= E && [...ga, ...gb].every((x) => x.y.has(q))).sort((p, q) => p - q);
+    return Object.assign(y.map((q) => ({ y: q, d: med(ga, q) - med(gb, q) })), { a, b });
+  }
+  function only(y) {
+    const others = [...new Set(at(raw.filter((x) => x.r === places[0] && x.v === f.variable[0]), y).map((x) => x.m))].filter((m) => !lead.some((x) => x.m === m && x.y.has(y)));
+    const here = others.filter((m) => raw.some((x) => x.m === m && x.s === f.scenario[0] && x.r === places[0] && x.v === f.variable[0] && x.y.has(y)));
+    if (here.length) fault("only", `also has it in the same scenario: ${here.join(", ")}`);
+    else if (others.length) fault("only", `also has it under another scenario: ${others.join(", ")}`);
+  }
+  function when() {
+    const level = /(?:net zero|net-zero)/.test(say) ? 0 : (() => { const m = new RegExp(`reach(?:es)? (${NUM})(.*?) for `).exec(say); const p = amount(m[1], m[2]); return (p.v * p.u.mult) / U.size; })();
+    const horizon = turn.years.at(-1) ?? Infinity;
+    const cross1 = (x) => { const p = [...x.y].filter(([y]) => y <= horizon).sort((a, b) => a[0] - b[0]); const from = p.findIndex(([y]) => y >= 2020); let i = p.findIndex(([, v], k) => k >= Math.max(0, from) && v <= level); const back = i >= 0 && p.slice(i).some(([, v]) => v > level + Math.abs(level) * 0.01 + (level ? 0 : Math.max(...p.map((q) => Math.abs(q[1]))) * 0.01)); return { m: x.m, year: i < 0 ? undefined : p[i][0], from: i > 0 ? p[i - 1][0] : undefined, already: i === Math.max(0, from), back, last: p.at(-1) }; };
+    const c = lead.map(cross1).filter((x) => x.last);
+    const hit = c.filter((x) => x.year);
+    const m = /^(None of the|Neither of the|Only one of|All|Both|\w+ of) ?(\w+)? models?/.exec(say.replace(/^.*?: /, ""));
+    if (/^(None|Neither)/.test(say) && hit.length) fault("claim", `${hit.map((x) => `${x.m} in ${x.year}`).join(", ")}`);
+    const total = /^(?:None of the|Neither of the|Only one of|All|\w+ of) (\w+) models/.exec(say)?.[1];
+    if (total && counted(total) !== c.length) fault("count", `${c.length} models, says ${total}`);
+    const some = /^(\w+) of (\w+) models reach/.exec(say);
+    if (some && some[1] !== "None" && counted(some[1]) !== hit.length) fault("count", `${hit.length} reach it, says ${some[1]}`);
+    if (/^Only one/.test(say) && hit.length !== 1) fault("count", `${hit.length} reach it`);
+    if (/^(All|Both)/.test(say) && hit.length !== c.length) fault("count", `${hit.length} of ${c.length} reach it`);
+    for (const x of hit) if (x.back) fault("claim", `${x.m} reaches it in ${x.year} and goes back above later`);
+    for (const x of hit) if (x.already) note(`${x.m} is there from the start (${x.year})`);
+    const whole = `${say} ${text}`;
+    for (const x of hit.slice(0, 4)) { const s = new RegExp(`${short(x.m)}[^.;,]*?(?:between (\\d{4}) and (\\d{4})|in (\\d{4}))`).exec(whole.replace(/reaches [^.]*?, between/, "between")); if (s) { numbers++; const y = Number(s[2] ?? s[3]); if (y !== x.year) fault("number", `${x.m} reaches it in ${x.year}, says ${y}`); } }
+    const first = /the first by (\d{4}) and the last by (\d{4})/.exec(say);
+    if (first) { numbers += 2; const y = sorted(hit.map((x) => x.year)); if (Number(first[1]) !== y[0] || Number(first[2]) !== y.at(-1)) fault("number", `first ${y[0]}, last ${y.at(-1)}`); }
+    numbers++;
+  }
+  function agreement() {
+    const [lo, hi] = range(both.length ? both : lead, end), v = med(both.length ? both : lead, end);
+    const d = both.map((x) => dir(x.y.get(begin), x.y.get(end)));
+    let m;
+    if ((m = /within (\d+)% of each other/.exec(say))) percent(m[1], v, v + (hi - lo), "spread");
+    if ((m = new RegExp(`from (${NUM}) to (${NUM})(.*)$`).exec(say))) { same(amount(m[1], m[3]), lo, "low"); same(amount(m[2], m[3]), hi, "high"); }
+    if ((m = /(both|all (\w+)) models show .* (rising|falling)/i.exec(say))) { if (m[2] && counted(m[2]) !== both.length) fault("count", `${both.length} models`); if (d.some((x) => x !== (m[3] === "rising" ? 1 : -1))) fault("claim", `directions ${d}`); }
+    if ((m = /(\w+) shows? a rise and (\w+) a fall/.exec(say))) { if (counted(m[1]) !== d.filter((x) => x === 1).length || counted(m[2]) !== d.filter((x) => x === -1).length) fault("count", `directions from ${begin}: ${d}`); }
+  }
+
+  const lines = [
+    [/^Across (\w+) models, the (?:median|middle result) goes from (almost nothing|zero|[−$€\d.,]+)(.*?) to ([−$€\d.,]+)(.*)$/, (m) => { if (counted(m[1]) !== both.length) fault("count", `says ${m[1]} models, ${both.length} have ${begin} and ${end}`); const a = med(both, begin), b = med(both, end); if (/\d/.test(m[2])) same(amount(m[2].replace(/[.,]$/, ""), said(printed(m[2]).money, m[3]) && m[3].trim() ? m[3] : m[5]), a, "median start"); else if (Math.abs(a) > Math.abs(b) * 0.021) fault("claim", `almost nothing: ${show(a)}`); same(amount(m[4], m[5]), b, "median end"); }],
+    [/^That is the (?:median|middle result) of (\w+) models(?:, which run from (\S+) \((.*?)\) to (\S+)(.*?) \((.*?)\))?(?:, which all land close to it(?:, from (\S+) to (\S+)(.*))?)?\.?$/, (m) => { const n = pair || /from almost nothing| to .* by /.test(say) && both.length ? both.length : there.length; if (counted(m[1]) !== there.length && counted(m[1]) !== both.length) fault("count", `says ${m[1]}, ${there.length} have ${end}`); const [lo, hi] = range(lead, end); if (m[2]) { same(amount(m[2], m[5]), lo, "low"); same(amount(m[4], m[5]), hi, "high"); who(m[3], lo); who(m[6], hi); } if (/land close/.test(m[0]) && hi - lo > Math.abs(med(lead, end)) * 0.031) fault("claim", "not close"); if (m[7]) { same(amount(m[7], m[9]), lo, "low"); same(amount(m[8], m[9]), hi, "high"); } }],
+    [/^That is the (?:median|middle result) of (.*?); one by one, their (highest|lowest) years run from (\d{4}) to (\d{4})/, (m) => { const E = peakEnd(); const g = at(lead, E); const y = sorted(g.map((x) => extreme(x, E, m[2] === "highest"))); numbers += 2; if (y[0] !== Number(m[3]) || y.at(-1) !== Number(m[4])) fault("number", `peak years ${y}`); const n = /^(\w+) models/.exec(m[1]); if (n && counted(n[1]) !== new Set(g.map((x) => x.m)).size) fault("count", `${g.length} models`); }],
+    [/^All (\w+) models put it in (\d{4})/, (m) => { const E = peakEnd(); const g = at(lead, E); const high = !/lowest|low point|bottom/.test(say); if (counted(m[1]) !== g.length || g.some((x) => extreme(x, E, high) !== Number(m[2]))) fault("claim", `${g.map((x) => extreme(x, E, high))}`); numbers++; }],
+    [new RegExp(`^(\\S+) falls most, by (\\d+)%, and (\\S+) least, by (\\d+)%`), (m) => { const p = both.map((x) => ({ m: x.m, p: (1 - x.y.get(end) / x.y.get(begin)) * 100 })).sort((a, b) => b.p - a.p); percent(m[2], 100, 100 - p[0].p, "largest fall"); percent(m[4], 100, 100 - p.at(-1).p, "smallest fall"); if (!sameModel(short(p[0].m), m[1]) || !sameModel(short(p.at(-1).m), m[3])) fault("claim", `${p[0].m} falls most, ${p.at(-1).m} least`); }],
+    [new RegExp(`^Results for (\\d{4}) run from (${NUM}) \\((.*?)\\) to (${NUM})(.*?) \\((.*?)\\)`), (m) => { const [lo, hi] = range(both, end); same(amount(m[2], m[5]), lo, "low"); same(amount(m[4], m[5]), hi, "high"); who(m[3], lo); who(m[6], hi); }],
+    [new RegExp(`^(.*) shows? a (fall|rise) instead, and results for (\\d{4}) run from (${NUM}) to (${NUM})(.*)$`), (m) => { const [lo, hi] = range(both, end); same(amount(m[4], m[6]), lo, "low"); same(amount(m[5], m[6]), hi, "high"); const odd = both.filter((x) => dir(x.y.get(begin), x.y.get(end)) === (m[2] === "fall" ? -1 : 1)).map((x) => short(x.m)); const named = m[1].split(/, | and /); if (odd.length !== named.length || named.some((n) => !odd.some((o) => sameModel(o, n)))) fault("claim", `${m[2]}: ${odd}`); }],
+    [new RegExp(`^(\\w+) shows? a rise and (\\w+) a fall; in (\\d{4}) they run from (${NUM}) \\((.*?)\\) to (${NUM})(.*?) \\((.*?)\\)`), (m) => { const d = both.map((x) => dir(x.y.get(begin), x.y.get(end))); if (counted(m[1]) !== d.filter((x) => x === 1).length || counted(m[2]) !== d.filter((x) => x === -1).length) fault("count", `directions ${d}`); const [lo, hi] = range(both, end); same(amount(m[4], m[7]), lo, "low"); same(amount(m[6], m[7]), hi, "high"); who(m[5], lo); who(m[8], hi); }],
+    [/^All of them land close to that/, () => { const [lo, hi] = range(both, end); if (hi - lo > Math.abs(med(both, end)) * 0.031) fault("claim", "not close"); }],
+    [new RegExp(`^They land close together in \\d{4}, from (${NUM}) to (${NUM})(.*)$`), (m) => { const [lo, hi] = range(both, end); same(amount(m[1], m[3]), lo, "low"); same(amount(m[2], m[3]), hi, "high"); }],
+    [/^The (high|low) point comes earlier, around (\d{4})/, (m) => { numbers++; const y = known.filter((q) => q >= begin && q <= end && both.every((x) => x.y.has(q))); const e = y.map((q) => ({ q, v: med(both, q) })).reduce((a, b) => ((m[1] === "high" ? b.v > a.v : b.v < a.v) ? b : a)); if (e.q !== Number(m[2])) fault("claim", `${m[1]} point in ${e.q}`); if (e.q === end || e.q === begin) fault("claim", "at an end of the period"); }],
+    [/^(It is the only model that covers this|It goes|It), ?(?:going )?|^It goes from/, (m) => { const t = new RegExp(`from (almost nothing|${NUM})(.*?) to (${NUM}|zero)(.*)$`).exec(m.input); const x = both[0]; if (/only model/.test(m.input)) only(end); if (both.length !== 1) fault("count", `${both.length} models`); if (t && x) { if (/\d/.test(t[1])) same(amount(t[1], said(printed(t[1]).money, t[2]) && t[2].trim() ? t[2] : t[4]), x.y.get(begin), "start"); same(amount(t[3] === "zero" ? "0" : t[3], t[4]), x.y.get(end), "end"); } }],
+    [/^No other model covers this/, () => only(end)],
+    [/^This is what (.*) gives/, (m) => { if (!byName(lead, m[1])) fault("model", m[1]); }],
+    [new RegExp(`^(\\S+(?: “42”)?) goes from (${NUM}) to (${NUM})(.*?); (\\S+(?: “42”)?) goes from (${NUM}) to (${NUM})(.*)$`), (m) => { for (const [n, a, b, u] of [[m[1], m[2], m[3], m[4]], [m[5], m[6], m[7], m[8]]]) { const x = byName(both, n); if (!x) { fault("model", `${n} has no such line`); continue; } same(amount(a, u), x.y.get(begin), `${n} start`); same(amount(b, u), x.y.get(end), `${n} end`); } if (both.length !== 2) fault("count", `${both.length} models`); }],
+    [/^(\S+(?: “42”)?) gives the higher figure and (.*?) the lower/, (m) => { const [lo, hi] = range(lead, end); who(m[1], hi); who(m[2], lo); }],
+    [/^(.*) and (.*) agree on this/, () => { const [lo, hi] = range(lead, end); if (hi - lo > Math.abs(hi) * 0.031) fault("claim", "do not agree"); }],
+    [/^(?:The (?:median|middle result)|That) is (\d+)% (higher|lower) than in (\d{4})/, (m) => { const a = med(there, Number(m[3])), b = med(there, end); if (at(there, Number(m[3])).length !== there.length) fault("count", `not all have ${m[3]}`); percent(m[1], a, b, "change"); if ((m[2] === "higher") !== b > a) fault("sign", "change"); if (a < 0 || b < 0) fault("sign", `a percentage with negative values: ${show(a)} to ${show(b)}`); }],
+    [/^(?:The (?:median|middle result)|That) is (twice|[\d.]+ times) the (\d{4}) level/, (m) => times(m[1].replace(" times", ""), med(there, end) / med(there, Number(m[2])), "level")],
+    [/^(?:The (?:median|middle result)|That) is about the same as in (\d{4})/, (m) => { const a = med(there, Number(m[1])), b = med(there, end); if (dir(a, b)) fault("claim", `${show(a)} to ${show(b)}`); }],
+    [new RegExp(`^In (\\d{4}) the figure was (${NUM})(.*)$`), (m) => same(amount(m[2], m[3]), med(there, Number(m[1])), "earlier figure")],
+    [new RegExp(`^(Under|In the) (.*?) the (?:median|middle result) is (higher|lower), at (${NUM})(.*?) \\(range (${NUM}) to (${NUM})\\)`), (m) => { const g = second(m[2]); if (!g) return; same(amount(m[4], m[5]), med(g, end), "other scenario"); const [lo, hi] = range(g, end); same(amount(m[6], m[5]), lo, "other low"); same(amount(m[7], m[5]), hi, "other high"); const own = med(at(lead, end).filter((x) => g.some((z) => z.m === x.m)), end); if ((m[3] === "higher") !== med(g, end) > own) fault("sign", `other scenario ${show(med(g, end))}, lead ${show(own)}`); const head = med(both.length ? both : lead, end); if ((m[3] === "higher") !== med(g, end) > head) fault("claim", `“${m[3]}” than ${show(own)} for the shared models, but the headline figure is ${show(head)}`); }],
+    [new RegExp(`^(Under|In the) (.*?) the two give (${NUM}) to (${NUM})(.*)$`), (m) => { const g = second(m[2]); if (!g) return; const [lo, hi] = range(g, end); same(amount(m[3], m[5]), lo, "other low"); same(amount(m[4], m[5]), hi, "other high"); if (there.length !== 2) fault("claim", `“the two”, but the lead has ${there.length} models`); }],
+    [new RegExp(`^(Under|In the) (.*?) the (\\d{4}) figure is (higher|lower), at (${NUM})(.*)$`), (m) => { const g = second(m[2]); if (!g) return; same(amount(m[5], m[6]), med(g, Number(m[3])), "other scenario"); const own = med(at(lead, end).filter((x) => g.some((z) => z.m === x.m)), end); if ((m[4] === "higher") !== med(g, end) > own) fault("sign", "other scenario"); if (there.length > 1) fault("claim", `one model (${g.map((x) => x.m)}) set against ${there.length}`); }],
+    [/^(Under|In the) (.*?) the picture is almost the same/, (m) => { const g = second(m[2]); if (!g) return; const own = med(at(lead, end).filter((x) => g.some((z) => z.m === x.m)), end); if (Math.abs(med(g, end) - own) > Math.abs(own) * 0.031) fault("claim", `${show(own)} and ${show(med(g, end))}`); }],
+    [new RegExp(`^Next (?:is|are) (.*?) with (${NUM}|zero)(.*?)(?:([;,]) (.*))?$`), (m) => { const l = ranked(); const x = l[1]; if (!x) return fault("claim", "no second"); if (!labelOf(l.d, x.v)(m[1])) fault("claim", `second is ${x.v}, not ${m[1]}`); same(amount(m[2] === "zero" ? "0" : m[2], m[3]), x.value, "second"); const g = m[5] ?? ""; const a = l[0].value, b = x.value; let q; if ((q = /(twice|[\d.]+ times) as high/.exec(g))) times(q[1].replace(" times", ""), a / b, "ratio"); else if ((q = /is (\d+)% (higher|lower)/.exec(g))) percent(q[1], b, a, "gap"); else if ((q = /^(\d+)% (higher|lower)/.exec(g))) percent(q[1], a, b, "gap"); else if (/practically level/.test(g) && Math.abs(a - b) > Math.max(Math.abs(a), Math.abs(b)) * 0.032) fault("claim", "not level"); else if ((q = new RegExp(`is (${NUM})(.*) (above|below) that`).exec(g))) same(amount(q[1], q[2]), Math.abs(a - b), "gap"); }],
+    [new RegExp(`^The other (\\w+) are between (${NUM}) and (${NUM})(.*)$`), (m) => { const v = ranked().slice(2).map((x) => x.value); if (counted(m[1]) !== v.length) fault("count", `${v.length} others`); same(amount(m[2], m[4]), Math.min(...v), "others low"); same(amount(m[3], m[4]), Math.max(...v), "others high"); }],
+    [new RegExp(`^The other (\\w+) are at about (${NUM})(.*)$`), (m) => { const v = ranked().slice(2).map((x) => x.value); same(amount(m[2], m[3]), v[0], "others"); if (counted(m[1]) !== v.length) fault("count", `${v.length} others`); }],
+    [new RegExp(`^(.{2,40}) is at (${NUM})(.*)$`), (m) => same(amount(m[2], m[3]), ranked()[2]?.value, "third")],
+    [new RegExp(`^That makes it an outlier: the (?:median|middle result) of all (\\w+) is (${NUM})(.*)$`), (m) => { const v = ranked().map((x) => x.value); if (counted(m[1]) !== v.length) fault("count", `${v.length}`); same(amount(m[2], m[3]), mid(v), "median of all"); }],
+    [/^Their results for \d{4} are practically the same/, () => { const l = ranked(); if (Math.abs(l[0].value - l[1].value) > Math.abs(l[0].value) * 0.051) fault("claim", `${show(l[0].value)}, ${show(l[1].value)}`); }],
+    [/^It is also the (highest|lowest) (under|in the) (.*)$/, (m) => { const g = second(m[3]); if (!g) return; const l = sorted(at(g, end).map((x) => x.y.get(end))); const w = ranked()[0].v; const x = g.find((z) => z.m === w)?.y.get(end); if (x !== (m[1] === "highest" ? l.at(-1) : l[0])) fault("claim", `${w} is not`); }],
+    [new RegExp(`^(Under|In the) (.*?) it is (\\S+) instead, with (${NUM})(.*)$`), (m) => { const g = second(m[2]); if (!g) return; const high = /highest|most/.test(say); const [lo, hi] = range(g, end); same(amount(m[4], m[5]), high ? hi : lo, "other first"); const x = byName(g, m[3]); if (x?.y.get(end) !== (high ? hi : lo)) fault("claim", `not ${m[3]}`); }],
+    [/^Each figure is the (median|middle result|midpoint) of the (?:same )?(\w+) models/, (m) => { const n = itemsOf(dimension ?? "s").common?.length; if (n !== counted(m[2])) fault("count", `${n} models cover all`); }],
+    [/^All figures come from (.*)$/, (m) => { const c = itemsOf(dimension ?? "s").common; if (c.length !== 1 || !sameModel(short(c[0]), m[1])) fault("claim", `${c}`); }],
+    [new RegExp(`^(By|In) (\\d{4}) (?:it is at|it gives) (${NUM})(.*)$`), (m) => same(amount(m[3], m[4]), med(lead, Number(m[2])), "end value")],
+    [new RegExp(`^In (\\d{4}) they give (${NUM}) to (${NUM})(.*)$`), (m) => { const [lo, hi] = range(lead, Number(m[1])); same(amount(m[2], m[4]), lo, "low"); same(amount(m[3], m[4]), hi, "high"); }],
+    [/^(Both|All \w+|\w+ of the \w+) (?:models )?gives? the higher figure (for|under|in) ?(.*)$/, (m) => higher(m)],
+    [/^(Both|All \w+) models give the higher figure (for|under|in) ?(.*)$/, (m) => higher(m)],
+    [new RegExp(`^Across the (\\w+) models that cover both, the (?:median|middle result|midpoint) is (${NUM})(.*?) \\(range (${NUM}) to (${NUM})\\) (for |under |in )(.*?) and (${NUM}) \\((${NUM}) to (${NUM})\\)(.*)$`), (m) => { const d = dimension ?? (f.scenario.length > 1 ? "s" : "m"); const g = itemsOf(d); if (g.common.length !== counted(m[1])) fault("count", `${g.common.length} models cover both`); const E = itemEnd() ?? end; const order = d === "v" ? f.variable : d === "r" ? places : f.scenario; const [a, b] = order.map((v) => g.find((x) => x.v === v)).filter(Boolean); same(amount(m[2], m[3]), med(a.g, E), "first median"); same(amount(m[8], m[3]), med(b.g, E), "second median"); const [l1, h1] = range(a.g, E), [l2, h2] = range(b.g, E); same(amount(m[4], m[3]), l1, "first low"); same(amount(m[5], m[3]), h1, "first high"); same(amount(m[9], m[3]), l2, "second low"); same(amount(m[10], m[3]), h2, "second high"); }],
+    [new RegExp(`^Both figures come from (.*?), (${NUM})(.*?) and (${NUM})$`), (m) => { const d = dimension ?? "s"; const g = itemsOf(d); const order = d === "v" ? f.variable : d === "r" ? places : f.scenario; const [a, b] = order.map((v) => g.list.find((x) => x.v === v)).filter(Boolean); same(amount(m[2], m[3]), a.value, "first"); same(amount(m[4], m[3]), b.value, "second"); if (g.common.length !== 1) fault("claim", `${g.common}`); }],
+    [/^No single model covers both/, () => { const d = dimension ?? "s"; if (itemsOf(d).common.length) fault("claim", `${itemsOf(d).common} does`); }],
+    [new RegExp(`^(?:The lowest is “(.*?)” and the highest “(.*?)”\\. )?In between: (.*)$`), (m) => { const d = dimension ?? (/“/.test(m[3]) ? "s" : "m"); const l = itemsOf(d).list.filter((x) => d !== "r" || x.v !== "World" || turn.regions.includes("World")).slice(1, -1); const got = [...m[3].matchAll(new RegExp(`“?([^,“”]+?)”? at (${NUM})([^,]*?)(?=,| and |$)`, "g"))]; const tail = got.at(-1)?.[3] ?? ""; got.forEach((g, i) => { const x = l[i]; if (!x) return fault("count", "more than there are"); same(amount(g[2], tail), x.value, `between ${i + 1}`); if (!labelOf(d, x.v)(g[1].replace(/^and /, "").trim())) fault("claim", `${x.v}, not ${g[1]}`); }); }],
+    [new RegExp(`^The gap is (${NUM})(.*)$`), (m) => { const l = itemsOf(dimension ?? "m").list; same(amount(m[1], m[2]), l[0].value - l.at(-1).value, "gap"); }],
+    [/^Models differ from each other by more than that/, () => { const g = itemsOf(dimension ?? (f.scenario.length > 1 ? "s" : "m")); const E = itemEnd() ?? end; const s = Math.max(...g.map((x) => { const [a, b] = range(x.g, E); return b - a; })); if (s <= g.list[0].value - g.list.at(-1).value) fault("claim", "they do not"); }],
+    [new RegExp(`^In (\\d{4}) it was the other way round: (${NUM}) for (.*?) and (${NUM}) for (.*)$`), (m) => { const d = dimension ?? "m"; const g = itemsOf(d); for (const [v, l] of [[m[2], m[3]], [m[4], m[5]]]) { const x = g.find((q) => labelOf(d, q.v)(l)); numbers++; const t = x && med(x.g, Number(m[1])); const p = printed(v); if (t === undefined) fault("claim", `no ${l}`); else { const k = Object.values({ a: 1, ...MAG }).find((q) => Math.abs(t * U.size / q - p.v) <= p.half * 1.02); if (!k) fault("number", `${l} in ${m[1]}: says ${v}, is ${show(t)}`); } } }],
+    [/^From (\d{4}), (.*)$/, (m) => { const d = dimension ?? "m"; const g = itemsOf(d); const E = itemEnd() ?? end; const [first, ...rest] = g.list; const lastOne = g.list.at(-1); const cut = (x) => { const label = m[2].split(/ and (?=[^ ]+(?: [^ ]+){0,3} (?:falls?|rises?|grows?|stays?|goes|go|more than|roughly) )/); return label; }; const parts = cut(); for (const p of parts) { const x = g.list.find((q) => { const t = /^(.*?) (?:falls?|rises?|grows?|stays?|goes|go|more than|roughly)\b/.exec(p)?.[1]; return t && labelOf(d, q.v)(t); }); if (!x) { unread.push(`part: ${p}`); continue; } headMove(med(x.g, Number(m[1])), x.value, p.replace(/ by (\d)/, " by about $1").replace(/ by half/, " by about half").replace(/ ([a-z]+)fold/, " about $1fold").replace("about about", "about"), `since ${m[1]}, ${x.v}`) || unread.push(`part: ${p}`); } }],
+    [new RegExp(`^In (\\d{4}), (.*?) is lowest at (${NUM})(.*?) and (.*?) highest at (${NUM})(.*?)(?:, (twice|[\\d.]+ times) as much)?$`), (m) => { const E = Number(m[1]), g = both.length ? both : lead; const [lo, hi] = range(g, E); same(amount(m[3], m[4]), lo, "lowest"); same(amount(m[6], m[7]), hi, "highest"); who(m[2], lo, E); who(m[5], hi, E); if (m[8]) times(m[8].replace(" times", ""), hi / lo, "ratio"); }],
+    [new RegExp(`^The (?:median|middle result) of the (\\w+) is (${NUM})(.*)$`), (m) => { const g = both.length ? both : lead; if (counted(m[1]) !== at(g, end).length) fault("count", `${g.length}`); same(amount(m[2], m[3]), med(g, Number(/In (\d{4}),/.exec(text)?.[1]) || end), "median"); }],
+    [/^Most move the same way from (\d{4}); (.*?) (?:goes|go) the other way/, (m) => { const d = both.map((x) => ({ m: short(x.m), d: dir(x.y.get(Number(m[1])), x.y.get(end)) })); const up = d.filter((x) => x.d > 0), down = d.filter((x) => x.d < 0); const odd = up.length >= down.length ? down : up; const n = m[2].split(/, | and /); if (n.length !== odd.length || n.some((q) => !odd.some((o) => sameModel(o.m, q)))) fault("claim", JSON.stringify(d)); if (Math.max(up.length, down.length) <= d.length / 2) fault("claim", `“most”: ${up.length} up, ${down.length} down of ${d.length}`); }],
+    [/^(.*) shows? hardly any change from (\d{4})/, (m) => { for (const n of m[1].split(/, | and /)) { const x = byName(both, n); if (!x || dir(x.y.get(Number(m[2])), x.y.get(end))) fault("claim", n); } }],
+    [new RegExp(`(still emits|stands at) (${NUM})(.*?) in (\\d{4})$`), (m) => { const n = /(?:The closest, |Of the others, )?([^ ,]+(?: “42”)?)(?:,| comes| does)/.exec(m.input)?.[1]; const g = lead.filter((x) => x.y.has(Number(m[4]))); const x = m.input.startsWith("It ") ? lead[0] : byName(g, n); if (!x) return unread.push(m.input); same(amount(m[2], m[3]), x.y.get(Number(m[4])), `${n} last`); if (m[1] === "still emits" && x.y.get(Number(m[4])) < 0) fault("sign", "emits a negative amount"); }],
+    [new RegExp(`^(\\S+) is furthest away, at (${NUM})(.*)$`), (m) => { const x = byName(lead, m[1]); const E = Math.min(...lead.map((q) => Math.max(...q.y.keys())), turn.years.at(-1) ?? 9999); if (x) { same(amount(m[2], m[3]), x.y.get(E) ?? [...x.y.values()].at(-1), "furthest"); } }],
+    [/^Those that run to (\d{4}) do not get there later either/, () => {}],
+    [/^(Under|In the) (.*?) (none|it|both|all|\w+ of \w+)(?: \w+)? (?:does|do|gets there)( too| either)?$/, (m) => { const g = second(m[2]); if (!g) return; const n = g.filter((x) => [...x.y].some(([y, v]) => y >= 2020 && v <= 0)).length; if (/net zero/.test(say)) { numbers++; if (m[3] === "none" ? n : /of/.test(m[3]) ? counted(m[3].split(" ")[0]) !== n || counted(m[3].split(" ")[2]) !== g.length : n !== g.length) fault("count", `${n} of ${g.length} reach it`); } }],
+    [/gets there (between|in) \d{4}|^Results (are published|end|start)|^These are model results|^One model shows|^Models differ because|^“.*” means that|^Their highest warming|^Only the .* scenario has results here|^There (is|are) no separate|not (published|reported) (here|separately)|have? no results|not in this data|This study has no/, (m) => { const u = /^Results are published for (\d{4}) and (\d{4}) but not (\d{4}), so this uses (\d{4})/.exec(m.input); if (u) { numbers++; const w = Number(u[3]); const lo = known.filter((y) => y < w).at(-1), hi = known.find((y) => y > w); if (known.includes(w) || lo !== Number(u[1]) || hi !== Number(u[2])) fault("claim", `published ${lo}, ${hi}`); } }],
+  ];
+  function second(t) { const s = f.scenario.slice(1).find((x) => kindOf(x) === kindSaid(t)); if (!s) { fault("scenario", `“${t}” is not among ${f.scenario}`); return; } const g = at(by({ s }), end).filter((x) => (both.length ? both : lead).some((z) => z.m === x.m)); return g.length ? g : at(by({ s }), end); }
+  function who(n, value, y = end) { const x = byName(at(lead, y), n); if (!x || Math.abs(x.y.get(y) - value) > Math.abs(value) * 1e-6) fault("claim", `${n} is not the one with ${show(value)}`); }
+  function extreme(x, E, high) { return [...x.y].filter(([y]) => y <= E && (turn.years.length < 2 || y >= turn.years[0])).sort((a, b) => a[0] - b[0]).reduce((a, b) => ((high ? b[1] > a[1] : b[1] < a[1]) ? b : a))[0]; }
+  function peakEnd() { return Number(/(?:By|In) (\d{4}) (?:it|they)/.exec(text)?.[1] ?? end); }
+  function ranked() { const d = / gives the | and .* share/.test(say) && !dimension ? "m" : / in \d{4} (is|are) (highest|lowest)/.test(say) ? "s" : dimension ?? "m"; const l = itemsOf(d).list.filter((x) => d !== "r" || x.v !== "World"); if (/lowest|least|smallest|smaller/.test(say)) l.reverse(); return Object.assign(l, { d }); }
+  function higher(m) { const d = dimension ?? "s"; const g = itemsOf(d); const E = itemEnd() ?? end; const x = g.list.find((q) => labelOf(d, q.v)(d === "s" ? `${m[2]} ${m[3]}` : m[3])); if (!x) return fault("claim", `who is “${m[3]}”`); const o = g.list.find((q) => q !== x); const n = g.common.filter((c) => x.g.find((z) => z.m === c).y.get(E) > o.g.find((z) => z.m === c).y.get(E)).length; const w = /^Both/.test(m[1]) ? 2 : counted(m[1].replace(/^All /, "").split(" ")[0]); numbers++; if (n !== w) fault("count", `${n} of ${g.common.length} give the higher figure`); }
+
+  const run = (list, s) => { sentences++; for (const [re, f1] of list) { const m = re.exec(s); if (m) { claims++; try { f1(m); } catch (error) { unread.push(`${s}  (${error.message})`); } return; } } unread.push(s); };
+  if (say) run(heads, say.replace(/^That does not change the picture: (.)/, (_, c) => c.toUpperCase()));
+  // "In between" starts with the extremes in front of it; everything else is one claim per sentence.
+  const parts = text.replace(/ \[1\]/g, "").split(/(?<=[a-z\d)”%°CO2JW])\.(?:\s+|$)(?=[A-Z“]|$)/).map((s) => s.trim()).filter(Boolean);
+  for (let i = 0; i < parts.length; i++) { if (/^The lowest is “/.test(parts[i]) && parts[i + 1]) { parts[i + 1] = `${parts[i]}. ${parts[i + 1]}`; continue; } run(lines, parts[i].replace(/\.$/, "")); }
+
+  // ----- what a reader would trip over
+  const pct = /by about (\d+)%/.exec(say), ends = new RegExp(`goes from (${NUM}).*? to (${NUM})`).exec(text);
+  if (pct && ends) { const p = Math.abs(printed(ends[2]).v / printed(ends[1]).v - 1) * 100; if (Math.abs(p - Number(pct[1])) > Math.max(4, Number(pct[1]) * 0.1) && p < 400) fault("rounding", `headline ${pct[1]}%, the printed ends give ${p.toFixed(0)}%`); }
+  const e2 = /from (\S+) to (\S+?)[ .,]/.exec(text); if (e2 && e2[1] === e2[2]) fault("rounding", `“${e2[0]}”`);
+  if (/undefined|NaN|\|| {2}|\ba [aeiou]\w+ (?=share)|the the/.test(all)) fault("words", all.match(/.{0,20}(undefined|NaN|\||the the).{0,20}/)?.[0] ?? "spacing");
+  if (say.length > 190) fault("words", `long headline, ${say.length} characters`);
+  return { turn, faults, unread, rows: rows.length };
+}
+
+for (const turn of data.turns) {
+  try { out.push(await check(turn)); } catch (error) { out.push({ turn, faults: [{ kind: "check-broke", text: String(error.stack).slice(0, 300) }], unread: [] }); }
+}
+const tally = {};
+for (const o of out) for (const k of new Set(o.faults.map((x) => x.kind))) tally[k] = (tally[k] ?? 0) + 1;
+const summary = { run: name, commit: data.commit, asked: data.started, turns: out.length, withNumbers: out.filter((o) => o.turn.reply?.filters).length, sentences, claims, numbers, unread: out.reduce((n, o) => n + o.unread.length, 0), flagged: out.filter((o) => o.faults.some((x) => x.kind !== "note")).length, tally };
+writeFileSync(new URL(`${name}.check.json`, here), JSON.stringify({ ...summary, results: out.map((o) => ({ id: o.turn.id, q: o.turn.q, faults: o.faults, unread: o.unread })) }, null, 1));
+const show = process.argv.includes("--all") ? out : out.filter((o) => o.faults.length || o.unread.length);
+const md = `# Check of ${name}\n\n${JSON.stringify(summary, null, 1)}\n\n${show.map((o) => `**${o.turn.id} ${o.turn.q}** (${o.turn.line ?? ""})\n\n> ${o.turn.reply?.headline ?? ""}\n>\n> ${(o.turn.reply?.text ?? "").replace(/\n+/g, " / ")}\n\n${o.faults.map((x) => `- ${x.kind}: ${x.text}`).join("\n")}${o.unread.length ? `\n${o.unread.map((x) => `- unread: ${x}`).join("\n")}` : ""}\n`).join("\n")}`;
+writeFileSync(new URL(`${name}.check.md`, here), md);
+console.log(JSON.stringify(summary, null, 1));
