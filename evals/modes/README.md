@@ -44,6 +44,22 @@ With a hung model the first 7 turns, asked together, waited 25 s; the rest were 
 The wordings for the no-model mode were written after reading its failures on this same question set, so 86% is flattering.
 The model mode was not run again on this commit.
 
+## Results service left alone after a time-out (commit c959adb, measured on 6e13bae, files `rest-*`)
+
+After a lookup times out and no other succeeded, further lookups fail at once for 30 s, then one is tried.
+
+| Results API | Turns right | Honest errors | No reply | Median | Slowest |
+| --- | --- | --- | --- | --- | --- |
+| hangs | 28/55 (was 27) | 23 | 0 | 2.3 s (was 17.5) | 16.6 s (was 44.7) |
+| stalls | 28/55 (was 27) | 23 | 0 | 2.3 s (was 17.8) | 17.2 s (was 46.6) |
+
+The slowest turns are the first ones, asked together: they wait out the limit once, plus the model's time. Each run was
+over before the 30 s had passed, so the single try afterwards is covered by the unit tests only. Part of the gain comes
+from the lower limit, and answers of other parts changed between the two commits as well.
+
+The limit went from 20 to 12 s after timing 224 healthy lookups on the live API from the development machine
+(`latency-*`, commit 5dd2cf1): median 0.12 s, 95% within 0.33 s, slowest 1.3 s. That is one short run on one day, not from the VM.
+
 ## How far to trust this
 
 - Other programs used the same GPU during most runs except the load test, so times of different runs do not compare well. The
