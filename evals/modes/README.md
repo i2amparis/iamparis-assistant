@@ -39,8 +39,8 @@ Leaving readers: `results/disconnect.json`, `after-disconnect.json`. Load, after
   It ran on the `before` commit, after a minute of warming up, with nobody else using the model.
 - `flood` was stopped by hand both times. `complete-timeout.mjs` tests that case directly.
 - In `disconnect.json`, `conversationFreeAfterMs` includes answering the next message.
-- In `faults-*.md`, `says "not published"` is a word search: with a faulty model, 1 of the hits is a wrong reading of a question
-  and can occur in a healthy run too. `empty` cannot be told apart from an API that really has no data.
+- In `faults-*.md`, `says "not published"` is a word search: with a faulty model the single hit is "China has no results for this": the rules
+  take China for a model, though the numbers for China are shown. `empty` cannot be told apart from an API that really has no data.
 - `after-*` results were taken with ASSISTANT_DEBUG=1, which adds the trace to replies.
 
 ## Files
