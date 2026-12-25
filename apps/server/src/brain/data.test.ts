@@ -5,7 +5,7 @@ import { levels, perHead } from "./again.ts";
 import { tidy, topPlaces } from "./data.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import type { Request } from "./understand.ts";
-import { alike, candidatePaths, mixOf, pairOf, restore, shareOf } from "./variables.ts";
+import { alike, candidatePaths, changeAsked, mixOf, pairOf, restore, shareOf, wholeOf } from "./variables.ts";
 
 const row = (modelName: string, years: Record<string, number>, over: Partial<ResultRow> = {}): ResultRow => ({
   workspace_code: "world-headed",
@@ -147,5 +147,30 @@ describe("two models that move apart", () => {
   it("does not give a middle that neither of them has", () => {
     expect(told(72, 101)).toMatch(/fall by about 28% in GCAM but stay roughly level in MUSE/);
     expect(told(106, 125)).toMatch(/rise by 6 to 25%/);
+  });
+});
+
+describe("change and shares between countries", () => {
+  const co2 = (region: string, from: number, to: number) => ["gcam", "muse", "e3me"].map((m) => row(m, { "2020": from, "2050": to }, { region, variable: "Emissions|CO2", unit: "Mt CO2/yr" }));
+  const rows = [...co2("CHN", 10800, 8100), ...co2("IND", 2500, 6400), ...co2("USA", 4800, 3800), ...co2("JPN", 1000, 500)];
+  it("ranks a cut by the change, not by the level", () => {
+    const question = "Which country cuts CO2 emissions the most by 2050?";
+    expect(changeAsked(question)).toEqual({ down: true, percent: false });
+    const top = topPlaces(rows, "PR_CurPol_CP", "2050", true, 6, changeAsked(question));
+    expect(top.standing.map((s) => s.region)).toEqual(["CHN", "USA", "JPN", "IND"]);
+    const reply = answer(top.rows, "highest", question, ["2050"]);
+    expect(reply.headline).toMatch(/fall most in China between 2020 and 2050: by 2.7 billion tonnes/);
+    expect(reply.text).toMatch(/In percent, Japan changes most of the four shown, by 50%/);
+  });
+  it("ranks growth the other way round, and by percent when asked how fast", () => {
+    expect(topPlaces(rows, "PR_CurPol_CP", "2050", false, 6, changeAsked("Which country grows its emissions the most?")).standing[0].region).toBe("IND");
+    expect(topPlaces(rows, "PR_CurPol_CP", "2050", true, 6, changeAsked("Which country cuts CO2 the fastest?")).standing[0].region).toBe("JPN");
+    expect(changeAsked("Which country emits the most CO2?")).toBeUndefined();
+  });
+  it("gives a country as a share of the world inside each model", () => {
+    const world = ["gcam", "muse", "e3me"].map((m) => row(m, { "2020": 36000, "2050": 32400 }, { region: "World", variable: "Emissions|CO2", unit: "Mt CO2/yr" }));
+    const reply = answer([...world, ...co2("CHN", 10800, 8100)], "trend", "What share of global CO2 emissions comes from China?");
+    expect(reply.headline).toMatch(/^China makes up about 25% of global CO2 emissions in 2050/);
+    expect(wholeOf("What share of global CO2 emissions comes from transport?")).toBeUndefined();
   });
 });

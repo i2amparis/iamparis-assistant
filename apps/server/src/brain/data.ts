@@ -4,10 +4,10 @@ import { curatedPick, headlineScenarios, isGeneralStudy, scenarioLabel } from ".
 import type { Results } from "../tools/results.ts";
 import { inEu, namedFacets } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
-import { composeInsight, median } from "./insight.ts";
+import { composeInsight, goalOf, median } from "./insight.ts";
 import { lowerFirst, modelLabel, regionLabel, upperFirst, variableName } from "./names.ts";
 import { adds, type Request } from "./understand.ts";
-import { alike, asksShare, mixOf, onlyPartOf, pairOf, resolveVariable, restore, shareOf, splitTopics } from "./variables.ts";
+import { alike, asksShare, changeAsked, mixOf, onlyPartOf, pairOf, resolveVariable, restore, shareOf, splitTopics, wholeOf } from "./variables.ts";
 
 export type Found = {
   kind: "found";
@@ -17,6 +17,8 @@ export type Found = {
   notices: string[];
   notes: string[];
   alternatives: Partial<Record<Dimension, string[]>>;
+  /** For a ranking of countries: all that were ranked, in order, also those that are not shown. */
+  standing?: { place: string; region: string; value: number; year: string; /** The value is the change from 2020. */ change: boolean; /** Too few models report it to be ranked: the names of those that do. */ only?: string[] }[];
 };
 export type Missing = {
   kind: "missing";
@@ -137,7 +139,7 @@ const euMembers = new Set("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN I
  * models per country, a median is no help: then only the models that cover all of them count.
  * `beyond` names countries that would rank first by the few models that do report them.
  */
-export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, lowest: boolean, n: number): { rows: ResultRow[]; note: string; beyond?: string } {
+export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, lowest: boolean, n: number, change?: { percent: boolean }): { rows: ResultRow[]; note: string; beyond?: string; standing: NonNullable<Found["standing"]> } {
   rows = rows.filter((r) => r.scenario === scenario);
   // Results come every few years: a year in between is read from the nearest one.
   const published = [...new Set(rows.flatMap((r) => Object.entries(r.years).filter(([, v]) => v !== null).map(([y]) => y)))];
@@ -145,7 +147,7 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   // One country can have two codes ("IND" and "India"); each model counts once.
   const at = new Map<string, Map<string, ResultRow>>();
   for (const r of rows) {
-    if (typeof r.years[year] !== "number") continue;
+    if (typeof r.years[year] !== "number" || (change && (year === "2020" || typeof r.years["2020"] !== "number"))) continue;
     const place = at.get(regionLabel(r.region)) ?? new Map<string, ResultRow>();
     if (!place.has(r.modelName)) place.set(r.modelName, r);
     at.set(regionLabel(r.region), place);
@@ -156,8 +158,14 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   const shared = models.filter((m) => covered.every(([, of]) => of.has(m)));
   const same = most < 3 && shared.length > 0;
   const used = covered.map(([place, of]) => [place, [...of.values()].filter((r) => !same || shared.includes(r.modelName))] as const);
-  const value = (list: ResultRow[]) => median(list.map((r) => r.years[year]!));
-  const ranked = used.sort((a, b) => (lowest ? 1 : -1) * (value(a[1]) - value(b[1]))).slice(0, Math.max(3, Math.min(n, 8)));
+  const level = (list: ResultRow[], y: string) => median(list.map((r) => r.years[y]!));
+  const by = (r: ResultRow) => (change ? (change.percent ? r.years[year]! / r.years["2020"]! - 1 : r.years[year]! - r.years["2020"]!) : r.years[year]!);
+  const value = (list: ResultRow[]) => median(list.map(by));
+  // From next to nothing any growth is a thousand percent.
+  const large = Math.max(0, ...used.map(([, l]) => (change ? level(l, "2020") : 0)));
+  const counted = change?.percent ? used.filter(([, l]) => l.every((r) => r.years["2020"]! > 0) && level(l, "2020") >= large * 0.01) : used;
+  const order = counted.sort((a, b) => (lowest ? 1 : -1) * (value(a[1]) - value(b[1])));
+  const ranked = order.slice(0, Math.max(3, Math.min(n, 8)));
   const few = Math.ceil(most / 2);
   // Countries that most models only report inside a larger region ("Germany" in the EU) can fill the
   // top of the list; then the models that tell the most countries apart decide, alone.
@@ -165,13 +173,14 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   if (most > 2 && wide.length && wide.length < most) {
     const lead = ranked[0] && value(ranked[0][1]);
     const ahead = [...at].filter(([, m]) => m.size * 2 < most && (lowest ? value([...m.values()]) < lead! : value([...m.values()]) > lead!)).length;
-    if (ahead > 3) return topPlaces(rows.filter((r) => wide.includes(r.modelName)), scenario, wanted, lowest, n);
+    if (ahead > 3) return topPlaces(rows.filter((r) => wide.includes(r.modelName)), scenario, wanted, lowest, n, change);
   }
   const first = ranked[0] && value(ranked[0][1]);
   const last = ranked.at(-1) && value(ranked.at(-1)![1]);
   const better = (a: number, b?: number) => b !== undefined && (lowest ? a < b : a > b);
   const out = [...at]
     .filter(([, m]) => m.size * 2 < most)
+    .filter(() => !change?.percent)
     .map(([place, m]) => ({ place: /^(United|Netherlands|Philippines)/.test(place) ? `the ${place}` : place, v: value([...m.values()]) }))
     .sort((a, b) => (lowest ? 1 : -1) * (a.v - b.v));
   const and = (names: string[]) => (names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -179,8 +188,11 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   const among = out.filter((o) => better(o.v, last) && !above.includes(o.place)).map((o) => o.place);
   return {
     rows: ranked.flatMap(([, list]) => list),
+    standing: order.map(([place, list]): NonNullable<Found["standing"]>[number] => ({ region: list[0].region, place, value: value(list), year, change: Boolean(change) })).concat(
+      [...at].filter(([, m]) => m.size * 2 < most).map(([place, m]) => ({ region: [...m.values()][0].region, place, value: value([...m.values()]), year, change: Boolean(change), only: [...m.keys()].map(modelLabel) })),
+    ),
     note: `Ranked among the ${covered.length} countries ${most > 2 ? `that at least ${few} of the models report` : "this study reports separately"}.${among.length ? ` ${and(among.slice(0, 4))} would rank here too, but fewer models report ${among.length === 1 ? "it" : "them"}.` : ""}`,
-    beyond: above.length ? `${above.length > 3 ? `${above.slice(0, 3).join(", ")} and ${above.length - 3} more` : and(above)} ${above.length === 1 ? "comes" : "come"} out ${lowest ? "lower" : "higher"} still, but fewer than ${few} models report ${above.length === 1 ? "it" : "them"}.` : undefined,
+    beyond: above.length && !change ? `${above.length > 3 ? `${above.slice(0, 3).join(", ")} and ${above.length - 3} more` : and(above)} ${above.length === 1 ? "comes" : "come"} out ${lowest ? "lower" : "higher"} still, but fewer than ${few} models report ${above.length === 1 ? "it" : "them"}.` : undefined,
   };
 }
 /** Slips in the reading of a message that its own words put right. */
@@ -258,16 +270,26 @@ export async function findData(
   // "And in 2030?" after a ranking of countries asks for the same ranking.
   const goalBefore = keep.previous?.goal ?? "";
   const goesOn = !ranksPlaces.test(text) && ranksPlaces.test(goalBefore) && (keep.previous?.filters.region?.length ?? 0) > 2 && !request.places.some((p) => !euWords.test(norm(p))) && text.split(/\s+/).length <= 5 && /\b(in|by) \d{4}\b|\b(lowest|least|highest|most)\b/i.test(text);
-  const ranking = (ranksPlaces.test(text) || goesOn) && !request.models.length;
+  const ranking = (ranksPlaces.test(text) || goesOn) && !/\b(which|what) models?\b/i.test(text);
+  const change = ranking ? changeAsked(goesOn ? goalBefore : text) : undefined;
   // "And in 2050?" after a share asks for the share.
-  const shareOn = asksShare.test(goalBefore) && !asksShare.test(text) && text.split(/\s+/).length <= 5 && /\b(in|by) \d{4}\b|^(and |same )?for\b|^same\b/i.test(text);
+  const shareOn = asksShare.test(goalBefore) && !asksShare.test(text) && text.split(/\s+/).length <= 5 && /\b(in|by) \d{4}\b|^(and |same |what about |how about )?(for|in)\b|^same\b/i.test(text);
+  // "What share of global CO2 comes from China?": the world and China, not what China burns.
+  const whole = ranking || !request.places.length ? undefined : wholeOf(shareOn ? goalBefore : text);
+  const members = whole ? request.places.filter((p) => !(whole === "EU" ? euWords : worldWords).test(norm(p))) : [];
+  if (whole && members.length === 1) {
+    if (/\bemissions?\b|\bco2\b/i.test(shareOn ? goalBefore : text) && !/\bemissions?\b/i.test(request.topic)) request = { ...request, topic: "CO2 emissions" };
+    request = { ...request, places: [whole, members[0]], topic: request.topic.replace(/\b(global|world(wide)?|shares?( of)?)\b/gi, "").trim() || "CO2 emissions" };
+    topics = splitTopics(request.topic);
+  }
+  const ofPlace = Boolean(whole && members.length === 1);
   const inEurope = wantsEu || /\b(eu|european|member states?)\b/i.test(goesOn ? goalBefore : text);
   const general = named.codes ? order : order.slice(0, (keep.study ? 1 : 0) + 2 + wide.length);
 
   type Option2 = { code: string; variables: string[]; regions: string[]; region: string[]; lacking: string[] };
   const look = async (code: string): Promise<Option2 | undefined> => {
     const available = await distinct("variable", { workspace_code: [code] });
-    const mix = ranking ? undefined : (shareOf(shareOn ? goalBefore : text, request.topic, available) ?? mixOf(`${request.topic} ${text}`, available));
+    const mix = ranking || ofPlace ? undefined : (shareOf(shareOn ? goalBefore : text, request.topic, available) ?? mixOf(`${request.topic} ${text}`, available));
     const variables = mix ?? alike(topics.map((t) => resolveVariable(t, available, code)).filter((v): v is string => Boolean(v)), available, text);
     if (!variables.length || (!mix && variables.length < topics.length)) return undefined;
     const regions = await distinct("region", { workspace_code: [code], variable: [...new Set(variables)] });
@@ -450,9 +472,11 @@ export async function findData(
   const same = oneUnit(loaded);
   let { rows } = same;
   const notes = [...euNote, ...same.notes];
+  let standing: Found["standing"];
   if (ranking) {
-    const top = topPlaces(rows, scenario[0], request.years.length === 1 ? request.years[0] : "2050", request.ask === "lowest" || (goesOn && !/\b(highest|most)\b/i.test(text) && /\b(lowest|least|smallest)\b/i.test(`${goalBefore} ${text}`)), Number(/\btop (\d+)\b/i.exec(text)?.[1] ?? 6));
+    const top = topPlaces(rows, scenario[0], request.years.length === 1 ? request.years[0] : "2050", change ? change.down : request.ask === "lowest" || (goesOn && !/\b(highest|most)\b/i.test(text) && /\b(lowest|least|smallest)\b/i.test(`${goalBefore} ${text}`)), Number(/\btop (\d+)\b/i.exec(text)?.[1] ?? 6), change);
     rows = top.rows;
+    standing = top.standing;
     best.region = [...new Set(rows.map((r) => r.region))];
     notes.push(top.note);
     if (top.beyond) notices.push(top.beyond);
@@ -473,11 +497,13 @@ export async function findData(
   const draft: Draft = { filters, years: request.years, goal: goesOn || shareOn ? goalBefore : text, assumed };
   // The plan keeps the whole path; the answer decides which years it talks about.
   const plan = buildPlan({ ...draft, years: [] }, rows);
+  goalOf.set(plan, draft.goal);
   const near = ["World", "EU", "CHN", "USA", "IND", "DEU", "FRA", "ESP", "GRC"].filter((r) => best.regions.includes(r));
   return {
     kind: "found",
     draft,
     plan,
+    standing,
     assumed,
     notices,
     notes,

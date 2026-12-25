@@ -37,7 +37,7 @@ import {
   type UnitInfo,
   type VariableInfo,
 } from "./names.ts";
-import { asksShare } from "./variables.ts";
+import { asksShare, changeAsked, wholeOf } from "./variables.ts";
 
 export type Ask =
   | "trend"
@@ -69,6 +69,9 @@ export type InsightInput = {
 export type Insight = Required<
   Pick<Reply, "headline" | "text" | "blocks" | "scope" | "followups" | "sources" | "notes">
 >;
+
+/** The question a selection answers: "and in 2030?" goes on with the one before it. Set where the rows are chosen. */
+export const goalOf = new WeakMap<Plan, string>();
 
 type Series = {
   model: string;
@@ -1546,8 +1549,109 @@ function composeAgreement(story: Story): Partial<Insight> {
   };
 }
 
+/** "What share of global CO2 comes from China?": the place over the whole inside each model, then the middle. */
+function composePlaceShare(story: Story): Partial<Insight> | undefined {
+  const [whole, place] = story.regions;
+  const of = story.group({ region: whole }).flatMap((total) => {
+    const own = story.group({ region: place }).find((s) => s.model === total.model);
+    const points = [...total.points].flatMap(([y, v]): [number, number][] => (v > 0 && own && has(own, y) ? [[y, (at(own, y) / v) * 100]] : []));
+    return points.length ? [{ ...total, points: new Map(points) }] : [];
+  });
+  const span = spanOf(story, of);
+  if (!span) return undefined;
+  const { base, end } = span;
+  const shown = of.filter((s) => has(s, end));
+  const n = shown.length;
+  const percent = (v: number) => `${v > 0 && v < 0.95 ? formatValue(v, 1) : Math.round(v)}%`;
+  const { top, low, high, bottom } = ends(shown, end);
+  const before = base < end && shown.every((s) => has(s, base)) ? medianAt(shown, base) : undefined;
+  const total = variableIn(story.variables[0], whole);
+  const years = yearsOf(shown).filter((y) => y <= Math.max(end, 2050) && story.inRange(y));
+  return {
+    headline: headlineOf(`${regionLabel(place)} makes up about ${percent(medianAt(shown, end))} of ${total} in ${end}`, story.phrase && ` ${story.phrase}`),
+    text: fit([
+      notice(story),
+      missingYear(story, of, end),
+      {
+        text:
+          n === 1
+            ? `This is what ${story.model(shown[0].model)} gives [1].`
+            : `That is the ${n > 2 ? middle(story) : "midpoint"} of ${count(n)} models, which run from ${percent(bottom)} (${story.model(low.model)}) to ${percent(high)} (${story.model(top.model)}) [1].`,
+        rank: 1,
+      },
+      before !== undefined && { text: `In ${base} it was ${percent(before)}.`, rank: 1 },
+      { text: "Each share is worked out inside one model.", rank: 3 },
+      caveat(story),
+    ]),
+    blocks: [
+      {
+        type: "chart",
+        kind: years.length > 1 ? "line" : "bar",
+        title: `${regionLabel(place)}, share of ${total}`,
+        unit: "%",
+        unitShort: "%",
+        years,
+        series: shown.slice(0, maxLines).map((s, i) => ({ id: s.model, label: story.model(s.model), values: years.map((y) => (has(s, y) ? tidy(at(s, y)) : null)), ...(i === 0 ? { emphasis: true } : {}) })),
+        caption: "One line per model.",
+      },
+    ],
+    notes: leftOut(story, { ...span, base: end, kept: shown, dropped: without(of, shown) }),
+  };
+}
+
+/** "Which country cuts CO2 the most?": countries by how much they change from 2020, not by where they end. */
+function composeChange(story: Story, change: { down: boolean; percent: boolean }): Partial<Insight> | undefined {
+  const wanted = story.focus ?? 2050;
+  const years = yearsOf(story.all).filter((y) => y > 2020 && story.group({ region: story.regions[0] }).some((s) => has(s, y)));
+  const end = nearest(years, wanted);
+  if (end === undefined) return undefined;
+  const items = story.regions.flatMap((region) => {
+    const group = story.group({ region }).filter((s) => has(s, 2020) && has(s, end));
+    if (!group.length) return [];
+    const relative = group.filter((s) => at(s, 2020) > 0).map((s) => (at(s, end) / at(s, 2020) - 1) * 100);
+    return [{ value: region, label: story.label("region", region), group, before: medianAt(group, 2020), amount: medianAt(group, end), moved: median(group.map((s) => at(s, end) - at(s, 2020))), percent: relative.length ? median(relative) : undefined }];
+  });
+  const size = (i: (typeof items)[number]) => (change.percent ? (i.percent ?? 0) : i.moved);
+  items.sort((a, b) => (change.down ? size(a) - size(b) : size(b) - size(a)));
+  if (items.length < 2) return undefined;
+  const [first, second] = items;
+  const name = story.info.name;
+  const verb = story.verb(change.down ? "fall" : /energy|capacity|money/.test(story.info.kind) ? "grow" : "rise");
+  const said = (i: (typeof items)[number]) => (change.percent ? `${percentOf(i.percent ?? 0)}%` : story.alone(Math.abs(i.moved)));
+  const right = (i: (typeof items)[number]) => (change.down ? size(i) < 0 : size(i) > 0);
+  const byPercent = items.filter((i) => i.percent !== undefined && right(i)).sort((a, b) => (change.down ? a.percent! - b.percent! : b.percent! - a.percent!))[0];
+  const models = items.map((i) => i.group.length);
+  const one = unique(items.flatMap((i) => i.group.map((s) => s.model)));
+  return {
+    headline: headlineOf(
+      right(first)
+        ? `${name} ${verb} most in ${first.label} between 2020 and ${end}: by ${said(first)}`
+        : `${name} ${story.verb("do")} not ${change.down ? "fall" : "rise"} in any of these countries between 2020 and ${end}`,
+      story.phrase && ` ${story.phrase}`,
+    ),
+    text: fit([
+      notice(story),
+      missingYear(story, story.group(), end),
+      { text: right(second) ? `Next is ${second.label} with ${said(second)} [1].` : `In ${second.label} the change is ${story.say(second.moved)} [1].`, rank: 1 },
+      change.percent
+        ? { text: `In ${first.label} that is from ${story.span(first.before, first.amount).replace(" to ", " to ")}.`, rank: 1 }
+        : byPercent && byPercent.percent! < 1000 && { text: byPercent === first ? `That is also the largest change in percent of the ${count(items.length)} shown: ${percentOf(byPercent.percent!)}%.` : `In percent, ${byPercent.label} changes most of the ${count(items.length)} shown, by ${percentOf(byPercent.percent!)}%.`, rank: 1 },
+      one.length === 1
+        ? { text: `All figures come from ${story.model(one[0])}.`, rank: 1, para: 2 }
+        : { text: `The change is worked out inside each model; each figure is the median of the ${Math.min(...models) === Math.max(...models) ? count(models[0]) : `${count(Math.min(...models))} to ${count(Math.max(...models))}`} models that report the place.`, rank: 1, para: 2 },
+      caveat(story),
+    ]),
+    blocks: [
+      ...(change.percent ? [] : [{ ...barChart(story, items.map((i) => ({ label: upperFirst(i.label), value: i.moved })), end), title: `Change in ${name} between 2020 and ${end}` }]),
+      itemTable(story, "region", items, 2020, end),
+    ],
+    notes: [],
+  };
+}
+
 /** "What share of electricity is solar?": the part over the whole inside each model, then the middle. */
 function composeShare(story: Story): Partial<Insight> | undefined {
+  if (story.variables.length === 1) return composePlaceShare(story);
   const whole = story.variables.find((v) => story.variables.every((x) => x === v || x.startsWith(`${v}|`)));
   const parts = story.variables.filter((v) => v !== whole);
   if (!whole || !parts.length) return undefined;
@@ -1576,7 +1680,7 @@ function composeShare(story: Story): Partial<Insight> | undefined {
   const total = variableIn(whole, region);
   const label =
     parts.length > 1 ? name : (/\|(Coal|Gas|Oil|Nuclear|Hydro|Biomass|Wind|Solar|Geothermal|Electricity|Hydrogen)$/.exec(parts[0])?.[1].replace(/^Hydro$/, "hydropower").toLowerCase() ?? name);
-  const verb = parts.length > 1 ? "make" : /emissions$|s$/.test(label) && label !== "gas" ? "make" : "makes";
+  const verb = parts.length > 1 ? "make" : /emissions\b|s$/.test(label) && label !== "gas" ? "make" : "makes";
   const before = base < end && shown.every((s) => has(s, base)) ? medianAt(shown, base) : undefined;
   const years = yearsOf(shown).filter((y) => y <= Math.max(end, 2050) && story.inRange(y));
   const lines = shown.slice(0, maxLines);
@@ -2067,10 +2171,16 @@ export function composeInsight(given: InsightInput): Insight {
   const several = story.variables.length > 1 || story.regions.length > 1;
   // "And in 2050?" after a share: a total next to its own parts is only ever fetched for a share.
   const partsOf = question.split(/\s+/).length <= 5 && story.variables.slice(1).every((v) => v.startsWith(`${story.variables[0]}|`));
-  const share = story.variables.length > 1 && (asksShare.test(question) || partsOf) ? composeShare(story) : undefined;
+  const goal = goalOf.get(given.plan) ?? question;
+  const placeShare = story.variables.length === 1 && story.regions.length === 2 && wholeOf(goal) !== undefined && (isWorld(story.regions[0]) || /^EU/.test(story.regions[0]));
+  const change = story.variables.length === 1 && story.regions.length > 2 ? changeAsked(goal) : undefined;
+  const changed = change && /\b(countr\w+|nations?|states?|emitters?|who|where)\b/i.test(goal) ? composeChange(story, change) : undefined;
+  const share = placeShare ? composeShare(story) : story.variables.length > 1 && (asksShare.test(question) || partsOf) ? composeShare(story) : undefined;
   const overtakes = /\b(overtak\w*|surpass\w*|outgrow\w*)\b/i.test(input.question) && several;
   const body = !story.all.length
     ? empty(story)
+    : changed
+      ? changed
     : share
       ? share
     : overtakes && (story.variables.length === 2 || story.regions.length === 2)

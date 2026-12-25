@@ -299,6 +299,19 @@ export function shareOf(text: string, topic: string, available: string[]): strin
   return available.includes(whole) && found.length && (parts.length === 1 || found.length >= 3) ? [whole, ...found] : undefined;
 }
 
+/** "Which country cuts CO2 the most?" is about the change, not about who has the lowest figure. */
+export function changeAsked(text: string): { down: boolean; percent: boolean } | undefined {
+  const verb = /\b(cuts?|cutting|reduc\w+|lowers?|decreas\w+|falls?|drops?|declin\w+|shrinks?|grows?|growing|growth|increas\w+|raises?|rises?|rising|expands?|adds?|scales? up)\b/i.exec(text)?.[1];
+  if (!verb || !/\b(most|fastest|quickest|largest|biggest|highest|strongest|steepest|quickly|fast)\b/i.test(text)) return undefined;
+  return { down: /^(cut|reduc|lower|decreas|fall|drop|declin|shrink)/i.test(verb), percent: /\b(fastest|quickest|quickly|fast|steepest|percent\w*|per cent|relative\w*|proportion\w*)\b|%/i.test(text) };
+}
+/** "What share of global CO2 comes from China?": the place that is the whole, when the parts are places. */
+export function wholeOf(text: string): "World" | "EU" | undefined {
+  if (!asksShare.test(text) || first(sectors, text.toLowerCase())) return undefined;
+  const m = /\b(?:of|in) (?:the )?(?:total )?(global|world(?:'s|wide)?|eu(?:'s)?|european|europe's)\b/i.exec(text) ?? /\b(global|world(?:'s|wide)?)\b/i.exec(text);
+  return m ? (/^(global|world)/i.test(m[1]) ? "World" : "EU") : undefined;
+}
+
 const filler = new Set(
   "the and for with from what does about how much many will change total level levels data results numbers value values future expected needed need use used using amount trend number share".split(" "),
 );
