@@ -5,7 +5,7 @@ import type { Results } from "../tools/results.ts";
 import { inEu, namedFacets } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
 import { median } from "./insight.ts";
-import { modelLabel, regionLabel } from "./names.ts";
+import { modelLabel, regionLabel, upperFirst } from "./names.ts";
 import { adds, type Request } from "./understand.ts";
 import { mixOf, onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
@@ -275,6 +275,10 @@ export async function findData(
   }
   const part = !notices.length && onlyPartOf(request.topic, best.variables[0]);
   if (part) notices.push(`There are no separate numbers for ${part}, so this covers the whole sector.`);
+  // A use of energy that was asked for by name and is not what is shown.
+  const use = /\b(hot water|water heating|space heating|cooling|lighting|cooking|appliances)\b/i.exec(`${request.topic} ${text}`)?.[1].toLowerCase();
+  if (use && !notices.length && !best.variables.some((v) => new RegExp(use === "hot water" || use === "water heating" ? "water" : use.split(" ")[0].slice(0, 5), "i").test(v)))
+    notices.push(`${upperFirst(use)} is not reported separately${request.places.length ? ` for ${request.places.join(" and ")}` : ""}, so this shows the total it is part of.`);
   const study = best.code;
   const assumed: Dimension[] = [];
   if (!named.codes || named.codes.length > 1) assumed.push("workspace_code");

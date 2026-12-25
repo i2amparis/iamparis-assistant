@@ -236,6 +236,7 @@ export function guard(read: Request, text: string, before?: Request): Request {
   if (howTo && ["tool", "model", "studies"].includes(out.act) && !out.models.length && !measured) out.act = "platform";
   // A ranking, a chart or a place turns models, tools and pages with a quantity into data.
   const ranked = /\b(most|highest|largest|biggest|max\w*)\b/i.test(text) ? "highest" : /\b(least|lowest|smallest|min\w*)\b/i.test(text) ? "lowest" : undefined;
+  if (out.act === "data" && out.ask === "when" && ranked && /\b(which|what) (model|country|scenario)\b/i.test(text)) out.ask = ranked;
   if (measured && !/\b(tools?|apps?|maps?|games?|datasets?|stud(y|ies)|market model|cover\w*|include\w*)\b/i.test(text)) {
     const drawn = /\b(graphs?|charts?|plots?|curves?|trends?)\b/i.test(text);
     if ((out.act === "tool" || out.act === "page") && (out.places.length || drawn)) Object.assign(out, { act: "data", ask: "trend" });

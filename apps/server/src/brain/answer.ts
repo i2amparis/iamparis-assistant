@@ -701,7 +701,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (/\b(bar|line)\b/.test(t)) {
       const both = /\bbar\b/.test(t) && /\bline\b/.test(t);
       const type = both ? (chart.visualizationType === "bar" ? "line" : "bar") : /\bbar\b/.test(t) ? "bar" : "line";
-      return { kind: "answer", headline: `Your chart can be drawn as a ${type} chart with the same data.`, text: type === "bar" ? "Bars suit a few years or a few models. For a path over time, lines read better." : "Lines show how each model moves over time.", actions: [{ type: "chart.apply", label: `Show as ${type} chart`, patch: { visualizationType: type } }], followups: [say("What does my chart show?"), say("Which model is highest?"), say("Why do the models differ?")] };
+      return { kind: "answer", headline: `Your chart can be drawn as a ${type} chart with the same data.`, text: type === "bar" ? "Bars suit a few years or a few models. For a path over time, lines read better." : "Lines show how each model moves over time.", actions: [{ type: "chart.apply", label: `Show as ${type} chart`, patch: { visualizationType: type } }], sources: [{ n: 1, title: "Studio", kind: "page", path: "/analysis" }], followups: [say("What does my chart show?"), say("Which model is highest?"), say("Why do the models differ?")] };
     }
     status("Reading your chart");
     const filters = chartFilters(chart);
@@ -917,6 +917,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     };
   }
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
+  // A chip that changes nothing says so, instead of the same words again.
+  const lastSaid = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply?.headline;
+  if (answer.kind === "result" && answer.headline && answer.headline === lastSaid && /^(only |same (in|for|under|with) |show \d{4})/i.test(text)) answer.headline = `That does not change the picture: ${lowerFirst(answer.headline)}`;
   // Never an answer that leads nowhere: the pages nearest to the question, when it names none itself.
   const leads = Boolean(answer.actions?.length || answer.plan || answer.sources?.some((s) => s.path ?? s.url) || answer.blocks?.some((b) => b.type === "cards" && b.items.length));
   if (!leads && (answer.kind === "answer" || /^Sorry/.test(answer.headline ?? ""))) {

@@ -24,7 +24,17 @@ const rowSchema = z.object({
   variable: z.string(),
   unit: z.string(),
   workspace_code: z.string().nullable().optional(),
-  years: z.record(z.string(), z.number().finite().nullable()),
+  years: z.record(
+    z.string(),
+    // Some rows carry their numbers as text, and "" or "NaN" for a gap.
+    z
+      .union([z.number(), z.string(), z.null()])
+      .transform((v) =>
+        v === null || (typeof v === "string" && !v.trim()) || !Number.isFinite(Number(v))
+          ? null
+          : Number(v),
+      ),
+  ),
 });
 
 /** Read bounded JSON from the configured results service; redirects are refused. */
