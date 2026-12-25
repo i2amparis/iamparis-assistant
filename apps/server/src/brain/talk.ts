@@ -28,7 +28,10 @@ export function smallTalk(text: string, place: Place = {}): Omit<Reply, "trace">
   const reply = (headline: string, body: string, followups = starters(place)): Omit<Reply, "trace"> => ({ kind: "help", headline, text: body, followups });
   if (words <= 5 && /^(hi|hello|hey|hiya|good (morning|afternoon|evening|day)|greetings?|yo|γεια|γειά|hola|bonjour|hallo|ciao)\b/.test(t))
     return reply("Hello, ask me about climate and energy model results.", place.study ? `You are on “${place.study}”; I can start there.` : "I can look up numbers, explain what a study found, compare models or find a tool.");
-  if (words <= 11 && (/^(what|how) can (you|i) (do|ask|help|use you)( me| you)?( here| with you| for me| with this| on this (site|page)| about| with)?( please)?$|^what do you do$|^help( me)?$|^capabilit|^what do you do|^who are you|^what are you$|are you (a |an )?(real|human|person|bot|robot|ai|machine)\b|^how do(es)? (you|this|it) work/.test(t)))
+  // The same facts as the checked answer "chat-privacy" in data/faq.json.
+  if (words <= 11 && /^(and )?(what|how) (do|does|will|would|happens?|is|are)\b.*\b(with|to) (my|our) (data|information|details)\b/.test(t))
+    return reply("I keep the messages of this chat on my server, so that the conversation can go on.", "The site's privacy policy does not describe the assistant yet, so leave out personal or confidential details. The team can say more through the contact page.", [ask("What data do you collect about me?"), ask("How do I contact the team?")]);
+  if (words <= 11 && (/^(what|how) can (you|i) (do|ask|help|use you)( me| you)?( here| with you| for me| with this| on this (site|page)| about| with)?( please)?$|^what do you do$|^help( me)?$|^capabilit|^what do you do( here| exactly| for me)?$|^who are you|^what are you$|are you (a |an )?(real|human|person|bot|robot|ai|machine)\b|^how do(es)? (you|this|it) work/.test(t)))
   {
     if (/^what can i\b/.test(t))
       return reply("Ask in your own words, for example about a country, a model or a study.", "“How do emissions in Spain change by 2040?”, “Do the models agree on solar?”, “What did the steel study find?” and “Which models cover transport?” all work. You can follow up with “and in India?” or “only GCAM”.");

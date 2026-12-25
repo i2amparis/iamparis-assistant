@@ -1,3 +1,4 @@
+import { regionName } from "../tools/catalog.ts";
 import { regionLabel, variableName, lowerFirst } from "./names.ts";
 
 /** Sums on results that were already shown: a share, a figure per person, who changes fastest. */
@@ -36,7 +37,7 @@ export function shares(rows: Row[], variables: string[], total: string, year: st
   });
 }
 /** Tonnes, gigajoules or dollars a head, from what the unit says; undefined for a unit without that meaning. */
-const perHeadUnit = (unit: string): { factor: number; unit: string } | undefined =>
+export const perHeadUnit = (unit: string): { factor: number; unit: string } | undefined =>
   /^mt\b/i.test(unit) ? { factor: 1, unit: "tonnes" } : /^gt\b/i.test(unit) ? { factor: 1000, unit: "tonnes" } : /^ej\b/i.test(unit) ? { factor: 1000, unit: "GJ" } : /^billion (us|usd|\$)/i.test(unit) ? { factor: 1000, unit: "dollars" } : undefined;
 export function perHead(rows: Row[], people: Row[], regions: string[], year: string): { figures: Figure[]; unit: string } | undefined {
   const unit = rows[0] && perHeadUnit(rows[0].unit);
@@ -83,4 +84,99 @@ export function convert(value: number, unit: string, wanted: string): { value: n
     if (/\btonnes?\b|\btons?\b/.test(w)) return { value: value * 1e6, unit: "tonnes" };
   }
   return undefined;
+}
+
+export const europeanUnion = new Set("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split(" "));
+const groups = /^(OECD|ASIA|LAM|MAF|REF|ROW|WEU|EEU|CPA|SAS|PAS|PAO|FSU|MEA|AFR|LAC)$/;
+/** One country, not a world region with a code of three letters. */
+export const isCountryCode = (r: string) => {
+  const name = regionName(r) ?? r;
+  return /^[A-Z]{3}$/.test(r) && !groups.test(r) && name !== r && !/\b(rest|other|and|union|world|region)\b/i.test(name);
+};
+/** "Emissions come", "GDP comes". */
+export const comes = (name: string) => (/\b(emissions|exports|imports|sales|prices|vehicles|cars|costs)\b/i.test(name.split(/ (in|of|from) /)[0]) ? "come" : "comes");
+/** Countries by figure, among those that at least half of the most covered one's models report; `few` would come first but rest on fewer. */
+export function rankHeads(figures: Figure[], lowest: boolean): { list: Figure[]; few: Figure[] } {
+  const by = (a: Figure, b: Figure) => (lowest ? a.value - b.value : b.value - a.value);
+  const most = Math.max(0, ...figures.map((x) => x.models));
+  const list = figures.filter((x) => x.models * 2 >= most).sort(by);
+  return { list, few: figures.filter((x) => x.models * 2 < most && list[0] && by(x, list[0]) < 0).sort(by) };
+}
+/** Results come every few years: the published year closest to the one asked for, and a sentence that says so. */
+export function nearestYear(rows: Row[], wanted: string): { year: string; note: string } {
+  const years = [...new Set(rows.flatMap((r) => Object.keys(r.years).filter((y) => at(r, y) !== undefined)))].sort();
+  if (!years.length || years.includes(wanted)) return { year: wanted, note: "" };
+  const far = (y: string) => Math.abs(Number(y) - Number(wanted));
+  const year = [...years].sort((a, b) => far(a) - far(b) || Number(b) - Number(a))[0];
+  return { year, note: `There are no results for ${wanted}, so this uses ${year}. ` };
+}
+/** Whether amounts for two places make a sum: tonnes and energy do, prices, temperatures and rates do not. */
+export const canAdd = (variable: string, unit: string) =>
+  !/^(Price|Temperature)|\b(Intensity|Efficiency|Factor|Share|Rate)\b/i.test(variable) && /^(kt|mt|gt|ej|pj|twh|gwh?|mw|million|billion|bn|thousand)\b/i.test(unit) && !/\/(?!yr\b)/.test(unit) && !/\bper\b/i.test(unit);
+/** The place that already holds another one of the list: the world, or the EU next to a member. */
+export function wholeOf(regions: string[]): string | undefined {
+  if (regions.length < 2) return undefined;
+  const world = regions.find((r) => /^(the )?(world|global)$/i.test(regionLabel(r)));
+  if (world) return world;
+  const eu = regions.find((r) => /^(the )?(eu|europe\w*)\b/i.test(regionLabel(r)));
+  return eu && regions.some((r) => r !== eu && [...europeanUnion].some((c) => regionLabel(c) === regionLabel(r))) ? eu : undefined;
+}
+
+const goalWords = /^(and |so |but |ok )*(will|do|does|can|could|is|are|would|did|have|what about|how about|below|under|[1-6]|for)\b|\b(possible|on track|stay|keep|reach|exceed|breach|below|under|goal|target)\b/i;
+const overWords = /\b(exceed\w*|pass(es)?|above|over|more than|breach\w*|overshoot\w*|beyond|reach(es)?|hit)\b/i;
+const underWords = /\b(stay|keep|below|under|limit|goal|target)\b/i;
+/**
+ * "Do we stay below 2 degrees?", from the whole path of every model. A model that stops in 2050 below
+ * the limit has not shown that it stays there, so it is named instead of counted.
+ */
+export function goalVerdict(text: string, rows: Row[], under: string, by?: string): { headline: string; text: string } | undefined {
+  const said = [...text.matchAll(/(?<![\d.])([1-6](?:\.\d)?)\s*(?:°|degrees?\b|c\b)|\b(?:above|below|under|over|exceed|pass)\s+([1-6](?:\.\d)?)(?![\d.]*\d|\s*%)/gi)].map((m) => Number(m[1] ?? m[2]));
+  const paris = /\bparis\b/i.test(text.replace(/\bIAM ?PARIS\b/gi, "")) ? 1.5 : undefined;
+  const short = /^(?:and |what about |how about )*(?:for )?(1\.5|2)\b(?!\d)/i.exec(text)?.[1];
+  const limits = [...new Set(said.length ? said : paris ? [paris] : short ? [Number(short)] : [])].sort((a, b) => a - b).slice(0, 2);
+  if (!limits.length || /^\s*(and |so )?(when|by when|what year|how)\b(?! about)/i.test(text)) return undefined;
+  // Only a yes-or-no question gets a verdict, and "in the 2 degrees scenario" is no question about 2 degrees.
+  if (!goalWords.test(text) || /\b(in|under) (the|a) (1\.5|2)\b/i.test(text)) return undefined;
+  const peaks = rows.flatMap((r) => {
+    const seen = Object.keys(r.years).filter((y) => at(r, y) !== undefined && (!by || y <= by)).sort();
+    return seen.length ? [{ model: r.modelName, top: Math.max(...seen.map((y) => at(r, y)!)), end: seen.at(-1)! }] : [];
+  });
+  if (!peaks.length) return undefined;
+  const end = peaks.map((p) => p.end).sort().at(-1)!;
+  const n = peaks.length;
+  const read = (limit: number) => {
+    const over = peaks.filter((p) => p.top > limit);
+    const stopped = peaks.filter((p) => p.top <= limit && p.end < end);
+    const judged = n - stopped.length;
+    const some = over.length > 0 && over.length < judged;
+    const one = judged === 1;
+    const every = judged === 2 ? "both" : `all ${judged}`;
+    const verb = over.length ? `pass${one ? "es" : ""}` : `stay${one ? "s" : ""} below`;
+    const who = some
+      ? `${over.length} of ${stopped.length ? `the ${judged} models that run to ${end}` : judged}`
+      : stopped.length
+        ? one ? `the one model that runs to ${end}` : `${every} models that run to ${end}`
+        : one ? "the one model that reports temperature" : `${every} models${over.length ? " that report temperature" : ""}`;
+    return { limit, stopped, all: over.length > 0 && !some, none: !over.length, says: `${who} ${verb} ${limit} °C` };
+  };
+  const [low, high] = limits.map(read);
+  const flip = /\b(not|never|fails?)\b/i.test(text) || (/\bavoid\w*\b/i.test(text) && overWords.test(text));
+  let headline: string;
+  if (high) {
+    const both = overWords.test(text) && underWords.test(text);
+    const word = !both ? "" : low.all && high.none ? "Yes: " : low.none || high.all ? "No: " : "Models disagree: ";
+    headline = `${word}${low.says}, and ${high.says}${high.says === low.says ? "" : under}.`;
+    if (!word) headline = headline[0].toUpperCase() + headline.slice(1);
+  } else {
+    const passing = (overWords.test(text) && !underWords.test(text)) || (low.limit > 2 && !underWords.test(text));
+    const yes = low.all ? passing !== flip : passing === flip;
+    headline = low.all ? `${yes ? "Yes" : "No"}: ${low.says}${under}.` : low.none ? `${yes ? "Yes," : "No, not"} up to ${end}: ${low.says}${under}.` : `Models disagree: ${low.says}${under}.`;
+  }
+  const tops = peaks.map((p) => p.top).sort((a, b) => a - b);
+  const [least, most] = [tops[0].toFixed(1), tops.at(-1)!.toFixed(1)];
+  const stopped = (high && high.stopped.length ? high : low).stopped;
+  const names = stopped.map((p) => p.model);
+  const listed = names.length < 2 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  const open = stopped.length ? ` ${listed} ${stopped.length === 1 ? "stops" : "stop"} in ${stopped.map((p) => p.end).sort().at(-1)}, still below ${(high && high.stopped.length ? high : low).limit} °C, so ${stopped.length === 1 ? "it does" : "they do"} not settle it.` : "";
+  return { headline, text: `${n === 1 ? "Its" : "Their"} highest warming${by ? ` up to ${end}` : ""} is ${least === most ? `${most} °C` : `between ${least} and ${most} °C`} [1].${open}\n\nThese are model results, not forecasts.` };
 }

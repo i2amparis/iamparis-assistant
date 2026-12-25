@@ -1,7 +1,7 @@
 
 ## fresh
 TALK       Hi, what is GCAM?
-             -> [answer] GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute. || GCAM is a dynamic-recursive model with technology-rich representation
+             -> [answer] GCAM is a partial equilibrium model developed by Joint Global Change Research Institute. || GCAM is a dynamic-recursive model with technology-rich representation
 PLAIN      hello show me coal in India
              -> [result] Primary energy from coal in India grows by about 88% between 2020 and 2050 under current policies. || Across six models, the median goes from 18.8 to 35.3 EJ a y
   read     Hey, CO2 in Spain 2040
@@ -32,7 +32,7 @@ FAQ:variables What can you use the results for?
 PLAIN      How can I help the climate?
              -> [answer] The study “Behavioural changes for climate policy” looks at exactly that: what changes in daily life can do. || Leveraging the GCAM and WILLIAM IAM models to exp
 TALK       What do you do with my data?
-             -> [help] I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site. || Ask for a number or a trend for a country, what a study foun
+             -> [help] I keep the messages of this chat on my server, so that the conversation can go on. || The site's privacy policy does not describe the assistant yet, so leave out p
   read     What is the energy mix made up of?
              => explain | - | energy mix | - | - | - | -
              -> [answer] The energy mix is made up of renewable energy sources (RES) and hydrogen, with natural gas contributing between 8.4% and 9.4%. || Lignite and oil are phased out 
@@ -41,9 +41,9 @@ TALK       What do you do with my data?
              -> [answer] A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system. || So it can be made up of taxes [
   read     Are the models biased towards carbon capture?
              => model | - | carbon capture | - | - | - | -
-             -> [answer] E4SMA-EU-TIMES 1.0 comes closest to carbon capture. || Besides technical outputs, the associated operation and maintenance costs, the investment costs for new te
+             -> [answer] E4SMA-EU-TIMES 1.0 comes closest to carbon. || Besides technical outputs, the associated operation and maintenance costs, the investment costs for new technologi
   read     Which scenario is biased towards renewables?
-             => study | - | scenarios | - | - | renewables | -
+             => study | - | scenarios | - | - | - | -
              -> [answer] The “1.5 Tech” scenario is based on a renewable energy system to stay within the 1.5°C ambition of the Paris Agreement. || Source: Enhancing renewable energy sys
   read     How much garbage does the EU burn?
              => data | trend | waste burning | EU | - | - | -
@@ -68,7 +68,7 @@ TALK       What do you do with my data?
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
   read     Do the models ignore the EU rules on cars?
              => model | - | EU car rules | - | - | - | -
-             -> [answer] MUSE comes closest to eu car rules. || Each sector then applies an agent-based modelling (ABM) approach where “agents” (firms or consumers) apply rules to (a) de
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
   read     Do studies disregard fiscal rules?
              => study | - | fiscal rules | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
@@ -81,8 +81,8 @@ TALK       What is a system prompt?
              => data | trend | coal decline | - | - | - | -
              -> [result] Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies. || Across six models, the median goes from 162 to 173 EJ a year [
   read     Show me the definition of final energy
-             => platform | - | definition of final energy | - | - | - | -
-             -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
+             => explain | - | final energy | - | - | - | -
+             -> [answer] Final energy is the energy delivered to end users in industry, transport and buildings (for example electricity, fuels and heat), after conversion and transmissi
   read     Show me what net zero means
              => explain | - | net zero | - | - | - | -
              -> [answer] Net zero emissions means that the amount of CO2 emitted by human activities is balanced by CO2 removals over a period of time. || For greenhouse gases, it means 
@@ -123,8 +123,7 @@ PLAIN      Show me Germany's demand for gas
   read     Show me jobs lost in coal
              => data | trend | coal jobs | - | - | - | -
              -> [result] Global employment rises by about 18% between 2020 and 2050 under current policies. || Across three models, the median goes from 3.3 to 3.9 billion [1]. Results f
-  read     Show me EU emissions compared with China
-             => data | compare | CO2 emissions | EU, China | - | - | -
+PLAIN      Show me EU emissions compared with China
              -> [result] China has 3.8 times the CO2 emissions of the EU in 2050: 8.1 against 2.1 billion tonnes under current policies. || Across the four models that cover both, the me
 PLAIN      Show me emissions for France, Spain and Italy
              -> [result] Italy is the highest of the three on CO2 emissions in 2050, at 282 million tonnes, against 197 for Spain under current policies. || In between: France at 218 mil
@@ -171,9 +170,9 @@ PLAIN      Which models have results for Greece?
              -> [result] GCAM gives the highest global solar electricity generation in 2050: 52 EJ (14,000 TWh) under current policies. || Next is E3ME with 39 EJ; GCAM is 32% higher [1]
   read     What models have in common
              => model | - | common features | - | - | - | -
-             -> [answer] E3ME 6.1 comes closest to common features. || As noted, E3ME is designed to form annual projections up to 2050. Therefore, E3ME is commonly used to compare scena
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
 PLAIN      Which models cover the EU and are open source?
-             -> [answer] OSeMOSYS OSeMBE comes closest to the eu and are open source. || 10.1016/j.energy.2021.121973: Paper Title: The open source electricity Model Base for Europe - An
+             -> [answer] 2 models with results for the EU link to public source code: GCAM and MUSE. || The link is on the page of each model. The terms of use are stated with the code, 
   read     What models have you got?
              => model | - | models available | - | - | - | -
              -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
@@ -192,8 +191,9 @@ PLAIN      Datasets for my thesis on Greek emissions
              -> [apps] 7 tools fit; Global Infrastructure Emission Database is the closest match. || The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and
 FAQ:apps   Is there an app for this website?
              -> [answer] Apps lists 152 climate policy tools and data platforms you can open today. || Some were built by the projects behind IAM PARIS, the others by leading organisatio
-PLAIN      Tool to upload my results
-             -> [answer] Write to the team through the contact page: they set up your study and your access. || Say which project, models and variables you have. With an editor account y
+  read     Tool to upload my results
+             => tool | - | upload results | - | - | - | -
+             -> [navigation] This opens “Uploading results”. || The batch is kept. The page says the assignment failed and why; open the batch from Results and assign it from its Study p
   read     What is the aim of IAM PARIS?
              => platform | - | what is IAM PARIS | - | - | - | -
              -> [answer] IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them. || It holds 28 studies from 9 research projec
@@ -213,7 +213,7 @@ PLAIN      Tool to upload my results
              => explain | - | what is a remind scenario | - | - | - | -
              -> [answer] A REMIND scenario is a global integrated assessment scenario that sets the background following SSP2-NDC, a moderate pathway based on countries' current climate 
 PLAIN      Tell me about the MUSE of climate
-             -> [answer] MUSE is an Energy System model developed by Grantham. || MUSE is a partial equilibrium global integrated assessment model. It uses an agent-based modelling appro
+             -> [answer] MUSE is an energy system model developed by Grantham. || MUSE is a partial equilibrium global integrated assessment model. It uses an agent-based modelling appro
   read     What is in the message?
              => explain | - | what it covers | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
@@ -222,8 +222,8 @@ FAQ:licence Open the data
 FAQ:open-models Open source models
              -> [answer] Several documented models describe themselves as open source, among them OSeMOSYS, Euro-Calliope, OPEN-PROM and OMNIA. || TIMES-GEO, OnSSET and CLEWs say so too.
   read     Go to net zero by 2040
-             => data | when | CO2 emissions | World | - | current policies | 2040
-             -> [result] None of the four models reaches net zero CO2 emissions worldwide by 2040 under current policies. || The closest, MUSE, still emits 35 billion tonnes in 2040 [1].
+             => data | when | CO2 emissions | World | - | net zero by 2040 | 2040
+             -> [result] None of the four models reaches net zero CO2 emissions worldwide by 2040 under current policies. || This study has no “net zero by 2040” scenario for this, so it
 PAGE       Show me the results
              -> [navigation] This opens the results page. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
   read     Show me results for Greece
@@ -255,7 +255,7 @@ FAQ:observed-data Where are the results from?
              => tool | - | guide to scenarios | - | - | - | -
              -> [apps] 12 tools fit; AR5 Scenario Database is the closest match. || The “AR5 Scenario Database” documents the long-term scenarios assessed in the Fifth Assessment Report 
 PAGE       Where can I find datasets?
-             -> [navigation] This opens the results page. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
+             -> [navigation] This opens the results page. || Every study here has its data to filter and download. Datasets made by others are in the application library.
   read     Where can I find the model results?
              => platform | - | finding model results | - | - | - | -
              -> [answer] On the Results page, you can find the model results for a study. || The Results page lists the policy questions answered with models, and you can open a study to
@@ -264,11 +264,11 @@ PAGE       I want to see results
 PAGE       I want to see a chart builder
              -> [navigation] This opens the Studio. || Choose a study, variable, region, models and scenarios, and make your own chart from them.
   read     Where is the contact between land and energy?
-             => explain | - | land energy interface | - | - | - | -
+             => explain | - | land and energy | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
   read     Can you show me the guide for all models?
-             => model | - | guide for all models | - | - | - | -
-             -> [answer] LEAP comes closest to guide for. || Thus, LEAP is appropriate for energy policy analysis and climate change mitigation assessment. [1]
+             => model | - | guide for models | - | - | - | -
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
   read     Where is my home
              => platform | - | location | - | - | - | -
              -> [answer] Every project has a microsite. || Its sections (studies, model documentation, applications) have built-in pages; its home page is a CMS page. Create a home page 
@@ -283,7 +283,7 @@ PAGE       Open a project
              -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
   read     Show me where the models are
              => model | - | where are the models | - | - | - | -
-             -> [answer] MENA-EDS model comes closest to where are the. || It is a recursive dynamic (partial equilibrium energy system) model with annual resolution currently serviced t
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
   read     Open an account
              => platform | - | account | - | - | - | -
              -> [answer] Reading, charting and downloading need no account. || An account lets a team save charts in folders, upload results and publish studies. An administrator decides
@@ -316,34 +316,35 @@ FAQ:what-is-iam-paris Explain it
              -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
   read     Is there a simple model?
              => model | - | simple model | - | - | - | -
-             -> [answer] CLEWs-EU comes closest to simple. || Furthermore, whereas the Global CLEWs model employs a simple accounting approach to calculate water requirements throughout 
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
   read     What is a flow chart?
              => explain | - | flow chart | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
-PLAIN      Can I download the TIMES model?
-             -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
+  read     Can I download the TIMES model?
+             => platform | - | downloading the TIMES model | - | - | - | -
+             -> [navigation] This opens “Models”. || The button opens it.
   read     Is there an Excel file of all studies?
-             => platform | - | downloading studies | - | - | - | -
-             -> [answer] Yes, the results of all uploaded studies are available as a single CSV file on Zenodo. || For Excel, you can open the CSV in Excel [1]. The maximum file size for
+             => study | - | Excel file of all studies | - | - | - | -
+             -> [answer] Yes, the results of all uploaded studies are available as a single CSV file on Zenodo under CC BY 4.0. || This file can be opened in Excel [1].
   read     How do I remove a model from my workspace?
              => platform | - | removing models from workspace | - | - | - | -
              -> [navigation] This opens “My Workspace”. || The button opens it.
   read     What happens without the NDC scenario?
-             => data | trend | CO2 emissions change EU | EU | - | NDC pledges | -
+             => data | trend | CO2 emissions | EU | - | no NDC scenario | -
              -> [result] CO2 emissions in the EU fall by about 48% between 2020 and 2050 under NDC pledges. || Across four models, the median goes from 3.2 to 1.6 billion tonnes a year [
 PLAIN      What about a world without fossil models?
              -> [result] These results do not answer that; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but model
   read     Is this a normal model?
              => model | - | is this a normal model | - | - | - | -
-             -> [answer] MENA-EDS model comes closest to is this a normal. || It is a recursive dynamic (partial equilibrium energy system) model with annual resolution currently service
+             -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
   read     Are they simply wrong?
              => explain | - | why models are wrong | EU | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
 PLAIN      How does GCAM differ from TIAM and do they agree?
              -> [result] Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. || In 2050, GCAM is lowest at 0.94 billion tonn
   read     Do the studies agree with models of the IPCC?
-             => data | agreement | co2 emissions | World | - | IPCC models | -
-             -> [result] Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes. || This study has no “IPCC models” scenario for this, so its
+             => study | - | IPCC models | - | - | - | -
+             -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
   read     Only if Germany cooperates
              => data | trend | co2 emissions change eu | Germany | - | - | -
              -> [result] CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME. || It is the only model in this study that covers thi
@@ -355,8 +356,9 @@ PLAIN      same for me in Greece
   read     Which is more important, adaptation or mitigation?
              => study | - | adaptation vs mitigation | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
-PLAIN      Which one is a better tool, less complicated?
-             -> [result] By this measure better: CO2 emissions in the EU fall between 2020 and 2050 under current policies. || The median goes from 3,320 to 2,290 Mt CO2/yr [1]. Whether 
+  read     Which one is a better tool, less complicated?
+             => explain | - | which model is better | - | - | - | -
+             -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
   read     Is that a lot of studies?
              => studies | - | number of studies | EU | - | - | -
              -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
@@ -387,8 +389,8 @@ FAQ:need-account Do I need an account to download?
              => tool | - | land use maps | - | - | - | -
              -> [apps] 8 tools of type interactive maps fit; Climate Central Data Tools is the closest match. || Climate Central communicates climate change science, effects, and solutio
   read     Without models how do we know?
-             => explain | - | how models are used | - | - | - | -
-             -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
+             => explain | - | how models help | - | - | - | -
+             -> [answer] I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool. || Ask in ordinary words, such as how much CO2 the EU
   read     How do I share this with a colleague?
              => platform | - | sharing data | - | - | - | -
              -> [answer] Make the folder public in the Studio, then send the link. || Anyone can open it without an account [1].
@@ -410,13 +412,15 @@ PLAIN      Why is that?
              -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
 FAQ:forgot-password Which way is faster to change my password?
              -> [answer] Write to iamparis-contact@holisticsa.gr and the team will help you back in. || The site cannot reset a password by itself yet. You can still read, chart and down
-PLAIN      How much is that per person per day in food?
-             -> [result] CO2 emissions in the EU come to 4.4 tonnes per person in 2050 under current policies. || I divide the published total by the published population, model by model
+  read     How much is that per person per day in food?
+             => data | trend | food per person per day | EU | - | - | -
+             -> [answer] IAM PARIS has no published results on food per person per day. || These come closest.
   read     What part of the total budget goes to farmers?
              => data | trend | budget for farmers | EU | - | - | -
              -> [answer] IAM PARIS has no published results on budget for farmers. || These come closest.
-PLAIN      In percent of GDP, what does it cost?
-             -> [result] CO2 emissions in the EU change by −33% between 2020 and 2050 under current policies. || By model: GCAM −70%, MUSE −65%, NEMESIS −35%, E3ME −32%, EU-TIMES −29% an
+  read     In percent of GDP, what does it cost?
+             => data | trend | cost of CO2 emissions reduction | EU | - | - | -
+             -> [result] There are no separate numbers for cost; this is the whole it belongs to. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policie
 FAQ:old-platform Previous version of the report
              -> [answer] The previous version is still online at old.i2am-paris.eu. || The footer of this site links to it. If something you used there is missing here, tell the team.
   read     What is the source code licence?
@@ -462,10 +466,9 @@ PAGE       Where is the documentation here?
 FAQ:contact Can I contact them here?
              -> [answer] Write to iamparis-contact@holisticsa.gr or use the form on the contact page. || The team replies by email. You can choose a type of message, such as a bug report
 PLAIN      What are they?
-             -> [answer] They are the questions that stakeholders want to answer about the EU's climate policy. || The workshop was held in Brussels on November 21, 2019 [2].
-  read     Is it possible to compare models here?
-             => model | - | comparing models | - | - | - | -
-             -> [answer] DYNERIO comes closest to comparing. || DYNERIO can be used to assess the impact of different future policies. Technological change. [1]
+             -> [answer] They are the questions that the EU is expected to answer about its climate policy. || The questions include: What is the role of import dependency in Europe [1]?
+PLAIN      Is it possible to compare models here?
+             -> [answer] Yes, name two models and I compare them. || I can compare what they cover, or their results for a place. These four appear in many of the studies.
 FAQ:download How do I download this?
              -> [answer] Open a study and choose Download data for its results as a CSV file; no account is needed. || For only some rows, filter the table on the study's Data page and d
 PLAIN      Which other studies are like this?
@@ -478,7 +481,7 @@ FAQ:who-runs What is IAM PARIS and who runs it?
              => explain | - | gas | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
 PLAIN      Which models did they use?
-             -> [answer] “Where is the EU headed?” has results for 11 models. || They are read from the study's published results [1].
+             -> [answer] “Where is the EU headed?” has results for 11 models. || They are 42, ALADIN, E3ME 6.1, E4SMA-EU-TIMES 1.0, FORECAST, GCAM-PR 5.3, GEMINI-E3 7.0, ICES-XPS 1.1, MU
 
 ## model
 FAQ:download How do I download this?
@@ -506,7 +509,7 @@ FAQ:need-account Do I need an account to see it?
 PLAIN      What will it cost to reach net zero?
              -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1]. Under 
 PLAIN      Is it possible to stay below 1.5 degrees?
-             -> [result] No: the one model that report temperature pass 1.5 °C under current policies. || Their highest warming is between 2.9 and 2.9 °C, in results that run to 2100 or 
+             -> [result] No: the one model that reports temperature passes 1.5 °C under current policies. || Its highest warming is 2.9 °C [1]. These are model results, not forecasts.
   read     How is it getting warmer?
              => explain | - | why is it getting warmer | - | - | - | -
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
@@ -544,4 +547,4 @@ FAQ:what-is-iam-paris What is this website?
 PLAIN      Explain this word: harmonized
              -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
 
-211 sentences, 98 answered before reading
+211 sentences, 95 answered before reading

@@ -14,7 +14,8 @@ const pages: [RegExp, SitePage][] = [
   [/\bcontact\b/, { path: "/contact", title: "Contact", purpose: "Write to the team that runs the platform.", next: ["Who is behind IAM PARIS?", "How do I report an error?"] }],
   [/\bprojects?\b/, { path: "/projects", title: "Projects", purpose: "The research projects that publish their studies here.", next: ["What is IAM COMPACT about?", "Who funds this?"] }],
   [/\bmodels?\b/, { path: "/models", title: "Models", purpose: "Every documented model, with filters for sector, policy, region and goal.", next: ["Which models cover transport?", "Compare GCAM and TIAM"] }],
-  [/\b(results?|stud(y|ies)|datasets?)\b/, { path: "/results", title: "Results", purpose: "All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.", next: ["Which studies are about Greece?", "What did the EU path to net zero study find?"] }],
+  [/\b(results?|stud(y|ies))\b/, { path: "/results", title: "Results", purpose: "All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.", next: ["Which studies are about Greece?", "What did the EU path to net zero study find?"] }],
+  [/\bdata ?sets?\b/, { path: "/results", title: "Results", purpose: "Every study here has its data to filter and download. Datasets made by others are in the application library.", next: ["How do I download the data?", "Datasets about emissions"] }],
   [/\b(home ?page|home|start page|main page)\b/, { path: "/", title: "Home", purpose: "The start page, with the latest studies and stories.", next: ["What can I do here?", "Which studies are there?"] }],
 ];
 const wantsPage = /^\s*(please |can you |could you )?(open|go to|take me to|bring me to|show me|get me to|navigate to|i want to (see|open|go to)|where (is|are|can i (find|see)|do i find|'s)|how do i get to|link to)\b/i;
