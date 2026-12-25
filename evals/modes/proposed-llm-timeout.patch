@@ -1,0 +1,48 @@
+--- a/apps/server/src/brain/llm.ts
++++ b/apps/server/src/brain/llm.ts
+@@ -38,12 +38,19 @@
+   const settings = providerSettings();
+   if (settings.provider !== "ollama") throw new Error("No local model is configured.");
+   const started = performance.now();
+-  const timeout = AbortSignal.timeout(settings.timeout);
++  const limit = new AbortController();
++  const stop = () => limit.abort(options.signal?.reason ?? new DOMException("The local model is too slow.", "TimeoutError"));
++  const timer = setTimeout(stop, settings.timeout);
++  options.signal?.addEventListener("abort", stop, { once: true });
++  // fetch may lose its own link to the signal once the reply has begun, so every read is raced against it too.
++  const stopped = new Promise<never>((_, fail) => limit.signal.addEventListener("abort", () => fail(limit.signal.reason), { once: true }));
++  stopped.catch(() => undefined);
++  try {
+   const response = await fetch(`${settings.baseURL.replace(/\/$/, "")}/api/generate`, {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     redirect: "error",
+-    signal: options.signal ? AbortSignal.any([timeout, options.signal]) : timeout,
++    signal: limit.signal,
+     body: JSON.stringify({
+       model: settings.model,
+       raw: true,
+@@ -80,8 +87,12 @@
+     }
+     last = part;
+   };
+-  for await (const chunk of response.body) {
+-    buffer += decoder.decode(chunk as Uint8Array, { stream: true });
++  const reader = response.body.getReader();
++  limit.signal.addEventListener("abort", () => void reader.cancel().catch(() => undefined), { once: true });
++  for (;;) {
++    const { done, value } = await Promise.race([reader.read(), stopped]);
++    if (done) break;
++    buffer += decoder.decode(value, { stream: true });
+     const lines = buffer.split("\n");
+     buffer = lines.pop()!;
+     lines.forEach(read);
+@@ -94,4 +105,8 @@
+     tokens: { input: last.prompt_eval_count ?? 0, output: last.eval_count ?? 0 },
+     model: last.model ?? settings.model,
+   };
++  } finally {
++    clearTimeout(timer);
++    options.signal?.removeEventListener("abort", stop);
++  }
+ };

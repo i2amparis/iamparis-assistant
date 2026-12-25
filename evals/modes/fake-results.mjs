@@ -1,6 +1,6 @@
 // A stand-in for the results API and the model registry.   node fake-results.mjs PORT MODE CACHEDIR [LOG]
 // Good answers are read once from the live services (reads only) and kept in CACHEDIR; faults are added here.
-//   ok | slow:MS | hang | http500 | html | cut | empty (HTTP 200, no data)
+//   stall (half an answer, then silence) | ok | slow:MS | hang | http500 | html | cut | empty (HTTP 200, no data)
 //   flaky:P          P percent of requests fail (fixed by a seed)
 //   rows:MODE        only the numbers fail, lists work             lists:COLUMN   only lists of that column fail (HTTP 500)
 //   after:N          works for N requests, then HTTP 500
@@ -55,6 +55,7 @@ createServer((req, res) => {
     try {
       const text = await good(req.url, req.method, body);
       if (mode === "slow") await new Promise((r) => setTimeout(r, Number(arg)));
+      if (mode === "stall") return res.write(text.slice(0, text.length >> 1));
       if (mode === "cut") {
         res.write(text.slice(0, text.length >> 1));
         return setTimeout(() => res.destroy(), 30);
