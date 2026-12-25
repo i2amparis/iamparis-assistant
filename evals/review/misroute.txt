@@ -211,22 +211,22 @@ PLAIN      Is it true that nuclear is dangerous?
 PLAIN      Is this right-wing propaganda?
              -> [result] The numbers are the study's published results; I calculate from them and do not estimate. || Under current policies, all six models show CO2 emissions in the EU 
 PLAIN      Is there a simple model?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the middle result goes fr
+             -> [result] I cannot work out “Is there a simple model?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 un
 PLAIN      What is a flow chart?
-             -> [result] The chart shows co2 emissions change eu for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, b
+             -> [result] The chart shows CO2 emissions for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models 
 PLAIN      Can I download the TIMES model?
              -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
 PLAIN      Is there an Excel file of all studies?
              -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
 PLAIN      How do I remove a model from my workspace?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
+             -> [result] I cannot work out “How do I remove a model from my workspace?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% betwee
 PLAIN      What happens without the NDC scenario?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
+             -> [result] I cannot work out “What happens without the NDC scenario?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 20
 PLAIN      What about a world without fossil models?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
+             -> [result] I cannot work out “What about a world without fossil models?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between
   read     Is this a normal model?
 PLAIN      Are they simply wrong?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the middle result goes fr
+             -> [result] I cannot work out “Are they simply wrong?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 unde
 PLAIN      How does GCAM differ from TIAM and do they agree?
              -> [result] Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. || In 2050, GCAM is lowest at 0.94 billion tonn
   read     Do the studies agree with models of the IPCC?
@@ -241,7 +241,7 @@ PLAIN      same for me in Greece
 PLAIN      Is that a lot of studies?
              -> [result] The world has 19 times the CO2 emissions of the EU in 2050: 39 against 2.1 billion tonnes under current policies. || Across the four models that cover both, the 
 PLAIN      Write a summary of the IPCC
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the middle result goes fr
+             -> [result] I cannot work out “Write a summary of the IPCC” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050
   read     What drives the plot of emissions?
 PAGE       Show me the results
              -> [navigation] Results is here. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
@@ -258,9 +258,33 @@ PLAIN      Do I need an account to download?
 PLAIN      Are you sure this website is safe?
              -> [result] The numbers are the study's published results; I calculate from them and do not estimate. || Under current policies, all six models show CO2 emissions in the EU 
 PLAIN      Can you visualise land use maps?
-             -> [result] The chart shows co2 emissions change eu for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, b
+             -> [result] The chart shows CO2 emissions for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models 
 PLAIN      Without models how do we know?
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
+             -> [result] I cannot work out “Without models how do we know?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2
+  read     How do I share this with a colleague?
+  read     Can I share this answer?
+  read     Go back to the start page
+PLAIN      Why is that?
+             -> [result] The results show where the change happens, not one cause: transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion to
+  read     Why does nuclear cost so much?
+  read     Who has the largest army?
+  read     What is the biggest study here?
+  read     Which way is faster to change my password?
+PLAIN      How much is that per person per day in food?
+             -> [result] CO2 emissions in the EU come to 4.4 tonnes per person in 2050 under current policies. || I divide the published total by the published population, model by model
+  read     What part of the total budget goes to farmers?
+PLAIN      In percent of GDP, what does it cost?
+             -> [result] CO2 emissions in the EU changes by −33% between 2020 and 2050 under current policies. || By model: GCAM −70%, MUSE −65%, NEMESIS −35%, E3ME −32%, EU-TIMES −29% a
+FAQ:old-platform Previous version of the report
+             -> [answer] The previous version is still online at old.i2am-paris.eu. || The footer of this site links to it. If something you used there is missing here, tell the team.
+  read     What is the source code licence?
+  read     Where does the word carbon come from?
+  read     In which units is energy measured?
+  read     What is a gigatonne?
+  read     I want 50% off
+  read     Which country has the most people?
+  read     How is the change since Trump?
+  read     Back up my data
 
 ## study
 PLAIN      Is it raining in Athens?
@@ -271,8 +295,7 @@ FAQ:need-account Do I need an account to use it?
              -> [answer] No, reading, charting and downloading need no account. || An account lets a team save charts in folders, upload results and publish studies. An administrator dec
 FAQ:upload How do I upload it?
              -> [answer] Sign in with an editor account, open Results in the dashboard and choose Upload results. || The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC lay
-FAQ:audience Who are they?
-             -> [answer] It is for anyone who needs evidence on climate and energy policy: researchers, policymakers, students and journalists alike. || The site describes its purpose as
+  read     Who are they?
 PAGE       Where is the documentation here?
              -> [navigation] Documentation is here. || It explains uploading results, creating studies, charts and folders, with a tutorial.
 FAQ:contact Can I contact them here?
@@ -283,8 +306,7 @@ PLAIN      Is it possible to compare models here?
              -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
 FAQ:download How do I download this?
              -> [answer] Open a study and choose Download data for its results as a CSV file; no account is needed. || For only some rows, filter the table on the study's Data page and d
-FAQ:how-many-studies Which other studies are like this?
-             -> [answer] There are 28 published studies. || The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Gre
+  read     Which other studies are like this?
 FAQ:free   Is this website free?
              -> [answer] Yes, you can read, chart and download everything here without paying or signing in. || The site has no paid plan. An account is only for teams that save charts i
 FAQ:who-runs What is IAM PARIS and who runs it?
@@ -353,4 +375,4 @@ PLAIN      What is this website?
 PLAIN      Explain this word: harmonized
              -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
 
-191 sentences, 153 answered before reading
+211 sentences, 155 answered before reading
