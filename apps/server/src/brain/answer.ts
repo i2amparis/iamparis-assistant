@@ -59,6 +59,8 @@ function works({ text }: Followup): boolean {
   if (mapsOn) return searchApps(mapsOn, { type: namedAppTypes("interactive maps").map((t) => t.id) }).hits.length > 0;
   return true;
 }
+/** "12 minutes ago", "3 hours ago". */
+const ago = (ms: number) => (ms < 90_000 ? "a minute ago" : ms < 90 * 60_000 ? `${Math.round(ms / 60_000)} minutes ago` : `${Math.round(ms / 3600_000)} hours ago`);
 const studyByCode = (code?: string) => studies.find((s) => s.code === code);
 /** The study, model or project whose page the person is on. */
 function pageSubject(path = "") {
@@ -164,7 +166,9 @@ const unique = (cards: Card[]) => cards.filter((c, i) => cards.findIndex((d) => 
 export async function answerTurn(conversation: Conversation, input: TurnInput, tools: TurnTools): Promise<Reply> {
   const started = performance.now();
   const trace: Decision[] = [];
-  const { api } = tools;
+  /** When the oldest numbers of this turn were read, if the results service did not give them now. */
+  let readAt: number | undefined;
+  const api: Results = { ...tools.api, rows: (filters) => tools.api.rows(filters, (at) => (readAt = Math.min(at, readAt ?? at))) };
   const status = tools.status ?? (() => undefined);
   const typed = "text" in input ? input.text.trim() : "";
   const raw = typed && inFull(await translate(typed, tools.write, trace));
@@ -2367,6 +2371,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     else if (/\d%/.test(answer.headline ?? "")) conversation.last.measure = kept ?? shareAsked();
   }
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
+  if (readAt && answer.kind !== "error") answer.notes = [`The results service does not answer right now. These numbers were read from it ${ago(Date.now() - readAt)}.`, ...(answer.notes ?? [])];
   // A chip that changes nothing says so, instead of the same words again.
   const lastSaid = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply?.headline;
   if (answer.kind === "result" && answer.headline && answer.headline === lastSaid && (/^(only |same (in|for|under|with) |show \d{4})/i.test(text) || (before?.act === "data" && onlyScope(text) && !yearsIn(text).length))) answer.headline = `That does not change the picture: ${inside(answer.headline)}`;

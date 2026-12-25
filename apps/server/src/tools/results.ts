@@ -5,7 +5,8 @@ import { canonicalUnit } from "./curation.ts";
 
 export interface Results {
   distinct(dimension: Dimension, filters: Filters): Promise<string[]>;
-  rows(filters: Filters): Promise<ResultRow[]>;
+  /** `saved` is told when the numbers were read, if the service does not answer and earlier ones serve. */
+  rows(filters: Filters, saved?: (at: number) => void): Promise<ResultRow[]>;
   /** The IAMPARIS model registry; optional so data-only adapters and tests can omit it. */
   models?(): Promise<ModelProfile[]>;
 }
@@ -216,14 +217,17 @@ export function liveResults(): Results {
       cache.set(key, { expires: Date.now() + 3600000, values });
       return values;
     },
-    async rows(filters) {
+    async rows(filters, old) {
       const key = JSON.stringify(filters);
       const saved = read.get(key);
       const payload = await post("/results/", filters).catch((error: unknown) => {
         if (saved && Date.now() - saved.at < dayMs) return undefined;
         throw error;
       });
-      if (!payload) return copy(saved!.rows);
+      if (!payload) {
+        old?.(saved!.at);
+        return copy(saved!.rows);
+      }
       const rows = z.object({ data: z.array(rowSchema).max(5000) }).parse(payload).data;
       const cleaned = rows.map((row) => ({
         ...row,

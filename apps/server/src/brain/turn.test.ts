@@ -83,6 +83,12 @@ const once = (text: string, options?: Parameters<typeof say>[2]) =>
   say(conversation(), text, options);
 
 describe("numbers", () => {
+  it("says how old they are when the results service is down", async () => {
+    const down: Results = { ...api, rows: (f, saved) => (saved?.(Date.now() - 3 * 3600_000), api.rows(f)) };
+    const reply = await once("Compare CO2 emissions in Europe in 2050", { results: down });
+    expect(reply.notes?.[0]).toBe("The results service does not answer right now. These numbers were read from it 3 hours ago.");
+    expect((await once("Compare CO2 emissions in Europe in 2050")).notes?.join(" ") ?? "").not.toMatch(/does not answer/);
+  });
   it("answers a full request in one turn, with a chart to open", async () => {
     const reply = await once("Compare CO2 emissions in Europe in 2050");
     expect(reply.kind).toBe("result");

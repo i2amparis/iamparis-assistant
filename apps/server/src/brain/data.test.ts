@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Dimension, Plan, ResultRow } from "../shared/types.ts";
 import { buildPlan } from "../turn/analysis.ts";
 import { levels, perHead } from "./again.ts";
-import { tidy, topPlaces } from "./data.ts";
+import { howMany, tidy, topPlaces } from "./data.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import type { Request } from "./understand.ts";
 import { alike, candidatePaths, changeAsked, mixOf, pairOf, restore, shareOf, wholeOf } from "./variables.ts";
@@ -37,6 +37,11 @@ describe("rankings of countries", () => {
     expect([...new Set(top.rows.map((r) => r.region))]).toEqual(["CHN", "IND", "USA"]);
     expect(top.beyond).toBe("Saudi Arabia comes out higher still, but fewer than 2 models report it.");
     expect(answer(top.rows, "highest", "Which country emits the most CO2 in 2050?", ["2050"]).headline).toMatch(/^China has the highest CO2 emissions in 2050/);
+  });
+  it("shows ten when ten are asked, and no more", () => {
+    const many = "AUT BEL BGR HRV CZE DNK FIN FRA DEU GRC HUN IRL".split(" ").flatMap((r, i) => co2(r, { gcam: 100 - i, muse: 100 - i }));
+    const shown = (question: string) => new Set(topPlaces(many, "PR_CurPol_CP", "2050", false, howMany(question) ?? 6).rows.map((r) => r.region)).size;
+    expect(["Top 10 emitters", "the ten biggest emitters", "Top 5 emitters", "Top 40 emitters", "Who emits the most?"].map(shown)).toEqual([10, 10, 5, 10, 6]);
   });
   it("uses one model for all when that is what covers them", () => {
     const some = [...co2("DEU", { e3me: 1, ices: 19 }), ...co2("CHN", { e3me: 6 }), ...co2("FRA", { e3me: 0.5, ices: 0.4 })];

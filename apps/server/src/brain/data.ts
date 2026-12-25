@@ -133,6 +133,15 @@ export function oneUnit(all: ResultRow[]): { rows: ResultRow[]; notes: string[] 
   };
 }
 const euMembers = new Set("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split(" "));
+const mostPlaces = 10;
+const counts = ["three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/** "Top 10", "the five biggest emitters": how many places a ranking should show. */
+export function howMany(text: string): number | undefined {
+  const n = `(\\d{1,3}|${counts.join("|")})`;
+  const said = new RegExp(`\\btop[- ]${n}\\b|\\b${n} (?:countries with the )?(?:biggest|largest|highest|lowest|smallest|top)\\b`, "i").exec(text);
+  const word = (said?.[1] ?? said?.[2])?.toLowerCase();
+  return word ? (counts.includes(word) ? counts.indexOf(word) + 3 : Number(word)) : undefined;
+}
 /**
  * The countries with the highest (or lowest) figure in one year: each country's median over its own
  * models, among the countries at least half of the models report. Where a study has one or two
@@ -165,7 +174,7 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   const large = Math.max(0, ...used.map(([, l]) => (change ? level(l, "2020") : 0)));
   const counted = change?.percent ? used.filter(([, l]) => l.every((r) => r.years["2020"]! > 0) && level(l, "2020") >= large * 0.01) : used;
   const order = counted.sort((a, b) => (lowest ? 1 : -1) * (value(a[1]) - value(b[1])));
-  const ranked = order.slice(0, Math.max(3, Math.min(n, 8)));
+  const ranked = order.slice(0, Math.max(3, Math.min(n, mostPlaces)));
   const few = Math.ceil(most / 2);
   // Countries that most models only report inside a larger region ("Germany" in the EU) can fill the
   // top of the list; then the models that tell the most countries apart decide, alone.
@@ -474,11 +483,13 @@ export async function findData(
   const notes = [...euNote, ...same.notes];
   let standing: Found["standing"];
   if (ranking) {
-    const top = topPlaces(rows, scenario[0], request.years.length === 1 ? request.years[0] : "2050", change ? change.down : request.ask === "lowest" || (goesOn && !/\b(highest|most)\b/i.test(text) && /\b(lowest|least|smallest)\b/i.test(`${goalBefore} ${text}`)), Number(/\btop (\d+)\b/i.exec(text)?.[1] ?? 6), change);
+    const top = topPlaces(rows, scenario[0], request.years.length === 1 ? request.years[0] : "2050", change ? change.down : request.ask === "lowest" || (goesOn && !/\b(highest|most)\b/i.test(text) && /\b(lowest|least|smallest)\b/i.test(`${goalBefore} ${text}`)), howMany(text) ?? 6, change);
     rows = top.rows;
     standing = top.standing;
     best.region = [...new Set(rows.map((r) => r.region))];
     notes.push(top.note);
+    const places = new Set(rows.map((r) => regionLabel(r.region))).size;
+    if (places < (howMany(text) ?? 0)) notes.push(`You asked for ${howMany(text)} countries; ${places === mostPlaces ? `a ranking here shows ${places} at most` : `this study can rank only ${places}`}.`);
     if (top.beyond) notices.push(top.beyond);
   }
   if (modelName.length * scenario.length > maxSeries && assumed.includes("scenario")) scenario = scenario.slice(0, 1);

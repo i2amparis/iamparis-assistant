@@ -118,7 +118,9 @@ describe("a results service that fails", () => {
     await api.distinct("variable", {});
     well = false;
     later(2 * 3600_000);
-    expect(await api.rows({ variable: ["GDP"] })).toEqual(rows);
+    const old = vi.fn();
+    expect(await api.rows({ variable: ["GDP"] }, old)).toEqual(rows);
+    expect(Math.round((Date.now() - old.mock.calls[0]![0]) / 3600_000)).toBe(2);
     expect(await api.distinct("variable", {})).toEqual(["Emissions|CO2"]);
     await expect(api.rows({ variable: ["Population"] })).rejects.toThrow("too long");
     later(25 * 3600_000);
