@@ -332,6 +332,13 @@ describe("edge cases", () => {
     expect(a.notes.join(" ")).toContain("world total");
   });
 
+  it("gives the range with a median, also when models agree", () => {
+    const people = { variable: "Population", unit: "million" };
+    const rows = [9330, 9380, 9410].map((v, i) => row(`m${i}`, { 2020: 7700, 2050: v }, people));
+    expect(ask(rows, "value").text).toContain("from 9.33 to 9.41 billion people");
+    expect(ask(rows, "trend").text).toContain("from 9.33 to 9.41 billion people");
+  });
+
   it("merges a region published under two codes", () => {
     const rows = [
       row("gcam", { 2020: 10, 2050: 20 }, { region: "IND" }),

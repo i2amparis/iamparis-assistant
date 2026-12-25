@@ -293,6 +293,7 @@ class Story {
   }
   /** The same, with terawatt-hours for electricity in exajoules. */
   full(value: number, extra = 0) {
+    if (value === 0 && !this.unit.before && !this.unit.absolute) return "zero";
     const text = extra ? this.say(value, extra) : this.alone(value);
     return this.info.electricity && this.unit.after === " EJ" && value !== 0
       ? `${text} (${formatValue(value * 277.778, 2)} TWh)`
@@ -577,7 +578,10 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
       return `${list(odd.map((s) => story.model(s.model)))} ${odd.length === 1 ? "shows" : "show"} a ${move.dir > 0 ? "fall" : "rise"} instead, and results for ${end} run from ${story.span(bottom, high)}.`;
     if (allFall && moves[0].percent - moves.at(-1)!.percent >= 5)
       return `${story.model(moves.at(-1)!.s.model)} falls most, by ${size(moves.at(-1)!.percent)}, and ${story.model(moves[0].s.model)} least, by ${size(moves[0].percent)}.`;
-    if (high - bottom <= Math.abs(b) * 0.03) return `All of them land close to that.`;
+    if (high - bottom <= Math.abs(b) * 0.03)
+      return story.bare(bottom, 1) === story.bare(high, 1)
+        ? "All of them land close to that."
+        : `They land close together in ${end}, from ${story.bare(bottom, 1)} to ${story.say(high, 1)}.`;
     return `Results for ${end} run from ${story.bare(bottom)} (${story.model(low.model)}) to ${story.say(high)} (${story.model(top.model)}).`;
   };
   const yearly = story.unit.long.endsWith("a year") && !story.unit.before ? " a year" : "";
@@ -657,7 +661,7 @@ function composeValue(story: Story): Partial<Insight> {
         ? `${owner} is ${percentOf(since.percent)}% ${since.dir > 0 ? "higher" : "lower"} than in ${base}.`
         : `${owner} is ${times(since.percent / 100 + 1)} the ${base} level.`
       : since.dir
-        ? `In ${base} the figure was ${story.say(medianAt(shown, base))}.`
+        ? `In ${base} the figure was ${story.alone(medianAt(shown, base))}.`
         : `${owner} is about the same as in ${base}.`);
   const who =
     n === 1
@@ -665,7 +669,7 @@ function composeValue(story: Story): Partial<Insight> {
       : n === 2
         ? `${same ? `${story.model(top.model)} and ${story.model(low.model)} agree on this` : `${story.model(top.model)} gives the higher figure and ${story.model(low.model)} the lower`} [1].`
         : same
-          ? `All ${count(n)} models land close to that figure [1].`
+          ? `That is the ${middle(story)} of ${count(n)} models, which all land close to it${story.bare(bottom, 1) === story.bare(high, 1) ? "" : `, from ${story.bare(bottom, 1)} to ${story.say(high, 1)}`} [1].`
           : `That is the ${middle(story)} of ${count(n)} models, which run from ${story.bare(bottom)} (${story.model(low.model)}) to ${story.say(high)} (${story.model(top.model)}) [1].`;
   const all = { ...span, kept: shown, dropped: without(group, shown) };
   return {
@@ -754,18 +758,24 @@ function rankedBy(story: Story): Item | "year" {
 const times = (ratio: number) =>
   ratio >= 1.95 && ratio <= 2.05 ? "twice" : `${formatValue(ratio, 2)} times`;
 
+/** The world contains the other regions, so it is no rival to them unless someone asks for it. */
+function withoutWorld(by: Item, items: Ranked[], notes: string[], question: string): Ranked[] {
+  const rest = items.filter((i) => !isWorld(i.value));
+  if (by !== "region" || rest.length < 2 || rest.length === items.length) return items;
+  if (/\b(world|global)/i.test(question)) return items;
+  notes.push("The world total is left out of the ranking.");
+  return rest;
+}
+
 function composeRank(story: Story, highest: boolean): Partial<Insight> {
   const by = rankedBy(story);
   if (by === "year") return composePeak(story, highest);
   const found = itemsOf(story, by);
   if (!found || found.items.length < 2) return composeValue(story);
   const { end, span, shared, notes } = found;
-  let { items } = found;
-  if (by === "region" && items.length > 2 && items.some((i) => isWorld(i.value))) {
-    items = items.filter((i) => !isWorld(i.value));
-    notes.push("The world total is left out of the ranking.");
-  }
-  items = [...items].sort((a, b) => (highest ? b.amount - a.amount : a.amount - b.amount));
+  const items = [...withoutWorld(by, found.items, notes, story.input.question)].sort((a, b) =>
+    highest ? b.amount - a.amount : a.amount - b.amount,
+  );
   const [first, second, ...rest] = items;
   const { phrase } = story;
   const noun = (by === "region" ? story.info.name : story.subject).replace(/^the /, "");
@@ -781,7 +791,7 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
       )
     : by === "variable"
       ? headlineOf(
-          `${first.label} ${story.verb("are", story.infoOf(by, first.value))} the ${highest ? "largest" : "smallest"} of the ${count(items.length)} ${story.arena} in ${end}, at ${amount}`,
+          `${first.label} ${story.verb("are", story.infoOf(by, first.value))} the ${items.length === 2 ? (highest ? "larger" : "smaller") : highest ? "largest" : "smallest"} of the ${count(items.length)} ${story.arena} in ${end}, at ${amount}`,
           phrase && ` ${phrase}`,
         )
       : by === "scenario"
@@ -796,7 +806,7 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
   const ratio = small.amount > 0 && !story.unit.absolute ? big.amount / small.amount : undefined;
   const who = first.label;
   const gap =
-    by === "variable" || by === "scenario"
+    by === "variable" || by === "scenario" || first.amount === 0
       ? ratio === undefined
         ? ""
         : ratio < 1.03
@@ -825,7 +835,7 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
       missingYear(story, story.group(), end),
       {
         text: tie
-          ? `Their results for ${end} cannot be told apart [1].`
+          ? `Their results for ${end} are practically the same [1].`
           : `${next} with ${story.say(second.amount, extra)}${gap ? `${by === "variable" || by === "scenario" ? ", " : "; "}${gap}` : ""} [1].`,
         rank: 1,
       },
@@ -833,7 +843,9 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
         text:
           others.length === 1
             ? `${upperFirst(rest[0].label)} is at ${story.say(others[0])}.`
-            : `The other ${count(others.length)} are between ${story.bare(Math.min(...others))} and ${story.say(Math.max(...others))}.`,
+            : story.bare(Math.min(...others)) === story.bare(Math.max(...others))
+              ? `The other ${count(others.length)} are at about ${story.say(others[0])}.`
+              : `The other ${count(others.length)} are between ${story.bare(Math.min(...others))} and ${story.say(Math.max(...others))}.`,
         rank: 2,
       },
       outlier && {
@@ -981,7 +993,8 @@ function composeCompare(story: Story): Partial<Insight> {
           }
         : undefined,
     );
-  const { items, end, span, shared, notes } = found;
+  const { end, span, shared, notes } = found;
+  const items = withoutWorld(by, found.items, notes, story.input.question);
   const { subject, phrase } = story;
   const n = shared.length;
   const ranked = [...items].sort((a, b) => b.amount - a.amount);
@@ -1118,6 +1131,7 @@ function composeCompare(story: Story): Partial<Insight> {
       agree ? { text: agree, rank: 3 } : undefined,
       n > 2 &&
         !torn &&
+        !level &&
         spread > gap && {
           text: "Models differ from each other by more than that, so read the difference with care.",
           rank: 2,
@@ -1192,7 +1206,8 @@ function composeWhen(story: Story): Partial<Insight> {
     core = reached.length
       ? `${name(reached[0])} reaches ${what} ${when(reached[0])}`
       : `${name(missed[0])} does not reach ${what} ${until}`;
-  else if (!reached.length) core = `None of the ${count(n)} models reaches ${what} ${until}`;
+  else if (!reached.length)
+    core = `${n === 2 ? "Neither of the two" : `None of the ${count(n)}`} models reaches ${what} ${until}`;
   else if (reached.length === 1)
     core = `Only one of ${count(n)} models, ${name(reached[0])}, reaches ${what}, ${when(reached[0])}`;
   else {
@@ -1241,8 +1256,10 @@ function composeWhen(story: Story): Partial<Insight> {
               : "none gets there either"
             : hits === total
               ? total === 1
-                ? "it does"
-                : `all ${count(total)} do`
+                ? "it does too"
+                : total === 2
+                  ? "both do"
+                  : `all ${count(total)} do`
               : `${count(hits)} of ${count(total)} ${hits === 1 ? "does" : "do"}`
         }.`,
         rank: 2,
