@@ -1,14 +1,2888 @@
 {
-  "_comment": "Curated answers to questions about the platform itself. `evidence` names where the site says it: a file of the website's source with a quote (checked by scripts/build_knowledge.mjs) or a URL. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json.",
+  "_comment": "Curated answers to questions about the platform itself, matched by apps/server/src/brain/knowledge.ts. `evidence` names where each fact is stated: `file` is a file of the website's source and `repo` a file of this repository, both with a `quote` that scripts/build_knowledge.mjs checks; `url` is a page on the web. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json.",
   "faqs": [
     {
+      "id": "what-is-iam-paris",
+      "ask": [
+        "what is IAM PARIS",
+        "what is this website",
+        "what is this platform for",
+        "explain this site to me",
+        "what does IAM PARIS do",
+        "tell me about IAM PARIS",
+        "what is this",
+        "what is the purpose of this platform"
+      ],
+      "patterns": ["^(so )?what( is|'s) (this|iam ?paris)( all)?( about)?\\W*$"],
+      "headline": "IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.",
+      "text": "It holds {{studies}} studies from {{projects}} research projects, documentation of {{models}} models, and {{tools}} climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.",
+      "sources": [
+        {
+          "title": "IAM PARIS",
+          "path": "/"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What can I do here?",
+          "text": "What can I do here?"
+        },
+        {
+          "label": "Who is behind this?",
+          "text": "Who is behind this?"
+        },
+        {
+          "label": "What is an integrated assessment model?",
+          "text": "What is an integrated assessment model?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "provide information on energy system"
+        },
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "Each study answers a policy question with model results you can open, filter and download."
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "IAM PARIS (https://iamparis.eu) is an open platform"
+        }
+      ]
+    },
+    {
+      "id": "where-to-start",
+      "ask": [
+        "where do I start",
+        "how do I get started",
+        "I am new here",
+        "what can I do here",
+        "how do I use this site",
+        "give me a tour",
+        "I don't know what to look for",
+        "what can I explore here",
+        "how does this platform work"
+      ],
+      "headline": "Start from a policy question: each study answers one with model results you can open, filter and download.",
+      "text": "Results lists the {{studies}} studies, with filters for sector, region, topic and project. Models lets you find and compare {{models}} models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists {{tools}} tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        },
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Apps",
+          "path": "/application_library"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which studies are there?",
+          "text": "Which studies are there?"
+        },
+        {
+          "label": "What can you do?",
+          "text": "What can you do?"
+        },
+        {
+          "label": "Show CO2 emissions in the EU to 2050",
+          "text": "Show CO2 emissions in the EU to 2050"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "Start from a question"
+        },
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "Chart any variable in the results database, or your own file."
+        },
+        {
+          "file": "src/routes/(app)/results/+page.svelte",
+          "quote": "Open a study to read it, explore its data or cite it."
+        }
+      ]
+    },
+    {
+      "id": "who-runs",
+      "ask": [
+        "who is behind this",
+        "who runs IAM PARIS",
+        "who made this website",
+        "who develops the platform",
+        "who built this",
+        "which organisations are behind IAM PARIS",
+        "who owns this site",
+        "who are you people",
+        "who maintains the platform"
+      ],
+      "headline": "HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS.",
+      "text": "EPU-NTUA is a research unit of the National Technical University of Athens. The studies and model descriptions come from the teams of {{projects}} research projects that share the platform, funded by the European Union.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        },
+        {
+          "title": "Projects",
+          "path": "/projects"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Who funds it?",
+          "text": "Who funds IAM PARIS?"
+        },
+        {
+          "label": "Which projects are on the platform?",
+          "text": "Which projects are on the platform?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "Designed and developed by"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "including HOLISTIC S.A. and EPU-NTUA"
+        },
+        {
+          "url": "https://www.epu.ntua.gr/"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "Agia Paraskevi, 15343 Athens"
+        }
+      ]
+    },
+    {
+      "id": "funding",
+      "ask": [
+        "who funds this",
+        "who pays for IAM PARIS",
+        "how is the platform funded",
+        "is this funded by the EU",
+        "is this an EU project",
+        "which grants fund the platform",
+        "who finances this",
+        "is this sponsored by industry"
+      ],
+      "headline": "European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.",
+      "text": "The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.",
+      "sources": [
+        {
+          "title": "Projects",
+          "path": "/projects"
+        },
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which projects are on the platform?",
+          "text": "Which projects are on the platform?"
+        },
+        {
+          "label": "Who is behind this?",
+          "text": "Who is behind this?"
+        },
+        {
+          "label": "What is IAM COMPACT about?",
+          "text": "What is IAM COMPACT about?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "820846"
+        },
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "101056306"
+        },
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "101056898"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "accept no responsibility for any use made of the information contained on this"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "ask": [
+        "which projects are on the platform",
+        "list the research projects",
+        "what projects are part of IAM PARIS",
+        "how many projects are there",
+        "which EU projects contribute",
+        "show me all projects"
+      ],
+      "headline": "{{projects}} research projects share IAM PARIS.",
+      "text": "They include PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER. Each has a page with its aims, models and studies.",
+      "sources": [
+        {
+          "title": "Projects",
+          "path": "/projects"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is IAM COMPACT about?",
+          "text": "What is IAM COMPACT about?"
+        },
+        {
+          "label": "Which studies come from TRANSIENCE?",
+          "text": "Which studies come from TRANSIENCE?"
+        },
+        {
+          "label": "Who funds IAM PARIS?",
+          "text": "Who funds IAM PARIS?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "research projects share IAM PARIS"
+        },
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "101081179"
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "ask": [
+        "who is this for",
+        "who uses IAM PARIS",
+        "is this for policymakers",
+        "can students use this",
+        "who is the target audience",
+        "do I need to be a scientist to use this",
+        "is it useful for journalists"
+      ],
+      "headline": "It is for anyone who needs evidence on climate and energy policy: researchers, policymakers, students and journalists alike.",
+      "text": "The site describes its purpose as supporting research and policy analysis. You need no modelling background to read the studies, and no account to read, chart or download.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Where do I start?",
+          "text": "Where do I start?"
+        },
+        {
+          "label": "What is an integrated assessment model?",
+          "text": "What is an integrated assessment model?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "support research and policy analysis"
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Reading, charting and downloading need no account."
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "ask": [
+        "what does IAM PARIS stand for",
+        "what does the name mean",
+        "what does IAM mean",
+        "why is it called IAM PARIS",
+        "what is the IAM in IAM PARIS"
+      ],
+      "headline": "IAM stands for integrated assessment model, and Paris points to the Paris Agreement on climate change.",
+      "text": "The site itself does not explain its name; this reading comes from its subject and from the PARIS REINFORCE project, where the platform began as I2AM PARIS.",
+      "sources": [
+        {
+          "title": "IAM PARIS",
+          "path": "/"
+        },
+        {
+          "title": "Projects",
+          "path": "/projects"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is an integrated assessment model?",
+          "text": "What is an integrated assessment model?"
+        },
+        {
+          "label": "What is the Paris Agreement?",
+          "text": "What is the Paris Agreement?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "Integrated assessment model (IAM)"
+        },
+        {
+          "url": "https://old.i2am-paris.eu/"
+        }
+      ]
+    },
+    {
+      "id": "old-platform",
+      "ask": [
+        "what happened to I2AM PARIS",
+        "where is the old platform",
+        "can I still use the old website",
+        "where is the previous version of the site",
+        "the old site looked different",
+        "link to the old i2am paris"
+      ],
+      "headline": "The previous version is still online at old.i2am-paris.eu.",
+      "text": "The footer of this site links to it. If something you used there is missing here, tell the team.",
+      "sources": [
+        {
+          "title": "The old platform",
+          "url": "https://old.i2am-paris.eu/"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        },
+        {
+          "label": "What can I do here?",
+          "text": "What can I do here?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/shell/SiteFooter.svelte",
+          "quote": "https://old.i2am-paris.eu/"
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "ask": [
+        "is it free",
+        "how much does it cost",
+        "do I have to pay",
+        "is there a subscription",
+        "is IAM PARIS free to use",
+        "is there a paywall",
+        "what does it cost to use the platform",
+        "is the data free"
+      ],
+      "headline": "Yes, you can read, chart and download everything here without paying or signing in.",
+      "text": "The site has no paid plan. An account is only for teams that save charts in folders, upload results or publish studies.",
+      "sources": [
+        {
+          "title": "Create an account",
+          "path": "/register"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Do I need an account?",
+          "text": "Do I need an account?"
+        },
+        {
+          "label": "Under what licence is the data?",
+          "text": "Under what licence is the data?"
+        },
+        {
+          "label": "How do I download the data?",
+          "text": "How do I download the data?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Reading, charting and downloading need no account."
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Teams use one to save charts in folders, upload results and publish studies."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "ask": [
+        "what is the licence",
+        "under what licence is the data",
+        "can I reuse the data",
+        "can I use these charts in my report",
+        "is the data open",
+        "can I use this commercially",
+        "am I allowed to republish a figure",
+        "what are the terms of use",
+        "is this creative commons",
+        "copyright of the results"
+      ],
+      "headline": "The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own.",
+      "text": "The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
+      "sources": [
+        {
+          "title": "IAM PARIS Scenario Database on Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I cite the data?",
+          "text": "How do I cite the data?"
+        },
+        {
+          "label": "How do I download the data?",
+          "text": "How do I download the data?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/config/datasets.js",
+          "quote": "10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        },
+        {
+          "file": "src/lib/data/studyMetadata.js",
+          "quote": "CC BY 4.0"
+        },
+        {
+          "file": "src/lib/components/study/StudyDataPanel.svelte",
+          "quote": "charts and text may be reused with attribution"
+        }
+      ]
+    },
+    {
+      "id": "cite",
+      "ask": [
+        "how do I cite the data",
+        "how should I reference IAM PARIS",
+        "what is the citation",
+        "how do I cite a study",
+        "give me a reference for this platform",
+        "how to credit a chart",
+        "is there a DOI",
+        "how to cite this",
+        "bibtex for iam paris",
+        "how do I acknowledge the source"
+      ],
+      "headline": "Open the study's Documents page and copy the reference under “Cite this study”.",
+      "text": "A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "IAM PARIS Scenario Database on Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I cite the EU path to net zero study?",
+          "text": "How do I cite the EU path to net zero study?"
+        },
+        {
+          "label": "Under what licence is the data?",
+          "text": "Under what licence is the data?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/results/[project]/[study]/library/+page.svelte",
+          "quote": "Cite this study"
+        },
+        {
+          "file": "src/lib/utils/data/studyView.js",
+          "quote": "A peer-reviewed study should be cited through its paper."
+        },
+        {
+          "file": "src/lib/config/datasets.js",
+          "quote": "10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ]
+    },
+    {
+      "id": "open-source",
+      "ask": [
+        "is the platform open source",
+        "where is the source code",
+        "is there a github",
+        "can I see the code",
+        "is the code of this website public",
+        "can I host my own copy"
+      ],
+      "headline": "The team publishes code on GitHub under i2amparis, each repository with its own licence.",
+      "text": "Repositories there include tools for checking and displaying model results. The site does not say that every part of the platform is open source, so ask the team about a part you do not find.",
+      "sources": [
+        {
+          "title": "i2amparis on GitHub",
+          "url": "https://github.com/i2amparis"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which models are open source?",
+          "text": "Which models are open source?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "github.com/i2amparis"
+        },
+        {
+          "url": "https://github.com/i2amparis"
+        }
+      ]
+    },
+    {
       "id": "trust",
-      "ask": ["can I trust these numbers", "is this reliable", "how accurate is the data", "are the results credible", "should I believe the models", "how much confidence can I have in this"],
-      "headline": "Read them as what models calculate under stated assumptions, not as measurements or forecasts.",
-      "text": "",
-      "sources": [{ "title": "Results", "path": "/results" }],
-      "followups": [{ "label": "Why do models disagree?", "text": "Why do models disagree?" }],
-      "evidence": [{ "file": "src/routes/(app)/privacy/+page.svelte", "quote": "accept no responsibility for any use made of the information contained on this" }]
+      "ask": [
+        "can I trust these numbers",
+        "is this reliable",
+        "how accurate is the data",
+        "are the results credible",
+        "should I believe the models",
+        "how much confidence can I have in this",
+        "are these results correct",
+        "how good are the models",
+        "is the data trustworthy",
+        "how certain are the projections",
+        "how wrong can the models be"
+      ],
+      "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+      "text": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        },
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        },
+        {
+          "label": "Which studies are peer-reviewed?",
+          "text": "Which studies are peer-reviewed?"
+        },
+        {
+          "label": "Are these forecasts?",
+          "text": "Are these forecasts?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "IAM results are scenario projections, not forecasts."
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "the spread across models is one indication of structural uncertainty"
+        },
+        {
+          "file": "src/lib/data/studyMetadata.js",
+          "quote": "Preliminary results from Deliverable D8.1, not yet approved by the European Commission and subject to revision."
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "provided for informational purposes only"
+        }
+      ]
+    },
+    {
+      "id": "peer-review",
+      "ask": [
+        "which studies are peer-reviewed",
+        "are the studies peer reviewed",
+        "has this been published in a journal",
+        "what does preliminary mean",
+        "what does the status of a study mean",
+        "who checks the results",
+        "are the results validated",
+        "which results are preliminary"
+      ],
+      "headline": "Some are: a study's page shows its status, such as peer-reviewed or preliminary, where the team has recorded one.",
+      "text": "Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        },
+        {
+          "label": "What did the EU path to net zero study find?",
+          "text": "What did the EU path to net zero study find?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/data/studyMetadata.js",
+          "quote": "label: 'Peer-reviewed'"
+        },
+        {
+          "file": "src/lib/data/studyMetadata.js",
+          "quote": "not yet approved by the European Commission"
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "ask": [
+        "are these forecasts",
+        "are these predictions",
+        "do the models predict the future",
+        "will this really happen",
+        "is this what will happen",
+        "how likely is this scenario",
+        "what is the probability of these scenarios",
+        "difference between a projection and a forecast",
+        "which scenario is most likely"
+      ],
+      "headline": "No, they are projections: what would happen if a scenario's assumptions held, not what will happen.",
+      "text": "No scenario here comes with a probability. The useful reading is the difference between two scenarios, which shows what a policy choice changes.",
+      "sources": [
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is a scenario?",
+          "text": "What is a scenario?"
+        },
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        },
+        {
+          "label": "Compare current policies and net zero for the EU",
+          "text": "Compare current policies and net zero for the EU"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "IAM results are scenario projections, not forecasts."
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "it does not say how likely that future is"
+        }
+      ]
+    },
+    {
+      "id": "disagree",
+      "ask": [
+        "why do models disagree",
+        "why are the results of the models different",
+        "why do two models give different numbers",
+        "why is the range so wide",
+        "why do the models not agree",
+        "why does GCAM give a different value than TIAM",
+        "why do results vary so much between models",
+        "which model is right"
+      ],
+      "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+      "text": "Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+      "sources": [
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Compare GCAM and TIAM",
+          "text": "Compare GCAM and TIAM"
+        },
+        {
+          "label": "What does the shaded band mean?",
+          "text": "What does the shaded band mean?"
+        },
+        {
+          "label": "Which model should I use?",
+          "text": "Which model should I use?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "so the same scenario can produce different results"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "optimisation versus simulation"
+        }
+      ]
+    },
+    {
+      "id": "which-model",
+      "ask": [
+        "which model should I use",
+        "which model is best",
+        "what is the best model",
+        "how do I choose a model",
+        "which model is the most accurate",
+        "recommend a model",
+        "help me pick a model"
+      ],
+      "headline": "No single model is best: choose by what it covers and the question you have.",
+      "text": "The Models page shows which of {{models}} models cover a sector, a policy or a Sustainable Development Goal, and puts them side by side. Where several models ran the same scenario, read them together rather than picking one.",
+      "sources": [
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which models cover land use?",
+          "text": "Which models cover land use?"
+        },
+        {
+          "label": "Compare GCAM and TIAM",
+          "text": "Compare GCAM and TIAM"
+        },
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "models cover a sector, a policy or a Sustainable Development Goal, and compare them side"
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "ask": [
+        "what is a scenario",
+        "what does scenario mean",
+        "explain scenarios",
+        "what are the scenarios",
+        "how do scenarios work",
+        "what is a pathway",
+        "difference between a model and a scenario",
+        "model versus scenario"
+      ],
+      "headline": "A scenario is a set of assumptions about the future; a model works out what follows from them.",
+      "text": "The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.",
+      "sources": [
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is the difference between current policies and NDC scenarios?",
+          "text": "What is the difference between current policies and NDC scenarios?"
+        },
+        {
+          "label": "Are these forecasts?",
+          "text": "Are these forecasts?"
+        },
+        {
+          "label": "What is a baseline scenario?",
+          "text": "What is a baseline scenario?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "A scenario is a plausible, internally consistent description of how the future may develop"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "In IAM PARIS each result belongs to a model, a scenario and a study"
+        }
+      ]
+    },
+    {
+      "id": "common-scenarios",
+      "ask": [
+        "what is the difference between current policies and NDC scenarios",
+        "current policies vs net zero scenario",
+        "what do the scenario names mean",
+        "difference between NDC and LTT",
+        "what does CP and NDC mean",
+        "explain the common scenarios",
+        "difference between baseline and current policies",
+        "what do CP_EI and NDC_LTT stand for"
+      ],
+      "headline": "Current policies keeps only the climate policies already in place, NDC adds countries' pledges, and net zero reaches a set end point.",
+      "text": "A baseline is the reference to compare with, and studies differ on whether it includes policies already in force. NDC scenarios follow the pledges made under the Paris Agreement, mostly for 2030. Those with LTT or LTS in the name add countries' long-term targets, often net zero around mid-century. Each study defines its own versions, so check its page before comparing two studies.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Compare current policies and net zero for the EU",
+          "text": "Compare current policies and net zero for the EU"
+        },
+        {
+          "label": "What is an NDC?",
+          "text": "What is an NDC?"
+        },
+        {
+          "label": "What is harmonisation?",
+          "text": "What is harmonisation?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "A current policies scenario assumes that only climate policies already implemented are in place"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "Definitions vary between studies"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "Scenarios labelled LTS or LTT in IAM PARIS"
+        }
+      ]
+    },
+    {
+      "id": "compare-studies",
+      "ask": [
+        "can I compare results from different studies",
+        "are the studies comparable",
+        "how do I compare two studies",
+        "can I mix numbers from two studies",
+        "is it fair to compare these studies",
+        "why do two studies give different numbers"
+      ],
+      "headline": "Yes, with care: compare the same variable, region, unit and year, and check that the scenarios mean the same.",
+      "text": "Differences between studies often come from how a scenario was designed rather than from the models. Check also which model versions ran and whether the results were harmonised to common historical data.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is harmonisation?",
+          "text": "What is harmonisation?"
+        },
+        {
+          "label": "What do the scenario names mean?",
+          "text": "What do the scenario names mean?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "compare like with like: the same variable, region, unit and year"
+        }
+      ]
+    },
+    {
+      "id": "harmonisation",
+      "ask": [
+        "what is harmonisation",
+        "what does harmonised mean",
+        "how are the results of different models harmonised",
+        "what is harmonized data",
+        "why are results harmonised",
+        "what is the harmonisation page of a study"
+      ],
+      "headline": "Harmonisation aligns models on common data, so that differences between them come from the models and not from their starting points.",
+      "text": "In the results it means values adjusted to match common historical data in a base year. In a study it also means giving the models the same assumptions, such as population, growth and technology costs. Studies that did so explain it on their Harmonisation page.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        },
+        {
+          "label": "Can I compare results from different studies?",
+          "text": "Can I compare results from different studies?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "Harmonisation adjusts model results so that they match common historical data in a base year"
+        },
+        {
+          "file": "src/lib/components/Home/ScenarioFan.svelte",
+          "quote": "Results harmonised to common historical data."
+        }
+      ]
+    },
+    {
+      "id": "what-is-iam",
+      "ask": [
+        "what is an integrated assessment model",
+        "what is an IAM",
+        "how does an integrated assessment model work",
+        "what are IAMs",
+        "explain integrated assessment models simply",
+        "what kind of models are these"
+      ],
+      "headline": "An integrated assessment model links the economy, energy, land use, emissions and climate in one framework to explore climate policy.",
+      "text": "It takes assumptions, such as population, costs and policies, and works out what follows for energy use, emissions or costs. IAM PARIS documents {{models}} models, including energy-system and economic models that cover only part of that picture.",
+      "sources": [
+        {
+          "title": "Models",
+          "path": "/models"
+        },
+        {
+          "title": "IPCC AR6 Working Group III, chapter 3",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which models are there?",
+          "text": "Which models are there?"
+        },
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        },
+        {
+          "label": "What is GCAM?",
+          "text": "What is GCAM?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "An integrated assessment model combines knowledge from several domains"
+        }
+      ]
+    },
+    {
+      "id": "how-many-studies",
+      "ask": [
+        "how many studies are there",
+        "which studies are there",
+        "list all studies",
+        "show me the studies",
+        "what studies do you have",
+        "number of studies on the platform",
+        "what research is on here"
+      ],
+      "headline": "There are {{studies}} published studies.",
+      "text": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which studies cover Greece?",
+          "text": "Which studies cover Greece?"
+        },
+        {
+          "label": "Which studies look at industry?",
+          "text": "Which studies look at industry?"
+        },
+        {
+          "label": "Which studies are peer-reviewed?",
+          "text": "Which studies are peer-reviewed?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "All ${data.studyCount} studies"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "\"totals\""
+        }
+      ]
+    },
+    {
+      "id": "how-many-models",
+      "ask": [
+        "how many models are there",
+        "which models are there",
+        "list all models",
+        "what models do you have",
+        "number of models on the platform",
+        "show me the models",
+        "list available models"
+      ],
+      "headline": "IAM PARIS documents {{models}} models.",
+      "text": "The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.",
+      "sources": [
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which model should I use?",
+          "text": "Which model should I use?"
+        },
+        {
+          "label": "Which models cover land use?",
+          "text": "Which models cover land use?"
+        },
+        {
+          "label": "Compare GCAM and TIAM",
+          "text": "Compare GCAM and TIAM"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "See which of {modelCount} models"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "\"totals\""
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "ask": [
+        "which countries are covered",
+        "what regions do you have",
+        "is my country included",
+        "do you have data for every country",
+        "which countries can I look at",
+        "what geographic coverage does the data have",
+        "is there data for individual countries"
+      ],
+      "headline": "Most results are for the world, the EU and large economies; a smaller number of studies look at single countries.",
+      "text": "The studies' region filter lists China, Denmark, France, Germany, Greece, India, the Netherlands, Poland, South Africa, Spain and the United States. Some multi-model studies report more regions, so ask for a country by name to see what exists.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which studies cover Greece?",
+          "text": "Which studies cover Greece?"
+        },
+        {
+          "label": "Which studies cover China?",
+          "text": "Which studies cover China?"
+        },
+        {
+          "label": "CO2 emissions in India in 2050",
+          "text": "CO2 emissions in India in 2050"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/studies.json",
+          "quote": "South Africa"
+        },
+        {
+          "repo": "data/studies.json",
+          "quote": "Denmark"
+        },
+        {
+          "repo": "data/studies.json",
+          "quote": "Netherlands"
+        }
+      ]
+    },
+    {
+      "id": "years",
+      "ask": [
+        "which years are covered",
+        "what time period does the data cover",
+        "how far into the future do the results go",
+        "is there data for 2100",
+        "do you have historical data",
+        "what is the time horizon",
+        "what years do you have"
+      ],
+      "headline": "Most results run to 2050 and some to 2100.",
+      "text": "Several studies start from 2005 or 2010. The early years are there to anchor the models, so for past emissions use an official statistic. A study's page gives its own span.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Global CO2 emissions to 2100",
+          "text": "Global CO2 emissions to 2100"
+        },
+        {
+          "label": "How current is the data?",
+          "text": "How current is the data?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "2005–2100"
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "2005–2050"
+        }
+      ]
+    },
+    {
+      "id": "sectors",
+      "ask": [
+        "which sectors are covered",
+        "what sectors do you have",
+        "what topics are covered",
+        "what subjects can I look at",
+        "list the sectors",
+        "what themes do the studies cover"
+      ],
+      "headline": "Energy supply, industry, buildings, transport, and agriculture and land use, plus results for the whole economy.",
+      "text": "The studies also carry topics such as hydrogen, carbon capture, circular economy, steel, jobs and citizens. Both work as filters on the Results page.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which studies look at industry?",
+          "text": "Which studies look at industry?"
+        },
+        {
+          "label": "Which studies look at hydrogen?",
+          "text": "Which studies look at hydrogen?"
+        },
+        {
+          "label": "Which models cover land use?",
+          "text": "Which models cover land use?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/config/studyTaxonomy.js",
+          "quote": "label: 'Energy supply'"
+        },
+        {
+          "file": "src/lib/config/studyTaxonomy.js",
+          "quote": "label: 'Buildings'"
+        },
+        {
+          "file": "src/lib/config/studyTaxonomy.js",
+          "quote": "Circular economy"
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "ask": [
+        "what variables are available",
+        "what data do you have",
+        "what can I ask numbers for",
+        "which indicators are there",
+        "what is a variable",
+        "what kind of data is in the database",
+        "what numbers do you have"
+      ],
+      "headline": "Mostly emissions, energy use and supply, electricity, prices, investment and economic output, by model, scenario, region and year.",
+      "text": "Each study reports its own set, and its Data page shows all of them as a tree. Ask here in ordinary words, for example for solar electricity in the EU in 2050.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Electricity from solar in the EU in 2050",
+          "text": "Electricity from solar in the EU in 2050"
+        },
+        {
+          "label": "How do I download the data?",
+          "text": "How do I download the data?"
+        },
+        {
+          "label": "Which countries are covered?",
+          "text": "Which countries are covered?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "builds its variable tree from those levels"
+        },
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "Emissions|CO2|Energy"
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "ask": [
+        "how current is the data",
+        "when was the data last updated",
+        "how often is the site updated",
+        "is the data up to date",
+        "how old are the results",
+        "what is the latest study",
+        "are these figures recent",
+        "do the results include recent policies"
+      ],
+      "headline": "It depends on the study: each one reflects the policies and data known when its models ran.",
+      "text": "New results appear when teams publish them, and the site gives no update schedule. For example, one study models the policies in place before the Glasgow climate summit of 2021. The dataset on Zenodo is dated May 2026, and I last read the site's pages in {{builtAt}}.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "IAM PARIS Scenario Database on Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which years are covered?",
+          "text": "Which years are covered?"
+        },
+        {
+          "label": "What did the Post-Glasgow targets study find?",
+          "text": "What did the Post-Glasgow targets study find?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Based on modelling the policies legislated before the COP26 in Glasgow"
+        },
+        {
+          "file": "src/lib/config/datasets.js",
+          "quote": "10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ]
+    },
+    {
+      "id": "observed-data",
+      "ask": [
+        "is this real data",
+        "are these measurements",
+        "is this observed data",
+        "where does the data come from",
+        "what is the source of the data",
+        "are the numbers measured or modelled",
+        "who produced these results"
+      ],
+      "headline": "The numbers are model results, produced by the research teams behind each study, not measurements.",
+      "text": "Each value names its model, scenario and study, and a study's page lists its models and documents. For measured emissions or energy use, go to official statistics.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        },
+        {
+          "label": "Which projects are on the platform?",
+          "text": "Which projects are on the platform?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "In IAM PARIS each result belongs to a model, a scenario and a study"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "climate-economy models, modelling results, datasets, and related applications"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "ask": [
+        "what is the application library",
+        "what tools do you have",
+        "what are the apps",
+        "are there interactive tools",
+        "how many apps are there",
+        "what is in the app library",
+        "which tools can I use"
+      ],
+      "headline": "Apps lists {{tools}} climate policy tools and data platforms you can open today.",
+      "text": "Some were built by the projects behind IAM PARIS, the others by leading organisations in climate research and policy. You can search them and filter by type and maker.",
+      "sources": [
+        {
+          "title": "Apps",
+          "path": "/application_library"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Is there a tool for energy communities?",
+          "text": "Is there a tool for energy communities?"
+        },
+        {
+          "label": "Which tools show emissions on a map?",
+          "text": "Which tools show emissions on a map?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/application_library/+page.svelte",
+          "quote": "Climate policy tools and data platforms, made by IAM PARIS projects and by leading organisations"
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "ask": [
+        "what are data stories",
+        "what is a data story",
+        "where are the data stories",
+        "show me the insights",
+        "is there something easier to read",
+        "how many data stories are there"
+      ],
+      "headline": "Data stories are short illustrated pages that explain one finding with charts; there are {{stories}} of them.",
+      "text": "They are a good first read if a full study is too much. Some studies also have insight pages that answer a single question.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What stands in the way of mitigation in Kenya?",
+          "text": "What stands in the way of mitigation in Kenya?"
+        },
+        {
+          "label": "Where do I start?",
+          "text": "Where do I start?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "/datastories/insights/"
+        }
+      ]
+    },
+    {
+      "id": "read-band",
+      "ask": [
+        "what does the shaded band mean",
+        "how do I read this chart",
+        "what is the shaded area",
+        "what does the line in the chart show",
+        "what is the range in the graph",
+        "how to read the graph",
+        "what does the band around the line mean",
+        "what is the coloured area around the line"
+      ],
+      "headline": "The line is the median of the models, and the band runs from the lowest to the highest model.",
+      "text": "A wide band means the models disagree. It is not a margin of error or a probability. With a single model there is no band.",
+      "sources": [
+        {
+          "title": "Boards & charts",
+          "path": "/docs/charts",
+          "kind": "docs"
+        },
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        },
+        {
+          "label": "What is the median?",
+          "text": "What is the median?"
+        },
+        {
+          "label": "How do I make a chart?",
+          "text": "How do I make a chart?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Charts.svelte",
+          "quote": "the median of the models as a line, with a band from the lowest to the highest model"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "the spread across models is one indication of structural uncertainty"
+        }
+      ]
+    },
+    {
+      "id": "median",
+      "ask": [
+        "what is the median",
+        "why do you use the median",
+        "is this an average",
+        "what does median of the models mean",
+        "how is the headline number calculated",
+        "average or median"
+      ],
+      "headline": "The median is the middle value when the models are put in order, so one extreme model does not pull it.",
+      "text": "Range charts and number tiles on the platform use it when several models ran a scenario. Look at the lowest and highest values too, because the median alone hides how far the models are apart.",
+      "sources": [
+        {
+          "title": "Boards & charts",
+          "path": "/docs/charts",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What does the shaded band mean?",
+          "text": "What does the shaded band mean?"
+        },
+        {
+          "label": "Why do models disagree?",
+          "text": "Why do models disagree?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Charts.svelte",
+          "quote": "is the median of the models for one series in one year"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "ask": [
+        "what do the units mean",
+        "what is Mt CO2/yr",
+        "what is an exajoule",
+        "what does EJ/yr mean",
+        "what is a gigatonne",
+        "explain the units",
+        "how much is one EJ"
+      ],
+      "headline": "Emissions are in million tonnes of CO2 a year (Mt CO2/yr) and energy usually in exajoules a year (EJ/yr).",
+      "text": "1,000 Mt is one gigatonne (Gt). One exajoule is about 278 terawatt hours. Studies can use other units, so check the one shown with each number.",
+      "sources": [
+        {
+          "title": "File format",
+          "path": "/docs/file-format",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What data do you have?",
+          "text": "What data do you have?"
+        },
+        {
+          "label": "Global CO2 emissions in 2050",
+          "text": "Global CO2 emissions in 2050"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "Mt CO2/yr"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "usually in EJ/yr"
+        },
+        {
+          "url": "https://www.iea.org/data-and-statistics/data-tools/unit-converter"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "ask": [
+        "what is the studio",
+        "how do I make a chart",
+        "how do I create my own graph",
+        "can I build my own chart",
+        "how does the studio work",
+        "how do I plot the data",
+        "where is the chart builder",
+        "can I chart my own data"
+      ],
+      "headline": "Open the Studio, choose New chart, then pick a study and a variable: the chart draws itself as you go.",
+      "text": "Filter by scenario, region and model, and choose Range, Line, Area or Bars. You can also paste data of your own. It works without an account, and charts then stay in your browser.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Boards & charts",
+          "path": "/docs/charts",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I save a chart?",
+          "text": "How do I save a chart?"
+        },
+        {
+          "label": "How do I share a chart?",
+          "text": "How do I share a chart?"
+        },
+        {
+          "label": "Show CO2 emissions in the EU to 2050",
+          "text": "Show CO2 emissions in the EU to 2050"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/analysis/library/AnalysisGuide.svelte",
+          "quote": "A study from the results database, an uploaded file, or data you paste."
+        },
+        {
+          "file": "src/lib/components/analysis/editor/help/docs.md",
+          "quote": "Choose the data on the left and the chart appears on the right"
+        },
+        {
+          "file": "src/lib/components/analysis/library/AnalysisGuide.svelte",
+          "quote": "Signed out, they stay in this browser."
+        }
+      ]
+    },
+    {
+      "id": "open-in-studio",
+      "ask": [
+        "can I open this in the studio",
+        "how do I open a chart in the studio",
+        "how do I edit this chart",
+        "can I change a study's chart",
+        "customise a chart from a study",
+        "take this chart to the studio"
+      ],
+      "headline": "Yes: customise the chart on the study's Data page, then choose Save in the Studio.",
+      "text": "In the Studio you can change its filters, type and colours, and keep it in a folder. The study's own chart does not change.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I save a chart?",
+          "text": "How do I save a chart?"
+        },
+        {
+          "label": "How do I make a chart?",
+          "text": "How do I make a chart?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/study/explorer/StudyDataExplorer.svelte",
+          "quote": "Take this chart to the Studio, to save it in a folder"
+        }
+      ]
+    },
+    {
+      "id": "save-chart",
+      "ask": [
+        "how do I save a chart",
+        "where are my charts saved",
+        "can I keep my charts",
+        "what are folders",
+        "I lost my chart",
+        "where do I find my saved graphs",
+        "are my charts stored in my account"
+      ],
+      "headline": "Click the chart's title to name it, then choose Save chart and pick a folder.",
+      "text": "Signed in, folders are kept in your account. Signed out, they stay in the browser you used, so clearing its data removes them.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Folders",
+          "path": "/docs/folders",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I share a chart?",
+          "text": "How do I share a chart?"
+        },
+        {
+          "label": "How do I create an account?",
+          "text": "How do I create an account?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Charts.svelte",
+          "quote": "Save chart"
+        },
+        {
+          "file": "src/lib/components/analysis/library/AnalysisGuide.svelte",
+          "quote": "Signed in, folders are kept in your account. Signed out, they stay in this browser."
+        }
+      ]
+    },
+    {
+      "id": "share-chart",
+      "ask": [
+        "how do I share a chart",
+        "can I send a chart to a colleague",
+        "how do I get a link to my chart",
+        "how do I make my folder public",
+        "who can see my charts",
+        "are my folders private",
+        "can I share my analysis",
+        "present my charts to others"
+      ],
+      "headline": "Make its folder public in the Studio, then send the link: anyone can open it without an account.",
+      "text": "Folders start private, seen only by you and the administrators. Copy link is in the menu of the board, and Present shows the board full screen. You need to be signed in for this.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        },
+        {
+          "title": "Folders",
+          "path": "/docs/folders",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I save a chart?",
+          "text": "How do I save a chart?"
+        },
+        {
+          "label": "How do I download a chart as an image?",
+          "text": "How do I download a chart as an image?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/analysis/library/AnalysisGuide.svelte",
+          "quote": "Folders start private. Make one public and anyone can open it, no account needed."
+        },
+        {
+          "file": "src/lib/components/docs/topics/Folders.svelte",
+          "quote": "Private</strong> folders are seen only by their owner and administrators"
+        }
+      ]
+    },
+    {
+      "id": "chart-image",
+      "ask": [
+        "how do I download a chart as an image",
+        "can I export a graph as png",
+        "save chart as picture",
+        "how do I get a figure for my paper",
+        "export chart for powerpoint",
+        "can I get an svg of the chart",
+        "how do I put a chart in my slides"
+      ],
+      "headline": "In the Studio, choose Download figure and pick PNG, JPEG or SVG.",
+      "text": "You can size it for a slide, a paper or a poster. SVG stays editable in Illustrator, Inkscape or Figma.",
+      "sources": [
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I cite the data?",
+          "text": "How do I cite the data?"
+        },
+        {
+          "label": "Can I reuse the charts?",
+          "text": "Can I reuse the charts?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/charts/export/ChartExportModal.svelte",
+          "quote": "Size the chart for a slide, a paper or a poster. SVG stays editable in Illustrator, Inkscape or Figma."
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "ask": [
+        "how do I download the data",
+        "can I get a csv",
+        "export the results to excel",
+        "where can I download the results",
+        "can I have the raw data",
+        "download the whole dataset",
+        "is there a bulk download",
+        "how do I get the data of a study",
+        "get the data as a spreadsheet"
+      ],
+      "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+      "text": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "IAM PARIS Scenario Database on Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I cite the data?",
+          "text": "How do I cite the data?"
+        },
+        {
+          "label": "Is there an API?",
+          "text": "Is there an API?"
+        },
+        {
+          "label": "Under what licence is the data?",
+          "text": "Under what licence is the data?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/study/StudyFacts.svelte",
+          "quote": "label=\"Download data\""
+        },
+        {
+          "file": "src/lib/components/study/explorer/StudyTableExplorer.svelte",
+          "quote": "Download the rows shown as CSV, in the IAMC format"
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Reading, charting and downloading need no account."
+        },
+        {
+          "file": "src/lib/config/datasets.js",
+          "quote": "10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "ask": [
+        "is there an API",
+        "can I access the data with python",
+        "how do I query the data programmatically",
+        "do you have a REST API",
+        "is there an R package",
+        "API documentation",
+        "can I connect my app to your data",
+        "developer access to the data"
+      ],
+      "headline": "The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.",
+      "text": "Both load directly in Python or R, in the IAMC layout that packages such as pyam read. If you need live access, ask the team.",
+      "sources": [
+        {
+          "title": "IAM PARIS Scenario Database on Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I download the data?",
+          "text": "How do I download the data?"
+        },
+        {
+          "label": "What is the IAMC format?",
+          "text": "What is the IAMC format?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/config/env.js",
+          "quote": "https://api.iamparis.eu"
+        },
+        {
+          "file": "src/lib/config/datasets.js",
+          "quote": "10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.20341793"
+        },
+        {
+          "url": "https://pyam-iamc.readthedocs.io/"
+        }
+      ]
+    },
+    {
+      "id": "iamc-format",
+      "ask": [
+        "what is the IAMC format",
+        "what file format do the results use",
+        "what does the upload file have to look like",
+        "which columns do I need",
+        "how should my data be formatted",
+        "why was my file rejected",
+        "file format for uploading results",
+        "template for results"
+      ],
+      "headline": "One row for each model, scenario, region and variable with its unit, and one column for each year.",
+      "text": "The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
+      "sources": [
+        {
+          "title": "File format",
+          "path": "/docs/file-format",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "What do the units mean?",
+          "text": "What do the units mean?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "one row per"
+        },
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "A workbook with several sheets is rejected"
+        },
+        {
+          "file": "src/lib/components/docs/topics/FileFormat.svelte",
+          "quote": "are rejected rather than silently dropped"
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "ask": [
+        "how do I upload results",
+        "can I submit my own results",
+        "how do I contribute data",
+        "where do I upload my model runs",
+        "can I add my scenario data",
+        "how to import results",
+        "I want to upload a file",
+        "how can my team publish results here"
+      ],
+      "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+      "text": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+      "sources": [
+        {
+          "title": "Uploading results",
+          "path": "/docs/uploading-results",
+          "kind": "docs"
+        },
+        {
+          "title": "File format",
+          "path": "/docs/file-format",
+          "kind": "docs"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What is the IAMC format?",
+          "text": "What is the IAMC format?"
+        },
+        {
+          "label": "How do I add a study?",
+          "text": "How do I add a study?"
+        },
+        {
+          "label": "Why is my data not showing?",
+          "text": "Why is my data not showing?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/UploadingResults.svelte",
+          "quote": "up to 50 MB"
+        },
+        {
+          "file": "src/lib/components/docs/topics/Roles.svelte",
+          "quote": "Their own batches"
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "An administrator sets what you can edit."
+        }
+      ]
+    },
+    {
+      "id": "add-study",
+      "ask": [
+        "how do I add a study",
+        "can I publish my study here",
+        "how do I create a study",
+        "I want my research on IAM PARIS",
+        "how can our project join",
+        "can our project use the platform",
+        "how do I get my paper on the site"
+      ],
+      "headline": "Editors and administrators create studies in the dashboard; if you are not one yet, contact the team.",
+      "text": "A new study starts as a draft. You write its findings, upload its results, and publish it when it is ready. The site describes no open submission for new projects, so agree that with the team first.",
+      "sources": [
+        {
+          "title": "Creating a study",
+          "path": "/docs/creating-a-study",
+          "kind": "docs"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/CreatingStudy.svelte",
+          "quote": "The study starts as a <strong>draft</strong>"
+        },
+        {
+          "file": "src/lib/components/docs/topics/Roles.svelte",
+          "quote": "Studies: view, set up, edit text"
+        }
+      ]
+    },
+    {
+      "id": "add-model",
+      "ask": [
+        "how do I add my model",
+        "can I add a model to the catalogue",
+        "how do I register my model",
+        "my model is missing",
+        "can you include our model",
+        "how do I update my model's documentation",
+        "suggest a tool for the library",
+        "how do I add an app"
+      ],
+      "headline": "Write to the team: the site has no public form for adding a model or a tool.",
+      "text": "Send a feature request on the contact page with the model or tool's name, a link and who maintains it. The same goes for corrections to a model's documentation.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        },
+        {
+          "title": "Apps",
+          "path": "/application_library"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        },
+        {
+          "label": "How many models are there?",
+          "text": "How many models are there?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "Feature Request"
+        }
+      ]
+    },
+    {
+      "id": "data-missing",
+      "ask": [
+        "why is my data not showing",
+        "my upload does not appear",
+        "I uploaded a file but cannot see it",
+        "the study page does not show my data",
+        "upload failed",
+        "my batch is missing from the results"
+      ],
+      "headline": "New data can take up to 30 minutes to appear in a study's filters.",
+      "text": "If it is still missing, open the batch in the dashboard: its Study panel should name the study. If it says no study has this workspace code, assign it again. Errors marked as server or configuration problems are not caused by your file; try again and report the code if they return.",
+      "sources": [
+        {
+          "title": "Troubleshooting",
+          "path": "/docs/troubleshooting",
+          "kind": "docs"
+        },
+        {
+          "title": "Uploading results",
+          "path": "/docs/uploading-results",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "What is the IAMC format?",
+          "text": "What is the IAMC format?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Troubleshooting.svelte",
+          "quote": "refreshed every 30 minutes"
+        },
+        {
+          "file": "src/lib/components/docs/topics/Troubleshooting.svelte",
+          "quote": "Those come from the pipeline, not your file."
+        }
+      ]
+    },
+    {
+      "id": "need-account",
+      "ask": [
+        "do I need an account",
+        "do I have to register",
+        "can I use this without logging in",
+        "why should I create an account",
+        "is registration required",
+        "what do I get with an account",
+        "can I use it without signing up"
+      ],
+      "headline": "No, reading, charting and downloading need no account.",
+      "text": "An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit.",
+      "sources": [
+        {
+          "title": "Create an account",
+          "path": "/register"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I create an account?",
+          "text": "How do I create an account?"
+        },
+        {
+          "label": "How do I save a chart?",
+          "text": "How do I save a chart?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Reading, charting and downloading need no account."
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "An administrator sets what you can edit."
+        }
+      ]
+    },
+    {
+      "id": "create-account",
+      "ask": [
+        "how do I create an account",
+        "how do I sign up",
+        "where do I register",
+        "how to log in",
+        "I cannot sign in",
+        "I did not get the verification email",
+        "I forgot my password",
+        "sign in page"
+      ],
+      "headline": "Create one on the registration page, then confirm your address with the link sent by email.",
+      "text": "After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.",
+      "sources": [
+        {
+          "title": "Create an account",
+          "path": "/register"
+        },
+        {
+          "title": "Sign in",
+          "path": "/login"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What can I do with an account?",
+          "text": "Why should I create an account?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "Open the link we sent to"
+        },
+        {
+          "file": "src/routes/(auth)/register/+page.svelte",
+          "quote": "We send a link to confirm your email address."
+        }
+      ]
+    },
+    {
+      "id": "delete-account",
+      "ask": [
+        "how do I delete my account",
+        "delete my data",
+        "close my account",
+        "remove my personal data",
+        "how do I exercise my GDPR rights"
+      ],
+      "headline": "Write to iamparis-contact@holisticsa.gr and ask for it.",
+      "text": "HOLISTIC S.A. is responsible for personal data on the site, and the privacy page lists your rights under the GDPR. The site describes no button for deleting an account yourself.",
+      "sources": [
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What data do you collect about me?",
+          "text": "What data do you collect about me?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "Your Rights Under the GDPR"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "iamparis-contact@holisticsa.gr"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "ask": [
+        "what can an editor do",
+        "what roles are there",
+        "how do I become an editor",
+        "what permissions do I have",
+        "why can't I edit this",
+        "difference between editor and administrator"
+      ],
+      "headline": "There are three roles: administrator, web-content editor and public user.",
+      "text": "Editors create studies and insights and upload their own results. Administrators can also create projects, delete studies and manage everybody's work. Public users read what is published. An administrator changes your role.",
+      "sources": [
+        {
+          "title": "Roles & permissions",
+          "path": "/docs/roles",
+          "kind": "docs"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/docs/topics/Roles.svelte",
+          "quote": "Web-Content Editor"
+        },
+        {
+          "file": "src/lib/components/docs/topics/Roles.svelte",
+          "quote": "Projects: create a new project"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "ask": [
+        "how do I contact you",
+        "what is your email address",
+        "how can I get in touch",
+        "I want to talk to a person",
+        "contact the team",
+        "is there a support address",
+        "who can I ask for help",
+        "where do I send feedback",
+        "phone number"
+      ],
+      "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+      "text": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Who is behind this?",
+          "text": "Who is behind this?"
+        },
+        {
+          "label": "How do I report a mistake?",
+          "text": "How do I report a mistake?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/auth/contact.js",
+          "quote": "iamparis-contact@holisticsa.gr"
+        },
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "We will reply to"
+        }
+      ]
+    },
+    {
+      "id": "report-error",
+      "ask": [
+        "how do I report a mistake",
+        "I found an error in the data",
+        "this number looks wrong",
+        "something is broken",
+        "report a bug",
+        "the page does not work",
+        "a chart is not loading",
+        "there is a problem with the website"
+      ],
+      "headline": "Send it from the contact page as a bug report or a data quality issue.",
+      "text": "Name the page, and for data the study, model, scenario and year, so the team can find it. If an answer here looks wrong, open its source and compare.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        },
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "Bug Report"
+        },
+        {
+          "file": "src/routes/(app)/contact/+page.svelte",
+          "quote": "Data Quality Issue"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "ask": [
+        "what data do you collect about me",
+        "do you use cookies",
+        "is my privacy protected",
+        "do you track me",
+        "how do I change my cookie settings",
+        "is this gdpr compliant",
+        "who can see my personal data",
+        "turn off cookies"
+      ],
+      "headline": "The site uses Google Analytics and Microsoft Clarity, and records IP addresses only in anonymised form.",
+      "text": "You can change your choice at any time under Cookie settings on the privacy page. HOLISTIC S.A. is responsible for personal data on the site.",
+      "sources": [
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Do you keep what I type here?",
+          "text": "Are my chats stored?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "IP address (in anonymised form)"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "Google Analytics"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "Microsoft Clarity"
+        },
+        {
+          "file": "src/routes/(app)/privacy/+page.svelte",
+          "quote": "Cookie settings"
+        }
+      ]
+    },
+    {
+      "id": "chat-privacy",
+      "ask": [
+        "are my chats stored",
+        "do you keep what I type here",
+        "is this conversation private",
+        "who reads my questions",
+        "do you save my messages",
+        "are my questions used for training"
+      ],
+      "headline": "Yes, the assistant keeps the messages of a conversation on its server so that it can continue it.",
+      "text": "The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept.",
+      "sources": [
+        {
+          "title": "Privacy and cookies",
+          "path": "/privacy"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What data do you collect about me?",
+          "text": "What data do you collect about me?"
+        },
+        {
+          "label": "What can you do?",
+          "text": "What can you do?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "apps/server/src/db/store.ts",
+          "quote": "Persist full conversation state"
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "ask": [
+        "is the site available in other languages",
+        "can I read this in French",
+        "do you have a Greek version",
+        "which languages are supported",
+        "can I change the language",
+        "is there a german translation"
+      ],
+      "headline": "The site is in English only.",
+      "text": "It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when you search.",
+      "sources": [
+        {
+          "title": "IAM PARIS",
+          "path": "/"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Where do I start?",
+          "text": "Where do I start?"
+        },
+        {
+          "label": "What can you do?",
+          "text": "What can you do?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/app.html",
+          "quote": "<html lang=\"en\""
+        }
+      ]
+    },
+    {
+      "id": "assistant-can",
+      "ask": [
+        "what can you do",
+        "help",
+        "what can I ask you",
+        "how can you help me",
+        "what kind of questions can you answer",
+        "what are you able to do",
+        "give me example questions",
+        "how do I use this assistant"
+      ],
+      "patterns": ["^help( me)?( please)?\\W*$", "^\\?+$"],
+      "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
+      "text": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        },
+        {
+          "title": "Models",
+          "path": "/models"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How much CO2 does the EU emit in 2050?",
+          "text": "How much CO2 does the EU emit in 2050?"
+        },
+        {
+          "label": "What did the EU path to net zero study find?",
+          "text": "What did the EU path to net zero study find?"
+        },
+        {
+          "label": "Compare GCAM and TIAM",
+          "text": "Compare GCAM and TIAM"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "docs/assistant-v2/CONTRACT.md",
+          "quote": "evidence, in reading order"
+        },
+        {
+          "repo": "README.md",
+          "quote": "Navigation:"
+        }
+      ]
+    },
+    {
+      "id": "assistant-cannot",
+      "ask": [
+        "what can't you do",
+        "can you run a model",
+        "can you run a new scenario",
+        "what are your limits",
+        "can you make a forecast for me",
+        "can you simulate a policy",
+        "can you calculate a new pathway",
+        "what are you not able to do"
+      ],
+      "headline": "I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.",
+      "text": "If no study covers your question, the answer is not here, however good the question is. I also cannot say which policy is right or how likely a scenario is. Some apps in the library do let you try your own assumptions.",
+      "sources": [
+        {
+          "title": "Apps",
+          "path": "/application_library"
+        },
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which tools let me build my own scenario?",
+          "text": "Which tools let me build my own scenario?"
+        },
+        {
+          "label": "What can you do?",
+          "text": "What can you do?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "docs/assistant-v2/CONTRACT.md",
+          "quote": "the user did not say it"
+        },
+        {
+          "file": "src/routes/(app)/+page.svelte",
+          "quote": "calculators, open databases and interactive maps"
+        },
+        {
+          "repo": "data/glossary.json",
+          "quote": "IAM results are scenario projections, not forecasts."
+        }
+      ]
+    },
+    {
+      "id": "assistant-what",
+      "ask": [
+        "are you a human",
+        "who are you",
+        "are you chatgpt",
+        "are you a bot",
+        "what are you",
+        "which AI model do you use",
+        "how do you work",
+        "am I talking to a person"
+      ],
+      "headline": "I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages.",
+      "text": "A language model helps me understand your question and word the answer; the numbers come straight from the results database. For a person, use the contact page.",
+      "sources": [
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What can you do?",
+          "text": "What can you do?"
+        },
+        {
+          "label": "Can I trust your answers?",
+          "text": "Can I trust your answers?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "README.md",
+          "quote": "Classifier"
+        },
+        {
+          "url": "https://iamparis.eu/contact"
+        }
+      ]
+    },
+    {
+      "id": "assistant-trust",
+      "ask": [
+        "can I trust your answers",
+        "do you make mistakes",
+        "are your answers correct",
+        "how do I check your answer",
+        "do you make things up",
+        "does the assistant hallucinate",
+        "where do you get your answers"
+      ],
+      "headline": "Check anything important: I can misread a question or leave something out, so every answer links to its source.",
+      "text": "Numbers come straight from the results database, with the study, model and scenario named. Look at those first, because a wrong scenario or region is the most likely slip.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Can I trust these numbers?",
+          "text": "Can I trust these numbers?"
+        },
+        {
+          "label": "How do I report a mistake?",
+          "text": "How do I report a mistake?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "docs/assistant-v2/CONTRACT.md",
+          "quote": "matches `[n]` in the text"
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "ask": [
+        "which policy is best",
+        "what should governments do",
+        "what should the EU do about climate change",
+        "what is the best climate policy",
+        "tell me what policy to choose",
+        "which policy do you recommend"
+      ],
+      "headline": "The studies compare what policies lead to; they do not decide which one is right.",
+      "text": "Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What did the EU path to net zero study find?",
+          "text": "What did the EU path to net zero study find?"
+        },
+        {
+          "label": "Compare current policies and net zero for the EU",
+          "text": "Compare current policies and net zero for the EU"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/glossary.json",
+          "quote": "Comparing scenarios shows the effect of different policy choices"
+        }
+      ]
+    },
+    {
+      "id": "documentation",
+      "ask": [
+        "where is the documentation",
+        "is there a user guide",
+        "is there a tutorial",
+        "where can I find help",
+        "how do I learn to use the platform",
+        "manual for the dashboard",
+        "do you have a video tutorial"
+      ],
+      "headline": "The Docs explain uploading results, creating studies, charts and folders, with a tutorial that covers the whole path.",
+      "text": "They are written mainly for teams that publish here. For reading results you need none of it, and the Studio has its own chart guide.",
+      "sources": [
+        {
+          "title": "Uploading results",
+          "path": "/docs/uploading-results",
+          "kind": "docs"
+        },
+        {
+          "title": "Boards & charts",
+          "path": "/docs/charts",
+          "kind": "docs"
+        },
+        {
+          "title": "Studio",
+          "path": "/analysis"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I make a chart?",
+          "text": "How do I make a chart?"
+        },
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "Where do I start?",
+          "text": "Where do I start?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/analysis/editor/help/docs.md",
+          "quote": "# Chart guide"
+        },
+        {
+          "file": "src/lib/components/docs/docs.js",
+          "quote": "tutorial"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "ask": [
+        "is there a newsletter",
+        "how do I stay up to date",
+        "do you have social media",
+        "are there any events",
+        "how do I follow the project",
+        "any webinars or workshops"
+      ],
+      "headline": "The site has no newsletter or events page.",
+      "text": "Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
+      "sources": [
+        {
+          "title": "Projects",
+          "path": "/projects"
+        },
+        {
+          "title": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Which projects are on the platform?",
+          "text": "Which projects are on the platform?"
+        },
+        {
+          "label": "How do I contact you?",
+          "text": "How do I contact you?"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/lib/components/auth/contact.js",
+          "quote": "iamparis-contact@holisticsa.gr"
+        }
+      ]
     }
   ]
 }

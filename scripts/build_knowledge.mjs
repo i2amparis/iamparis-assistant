@@ -335,7 +335,13 @@ function cut(lines, { atoms = false } = {}) {
   const units = parts.flatMap((part) => {
     if (words(part) <= MOST) return [part];
     const out = [""];
-    for (const piece of part.split(/(?<=[;,])\s+/)) {
+    const pieces = part.split(/(?<=[;,])\s+/).flatMap((piece) => {
+      const said = piece.split(/\s+/);
+      return Array.from({ length: Math.ceil(said.length / TARGET) }, (_, i) =>
+        said.slice(i * TARGET, (i + 1) * TARGET).join(" "),
+      );
+    });
+    for (const piece of pieces) {
       if (words(out.at(-1)) + words(piece) > TARGET) out.push("");
       out[out.length - 1] = `${out.at(-1)} ${piece}`.trim();
     }
@@ -373,7 +379,7 @@ const slug = (text) =>
 /** Add texts under one address. Repeated texts are kept once: the first page that says it. */
 function add(base, texts, least = 8) {
   let kept = 0;
-  for (const text of texts) {
+  for (const text of texts.flatMap((t) => (words(t) > MOST ? cut([{ text: t }]) : [t]))) {
     const key = text
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -718,7 +724,7 @@ for (const workspace of workspaces) {
         meta.status ? `Status: ${meta.status.label}. ${meta.status.note ?? ""}`.trim() : "",
         meta.licence
           ? `Licence: ${meta.licence}. Charts and text may be reused with attribution.`
-          : "The page states no licence for this study.",
+          : "The page states no licence for this study. The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0.",
       ]
         .filter(Boolean)
         .join(" "),
@@ -1253,7 +1259,7 @@ const written = [
     title: "Results",
     heading: "Finding a study and its data",
     path: "/results",
-    text: "The Results page lists the policy questions answered with models: open a study to read it, explore its data or cite it. Studies can be filtered by sector, region, topic and project. A study opens on its Findings and also has Data, where its results can be charted and downloaded, Documents, with its papers, coverage and citation, and sometimes Insights and Harmonisation. The full results dataset is on Zenodo.",
+    text: "The Results page lists the policy questions answered with models: open a study to read it, explore its data or cite it. Studies can be filtered by sector, region, topic and project. A study opens on its Findings and also has Data, where its results can be charted and downloaded, Documents, with its papers, coverage and citation, and sometimes Insights and Harmonisation. The full results dataset is on Zenodo, under a CC BY 4.0 licence.",
     from: [
       [
         "src/routes/(app)/results/+page.svelte",
@@ -1307,11 +1313,20 @@ for (const term of data("glossary").terms)
 
 /* ── The FAQ's evidence ─────────────────────────────────────────────────── */
 
+/** A file of this repository; the knowledge file is about to be written, so what it will hold. */
+const ours = (file) =>
+  squeeze(
+    file === "data/knowledge.json"
+      ? JSON.stringify({ studies, passages, totals: {} })
+      : readFileSync(new URL(`../${file}`, import.meta.url), "utf8"),
+  );
 if (existsSync(new URL("../data/faq.json", import.meta.url)))
   for (const faq of data("faq").faqs)
     for (const proof of faq.evidence)
       if (proof.file && !quoted(proof.file, proof.quote))
         problems.push(`faq ${faq.id}: “${proof.quote}” is not in ${proof.file}`);
+      else if (proof.repo && !ours(proof.repo).includes(squeeze(proof.quote)))
+        problems.push(`faq ${faq.id}: “${proof.quote}” is not in ${proof.repo}`);
 
 /* ── Write ──────────────────────────────────────────────────────────────── */
 
