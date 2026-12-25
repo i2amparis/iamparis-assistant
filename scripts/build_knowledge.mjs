@@ -164,6 +164,43 @@ const ENTITIES = {
   Iota: "Ι",
   Alpha: "Α",
   Mu: "Μ",
+  sect: "§",
+  Uuml: "Ü",
+  Oacute: "Ó",
+  gamma: "γ",
+  ordm: "º",
+  rho: "ρ",
+  Omega: "Ω",
+  Lambda: "Λ",
+  mu: "μ",
+  sigma: "σ",
+  phi: "φ",
+  eta: "η",
+  aelig: "æ",
+  delta: "δ",
+  atilde: "ã",
+  acirc: "â",
+  ecirc: "ê",
+  Aacute: "Á",
+  sim: "~",
+  Eacute: "É",
+  euml: "ë",
+  beta: "β",
+  theta: "θ",
+  iuml: "ï",
+  icirc: "î",
+  ucirc: "û",
+  oslash: "ø",
+  Delta: "Δ",
+  Sigma: "Σ",
+  epsilon: "ε",
+  aring: "å",
+  ne: "≠",
+  infin: "∞",
+  sum: "∑",
+  reg: "",
+  copy: "©",
+  trade: "",
 };
 const unknownEntities = new Set();
 const decode = (text) =>
@@ -184,9 +221,18 @@ const tidy = (text) =>
     .replace(/\\n/g, " ")
     .replace(/[\s\u00a0]+/g, " ")
     .replace(/\s+([,.;:!?)])(?=\s|$)/g, "$1")
-    .replace(/\(\s+/g, "(")
+    .replace(/([(“‘])\s+/g, "$1")
+    .replace(/(\S)\s+”/g, "$1”")
     .trim();
-const plain = (html) => tidy(String(html ?? "").replace(/<[^>]*>/g, " "));
+/** Inline tags vanish (editors wrap single letters in them); any other tag parts two words. */
+const INLINE = /<\/?(span|strong|b|em|i|u|a|sub|sup|font|small|code|mark|abbr)\b[^>]*>/gi;
+const plain = (html) =>
+  tidy(
+    String(html ?? "")
+      .replace(/<(dt|dd|td|th|p|div|li|br)\b/gi, " <$1")
+      .replace(INLINE, "")
+      .replace(/<[^>]*>/g, " "),
+  );
 
 /** A table as one line per row: "CP_Price. 2030 target: Current policy; Description: …". */
 function tableLines(html) {
@@ -203,7 +249,10 @@ function tableLines(html) {
     const [first, ...rest] = /^#?$/.test(header.cells[0] ?? "") ? row.cells.slice(1) : row.cells;
     const names = /^#?$/.test(header.cells[0] ?? "") ? header.cells.slice(1) : header.cells;
     const facts = rest
-      .map((cell, i) => (cell && named && names[i + 1] ? `${names[i + 1]}: ${cell}` : cell))
+      .map((cell, i) => {
+        const value = cell.replace(/\.$/, "");
+        return value && named && names[i + 1] ? `${names[i + 1]}: ${value}` : value;
+      })
       .filter(Boolean);
     return [first, facts.join("; ")].filter(Boolean).join(": ");
   });
@@ -226,7 +275,10 @@ function pieces(html) {
     )
     // Line breaks inside the source are spaces; only the tags below start a new line.
     .replace(/<li\b[^>]*>\s*(<(p|div)\b[^>]*>)?/gi, "\n\u0002")
-    .replace(/<\/?(p|div|section|ul|ol|dl|dt|dd|br|hr|tr|blockquote|figure|figcaption|article)\b[^>]*>/gi, "\n");
+    .replace(
+      /<\/?(p|div|section|ul|ol|dl|dt|dd|br|hr|tr|blockquote|figure|figcaption|article)\b[^>]*>/gi,
+      "\n",
+    );
   const out = [{ level: 0, title: "", lines: [] }];
   for (const raw of marked.split("\n")) {
     if (raw[0] === "\u0001") {
@@ -245,9 +297,10 @@ const oneLine = (html) => html.replace(/\s*\n\s*/g, " ");
 /* ── Passages ───────────────────────────────────────────────────────────── */
 
 const words = (text) => text.split(/\s+/).filter(Boolean).length;
-const closed = (text) => (/[.!?:;…]["”’)]?$/.test(text) ? text : `${text}.`);
+const closed = (value, text = value.replace(/[,;]\s*$/, "")) =>
+  /[.!?:;…]["”’)]?$/.test(text) ? text : `${text}.`;
 const ABBREVIATION =
-  /(?:\b(?:e\.g|i\.e|et al|vs|cf|etc|approx|Fig|Figs|Eq|No|Nos|Dr|Prof|St|Mt|Vol|pp|ca|incl|resp|Ref|Sect|Chap|U\.S|D)|\b[A-Z])\.$/;
+  /(?:\b(?:e\.g|i\.e|et al|vs|cf|etc|approx|Fig|Figs|Eq|No|Nos|Dr|Prof|St|Mt|Vol|pp|ca|incl|resp|Ref|Sect|Chap|U\.S|D)|(?<![°\w])[A-Z])\.$/;
 /** Sentences, not broken at "et al.", "e.g.", initials or decimals. */
 function sentences(text) {
   const out = [];
@@ -264,7 +317,7 @@ function sentences(text) {
 }
 /** Sentences that only point at a picture or a button say nothing here. */
 const POINTER =
-  /\b(figures?|graphs?|charts?|tables?|image|map|link)s?\b[^.]{0,40}\b(below|above|here)\b|\b(shown|seen|see|displayed|described|listed|presented|found) (in the (figure|table|graph)s? )?(below|above)\b|^you can (also )?explore\b|\bnext pages? in this workspace\b|^(source|image|figure \d+|photo)\s*:|^https?:\/\/\S+$|\bclick (here|on)\b/i;
+  /\b(figures?|graphs?|charts?|tables?|image|map|link)s?\b[^.]{0,40}\b(below|above|here)\b|\b(shown|seen|see|displayed|described|listed|presented|found) (in the (figure|table|graph)s? )?(below|above)\b|^you can (also )?explore\b|\bnext pages? in this workspace\b|^(source|image|figure \d+|photo)\s*:|^https?:\/\/\S+$|\bclick (here|on)\b|\bavailable here\b|^different columns\b|^(the (following )?|these )?(figures?|tables?|graphs?)( \d+)? (below|shows?|describes|illustrates?|depicts?|summari[sz]es)\b.{0,220}$|^(explore|take a closer look|dive into|for a deeper)\b|:$/i;
 const useful = (sentence) =>
   !(POINTER.test(sentence) && words(sentence) < 26) &&
   !/^(image|image\.|screenshot.*|n\/?a|tbd|lorem ipsum.*)$/i.test(sentence) &&
@@ -297,7 +350,11 @@ function cut(lines, { atoms = false } = {}) {
     else out.push(unit);
   }
   // A short tail joins the passage before it when there is room.
-  if (out.length > 1 && words(out.at(-1)) < LEAST / 2 && words(out.at(-2)) + words(out.at(-1)) <= MOST)
+  if (
+    out.length > 1 &&
+    words(out.at(-1)) < LEAST / 2 &&
+    words(out.at(-2)) + words(out.at(-1)) <= MOST
+  )
     out.splice(-2, 2, `${out.at(-2)} ${out.at(-1)}`);
   return out;
 }
@@ -317,17 +374,35 @@ const slug = (text) =>
 function add(base, texts, least = 8) {
   let kept = 0;
   for (const text of texts) {
-    const key = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const key = text
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
     if (words(text) < least || seen.has(key)) continue;
     seen.add(key);
-    const root = [base.kind, base.study ?? base.model ?? base.project ?? slug(base.title), slug(base.heading ?? "")]
+    const root = [
+      base.kind,
+      base.study ?? base.model ?? base.project ?? slug(base.title),
+      slug(base.heading ?? ""),
+    ]
       .filter(Boolean)
       .join(":");
     let id = root;
     for (let n = 2; ids.has(id); n++) id = `${root}-${n}`;
     ids.add(id);
     const { kind, title, heading, path, url, study, model, project } = base;
-    passages.push({ id, kind, title, heading: heading || undefined, text, path, url, study, model, project });
+    passages.push({
+      id,
+      kind,
+      title,
+      heading: heading || undefined,
+      text,
+      path,
+      url,
+      study,
+      model,
+      project,
+    });
     kept++;
   }
   return kept;
@@ -341,25 +416,50 @@ const list = (values, most = 12) =>
   values.length > most
     ? `${values.slice(0, most).join(", ")} and ${values.length - most} more`
     : values.join(", ");
-const loose = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const loose = (value) =>
+  value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 
 /** Sections that set the scene rather than report a result. */
 const SCENE =
   /^(introduction|background|context|overview|methods?|methodology|approach|motivation|aims?|objectives?|references?|acknowledge?ments?|about|limitations?|scenarios?|scenario (design|description|definition).*|.*scenario design|.*(what|how) we modelled.*|modelling (approach|framework|setup).*|research questions?|study design|further reading|next steps|data|models?( used)?|the (models?|case).*|.*(caveats|limits of).*)$/i;
 const RESULT =
   /\b(results?|find(s|ings?)?|found|shows?|suggests?|indicates?|reveals?|emphasi[sz]es?|reach(es|ing)?|falls?|fell|drops?|declines?|decreas\w+|increas\w+|rises?|reduc\w+|grows?|higher|lower|larger|smaller|more than|less than|cannot|remains?|requires?|leads? to|would|dominat\w+|doubles?|halv\w+|cheaper|costs?)\b/i;
-const HARD = /\b(we (used|designed|ran|assume|developed|conducted)|is assumed|are assumed|scenario (assumes|explor)|this (study|section|page|figure|graph) (is|uses|describes|presents|explores|examines|assesses)|refers to|for example|workshops?|stakeholders?|figure \d|deliverable)\b/i;
+const HARD =
+  /\b(we (used|designed|ran|assume|developed|conducted)|is assumed|are assumed|scenario (assumes|explor)|this (study|section|page|figure|graph) (is|uses|describes|presents|explores|examines|assesses)|refers to|for example|workshops?|stakeholders?|figure \d|deliverable)\b/i;
+/** A finding stands alone: "Additionally, all models agree" loses the word that ties it to the one before. */
+const alone = (sentence) =>
+  sentence
+    .replace(
+      /^(additionally|however|for instance|firstly|finally|overall|alternatively|notably|hence|though|moreover), (?=\S)/i,
+      "",
+    )
+    .replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
 /** How much a sentence reads like a finding. */
 function findingScore(sentence, { heading, index }) {
   const n = words(sentence);
   if (n < 9 || n > 60 || /[?:]$/.test(sentence)) return -9;
   let score = 0;
   if (RESULT.test(sentence)) score += 2;
-  if (/\d+(\.\d+)?\s?(%|°C|Gt|Mt|GW|TWh|EJ|€|billion|million|per cent)|€\s?\d/.test(sentence)) score += 2;
-  if (/^(overall|in (summary|conclusion|contrast)|results|the (results|analysis|study|findings)|all models)\b/i.test(sentence)) score += 1.5;
-  if (/conclu|key (finding|result|message)|takeaway|implication|mean for/i.test(heading)) score += 1.5;
+  if (/\d+(\.\d+)?\s?(%|°C|Gt|Mt|GW|TWh|EJ|€|billion|million|per cent)|€\s?\d/.test(sentence))
+    score += 2;
+  if (
+    /^(overall|in (summary|conclusion|contrast)|results|the (results|analysis|study|findings)|all models)\b/i.test(
+      sentence,
+    )
+  )
+    score += 1.5;
+  if (/conclu|key (finding|result|message)|takeaway|implication|mean for/i.test(heading))
+    score += 1.5;
   if (HARD.test(sentence)) score -= 3;
-  if (/^(this|these|it|they|such|here|however|moreover|additionally|similarly|therefore|thus|also|while the former)\b/i.test(sentence)) score -= 1;
+  if (
+    /^(this|these|it|they|such|here|however|moreover|additionally|similarly|therefore|thus|also|while the former)\b/i.test(
+      sentence,
+    )
+  )
+    score -= 1;
   if (SCENE.test(heading)) score -= 2;
   return score - index * 0.05;
 }
@@ -367,9 +467,107 @@ function findingScore(sentence, { heading, index }) {
  * Findings picked by hand where the automatic choice misses the point: the start of each sentence
  * as the study's page writes it. One that no longer matches is reported, so edits are noticed.
  */
-const PICKED = existsSync(new URL("./knowledge-findings.json", import.meta.url))
-  ? JSON.parse(readFileSync(new URL("./knowledge-findings.json", import.meta.url), "utf8"))
-  : {};
+const PICKED = {
+  "world-headed": [
+    "Current policy constrained scenarios reach levels",
+    "These ranges are slightly lower than the Current Policy",
+    "Across the range of scenarios considered, median 2100",
+    "NDC constrained scenarios give lower 2100",
+    "The use of CCS is found to be significantly higher",
+  ],
+  "eu-headed": [
+    "Between 2020 and 2030, models project a reduction",
+    "These figures show the EU will reach the former",
+    "In 2050, the median EU CO2 emissions are about",
+    "Energy supply is the largest contributor of emissions cuts",
+    "These findings indicate that current policies are not enough to drive",
+  ],
+  "index-decomp": [
+    "Renewables are employed with varying magnitude",
+    "The contribution of the fossil CO2 intensity reduction",
+    "The application of CCS to reduce emissions starts in 2035",
+    "The share of nuclear in the power mix decreases",
+  ],
+  "covid-rec": [
+    "Results indicate that the optimal allocation of COVID-19",
+    "For the EU, and depending on the three models",
+    "Packages in the United States and India",
+    "Overall, our results suggest that the recovery response",
+  ],
+  "net-zero": [
+    "The results of the study emphasise that the EU should phase out",
+    "Among all examined sectors, the energy-supply sector",
+    "Additionally, all models agree that the power sector",
+    "However, all modelled pathways indicate",
+    "For instance, some models emphasised",
+  ],
+  "ndcs-impacts": [
+    "Focusing on the industry sector, the NDC-constrained",
+    "The projected emission reductions accelerate in the period after 2030",
+    "This variance increases even more in the long-term",
+    "The combination of NDCs and LTTs, though",
+  ],
+  "industrial-transf": [
+    "In the trade scenarios, 12-21% of global crude steel",
+    "15-26 Mt/a of hydrogen consumption is relocated",
+    "All three scenarios achieve near-zero emissions in 2050",
+    "The share of secondary production increases",
+  ],
+  afolu: [
+    "Results show that the average forests-based mitigation potential",
+    "Regional potentials in terms of A/R and RDF differ",
+    "This study shows that forests-based mitigation is limited",
+  ],
+  "energy-systems": [
+    "In the “Familiar World” narrative, the total capacity",
+    "By comparing the total cost of electricity supply between",
+    "Under the “Unified World” narrative, results show that the Centralized case is more",
+    "This underscores the importance of early citizen action",
+  ],
+  "decarb-potentials": [
+    "Our results show that the application of a FiT scheme",
+    "Similarly to Greece, applying a FiT scheme",
+    "By 2050, Greece’s total annual power generation will rely",
+    "The energy transition in Greece relies heavily",
+  ],
+  "power-people": [
+    "We found that under the “Unified World” narrative",
+    "In France, a FiT scheme with a fixed rate",
+    "In Greece, a FiT policy with a fixed rate",
+    "Notably, a FiT policy achieves more than double",
+  ],
+  "study-2": [
+    "Firstly, it is feasible to construct 100% renewable",
+    "This study found that renewable energy systems are less reliant",
+    "The design of future renewable energy systems must",
+    "The study demonstrates the need to expand the scope",
+  ],
+  "study-6": [
+    "We find that model projections based on NDCs and LTTs",
+    "Model differences are more evident in these latter two",
+  ],
+  "study-3": [
+    "Differences between GCAM and PROMETHEUS are less pronounced",
+    "TIAM’s perfect foresight on the other hand",
+  ],
+  // Their pages describe the scenarios and give no results yet.
+  "study-1": [],
+  "study-4": [],
+  "study-7": [],
+  decipher: [],
+  "transience-basque-case": [
+    "Three Basque industrial sectors, three different",
+    "Hybrid electrification is the most competitive option",
+    "Full electrification becomes more attractive",
+    "Natural gas falls from around",
+  ],
+  "transience-rotterdam-case": [
+    "Decarbonising Rotterdam's chemical cluster",
+    "Climate change impacts across the whole life cycle",
+    "One feature of the pathway shapes everything",
+    "The main finding is methodological",
+  ],
+};
 
 const [workspaces, policies, harmonisation, sitePages] = await Promise.all([
   items("workspaces", [
@@ -436,7 +634,11 @@ for (const workspace of workspaces) {
     explainer.forEach((piece) => {
       if (piece.level && piece.level <= 2) parent = piece.title;
       const heading = piece.title
-        ? piece.level > 2 && parent && loose(parent) !== loose(title)
+        ? piece.level > 2 &&
+          parent &&
+          loose(parent) !== loose(title) &&
+          // Two whole questions in one heading help nobody.
+          `${parent}: ${piece.title}`.length < 110
           ? `${parent}: ${piece.title}`
           : piece.title
         : "";
@@ -463,9 +665,23 @@ for (const workspace of workspaces) {
     let section = "";
     for (const piece of pieces(oneLine(contentOf(harmonisation, workspace.slug)))) {
       if (piece.level && piece.level <= 2) section = piece.title;
-      const heading = piece.title && piece.title !== section ? `${section}: ${piece.title}` : section;
+      const heading =
+        piece.title && piece.title !== section ? `${section}: ${piece.title}` : section;
+      for (const line of piece.lines)
+        for (const sentence of sentences(closed(line.text)).filter(useful))
+          // Only a hand-picked finding comes from this page.
+          candidates.push({
+            text: sentence,
+            score: -9,
+            order: candidates.length,
+            page: "harmonization",
+          });
       add(
-        { ...about, heading: `Harmonisation${heading ? `: ${heading}` : ""}`, path: `${base}/harmonization` },
+        {
+          ...about,
+          heading: `Harmonisation${heading ? `: ${heading}` : ""}`,
+          path: `${base}/harmonization`,
+        },
         cut(piece.lines),
       );
     }
@@ -475,7 +691,10 @@ for (const workspace of workspaces) {
     add({ ...about, heading: "What the data covers", path: `${base}/library` }, [
       [
         `The data of ${title}`,
-        `comes from ${d.models.length === 1 ? "one model" : `${d.models.length} models`} (${list(d.models.map((m) => m.name), 20)}).`,
+        `comes from ${d.models.length === 1 ? "one model" : `${d.models.length} models`} (${list(
+          d.models.map((m) => m.name),
+          20,
+        )}).`,
         d.scenarios.length ? `Scenarios: ${list(d.scenarios)}.` : "",
         d.regions.length ? `Regions: ${list(d.regions)}.` : "",
         d.time_horizon ? `Years: ${d.time_horizon}.` : "",
@@ -484,11 +703,18 @@ for (const workspace of workspaces) {
         .filter(Boolean)
         .join(" "),
     ]);
-    const cite = meta.cite_with_url ? `${meta.citation} ${SITE}${base}/policy_questions` : meta.citation;
+    const cite = meta.cite_with_url
+      ? `${meta.citation} ${SITE}${base}/policy_questions`
+      : meta.citation;
     add({ ...about, heading: "How to cite this study", path: `${base}/library` }, [
       [
         `Cite ${title} as: ${cite}`,
-        meta.authors.length ? `Authors: ${list(meta.authors.map((a) => a.name), 20)}.` : "",
+        meta.authors.length
+          ? `Authors: ${list(
+              meta.authors.map((a) => a.name),
+              20,
+            )}.`
+          : "",
         meta.status ? `Status: ${meta.status.label}. ${meta.status.note ?? ""}`.trim() : "",
         meta.licence
           ? `Licence: ${meta.licence}. Charts and text may be reused with attribution.`
@@ -500,10 +726,17 @@ for (const workspace of workspaces) {
     for (const reference of meta.references) {
       const findings = tidy(reference.key_findings ?? "");
       add(
-        { ...about, heading: tidy(reference.title).slice(0, 140), path: `${base}/library`, url: reference.url },
+        {
+          ...about,
+          heading: tidy(reference.title).slice(0, 140),
+          path: `${base}/library`,
+          url: reference.url,
+        },
         findings && words(findings) > 6
           ? cut([{ text: findings }])
-          : [`Document behind ${title}: ${closed(tidy(reference.title))} ${[reference.source, reference.year].filter(Boolean).join(", ")}`.trim()],
+          : [
+              `Document behind ${title}: ${closed(tidy(reference.title))} ${[reference.source, reference.year].filter(Boolean).join(", ")}`.trim(),
+            ],
       );
     }
     for (const page of pages) {
@@ -514,7 +747,11 @@ for (const workspace of workspaces) {
       if (component?.metadata?.source?.code !== workspace.internal_name) continue;
       const address = String(page.name).split("/").at(-1);
       add(
-        { ...about, heading: tidy(component.metadata.question ?? "Insight"), path: `${base}/insights/${address}` },
+        {
+          ...about,
+          heading: tidy(component.metadata.question ?? "Insight"),
+          path: `${base}/insights/${address}`,
+        },
         cut([{ text: text(component.metadata.lead) }]),
       );
     }
@@ -539,7 +776,10 @@ for (const workspace of workspaces) {
     projects: meta.projects.map((p) => p.slug),
     demo: demo || undefined,
     summary,
-    findings: chosen.map((c) => ({ text: c.text, path: `${base}/policy_questions` })),
+    findings: chosen.map((c) => ({
+      text: alone(c.text),
+      path: `${base}/${c.page ?? "policy_questions"}`,
+    })),
     questions: questions.map((question) => ({ text: question, path: `${base}/policy_questions` })),
     models: meta.data.models.map((m) => m.name),
     model_ids: (workspace.model_id ?? []).map((l) => l?.models_id?.id).filter(Boolean),
@@ -548,7 +788,9 @@ for (const workspace of workspaces) {
     status: meta.status?.label,
     licence: meta.licence ?? undefined,
     updated: meta.updated ?? undefined,
-    citation: meta.cite_with_url ? `${meta.citation} ${SITE}${base}/policy_questions` : meta.citation,
+    citation: meta.cite_with_url
+      ? `${meta.citation} ${SITE}${base}/policy_questions`
+      : meta.citation,
   };
 }
 
@@ -558,15 +800,39 @@ const reads = await Promise.all(
   Object.entries(COVERAGE_READS).map(async ([name, fields]) => [name, await items(name, fields)]),
 );
 const coverage = openCoverage(buildCoverage(Object.fromEntries(reads)));
-if (coverage.failed.length) throw new Error(`Coverage is incomplete: ${coverage.failed.join(", ")}`);
+if (coverage.failed.length)
+  throw new Error(`Coverage is incomplete: ${coverage.failed.join(", ")}`);
 const [records, documents, projectRecords] = await Promise.all([
-  items("models", ["id", "status", "modelName", "long_name", "institute", "model_type", "description", "projects.projects_id.slug", "projects.projects_id.name"]),
+  items("models", [
+    "id",
+    "status",
+    "modelName",
+    "long_name",
+    "institute",
+    "model_type",
+    "description",
+    "projects.projects_id.slug",
+    "projects.projects_id.name",
+  ]),
   items("page_model_doc", ["slug", "blocks.collection", "blocks.item.*"]),
   items("projects", ["slug", "name", "description", "website"]),
 ]);
 
-/** "Transport, Buildings (Cooling, Heating)": the items a model lacks inside topics it covers. */
-const missingIn = (tile) => (tile.items && tile.missing.length ? `${tile.label} (${list(tile.missing, 8)})` : "");
+/** The sections share topic names ("Buildings" is a sector and a group of measures): say which. */
+const nameOf = (section, tile) =>
+  section.key === "measures" &&
+  !/^(energy storage|.*(production|generation|changes|shifts))$/i.test(tile.label)
+    ? `${tile.label} measures`
+    : section.key === "policies"
+      ? `${tile.label} policies`
+      : tile.label;
+/** Totals and leftovers of the questionnaire are not something a model lacks. */
+const real = (labels) => labels.filter((label) => !/^(other|aggregated)\b/i.test(label));
+/** "Buildings (Cooling, Heating)": the items a model lacks inside a topic it covers. */
+const missingIn = (section, tile) =>
+  tile.items && real(tile.missing).length
+    ? `${nameOf(section, tile)} (${list(real(tile.missing), 5)})`
+    : "";
 const models = {};
 for (const record of records) {
   if (record.status !== "active" || !record.modelName) continue;
@@ -621,8 +887,14 @@ for (const record of records) {
   for (const section of sections) {
     // Lists of papers keep their entries whole; only the first ones are useful in a chat.
     const papers = /references|publications|use cases/i.test(section.title);
-    if (/^(github repository|model presentation|full documentation)$/i.test(section.title)) continue;
-    documentation(section.title, oneLine(section.html), `${path}?tab=docs&section=${section.id}`, papers ? { atoms: true } : undefined);
+    if (/^(github repository|model presentation|full documentation)$/i.test(section.title))
+      continue;
+    documentation(
+      section.title,
+      oneLine(section.html),
+      `${path}?tab=docs&section=${section.id}`,
+      papers ? { atoms: true } : undefined,
+    );
   }
 
   const covers = [];
@@ -631,51 +903,91 @@ for (const record of records) {
   for (const section of view.sections) {
     const yes = section.tiles.filter((tile) => tile.covered);
     const no = section.tiles.filter((tile) => !tile.covered);
-    covers.push(...yes.map((tile) => tile.label));
-    lacks.push(...no.map((tile) => tile.label));
-    partial.push(...yes.map(missingIn).filter(Boolean));
+    covers.push(...yes.map((tile) => nameOf(section, tile)));
+    lacks.push(...no.map((tile) => nameOf(section, tile)));
+    partial.push(...yes.map((tile) => missingIn(section, tile)).filter(Boolean));
+    const detail = (tile) => {
+      const inside = real(tile.items?.map((item) => item.label) ?? []);
+      return inside.length ? `${tile.label} (${list(inside, 5)})` : tile.label;
+    };
     add({ ...about, heading: `Coverage: ${section.title}`, path: `${path}?tab=coverage` }, [
       [
         `${name}, ${section.title.toLowerCase()}: it covers ${section.covered} of ${section.total} topics.`,
-        yes.length
-          ? `Covered: ${yes.map((tile) => (tile.items?.length ? `${tile.label} (${list(tile.items.map((i) => i.label), 8)})` : tile.label)).join("; ")}.`
-          : "",
+        yes.length ? `Covered: ${yes.map(detail).join("; ")}.` : "",
         no.length ? `Not covered: ${no.map((tile) => tile.label).join(", ")}.` : "",
-        yes.map(missingIn).filter(Boolean).length
-          ? `Gaps within covered topics: ${yes.map(missingIn).filter(Boolean).join("; ")}.`
-          : "",
       ]
         .filter(Boolean)
         .join(" "),
     ]);
   }
-  const goals = view.goals.map((goal) => ({ ...goal, title: coverage.goals.find((g) => g.n === goal.n).title }));
+  if (lacks.length || partial.length)
+    add(
+      { ...about, heading: "Coverage gaps: what it does not cover", path: `${path}?tab=coverage` },
+      [
+        [
+          lacks.length
+            ? `${name} does not cover: ${lacks.join(", ")}.`
+            : `${name} covers every topic its team was asked about, at least in part.`,
+          partial.length
+            ? `Gaps inside topics it does cover: ${partial.slice(0, 8).join("; ")}.`
+            : "",
+          "This is what the modelling team recorded, topic by topic.",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ],
+    );
+  const goals = view.goals.map((goal) => ({
+    ...goal,
+    title: coverage.goals.find((g) => g.n === goal.n).title,
+  }));
   if (goals.length)
     add({ ...about, heading: "Sustainable Development Goals", path: `${path}?tab=goals` }, [
       `${name} has indicators or outputs for ${goals.length} of the 17 Sustainable Development Goals: ${goals
-        .map((goal) => `SDG ${goal.n} ${goal.title}${goal.entries.length ? ` (${list(goal.entries.map((e) => e.name), 3)})` : ""}`)
+        .map(
+          (goal) =>
+            `SDG ${goal.n} ${goal.title}${
+              goal.entries.length
+                ? ` (${list(
+                    goal.entries.map((e) => e.name),
+                    3,
+                  )})`
+                : ""
+            }`,
+        )
         .join("; ")}.`,
     ]);
 
   const repository = repositoryUrl(html);
-  const lead = pieces(oneLine(overview)).flatMap((piece) => piece.lines).map((line) => line.text);
+  const lead = pieces(oneLine(overview))
+    .flatMap((piece) => piece.lines)
+    .map((line) => line.text);
   // An "(EU28 …)" style coverage note is only in free text; the sheet quotes the record, not a guess.
   const geography = sections
     .flatMap((section) => pieces(oneLine(section.html)))
-    .find((piece) => /geograph|regional (coverage|scope)|spatial/i.test(piece.title) && piece.lines.length);
+    .find(
+      (piece) =>
+        /geograph|regional (coverage|scope)|spatial/i.test(piece.title) && piece.lines.length,
+    );
   models[id] = {
     name,
     path,
     longName: longName || undefined,
     institute: institute || undefined,
     type: type || undefined,
-    summary: sentences(description || lead.join(" ")).slice(0, 2).join(" ") || undefined,
+    summary:
+      sentences(description || lead.join(" "))
+        .slice(0, 2)
+        .join(" ") || undefined,
     facts: [
       ["Type", type],
       ["Developed by", institute],
       ["Projects", list(projects.map(([, label]) => label))],
       ["Geography", geography ? sentences(geography.lines[0].text)[0] : ""],
-      ...view.sections.map((section) => [section.title, `${section.covered} of ${section.total} topics covered`]),
+      ...view.sections.map((section) => [
+        section.title,
+        `${section.covered} of ${section.total} topics covered`,
+      ]),
       ["Sustainable Development Goals", goals.length ? goals.map((goal) => goal.n).join(", ") : ""],
       ["Source code", repository ?? ""],
     ]
@@ -695,7 +1007,8 @@ for (const record of records) {
 
 const footer = site("src/lib/components/shell/SiteFooter.svelte");
 const funded = [...footer.matchAll(/\{ name: '([^']+)', href: '([^']+)' \}/g)].map((m) => m[1]);
-const grants = footer.match(/under grant agreements No\. ([\d, ]+ and \d+)/)?.[1].match(/\d{6,}/g) ?? [];
+const grants =
+  footer.match(/under grant agreements No\. ([\d, ]+ and \d+)/)?.[1].match(/\d{6,}/g) ?? [];
 if (!grants.length || grants.length !== funded.length)
   throw new Error("The footer's grant numbers no longer match its projects.");
 const grantOf = { "PARIS REINFORCE": footer.match(/grant agreement No\. (\d+)/)?.[1] };
@@ -704,22 +1017,44 @@ funded.forEach((name, i) => (grantOf[name] = grants[i]));
 const projects = {};
 for (const project of projectRecords) {
   if (!project.slug || !project.name) continue;
-  const own = Object.entries(studies).filter(([, s]) => !s.demo && s.projects.includes(project.slug));
+  const own = Object.entries(studies).filter(
+    ([, s]) => !s.demo && s.projects.includes(project.slug),
+  );
   const using = Object.values(models).filter((m) => m.projects.includes(project.slug));
   const teams = [...new Set(using.map((m) => m.institute).filter(Boolean))];
-  const about = { kind: "project", title: project.name, project: project.slug, path: `/${project.slug}` };
+  const about = {
+    kind: "project",
+    title: project.name,
+    project: project.slug,
+    path: `/${project.slug}`,
+  };
   const page = pages.find((p) => p.name === project.slug);
   const hero = (page?.page_sections ?? [])
     .flatMap((s) => s?.item?.components ?? [])
     .map((c) => c?.item)
     .find((c) => c?.type === "project_hero");
   const grant = grantOf[project.name];
-  add({ ...about, heading: "What it is" }, cut([{ text: text(project.description) }, { text: `${project.name}: ${projectSummary(project)}` }]));
-  if (hero) add({ ...about, heading: "What it is" }, cut([{ text: text(hero.metadata?.description ?? hero.metadata?.subtitle) }]));
+  add(
+    { ...about, heading: "What it is" },
+    cut([
+      { text: text(project.description) },
+      { text: `${project.name}: ${projectSummary(project)}` },
+    ]),
+  );
+  if (hero)
+    add(
+      { ...about, heading: "What it is" },
+      cut([{ text: text(hero.metadata?.description ?? hero.metadata?.subtitle) }]),
+    );
   add({ ...about, heading: "Studies, models and funding" }, [
     [
       `${project.name} has ${own.length || "no"} published ${own.length === 1 ? "study" : "studies"} on IAM PARIS${own.length ? `: ${own.map(([, s]) => s.title).join("; ")}` : ""}.`,
-      using.length ? `Its ${using.length} models: ${list(using.map((m) => m.name), 25)}.` : "",
+      using.length
+        ? `Its ${using.length} models: ${list(
+            using.map((m) => m.name),
+            25,
+          )}.`
+        : "",
       grant
         ? `It received European Union funding under grant agreement No. ${grant}${project.name === "PARIS REINFORCE" ? " (Horizon 2020)" : ""}.`
         : "",
@@ -749,15 +1084,32 @@ for (const spec of STORIES) {
   const { tables } = await loadStoryData(spec.source.id);
   const facts = computeFacts(spec, tables);
   const fill = (value) => tidy(fillFacts(value, facts));
-  const about = { kind: "story", title: fill(spec.question), path: `/datastories/insights/${spec.slug}` };
+  const about = {
+    kind: "story",
+    title: fill(spec.question),
+    path: `/datastories/insights/${spec.slug}`,
+  };
   add({ ...about, heading: spec.eyebrow }, cut([{ text: fill(spec.lead) }]));
   for (const block of spec.blocks) {
-    const lines = [block.subtitle, ...(block.text ?? []), block.note].filter(Boolean).map((t) => ({ text: fill(t) }));
+    const lines = [block.subtitle, ...(block.text ?? []), block.note]
+      .filter(Boolean)
+      .map((t) => ({ text: fill(t) }));
     if (block.type === "figures")
-      lines.push({ text: block.items.map((item) => `${item.label}: ${fill(`{${item.fact}}`)}${item.context ? ` (${fill(item.context)})` : ""}`).join("; "), item: true });
+      lines.push({
+        text: block.items
+          .map(
+            (item) =>
+              `${item.label}: ${fill(`{${item.fact}}`)}${item.context ? ` (${fill(item.context)})` : ""}`,
+          )
+          .join("; "),
+        item: true,
+      });
     if (lines.length) add({ ...about, heading: fill(block.title ?? spec.eyebrow) }, cut(lines));
   }
-  add({ ...about, heading: "Where the data comes from", url: spec.source.href }, cut([{ text: `${spec.source.label}. ${fill(spec.source.note)}` }]));
+  add(
+    { ...about, heading: "Where the data comes from", url: spec.source.href },
+    cut([{ text: `${spec.source.label}. ${fill(spec.source.note)}` }]),
+  );
 }
 
 /* ── Documentation, site pages and glossary ─────────────────────────────── */
@@ -791,7 +1143,16 @@ for (const page of DOC_PAGES) {
   const source = markup(readFileSync(file, "utf8").replace(/\r\n?/g, "\n"));
   // The glossary is a definition list: each term with its meaning.
   if (page.slug === "glossary")
-    add({ ...about, heading: "Dashboard terms" }, cut([...source.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => ({ text: `${plain(m[1])}: ${plain(m[2])}`, item: true })), { atoms: true }));
+    add(
+      { ...about, heading: "Dashboard terms" },
+      cut(
+        [...source.matchAll(/<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => ({
+          text: `${plain(m[1])}: ${plain(m[2])}`,
+          item: true,
+        })),
+        { atoms: true },
+      ),
+    );
   else sourcePage(about, source.replace(/^/, `<p>${page.summary}</p>`));
 }
 // The Studio's chart guide opens inside the chart builder.
@@ -805,13 +1166,31 @@ for (const page of DOC_PAGES) {
     const lines = rest
       .filter((line) => line.trim() && !/^\|[-|\s]+\|$/.test(line))
       .map((line) => ({
-        text: tidy(line.replace(/^\s*(-|\d+\.)\s+/, "").replace(/^\|\s*|\s*\|$/g, "").replace(/\s*\|\s*/g, ": ")),
+        text: tidy(
+          line
+            .replace(/^\s*(-|\d+\.)\s+/, "")
+            .replace(/^\|\s*|\s*\|$/g, "")
+            .replace(/\s*\|\s*/g, ": "),
+        ),
         item: /^\s*(-|\d+\.|\|)/.test(line),
       }));
-    add({ kind: "docs", title: "Studio chart guide", heading: head.replace(/^\d+\.\s*/, ""), path: "/analysis" }, cut(lines));
+    add(
+      {
+        kind: "docs",
+        title: "Studio chart guide",
+        heading: head.replace(/^\d+\.\s*/, ""),
+        path: "/analysis",
+      },
+      cut(lines),
+    );
   }
 }
-sourcePage({ kind: "page", title: "Privacy and cookie policy", path: "/privacy" }, markup(site("src/routes/(app)/privacy/+page.svelte")).replace(/<PageHeader[\s\S]*?<\/PageHeader>/, "").replace(/<nav[\s\S]*?<\/nav>/, ""));
+sourcePage(
+  { kind: "page", title: "Privacy and cookie policy", path: "/privacy" },
+  markup(site("src/routes/(app)/privacy/+page.svelte"))
+    .replace(/<PageHeader[\s\S]*?<\/PageHeader>/, "")
+    .replace(/<nav[\s\S]*?<\/nav>/, ""),
+);
 
 /** Pages whose words are spread over components: written here, and each quoted source line is checked. */
 const written = [
@@ -821,8 +1200,14 @@ const written = [
     path: "/",
     text: "IAM PARIS answers climate and energy policy questions with model results you can open, filter and download. Results holds the studies, Models documents the models and compares what they cover, Projects introduces the research projects behind them, Apps lists emulators, calculators, open databases and interactive maps from those projects and the wider community, and Studio is for charting any variable in the results database, or your own file, and sharing it with a link.",
     from: [
-      ["src/routes/(app)/+page.svelte", "Each study answers a policy question with model results you can open, filter and download."],
-      ["src/routes/(app)/+page.svelte", "Chart any variable in the results database, or your own file."],
+      [
+        "src/routes/(app)/+page.svelte",
+        "Each study answers a policy question with model results you can open, filter and download.",
+      ],
+      [
+        "src/routes/(app)/+page.svelte",
+        "Chart any variable in the results database, or your own file.",
+      ],
       ["src/lib/components/shell/navLinks.js", "{ href: '/analysis', label: 'Studio' }"],
     ],
   },
@@ -833,7 +1218,10 @@ const written = [
     text: `IAM PARIS was designed and developed by HOLISTIC and EPU-NTUA. It was first developed in PARIS REINFORCE, which received funding from the European Union’s Horizon 2020 research and innovation programme under grant agreement No. ${grantOf["PARIS REINFORCE"]}, and is further supported by ${funded.slice(0, -1).join(", ")} and ${funded.at(-1)}. The content is for information only; the European Commission and CINEA accept no responsibility for any use made of it.`,
     from: [
       ["src/lib/components/shell/SiteFooter.svelte", "Designed and developed by"],
-      ["src/lib/components/shell/SiteFooter.svelte", "The European Commission and CINEA accept no responsibility for any use made of it."],
+      [
+        "src/lib/components/shell/SiteFooter.svelte",
+        "The European Commission and CINEA accept no responsibility for any use made of it.",
+      ],
     ],
   },
   {
@@ -842,7 +1230,10 @@ const written = [
     path: "/contact",
     text: "Use the contact form to report a problem, suggest a feature, point out a data quality issue or tell the team what you think of the platform. You can also write to iamparis-contact@holisticsa.gr, or by post to HOLISTIC S.A., 507 Mesogion Avenue, Agia Paraskevi, 15343 Athens, Greece. The code is at github.com/i2amparis.",
     from: [
-      ["src/routes/(app)/contact/+page.svelte", "Report a problem, suggest a feature or tell us what you think of the platform."],
+      [
+        "src/routes/(app)/contact/+page.svelte",
+        "Report a problem, suggest a feature or tell us what you think of the platform.",
+      ],
       ["src/routes/(app)/privacy/+page.svelte", "iamparis-contact@holisticsa.gr"],
     ],
   },
@@ -851,7 +1242,12 @@ const written = [
     heading: "What an account is for",
     path: "/register",
     text: "Reading, charting and downloading need no account. Teams use one to save charts in folders, upload results and publish studies. An administrator sets what you can edit. After you register, open the link sent to your email address to verify it, then sign in.",
-    from: [["src/routes/(auth)/register/+page.svelte", "Reading, charting and downloading need no account."]],
+    from: [
+      [
+        "src/routes/(auth)/register/+page.svelte",
+        "Reading, charting and downloading need no account.",
+      ],
+    ],
   },
   {
     title: "Results",
@@ -859,7 +1255,10 @@ const written = [
     path: "/results",
     text: "The Results page lists the policy questions answered with models: open a study to read it, explore its data or cite it. Studies can be filtered by sector, region, topic and project. A study opens on its Findings and also has Data, where its results can be charted and downloaded, Documents, with its papers, coverage and citation, and sometimes Insights and Harmonisation. The full results dataset is on Zenodo.",
     from: [
-      ["src/routes/(app)/results/+page.svelte", "Open a study to read it, explore its data or cite it."],
+      [
+        "src/routes/(app)/results/+page.svelte",
+        "Open a study to read it, explore its data or cite it.",
+      ],
       ["src/lib/components/study/sections.ts", "label: 'Findings'"],
     ],
   },
@@ -868,27 +1267,43 @@ const written = [
     heading: "Build your own charts",
     path: "/analysis",
     text: "In the Studio you pick a study from the results database, an uploaded file or data you paste, filter by model, scenario, region and variable, and choose how to draw it. Signed in, charts are kept in folders in your account; signed out, they stay in this browser. Folders start private: make one public and anyone can open it, no account needed.",
-    from: [["src/lib/components/analysis/library/AnalysisGuide.svelte", "Make one public and anyone can open it, no account needed."]],
+    from: [
+      [
+        "src/lib/components/analysis/library/AnalysisGuide.svelte",
+        "Make one public and anyone can open it, no account needed.",
+      ],
+    ],
   },
   {
     title: "Models",
     heading: "Find and compare models",
     path: "/models",
     text: "The Models page shows which models cover a sector, a mitigation or adaptation measure, an emission, a policy, a socio-economic dimension or a Sustainable Development Goal, and compares chosen models side by side. Each model has a page with its overview, coverage, goals, documentation and the studies it was used in.",
-    from: [["src/routes/(app)/+page.svelte", "models cover a sector, a policy or a Sustainable Development Goal, and compare them side"]],
+    from: [
+      [
+        "src/routes/(app)/+page.svelte",
+        "models cover a sector, a policy or a Sustainable Development Goal, and compare them side",
+      ],
+    ],
   },
 ];
 const problems = [];
 const squeeze = (value) => value.replace(/\s+/g, " ");
-const quoted = (file, quote) => existsSync(resolve(frontend, file)) && squeeze(site(file)).includes(squeeze(quote));
+const quoted = (file, quote) =>
+  existsSync(resolve(frontend, file)) && squeeze(site(file)).includes(squeeze(quote));
 for (const page of written) {
   for (const [file, quote] of page.from)
     if (!quoted(file, quote)) problems.push(`${page.heading}: “${quote}” is no longer in ${file}`);
-  add({ kind: "page", title: page.title, heading: page.heading, path: page.path }, cut([{ text: page.text }]));
+  add(
+    { kind: "page", title: page.title, heading: page.heading, path: page.path },
+    cut([{ text: page.text }]),
+  );
 }
 
 for (const term of data("glossary").terms)
-  add({ kind: "glossary", title: term.term, heading: term.aliases?.slice(0, 4).join(", ") }, [tidy(term.definition)]);
+  add({ kind: "glossary", title: term.term, heading: term.aliases?.slice(0, 4).join(", ") }, [
+    tidy(term.definition),
+  ]);
 
 /* ── The FAQ's evidence ─────────────────────────────────────────────────── */
 
@@ -911,7 +1326,13 @@ const knowledge = {
   source: SITE,
   dataset: FULL_DATASET_URL,
   counts: { ...counts, passages: passages.length },
-  totals: { models: Object.keys(models).length, studies: shown.length, projects: Object.keys(projects).length, tools: apps, stories: STORIES.length },
+  totals: {
+    models: Object.keys(models).length,
+    studies: shown.length,
+    projects: Object.keys(projects).length,
+    tools: apps,
+    stories: STORIES.length,
+  },
   studies,
   models,
   projects,
@@ -921,8 +1342,11 @@ const json = `${JSON.stringify(knowledge, null, 1)}\n`;
 writeFileSync(new URL("../data/knowledge.json", import.meta.url), json);
 const lengths = passages.map((p) => words(p.text)).sort((a, b) => a - b);
 console.log(knowledge.counts, knowledge.totals);
-console.log(`${(json.length / 1e6).toFixed(2)} MB; words per passage: median ${lengths[lengths.length >> 1]}, longest ${lengths.at(-1)}`);
-if (unknownEntities.size) console.warn(`Entities left as they are: ${[...unknownEntities].join(", ")}`);
+console.log(
+  `${(json.length / 1e6).toFixed(2)} MB; words per passage: median ${lengths[lengths.length >> 1]}, longest ${lengths.at(-1)}`,
+);
+if (unknownEntities.size)
+  console.warn(`Entities left as they are: ${[...unknownEntities].join(", ")}`);
 for (const line of missed) console.warn(`Picked finding not on the page any more: ${line}`);
 for (const line of problems) console.error(`Check: ${line}`);
 if (readdirSync(lib).length === 0 || problems.length) process.exitCode = 1;
