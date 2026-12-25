@@ -281,6 +281,10 @@ describe("searchKnowledge", () => {
       for (const { passage } of searchKnowledge(question, { limit: 8, kinds: ["study"] }))
         expect(passage.id, question).not.toContain(":checked-");
   });
+  it("writes every checked headline so that it is true whatever was asked", () => {
+    for (const { id, headline } of data("faq").faqs)
+      expect(headline, id).not.toMatch(/^(yes|no|not|by \d{4})\b(?! single)/i);
+  });
   it("does not fill the list with one page", () => {
     const paths = searchKnowledge("emissions in the EU", { limit: 5 }).map(
       ({ passage }) => passage.path,

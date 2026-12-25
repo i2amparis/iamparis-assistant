@@ -420,7 +420,7 @@
         "what does it cost to use the platform",
         "is the data free"
       ],
-      "headline": "Yes, you can read, chart and download everything here without paying or signing in.",
+      "headline": "Everything here is free to read, chart and download, without paying or signing in.",
       "text": "The site has no paid plan. An account is only for teams that save charts in folders, upload results or publish studies.",
       "sources": [
         {
@@ -1738,7 +1738,7 @@
         "customise a chart from a study",
         "take this chart to the studio"
       ],
-      "headline": "Yes: customise the chart on the study's Data page, then choose Save in the Studio.",
+      "headline": "Customise the chart on the study's Data page, then choose Save in the Studio.",
       "text": "In the Studio you can change its filters, type and colours, and keep it in a folder. The study's own chart does not change.",
       "sources": [
         {
@@ -2268,7 +2268,7 @@
         "can I see the results without an account",
         "do I need to log in to read a study"
       ],
-      "headline": "No, reading, charting and downloading need no account.",
+      "headline": "Reading, charting and downloading need no account.",
       "text": "An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit.",
       "sources": [
         {
@@ -3165,6 +3165,51 @@
       ]
     },
     {
+      "id": "upload-visible",
+      "ask": [
+        "is my upload visible to everyone straight away",
+        "who can see the results I upload",
+        "are my uploaded results public",
+        "can others see my results before I publish",
+        "is my study public as soon as I create it",
+        "can I keep my results private until we publish"
+      ],
+      "headline": "A new study starts as a draft: only editors and administrators see its results until you publish it.",
+      "text": "Its pages are not on the site until then. To make it public, open the study in the dashboard and publish it from the Visibility panel.",
+      "sources": [
+        {
+          "title": "Creating a study",
+          "path": "/docs/creating-a-study",
+          "kind": "docs"
+        },
+        {
+          "title": "Uploading results",
+          "path": "/docs/uploading-results",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        },
+        {
+          "label": "How do I add a study?",
+          "text": "How do I add a study?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "The study starts as a draft: its pages are not on the site, and only Editors and Admins see its results, until you publish it."
+        },
+        {
+          "repo": "data/knowledge.json",
+          "quote": "Publish the study from the Visibility panel on its page."
+        }
+      ]
+    },
+    {
       "id": "embed-chart",
       "ask": [
         "can I embed a chart on my website",
@@ -3222,7 +3267,7 @@
         "plot my own numbers",
         "can I add my own data to a chart"
       ],
-      "headline": "Yes, the Studio can draw charts from your own files or from pasted data.",
+      "headline": "The Studio can draw charts from your own files or from pasted data.",
       "text": "Signed in, you can pick a file that you or your team uploaded. Without an upload, paste records as JSON in the site's data format. Each chart has one source, so to compare with a study, put two charts on the same board.",
       "sources": [
         {
