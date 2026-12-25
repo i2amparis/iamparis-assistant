@@ -22,7 +22,12 @@ const unitSpellings = new Map(
   entries(curation.units).flatMap(([unit, spellings]) => spellings.map((s) => [s, unit])),
 );
 /** One spelling per unit ("EJ/y" reads as "EJ/yr"), so equal units are not left out as different. */
-export const canonicalUnit = (unit: string) => unitSpellings.get(unit) ?? unit;
+export function canonicalUnit(unit: string, variable = ""): string {
+  const plain = unit.replace(/["Â]/g, "").replace(/\s+/g, " ").trim().replace(/ or (local currency|LCU)\b.*$/i, "");
+  const known = unitSpellings.get(plain) ?? plain;
+  // Installed capacity is a stock: "GW/yr" there is a slip for GW.
+  return /^Capacity\|/.test(variable) && known === "GW/yr" ? "GW" : known;
+}
 
 /** The readable name of a scenario code ("PR_CurPol_CP" → "Current policies"), if curated. */
 export const scenarioLabel = (scenario: string) => curation.scenarios[scenario]?.label;

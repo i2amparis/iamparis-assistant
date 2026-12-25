@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import type { ResultRow } from "../shared/types.ts";
+import { canonicalUnit } from "./curation.ts";
+import { withoutGaps, yearsNotRun } from "./results.ts";
+
+const row = (variable: string, years: Record<string, number | null>, modelName = "TIAM"): ResultRow => ({
+  workspace_code: "eu-headed",
+  modelName,
+  scenario: "S",
+  region: "EU",
+  variable,
+  unit: "EJ/yr",
+  years,
+});
+
+describe("zeros in years a model did not run", () => {
+  const final = row("Final Energy", { "2020": 40, "2025": 0, "2030": 39.7, "2035": 0, "2040": 42.7 });
+  const notRun = yearsNotRun([final]);
+
+  it("reads a total of zero, or a zero between two real values, as no value", () => {
+    expect(withoutGaps([final])[0].years).toEqual({ "2020": 40, "2025": null, "2030": 39.7, "2035": null, "2040": 42.7 });
+  });
+  it("drops the same years from the model's other results, even next to another zero", () => {
+    const price = row("Price|Carbon", { "2020": 55.6, "2025": 0, "2030": 0, "2035": 0, "2040": 523 });
+    expect(withoutGaps([price], notRun)[0].years).toEqual({ "2020": 55.6, "2025": null, "2030": 0, "2035": null, "2040": 523 });
+    expect(withoutGaps([{ ...price, modelName: "MUSE" }], notRun)[0].years["2025"]).toBe(0);
+  });
+  it("keeps a phase-out, a path that starts at zero, and a price that is zero in a year that ran", () => {
+    const coal = row("Primary Energy|Coal", { "2020": 5, "2030": 1, "2040": 0, "2050": 0 });
+    const ccs = row("Carbon Sequestration|CCS", { "2020": 0, "2030": 3 });
+    const price = row("Price|Carbon", { "2040": 8.8, "2050": 0, "2060": 6.1 });
+    expect(withoutGaps([coal, ccs, price], notRun)).toEqual([coal, ccs, price]);
+  });
+});
+
+it("reads spellings of one unit as the same", () => {
+  expect(canonicalUnit("billion US$2010/yr OR local currency")).toBe(canonicalUnit("Billion US$2010/yr "));
+  expect(canonicalUnit("US$2010/GJ or local currency/GJ")).toBe("US$2010/GJ");
+  expect(canonicalUnit("M$2010/tCO2")).toBe(canonicalUnit("US$2010/t CO2"));
+  expect(canonicalUnit("GW/yr", "Capacity|Electricity|Wind")).toBe("GW");
+  expect(canonicalUnit("GW/yr", "Capacity Additions|Electricity|Wind")).toBe("GW/yr");
+  expect(canonicalUnit("Mt CO2/yr")).not.toBe(canonicalUnit("Mt CO2-equiv/yr"));
+});

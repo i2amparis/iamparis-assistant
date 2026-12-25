@@ -353,8 +353,17 @@
     }
   },
   "units": {
-    "_comment": "Spellings of the same unit, read as the first.",
-    "EJ/yr": ["EJ/y"],
-    "Mt CO2/yr": ["Mt CO2/y"]
+    "_comment": "Spellings of the same unit, read as the first. The words 'or local currency' are dropped before this.",
+    "EJ/yr": ["EJ/y", "EJ/Yr"],
+    "Mt CO2/yr": ["Mt CO2/y", "MtCO2/yr", "MtCo2/yr", "Mt CO2 / yr"],
+    "Mt CO2": ["MtCO2"],
+    "Mt/yr": ["Mt/year"],
+    "Mt clinker/yr": ["Mt clinker / yr", "Mt Clinker/yr"],
+    "billion US$2010/yr": ["Billion US$2010/yr", "Billion US$ 2010/yr", "Billion US2010/yr", "Billion $2010/yr", "billion USD_2010/yr"],
+    "US$2010/t CO2": ["US$2010/tCO2", "US$2010/tCo2", "USD_2010/t CO2", "M$2010/tCO2"],
+    "US$2010/GJ": ["USD_2010/GJ"],
+    "billion pkm/yr": ["billion pKm/yr", "bn pkm/yr"],
+    "billion tkm/yr": ["bn tkm/yr"],
+    "million": ["Million", "millions", "million people"]
   }
 }

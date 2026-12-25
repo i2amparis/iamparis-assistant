@@ -37,6 +37,38 @@ const rowSchema = z.object({
   ),
 });
 
+/** Totals that are never zero in a year a model ran. */
+const totals = ["Primary Energy", "Final Energy", "Secondary Energy|Electricity", "Population", "GDP|PPP"];
+const key = (r: Pick<ResultRow, "workspace_code" | "modelName">, year: string) =>
+  `${r.workspace_code ?? ""}|${r.modelName}|${year}`;
+/** Years a model did not run, though its results say 0: a total such as final energy is 0 there. */
+export const yearsNotRun = (rows: ResultRow[]) =>
+  new Set(
+    rows
+      .filter((r) => totals.includes(r.variable) && Object.values(r.years).some(Boolean))
+      .flatMap((r) => Object.entries(r.years).flatMap(([y, v]) => (v === 0 ? [key(r, y)] : []))),
+  );
+/**
+ * A 0 that stands for "no value" becomes one: in a year the model did not run, or alone between
+ * two real values. Zeros that stay (a fuel phased out) or start a path (no price yet) are kept, and
+ * so is a carbon price that drops to 0 in a year the model did run: a target can be met for free.
+ */
+export function withoutGaps<T extends ResultRow>(rows: T[], notRun: Set<string> = new Set()): T[] {
+  return rows.map((row) => {
+    const path = Object.entries(row.years)
+      .filter(([, v]) => v !== null)
+      .sort(([a], [b]) => Number(a) - Number(b));
+    const gaps = path.filter(
+      ([year, v], i) =>
+        v === 0 &&
+        (notRun.has(key(row, year)) ||
+          (!row.variable.startsWith("Price|Carbon") && Boolean(path[i - 1]?.[1] && path[i + 1]?.[1]))),
+    );
+    if (!gaps.length) return row;
+    return { ...row, years: { ...row.years, ...Object.fromEntries(gaps.map(([y]) => [y, null])) } };
+  });
+}
+
 /** Read bounded JSON from the configured results service; redirects are refused. */
 async function post(path: string, body: unknown): Promise<unknown> {
   const response = await fetch(`${config.resultsUrl.replace(/\/$/, "")}${path}`, {
@@ -70,6 +102,17 @@ async function post(path: string, body: unknown): Promise<unknown> {
  * serves when the results service does not answer. */
 export function liveResults(): Results {
   const cache = new Map<string, { expires: number; values: string[] }>();
+  const ran = new Map<string, { expires: number; years: Promise<Set<string>> }>();
+  /** The years each model of a study did not run; none when that cannot be read. */
+  const notRunIn = (code: string) => {
+    const saved = ran.get(code);
+    if (saved && saved.expires > Date.now()) return saved.years;
+    const years = post("/results/", { workspace_code: [code], variable: totals, region: ["EU", "World", "WORLD", "EU27", "EU28", "CHN", "DEU"] })
+      .then((payload) => yearsNotRun(z.object({ data: z.array(rowSchema) }).parse(payload).data.map((r) => ({ ...r, workspace_code: code }))))
+      .catch(() => (ran.delete(code), new Set<string>()));
+    ran.set(code, { expires: Date.now() + 3600000, years });
+    return years;
+  };
   let registry: { expires: number; models: ModelProfile[] } | undefined;
   return {
     /** Model profiles from the CMS, cached for an hour; the URL is fixed configuration. */
@@ -118,11 +161,15 @@ export function liveResults(): Results {
     async rows(filters) {
       const payload = await post("/results/", filters);
       const rows = z.object({ data: z.array(rowSchema).max(5000) }).parse(payload).data;
-      return rows.map((row) => ({
+      const read = rows.map((row) => ({
         ...row,
-        unit: canonicalUnit(row.unit),
-        workspace_code: row.workspace_code ?? undefined,
+        unit: canonicalUnit(row.unit, row.variable),
+        workspace_code: row.workspace_code ?? (filters.workspace_code?.length === 1 ? filters.workspace_code[0] : undefined),
       }));
+      // Only results with a 0 among real values can have such gaps.
+      const codes = [...new Set(read.filter((r) => Object.values(r.years).some((v) => v === 0) && Object.values(r.years).some(Boolean)).flatMap((r) => r.workspace_code ?? []))];
+      const notRun = new Set((await Promise.all(codes.map(notRunIn))).flatMap((s) => [...s]));
+      return withoutGaps(read, notRun);
     },
   };
 }
