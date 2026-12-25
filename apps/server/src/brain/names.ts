@@ -246,7 +246,27 @@ const fuels: Record<string, string> = {
   "CCS Gas": "gas with CCS",
   "PtG/PtL": "synthetic fuels",
   Waste: "waste",
+  "Other Liquids": "other liquid fuels",
+  "Other Gases": "other gases",
+  "Other Fuel": "other fuels",
+  "Liquefied Petroleum Gas": "LPG",
+  "Residual Fuel Oil": "heavy fuel oil",
+  "Fossil Diesel Oil": "fossil diesel",
+  "Fossil Gasoline": "fossil petrol",
+  "Fossil Kerosene": "fossil kerosene",
+  Biodiesel: "biodiesel",
+  Biogasoline: "bio-petrol",
+  Biokerosene: "bio-kerosene",
+  Lignite: "lignite",
+  "Hard Coal, Coke and Other Solids": "hard coal and coke",
+  "Crude Oil and Feedstocks": "crude oil and feedstocks",
+  "Derived Gases": "derived gases",
 };
+/** "liquid fuels" before a noun: "liquid fuel use". */
+const beforeNoun = (fuel: string) =>
+  / from | and other /.test(fuel)
+    ? undefined
+    : fuel.replace(/(fuel|product|source|biofuel|renewable|crop|cell)s$/, "$1").replace(/ gases$/, " gas");
 /** A carrier with its origin: "Liquids|Biomass" is liquid biofuels, not two fuels. */
 const carriers: Record<string, string> = {
   "Solids|Biomass": "solid biomass",
@@ -267,6 +287,8 @@ const carriers: Record<string, string> = {
   "Gases|Biomass": "biogas",
   "Gases|Bioenergy": "biogas",
   "Gases|Fossil": "fossil gas",
+  "Gases|Fossils": "fossil gas",
+  "Liquids|Fossils": "fossil liquid fuels",
   "Gases|Natural Gas": "natural gas",
   "Gases|Coal": "gas from coal",
   "Gases|Hydrogen synfuel": "synthetic gas from hydrogen",
@@ -330,7 +352,11 @@ function parse(input: string[]): Parsed {
     else if (out.sector && !transport && uses[part]) {
       // "Heating|Cooking" files cooking under heating: the narrower use is the one meant.
       out.use = part === "Space" && out.use === "cooling" ? "cooling" : uses[part];
-    } else if (industries[part] && out.sector === "industry") out.sector = industries[part];
+    } else if (
+      industries[part] &&
+      (out.sector === "industry" || (out.sector === "the chemical industry" && !carrier))
+    )
+      out.sector = industries[part];
     else if (part === "Services" && out.sector) out.sector = "services";
     else if (sectors[part]) out.sector = sectors[part];
     else if (carrier && carriers[`${carrier}|${part}`]) {
@@ -632,6 +658,8 @@ function emissions(parts: string[], gross: boolean): Named {
   }
   const known = emissionSources[rest.join("|")];
   if (known) return done(known);
+  if (rest[0] === "AFOLU" && rest.length === 2 && /^Agriculture$/.test(rest[1]))
+    return done("agriculture");
   if (rest[0] === "AFOLU") return done("land use", rest.slice(1).map(plain));
   if (rest[0] === "Industrial Processes")
     return done("industrial processes", rest.slice(1).map(plain));
@@ -648,14 +676,15 @@ function emissions(parts: string[], gross: boolean): Named {
 
 function finalEnergy(parts: string[], note = ""): Named {
   const p = parse(parts);
-  const fuel = takeOther(p) && !p.fuel ? "other energy" : (p.fuel ?? "energy");
+  const other = takeOther(p);
+  const fuel = p.fuel ?? "energy";
   p.extra = p.extra.filter((e) => !/^non-energy use/i.test(e));
+  const noun = beforeNoun(fuel);
   const name = join(
     !p.sector && !p.use && "final",
-    adjectival.test(fuel) ? `${fuel} energy` : fuel,
-    "use",
+    noun ? `${adjectival.test(noun) ? `${noun} energy` : noun} use` : `use of ${fuel}`,
     p.mod,
-    p.use && `for ${p.use}`,
+    p.use ? `for ${p.use}` : other && "for other purposes",
     p.sector && `in ${p.sector}`,
   );
   return named(withExtra(name + note, p.extra), "energy", false, p.fuel === "electricity");
@@ -1095,6 +1124,31 @@ export function describeVariable(path: string): VariableInfo {
 /** "Secondary Energy|Electricity|Solar" → "solar electricity generation". */
 export const variableName = (path: string) => describeVariable(path).name;
 
+/**
+ * What several variables have in common and what sets each apart: solar and wind generation are
+ * "solar" and "wind" within "electricity generation". Nothing when they are different things.
+ */
+export function variableParts(
+  paths: string[],
+): { variable: string; parts: Map<string, string> } | undefined {
+  if (paths.length < 2) return undefined;
+  const split = paths.map((p) => p.split("|"));
+  let depth = 0;
+  while (split.every((s) => s.length > depth + 1 && s[depth] === split[0][depth])) depth++;
+  if (!depth) return undefined;
+  const parts = new Map<string, string>();
+  for (const [i, path] of paths.entries()) {
+    const rest = split[i].slice(depth);
+    // "Transportation|Road" keeps its parents' meaning; "Solar" needs only itself.
+    const p = parse(rest);
+    const main = p.fuel ? join(p.fuel, p.mod, p.sector && `in ${p.sector}`) : (p.sector ?? p.extra.shift());
+    if (!main || p.mod === main) return undefined;
+    parts.set(path, withExtra(main, p.extra));
+  }
+  if (new Set(parts.values()).size < paths.length) return undefined;
+  return { variable: split[0].slice(0, depth).join("|"), parts };
+}
+
 const regionLabels: Record<string, string> = {
   World: "the world",
   WORLD: "the world",
@@ -1161,6 +1215,20 @@ const regionLabels: Record<string, string> = {
   GREECE_THESSALONIKI: "Thessaloniki",
   "Port of Rotterdam": "the Port of Rotterdam",
   "Basque Country": "the Basque Country",
+  ZAF: "South Africa",
+  OAFR: "other African countries",
+  OCSA: "other Central and South American countries",
+  ODA: "other developing Asia",
+  "Rest of OPEC ex venezuala": "the rest of OPEC without Venezuela",
+  "Rest of energy producting countries": "other energy-producing countries",
+  // REMIND's regions.
+  CAZ: "Canada, Australia and New Zealand",
+  CHA: "China",
+  LAM: "Latin America",
+  NEU: "European countries outside the EU",
+  OAS: "other Asian countries",
+  REF: "the reforming economies",
+  SSA: "Sub-Saharan Africa",
 };
 /** A region as it reads after "in": "the EU", "India", "the world". */
 export function regionLabel(code: string): string {
@@ -1180,7 +1248,8 @@ export const isWorld = (code: string) => /^world$/i.test(code.trim());
 export function variableIn(variable: string, region: string): string {
   const { name } = describeVariable(variable);
   if (!isWorld(region)) return `${name} in ${regionLabel(region)}`;
-  return /^(the |global|CO2 (captured|stored|taken|removed))| in /.test(name)
+  if (/^global /.test(name)) return name;
+  return /^(the |CO2 (captured|stored|taken|removed))| in /.test(name)
     ? `${name} worldwide`
     : `global ${name}`;
 }
@@ -1415,7 +1484,7 @@ export function unitName(unit: string, largest = 0, variable = ""): UnitInfo {
     };
   // Mass, a year or in total: Mt CO2/yr, kt HFC125/yr, million t DM/yr, Gt CO2.
   const mass = raw.match(/^(Gt|Mt|kt|t|million t)(?: ?((?:CO2|CH4|HFC|[A-Z])[\w -]*))?(\/yr)?$/i);
-  if (mass && !/^(tkm|toe)/i.test(raw)) {
+  if (mass && !/^(G?tkm|toe)/i.test(raw)) {
     const base = { gt: 3, mt: 2, "million t": 2, kt: 1, t: 0 }[mass[1].toLowerCase()]!;
     const token = (mass[2] ?? "").trim();
     const gas = massNames.find(([pattern]) => pattern.test(token));
