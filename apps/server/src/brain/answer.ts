@@ -2322,6 +2322,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   /** Answer the message as the full question it stands for, the way a first question is answered. */
   async function inWhole(aside = false): Promise<Reply | undefined> {
+    // Inside one study, "which behaviours" and "who funded it" are about that study as they stand.
+    if (before?.act !== "data" && (here.study || (before?.act === "study" && last?.study))) return undefined;
     if (process.env.REWRITE === "off" || tools.whole || !conversation.messages.length || trace.some((t) => t.subject === "rewrite")) return undefined;
     const full = await rewrite(text, conversation, tools.write, trace);
     if (!full) return undefined;
@@ -2421,7 +2423,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     // numbers or a study, or after an answer that missed, say nothing without what came before.
     const prior = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
     const points = text.split(/\s+/).length <= 10 && !placesIn(text).length && !yearsIn(text).length && !modelsNamed(text).length && !candidatePaths(text).length;
-    if (mode === "first" || (mode === "gate" && prior && points && (noAnswer(prior) || !(before?.act === "data" || (before?.act === "study" && (last?.study || here.study)) || (before?.act === "model" && last?.model))))) {
+    if (mode === "first" || (mode === "gate" && prior && points && (noAnswer(prior) || !(before?.act === "data" || (before?.act === "model" && last?.model))))) {
       const reply = await inWhole();
       if (reply) return reply;
     }
@@ -2478,8 +2480,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   if (/^(I could not find an answer|No page answers that|The model page of .+ does not say|“.+” does not say this)/.test(answer.headline ?? "")) {
     const read = await fromScreen().catch(() => undefined);
     // Read as a follow-up it led nowhere: read it once more as the full question it stands for.
-    // Inside one study "it does not say this" is the answer.
-    const whole = read || (before?.act === "study" && last?.study) ? undefined : await inWhole().catch(() => undefined);
+    const whole = read ? undefined : await inWhole().catch(() => undefined);
     if (read) answer = read;
     else if (whole) answer = whole;
   } else if (noAnswer(answer) && conversation.messages.length) {
