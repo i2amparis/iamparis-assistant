@@ -27,7 +27,9 @@ const what = {
 };
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\s+/g, " ");
 
-export function writeMap(walks, { studies, models, apps }) {
+const kinds = { result: "Numbers with a chart", studies: "Studies", apps: "Tools", navigation: "Opens a page", help: "Guidance with next steps", answer: "An answer with its source" };
+
+export function writeMap(walks, { studies, models, apps, typed = [] }) {
   const steps = walks.flat();
   const starts = steps.filter((s) => !s.depth);
   const clicks = steps.filter((s) => s.depth);
@@ -68,6 +70,19 @@ export function writeMap(walks, { studies, models, apps }) {
   for (const a of areas) {
     const mine = clicks.filter((s) => s.area === a);
     if (mine.length) out.push(`| ${what[a] ?? a} | ${count(mine, leadsTo).slice(0, 5).map(([to, n]) => `${to} ${Math.round((n / mine.length) * 100)}%`).join(", ")} |`);
+  }
+  if (typed.length) {
+    const states = [...new Set(typed.map((t) => t.state))];
+    const wrong = typed.filter((t) => t.problems.length);
+    out.push("", "## Follow-ups people type", "", `What people say next in their own words, typed after ${states.length} kinds of answer: ${typed.length} follow-ups, ${wrong.length} with a problem.`,
+      "Run by `evals/followups.mjs`; a follow-up passes when the reply is of the right kind or names what was asked, says something new and offers a next step.", "",
+      "```mermaid", "flowchart LR",
+      ...states.flatMap((st, i) => count(typed.filter((t) => t.state === st), (t) => kinds[t.kind] ?? t.kind).slice(0, 4).map(([to, n]) => `  s${i}["After ${st}"] -->|${n}| ${`k_${to.replace(/\W/g, "")}`}(["${to}"])`)), "```", "");
+    for (const st of states) {
+      out.push(`### After ${st}`, "", "| They say | They get | Which begins |", "| --- | --- | --- |");
+      for (const t of typed.filter((x) => x.state === st)) out.push(`| “${cell(t.text)}” | ${kinds[t.kind] ?? t.kind}${t.problems.length ? ` (problem: ${cell(t.problems.join("; "))})` : ""} | ${cell((t.headline ?? "").slice(0, 150))} |`);
+      out.push("");
+    }
   }
   if (bad.length) {
     out.push("", "## Problems left", "", "| Asked | After | Problem | Reply |", "| --- | --- | --- | --- |");

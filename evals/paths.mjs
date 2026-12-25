@@ -1,7 +1,7 @@
 // Walk every pathway through the assistant: ask about everything IAM PARIS has, then click every
 // follow-up and chip it offers, and so on, and fail on any dead end.
 //   node evals/paths.mjs [--api URL] [--only study,model,...] [--depth 2] [--jobs 6] [--sample 1] [--name paths]
-//   node evals/paths.mjs --map paths-a,paths-b     write docs/assistant-v2/PATHWAYS.md from saved walks
+//   node evals/paths.mjs --map paths-a,paths-b --typed followups     write docs/assistant-v2/PATHWAYS.md from saved walks
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
@@ -15,6 +15,7 @@ const { values: args } = parseArgs({
     seed: { type: "string", default: "1" },
     name: { type: "string", default: "paths" },
     map: { type: "string" },
+    typed: { type: "string" },
   },
 });
 const here = (p) => new URL(p, import.meta.url);
@@ -101,7 +102,7 @@ function problems(step, r, previous) {
 }
 
 if (args.map) {
-  await import("./pathmap.mjs").then((m) => m.writeMap(args.map.split(",").map((n) => read(`./results/${n}.json`)), { studies, models, apps: appList }));
+  await import("./pathmap.mjs").then((m) => m.writeMap(args.map.split(",").map((n) => read(`./results/${n}.json`)), { studies, models, apps: appList, typed: args.typed ? read(`./results/${args.typed}.json`) : [] }));
   process.exit(0);
 }
 

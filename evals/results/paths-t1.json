@@ -1,0 +1,3642 @@
+[
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the results",
+  "depth": 0,
+  "ms": 4,
+  "kind": "answer",
+  "headline": "The Docs explain uploading results, creating studies, charts and folders, with a tutorial that covers the whole path.",
+  "reply": "They are written mainly for teams that publish here. For reading results you need none of it, and the Studio has its own chart guide.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/charts",
+   "/analysis"
+  ],
+  "next": [
+   "How do I make a chart?",
+   "How do I upload results?",
+   "Where do I start?"
+  ],
+  "problems": [
+   "does not lead to /results"
+  ]
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the model comparison page",
+  "depth": 0,
+  "ms": 3,
+  "kind": "navigation",
+  "headline": "Model Comparison is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/models/comparison"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the results page",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own.",
+  "reply": "The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "How do I cite the data?",
+   "How do I download the data?",
+   "How do I contact you?"
+  ],
+  "problems": [
+   "does not lead to /results"
+  ]
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the model comparison",
+  "depth": 0,
+  "ms": 1,
+  "kind": "navigation",
+  "headline": "Model Comparison is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/models/comparison"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the application library page",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Apps lists 152 climate policy tools and data platforms you can open today.",
+  "reply": "Some were built by the projects behind IAM PARIS, the others by leading organisations in climate research and policy. You can search them and filter by type and maker.",
+  "paths": [
+   "/application_library"
+  ],
+  "next": [
+   "Is there a tool for energy communities?",
+   "Which tools show emissions on a map?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the application library",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Apps lists 152 climate policy tools and data platforms you can open today.",
+  "reply": "Some were built by the projects behind IAM PARIS, the others by leading organisations in climate research and policy. You can search them and filter by type and maker.",
+  "paths": [
+   "/application_library"
+  ],
+  "next": [
+   "Is there a tool for energy communities?",
+   "Which tools show emissions on a map?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the data stories page",
+  "depth": 0,
+  "ms": 1,
+  "kind": "navigation",
+  "headline": "Data Stories is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/datastories"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the data stories",
+  "depth": 0,
+  "ms": 1,
+  "kind": "navigation",
+  "headline": "Data Stories is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/datastories"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the models page",
+  "depth": 0,
+  "ms": 648,
+  "kind": "navigation",
+  "headline": "Models is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the models",
+  "depth": 0,
+  "ms": 746,
+  "kind": "answer",
+  "headline": "MAPLE comes closest to finding.",
+  "reply": "Yang et al. (2018c): Topic: The air quality co-benefit of coal control strategy in China; Key findings: A bottom-up model of China-MAPLE is developed, to analyze the impact of coal control strategies on energy systems and local pollutant reductions. [1]",
+  "paths": [
+   "/models/40?tab=docs&section=recent-publications",
+   "/models/40",
+   "/models/19",
+   "/models/23",
+   "/models/6",
+   "/models"
+  ],
+  "next": [
+   "Studies about finding models",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the documentation",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "The Docs explain uploading results, creating studies, charts and folders, with a tutorial that covers the whole path.",
+  "reply": "They are written mainly for teams that publish here. For reading results you need none of it, and the Studio has its own chart guide.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/charts",
+   "/analysis"
+  ],
+  "next": [
+   "How do I make a chart?",
+   "How do I upload results?",
+   "Where do I start?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the Studio page",
+  "depth": 0,
+  "ms": 1,
+  "kind": "answer",
+  "headline": "Yes: customise the chart on the study's Data page, then choose Save in the Studio.",
+  "reply": "In the Studio you can change its filters, type and colours, and keep it in a folder. The study's own chart does not change.",
+  "paths": [
+   "/analysis",
+   "/results"
+  ],
+  "next": [
+   "How do I save a chart?",
+   "How do I make a chart?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the SDG matrix page",
+  "depth": 0,
+  "ms": 828,
+  "kind": "navigation",
+  "headline": "SDG Model Coverage Matrix is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/models/sdg"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the privacy policy page",
+  "depth": 0,
+  "ms": 1,
+  "kind": "navigation",
+  "headline": "Privacy policy is here.",
+  "reply": "This Privacy and Cookie Policy may be updated from time to time to reflect changes in legal requirements, technological developments, or website functionality. Any updates will be published on this page.",
+  "paths": [
+   "/privacy"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the privacy policy",
+  "depth": 0,
+  "ms": 1,
+  "kind": "navigation",
+  "headline": "Privacy policy is here.",
+  "reply": "This Privacy and Cookie Policy may be updated from time to time to reflect changes in legal requirements, technological developments, or website functionality. Any updates will be published on this page.",
+  "paths": [
+   "/privacy"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the SDG matrix",
+  "depth": 0,
+  "ms": 936,
+  "kind": "navigation",
+  "headline": "SDG Model Coverage Matrix is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/models/sdg"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the contact page",
+  "depth": 0,
+  "ms": 922,
+  "kind": "navigation",
+  "headline": "Contact is here.",
+  "reply": "Use the contact form to report a problem, suggest a feature, point out a data quality issue or tell the team what you think of the platform.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the contact",
+  "depth": 0,
+  "ms": 1137,
+  "kind": "answer",
+  "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+  "reply": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "Who is behind this?",
+   "How do I report a mistake?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the documentation page",
+  "depth": 0,
+  "ms": 1396,
+  "kind": "navigation",
+  "headline": "Documentation is here.",
+  "reply": "The guide for contributors: publishing results, studies, insight pages and charts.",
+  "paths": [
+   "/docs"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the sign in page",
+  "depth": 0,
+  "ms": 0,
+  "kind": "navigation",
+  "headline": "Sign in is here.",
+  "reply": "Sign in to your IAM PARIS account.",
+  "paths": [
+   "/login"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the sign in",
+  "depth": 0,
+  "ms": 0,
+  "kind": "navigation",
+  "headline": "Sign in is here.",
+  "reply": "Sign in to your IAM PARIS account.",
+  "paths": [
+   "/login"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the projects page",
+  "depth": 0,
+  "ms": 1395,
+  "kind": "navigation",
+  "headline": "Projects is here.",
+  "reply": "The research projects whose models and results IAM PARIS publishes.",
+  "paths": [
+   "/projects"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the projects",
+  "depth": 0,
+  "ms": 1392,
+  "kind": "answer",
+  "headline": "9 research projects share IAM PARIS.",
+  "reply": "They include PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER. Each has a page with its aims, models and studies.",
+  "paths": [
+   "/projects"
+  ],
+  "next": [
+   "What is IAM COMPACT about?",
+   "Which studies come from TRANSIENCE?",
+   "Who funds IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the workspace page",
+  "depth": 0,
+  "ms": 1760,
+  "kind": "navigation",
+  "headline": "My Workspace is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/scientific_module"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "?",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
+  "reply": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
+  "paths": [
+   "/results",
+   "/models"
+  ],
+  "next": [
+   "How much CO2 does the EU emit in 2050?",
+   "What did the EU path to net zero study find?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "ok",
+  "depth": 0,
+  "ms": 0,
+  "kind": "help",
+  "headline": "Good.",
+  "reply": "These are some places to go next.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "open the home page page",
+  "depth": 0,
+  "ms": 1309,
+  "kind": "navigation",
+  "headline": "Home is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the home page",
+  "depth": 0,
+  "ms": 1545,
+  "kind": "navigation",
+  "headline": "Home is here.",
+  "reply": "The button opens it.",
+  "paths": [
+   "/"
+  ],
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "asdfgh",
+  "depth": 0,
+  "ms": 1541,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "no",
+  "depth": 0,
+  "ms": 1157,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "yes",
+  "depth": 0,
+  "ms": 1499,
+  "kind": "help",
+  "headline": "You're welcome.",
+  "reply": "Ask another question whenever you like.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the Studio",
+  "depth": 0,
+  "ms": 4214,
+  "kind": "answer",
+  "headline": "In the Studio you pick a study from the results database, an uploaded file or data you paste, filter by model, scenario, region and variable, and choose how to draw it.",
+  "reply": "Signed in, charts are kept in folders in your account; signed out, they stay in this browser. Folders start private: make one public and anyone can open it, no account needed. [1]",
+  "paths": [
+   "/analysis"
+  ],
+  "next": [
+   "What is IAM PARIS?",
+   "How do I download the data?",
+   "How do I contact the team?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "why?",
+  "depth": 0,
+  "ms": 1302,
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "You can ask the team through the contact page, or ask me about results, studies, models and tools.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "Studies about why",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "what's new",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Start from a policy question: each study answers one with model results you can open, filter and download.",
+  "reply": "Results lists the 28 studies, with filters for sector, region, topic and project. Models lets you find and compare 70 models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists 152 tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+  "paths": [
+   "/results",
+   "/models",
+   "/analysis",
+   "/application_library"
+  ],
+  "next": [
+   "Which studies are there?",
+   "What can you do?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "and then?",
+  "depth": 0,
+  "ms": 1311,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "what else",
+  "depth": 0,
+  "ms": 1305,
+  "kind": "answer",
+  "headline": "IAM PARIS documents 70 models.",
+  "reply": "The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "Which model should I use?",
+   "Which models cover land use?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "tell me something interesting",
+  "depth": 0,
+  "ms": 1311,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "more",
+  "depth": 0,
+  "ms": 2705,
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "paths": [
+   "/contact",
+   "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+   "/results/paris-reinforce/index-decomposition-analysis/policy_questions"
+  ],
+  "next": [
+   "Studies about more models",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "give me data",
+  "depth": 0,
+  "ms": 1903,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.\n\nUnder NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "climate",
+  "depth": 0,
+  "ms": 966,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "energy",
+  "depth": 0,
+  "ms": 957,
+  "kind": "studies",
+  "headline": "IAM PARIS publishes 28 studies; these four are the usual place to start.",
+  "reply": "Tell me your country, sector or topic and I will narrow them down.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+   "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+   "/results/paris-reinforce/eu-path-to-net-zero/policy_questions",
+   "/results"
+  ],
+  "next": [
+   "Studies about transport",
+   "Studies about industry",
+   "Studies about Greece"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "Europe",
+  "depth": 0,
+  "ms": 997,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [],
+  "text": "where can I find the workspace",
+  "depth": 0,
+  "ms": 6661,
+  "kind": "answer",
+  "headline": "The workspace is the name of the study.",
+  "reply": "It is also the tag that every result row of the study carries [1]. The workspace code is the internal name of the study [1].",
+  "paths": [
+   "/docs/glossary"
+  ],
+  "next": [
+   "What is IAM PARIS?",
+   "How do I download the data?",
+   "How do I contact the team?"
+  ],
+  "problems": [
+   "does not lead to /scientific_module"
+  ]
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "what should governments do?",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "The studies compare what policies lead to; they do not decide which one is right.",
+  "reply": "Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "What did the EU path to net zero study find?",
+   "Compare current policies and net zero for the EU"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "2050",
+  "depth": 0,
+  "ms": 1234,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise to about 39 billion tonnes by 2050 under current policies.",
+  "reply": "That is the median of four models, which run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3) [1]. The median is 7% higher than in 2020.\n\nUnder NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How far do the models agree on global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "GCAM",
+  "depth": 0,
+  "ms": 1204,
+  "kind": "answer",
+  "headline": "GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "paths": [
+   "/models/30"
+  ],
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "translate this page",
+  "depth": 0,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "The site is in English only.",
+  "reply": "It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when you search.",
+  "paths": [
+   "/"
+  ],
+  "next": [
+   "Where do I start?",
+   "What can you do?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "is climate change real",
+  "depth": 0,
+  "ms": 1217,
+  "kind": "answer",
+  "headline": "The studies compare what policies lead to; they do not decide which one is right.",
+  "reply": "Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "What did the EU path to net zero study find?",
+   "Compare current policies and net zero for the EU"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "will we be ok?",
+  "depth": 0,
+  "ms": 1045,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "who will win the election",
+  "depth": 0,
+  "ms": 717,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "what is the weather in Athens",
+  "depth": 0,
+  "ms": 667,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "stock price of Shell",
+  "depth": 0,
+  "ms": 770,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "how much CO2 does my car emit",
+  "depth": 0,
+  "ms": 1103,
+  "kind": "result",
+  "headline": "Global CO2 emissions from transport fall by about 6% between 2020 and 2050 under current policies.",
+  "reply": "There are no separate numbers for cars, so this covers the whole sector.\n\nAcross five models, the median goes from 7.8 to 7.4 billion tonnes a year [1]. E3ME and GCAM show a rise instead, and results for 2050 run from 6.2 to 9.4 billion tonnes. The high point comes earlier, around 2040.\n\nUnder NDC pledges the picture is almost the same.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions from transport?",
+   "Which model gives the highest global CO2 emissions from transport in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions from transport"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the results"
+  ],
+  "text": "How do I make a chart?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open the Studio, choose New chart, then pick a study and a variable: the chart draws itself as you go.",
+  "reply": "Filter by scenario, region and model, and choose Range, Line, Area or Bars. You can also paste data of your own. It works without an account, and charts then stay in your browser.",
+  "paths": [
+   "/analysis",
+   "/docs/charts"
+  ],
+  "next": [
+   "How do I save a chart?",
+   "How do I share a chart?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the results"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the results"
+  ],
+  "text": "Where do I start?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Start from a policy question: each study answers one with model results you can open, filter and download.",
+  "reply": "Results lists the 28 studies, with filters for sector, region, topic and project. Models lets you find and compare 70 models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists 152 tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+  "paths": [
+   "/results",
+   "/models",
+   "/analysis",
+   "/application_library"
+  ],
+  "next": [
+   "Which studies are there?",
+   "What can you do?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the model comparison page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the model comparison page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the model comparison page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the results page"
+  ],
+  "text": "How do I cite the data?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open the study's Documents page and copy the reference under “Cite this study”.",
+  "reply": "A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "How do I cite the EU path to net zero study?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the results page"
+  ],
+  "text": "How do I download the data?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+  "reply": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "How do I cite the data?",
+   "Is there an API?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "Βοήθεια",
+  "depth": 0,
+  "ms": 632,
+  "kind": "help",
+  "headline": "Hello, ask me about climate and energy model results.",
+  "reply": "I can look up numbers, explain what a study found, compare models or find a tool.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the results page"
+  ],
+  "text": "How do I contact you?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+  "reply": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "Who is behind this?",
+   "How do I report a mistake?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "write my essay about climate change",
+  "depth": 0,
+  "ms": 1411,
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "paths": [
+   "/contact",
+   "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions",
+   "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+   "/results/ndc-aspects/afolu-transformation/policy_questions"
+  ],
+  "next": [
+   "Studies about climate change",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the data stories page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the data stories page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the data stories page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "should I buy an electric car?",
+  "depth": 0,
+  "ms": 1271,
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "paths": [
+   "/contact",
+   "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+   "/models/6",
+   "/results/transience/circularity-in-eu-plastic-packaging/policy_questions"
+  ],
+  "next": [
+   "Studies about electric cars",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "show me a chart",
+  "depth": 0,
+  "ms": 4461,
+  "kind": "answer",
+  "headline": "Use the Studio to build a chart: choose a project and one study, then select a variable like CO2 emissions.",
+  "reply": "Then choose scenarios and regions, and select a chart type like Line or Bar [1]. Save the chart with a name [1].",
+  "paths": [
+   "/analysis",
+   "/results/transience/circularity-in-eu-plastic-packaging/policy_questions"
+  ],
+  "next": [
+   "Studies about chart",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [],
+  "text": "¿Qué es esto?",
+  "depth": 0,
+  "ms": 458,
+  "kind": "help",
+  "headline": "That is outside what I can help with.",
+  "reply": "I answer questions about climate and energy models, their results and this website.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the application library page"
+  ],
+  "text": "Is there a tool for energy communities?",
+  "depth": 1,
+  "ms": 459,
+  "kind": "apps",
+  "headline": "8 tools fit; CEDS – Community Earth atmospheric Data System is the closest match.",
+  "reply": "The Community Emissions Data System (CEDS) uses existing emissions inventories, emissions factors, and activity/driver data to estimate annual country, sector, and fuel specific emissions over time.",
+  "paths": [
+   "/application_library",
+   "/application_library/484",
+   "/application_library/477",
+   "/application_library/482",
+   "/application_library/617",
+   "/application_library/513"
+  ],
+  "next": [
+   "Interactive maps about energy communities",
+   "Studies about energy communities",
+   "What do models say about energy communities?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the application library page"
+  ],
+  "text": "Which tools show emissions on a map?",
+  "depth": 1,
+  "ms": 554,
+  "kind": "apps",
+  "headline": "4 tools of type interactive maps fit; EDGAR (Emissions Database for Global Atmospheric Research) is the closest match.",
+  "reply": "EDGAR is a multipurpose, independent, global database of anthropogenic emissions of greenhouse gases and air pollution on Earth.",
+  "paths": [
+   "/application_library",
+   "/application_library/517",
+   "/application_library/543",
+   "/application_library/558",
+   "/application_library/502"
+  ],
+  "next": [
+   "Studies about map of emissions",
+   "What do models say about map of emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the models page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the Studio page"
+  ],
+  "text": "How do I save a chart?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Click the chart's title to name it, then choose Save chart and pick a folder.",
+  "reply": "Signed in, folders are kept in your account. Signed out, they stay in the browser you used, so clearing its data removes them.",
+  "paths": [
+   "/analysis",
+   "/docs/folders"
+  ],
+  "next": [
+   "How do I share a chart?",
+   "How do I create an account?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the Studio page"
+  ],
+  "text": "How do I make a chart?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open the Studio, choose New chart, then pick a study and a variable: the chart draws itself as you go.",
+  "reply": "Filter by scenario, region and model, and choose Range, Line, Area or Bars. You can also paste data of your own. It works without an account, and charts then stay in your browser.",
+  "paths": [
+   "/analysis",
+   "/docs/charts"
+  ],
+  "next": [
+   "How do I save a chart?",
+   "How do I share a chart?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the models page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the models page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the models"
+  ],
+  "text": "Why do models give different results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+  "reply": "Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "Compare GCAM and TIAM",
+   "What does the shaded band mean?",
+   "Which model should I use?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the privacy policy page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the privacy policy page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the privacy policy page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the SDG matrix page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the SDG matrix page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the SDG matrix page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the models"
+  ],
+  "text": "Studies about finding models",
+  "depth": 1,
+  "ms": 555,
+  "kind": "studies",
+  "headline": "6 studies fit finding models; start with “Enhancing renewable energy system metrics”.",
+  "reply": "Picked by what they write about. This study utilises energy system model EnergyPLAN, as well as the IAMs MARIO and WILIAM to assess EU's energy security and resilience.",
+  "paths": [
+   "/results",
+   "/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions",
+   "/results/transience/circularity-in-the-german-chemical-industry/policy_questions",
+   "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+   "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions"
+  ],
+  "next": [
+   "What did the study “Enhancing renewable energy system metrics” find?",
+   "Studies about resilience & security",
+   "Which models are in the study “Enhancing renewable energy system metrics”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the contact page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the contact page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the contact page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the models"
+  ],
+  "text": "How do CO2 emissions change in the world under current policies?",
+  "depth": 1,
+  "ms": 923,
+  "kind": "result",
+  "headline": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under current policies.",
+  "reply": "The closest, MUSE, still emits 28 billion tonnes in 2050 [1]. GEMINI-E3 is furthest away, at 44 billion tonnes. Those that run to 2100 do not get there later either.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How far do the models agree on global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the contact"
+  ],
+  "text": "Who is behind this?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS.",
+  "reply": "EPU-NTUA is a research unit of the National Technical University of Athens. The studies and model descriptions come from the teams of 9 research projects that share the platform, funded by the European Union.",
+  "paths": [
+   "/contact",
+   "/projects"
+  ],
+  "next": [
+   "Who funds IAM PARIS?",
+   "Which projects are on the platform?",
+   "How do I contact you?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the sign in page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the sign in page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the sign in page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the contact"
+  ],
+  "text": "How do I report a mistake?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Send it from the contact page as a bug report or a data quality issue.",
+  "reply": "Name the page, and for data the study, model, scenario and year, so the team can find it. If an answer here looks wrong, open its source and compare.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "How do I contact you?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the documentation page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the documentation page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the documentation page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the projects page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the projects page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the projects page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the projects"
+  ],
+  "text": "Who funds IAM PARIS?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.",
+  "reply": "The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.",
+  "paths": [
+   "/projects",
+   "/privacy"
+  ],
+  "next": [
+   "Which projects are on the platform?",
+   "Who is behind this?",
+   "What is IAM COMPACT about?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the workspace page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the workspace page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the workspace page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the projects"
+  ],
+  "text": "Which studies come from TRANSIENCE?",
+  "depth": 1,
+  "ms": 508,
+  "kind": "studies",
+  "headline": "6 studies fit TRANSIENCE; start with “Circularity in EU passenger cars”.",
+  "reply": "Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.",
+  "paths": [
+   "/results?project=transience",
+   "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+   "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+   "/results/transience/circularity-in-the-german-chemical-industry/policy_questions",
+   "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+   "/results/transience/decarbonising-the-polish-cement-sector/policy_questions"
+  ],
+  "next": [
+   "What did the study “Circularity in EU passenger cars” find?",
+   "Studies about steel",
+   "Which models are in the study “Circularity in EU passenger cars”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "?"
+  ],
+  "text": "How much CO2 does the EU emit in 2050?",
+  "depth": 1,
+  "ms": 659,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+  "reply": "That is the median of six models, which run from 0.94 (GCAM) to 2.4 billion tonnes (EU-TIMES) [1]. The median is 31% lower than in 2020.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "?"
+  ],
+  "text": "Compare GCAM and TIAM",
+  "depth": 1,
+  "ms": 642,
+  "kind": "answer",
+  "headline": "GCAM and TIAM_Grantham are different kinds of model: Partial equilibrium and Partial Equilibrium.",
+  "reply": "All of them cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].",
+  "paths": [
+   "/models",
+   "/models/30",
+   "/models/59"
+  ],
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and TIAM",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "ok"
+  ],
+  "text": "Can I trust these numbers?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "paths": [
+   "/results",
+   "/privacy"
+  ],
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "ok"
+  ],
+  "text": "How do CO2 emissions change in the EU under current policies?",
+  "depth": 1,
+  "ms": 887,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "ok"
+  ],
+  "text": "Which studies are about Greece?",
+  "depth": 1,
+  "ms": 1016,
+  "kind": "studies",
+  "headline": "3 studies fit Greece; start with “People-centered national energy systems”.",
+  "reply": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+  "paths": [
+   "/results?region=greece",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions",
+   "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "What did the study “People-centered national energy systems” find?",
+   "Studies about citizens & prosumers",
+   "Which models are in the study “People-centered national energy systems”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "ok"
+  ],
+  "text": "Which model has the most solar electricity in the EU in 2050?",
+  "depth": 1,
+  "ms": 1469,
+  "kind": "result",
+  "headline": "ICES gives the highest solar electricity generation in the EU in 2050: 22 EJ (6,200 TWh) under current policies.",
+  "reply": "Next is TIAM with 5.3 EJ; ICES is 4.2 times as high [1]. The other four are between 1.2 and 4.9 EJ. That makes it an outlier: the median of all six is 3.9 EJ.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "How far do the models agree on solar electricity generation in the EU?",
+   "How does solar electricity generation in the EU change over time?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the home page page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the home page page"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "open the home page page"
+  ],
+  "text": "How do I upload results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
+  "reply": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+  "paths": [
+   "/docs/uploading-results",
+   "/docs/file-format",
+   "/contact"
+  ],
+  "next": [
+   "What is the IAMC format?",
+   "How do I add a study?",
+   "Why is my data not showing?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "asdfgh"
+  ],
+  "text": "Can I trust these numbers?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "paths": [
+   "/results",
+   "/privacy"
+  ],
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "yes"
+  ],
+  "text": "Can I trust these numbers?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "paths": [
+   "/results",
+   "/privacy"
+  ],
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "asdfgh"
+  ],
+  "text": "Which studies are about Greece?",
+  "depth": 1,
+  "ms": 662,
+  "kind": "studies",
+  "headline": "3 studies fit Greece; start with “People-centered national energy systems”.",
+  "reply": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+  "paths": [
+   "/results?region=greece",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions",
+   "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "What did the study “People-centered national energy systems” find?",
+   "Studies about citizens & prosumers",
+   "Which models are in the study “People-centered national energy systems”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "yes"
+  ],
+  "text": "Which studies are about Greece?",
+  "depth": 1,
+  "ms": 680,
+  "kind": "studies",
+  "headline": "3 studies fit Greece; start with “People-centered national energy systems”.",
+  "reply": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+  "paths": [
+   "/results?region=greece",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions",
+   "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "What did the study “People-centered national energy systems” find?",
+   "Studies about citizens & prosumers",
+   "Which models are in the study “People-centered national energy systems”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the projects"
+  ],
+  "text": "What is IAM COMPACT about?",
+  "depth": 1,
+  "ms": 4175,
+  "kind": "answer",
+  "headline": "IAM COMPACT is an EU-funded project that supports assessing global climate goals and designing NDCs and policies beyond 2030 for major emitters and non-high-income countries.",
+  "reply": "It has 7 published studies and 29 models [2]. The project involves teams from universities, research institutes, and other organizations [3].",
+  "paths": [
+   "/iam-compact"
+  ],
+  "next": [
+   "What is IAM PARIS?",
+   "How do I download the data?",
+   "How do I contact the team?"
+  ],
+  "problems": [
+   "broken link /iam-compact"
+  ]
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "?"
+  ],
+  "text": "What did the EU path to net zero study find?",
+  "depth": 1,
+  "ms": 4250,
+  "kind": "answer",
+  "headline": "The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.",
+  "reply": "It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].",
+  "paths": [
+   "/results/paris-reinforce/eu-path-to-net-zero/policy_questions"
+  ],
+  "next": [
+   "Which models are in the study “EU path to net zero”?",
+   "Which scenarios are in the study “EU path to net zero”?",
+   "Studies about Net zero"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what's new"
+  ],
+  "text": "Which studies are there?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what's new"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "why?"
+  ],
+  "text": "Studies about why",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "why?"
+  ],
+  "text": "Why do models give different results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+  "reply": "Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "Compare GCAM and TIAM",
+   "What does the shaded band mean?",
+   "Which model should I use?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what's new"
+  ],
+  "text": "Show CO2 emissions in the EU to 2050",
+  "depth": 1,
+  "ms": 1456,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what else"
+  ],
+  "text": "Which model should I use?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "No single model is best: choose by what it covers and the question you have.",
+  "reply": "The Models page shows which of 70 models cover a sector, a policy or a Sustainable Development Goal, and puts them side by side. Where several models ran the same scenario, read them together rather than picking one.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "Which models cover land use?",
+   "Compare GCAM and TIAM",
+   "Why do models disagree?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what else"
+  ],
+  "text": "Which models cover land use?",
+  "depth": 1,
+  "ms": 443,
+  "kind": "answer",
+  "headline": "32 models on IAM PARIS cover land use, GCAM, TIAM-Grantham and MUSE among them.",
+  "reply": "These document it in most detail. The Models page shows the full coverage of each.",
+  "paths": [
+   "/models/30",
+   "/models/59",
+   "/models/45",
+   "/models/13",
+   "/models/11",
+   "/models/17",
+   "/models"
+  ],
+  "next": [
+   "Compare GCAM and TIAM_Grantham",
+   "What is GCAM?",
+   "Studies about land use"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the Studio"
+  ],
+  "text": "What is IAM PARIS?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.",
+  "reply": "It holds 28 studies from 9 research projects, documentation of 70 models, and 152 climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.",
+  "paths": [
+   "/",
+   "/results",
+   "/models"
+  ],
+  "next": [
+   "What can I do here?",
+   "Who is behind this?",
+   "What is an integrated assessment model?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what else"
+  ],
+  "text": "Compare GCAM and TIAM",
+  "depth": 1,
+  "ms": 481,
+  "kind": "answer",
+  "headline": "GCAM and TIAM_Grantham are different kinds of model: Partial equilibrium and Partial Equilibrium.",
+  "reply": "All of them cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].",
+  "paths": [
+   "/models",
+   "/models/30",
+   "/models/59"
+  ],
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and TIAM",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the Studio"
+  ],
+  "text": "How do I download the data?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+  "reply": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "How do I cite the data?",
+   "Is there an API?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the Studio"
+  ],
+  "text": "How do I contact the team?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+  "reply": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "Who is behind this?",
+   "How do I report a mistake?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "more"
+  ],
+  "text": "Studies about more models",
+  "depth": 1,
+  "ms": 536,
+  "kind": "studies",
+  "headline": "6 studies fit more models; start with “Tech-constrained EU pathways to net zero”.",
+  "reply": "Picked by what they write about. The study assesses EU's low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations. Study uses the well-established IAMs GCAM, PROMETHEUS and TIAM.",
+  "paths": [
+   "/results",
+   "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+   "/results/paris-reinforce/index-decomposition-analysis/policy_questions",
+   "/results/paris-reinforce/eu-path-to-net-zero/policy_questions",
+   "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions",
+   "/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions"
+  ],
+  "next": [
+   "What did the study “Tech-constrained EU pathways to net zero” find?",
+   "Studies about resilience & security",
+   "Which models are in the study “Tech-constrained EU pathways to net zero”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "When do models reach net zero for global CO2 emissions?",
+  "depth": 1,
+  "ms": 592,
+  "kind": "result",
+  "headline": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under current policies.",
+  "reply": "The closest, MUSE, still emits 28 billion tonnes in 2050 [1]. GEMINI-E3 is furthest away, at 44 billion tonnes. Those that run to 2100 do not get there later either.\n\nUnder NDC pledges none gets there either.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How far do the models agree on global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Which model gives the highest global CO2 emissions in 2050?",
+  "depth": 1,
+  "ms": 582,
+  "kind": "result",
+  "headline": "GEMINI-E3 gives the highest global CO2 emissions in 2050: 44 billion tonnes under current policies.",
+  "reply": "Next is E3ME with 40 billion tonnes; GEMINI-E3 is 10% higher [1]. The other two are between 28 and 38 billion tonnes.\n\nIt is also the highest under NDC pledges.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "How far do the models agree on global CO2 emissions?",
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How do global CO2 emissions change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Compare current policies and NDC pledges for global CO2 emissions",
+  "depth": 1,
+  "ms": 552,
+  "kind": "result",
+  "headline": "Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.",
+  "reply": "Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.\n\nModels differ from each other by more than that, so read the difference with care.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "How far do the models agree on global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Same for the EU",
+  "depth": 1,
+  "ms": 707,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 33% between 2020 and 2050 under current policies.",
+  "reply": "Across four models, the median goes from 3.2 to 2.1 billion tonnes a year [1]. GCAM falls most, by 64%, and GEMINI-E3 least, by 27%.\n\nUnder NDC pledges the median is lower, at 1.6 billion tonnes (range 1.2 to 2.3).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "Compare current policies and NDC pledges for CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Only E3ME",
+  "depth": 1,
+  "ms": 647,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 16% between 2020 and 2050 under current policies, according to E3ME.",
+  "reply": "It goes from 34 to 40 billion tonnes a year [1].\n\nUnder NDC pledges the 2050 figure is lower, at 33 billion tonnes.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "Show CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Same under NDC pledges with long-term targets",
+  "depth": 1,
+  "ms": 652,
+  "kind": "result",
+  "headline": "Global CO2 emissions fall by about 10% between 2020 and 2050 under NDC pledges.",
+  "reply": "Across four models, the median goes from 37 to 33 billion tonnes a year [1]. GEMINI-E3 shows a rise instead, and results for 2050 run from 25 to 42 billion tonnes.\n\nUnder NDC pledges with long-term targets the median is lower, at 12 billion tonnes (range 9.2 to 13).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare NDC pledges and NDC pledges with long-term targets for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "energy"
+  ],
+  "text": "Studies about transport",
+  "depth": 1,
+  "ms": 567,
+  "kind": "studies",
+  "headline": "2 studies fit Transport; start with “Transportation Transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Transportation sector",
+  "paths": [
+   "/results?sector=transport",
+   "/results/ndc-aspects/transportation-transformation/policy_questions",
+   "/results/transience/circularity-in-eu-passenger-cars/policy_questions"
+  ],
+  "next": [
+   "What did the study “Transportation Transformation” find?",
+   "Studies about electric vehicles",
+   "Which models are in the study “Transportation Transformation”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "give me data"
+  ],
+  "text": "Show 2020 to 2030",
+  "depth": 1,
+  "ms": 670,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 4% between 2020 and 2030 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 38 billion tonnes a year [1]. Results for 2030 run from 37 (E3ME) to 39 billion tonnes (GEMINI-E3).\n\nUnder NDC pledges the median is lower, at 36 billion tonnes (range 35 to 37).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2030?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "energy"
+  ],
+  "text": "Studies about industry",
+  "depth": 1,
+  "ms": 615,
+  "kind": "studies",
+  "headline": "8 studies fit Industry; start with “Industrial transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Industry sector",
+  "paths": [
+   "/results?sector=industry",
+   "/results/ndc-aspects/industrial-transformation/policy_questions",
+   "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions",
+   "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+   "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+   "/results/transience/circularity-in-the-german-chemical-industry/policy_questions"
+  ],
+  "next": [
+   "What did the study “Industrial transformation” find?",
+   "Studies about steel",
+   "Which models are in the study “Industrial transformation”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "energy"
+  ],
+  "text": "Studies about Greece",
+  "depth": 1,
+  "ms": 628,
+  "kind": "studies",
+  "headline": "3 studies fit Greece; start with “People-centered national energy systems”.",
+  "reply": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+  "paths": [
+   "/results?region=greece",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions",
+   "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "What did the study “People-centered national energy systems” find?",
+   "Studies about citizens & prosumers",
+   "Which models are in the study “People-centered national energy systems”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Europe"
+  ],
+  "text": "How far do the models agree on CO2 emissions in the EU?",
+  "depth": 1,
+  "ms": 90,
+  "kind": "result",
+  "headline": "Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much.",
+  "reply": "In 2050, GCAM is lowest at 0.94 billion tonnes and EU-TIMES highest at 2.4 billion tonnes, 2.6 times as much [1]. The median of the six is 2.3 billion tonnes.\n\nModels differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "How do CO2 emissions in the EU change over time?",
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Europe"
+  ],
+  "text": "When do models reach net zero for CO2 emissions in the EU?",
+  "depth": 1,
+  "ms": 574,
+  "kind": "result",
+  "headline": "None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies.",
+  "reply": "The closest, GCAM, still emits 0.94 billion tonnes in 2050 [1]. EU-TIMES is furthest away, at 2.4 billion tonnes.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Europe"
+  ],
+  "text": "Which model gives the highest CO2 emissions in the EU in 2050?",
+  "depth": 1,
+  "ms": 718,
+  "kind": "result",
+  "headline": "EU-TIMES and E3ME share the highest CO2 emissions in the EU in 2050: 2.45 billion tonnes under current policies.",
+  "reply": "Their results for 2050 are practically the same [1]. The other four are between 0.94 and 2.3 billion tonnes.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?",
+   "When do models reach net zero for CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Europe"
+  ],
+  "text": "Only E3ME",
+  "depth": 1,
+  "ms": 638,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 32% between 2020 and 2050 under current policies, according to E3ME.",
+  "reply": "It goes from 3.4 to 2.4 billion tonnes a year [1].",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Europe"
+  ],
+  "text": "Show 2020 to 2030",
+  "depth": 1,
+  "ms": 696,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 19% between 2020 and 2030 under current policies.",
+  "reply": "Across six models, the median goes from 3.3 to 2.7 billion tonnes a year [1]. GCAM falls most, by 28%, and E3ME least, by 12%.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2030?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "what should governments do?"
+  ],
+  "text": "Compare current policies and net zero for the EU",
+  "depth": 1,
+  "ms": 1084,
+  "kind": "result",
+  "headline": "The two scenarios put CO2 emissions in the EU27 in 2050 at 1.9 and 0.0022 billion tonnes.",
+  "reply": "Across the two models that cover both, the midpoint is 1.9 billion tonnes (range 1.8 to 2) in the “Where is the world headed, 2021” scenario and 0.0022 (−0.028 to 0.032) in the “Net zero with EU policies” scenario [1]. Both models give the higher figure in the “Where is the world headed, 2021” scenario.",
+  "paths": [
+   "/results/paris-reinforce/eu-path-to-net-zero/policy_questions"
+  ],
+  "next": [
+   "What does the study “EU path to net zero” conclude?",
+   "How do CO2 emissions in the EU27 change over time?",
+   "Show global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "2050"
+  ],
+  "text": "How far do the models agree on global CO2 emissions?",
+  "depth": 1,
+  "ms": 91,
+  "kind": "result",
+  "headline": "Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes.",
+  "reply": "In 2050, MUSE is lowest at 28 billion tonnes and GEMINI-E3 highest at 44 billion tonnes, 1.6 times as much [1]. The median of the four is 39 billion tonnes. Most move the same way from 2020; MUSE goes the other way.\n\nModels differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How do global CO2 emissions change over time?",
+   "When do models reach net zero for global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "2050"
+  ],
+  "text": "Same for the EU",
+  "depth": 1,
+  "ms": 630,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall to about 2.1 billion tonnes by 2050 under current policies.",
+  "reply": "That is the median of four models, which run from 1.1 (GCAM) to 2.4 billion tonnes (E3ME) [1]. The median is 33% lower than in 2020.\n\nUnder NDC pledges the median is lower, at 1.6 billion tonnes (range 1.2 to 2.3).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "Compare current policies and NDC pledges for CO2 emissions in the EU",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "2050"
+  ],
+  "text": "Only E3ME",
+  "depth": 1,
+  "ms": 650,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise to about 40 billion tonnes by 2050 under current policies, according to E3ME.",
+  "reply": "This is what E3ME gives [1]. That is 16% higher than in 2020.\n\nUnder NDC pledges the 2050 figure is lower, at 33 billion tonnes.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Compare current policies and NDC pledges for global CO2 emissions",
+   "How do global CO2 emissions change over time?",
+   "Show CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "2050"
+  ],
+  "text": "Same under NDC pledges with long-term targets",
+  "depth": 1,
+  "ms": 678,
+  "kind": "result",
+  "headline": "Global CO2 emissions fall to about 33 billion tonnes by 2050 under NDC pledges.",
+  "reply": "That is the median of four models, which run from 25 (MUSE) to 42 billion tonnes (GEMINI-E3) [1]. The median is 10% lower than in 2020.\n\nUnder NDC pledges with long-term targets the median is lower, at 12 billion tonnes (range 9.2 to 13).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare NDC pledges and NDC pledges with long-term targets for global CO2 emissions",
+   "How far do the models agree on global CO2 emissions?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the workspace"
+  ],
+  "text": "What is IAM PARIS?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.",
+  "reply": "It holds 28 studies from 9 research projects, documentation of 70 models, and 152 climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.",
+  "paths": [
+   "/",
+   "/results",
+   "/models"
+  ],
+  "next": [
+   "What can I do here?",
+   "Who is behind this?",
+   "What is an integrated assessment model?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the workspace"
+  ],
+  "text": "How do I download the data?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+  "reply": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "How do I cite the data?",
+   "Is there an API?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "translate this page"
+  ],
+  "text": "Where do I start?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Start from a policy question: each study answers one with model results you can open, filter and download.",
+  "reply": "Results lists the 28 studies, with filters for sector, region, topic and project. Models lets you find and compare 70 models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists 152 tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+  "paths": [
+   "/results",
+   "/models",
+   "/analysis",
+   "/application_library"
+  ],
+  "next": [
+   "Which studies are there?",
+   "What can you do?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "translate this page"
+  ],
+  "text": "What can you do?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "paths": [],
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "pages",
+  "trail": [
+   "where can I find the workspace"
+  ],
+  "text": "How do I contact the team?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+  "reply": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+  "paths": [
+   "/contact"
+  ],
+  "next": [
+   "Who is behind this?",
+   "How do I report a mistake?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "2050"
+  ],
+  "text": "Show 2020 to 2030",
+  "depth": 1,
+  "ms": 554,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 4% between 2020 and 2030 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 38 billion tonnes a year [1]. Results for 2030 run from 37 (E3ME) to 39 billion tonnes (GEMINI-E3).\n\nUnder NDC pledges the median is lower, at 36 billion tonnes (range 35 to 37).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2030?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "GCAM"
+  ],
+  "text": "What does GCAM cover?",
+  "depth": 1,
+  "ms": 677,
+  "kind": "answer",
+  "headline": "GCAM covers Energy sources, Energy transformation, Energy storage and Industry and more.",
+  "reply": "Not covered: Adaptation measures, Trade policies, Investment, Public finances and Energy sources (Lignite, Tidal and wave). This is what the model's team documented [1].",
+  "paths": [
+   "/models/30"
+  ],
+  "next": [
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "GCAM"
+  ],
+  "text": "Which studies use GCAM?",
+  "depth": 1,
+  "ms": 677,
+  "kind": "studies",
+  "headline": "6 studies fit studies using GCAM; start with “Decipher modelling studies”.",
+  "reply": "Picked by what they write about. Scenario analysis results from the DECIPHER modelling studies",
+  "paths": [
+   "/results",
+   "/results/decipher/decipher-modelling-studies/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+   "/results/paris-reinforce/index-decomposition-analysis/policy_questions",
+   "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions"
+  ],
+  "next": [
+   "What did the study “Decipher modelling studies” find?",
+   "Studies about multi-model",
+   "Which models are in the study “Decipher modelling studies”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "GCAM"
+  ],
+  "text": "Compare GCAM and TIAM",
+  "depth": 1,
+  "ms": 650,
+  "kind": "answer",
+  "headline": "GCAM and TIAM_Grantham are different kinds of model: Partial equilibrium and Partial Equilibrium.",
+  "reply": "All of them cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].",
+  "paths": [
+   "/models",
+   "/models/30",
+   "/models/59"
+  ],
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and TIAM",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "When do models reach net zero for global CO2 emissions from transport?",
+  "depth": 1,
+  "ms": 751,
+  "kind": "result",
+  "headline": "None of the five models reaches net zero CO2 emissions from transport worldwide by 2050 under current policies.",
+  "reply": "The closest, ICES, still emits 6.2 billion tonnes in 2050 [1]. GCAM is furthest away, at 9.4 billion tonnes. Those that run to 2100 do not get there later either.\n\nUnder NDC pledges none gets there either.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "Which model gives the highest global CO2 emissions from transport in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions from transport",
+   "How far do the models agree on global CO2 emissions from transport?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Which model gives the highest global CO2 emissions from transport in 2050?",
+  "depth": 1,
+  "ms": 715,
+  "kind": "result",
+  "headline": "GCAM gives the highest global CO2 emissions from transport in 2050: 9.4 billion tonnes under current policies.",
+  "reply": "Next is E3ME with 8.5 billion tonnes; GCAM is 11% higher [1]. The other three are between 6.2 and 7.4 billion tonnes.\n\nIt is also the highest under NDC pledges.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "How far do the models agree on global CO2 emissions from transport?",
+   "Compare current policies and NDC pledges for global CO2 emissions from transport",
+   "How do global CO2 emissions from transport change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Compare current policies and NDC pledges for global CO2 emissions from transport",
+  "depth": 1,
+  "ms": 1010,
+  "kind": "result",
+  "headline": "Global CO2 emissions from transport in 2050 are almost the same under current policies and under NDC pledges.",
+  "reply": "Across the five models that cover both, the median is 7.4 billion tonnes (range 6.2 to 9.4) under current policies and 7.3 (6 to 9.2) under NDC pledges [1].",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Which model gives the highest global CO2 emissions from transport in 2050?",
+   "How far do the models agree on global CO2 emissions from transport?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Same for the EU",
+  "depth": 1,
+  "ms": 636,
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Same under NDC pledges with long-term targets",
+  "depth": 1,
+  "ms": 557,
+  "kind": "result",
+  "headline": "Global CO2 emissions fall by about 10% between 2020 and 2050 under NDC pledges.",
+  "reply": "Across four models, the median goes from 37 to 33 billion tonnes a year [1]. GEMINI-E3 shows a rise instead, and results for 2050 run from 25 to 42 billion tonnes.\n\nUnder NDC pledges with long-term targets the median is lower, at 12 billion tonnes (range 9.2 to 13).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare NDC pledges and NDC pledges with long-term targets for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Βοήθεια"
+  ],
+  "text": "Which studies are about Greece?",
+  "depth": 1,
+  "ms": 599,
+  "kind": "studies",
+  "headline": "3 studies fit Greece; start with “People-centered national energy systems”.",
+  "reply": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+  "paths": [
+   "/results?region=greece",
+   "/results/enclude/people-centered-national-energy-systems/policy_questions",
+   "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "What did the study “People-centered national energy systems” find?",
+   "Studies about citizens & prosumers",
+   "Which models are in the study “People-centered national energy systems”?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Show 2020 to 2030",
+  "depth": 1,
+  "ms": 626,
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 4% between 2020 and 2030 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 38 billion tonnes a year [1]. Results for 2030 run from 37 (E3ME) to 39 billion tonnes (GEMINI-E3).\n\nUnder NDC pledges the median is lower, at 36 billion tonnes (range 35 to 37).",
+  "paths": [
+   "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+  ],
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2030?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "Βοήθεια"
+  ],
+  "text": "Can I trust these numbers?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "paths": [
+   "/results",
+   "/privacy"
+  ],
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "how much CO2 does my car emit"
+  ],
+  "text": "Only E3ME",
+  "depth": 1,
+  "ms": 1956,
+  "kind": "answer",
+  "headline": "No study here publishes CO2 emissions for E3ME.",
+  "reply": "It is published for 96 other regions, such as World, EU, Argentina and Australia.",
+  "paths": [],
+  "next": [
+   "CO2 emissions for World",
+   "CO2 emissions for EU",
+   "CO2 emissions for Argentina"
+  ],
+  "problems": [
+   "no place to go"
+  ]
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "show me a chart"
+  ],
+  "text": "Why do models give different results?",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+  "reply": "Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+  "paths": [
+   "/models"
+  ],
+  "next": [
+   "Compare GCAM and TIAM",
+   "What does the shaded band mean?",
+   "Which model should I use?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "show me a chart"
+  ],
+  "text": "Studies about chart",
+  "depth": 1,
+  "ms": 0,
+  "kind": "answer",
+  "headline": "There are 28 published studies.",
+  "reply": "The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.",
+  "paths": [
+   "/results"
+  ],
+  "next": [
+   "Which studies cover Greece?",
+   "Which studies look at industry?",
+   "Which studies are peer-reviewed?"
+  ],
+  "problems": []
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "write my essay about climate change"
+  ],
+  "text": "Studies about climate change",
+  "depth": 1,
+  "ms": 2320,
+  "kind": "answer",
+  "headline": "IAM COMPACT has 7 published studies on IAM PARIS: Post-Glasgow targets; Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU; Enhancing renewable energy system metrics; Implications of EU steel industry relocation; Cost of capital evolution effects on regional mitigation pathways; Behavioural changes for climate policy; Tech-constrained EU pathways to net zero.",
+  "reply": "It uses 29 models to study climate change [1].",
+  "paths": [
+   "/iam-compact",
+   "/results/decipher/decipher-modelling-studies/policy_questions",
+   "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+  ],
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "broken link /iam-compact"
+  ]
+ },
+ {
+  "area": "vague or outside",
+  "trail": [
+   "should I buy an electric car?"
+  ],
+  "text": "Studies about electric cars",
+  "depth": 1,
+  "ms": 2294,
+  "kind": "answer",
+  "headline": "The study found that circular economy measures could cut steel demand for Europe's passenger cars by up to 13%.",
+  "reply": "This would barely change net steel imports [2]. In trade terms, the saving would mostly mean less steel in imported car parts, while net import dependence for upstream steel products would stay at about 17% [3].",
+  "paths": [
+   "/results/transience/circularity-in-eu-passenger-cars/policy_questions"
+  ],
+  "next": [
+   "Which models are in the study “Circularity in EU passenger cars”?",
+   "Which scenarios are in the study “Circularity in EU passenger cars”?",
+   "Studies about Steel"
+  ],
+  "problems": []
+ }
+]

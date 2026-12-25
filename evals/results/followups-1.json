@@ -1,0 +1,1951 @@
+[
+ {
+  "state": "a trend",
+  "text": "same for the US",
+  "kind": "result",
+  "headline": "CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies.",
+  "reply": "Across four models, the median goes from 4.8 to 3.9 billion tonnes a year [1]. MUSE falls most, by 38%, and GCAM least, by 10%.\n\nUnder NDC pledges the median is lower, at 2.5 billion tonnes (range 2 to 3.4).",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the United States?",
+   "Which model gives the highest CO2 emissions in the United States in 2050?",
+   "Compare current policies and NDC pledges for CO2 emissions in the United States"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "only GCAM",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 70% between 2020 and 2050 under current policies, according to GCAM.",
+  "reply": "It goes from 3.1 to 0.94 billion tonnes a year [1].",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "compare with China",
+  "kind": "result",
+  "headline": "China has 3.8 times the CO2 emissions of the EU in 2050: 8.1 against 2.1 billion tonnes under current policies.",
+  "reply": "Across the four models that cover both, the median is 2.1 billion tonnes (range 1.1 to 2.4) for the EU and 8.1 (6.5 to 9.9) for China [1]. All four models give the higher figure for China.\n\nFrom 2020, China falls by 31% and the EU falls by 33%.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "why?",
+  "kind": "result",
+  "headline": "Most of the change comes from CO2 emissions from electricity generation: down by 481 Mt CO2 a year between 2020 and 2050.",
+  "reply": "Next is CO2 emissions from transport, down by 403 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.",
+  "next": [
+   "What do the studies say about cutting CO2 emissions?",
+   "Why do models give different results?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "without MUSE",
+  "kind": "result",
+  "headline": "I cannot work out “without MUSE” from these results; this is what they do show.",
+  "reply": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. This study has no “MUSE” scenario for this, so its main ones are shown.\n\nAcross six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare CO2 emissions in EU with the world"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a trend",
+  "text": "and in India?",
+  "kind": "result",
+  "headline": "CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonnes.\n\nUnder NDC pledges the median is lower, at 5.4 billion tonnes (range 2.3 to 6.6).",
+  "next": [
+   "When do models reach net zero for CO2 emissions in India?",
+   "Which model gives the highest CO2 emissions in India in 2050?",
+   "Compare current policies and NDC pledges for CO2 emissions in India"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "by 2040",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 26% between 2020 and 2040 under current policies.",
+  "reply": "Across six models, the median goes from 3.3 to 2.4 billion tonnes a year [1]. GCAM falls most, by 46%, and GEMINI-E3 least, by 20%.",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2040?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "and in 2050?",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+  "reply": "That is the median of six models, which run from 0.94 (GCAM) to 2.4 billion tonnes (EU-TIMES) [1]. The median is 31% lower than in 2020.",
+  "next": [
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "under NDC pledges",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall by about 48% between 2020 and 2050 under NDC pledges.",
+  "reply": "Across four models, the median goes from 3.2 to 1.6 billion tonnes a year [1]. GCAM falls most, by 62%, and GEMINI-E3 least, by 27%.",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "Compare NDC pledges and current policies for CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "in 2030",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU fall to about 2.7 billion tonnes by 2030 under current policies.",
+  "reply": "That is the median of six models, which run from 2.3 (GCAM) to 3 billion tonnes (E3ME) [1]. The median is 19% lower than in 2020.",
+  "next": [
+   "Which model gives the highest CO2 emissions in the EU in 2030?",
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "which model is highest",
+  "kind": "result",
+  "headline": "EU-TIMES and E3ME share the highest CO2 emissions in the EU in 2050: 2.45 billion tonnes under current policies.",
+  "reply": "Their results for 2050 are practically the same [1]. The other four are between 0.94 and 2.3 billion tonnes.",
+  "next": [
+   "How far do the models agree on CO2 emissions in the EU?",
+   "How do CO2 emissions in the EU change over time?",
+   "When do models reach net zero for CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what about net zero",
+  "kind": "result",
+  "headline": "Only one of two models, EU-TIMES, reaches net zero CO2 emissions in the EU27, between 2040 and 2050.",
+  "reply": "NEMESIS does not, and still emits 32 million tonnes in 2050 [1]. Results are published every few years, so there is no exact date.",
+  "next": [
+   "Compare net zero with EU policies and where is the world headed, 2021 for CO2 emissions in the EU27",
+   "How do CO2 emissions in the EU27 change over time?",
+   "Show global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "do they agree?",
+  "kind": "result",
+  "headline": "Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much.",
+  "reply": "In 2050, GCAM is lowest at 0.94 billion tonnes and EU-TIMES highest at 2.4 billion tonnes, 2.6 times as much [1]. The median of the six is 2.3 billion tonnes.\n\nModels differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.",
+  "next": [
+   "How do CO2 emissions in the EU change over time?",
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "where does this come from",
+  "kind": "answer",
+  "headline": "The numbers come from the study “Where is the EU headed?”.",
+  "reply": "They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, GEMINI-E3, MUSE and NEMESIS [1].",
+  "next": [
+   "How do I cite the study “Where is the EU headed?”?",
+   "What did the study “Where is the EU headed?” find?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "which study is this",
+  "kind": "answer",
+  "headline": "The numbers come from the study “Where is the EU headed?”.",
+  "reply": "They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, GEMINI-E3, MUSE and NEMESIS [1].",
+  "next": [
+   "How do I cite the study “Where is the EU headed?”?",
+   "What did the study “Where is the EU headed?” find?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "and the lowest?",
+  "kind": "result",
+  "headline": "GCAM gives the lowest CO2 emissions in the EU in 2050: 0.94 billion tonnes under current policies.",
+  "reply": "Next is MUSE with 1.1 billion tonnes; GCAM is 12% lower [1]. The other four are between 2.2 and 2.4 billion tonnes.",
+  "next": [
+   "How far do the models agree on CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How do CO2 emissions in the EU change over time?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what does that mean",
+  "kind": "result",
+  "headline": "In short: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the middle result goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.\n\n“Current policies” means that climate policies already in place continue.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare CO2 emissions in EU with the world"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "simpler please",
+  "kind": "result",
+  "headline": "In short: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the middle result goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.\n\n“Current policies” means that climate policies already in place continue.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare CO2 emissions in EU with the world"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "per person",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU come to 4.4 tonnes per person in 2050 under current policies.",
+  "reply": "I divide the published total by the published population, model by model, and take the median of six models [1].",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "how sure are you",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a trend",
+  "text": "in percent",
+  "kind": "result",
+  "headline": "CO2 emissions in the EU change by −33% between 2020 and 2050 under current policies.",
+  "reply": "By model: GCAM −70%, MUSE −65%, NEMESIS −35%, E3ME −32%, EU-TIMES −29% and GEMINI-E3 −27% [1].",
+  "next": [
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "Which model gives the highest CO2 emissions in the EU in 2050?",
+   "How far do the models agree on CO2 emissions in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what about methane",
+  "kind": "result",
+  "headline": "Methane emissions in the EU fall by 13 to 22% between 2020 and 2050 under current policies.",
+  "reply": "GCAM goes from 21 to 17 million tonnes; GEMINI-E3 goes from 19 to 16 million tonnes [1].",
+  "next": [
+   "What does the study “Where is the EU headed?” conclude?",
+   "What data does IAM PARIS have?",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what can be done about it",
+  "kind": "result",
+  "headline": "The results show where most is left to cut: transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion tonnes under current policies.",
+  "reply": "Next is electricity (supply) with 0.43 billion tonnes, 44% lower [1]. The other two are between 0.26 and 0.42 billion tonnes.\n\nEach figure is the median of the seven models that cover all of them; the table gives their range.\n\nEach model reaches this in its own way, from what it assumes about policy, costs and demand.",
+  "next": [
+   "What do the studies say about cutting CO2 emissions?",
+   "Why do models give different results?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "and solar?",
+  "kind": "result",
+  "headline": "Solar electricity generation in the EU grows about eightfold between 2020 and 2050 under current policies, but models differ widely.",
+  "reply": "Across six models, the median goes from 0.52 to 3.9 EJ a year [1]. Results for 2050 run from 1.2 (NEMESIS) to 22 EJ (ICES).",
+  "next": [
+   "Which model gives the highest solar electricity generation in the EU in 2050?",
+   "How far do the models agree on solar electricity generation in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "by sector",
+  "kind": "result",
+  "headline": "Transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion tonnes, against 0.26 for industry.",
+  "reply": "In between: electricity (supply) at 0.43 and buildings at 0.42 billion tonnes [1]. Each figure is the median of the same seven models; the table gives their range.\n\nModels differ from each other by more than that, so read the difference with care.",
+  "next": [
+   "What does the study “Where is the EU headed?” conclude?",
+   "Compare CO2 emissions from electricity generation, CO2 emissions from transport and CO2 emissions from industry in the EU",
+   "Show CO2 emissions from electricity generation in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "how do I download this",
+  "kind": "answer",
+  "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+  "reply": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+  "next": [
+   "How do I cite the data?",
+   "Is there an API?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "is that a lot",
+  "kind": "result",
+  "headline": "The world has 19 times the CO2 emissions of the EU in 2050: 39 against 2.1 billion tonnes under current policies.",
+  "reply": "Across the four models that cover both, the median is 2.1 billion tonnes (range 1.1 to 2.4) for the EU and 39 (28 to 44) for the world [1]. All four models give the higher figure for the world.\n\nFrom 2020, the world rises by 7% and the EU falls by 33%.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show CO2 emissions in the EU"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "are you sure?",
+  "kind": "result",
+  "headline": "The numbers are the study's published results; I calculate from them and do not estimate.",
+  "reply": "Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. They are model results, so read them as what follows from the assumptions, not as a forecast [1].",
+  "next": [
+   "How do CO2 emissions in the EU change over time?",
+   "When do models reach net zero for CO2 emissions in the EU?",
+   "What does the study “Where is the EU headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "show me a table",
+  "kind": "answer",
+  "headline": "Table 1 shows the scenario design for the AFOLU sector.",
+  "reply": "It includes constraints for each major use of the AFOLU sector (agriculture, forestry and bioenergy) to represent potential limits to forests-based mitigation [1].",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "is answer, not result"
+  ]
+ },
+ {
+  "state": "a trend",
+  "text": "is that good or bad",
+  "kind": "answer",
+  "headline": "The steel sector's CO2 emissions are not affected by the trade scenarios because the increase in DRI production is offset by the use of hydrogen.",
+  "reply": "Source: Industrial transformation: What are the impacts on the CO2 emissions of the steel sector? [1].",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "tell me more",
+  "kind": "result",
+  "headline": "I cannot work out “tell me more” from these results; this is what they do show.",
+  "reply": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare CO2 emissions in EU with the world"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a trend",
+  "text": "thanks",
+  "kind": "help",
+  "headline": "You're welcome.",
+  "reply": "Ask another question whenever you like.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "no, I meant Greece",
+  "kind": "result",
+  "headline": "CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME.",
+  "reply": "It is the only model that covers this, going from 74 to 49 million tonnes a year [1].\n\nUnder NDC pledges the 2050 figure is lower, at 43 million tonnes.",
+  "next": [
+   "When do models reach net zero for CO2 emissions in Greece?",
+   "Compare current policies and NDC pledges for CO2 emissions in Greece",
+   "Show global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "tell me about GCAM",
+  "kind": "answer",
+  "headline": "GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "studies about this",
+  "kind": "studies",
+  "headline": "IAM PARIS publishes 28 studies; these four are the usual place to start.",
+  "reply": "Tell me your country, sector or topic and I will narrow them down.",
+  "next": [
+   "Studies about transport",
+   "Studies about industry",
+   "Studies about Greece"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "is there a tool for this",
+  "kind": "apps",
+  "headline": "30 tools fit; 1.5°C National Pathway Explorer is the closest match.",
+  "reply": "This tool shows how a selection of 64 countries across all regions and the development spectrum can align their decarbonization trajectories with the Paris Agreement.",
+  "next": [
+   "Interactive maps about this",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what about Narnia",
+  "kind": "answer",
+  "headline": "No study here publishes CO2 emissions for Narnia.",
+  "reply": "It is published for 1 other region, such as EU and European Union.",
+  "next": [
+   "CO2 emissions for EU",
+   "CO2 emissions for European Union"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "go back",
+  "kind": "answer",
+  "headline": "When it’s done you are back on Studies, with a note that the study was deleted; it is gone from the site at once.",
+  "reply": "Source: Deleting studies & projects: Deleting a study [1].",
+  "next": [
+   "What is IAM PARIS?",
+   "How do I download the data?",
+   "How do I contact the team?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "what is current policies",
+  "kind": "answer",
+  "headline": "A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added.",
+  "reply": "It differs from an NDC scenario, which also includes pledged but not yet implemented targets, and from a baseline, which assumes no (or no new) climate policy [1].",
+  "next": [
+   "Studies about current policies",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a trend",
+  "text": "make it a bar chart",
+  "kind": "answer",
+  "headline": "Choose a project and one of its studies.",
+  "reply": "Choose a variable, such as Emissions: CO2 [1]. Choose the scenarios and the region you want to compare [1]. Choose Range, Line, Area or Bars above the chart [1].",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "is answer, not result"
+  ]
+ },
+ {
+  "state": "a comparison",
+  "text": "why is China higher",
+  "kind": "result",
+  "headline": "I cannot work out “why is China higher” from these results; this is what they do show.",
+  "reply": "China has 7.1 times the solar electricity generation of India in 2050: 6.2 against 0.87 EJ under current policies. Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) for China and 0.87 (0.015 to 8.2) for India [1]. All six models give the higher figure for China.\n\nModels differ from each other by more than that, so read the difference with care. From 2020, China grows about sevenfold and India grows about sixfold.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare solar electricity generation in China with the world"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a comparison",
+  "text": "add the US",
+  "kind": "result",
+  "headline": "China is the highest of the three on solar electricity generation in 2050, at 6.2 EJ (1,700 TWh), against 0.87 for India under current policies.",
+  "reply": "In between: the United States at 3.8 EJ [1]. Each figure is the median of the same six models; the table gives their range.\n\nModels differ from each other by more than that, so read the difference with care.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "drop India",
+  "kind": "result",
+  "headline": "Solar electricity generation in China in 2050 is about 7% lower under NDC pledges than under current policies.",
+  "reply": "Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) under current policies and 5.8 (0.036 to 25) under NDC pledges [1]. Three of the six models give the higher figure under current policies.\n\nModels differ from each other by more than that, so read the difference with care.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Which model gives the highest solar electricity generation in China in 2050?",
+   "How far do the models agree on solar electricity generation in China?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "and wind?",
+  "kind": "result",
+  "headline": "Solar is 3.4 times as large as wind in electricity generation in China in 2050: 6.2 against 1.8 EJ under current policies.",
+  "reply": "Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) for solar and 1.8 (0.35 to 12) for wind [1]. Three of the six models give the higher figure for solar.\n\nModels differ from each other by more than that, so read the difference with care. In 2020 it was the other way round: 1.7 for wind and 0.83 for solar.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "in 2030",
+  "kind": "result",
+  "headline": "China has 3 times the solar electricity generation of India in 2030: 2.2 against 0.75 EJ under current policies.",
+  "reply": "Across the six models that cover both, the median is 2.2 EJ (range 0.0049 to 7.5) for China and 0.75 (0.0013 to 3.2) for India [1]. All six models give the higher figure for China.\n\nModels differ from each other by more than that, so read the difference with care. From 2020, China more than doubles and India grows about fivefold.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "per person",
+  "kind": "result",
+  "headline": "Per person, China has the most solar electricity generation in 2050: 4.6 GJ, against 0.52 in India under current policies.",
+  "reply": "I divide the published total by the published population, model by model, and take the median of six models [1].",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "which grows faster",
+  "kind": "result",
+  "headline": "Solar electricity generation in India grows by 1,090% between 2020 and 2050 under current policies, the fastest growth of the two.",
+  "reply": "China grows by 704% [1].",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "only TIAM",
+  "kind": "result",
+  "headline": "China has 1.8 times the solar electricity generation of India in 2050: 1.6 against 0.85 EJ under current policies.",
+  "reply": "Both figures come from TIAM, 1.6 EJ and 0.85 [1].\n\nFrom 2020, China falls by 4% and India falls by 19%.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "how much is that together",
+  "kind": "result",
+  "headline": "I cannot work out “how much is that together” from these results; this is what they do show.",
+  "reply": "China has 7.1 times the solar electricity generation of India in 2050: 6.2 against 0.87 EJ under current policies. Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) for China and 0.87 (0.015 to 8.2) for India [1]. All six models give the higher figure for China.\n\nModels differ from each other by more than that, so read the difference with care. From 2020, China grows about sevenfold and India grows about sixfold.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare solar electricity generation in China with the world"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a comparison",
+  "text": "what is the difference",
+  "kind": "result",
+  "headline": "I cannot work out “what is the difference” from these results; this is what they do show.",
+  "reply": "China has 7.1 times the solar electricity generation of India in 2050: 6.2 against 0.87 EJ under current policies. Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) for China and 0.87 (0.015 to 8.2) for India [1]. All six models give the higher figure for China.\n\nModels differ from each other by more than that, so read the difference with care. From 2020, China grows about sevenfold and India grows about sixfold.",
+  "next": [
+   "How far do the models agree?",
+   "Which model is highest in 2050?",
+   "What data does IAM PARIS have?",
+   "Compare solar electricity generation in China with the world"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a comparison",
+  "text": "who says so",
+  "kind": "answer",
+  "headline": "The numbers come from the study “Where is the world headed?”.",
+  "reply": "They are its published results for Current policies. The models are E3ME, GCAM, GEMINI-E3, ICES, MUSE and TIAM [1].",
+  "next": [
+   "How do I cite the study “Where is the world headed?”?",
+   "What did the study “Where is the world headed?” find?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "and in Europe",
+  "kind": "result",
+  "headline": "Solar electricity generation in the EU in 2050 is almost the same under current policies and under NDC pledges.",
+  "reply": "Across the six models that cover both, the median is 3.93 EJ (range 2.1 to 19) under current policies and 3.9 (2.1 to 20) under NDC pledges [1].",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Which model gives the highest solar electricity generation in the EU in 2050?",
+   "How far do the models agree on solar electricity generation in the EU?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a comparison",
+  "text": "ok and nuclear",
+  "kind": "result",
+  "headline": "Models are split on whether solar or nuclear is higher in electricity generation in China in 2050 under current policies.",
+  "reply": "Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26) for solar and 4.3 (1.9 to 6.5) for nuclear [1]. Three of the six models give the higher figure for solar.\n\nIn 2020 it was the other way round: 1.1 for nuclear and 0.83 for solar.",
+  "next": [
+   "What does the study “Where is the world headed?” conclude?",
+   "Show solar electricity generation in China"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "which models did it use",
+  "kind": "answer",
+  "headline": "“Where is the EU headed?” has results from Model “42”, ALADIN, E3ME, EU-TIMES, FORECAST, GCAM, GEMINI-E3 and ICES.",
+  "reply": "The page names the model where a finding comes from one of them [1].",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "how do I cite it",
+  "kind": "answer",
+  "headline": "Cite “Where is the EU headed?” like this:",
+  "reply": "PARIS REINFORCE project (2025). Where is the EU headed? IAM PARIS. https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions [1]",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "is it peer reviewed",
+  "kind": "answer",
+  "headline": "Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one.",
+  "reply": "Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.",
+  "next": [
+   "Can I trust these numbers?",
+   "What did the EU path to net zero study find?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "which scenarios",
+  "kind": "studies",
+  "headline": "6 studies fit scenarios; start with “Where is the world headed?”.",
+  "reply": "Picked by what they write about. A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts",
+  "next": [
+   "What did the study “Where is the world headed?” find?",
+   "Studies about temperature & warming",
+   "Which models are in the study “Where is the world headed?”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "what about transport",
+  "kind": "result",
+  "headline": "Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.",
+  "reply": "Across six models, the median goes from 111 to 131 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 90 to 150 EJ.\n\nUnder NDC pledges the median is lower, at 124 EJ (range 88 to 148).",
+  "next": [
+   "Which model gives the highest energy use in transport worldwide in 2050?",
+   "Compare current policies and NDC pledges for energy use in transport worldwide",
+   "How far do the models agree on energy use in transport worldwide?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "who made it",
+  "kind": "answer",
+  "headline": "The study was made by the PARIS REINFORCE project, a stakeholder-driven model inter-comparison.",
+  "reply": "Source: Where is the EU headed?: About this study [1].",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "for Greece",
+  "kind": "result",
+  "headline": "CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME.",
+  "reply": "It is the only model that covers this, going from 74 to 49 million tonnes a year [1].\n\nUnder NDC pledges the 2050 figure is lower, at 43 million tonnes.\n\nThese numbers come from another study than “Where is the EU headed?”.",
+  "next": [
+   "When do models reach net zero for CO2 emissions in Greece?",
+   "Compare current policies and NDC pledges for CO2 emissions in Greece",
+   "Show global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "similar studies",
+  "kind": "studies",
+  "headline": "These studies are also about current policies.",
+  "reply": "A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts",
+  "next": [
+   "What did the study “Where is the world headed?” find?",
+   "Studies about temperature & warming",
+   "Which models are in the study “Where is the world headed?”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "show me the numbers",
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.\n\nUnder NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).",
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "when was it published",
+  "kind": "answer",
+  "headline": "“Where is the EU headed?” does not say this in its published text.",
+  "reply": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. [1]",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a study",
+  "text": "can I trust it",
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "open it",
+  "kind": "navigation",
+  "headline": "“Where is the EU headed?” is one click away.",
+  "reply": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "why",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "You can ask the team through the contact page, or ask me about results, studies, models and tools.",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a study",
+  "text": "what does it say about hydrogen",
+  "kind": "answer",
+  "headline": "The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.",
+  "reply": "The 40% target is within reach, but the 55% target is not [1]. By 2050, emissions are 43% to 76% below 1990, but this is not climate neutrality [2]. Energy supply, like power plants, accounts for 47% of emission cuts between 2020 and 2050 [3].",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a study",
+  "text": "what is the main message",
+  "kind": "answer",
+  "headline": "The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.",
+  "reply": "The 40% target is within reach, but the 55% target is not [1]. By 2050, emissions are 43% to 76% below 1990, but this is not climate neutrality [2]. Energy supply, like power plants, accounts for 47% of emission cuts between 2020 and 2050 [3].",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a study",
+  "text": "explain it simply",
+  "kind": "answer",
+  "headline": "An integrated assessment model links the economy, energy, land use, emissions and climate in one framework to explore climate policy.",
+  "reply": "It takes assumptions, such as population, costs and policies, and works out what follows for energy use, emissions or costs. IAM PARIS documents 70 models, including energy-system and economic models that cover only part of that picture.",
+  "next": [
+   "Which models are there?",
+   "Why do models disagree?",
+   "What is GCAM?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "download the data",
+  "kind": "answer",
+  "headline": "Open a study and choose Download data for its results as a CSV file; no account is needed.",
+  "reply": "For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+  "next": [
+   "How do I cite the data?",
+   "Is there an API?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "the next one",
+  "kind": "studies",
+  "headline": "6 studies fit next study; start with “Industrial decarbonisation in the Basque Country”.",
+  "reply": "Picked by what they write about. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.",
+  "next": [
+   "What did the study “Industrial decarbonisation in the Basque Country” find?",
+   "Studies about cement",
+   "Which models are in the study “Industrial decarbonisation in the Basque Country”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "tell me more",
+  "kind": "answer",
+  "headline": "“Where is the EU headed?” also answers these questions.",
+  "reply": "Ask me one of them, or open the study to read them all [1].",
+  "next": [
+   "What is the role of import dependency in Europe?",
+   "What is the role of Carbon Capture and Storage (CCS)?",
+   "What will the role of electrification be in the transport sector?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a study",
+  "text": "how was it done",
+  "kind": "answer",
+  "headline": "A regional workshop was held in Brussels on November 21, 2019, with over 800 invitations sent.",
+  "reply": "Source: Where is the EU headed?: Co-creation process [1].",
+  "next": [
+   "Which models are in the study “Where is the EU headed?”?",
+   "Which scenarios are in the study “Where is the EU headed?”?",
+   "Studies about Current policies"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "the first one",
+  "kind": "studies",
+  "headline": "2 studies fit Transport; start with “Transportation Transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Transportation sector",
+  "next": [
+   "What did the study “Transportation Transformation” find?",
+   "Studies about electric vehicles",
+   "Which models are in the study “Transportation Transformation”?"
+  ],
+  "problems": [
+   "says the same again",
+   "is studies, not answer"
+  ]
+ },
+ {
+  "state": "a list of studies",
+  "text": "tell me about the second",
+  "kind": "studies",
+  "headline": "2 studies fit Transport; start with “Transportation Transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Transportation sector",
+  "next": [
+   "What did the study “Transportation Transformation” find?",
+   "Studies about electric vehicles",
+   "Which models are in the study “Transportation Transformation”?"
+  ],
+  "problems": [
+   "says the same again",
+   "is studies, not answer"
+  ]
+ },
+ {
+  "state": "a list of studies",
+  "text": "which is best for a beginner",
+  "kind": "studies",
+  "headline": "6 studies fit beginner-friendly studies; start with “Behavioural changes for climate policy”.",
+  "reply": "Picked by what they write about. Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition",
+  "next": [
+   "What did the study “Behavioural changes for climate policy” find?",
+   "Studies about behavioural change",
+   "Which models are in the study “Behavioural changes for climate policy”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "only about Europe",
+  "kind": "studies",
+  "headline": "One study fits Transport and EU: “Circularity in EU passenger cars”.",
+  "reply": "Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.",
+  "next": [
+   "What did the study “Circularity in EU passenger cars” find?",
+   "Studies about steel",
+   "Which models are in the study “Circularity in EU passenger cars”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "newer ones",
+  "kind": "studies",
+  "headline": "2 studies fit Transport; start with “Transportation Transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Transportation sector",
+  "next": [
+   "What did the study “Transportation Transformation” find?",
+   "Studies about electric vehicles",
+   "Which models are in the study “Transportation Transformation”?"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a list of studies",
+  "text": "what did they find",
+  "kind": "studies",
+  "headline": "5 studies fit findings; start with “Enhancing renewable energy system metrics”.",
+  "reply": "Picked by what they write about. This study utilises energy system model EnergyPLAN, as well as the IAMs MARIO and WILIAM to assess EU's energy security and resilience.",
+  "next": [
+   "What did the study “Enhancing renewable energy system metrics” find?",
+   "Studies about resilience & security",
+   "Which models are in the study “Enhancing renewable energy system metrics”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "which models do they use",
+  "kind": "studies",
+  "headline": "2 studies fit Transport; start with “Transportation Transformation”.",
+  "reply": "An analysis of opportunities and constraints for decarbonisation in the Transportation sector",
+  "next": [
+   "What did the study “Transportation Transformation” find?",
+   "Studies about electric vehicles",
+   "Which models are in the study “Transportation Transformation”?"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a list of studies",
+  "text": "what about aviation",
+  "kind": "result",
+  "headline": "Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.",
+  "reply": "There are no separate numbers for aviation, so this covers the whole sector.\n\nAcross six models, the median goes from 111 to 131 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 90 to 150 EJ.\n\nUnder NDC pledges the median is lower, at 124 EJ (range 88 to 148).",
+  "next": [
+   "Which model gives the highest energy use in transport worldwide in 2050?",
+   "Compare current policies and NDC pledges for energy use in transport worldwide",
+   "How far do the models agree on energy use in transport worldwide?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "any numbers on that",
+  "kind": "result",
+  "headline": "Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.",
+  "reply": "Across six models, the median goes from 111 to 131 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 90 to 150 EJ.\n\nUnder NDC pledges the median is lower, at 124 EJ (range 88 to 148).",
+  "next": [
+   "Which model gives the highest energy use in transport worldwide in 2050?",
+   "Compare current policies and NDC pledges for energy use in transport worldwide",
+   "How far do the models agree on energy use in transport worldwide?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "none of these",
+  "kind": "studies",
+  "headline": "2 studies fit none; start with “Power to the People transitions in EU cities”.",
+  "reply": "Picked by what they write about. Empowering prosumerism and citizen investments in photovoltaic and storage systems",
+  "next": [
+   "What did the study “Power to the People transitions in EU cities” find?",
+   "Studies about solar pv",
+   "Which models are in the study “Power to the People transitions in EU cities”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of studies",
+  "text": "are there more",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "next": [
+   "Studies about transport",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a list of studies",
+  "text": "what about Poland?",
+  "kind": "studies",
+  "headline": "One study fits Transport: “Circularity in EU passenger cars”.",
+  "reply": "None is only about Poland, so these are EU-wide. Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.",
+  "next": [
+   "What did the study “Circularity in EU passenger cars” find?",
+   "Studies about steel",
+   "Which models are in the study “Circularity in EU passenger cars”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "who developed it",
+  "kind": "answer",
+  "headline": "GCAM is developed by Joint Global Change Research Institute.",
+  "reply": "From its page in the model registry [1].",
+  "next": [
+   "What is GCAM?",
+   "What does GCAM cover?",
+   "Which studies use GCAM?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "what does it say about coal",
+  "kind": "result",
+  "headline": "Global primary energy from coal grows by about 4% between 2020 and 2050 under current policies, according to GCAM.",
+  "reply": "It goes from 160 to 166 EJ a year [1].\n\nUnder NDC pledges the 2050 figure is lower, at 151 EJ.",
+  "next": [
+   "Compare current policies and NDC pledges for global primary energy from coal",
+   "Show primary energy from coal in the EU",
+   "What does the study “Where is the world headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "which studies use it",
+  "kind": "answer",
+  "headline": "GCAM is used in 13 studies on IAM PARIS.",
+  "reply": "",
+  "next": [
+   "What is GCAM?",
+   "What does GCAM cover?",
+   "CO2 emissions in the EU from GCAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "how does it work",
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": [
+   "is help, not answer"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "compare it with TIAM",
+  "kind": "answer",
+  "headline": "GCAM and TIAM_Grantham are the same kind of model but cover different things.",
+  "reply": "All of them cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].",
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and TIAM",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "is it open source",
+  "kind": "answer",
+  "headline": "GCAM and OPEN-PROM are the same kind of model but cover different things.",
+  "reply": "Only GCAM is documented as covering Energy sources, Energy transformation and Energy storage [1].",
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and OPEN",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "what does it not cover",
+  "kind": "answer",
+  "headline": "GCAM covers Energy sources, Energy transformation, Energy storage and Industry and more.",
+  "reply": "Not covered: Adaptation measures, Trade policies, Investment, Public finances and Energy sources (Lignite, Tidal and wave). This is what the model's team documented [1].",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "in India",
+  "kind": "answer",
+  "headline": "GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "how do I cite it",
+  "kind": "answer",
+  "headline": "Open the study's Documents page and copy the reference under “Cite this study”.",
+  "reply": "A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.",
+  "next": [
+   "How do I cite the EU path to net zero study?",
+   "Under what licence is the data?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "how is it different from MUSE",
+  "kind": "answer",
+  "headline": "GCAM and MUSE are different kinds of model: Partial equilibrium and Energy System.",
+  "reply": "All of them cover Energy sources, Energy transformation, Energy storage and Industry. Only GCAM is documented as covering Behavioural changes, Modal shifts and F-gases [1].",
+  "next": [
+   "Compare CO2 emissions in the EU from GCAM and MUSE",
+   "What is GCAM?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "is it any good",
+  "kind": "answer",
+  "headline": "The model page of GCAM does not say.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "can I run it myself",
+  "kind": "answer",
+  "headline": "The model page of GCAM does not say.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "documentation",
+  "kind": "navigation",
+  "headline": "Documentation is here.",
+  "reply": "It explains uploading results, creating studies, charts and folders, with a tutorial.",
+  "next": [
+   "What format do results need?",
+   "How do I upload results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "other models like it",
+  "kind": "answer",
+  "headline": "The model page of GCAM does not say.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "what are its weaknesses",
+  "kind": "answer",
+  "headline": "The model page of GCAM does not say.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "which regions does it have",
+  "kind": "answer",
+  "headline": "The model has regions.",
+  "reply": "Source: GCAM: Overview [1].",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Which models are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a model",
+  "text": "explain it simply",
+  "kind": "answer",
+  "headline": "The model page of GCAM does not say.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a model",
+  "text": "show me its results",
+  "kind": "answer",
+  "headline": "The model uses the state of the world after each period to calculate the next period, including resource depletion, capital retirements, and landscape changes.",
+  "reply": "It runs in five-year steps until 2100 [1]. It can be adjusted to different time horizons [1]. The model is used in PARIS REINFORCE, NDC ASPECTS, IAM COMPACT [2].",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Which models are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of models",
+  "text": "which is the best",
+  "kind": "answer",
+  "headline": "No single model is best: choose by what it covers and the question you have.",
+  "reply": "The Models page shows which of 70 models cover a sector, a policy or a Sustainable Development Goal, and puts them side by side. Where several models ran the same scenario, read them together rather than picking one.",
+  "next": [
+   "Which models cover land use?",
+   "Compare GCAM and TIAM",
+   "Why do models disagree?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of models",
+  "text": "the first one",
+  "kind": "answer",
+  "headline": "GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of models",
+  "text": "compare the first two",
+  "kind": "answer",
+  "headline": "GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute.",
+  "reply": "GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of models",
+  "text": "who made them",
+  "kind": "answer",
+  "headline": "HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS.",
+  "reply": "EPU-NTUA is a research unit of the National Technical University of Athens. The studies and model descriptions come from the teams of 9 research projects that share the platform, funded by the European Union.",
+  "next": [
+   "Who funds IAM PARIS?",
+   "Which projects are on the platform?",
+   "How do I contact you?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a list of models",
+  "text": "which cover Europe",
+  "kind": "answer",
+  "headline": "45 models on IAM PARIS cover buildings, GCAM, TIAM-Grantham and GEMINI-E3 among them.",
+  "reply": "These document it in most detail. The Models page shows the full coverage of each.",
+  "next": [
+   "Compare GCAM and TIAM_Grantham",
+   "What is GCAM?",
+   "Studies about buildings"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a list of models",
+  "text": "how many are there",
+  "kind": "answer",
+  "headline": "45 models on IAM PARIS cover buildings, GCAM, TIAM-Grantham and GEMINI-E3 among them.",
+  "reply": "These document it in most detail. The Models page shows the full coverage of each.",
+  "next": [
+   "Compare GCAM and TIAM_Grantham",
+   "What is GCAM?",
+   "Studies about buildings"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a list of models",
+  "text": "what about transport",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "next": [
+   "Studies about transport",
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "a list of models",
+  "text": "only open source ones",
+  "kind": "answer",
+  "headline": "OPEN-PROM is an open-source model.",
+  "reply": "It is used in DIAMOND, EU-CHINA BRIDGE [1]. Its results are in Baseline, Circularity in the German chemical industry [1].",
+  "next": [
+   "What does OPEN-PROM cover?",
+   "Which studies use OPEN-PROM?",
+   "Which models are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "is it free",
+  "kind": "answer",
+  "headline": "The app library does not record prices.",
+  "reply": "Most tools listed are published by research groups and open on their own sites; each tool's page links there, where you can see its terms.",
+  "next": [
+   "Tools with interactive maps",
+   "Datasets about emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "another one",
+  "kind": "apps",
+  "headline": "Those are all the library has of that kind.",
+  "reply": "It lists 152 climate and energy tools in all.",
+  "next": [
+   "Tools with interactive maps",
+   "Datasets about emissions"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "how do I use it",
+  "kind": "answer",
+  "headline": "Apps lists 152 climate policy tools and data platforms you can open today.",
+  "reply": "Some were built by the projects behind IAM PARIS, the others by leading organisations in climate research and policy. You can search them and filter by type and maker.",
+  "next": [
+   "Is there a tool for energy communities?",
+   "Which tools show emissions on a map?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "who made it",
+  "kind": "apps",
+  "headline": "6 tools fit; AR5 Scenario Database is the closest match.",
+  "reply": "The “AR5 Scenario Database” documents the long-term scenarios assessed in the Fifth Assessment Report (AR5) of IPCC Working Group III.",
+  "next": [
+   "Interactive maps about who made it",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "what about forests",
+  "kind": "apps",
+  "headline": "22 tools fit; Global Forest Watch (GFW) is the closest match.",
+  "reply": "Global Forest Watch (GFW) is an online platform that allows anyone to access near real-time information about where and how forests are changing around the world.",
+  "next": [
+   "Interactive maps about forests",
+   "Studies about forests",
+   "What do models say about forests?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "open it",
+  "kind": "apps",
+  "headline": "4 tools fit; NDC Explorer is the closest match.",
+  "reply": "The NDC Explorer is an online tool to analyze and compare countries' (Intended) Nationally Determined Contributions (INDCs/NDCs).",
+  "next": [
+   "Interactive maps about explore countries' NDCs",
+   "Studies about explore countries' NDCs"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "a tool",
+  "text": "for Africa",
+  "kind": "apps",
+  "headline": "3 tools fit; NDC Ambition Explorer is the closest match.",
+  "reply": "The NDC Ambition Explorer allows users to see the gap between big emitters' 2030 climate targets and where they need to be to stay below 1.5 degrees of temperature change.",
+  "next": [
+   "Interactive maps about explore countries' NDCs",
+   "Studies about explore countries' NDCs"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "what data does it use",
+  "kind": "apps",
+  "headline": "One tool fits: Silicone Python package.",
+  "reply": "Silicone is a Python package which can be used to infer emissions from other emissions data.",
+  "next": [
+   "Interactive maps about used by",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "something simpler",
+  "kind": "apps",
+  "headline": "One tool fits: HectorUI for climate model simulation.",
+  "reply": "Computer-based models are a fundamental tool used by Earth scientists to simulate and project alternate futures of the global environment.",
+  "next": [
+   "Interactive maps about simpler interface",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "and studies on that",
+  "kind": "studies",
+  "headline": "8 studies fit Economy-wide and NDCs; start with “Where is the world headed?”.",
+  "reply": "A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts",
+  "next": [
+   "What did the study “Where is the world headed?” find?",
+   "Studies about temperature & warming",
+   "Which models are in the study “Where is the world headed?”?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "a tool",
+  "text": "numbers instead",
+  "kind": "apps",
+  "headline": "2 tools fit; COP21 RIPPLES Scenario Explorer is the closest match.",
+  "reply": "The National Determined Contributions (NDCs) provide important indications regarding the future GHG emissions and related policies, in relation to the international energy market, technological, economic, trade and financial context.",
+  "next": [
+   "Studies about numbers instead",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": [
+   "is apps, not result or answer"
+  ]
+ },
+ {
+  "state": "an explanation",
+  "text": "why do they differ",
+  "kind": "answer",
+  "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+  "reply": "Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+  "next": [
+   "Compare GCAM and TIAM",
+   "What does the shaded band mean?",
+   "Which model should I use?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "are they reliable",
+  "kind": "answer",
+  "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+  "reply": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+  "next": [
+   "Why do models disagree?",
+   "Which studies are peer-reviewed?",
+   "Are these forecasts?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "can you give an example",
+  "kind": "answer",
+  "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
+  "reply": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
+  "next": [
+   "How much CO2 does the EU emit in 2050?",
+   "What did the EU path to net zero study find?",
+   "Compare GCAM and TIAM"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "what are they not good at",
+  "kind": "answer",
+  "headline": "I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.",
+  "reply": "If no study covers your question, the answer is not here, however good the question is. I also cannot say which policy is right or how likely a scenario is. Some apps in the library do let you try your own assumptions.",
+  "next": [
+   "Which tools let me build my own scenario?",
+   "What can you do?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "and what is a scenario",
+  "kind": "answer",
+  "headline": "A scenario is a set of assumptions about the future; a model works out what follows from them.",
+  "reply": "The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.",
+  "next": [
+   "What is the difference between current policies and NDC scenarios?",
+   "Are these forecasts?",
+   "What is a baseline scenario?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "who uses them",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "You can ask the team through the contact page, or ask me about results, studies, models and tools.",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "an explanation",
+  "text": "show me what they say about the EU",
+  "kind": "answer",
+  "headline": "No page answers that directly; the closest is from “GCAM”.",
+  "reply": "GCAM (The Global Change Assessment Model) is a model of the type “Partial equilibrium” by Joint Global Change Research Institute. It is used in PARIS REINFORCE, NDC ASPECTS, IAM COMPACT. [1]",
+  "next": [
+   "What does GCAM cover?",
+   "Which studies use GCAM?",
+   "Which models are on IAM PARIS?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "an explanation",
+  "text": "simpler",
+  "kind": "answer",
+  "headline": "The model has a simpler structure for other greenhouse gases (CH4, N2O, PFCs, SF6 and HFCs).",
+  "reply": "For most other GHGs, emissions are mostly exogenous, except for CH4 and N2O, which have endogenous calculations [1].",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "which one should I use",
+  "kind": "answer",
+  "headline": "The NDC_LTT pathway is one specific pathway for the EU’s energy system, based on one model (GCAM 7.0), one scenario (NDC_LTT), and one region (EU-27).",
+  "reply": "It is not a forecast or a range of possibilities [1].",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "an explanation",
+  "text": "how do they work",
+  "kind": "answer",
+  "headline": "The dashboard covers the everyday work.",
+  "reply": "A few things are still done in Directus itself [1]. The page leads with up to five numbers [2].",
+  "next": [
+   "What is IAM PARIS?",
+   "How do I download the data?",
+   "How do I contact the team?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "nothing found",
+  "text": "what do you have then",
+  "kind": "answer",
+  "headline": "No study here publishes heat pumps for Greece.",
+  "reply": "It is published for 1 other region, such as Basque Country.",
+  "next": [
+   "Heat pumps for Basque Country",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "nothing found",
+  "text": "why not",
+  "kind": "answer",
+  "headline": "I could not find an answer to that on IAM PARIS.",
+  "reply": "These pages are the closest. The team can answer the rest through the contact page.",
+  "next": [
+   "How do CO2 emissions change in the world under current policies?",
+   "Why do models give different results?"
+  ],
+  "problems": [
+   "gives up"
+  ]
+ },
+ {
+  "state": "nothing found",
+  "text": "any studies on it",
+  "kind": "studies",
+  "headline": "IAM PARIS publishes 28 studies; these four are the usual place to start.",
+  "reply": "Tell me your country, sector or topic and I will narrow them down.",
+  "next": [
+   "Studies about transport",
+   "Studies about industry",
+   "Studies about Greece"
+  ],
+  "problems": []
+ },
+ {
+  "state": "nothing found",
+  "text": "who can I ask",
+  "kind": "answer",
+  "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
+  "reply": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+  "next": [
+   "Who is behind this?",
+   "How do I report a mistake?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "nothing found",
+  "text": "and in the EU",
+  "kind": "answer",
+  "headline": "No study here publishes heat pumps for EU.",
+  "reply": "It is published for 1 other region, such as Basque Country.",
+  "next": [
+   "Heat pumps for Basque Country",
+   "Which studies are on IAM PARIS?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "nothing found",
+  "text": "electricity instead",
+  "kind": "result",
+  "headline": "Final electricity use in Greece grows by about 36% between 2020 and 2050 under current policies.",
+  "reply": "E3ME goes from 0.19 to 0.25 EJ; ICES goes from 0.073 to 0.11 EJ [1].\n\nUnder NDC pledges the two give 0.11 to 0.2 EJ.",
+  "next": [
+   "Compare current policies and NDC pledges for final electricity use in Greece",
+   "Show global final electricity use",
+   "What does the study “Where is the world headed?” conclude?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "help",
+  "text": "what can you do",
+  "kind": "help",
+  "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+  "reply": "Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "help",
+  "text": "I don't know where to start",
+  "kind": "answer",
+  "headline": "Start from a policy question: each study answers one with model results you can open, filter and download.",
+  "reply": "Results lists the 28 studies, with filters for sector, region, topic and project. Models lets you find and compare 70 models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists 152 tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+  "next": [
+   "Which studies are there?",
+   "What can you do?",
+   "Show CO2 emissions in the EU to 2050"
+  ],
+  "problems": []
+ },
+ {
+  "state": "help",
+  "text": "show me something interesting",
+  "kind": "navigation",
+  "headline": "Results is here.",
+  "reply": "The button opens it.",
+  "next": [
+   "What can you do?",
+   "Which studies are there?",
+   "How do I upload results?"
+  ],
+  "problems": [
+   "is navigation, not result or answer or studies or help"
+  ]
+ },
+ {
+  "state": "help",
+  "text": "ok",
+  "kind": "help",
+  "headline": "Good.",
+  "reply": "These are some places to go next.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "help",
+  "text": "I am a teacher",
+  "kind": "help",
+  "headline": "Hello, ask me about climate and energy model results.",
+  "reply": "I can look up numbers, explain what a study found, compare models or find a tool.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "help",
+  "text": "I am a journalist",
+  "kind": "help",
+  "headline": "Hello, ask me about climate and energy model results.",
+  "reply": "I can look up numbers, explain what a study found, compare models or find a tool.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": [
+   "says the same again"
+  ]
+ },
+ {
+  "state": "help",
+  "text": "yes",
+  "kind": "help",
+  "headline": "You're welcome.",
+  "reply": "Ask another question whenever you like.",
+  "next": [
+   "How do CO2 emissions change in the EU under current policies?",
+   "Which model has the most solar electricity in the EU in 2050?",
+   "Which studies are about Greece?",
+   "Can I trust these numbers?"
+  ],
+  "problems": []
+ },
+ {
+  "state": "help",
+  "text": "surprise me",
+  "kind": "result",
+  "headline": "Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
+  "reply": "Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.\n\nUnder NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).",
+  "next": [
+   "When do models reach net zero for global CO2 emissions?",
+   "Which model gives the highest global CO2 emissions in 2050?",
+   "Compare current policies and NDC pledges for global CO2 emissions"
+  ],
+  "problems": []
+ }
+]
