@@ -35,7 +35,7 @@ export type TurnTools = {
   /** What is happening now, for the person waiting. */
   status?: (text: string) => void;
   /** A checked piece of a written answer. */
-  delta?: (text: string) => void;
+  delta?: (text: string, headline?: boolean) => void;
 };
 type Draftless = Omit<Reply, "trace">;
 
@@ -106,6 +106,14 @@ export function targetIn(text: string, unit = ""): number | undefined {
   if (/^Gt/.test(unit)) return big ? value : value / 1000;
   return undefined;
 }
+/** "What did the first one find?": the study, model or tool that stood there in the last answer. */
+function ordinal(text: string, conversation: Conversation): string {
+  const m = /\bthe (first|second|third|fourth|last|top) (one|study|model|tool|result)?\b/i.exec(text);
+  const cards = conversation.messages.filter((x) => x.role === "assistant").at(-1)?.reply?.blocks?.flatMap((b) => (b.type === "cards" ? b.items : [])) ?? [];
+  if (!m || cards.length < 2 || !m[2]) return text;
+  const card = /last/i.test(m[1]) ? cards.at(-1) : cards[Math.max(0, ["first", "second", "third", "fourth"].indexOf(m[1].toLowerCase()))];
+  return card ? text.replace(m[0], card.kind === "study" ? `the study “${card.title}”` : card.title) : text;
+}
 const unique = (cards: Card[]) => cards.filter((c, i) => cards.findIndex((d) => d.title === c.title) === i);
 
 /** One turn: read the message, do what it asks in code, answer first and offer what comes next. */
@@ -115,7 +123,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   const { api } = tools;
   const status = tools.status ?? (() => undefined);
   const raw = "text" in input ? input.text.trim() : "";
-  const { text, fixes } = correctSpelling(raw);
+  const { text, fixes } = correctSpelling(ordinal(raw, conversation));
   if (fixes.length)
     trace.push({ subject: "spelling", question: `Read ${fixes.map(([a, b]) => `“${a}” as “${b}”`).join(", ")}.`, options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted" });
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
@@ -230,7 +238,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     // A side question leaves the data, study or tool search it interrupted where it was.
     if (scope.study || scope.model || !before || before.act === "explain") remember(request, scope);
     // A few words after a question belong to it: "max file size?" after one about uploading.
-    const query = `${text} ${request.topic}${before && (text.split(/\s+/).length <= 5 || /\b(it|that|they|those|this|them)\b/i.test(text)) ? ` ${before.topic}` : ""}`;
+    const short = /\bCP\b/.test(text) ? " current policies scenario" : /\bLTTs?\b/.test(text) ? " long-term targets" : "";
+    const query = `${text}${short} ${request.topic}${before && (text.split(/\s+/).length <= 5 || /\b(it|that|they|those|this|them)\b/i.test(text)) ? ` ${before.topic}` : ""}`;
     const term = matchOption(answerOptions, request.topic) ?? matchOption(answerOptions, text);
     const entry = term && mentionsOption(term, text) ? terms[Number(term.id.replace("term", ""))] : undefined;
     status("Reading what the studies and guides say");
@@ -300,7 +309,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const shown = names.slice(0, d === "variable" ? 12 : 30);
     return {
       kind: "answer",
-      headline: `“${study.title}” has results for ${plural(names.length, one, many)}.`,
+      headline: names.length <= 4 && d !== "variable" ? `“${study.title}” has results for ${names.length === 1 ? `one ${one}` : plural(names.length, one, many)}: ${joined(names.map(upper))}.` : `“${study.title}” has results for ${plural(names.length, one, many)}.`,
       text: names.length > shown.length ? `The first ${shown.length} are listed; the study's data page has all of them [1].` : "They are read from the study's published results [1].",
       blocks: [{ type: "list", items: shown.map(upper) }],
       sources: [studySource(study)],
@@ -314,7 +323,10 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   const studySource = (study: Study, n = 1): Source => ({ n, title: study.title, kind: "study", path: study.path });
 
   async function aboutStudy(request: Request): Promise<Draftless> {
-    const named = studiesNamed(text).codes ?? studiesNamed(request.topic).codes;
+    const top = searchKnowledge(text, { limit: 1, kinds: ["study"] })[0];
+    const inText = studiesNamed(text).codes ?? studiesNamed(request.topic).codes;
+    // Loose wording can match a title; a passage that fits far better decides.
+    const named = inText?.length === 1 && top && top.score >= 25 && top.passage.study !== inText[0] && !/\bstudy\b/i.test(text) ? undefined : inText;
     const follows = refersHere.test(text) || !request.topic || (before?.act === "study" && request.topic.toLowerCase() === before.topic.toLowerCase());
     const code = named?.length === 1 ? named[0] : follows ? (here.study ?? last?.study) : undefined;
     if (!code) {
@@ -551,7 +563,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       if (fits.length)
         return {
           kind: "answer",
-          headline: `${upper(plural(fits.length, "model"))} on IAM PARIS ${fits.length === 1 ? "covers" : "cover"} ${topic}.`,
+          headline: fits.length <= 3 ? `${joined(fits.map((f) => f.m.name.replace(/_/g, "-")))} ${fits.length === 1 ? "covers" : "cover"} ${topic}.` : `${upper(plural(fits.length, "model"))} on IAM PARIS cover ${topic}, ${joined(fits.slice(0, 3).map((f) => f.m.name.replace(/_/g, "-")))} among them.`,
           text: `${fits.length > 6 ? "These document it in most detail. " : ""}The Models page shows the full coverage of each.`,
           blocks: [{ type: "cards", items: fits.slice(0, 6).flatMap(({ m, covers }) => { const card = modelToCard(m.id); return card ? [{ ...card, reason: covers.length ? `Covers ${joined(covers.slice(0, 3))}` : undefined }] : []; }), more: { label: "All models", path: "/models" } }],
           followups: [...(fits.length > 1 ? [say("Compare the first two", `Compare ${fits[0].m.name} and ${fits[1].m.name}`)] : []), say(`What is ${fits[0].m.name}?`), say(`Studies about ${topic}`)].slice(0, 3),
@@ -767,7 +779,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       const page = namedSitePage(text) && openPage({ act: "page", topic: "", places: [], models: [], scenarios: [], years: [], by: "rules", confidence: 1 });
       if (page) return page;
     }
-    const faq = matchFaq(text);
+    const defined = /\b(means?|meaning|definition|define|stands? for|abbreviation)\b/i.test(text) ? matchOption(answerOptions, text) : undefined;
+    // "And X?" and "show X" continue the conversation; they are not one of the standard questions.
+    const faq = defined || (before && /^\s*(and|what about|how about|show|plot)\b/i.test(text)) ? undefined : matchFaq(text);
     if (faq) return fromFaq(faq.faq);
 
     status("Reading your question");
@@ -795,7 +809,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         if ((searchKnowledge(text, { limit: 1 })[0]?.score ?? 0) >= 13) return explain({ ...request, act: "study" });
         return smallTalk("off topic")!;
       default: {
-        const known = request.topic && request.topic.split(/\s+/).length <= 3 ? matchFaq(request.topic) : undefined;
+        const known = request.topic.length > 3 && !/\bscenarios?|polic/i.test(request.topic) && request.topic.split(/\s+/).length <= 3 ? matchFaq(request.topic) : undefined;
         return known ? fromFaq(known.faq) : explain(request);
       }
     }
@@ -815,7 +829,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     };
   }
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
-  const followups = answer.followups?.filter((f, i, all) => f.text.toLowerCase() !== text.toLowerCase() && all.findIndex((g) => g.text === f.text) === i).slice(0, 4);
+  const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const followups = answer.followups?.filter((f, i, all) => plain(f.text) !== plain(text) && all.findIndex((g) => plain(g.label) === plain(f.label) || plain(g.text) === plain(f.text)) === i).slice(0, 4);
   const blocks = answer.blocks?.filter((b: Block) => !("items" in b) || b.items.length) ?? [];
   conversation.pending = undefined;
   return { ...answer, followups, blocks, title: answer.title ?? answer.headline, trace, ms: Math.round(performance.now() - started) };

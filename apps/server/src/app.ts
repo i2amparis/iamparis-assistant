@@ -173,7 +173,7 @@ export function createApp(
       try {
         const done = await run({
           status: (words) => send("status", { text: words }),
-          delta: (words) => send("delta", { text: words }),
+          delta: (words, headline) => send(headline ? "headline" : "delta", { text: headline ? words : `${words} ` }),
         });
         await stream.writeSSE({ event: "done", data: JSON.stringify(done) });
       } catch {

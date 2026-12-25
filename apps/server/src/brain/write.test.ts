@@ -11,7 +11,7 @@ const passages: Passage[] = [
 const writes =
   (text: string): Complete =>
   async (o) => {
-    for (const word of text.split(/(?<= )/)) o.onText?.(word);
+    if (o.prefill === "Verdict:") return { text: o.user.includes("half of all homes") ? " Wrong" : " Supported", confidence: 1, ms: 1, tokens: { input: 1, output: 1 }, model: "test" };
     return { text, confidence: 1, ms: 1, tokens: { input: 1, output: 9 }, model: "test" };
   };
 const ask = async (text: string) => {
@@ -48,6 +48,11 @@ describe("written answers", () => {
     const { answer, shown } = await ask("Heat pumps cover 61% of heat demand by 2050 [1]. Another 900 million households follow [1]. Renovation rates have to double [1].");
     expect(answer?.text).toBe("Renovation rates have to double [1].");
     expect(shown).not.toContain("900");
+  });
+  it("drops a sentence that its source does not carry on a second reading", async () => {
+    const { answer, shown } = await ask("Heat pumps cover 61% of heat demand by 2050 [1]. Renovation rates double in half of all homes by 2050 [1].");
+    expect(answer?.headline).toContain("61%");
+    expect(`${answer?.text} ${shown}`).not.toContain("half of all homes");
   });
   it("says nothing when the passages do not answer", async () => expect((await ask("NOT FOUND")).answer).toBeUndefined());
   it("quotes the best passage without a model", async () => {

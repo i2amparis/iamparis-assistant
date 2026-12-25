@@ -118,6 +118,8 @@ const dataWords =
 export function placesIn(text: string): string[] {
   const places = knownRegions.filter((r) => matchOption([r], text)).map((r) => regionLabel(r.id));
   if (/\b(US|USA|U\.S\.|America)\b/.test(text) && !places.some((p) => /united states/i.test(p))) places.push("United States");
+  if (/\b(turkey|t[uü]rkiye)\b/i.test(text)) places.push("Turkey");
+  if (/\b(UK|U\.K\.|Britain|Great Britain)\b/.test(text) && !places.some((p) => /united kingdom/i.test(p))) places.push("United Kingdom");
   if (/\b(eu|europe|european|european union)\b/i.test(text) && !places.some((p) => /^(eu|europe)/i.test(p))) places.push("EU");
   if (/\b(the world|world|worldwide|globally|global(?! (south|north|warming)))\b/i.test(text) && !places.some((p) => /^world$/i.test(p))) places.push("World");
   // "Europe" and "the world" have many codes; people mean the EU and the whole world.
@@ -193,7 +195,7 @@ export function byRules(text: string, before?: Request): Request {
 }
 
 /** Wording that adds to what is shown rather than replacing it. */
-export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |that )?(with|to))\b|\bas well\b/i;
+export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |that )?(with|to))\b|\bas well\b|\b(does|do) (it|that|this|they) compare (with|to)\b/i;
 
 /**
  * Correct what a small model is known to get wrong, by facts it cannot know: a model, place or
@@ -313,7 +315,11 @@ function settle(out: Request, text: string, before?: Request): void {
     if (!candidatePaths(out.topic).length || pledges.test(out.topic)) out.topic = "CO2 emissions";
     Object.assign(out, { act: "data", ask: "compare", places: out.places.length ? out.places : ["World"], scenarios: ["current policies", "NDC pledges"] });
   }
+  // The study texts, not a chart, say what happens when recycling, relocation or a delay comes in.
+  if (out.act === "data" && !yearsIn(text).length && /\b(shock|recycl\w+|relocat\w+|pipelines?|reus\w+|circular\w*|prosumer\w*|citizens?)\b/i.test(text) && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) >= 18) out.act = "study";
   if (out.act !== "data") return;
+  const added = before?.act === "data" ? /^\s*and (?!in\b|for\b|the\b|what\b|how\b)([a-z ]+)\??$/i.exec(text)?.[1] : undefined;
+  if (added && candidatePaths(added).length && candidatePaths(out.topic)[0] === candidatePaths(before!.topic)[0]) out.topic = added.trim();
   if (/\b(instead of|compared (to|with)|versus|vs)\b/i.test(text) && ["trend", "when"].includes(out.ask ?? "trend")) out.ask = "compare";
   if (/\b(agree|disagree|spread|diverge|consensus)\b/i.test(text)) out.ask = "agreement";
   if (/\b(below|under|less than|lower than)\s+\d/i.test(text) && /\b(when|year|get|fall|drop|go|reach|stay)\w*\b/i.test(text) && !goal.test(text)) out.ask = "when";

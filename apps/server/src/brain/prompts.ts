@@ -108,3 +108,28 @@ Passages:
 Question: what did the study on buildings conclude?
 Answer: The study finds that heat pumps could cover 61% of heat demand by 2050 if heating is electrified [1]. Renovation would also have to happen twice as fast [1]. These results come from one model and eight scenarios, so they show possible paths rather than a forecast [2].
 ###`;
+
+/** Second reading of a written answer: does the source say this? Tested by evals/verify-probe.ts. */
+export const verifyPrompt = `Check claims against their source. A claim is Supported only when the source says the same thing. It is Wrong when the source says something else, says the opposite, gives the number for something else or for another year, or does not mention it.
+
+Source: Heat pumps cover 61% of heat demand by 2050 in the electrification scenario. Renovation rates have to double. Gas boilers remain in older flats.
+Claim: Heat pumps could meet 61% of heat demand by 2050 if heating is electrified.
+Verdict: Supported
+Source: Heat pumps cover 61% of heat demand by 2050 in the electrification scenario. Renovation rates have to double. Gas boilers remain in older flats.
+Claim: Gas boilers disappear by 2050.
+Verdict: Wrong
+Source: Switching fuel lowers emissions from kilns by a third, but it cannot remove the emissions of the chemical process itself, which need carbon capture.
+Claim: Kilns can reach zero emissions by switching to electricity.
+Verdict: Wrong
+Source: Switching fuel lowers emissions from kilns by a third, but it cannot remove the emissions of the chemical process itself, which need carbon capture.
+Claim: Carbon capture is needed because a change of fuel does not remove process emissions.
+Verdict: Supported
+Source: MESSAGE is a bottom-up optimisation model developed by IIASA. It does not represent employment.
+Claim: MESSAGE includes employment.
+Verdict: Wrong
+Source: Prices rise by 12% in the delayed scenario and by 4% when grids are built on time.
+Claim: Building grids on time raises prices by 12%.
+Verdict: Wrong
+Source: Prices rise by 12% in the delayed scenario and by 4% when grids are built on time.
+Claim: Delay makes prices rise more, by 12% instead of 4%.
+Verdict: Supported`;

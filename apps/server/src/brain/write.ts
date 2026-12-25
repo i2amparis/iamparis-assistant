@@ -1,7 +1,7 @@
 import type { Decision, Source } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
 import type { Passage } from "./knowledge.ts";
-import { writePrompt } from "./prompts.ts";
+import { verifyPrompt, writePrompt } from "./prompts.ts";
 
 export type Written = { headline: string; text: string; sources: Source[] };
 
@@ -65,6 +65,25 @@ export function problemWith(sentence: string, passages: Passage[], question: str
   return undefined;
 }
 
+/** The model reads the cited source once more and says whether it carries the sentence. */
+async function disagrees(sentence: string, whole: string, passages: Passage[], write: Complete): Promise<string | undefined> {
+  const numbers = (t: string) => [...new Set([...t.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))].filter((n) => passages[n - 1]);
+  const cited = numbers(sentence).length ? numbers(sentence) : numbers(whole);
+  const claim = sentence.replace(/\s*\[\d+\]/g, "");
+  for (const n of cited.length ? cited : [1]) {
+    const p = passages[n - 1];
+    const verdict = await write({
+      system: verifyPrompt,
+      user: `Source: ${p.title}${p.heading ? `, ${p.heading}` : ""}: ${p.text.replace(/\n+/g, " ")}\nClaim: ${claim}`,
+      prefill: "Verdict:",
+      stop: ["\n"],
+      maxTokens: 3,
+    });
+    if (/^\s*supported/i.test(verdict.text)) return undefined;
+  }
+  return `On a second reading its source does not say this: “${claim}”.`;
+}
+
 /** Keep only cited sources and number them in the order they are cited. */
 function renumber(text: string, passages: Passage[]): { text: string; sources: Source[] } {
   const order: number[] = [];
@@ -84,7 +103,8 @@ export async function writeAnswer(
   passages: Passage[],
   write: Complete | undefined,
   trace: Decision[],
-  onText?: (piece: string) => void,
+  /** Called with each checked sentence; the first one is the headline. */
+  onText?: (sentence: string, headline: boolean) => void,
   /** Whether the best passage may be quoted when nothing can be written: always, or only without a model. */
   quotable: "always" | "offline" | "never" = "always",
 ): Promise<Written | undefined> {
@@ -92,20 +112,6 @@ export async function writeAnswer(
   if (!used.length) return undefined;
   let refused = "No local model is available.";
   let offline = true;
-  // Sentences are shown as they are finished, and only once they pass the check.
-  let pending = "";
-  let failed = false;
-  const show = (piece: string) => {
-    if (failed || !onText) return;
-    pending += piece;
-    for (;;) {
-      const [one, rest] = splitHeadline(pending);
-      if (!rest) return;
-      if (problemWith(one, used, question) || /NOT FOUND/.test(one)) return void (failed = true);
-      onText(`${one.replace(/\s*\[\d+\]/g, "")} `);
-      pending = rest;
-    }
-  };
   if (write)
     try {
       const done = await write({
@@ -114,16 +120,24 @@ export async function writeAnswer(
         prefill: "Answer:",
         stop: ["\n", "###"],
         maxTokens: 170,
-        onText: (piece) => show(piece),
       });
       offline = false;
       // A reply cut off by the length limit keeps its whole sentences.
       const whole = done.tokens.output >= 170 ? (/^[\s\S]*[.!?](?:\s*\[\d+\])*/.exec(done.text)?.[0] ?? "") : done.text;
       const text = whole.replace(/\s*—\s*|\s+–\s+/g, ", ").replace(/\s+/g, " ").trim();
       const sentences = sentencesOf(text);
-      const problems = sentences.map((one) => problemWith(one, used, question));
+      const problems: (string | undefined)[] = [];
+      let shown = 0;
+      if (!/NOT FOUND/.test(text))
+        for (const one of sentences.slice(0, 4)) {
+          const problem = problemWith(one, used, question) ?? (await disagrees(one, text, used, write));
+          problems.push(problem);
+          if (problem && !shown) break;
+          // Each sentence is shown once its own source has been read again and agrees with it.
+          if (!problem) onText?.(one.replace(/\s*\[\d+\]/g, ""), shown++ === 0);
+        }
       // A weak later sentence is dropped; the answer stands on its first one.
-      const text2 = sentences.filter((_, i) => !problems[i]).slice(0, 4).join(" ");
+      const text2 = sentences.slice(0, problems.length).filter((_, i) => !problems[i]).join(" ");
       const problem = !text || /NOT FOUND/.test(text)
         ? "The passages do not answer the question."
         : (problems[0] ?? (/\[\d+\]/.test(text2) ? undefined : "It cites nothing."));

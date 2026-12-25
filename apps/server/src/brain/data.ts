@@ -5,7 +5,7 @@ import type { Results } from "../tools/results.ts";
 import { inEu, namedFacets } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
 import { median } from "./insight.ts";
-import { modelLabel } from "./names.ts";
+import { modelLabel, regionLabel } from "./names.ts";
 import { adds, type Request } from "./understand.ts";
 import { mixOf, onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
@@ -40,8 +40,11 @@ export function regionFor(place: string, available: string[]): string | undefine
   const p = norm(place);
   if (euWords.test(p)) return available.find((r) => r === "EU") ?? available.find((r) => euCodes.test(r));
   if (worldWords.test(p)) return available.find((r) => /^world$/i.test(r));
-  const named = available.filter((r) => norm(r) === p || norm(regionName(r) ?? "") === p);
+  const named = available.filter((r) => norm(r) === p || norm(regionName(r) ?? "") === p || norm(regionLabel(r)) === p);
   if (named.length) return named.find((r) => /^[A-Z]{3}$/.test(r)) ?? named[0];
+  // Names are kept with their other names ("Turkey Turkiye", "United Kingdom Britain").
+  const other = p.length > 4 && !/^(north|south|east|west|central|united|saudi)$/.test(p) ? available.find((r) => norm(regionName(r) ?? "").startsWith(`${p} `) && /^[A-Z]{3}$/.test(r)) : undefined;
+  if (other) return other;
   const code = matchOption(knownRegions, place)?.id;
   const wanted = code && norm(regionName(code) ?? code);
   const twin = wanted && available.find((r) => r === code || norm(regionName(r) ?? r) === wanted);
@@ -50,6 +53,12 @@ export function regionFor(place: string, available: string[]): string | undefine
     available.map((r) => ({ id: r, label: r, detail: regionName(r) })),
     place,
   )?.id;
+}
+
+/** All codes a study uses for the same place: "World" and "WORLD", "IND" and "India". Models differ in which they report. */
+function twins(region: string, available: string[]): string[] {
+  const name = norm(regionLabel(region));
+  return [region, ...available.filter((r) => r !== region && !euCodes.test(r) && norm(regionLabel(r)) === name)];
 }
 
 /** The model a name means among those with data ("TIAM" → TIAM_Grantham). */
@@ -160,8 +169,12 @@ export async function findData(
       source: "policy",
       outcome: "accepted",
     });
-  const distinct = (d: Dimension, f: Filters) => api.distinct(d, f).catch((): string[] => []);
-  const named = studiesNamed(text);
+  let failed = false;
+  const distinct = (d: Dimension, f: Filters) => api.distinct(d, f).catch((): string[] => ((failed = true), []));
+  const loose = studiesNamed(text);
+  // "Global steel production" shares words with a study title; that does not name the study.
+  const outright = !loose.codes || namedFacets("project", text).length > 0 || /\b(stud(y|ies)|paper|report|dataset|workspace)\b/i.test(text) || norm(text).includes(norm(loose.name ?? "~"));
+  const named = outright ? loose : {};
   const topics = splitTopics(request.topic || "CO2 emissions");
   const wantsEu = request.places.some((p) => euWords.test(norm(p)));
   // A specialised study's data is only used when the message names it; the multi-region ones follow.
@@ -206,7 +219,7 @@ export async function findData(
     const fits = seen.filter((o): o is Option2 => Boolean(o?.region.length && !o.lacking.length)).slice(0, 6);
     const met = await Promise.all(
       fits.map(async (o) => {
-        const base = { workspace_code: [o.code], variable: o.variables, region: o.region };
+        const base = { workspace_code: [o.code], variable: o.variables, region: o.region.flatMap((r) => twins(r, o.regions)) };
         const [models, scenarios] = await Promise.all([distinct("modelName", base), distinct("scenario", base)]);
         return request.models.filter((m) => modelFor(m, models)).length + request.scenarios.filter((s) => scenarioFor(s, scenarios, o.code)).length;
       }),
@@ -219,6 +232,21 @@ export async function findData(
     seen = [...seen, ...(await Promise.all(order.slice(general.length).map(look)))];
     best = pick(seen);
   }
+  // Of several codes for one place, the one most of the wanted models report.
+  if (best && !ranking) {
+    const { code, variables, regions } = best;
+    best.region = await Promise.all(
+      best.region.map(async (r) => {
+        const codes = twins(r, regions);
+        if (codes.length < 2) return r;
+        const held = await Promise.all(codes.map((c) => distinct("modelName", { workspace_code: [code], variable: variables, region: [c] })));
+        const worth = held.map((models) => request.models.filter((m) => modelFor(m, models)).length * 100 + models.length);
+        return codes[worth.indexOf(Math.max(...worth))];
+      }),
+    );
+  }
+  // A lookup that failed must never read as "not published".
+  if (!best && failed) throw new Error("The IAM PARIS results service is slow to answer right now. Send the question again in a moment.");
   const notices: string[] = [];
   if (!best) {
     // Several places, some of them published: answer for those and say which are missing.
@@ -285,7 +313,17 @@ export async function findData(
   // Several places or several variables already make several lines: one scenario is enough.
   if (assumed.includes("scenario") && (best.region.length > 1 || best.variables.length > 1)) scenario = scenario.slice(0, 1);
 
-  const same = oneUnit(await api.rows({ ...base, modelName, scenario }));
+  // Some studies publish each scenario twice, as run and "|Harmonized" to one starting point, and
+  // not every model has both. The version that more of the wanted models have is used.
+  const harmonized = scenario.map((s) => [`${s}|Harmonized`, `${s.replace(/LTT$/, "LTS")}|Harmonized`].find((h) => scenarios.includes(h)) ?? s);
+  const both = harmonized.some((h, i) => h !== scenario[i]);
+  let loaded = await api.rows({ ...base, modelName, scenario: both ? [...new Set([...scenario, ...harmonized])] : scenario });
+  if (both) {
+    const holds = (list: string[]) => new Set(loaded.filter((r) => list.includes(r.scenario)).map((r) => r.modelName)).size;
+    if (holds(harmonized) > holds(scenario)) scenario = [...new Set(harmonized)];
+    loaded = loaded.filter((r) => scenario.includes(r.scenario));
+  }
+  const same = oneUnit(loaded);
   let { rows } = same;
   const { notes } = same;
   if (ranking) {
@@ -304,6 +342,8 @@ export async function findData(
     scenario: present("scenario", scenario),
   };
   if (!rows.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
+  const absent = askedModels.filter(([, m]) => m && !filters.modelName!.includes(m)).map(([m]) => m);
+  if (absent.length) notices.push(`${absent.join(" and ")} ${absent.length === 1 ? "has" : "have"} no results for these scenarios.`);
   const draft: Draft = { filters, years: request.years, goal: text, assumed };
   // The plan keeps the whole path; the answer decides which years it talks about.
   const plan = buildPlan({ ...draft, years: [] }, rows);
