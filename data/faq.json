@@ -1,0 +1,14 @@
+{
+  "_comment": "Curated answers to questions about the platform itself. `evidence` names where the site says it: a file of the website's source with a quote (checked by scripts/build_knowledge.mjs) or a URL. {{models}}, {{studies}}, {{projects}}, {{tools}}, {{stories}} and {{builtAt}} are filled from data/knowledge.json.",
+  "faqs": [
+    {
+      "id": "trust",
+      "ask": ["can I trust these numbers", "is this reliable", "how accurate is the data", "are the results credible", "should I believe the models", "how much confidence can I have in this"],
+      "headline": "Read them as what models calculate under stated assumptions, not as measurements or forecasts.",
+      "text": "",
+      "sources": [{ "title": "Results", "path": "/results" }],
+      "followups": [{ "label": "Why do models disagree?", "text": "Why do models disagree?" }],
+      "evidence": [{ "file": "src/routes/(app)/privacy/+page.svelte", "quote": "accept no responsibility for any use made of the information contained on this" }]
+    }
+  ]
+}
