@@ -81,9 +81,9 @@ sudo chmod 600 /srv/iamparis-assistant/app/.env && sudo chown iamparis /srv/iamp
 | What | Limit | Then |
 | --- | --- | --- |
 | One request to the model | `OLLAMA_TIMEOUT`, 25 s | Rules answer. If no other request finished meanwhile, the model is left alone for a minute. |
-| One request to the results API | 20 s | The reply says the service is slow, or not working, and offers "Try again". |
+| One request to the results API | 12 s | The reply says the service is slow, or not working, and offers "Try again". If no other lookup succeeded meanwhile, further ones fail at once for 30 s, then one is tried. Lists and numbers read earlier are still used. |
 
-One turn makes several requests one after another, so it can take longer than either limit: up to about 45 s when the results API hangs.
+One turn makes several requests one after another, so it can take longer than either limit, above all when the model and the results API are slow together.
 
 ### Ollama
 

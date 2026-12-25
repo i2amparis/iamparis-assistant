@@ -1,5 +1,6 @@
 export const config = {
-  apiTimeout: 20000,
+  /** Healthy lookups take 0.1 s, the slowest of 224 took 1.3 s (evals/modes). */
+  apiTimeout: 12000,
   maxResponseBytes: 12_000_000,
   resultsUrl: process.env.IAM_RESULTS_URL || "https://api.iamparis.eu",
   modelsUrl: process.env.IAM_MODELS_URL || "https://cms.iamparis.eu/items/models",

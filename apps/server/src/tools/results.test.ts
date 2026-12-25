@@ -1,6 +1,6 @@
 import { createServer, type RequestListener } from "node:http";
 import type { AddressInfo } from "node:net";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { config } from "../config.ts";
 import type { ResultRow } from "../shared/types.ts";
 import { canonicalUnit } from "./curation.ts";
@@ -56,6 +56,7 @@ describe("a results service that fails", () => {
   const { resultsUrl, modelsUrl, apiTimeout } = config;
   const stops: (() => void)[] = [];
   afterEach(() => {
+    vi.useRealTimers();
     stops.splice(0).forEach((stop) => stop());
     Object.assign(config, { resultsUrl, modelsUrl, apiTimeout });
   });
@@ -73,6 +74,55 @@ describe("a results service that fails", () => {
   ])("says it is slow when it %s, within the limit", async (_, answer) => {
     await service(answer);
     for (const ask of asks) await expect(ask()).rejects.toThrow(/^The .+ is taking too long to answer/);
+  });
+  const later = (ms: number) => vi.useFakeTimers({ toFake: ["Date"], now: Date.now() + ms });
+  const good = JSON.stringify({ data: ["Emissions|CO2"] });
+  it("is asked once per half minute while it hangs, and again freely once it answers", async () => {
+    let asked = 0;
+    let well = false;
+    await service((_, r) => (asked++, well && r.end(good)));
+    const api = liveResults();
+    const look = (code: string) => api.distinct("variable", { workspace_code: [code] });
+    await expect(look("a")).rejects.toThrow("too long");
+    for (const code of ["b", "c"]) await expect(look(code)).rejects.toThrow("too long");
+    expect(asked).toBe(1);
+    later(31_000);
+    // One lookup tries; the others do not wait with it.
+    const tries = await Promise.allSettled([look("a"), look("b"), look("c")]);
+    expect(tries.map((t) => t.status)).toEqual(["rejected", "rejected", "rejected"]);
+    expect(asked).toBe(2);
+    well = true;
+    later(31_000);
+    expect(await look("a")).toEqual(["Emissions|CO2"]);
+    expect(await look("b")).toEqual(["Emissions|CO2"]);
+    expect(asked).toBe(4);
+  });
+  it("is still asked when one lookup is slow and others are answered", async () => {
+    await service((q, r) => {
+      let body = "";
+      q.on("data", (d) => (body += d)).on("end", () => body.includes("stuck") || r.end(good));
+    });
+    const api = liveResults();
+    const stuck = expect(api.distinct("variable", { workspace_code: ["stuck"] })).rejects.toThrow("too long");
+    await new Promise((ok) => setTimeout(ok, 50));
+    await api.distinct("variable", { workspace_code: ["a"] });
+    await stuck;
+    expect(await api.distinct("variable", { workspace_code: ["b"] })).toEqual(["Emissions|CO2"]);
+  });
+  it("leaves numbers and lists that were read before", async () => {
+    let well = true;
+    const numbers = [row("GDP", { "2030": 1 })];
+    await service((q, r) => void (well && r.end(q.url === "/results/" ? JSON.stringify({ data: numbers }) : good)));
+    const api = liveResults();
+    const rows = await api.rows({ variable: ["GDP"] });
+    await api.distinct("variable", {});
+    well = false;
+    later(2 * 3600_000);
+    expect(await api.rows({ variable: ["GDP"] })).toEqual(rows);
+    expect(await api.distinct("variable", {})).toEqual(["Emissions|CO2"]);
+    await expect(api.rows({ variable: ["Population"] })).rejects.toThrow("too long");
+    later(25 * 3600_000);
+    await expect(api.rows({ variable: ["GDP"] })).rejects.toThrow("too long");
   });
   it.each<[string, RequestListener]>([
     ["returns an error", (_, r) => void r.writeHead(500).end("{}")],

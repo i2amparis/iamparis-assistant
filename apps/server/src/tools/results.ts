@@ -78,6 +78,9 @@ export function withoutDust<T extends ResultRow>(rows: T[]): T[] {
   });
 }
 
+const tooSlow = (service: string) =>
+  Object.assign(new Error(`${service} is taking too long to answer. Send the question again in a moment.`), { name: "TimeoutError" });
+
 /**
  * Read bounded JSON within the time limit; redirects are refused. `service` names what is read, for
  * the person: too slow and not working are said apart. A fetch can lose its link to a signal once
@@ -85,7 +88,7 @@ export function withoutDust<T extends ResultRow>(rows: T[]): T[] {
  */
 async function readJson(service: string, url: string, init: RequestInit = {}): Promise<unknown> {
   const limit = new AbortController();
-  const slow = new Error(`${service} is taking too long to answer. Send the question again in a moment.`);
+  const slow = tooSlow(service);
   const large = new Error("This query is too large. Choose a narrower study or variable.");
   const stopped = new Promise<never>((_, fail) =>
     limit.signal.addEventListener("abort", () => fail(slow), { once: true }),
@@ -118,17 +121,50 @@ async function readJson(service: string, url: string, init: RequestInit = {}): P
     void reader?.cancel().catch(() => undefined);
   }
 }
-const post = (path: string, body: unknown) =>
-  readJson("The IAM PARIS results service", `${config.resultsUrl.replace(/\/$/, "")}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+const copy = (rows: ResultRow[]) => rows.map((r) => ({ ...r, years: { ...r.years } }));
+const restMs = 30_000;
+const dayMs = 24 * 3600_000;
 
-/** Build a live API adapter; distinct values are kept for an hour per filter combination, and an old list still
- * serves when the results service does not answer. */
+/**
+ * Build a live API adapter; distinct values are kept for an hour per filter combination. Old lists,
+ * and numbers read in the last day, still serve when the results service does not answer.
+ */
 export function liveResults(): Results {
   const cache = new Map<string, { expires: number; values: string[] }>();
+  const read = new Map<string, { at: number; rows: ResultRow[] }>();
+  const service = "The IAM PARIS results service";
+  /** Set by a lookup that ran out of time while no other succeeded: until then none is sent. */
+  let restUntil = 0;
+  let probing = false;
+  let lastAnswer = 0;
+  /**
+   * After a time-out lookups fail at once for half a minute, so that a turn waits for the limit
+   * once and not at every step. Then one lookup is sent to see whether the service is back.
+   */
+  async function post(path: string, body: unknown): Promise<unknown> {
+    if (restUntil && (probing || Date.now() < restUntil)) throw tooSlow(service);
+    const probe = restUntil > 0;
+    if (probe) probing = true;
+    const begun = Date.now();
+    try {
+      const answer = await readJson(service, `${config.resultsUrl.replace(/\/$/, "")}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      lastAnswer = Date.now();
+      restUntil = 0;
+      return answer;
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "TimeoutError")) {
+        // An error that comes at once keeps nobody waiting.
+        if (probe) restUntil = 0;
+      } else if (probe || lastAnswer < begun) restUntil = Date.now() + restMs;
+      throw error;
+    } finally {
+      if (probe) probing = false;
+    }
+  }
   const ran = new Map<string, { expires: number; years: Promise<Set<string>> }>();
   /** The years each model of a study did not run; none when that cannot be read. */
   const notRunIn = (code: string) => {
@@ -181,17 +217,28 @@ export function liveResults(): Results {
       return values;
     },
     async rows(filters) {
-      const payload = await post("/results/", filters);
+      const key = JSON.stringify(filters);
+      const saved = read.get(key);
+      const payload = await post("/results/", filters).catch((error: unknown) => {
+        if (saved && Date.now() - saved.at < dayMs) return undefined;
+        throw error;
+      });
+      if (!payload) return copy(saved!.rows);
       const rows = z.object({ data: z.array(rowSchema).max(5000) }).parse(payload).data;
-      const read = rows.map((row) => ({
+      const cleaned = rows.map((row) => ({
         ...row,
         unit: canonicalUnit(row.unit, row.variable),
         workspace_code: row.workspace_code ?? (filters.workspace_code?.length === 1 ? filters.workspace_code[0] : undefined),
       }));
       // Only results with a 0 among real values can have such gaps.
-      const codes = [...new Set(read.filter((r) => Object.values(r.years).some((v) => v === 0) && Object.values(r.years).some(Boolean)).flatMap((r) => r.workspace_code ?? []))];
+      const codes = [...new Set(cleaned.filter((r) => Object.values(r.years).some((v) => v === 0) && Object.values(r.years).some(Boolean)).flatMap((r) => r.workspace_code ?? []))];
       const notRun = new Set((await Promise.all(codes.map(notRunIn))).flatMap((s) => [...s]));
-      return withoutDust(withoutGaps(read, notRun));
+      const result = withoutDust(withoutGaps(cleaned, notRun));
+      // The latest hundred; one answer can hold thousands of rows.
+      read.delete(key);
+      if (read.size >= 100) read.delete(read.keys().next().value!);
+      read.set(key, { at: Date.now(), rows: copy(result) });
+      return result;
     },
   };
 }
