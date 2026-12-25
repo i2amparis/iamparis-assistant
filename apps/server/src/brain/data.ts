@@ -1,0 +1,264 @@
+import type { Decision, Dimension, Draft, Filters, Option, Plan, ResultRow } from "../shared/types.ts";
+import { knownRegions, matchOption, projectLabel, regionName, workspaceOptions, workspaces } from "../tools/catalog.ts";
+import { curatedPick, headlineScenarios, isGeneralStudy, scenarioLabel } from "../tools/curation.ts";
+import type { Results } from "../tools/results.ts";
+import { inEu, namedFacets } from "../tools/studies.ts";
+import { buildPlan } from "../turn/analysis.ts";
+import type { Request } from "./understand.ts";
+import { mixOf, onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
+
+export type Found = {
+  kind: "found";
+  draft: Draft;
+  plan: Plan;
+  assumed: Dimension[];
+  notices: string[];
+  notes: string[];
+  alternatives: Partial<Record<Dimension, string[]>>;
+};
+export type Missing = {
+  kind: "missing";
+  /** What is not there: nothing on the topic at all, not for this place, or no numbers for it. */
+  what: "topic" | "place" | "rows";
+  topic: string;
+  place?: string;
+  /** Places the same variable is published for, or variables published for the place. */
+  places?: string[];
+  variables?: string[];
+};
+
+const norm = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^the[ _]/, "").replace(/[^a-z0-9]+/g, " ").trim();
+const euCodes = /^(EU|EU[-_ ]?2[78]|EU27noUK|EU_UK|EU27\+\d|Europe|European Union)$/i;
+const euWords = /^(eu|eu ?2[78]|europe|european union|europa)$/;
+const worldWords = /^(world|global|globe|worldwide|earth|planet|the world)$/;
+
+/** The code a study uses for a place ("Greece" → GRC, GR or GREECE), if it has it. */
+export function regionFor(place: string, available: string[]): string | undefined {
+  const p = norm(place);
+  if (euWords.test(p)) return available.find((r) => r === "EU") ?? available.find((r) => euCodes.test(r));
+  if (worldWords.test(p)) return available.find((r) => /^world$/i.test(r));
+  const named = available.filter((r) => norm(r) === p || norm(regionName(r) ?? "") === p);
+  if (named.length) return named.find((r) => /^[A-Z]{3}$/.test(r)) ?? named[0];
+  const code = matchOption(knownRegions, place)?.id;
+  const wanted = code && norm(regionName(code) ?? code);
+  const twin = wanted && available.find((r) => r === code || norm(regionName(r) ?? r) === wanted);
+  if (twin) return twin;
+  return matchOption(
+    available.map((r) => ({ id: r, label: r, detail: regionName(r) })),
+    place,
+  )?.id;
+}
+
+/** The model a name means among those with data ("TIAM" → TIAM_Grantham). */
+export function modelFor(name: string, available: string[]): string | undefined {
+  const n = norm(name);
+  return (
+    available.find((m) => norm(m) === n) ??
+    available.find((m) => norm(m).split(" ")[0] === n.split(" ")[0]) ??
+    available.find((m) => norm(m).includes(n))
+  );
+}
+
+/** Scenarios a phrase means among those with data; the study's headline one when several fit. */
+export function scenarioFor(phrase: string, available: string[], study: string): string | undefined {
+  const p = norm(phrase);
+  const options: Option[] = available.map((s) => ({ id: s, label: s, detail: scenarioLabel(s) }));
+  const exact = available.find((s) => norm(s) === p);
+  if (exact) return exact;
+  const headline = headlineScenarios(study, available);
+  const labelled = available.filter((s) => norm(scenarioLabel(s) ?? "") === p);
+  if (labelled.length) return labelled.find((s) => headline.includes(s)) ?? labelled[0];
+  const curated = curatedPick("scenario", options, phrase, study)?.id ?? matchOption(options, phrase)?.id;
+  if (curated) return curated;
+  const like = (re: RegExp) => headline.find((s) => re.test(s)) ?? available.find((s) => re.test(s));
+  if (/\b(long term|ltt|lts)\b/.test(p)) return like(/LTT|LTS/);
+  if (/\b(ndc|ndcs|pledges?|paris|targets?|commitments?)\b/.test(p)) return like(/NDC/);
+  if (/\b(current|existing|today|present)\b/.test(p)) return like(/CurPol|WWH_CP|^CP_|WWH(?!_NDC)|Current/);
+  if (/\b(net zero|neutral\w*|1 5)\b/.test(p)) return like(/NZE|Net.?zero|1\.5/i);
+  if (/\b(baseline|reference|bau|business|no policy|nothing)\b/.test(p)) return like(/baseline|reference|BAU/i);
+  return undefined;
+}
+
+type Named = { codes?: string[]; name?: string };
+/** Studies the message names outright, or all studies of a project it names. */
+export function studiesNamed(text: string): Named {
+  const one = curatedPick("workspace_code", workspaceOptions, text) ?? matchOption(workspaceOptions, text);
+  const projects = namedFacets("project", text).map((p) => p.id);
+  if (one && !(projects.length && workspaces.filter((w) => projects.includes(w.projects[0])).length > 1 && matchOption([one], text) === undefined))
+    return { codes: [one.id], name: one.label };
+  if (!projects.length) return {};
+  const codes = workspaces.filter((w) => w.projects.some((p) => projects.includes(p))).map((w) => w.code);
+  return {
+    codes: codes.sort((a, b) => Number(isGeneralStudy(b)) - Number(isGeneralStudy(a))),
+    name: projects.map(projectLabel).join(" and "),
+  };
+}
+
+const defaultRegions = ["World", "EU"];
+const maxSeries = 24;
+
+/**
+ * Everything a data question leaves open, decided by code: the study that has the variable for the
+ * place (general studies first), the models and scenarios. Nothing is asked back; what was assumed
+ * is returned, so the answer can say it and offer the alternatives.
+ */
+export async function findData(
+  request: Request,
+  text: string,
+  api: Results,
+  trace: Decision[],
+  keep: { study?: string; previous?: Draft } = {},
+): Promise<Found | Missing> {
+  const note = (subject: string, question: string, reason: string, choice?: string) =>
+    trace.push({
+      subject,
+      question,
+      reason,
+      choice,
+      options: choice ? [{ id: choice, label: choice }] : [],
+      probabilities: {},
+      ms: 0,
+      source: "policy",
+      outcome: "accepted",
+    });
+  const distinct = (d: Dimension, f: Filters) => api.distinct(d, f).catch((): string[] => []);
+  const named = studiesNamed(text);
+  const topics = splitTopics(request.topic || "CO2 emissions");
+  const wantsEu = request.places.some((p) => euWords.test(norm(p)));
+  // A specialised study's data is only used when the message names it; the multi-region ones follow.
+  const wide = ["post-glasgow", "net-zero", "study-1", "ndcs-impacts", "eu_china_baseline", "covid-rec"];
+  const order = named.codes ?? [
+    ...new Set([
+      ...(keep.study ? [keep.study] : []),
+      ...(wantsEu ? ["eu-headed", "world-headed"] : ["world-headed", "eu-headed"]),
+      ...wide,
+      ...workspaces.filter((w) => !/^demo/.test(w.code)).map((w) => w.code),
+    ]),
+  ];
+  const general = named.codes ? order : order.slice(0, (keep.study ? 1 : 0) + 2 + wide.length);
+
+  type Option2 = { code: string; variables: string[]; regions: string[]; region: string[]; lacking: string[] };
+  const look = async (code: string): Promise<Option2 | undefined> => {
+    const available = await distinct("variable", { workspace_code: [code] });
+    const mix = mixOf(`${request.topic} ${text}`, available);
+    const variables = mix ?? topics.map((t) => resolveVariable(t, available, code)).filter((v): v is string => Boolean(v));
+    if (!variables.length || (!mix && variables.length < topics.length)) return undefined;
+    const regions = await distinct("region", { workspace_code: [code], variable: [...new Set(variables)] });
+    const wanted = request.places.map((p) => [p, regionFor(p, regions)] as const);
+    const region = [...new Set(wanted.flatMap(([, r]) => (r ? [r] : [])))];
+    if (!request.places.length) {
+      const fallback = defaultRegions.map((r) => regionFor(r, regions)).find(Boolean) ?? regions[0];
+      if (fallback) region.push(fallback);
+    }
+    return { code, variables: [...new Set(variables)], regions, region, lacking: wanted.filter(([, r]) => !r).map(([p]) => p) };
+  };
+  const pick = (options: (Option2 | undefined)[]) =>
+    options.find((o) => o && o.region.length && !o.lacking.length) ?? undefined;
+  let seen = await Promise.all(general.map(look));
+  let best = pick(seen);
+  if (!best && general.length < order.length) {
+    seen = [...seen, ...(await Promise.all(order.slice(general.length).map(look)))];
+    best = pick(seen);
+  }
+  const notices: string[] = [];
+  if (!best) {
+    // Several places, some of them published: answer for those and say which are missing.
+    best = seen.filter((o): o is Option2 => Boolean(o?.region.length)).sort((a, b) => a.lacking.length - b.lacking.length)[0];
+    if (best) notices.push(`${best.lacking.join(" and ")} ${best.lacking.length === 1 ? "is" : "are"} not in this data.`);
+  }
+  if (!best) {
+    const withTopic = seen.find((o) => o?.regions.length);
+    const place = request.places[0];
+    if (!withTopic) return { kind: "missing", what: "topic", topic: request.topic, place };
+    // The place is known elsewhere: what is published for it on the same subject?
+    const family = withTopic.variables[0].split("|")[0];
+    for (const code of order.slice(0, 10)) {
+      const region = regionFor(place, await distinct("region", { workspace_code: [code] }));
+      if (!region) continue;
+      const variables = (await distinct("variable", { workspace_code: [code], region: [region] })).filter((v) => v.split("|")[0] === family);
+      if (variables.length) {
+        const variable = ["Emissions|CO2", "Emissions|CO2|Energy", "Final Energy", "Secondary Energy|Electricity"].find((v) => variables.includes(v)) ?? variables.sort((a, b) => a.length - b.length)[0];
+        best = { code, variables: [variable], regions: [region], region: [region], lacking: [] };
+        notices.push(`${request.topic} for ${place} ${/s$/.test(request.topic) ? "are" : "is"} not published here, so this shows the closest there is.`);
+        note("variable", `No study has ${request.topic} for ${place}.`, "The closest variable of the same family that is published for the place is shown instead.", variable);
+        break;
+      }
+    }
+    if (!best) return { kind: "missing", what: "place", topic: request.topic, place, places: withTopic.regions };
+  }
+  const part = !notices.length && onlyPartOf(request.topic, best.variables[0]);
+  if (part) notices.push(`There are no separate numbers for ${part}, so this covers the whole sector.`);
+  const study = best.code;
+  const assumed: Dimension[] = [];
+  if (!named.codes || named.codes.length > 1) assumed.push("workspace_code");
+  if (!request.places.length) assumed.push("region");
+  note("study", "Which study answers this?", named.codes ? `Named in the message: ${named.name}.` : "The first study with this variable for this place, general studies first.", study);
+  note("variable", `What does “${request.topic}” mean here?`, "Matched by its parts (what is measured, gas, fuel, sector) to a published variable.", best.variables.join(", "));
+
+  const base: Filters = { workspace_code: [study], variable: best.variables, region: best.region };
+  const [models, scenarios] = await Promise.all([distinct("modelName", base), distinct("scenario", base)]);
+  if (!models.length || !scenarios.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
+
+  const askedModels = request.models.map((m) => [m, modelFor(m, models)] as const);
+  let modelName = [...new Set(askedModels.flatMap(([, m]) => (m ? [m] : [])))];
+  const noModel = askedModels.filter(([, m]) => !m).map(([m]) => m);
+  if (noModel.length) notices.push(`${noModel.join(" and ")} ${noModel.length === 1 ? "has" : "have"} no results for this${modelName.length ? "" : ", so these are the models that do"}.`);
+  if (!modelName.length) {
+    modelName = models;
+    assumed.push("modelName");
+  }
+  const askedScenarios = request.scenarios.map((s) => [s, scenarioFor(s, scenarios, study)] as const);
+  let scenario = [...new Set(askedScenarios.flatMap(([, s]) => (s ? [s] : [])))];
+  const noScenario = askedScenarios.filter(([, s]) => !s).map(([s]) => s);
+  const headline = headlineScenarios(study, scenarios);
+  const main = headline.length ? headline : scenarios.slice(0, 4);
+  if (noScenario.length) notices.push(`This study has no “${noScenario.join("” or “")}” scenario for this${scenario.length ? "" : ", so its main ones are shown"}.`);
+  if (!scenario.length) {
+    scenario = main;
+    assumed.push("scenario");
+  } else if (request.ask === "compare" && scenario.length === 1 && request.places.length < 2 && modelName.length > 1 && topics.length < 2 && /\bscenario|polic|pledge|ndc/i.test(text)) {
+    scenario = [...new Set([...scenario, ...main])].slice(0, 3);
+  }
+  // Several places or several variables already make several lines: one scenario is enough.
+  if (assumed.includes("scenario") && (best.region.length > 1 || best.variables.length > 1)) scenario = scenario.slice(0, 1);
+
+  let rows: ResultRow[] = await api.rows({ ...base, modelName, scenario });
+  const notes: string[] = [];
+  const byUnit = new Map<string, Set<string>>();
+  for (const r of rows) byUnit.set(r.unit, (byUnit.get(r.unit) ?? new Set()).add(r.modelName));
+  if (byUnit.size > 1) {
+    const [unit, kept] = [...byUnit].sort((a, b) => b[1].size - a[1].size)[0];
+    const dropped = [...new Set(rows.map((r) => r.modelName))].filter((m) => !kept.has(m));
+    rows = rows.filter((r) => r.unit === unit);
+    if (dropped.length) notes.push(`${dropped.join(", ")} ${dropped.length === 1 ? "reports" : "report"} this in another unit and ${dropped.length === 1 ? "is" : "are"} left out.`);
+  }
+  if (modelName.length * scenario.length > maxSeries && assumed.includes("scenario")) scenario = scenario.slice(0, 1);
+  rows = rows.filter((r) => scenario.includes(r.scenario) && Object.values(r.years).some((v) => v !== null));
+  const present = (d: "modelName" | "scenario" | "region" | "variable", list: string[]) => list.filter((v) => rows.some((r) => r[d] === v));
+  const filters: Filters = {
+    ...base,
+    variable: present("variable", best.variables),
+    region: present("region", best.region),
+    modelName: present("modelName", modelName),
+    scenario: present("scenario", scenario),
+  };
+  if (!rows.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
+  const draft: Draft = { filters, years: request.years, goal: text, assumed };
+  // The plan keeps the whole path; the answer decides which years it talks about.
+  const plan = buildPlan({ ...draft, years: [] }, rows);
+  const near = ["World", "EU", "CHN", "USA", "IND", "DEU", "FRA", "ESP", "GRC"].filter((r) => best.regions.includes(r));
+  return {
+    kind: "found",
+    draft,
+    plan,
+    assumed,
+    notices,
+    notes,
+    alternatives: {
+      region: [...new Set([...near, ...(best.region.some((r) => inEu(norm(regionName(r) ?? r))) ? ["EU"] : [])])].filter((r) => best.regions.includes(r)).slice(0, 8),
+      modelName: models,
+      scenario: [...new Set([...headline, ...scenarios])].filter((s) => scenarioLabel(s) || !headline.length).slice(0, 8),
+    },
+  };
+}

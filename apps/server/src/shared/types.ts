@@ -334,6 +334,8 @@ export type Conversation = {
   /** The tool search in progress in the Application Library. */
   finder?: Finder;
   pending?: Pending;
+  /** The last request as one line (brain/understand.ts) and what it was about, for follow-ups. */
+  last?: { line: string; study?: string; model?: string };
   /** The model last described, so "who developed it?" can be answered. */
   subject?: { kind: "model"; id: string };
 };

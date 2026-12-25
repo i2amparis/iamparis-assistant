@@ -1,0 +1,16 @@
+import type { Results } from "../tools/results.ts";
+import { workspaces } from "../tools/catalog.ts";
+import { complete, modelConfigured } from "./llm.ts";
+import { understandPrompt, writePrompt } from "./prompts.ts";
+
+/** Evaluate both fixed prompts and fetch each study's variables; failures are left for later. */
+export async function warmUp(api: Results) {
+  if (modelConfigured())
+    for (const [system, user, prefill] of [
+      [understandPrompt, "Message: hello", "Line:"],
+      [writePrompt, "Passages:\n[1] Test: Test.\nQuestion: test", "Answer:"],
+    ])
+      await complete({ system, user, prefill, maxTokens: 1 }).catch(() => undefined);
+  for (const { code } of workspaces)
+    await api.distinct("variable", { workspace_code: [code] }).catch(() => undefined);
+}

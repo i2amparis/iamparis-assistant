@@ -1,15 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { streamSSE } from "hono/streaming";
 import { cors } from "hono/cors";
 import { z } from "zod";
 import { config } from "./config.ts";
 import type { openStore } from "./db/store.ts";
-import type { Choose } from "./jev/client.ts";
 import { classifierStatus } from "./jev/provider.ts";
 import type { Conversation } from "./shared/types.ts";
 import type { Results } from "./tools/results.ts";
-import { handleTurn } from "./turn/turn.ts";
+import { answerTurn, type TurnTools } from "./brain/answer.ts";
+import { complete, modelConfigured, type Complete } from "./brain/llm.ts";
 
 const values = z.array(z.string().max(300)).max(100).optional();
 const contextSchema = z
@@ -53,7 +54,8 @@ export const sessionHeader = "x-iamparis-session";
 export function createApp(
   store: ReturnType<typeof openStore>,
   results: Results,
-  classify?: Choose,
+  /** The local model; `null` answers by wording rules only. */
+  model: Complete | null = complete,
 ) {
   const app = new Hono<{ Variables: { session: string } }>();
   const busy = new Set<string>();
@@ -131,25 +133,58 @@ export function createApp(
     if (!conversation) return c.json({ error: "Conversation not found." }, 404);
     if (conversation.messages.length >= 200)
       return c.json({ error: "Start a new conversation to continue." }, 400);
-    busy.add(id);
-    try {
-      const input = parsed.data;
-      const text =
-        "text" in input
-          ? input.text
-          : (conversation.pending?.options.find((o) => o.id === input.option)?.label ??
-            "Expired choice");
+    const input = parsed.data;
+    const text =
+      "text" in input
+        ? input.text
+        : (conversation.pending?.options.find((o) => o.id === input.option)?.label ??
+          "Expired choice");
+    const run = async (show: Pick<TurnTools, "status" | "delta"> = {}) => {
       if (!conversation.messages.length) conversation.title = text.slice(0, 70);
-      const reply = await handleTurn(conversation, input, results, classify);
+      const reply = await answerTurn(conversation, input, {
+        api: results,
+        write: model && modelConfigured() ? model : undefined,
+        ...show,
+      });
       conversation.messages.push(
         { id: randomUUID(), role: "user", text },
-        { id: randomUUID(), role: "assistant", text: reply.text, reply },
+        {
+          id: randomUUID(),
+          role: "assistant",
+          text: [reply.headline, reply.text].filter(Boolean).join("\n\n"),
+          reply,
+        },
       );
       store.save(conversation);
-      return c.json(conversation);
-    } finally {
-      busy.delete(id);
-    }
+      return conversation;
+    };
+    busy.add(id);
+    if (!c.req.header("accept")?.includes("text/event-stream"))
+      try {
+        return c.json(await run());
+      } finally {
+        busy.delete(id);
+      }
+    // Proxies must pass each event on as it comes.
+    c.header("X-Accel-Buffering", "no");
+    return streamSSE(c, async (stream) => {
+      const send = (event: string, data: unknown) =>
+        void stream.writeSSE({ event, data: JSON.stringify(data) }).catch(() => undefined);
+      try {
+        const done = await run({
+          status: (words) => send("status", { text: words }),
+          delta: (words) => send("delta", { text: words }),
+        });
+        await stream.writeSSE({ event: "done", data: JSON.stringify(done) });
+      } catch {
+        await stream.writeSSE({
+          event: "error",
+          data: JSON.stringify({ error: "The request could not be completed. Please retry.", status: 500 }),
+        });
+      } finally {
+        busy.delete(id);
+      }
+    });
   });
   app.onError((_error, c) =>
     c.json({ error: "The request could not be completed. Please retry." }, 500),

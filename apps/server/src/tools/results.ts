@@ -56,7 +56,8 @@ async function post(path: string, body: unknown): Promise<unknown> {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-/** Build a live API adapter; distinct values are cached for five minutes per filter combination. */
+/** Build a live API adapter; distinct values are kept for an hour per filter combination, and an old list still
+ * serves when the results service does not answer. */
 export function liveResults(): Results {
   const cache = new Map<string, { expires: number; values: string[] }>();
   let registry: { expires: number; models: ModelProfile[] } | undefined;
@@ -89,19 +90,24 @@ export function liveResults(): Results {
       const key = JSON.stringify(body);
       const saved = cache.get(key);
       if (saved && saved.expires > Date.now()) return saved.values;
+      const answer = await post("/results/distinct", body).catch((error: unknown) => {
+        if (saved) return undefined;
+        throw error;
+      });
+      if (!answer) return saved!.values;
       const parsed = z
         .object({ data: z.array(z.union([z.string(), z.number(), z.null()])) })
-        .parse(await post("/results/distinct", body));
+        .parse(answer);
       const values = [
         ...new Set(parsed.data.filter((v) => v !== null && String(v).trim() !== "").map(String)),
       ].sort();
-      if (cache.size >= 500) cache.clear();
-      cache.set(key, { expires: Date.now() + 300000, values });
+      if (cache.size >= 3000) cache.clear();
+      cache.set(key, { expires: Date.now() + 3600000, values });
       return values;
     },
     async rows(filters) {
       const payload = await post("/results/", filters);
-      const rows = z.object({ data: z.array(rowSchema).max(1000) }).parse(payload).data;
+      const rows = z.object({ data: z.array(rowSchema).max(5000) }).parse(payload).data;
       return rows.map((row) => ({
         ...row,
         unit: canonicalUnit(row.unit),

@@ -8,14 +8,8 @@ const json = { "Content-Type": "application/json", "X-IAMPARIS-Session": session
 function setup() {
   const store = openStore(":memory:");
   stores.push(store);
-  return createApp(store, { distinct: async () => [], rows: async () => [] }, async (questions) =>
-    Object.fromEntries(
-      Object.entries(questions).map(([key, q]) => [
-        key,
-        { question: q.question, options: q.options, probabilities: {}, ms: 0, source: "jev" },
-      ]),
-    ),
-  );
+  // No model: the wording rules answer.
+  return createApp(store, { distinct: async () => [], rows: async () => [] }, null);
 }
 async function create(app: ReturnType<typeof setup>, id = session) {
   const response = await app.request("http://localhost/api/conversations", {
@@ -80,7 +74,28 @@ describe("API boundary", () => {
       await app.request(`http://localhost/api/conversations/${c.id}`, { headers: json })
     ).json()) as Conversation;
     expect(saved.messages).toHaveLength(2);
-    expect(saved.pending?.kind).toBe("review");
+    // Nothing is published in this stub: it says so and offers a way on, never a bare menu.
+    const reply = saved.messages[1].reply!;
+    expect(reply.headline).toMatch(/no published results/);
+    expect(reply.followups!.length).toBeGreaterThanOrEqual(2);
+  });
+  it("streams status and the finished conversation, and keeps the chat usable", async () => {
+    const app = setup();
+    const c = await create(app);
+    const send = (text: string) =>
+      app.request(`http://localhost/api/conversations/${c.id}/turn`, {
+        method: "POST",
+        headers: { ...json, Accept: "text/event-stream" },
+        body: JSON.stringify({ text }),
+      });
+    const first = await send("coal in India");
+    expect(first.headers.get("content-type")).toContain("text/event-stream");
+    const events = (await first.text()).split("\n\n").filter(Boolean);
+    expect(events[0]).toMatch(/^event: status/);
+    expect(events.at(-1)).toMatch(/^event: done/);
+    const done = JSON.parse(events.at(-1)!.split("data: ")[1]) as Conversation;
+    expect(done.messages).toHaveLength(2);
+    expect(await (await send("thanks")).text()).toContain("event: done");
   });
   it("rejects malformed page context", async () => {
     const app = setup();
