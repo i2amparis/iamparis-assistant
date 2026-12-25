@@ -7,7 +7,7 @@ import { buildPlan } from "../turn/analysis.ts";
 import { composeInsight, median } from "./insight.ts";
 import { lowerFirst, modelLabel, regionLabel, upperFirst, variableName } from "./names.ts";
 import { adds, type Request } from "./understand.ts";
-import { alike, mixOf, onlyPartOf, pairOf, resolveVariable, restore, shareOf, splitTopics } from "./variables.ts";
+import { alike, asksShare, mixOf, onlyPartOf, pairOf, resolveVariable, restore, shareOf, splitTopics } from "./variables.ts";
 
 export type Found = {
   kind: "found";
@@ -159,6 +159,14 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
   const value = (list: ResultRow[]) => median(list.map((r) => r.years[year]!));
   const ranked = used.sort((a, b) => (lowest ? 1 : -1) * (value(a[1]) - value(b[1]))).slice(0, Math.max(3, Math.min(n, 8)));
   const few = Math.ceil(most / 2);
+  // Countries that most models only report inside a larger region ("Germany" in the EU) can fill the
+  // top of the list; then the models that tell the most countries apart decide, alone.
+  const wide = [...new Set(rows.map((r) => r.modelName))].filter((m) => [...at.values()].filter((of) => of.has(m)).length * 2 >= at.size);
+  if (most > 2 && wide.length && wide.length < most) {
+    const lead = ranked[0] && value(ranked[0][1]);
+    const ahead = [...at].filter(([, m]) => m.size * 2 < most && (lowest ? value([...m.values()]) < lead! : value([...m.values()]) > lead!)).length;
+    if (ahead > 3) return topPlaces(rows.filter((r) => wide.includes(r.modelName)), scenario, wanted, lowest, n);
+  }
   const first = ranked[0] && value(ranked[0][1]);
   const last = ranked.at(-1) && value(ranked.at(-1)![1]);
   const better = (a: number, b?: number) => b !== undefined && (lowest ? a < b : a > b);
@@ -183,6 +191,16 @@ export function tidy(request: Request, text: string): Request {
   // "Compare transport and industry": those are no scenarios.
   if (!/\bscenarios?\b/i.test(text)) out.scenarios = request.scenarios.filter((s) => !/^(the )?(transport\w*|industry|buildings?|power|electricity|agriculture|solar|wind|coal|gas|oil|nuclear|hydrogen|energy|gdp|population|methane|co2)( sector| emissions| power)?$/i.test(s.trim()));
   if (/\b(long[- ]term (targets?|strateg\w+)|ltts?)\b/i.test(text) && !out.scenarios.some((s) => /long|ltt|lts/i.test(s))) out.scenarios = ["long-term targets"];
+  // "NDC pledges with long-term targets" is one scenario, not two.
+  if (/\bpledges?,? (with|and|plus) (the )?long[- ]term (targets?|strateg\w+)\b/i.test(text) && !/\b(compare|versus|vs)\b/i.test(text)) out.scenarios = ["long-term targets"];
+  // "Does E3ME expect …": a model that was read as a scenario.
+  const isModel = (s: string) => /^(e3me|gcam|gemini(-e3)?|ices|muse|nemesis|tiam|eu-?times|aladin|prometheus|primes|globiom|open-prom|gem-e3)\b/i.test(s.trim());
+  if (out.scenarios.some(isModel)) {
+    out.models = [...new Set([...out.models, ...out.scenarios.filter(isModel)])];
+    out.scenarios = out.scenarios.filter((s) => !isModel(s));
+  }
+  // Warming is a temperature, whatever else it has to do with.
+  if (/\b(global|world'?s?|how much) (warming|temperatures?)\b|\bhow (warm|hot)\b/i.test(text) && !/\b(emissions?|emit\w*|co2|carbon|budget)\b/i.test(text) && /\bemissions?\b/i.test(out.topic)) out.topic = "global mean temperature";
   return out;
 }
 
@@ -240,13 +258,15 @@ export async function findData(
   const goalBefore = keep.previous?.goal ?? "";
   const goesOn = !ranksPlaces.test(text) && ranksPlaces.test(goalBefore) && (keep.previous?.filters.region?.length ?? 0) > 2 && !request.places.some((p) => !euWords.test(norm(p))) && text.split(/\s+/).length <= 5 && /\b(in|by) \d{4}\b|\b(lowest|least|highest|most)\b/i.test(text);
   const ranking = (ranksPlaces.test(text) || goesOn) && !request.models.length;
+  // "And in 2050?" after a share asks for the share.
+  const shareOn = asksShare.test(goalBefore) && !asksShare.test(text) && text.split(/\s+/).length <= 5 && /\b(in|by) \d{4}\b|^(and |same )?for\b|^same\b/i.test(text);
   const inEurope = wantsEu || /\b(eu|european|member states?)\b/i.test(goesOn ? goalBefore : text);
   const general = named.codes ? order : order.slice(0, (keep.study ? 1 : 0) + 2 + wide.length);
 
   type Option2 = { code: string; variables: string[]; regions: string[]; region: string[]; lacking: string[] };
   const look = async (code: string): Promise<Option2 | undefined> => {
     const available = await distinct("variable", { workspace_code: [code] });
-    const mix = ranking ? undefined : (shareOf(text, request.topic, available) ?? mixOf(`${request.topic} ${text}`, available));
+    const mix = ranking ? undefined : (shareOf(shareOn ? goalBefore : text, request.topic, available) ?? mixOf(`${request.topic} ${text}`, available));
     const variables = mix ?? alike(topics.map((t) => resolveVariable(t, available, code)).filter((v): v is string => Boolean(v)), available, text);
     if (!variables.length || (!mix && variables.length < topics.length)) return undefined;
     const regions = await distinct("region", { workspace_code: [code], variable: [...new Set(variables)] });
@@ -443,7 +463,7 @@ export async function findData(
   if (!rows.length) return { kind: "missing", what: "rows", topic: request.topic, place: request.places[0] };
   const absent = askedModels.filter(([, m]) => m && !filters.modelName!.includes(m)).map(([m]) => m);
   if (absent.length) notices.push(`${absent.join(" and ")} ${absent.length === 1 ? "has" : "have"} no results for these scenarios.`);
-  const draft: Draft = { filters, years: request.years, goal: goesOn ? goalBefore : text, assumed };
+  const draft: Draft = { filters, years: request.years, goal: goesOn || shareOn ? goalBefore : text, assumed };
   // The plan keeps the whole path; the answer decides which years it talks about.
   const plan = buildPlan({ ...draft, years: [] }, rows);
   const near = ["World", "EU", "CHN", "USA", "IND", "DEU", "FRA", "ESP", "GRC"].filter((r) => best.regions.includes(r));

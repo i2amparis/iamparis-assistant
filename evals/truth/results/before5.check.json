@@ -1,0 +1,3586 @@
+{
+ "run": "before5",
+ "commit": "replay",
+ "turns": 335,
+ "withNumbers": 327,
+ "sentences": 1143,
+ "claims": 1143,
+ "numbers": 1623,
+ "unread": 1,
+ "flagged": 143,
+ "tally": {
+  "start-year": 13,
+  "only-in-study": 21,
+  "no-numbers": 8,
+  "not-published": 1,
+  "words": 10,
+  "rounding": 4,
+  "claim": 27,
+  "zero-gap": 15,
+  "outlier": 6,
+  "two-models": 4,
+  "count": 21,
+  "number": 26,
+  "unit-spelling": 20,
+  "horizon": 3,
+  "variable": 11,
+  "only": 3,
+  "note": 22,
+  "ranking": 11,
+  "region": 3,
+  "asked": 21,
+  "scenario": 1,
+  "place-code": 2,
+  "year": 1,
+  "sign": 1,
+  "model": 1
+ },
+ "results": [
+  {
+   "id": "q001",
+   "q": "How do CO2 emissions in the EU change until 2050?",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is -30%, from 2015 -36%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q001b",
+   "q": "Only E3ME",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2010; from 2020 the change is -32%, from 2010 -45%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q001c",
+   "q": "in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q001d",
+   "q": "Same for India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q002",
+   "q": "Is global CO2 going up or down under current policies?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q002b",
+   "q": "Same under NDC pledges",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q002c",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q003",
+   "q": "How do CO2 emissions in China develop?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q003b",
+   "q": "Only GCAM",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q003c",
+   "q": "Same for the USA",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q004",
+   "q": "India CO2 emissions trend",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q004b",
+   "q": "in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q004c",
+   "q": "and in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q005",
+   "q": "How do CO2 emissions in Germany change?",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from OPEN-PROM (transience-germany-case), EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q005b",
+   "q": "Same for France",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q006",
+   "q": "CO2 emissions in Greece over time",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q006b",
+   "q": "in 2030",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q007",
+   "q": "CO2 emissions in Brazil",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q008",
+   "q": "How do methane emissions change worldwide?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q009",
+   "q": "How do methane emissions in the EU change until 2050?",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is -18%, from 2015 -13%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q010",
+   "q": "Nitrous oxide emissions in the EU over time",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q011",
+   "q": "Global greenhouse gas emissions until 2100",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    },
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2005; from 2020 the change is 30%, from 2005 50%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q012",
+   "q": "EU greenhouse gas emissions between 2020 and 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q013",
+   "q": "F-gas emissions in the EU",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    },
+    {
+     "kind": "not-published",
+     "text": "it is: world-headed has Emissions|F-Gases for EU"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q014",
+   "q": "Sulphur emissions worldwide",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GEMINI-E3 (post-glasgow), MUSE (post-glasgow), TIAM (post-glasgow)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q015",
+   "q": "How do transport CO2 emissions in the EU change by 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q015b",
+   "q": "And industry?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q016",
+   "q": "How do industrial CO2 emissions in the EU change?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q017",
+   "q": "CO2 emissions from buildings in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q018",
+   "q": "CO2 emissions from electricity in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q019",
+   "q": "Land use emissions worldwide",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GEMINI-E3 (post-glasgow), MUSE (post-glasgow), TIAM (post-glasgow), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q019b",
+   "q": "Same for Brazil",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q019c",
+   "q": "Same for the EU",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (eu-headed), NEMESIS (net-zero)"
+    },
+    {
+     "kind": "words",
+     "text": "all from gcam, which is not said"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q020",
+   "q": "What are EU land use emissions in 2050?",
+   "faults": [
+    {
+     "kind": "rounding",
+     "text": "a number as good as zero is spelled out: 0.000021 million tonnes in 2"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q021",
+   "q": "How does solar electricity grow in the EU?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q021b",
+   "q": "in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q021c",
+   "q": "Same for wind",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q022",
+   "q": "Global wind power until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is 179%, from 2015 413%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q023",
+   "q": "Nuclear power in the EU over time",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "low point in 2030"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q023b",
+   "q": "Only TIAM",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "low point in 2050"
+    },
+    {
+     "kind": "claim",
+     "text": "at an end of the period"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q024",
+   "q": "Coal power in India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q024b",
+   "q": "Same for China",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q025",
+   "q": "Gas power generation in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q026",
+   "q": "Hydropower generation in the world",
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ices gives 162.5 EJ/yr, over three times the next, 23.71 EJ/yr; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q027",
+   "q": "Biomass electricity in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q028",
+   "q": "Electricity generation in the EU until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2010; from 2020 the change is 19%, from 2010 33%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q029",
+   "q": "Electricity generation in Greece",
+   "faults": [
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: E3ME ×1.27, ICES ×8.46"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q030",
+   "q": "Final energy demand in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q030b",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q031",
+   "q": "Final energy use in transport in the EU from 2020 to 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q032",
+   "q": "Final energy in industry worldwide",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q033",
+   "q": "Final energy in buildings in the EU between 2025 and 2045",
+   "faults": [
+    {
+     "kind": "count",
+     "text": "says five models, 4 have 2025 and 2045"
+    },
+    {
+     "kind": "number",
+     "text": "median end: says 16 EJ a year, is 17.62 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 16.15 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 16.15 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "high point in 2045"
+    },
+    {
+     "kind": "claim",
+     "text": "at an end of the period"
+    },
+    {
+     "kind": "rounding",
+     "text": "“roughly level”, but the printed ends 17 and 16 differ by 6%"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q034",
+   "q": "Primary energy use worldwide",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q035",
+   "q": "Oil demand worldwide until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is 2%, from 2015 3%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q036",
+   "q": "Coal use in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q037",
+   "q": "Natural gas demand in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q038",
+   "q": "Hydrogen production in the EU",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "headline: says 1.3 EJ by 2050 under current poli, is 1.036 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "headline: from almost nothing, is 0.1382 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "high: says 1.4 EJ, is 1.26 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "EU-TIMES is not the one with 1.26 EJ/yr"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q038b",
+   "q": "in 2050",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "earlier figure: says 0.019 EJ, is 0.1354 EJ/yr"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q039",
+   "q": "How does the carbon price in the EU develop?",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q039b",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q039c",
+   "q": "Only GEMINI-E3",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q040",
+   "q": "World carbon price until 2050",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "the start year, 2015, is not said"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q041",
+   "q": "GDP of the EU until 2050",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    },
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is 51%, from 2015 65%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q042",
+   "q": "GDP of India",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q043",
+   "q": "World population",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q043b",
+   "q": "in 2100",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q044",
+   "q": "How does global temperature change?",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q045",
+   "q": "Do we stay below 1.5 degrees?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q046",
+   "q": "Does the world stay below 2 degrees under NDC pledges?",
+   "faults": [
+    {
+     "kind": "horizon",
+     "text": "all 3 models that run to 2100 pass it; E3ME, GEMINI-E3 stop in 2050"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q047",
+   "q": "CO2 concentration in the atmosphere until 2100",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2005; from 2020 the change is 49%, from 2005 63%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q048",
+   "q": "Radiative forcing",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q049",
+   "q": "Carbon capture and storage in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q049b",
+   "q": "in 2050",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was 0 million tonnes"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q050",
+   "q": "Carbon capture worldwide in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q051",
+   "q": "Direct air capture worldwide",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GCAM (study-1), MUSE (post-glasgow)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q052",
+   "q": "Employment in the EU",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q053",
+   "q": "Investment in the EU",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q054",
+   "q": "Solar capacity in the EU in 2030",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q055",
+   "q": "Wind capacity in the EU until 2050",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    },
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×4.07, GCAM ×15.80"
+    },
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2010; from 2020 the change is 154%, from 2010 760%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q056",
+   "q": "Electricity capacity worldwide",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q057",
+   "q": "Solar capacity additions in the EU",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Capacity Additions\\|Electricity\\|Solar, shown Capacity|Electricity|Solar"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    },
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×3.08, GCAM ×10.26"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q058",
+   "q": "Electricity price in the EU",
+   "faults": [
+    {
+     "kind": "only",
+     "text": "also has it in the same scenario: NEMESIS 5.0"
+    },
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero), PRIMES (eu_china_baseline)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: NEMESIS (US$2010/GJ)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q059",
+   "q": "Oil price worldwide in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q060",
+   "q": "Forest area worldwide",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q061",
+   "q": "Cropland worldwide",
+   "faults": [
+    {
+     "kind": "rounding",
+     "text": "“roughly level”, but the printed ends 1.6 and 1.7 differ by 6%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q062",
+   "q": "Freight transport activity in the EU",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Energy Service.*Freight, shown Final Energy|Transportation|Freight"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q063",
+   "q": "Passenger transport activity in the EU",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Energy Service.*Passenger, shown Final Energy|Transportation|Passenger"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q064",
+   "q": "Food demand worldwide",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q065",
+   "q": "Household expenditure in the EU",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked (Expenditure\\|household|Consumption), shown Final Energy|Residential and Commercial|Residential"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q066",
+   "q": "How much CO2 does the EU emit in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q067",
+   "q": "How much CO2 does the world emit in 2030 under current policies?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q068",
+   "q": "How much CO2 does China emit in 2050 under NDC pledges?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q069",
+   "q": "CO2 emissions in Poland in 2035",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q070",
+   "q": "CO2 emissions in Spain in 2050",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q071",
+   "q": "CO2 emissions in Japan in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q072",
+   "q": "CO2 emissions in the USA in 2042",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q073",
+   "q": "CO2 emissions in the EU in 2033",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q074",
+   "q": "Global CO2 emissions in 2100",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q075",
+   "q": "Wind power in the EU in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q076",
+   "q": "Final energy in Italy in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q077",
+   "q": "Coal power in the EU in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q078",
+   "q": "Nuclear power in France in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q079",
+   "q": "What is the carbon price in China in 2050?",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was $0 per tonne"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q080",
+   "q": "Population of India in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q081",
+   "q": "What does E3ME give for EU CO2 emissions in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q082",
+   "q": "What does GCAM show for solar power worldwide in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q083",
+   "q": "NEMESIS CO2 emissions EU 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q084",
+   "q": "Which country emits the most CO2 in 2050?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "highest is China with 8075 Mt CO2/yr, not India"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 7.5 billion tonnes under current , is 8075 Mt CO2/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is India, not China"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 7.4 billion tonnes, is 6369 Mt CO2/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "not level"
+    },
+    {
+     "kind": "claim",
+     "text": ""
+    },
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q084b",
+   "q": "and in 2030?",
+   "faults": [
+    {
+     "kind": "region",
+     "text": "not a country: World"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q085",
+   "q": "Which country emits the least CO2 in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), ISL 5.73 (1), LVA 5.74 (1), CYP 6.53 (1), MKD 6.55 (1), LUX 7.81 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q086",
+   "q": "Which EU country emits the most CO2 in 2030?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q087",
+   "q": "Top 5 countries by CO2 emissions in 2030",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "second: says 4.3 billion tonnes, is 4379 Mt CO2/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 2.7, is 2.57 times"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 3.9 billion tonnes, is 3984 Mt CO2/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 11300 (4), USA 4380 (4), IND 3980 (4), RUS 1840 (4), JPN 1060 (3), KOR 768 (3), IDN 747 (2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q088",
+   "q": "Which country has the most solar power in 2050?",
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: DEU 10.3 (2), CHN 6.2 (6), USA 3.77 (6), PAK 1.21 (1), JPN 0.934 (5), IND 0.869 (6), KOR 0.548 (5)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q089",
+   "q": "Which country has the most wind power in 2040?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 360 TWh, is 372"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 0.87 EJ, is 1.199 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "gap: says 48%, is 11.7% (1.199 EJ/yr to 1.339 EJ/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 0.77 EJ, is 0.8589 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: USA 1.34 (6), CHN 1.2 (6), IND 0.859 (6), DEU 0.774 (2), POL 0.539 (2), ESP 0.444 (2), GBR 0.356 (2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q090",
+   "q": "Which country uses the most final energy in 2050?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 110 EJ under current policies., is 103.3 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is USA, not India"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 72 EJ, is 62.21 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.5, is 1.66 times"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 10 EJ, is 11.84 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 68 EJ, is 54.52 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": ""
+    },
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q091",
+   "q": "Which country has the highest GDP in 2050?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says $53 trillion under current polici, is 56840 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second: says $46 trillion, is 42210 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "gap: says 16%, is 34.6% (42210 billion US$2010/yr to 56840 billion US$2010/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says $5.4 trillion, is 6072 billion US$2010/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 55900 (6), IND 41500 (6), USA 29300 (6), IDN 10400 (3), RUS 7190 (5), JPN 6070 (5), BRA 6040 (5)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q092",
+   "q": "Which country has the largest population in 2050?",
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: IND 1660 (5), CHN 1360 (5), USA 401 (5), NGA 385 (1), PAK 318 (1), IDN 318 (2), BRA 236 (4)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q093",
+   "q": "Which countries use the most coal in 2030?",
+   "faults": [
+    {
+     "kind": "region",
+     "text": "not a country: World"
+    },
+    {
+     "kind": "words",
+     "text": "a year read as a model: “2030 has no results for this, so these are the models that do”"
+    },
+    {
+     "kind": "asked",
+     "text": "asked which country, models are ranked"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q094",
+   "q": "Which country has the most nuclear power in 2050?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "highest is China with 4.264 EJ/yr, not The United States"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 1,400 TWh, is 1184"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 5 EJ (1,400 TWh) under current , is 4.264 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is USA, not China"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 3 EJ, is 2.797 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "first is China, not the United States"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.6, is 1.52 times"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 1 EJ, is 0.849 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 2.7 EJ, is 1.156 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q095",
+   "q": "Which model gives the highest CO2 emissions for the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q096",
+   "q": "Which model gives the lowest CO2 emissions for the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q097",
+   "q": "Which model gives the lowest global CO2 emissions in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q098",
+   "q": "Which model gives the highest carbon price in the EU in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "not ranked: TIAM_Grantham 3.2 655.5868904828026 M$2010/tCO2"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q099",
+   "q": "Which model shows the most solar power worldwide in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q100",
+   "q": "Which model shows the most hydrogen in the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q101",
+   "q": "Which model gives the lowest land use emissions worldwide in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q102",
+   "q": "Which model gives the highest final energy in India in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q103",
+   "q": "Which model shows the most wind power in the EU in 2030?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "not ranked: 42 2.06371690329662 Mt CO2/yr"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q104",
+   "q": "Which model gives the highest temperature in 2100?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q105",
+   "q": "Which scenario gives the lowest EU CO2 emissions in 2050?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "asked which scenario, models are ranked"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q106",
+   "q": "Which scenario has the highest global CO2 emissions in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q107",
+   "q": "Compare current policies and NDC pledges for global CO2 emissions",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q107b",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q108",
+   "q": "Compare current policies and NDC pledges for EU CO2 emissions in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q109",
+   "q": "Compare current policies and NDC pledges for the carbon price in the EU",
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "tiam gives 305.5 US$2010/tCO2, over three times the next, 70.59 US$2010/tCO2; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q110",
+   "q": "Compare current policies and NDC pledges for solar power worldwide in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q111",
+   "q": "Compare current policies and NDC pledges for CO2 emissions in India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q112",
+   "q": "Baseline versus current policies for global CO2 emissions in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q113",
+   "q": "Compare CO2 emissions in China and India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q113b",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q113c",
+   "q": "Add the USA",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q114",
+   "q": "China versus USA CO2 emissions in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q115",
+   "q": "Compare Germany, France and Italy on CO2 emissions in 2050",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "all from e3me, which is not said"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q116",
+   "q": "Compare CO2 emissions in Spain and Greece",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q117",
+   "q": "Does the EU or the USA emit more CO2 in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q118",
+   "q": "Compare solar power in India and China in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q119",
+   "q": "Compare the carbon price in the EU and the USA in 2050",
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "tiam gives 305.5 US$2010/tCO2, over three times the next, 70.59 US$2010/tCO2; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q120",
+   "q": "Compare final energy in Germany and Poland in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q121",
+   "q": "Compare land use emissions in Brazil and Indonesia",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q122",
+   "q": "Compare GDP in China and the USA in 2050",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q123",
+   "q": "Compare solar and wind power in the EU",
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 22.24 EJ/yr, over three times the next, 5.283 EJ/yr; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q123b",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q124",
+   "q": "Solar versus nuclear in the EU in 2050",
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 22.24 EJ/yr, over three times the next, 5.283 EJ/yr; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q125",
+   "q": "Compare coal, gas and oil use worldwide in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q126",
+   "q": "Compare transport and industry CO2 emissions in the EU",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q127",
+   "q": "Compare electricity and final energy in the EU in 2050",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q128",
+   "q": "Compare CO2 and methane emissions worldwide",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“only one scenario has results”, but these do too: PR_Baseline, PR_CurPol_EI, PR_NDC_CP, PR_NDC_EI, Unharmonised baseline"
+    },
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q129",
+   "q": "Compare GDP and population in India",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“only one scenario has results”, but these do too: PR_Baseline, PR_CurPol_CPO, PR_CurPol_EI, PR_NDC_CP, PR_NDC_CPO"
+    },
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q130",
+   "q": "When does solar overtake wind in the EU?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q131",
+   "q": "When does solar overtake coal worldwide?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q132",
+   "q": "When does India overtake the USA in CO2 emissions?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q133",
+   "q": "Compare GCAM and TIAM on global CO2 emissions",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q134",
+   "q": "Compare E3ME and NEMESIS on EU CO2 emissions in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q135",
+   "q": "GEMINI-E3 versus GCAM on the carbon price in the EU in 2050",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "GCAM gives higher carbon price in the EU than GEMINI-E3 in 2050: $80 against $56 per tonne under current policies"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q136",
+   "q": "Compare MUSE, GCAM and TIAM on solar power worldwide in 2050",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "not ranked: e3me 39.396 EJ/yr; gemini_e3 31.632551 EJ/yr; ices 19.706846 EJ/yr"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q137",
+   "q": "When does the EU reach net zero?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q137b",
+   "q": "Same under NDC pledges",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q138",
+   "q": "When does the world reach net zero CO2 emissions?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q139",
+   "q": "When does the world reach net zero under NDC pledges?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q140",
+   "q": "When does Germany reach net zero?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q141",
+   "q": "When does India reach net zero?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q142",
+   "q": "When does China reach net zero under NDC pledges with long-term targets?",
+   "faults": [
+    {
+     "kind": "scenario",
+     "text": "leads with NDC_EI"
+    },
+    {
+     "kind": "place-code",
+     "text": "left out although in the same unit and scenario: GCAM (Mt CO2/yr, code China), MUSE (Mt CO2/yr, code CHN)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q143",
+   "q": "Does the USA reach net zero by 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q144",
+   "q": "When do greenhouse gas emissions in the EU reach net zero?",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Emissions\\|Kyoto, shown Emissions|CO2"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q145",
+   "q": "When do EU emissions fall below 1 Gt?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q146",
+   "q": "When do global CO2 emissions fall below 30 Gt?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q147",
+   "q": "Do CO2 emissions in China fall below 5 Gt by 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q148",
+   "q": "When do global emissions peak?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
+    },
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q149",
+   "q": "When do CO2 emissions in China peak?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q150",
+   "q": "When do CO2 emissions in India peak?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q151",
+   "q": "When does oil demand peak worldwide?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q152",
+   "q": "When does coal use peak in India?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q153",
+   "q": "When does gas demand peak in the EU?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q154",
+   "q": "When does world population peak?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    },
+    {
+     "kind": "horizon",
+     "text": "asked when it peaks: every model that goes on past 2050 peaks later (GCAM 2070, MUSE 2070, TIAM 2070)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q155",
+   "q": "When is the carbon price in the EU highest?",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    },
+    {
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 668.6 US$2010/t CO2, over three times the next, 132 US$2010/t CO2; the reply does not name it"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q156",
+   "q": "What is the electricity mix of the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q156b",
+   "q": "Same for Germany",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q156c",
+   "q": "in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q157",
+   "q": "Global electricity mix in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q158",
+   "q": "Energy mix of India in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q159",
+   "q": "Primary energy mix of the world in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q160",
+   "q": "Which source gives the most electricity in the EU in 2040?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "not ranked: 42 -11.4883546314345 Mt CO2/yr"
+    },
+    {
+     "kind": "asked",
+     "text": "asked which source, models are ranked"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q161",
+   "q": "Which source gives the least electricity worldwide in 2050?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "asked which source, models are ranked"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q162",
+   "q": "What share of electricity in the EU is renewable in 2050?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q163",
+   "q": "What share of EU electricity comes from solar in 2050?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q164",
+   "q": "Share of coal in electricity in India in 2030",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q165",
+   "q": "How much of final energy in the EU is electricity in 2050?",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Final Energy, shown Secondary Energy|Electricity"
+    },
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q166",
+   "q": "Which sector emits the most CO2 in the EU in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q167",
+   "q": "How far do the models agree on EU CO2 emissions?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q168",
+   "q": "How far do the models agree on global CO2 emissions in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q169",
+   "q": "How far do the models agree on solar power in the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q170",
+   "q": "Do models agree on the carbon price in the EU in 2050?",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q171",
+   "q": "How far do the models agree on land use emissions worldwide?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q172",
+   "q": "Do the models agree on India's CO2 emissions?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q173",
+   "q": "Do models agree on hydrogen in the EU?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q174",
+   "q": "CO2 emissions in the EU from 2030 to 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q175",
+   "q": "World CO2 emissions between 2050 and 2100",
+   "faults": [
+    {
+     "kind": "year",
+     "text": "2100 is not in the reply"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q176",
+   "q": "Solar power worldwide between 2030 and 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q177",
+   "q": "EU CO2 emissions 2030 vs 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q178",
+   "q": "CO2 emissions in the EU in the net zero study",
+   "faults": [
+    {
+     "kind": "place-code",
+     "text": "left out although in the same unit and scenario: GCAM (Mt CO2/yr, code EU28), GEMINI-E3 (Mt CO2/yr, code EU28)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q179",
+   "q": "CO2 emissions in Germany in the net zero scenario",
+   "faults": [
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×0.10, NEMESIS ×0.01"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q180",
+   "q": "CO2 emissions in the EU after Glasgow with long-term targets",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from PROMETHEUS (ndcs-impacts), E3ME (eu-headed), EU-TIMES (eu-headed), GCAM (eu-headed), GEMINI-E3 (eu-headed), NEMESIS (eu-headed), EU-TIMES (net-zero), GCAM (net-zero), GEMINI-E3 (net-zero), NEMESIS (net-zero), E3ME (world-headed), GCAM (world-headed), GEMINI-E3 (world-headed), PROMETHEUS (study-1), PROMETHEUS (study-3), PRIMES (eu_china_baseline)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q181",
+   "q": "How much does the EU spend on energy investment in 2050?",
+   "faults": [
+    {
+     "kind": "only",
+     "text": "also has it in the same scenario: NEMESIS 5.0"
+    },
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: NEMESIS (billion US$2010/yr)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q182",
+   "q": "Price of natural gas in the EU",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (US$2010/GJ or local currency/GJ)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q183",
+   "q": "CO2 emissions per person in the EU",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked (capita|per person|/), shown Emissions|CO2"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q184",
+   "q": "Trade in the EU: exports",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q185",
+   "q": "Heat pumps in the EU",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q186",
+   "q": "Cement production in the EU",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from ITOMv2.0 (transience-silesia-case)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q187",
+   "q": "Steel production worldwide",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from WISEE-EDM (industrial-transf)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q188",
+   "q": "CO2 captured with biomass in the EU in 2050",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked Biomass, shown Carbon Sequestration|CCS"
+    },
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was 0 million tonnes"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q189",
+   "q": "Unemployment in the EU",
+   "faults": [
+    {
+     "kind": "no-numbers",
+     "text": "answered without data"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q190",
+   "q": "Residential energy use in the EU in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q191",
+   "q": "Oil use in transport in the EU in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q192",
+   "q": "GDP of the EU in 2025",
+   "faults": [
+    {
+     "kind": "count",
+     "text": "says five, 4 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says $0 trillion, is 19370 billion US$2010/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 19370 billion US$2010/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 6%, is 6.7% (19660 billion US$2010/yr to 20990 billion US$2010/yr)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q193",
+   "q": "Final energy in the EU in 2035",
+   "faults": [
+    {
+     "kind": "count",
+     "text": "says eight, 7 have 2035"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 37.81 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 7%, is 5.5% (48 EJ/yr to 45.36 EJ/yr)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q193b",
+   "q": "Which model gives the lowest?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM"
+    },
+    {
+     "kind": "number",
+     "text": "first: says zero, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is GCAM-PR 5.3, not NEMESIS"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 38 EJ, is 42.83 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "5 others"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 43 EJ, is 44.99 EJ/yr"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q194",
+   "q": "Primary energy in the EU in 2045",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "median: says 59 EJ, is 60.84 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says seven, 6 have 2045"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 52.53 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 52.53 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 13%, is 8.5% (66.48 EJ/yr to 60.84 EJ/yr)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q195",
+   "q": "Wind power in the EU in 2035",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "median: says 900 TWh, is 964"
+    },
+    {
+     "kind": "number",
+     "text": "median: says 3.2 EJ (900 TWh), is 3.47 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says five, 4 have 2035"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 1.874 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 1.874 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q196",
+   "q": "Electricity generation in the EU in 2025",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "median: says 3,500 TWh, is 3718"
+    },
+    {
+     "kind": "claim",
+     "text": "“fall”, but 13.37 EJ/yr in 2020 and 13.39 EJ/yr in 2025"
+    },
+    {
+     "kind": "count",
+     "text": "says six, 5 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.72 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 11.72 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 5%, is 0.1% (13.37 EJ/yr to 13.39 EJ/yr)"
+    },
+    {
+     "kind": "sign",
+     "text": "change"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q197",
+   "q": "Coal use in the EU in 2045",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "median: says 4.8 EJ, is 5.296 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "says eight, 7 have 2045"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 3.638 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 3.638 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 44%, is 40.7% (8.931 EJ/yr to 5.296 EJ/yr)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q198",
+   "q": "Oil demand in the EU between 2025 and 2045",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "headline: says 28%, is 29.0% (22.98 EJ/yr to 16.32 EJ/yr)"
+    },
+    {
+     "kind": "count",
+     "text": "says eight models, 7 have 2025 and 2045"
+    },
+    {
+     "kind": "number",
+     "text": "median start: says 22 EJ a year, is 22.98 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.88 EJ/yr"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q199",
+   "q": "Which model gives the lowest final energy in the EU in 2035?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "lowest is NEMESIS 5.0 with 37.81 EJ/yr, not TIAM"
+    },
+    {
+     "kind": "number",
+     "text": "first: says zero, is 37.81 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is GCAM-PR 5.3, not NEMESIS"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 38 EJ, is 42.83 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "5 others"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 43 EJ, is 44.99 EJ/yr"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q200",
+   "q": "How far do the models agree on wind power in the EU in 2045?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ., is 2.018 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lowest: says 0 EJ, is 2.018 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 2.018 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "4"
+    },
+    {
+     "kind": "number",
+     "text": "median: says 3.5 EJ, is 3.907 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "[{\"m\":\"E3ME\",\"d\":1},{\"m\":\"GCAM\",\"d\":1},{\"m\":\"ICES\",\"d\":1},{\"m\":\"NEMESIS\",\"d\":1}]"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q201",
+   "q": "Energy use in transport in the EU in 2025",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“fall”, but 15.67 EJ/yr in 2020 and 15.26 EJ/yr in 2025"
+    },
+    {
+     "kind": "count",
+     "text": "says seven, 6 have 2025"
+    },
+    {
+     "kind": "number",
+     "text": "low: says 0 EJ, is 11.88 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "TIAM is not the one with 11.88 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "change: says 8%, is 2.7% (15.67 EJ/yr to 15.26 EJ/yr)"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the 0 of a year that was not run is used"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q202",
+   "q": "Compare solar and wind power in the EU in 2035",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "higher: says 3.2 EJ under current policies., is 3.47 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lower: says 0.95 EJ under current policies., is 1.486 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 3.4, is 2.33 times"
+    },
+    {
+     "kind": "count",
+     "text": "4 models cover both"
+    },
+    {
+     "kind": "number",
+     "text": "first median: says 0.95 EJ, is 1.486 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second median: says 3.2 EJ, is 3.47 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "first low: says 0 EJ, is 0.8439 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "second low: says 0 EJ, is 1.874 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "since 2020, Secondary Energy|Electricity|Wind: says 64%, is 100.1% (1.734 EJ/yr to 3.47 EJ/yr)"
+    },
+    {
+     "kind": "number",
+     "text": "since 2020, Secondary Energy|Electricity|Solar: says 83%, is 161.0% (0.5693 EJ/yr to 1.486 EJ/yr)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q203",
+   "q": "What is the electricity mix of the EU in 2035?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "highest is Secondary Energy|Electricity|Wind with 3.705 EJ/yr, not Nuclear"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 780 TWh, is 1029"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 2.8 EJ (780 TWh), is 3.705 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "lowest: says 0.2 EJ, is 0.2126 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "between 1: says 2.8 EJ, is 2.995 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "Secondary Energy|Electricity|Nuclear, not wind"
+    },
+    {
+     "kind": "number",
+     "text": "between 2: says 1.8 EJ, is 2.519 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "between 3: says 1.5 EJ, is 1.956 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "3 models cover all"
+    },
+    {
+     "kind": "claim",
+     "text": "they do not"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q204",
+   "q": "When does nuclear power in the EU reach its low point?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "low point in 2030"
+    },
+    {
+     "kind": "zero-gap",
+     "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q205",
+   "q": "Only TIAM: final energy in the EU in 2035",
+   "faults": [
+    {
+     "kind": "count",
+     "text": "0 models"
+    }
+   ],
+   "unread": [
+    "Final energy use in the EU falls to almost nothing by 2035 under current policies, according to TIAM."
+   ]
+  },
+  {
+   "id": "q206",
+   "q": "GDP of China in 2050",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q207",
+   "q": "How does solar power in Germany grow?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q208",
+   "q": "Compare solar power in Germany and France in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q209",
+   "q": "Which EU country has the most solar power in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 10.3 (2), POL 0.22 (2), NLD 0.196 (1), ITA 0.116 (2), BEL 0.09 (1), ESP 0.0818 (2), HUN 0.069 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q210",
+   "q": "Which EU country emits the least CO2 in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q211",
+   "q": "Which country has the highest carbon price in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q212",
+   "q": "Electricity mix of China in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q213",
+   "q": "When do greenhouse gas emissions peak worldwide?",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Emissions\\|Kyoto, shown Emissions|CO2"
+    },
+    {
+     "kind": "claim",
+     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
+    },
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q214",
+   "q": "Final energy use in Poland over time",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q214b",
+   "q": "in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q214c",
+   "q": "Same for Spain",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q215",
+   "q": "Compare coal and gas power in the EU in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q215b",
+   "q": "in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q216",
+   "q": "How much CO2 do buildings in the EU emit in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q216b",
+   "q": "Only NEMESIS",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q216c",
+   "q": "Same for industry",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q217",
+   "q": "How much does Italy emit in 2040?",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q217b",
+   "q": "and Spain?",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q217c",
+   "q": "compare them",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q218",
+   "q": "CO2 emissions in Canada until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is -26%, from 2015 -25%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q219",
+   "q": "What happens to emissions in Mexico?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q219b",
+   "q": "under NDC pledges",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q220",
+   "q": "How much CO2 did the EU emit in 2020?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q221",
+   "q": "By how much do EU emissions fall between 2030 and 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q222",
+   "q": "Methane emissions in India in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q223",
+   "q": "Methane from agriculture worldwide",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q224",
+   "q": "NOx emissions in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q225",
+   "q": "Transport emissions in China",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q225b",
+   "q": "and in India?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q226",
+   "q": "Power sector emissions in India until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is 124%, from 2015 172%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q227",
+   "q": "Wind electricity in China in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q227b",
+   "q": "and in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q228",
+   "q": "Solar power in the USA",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q228b",
+   "q": "what about wind?",
+   "faults": [
+    {
+     "kind": "rounding",
+     "text": "headline 41%, the printed ends give 36%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q229",
+   "q": "Nuclear power in France in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q230",
+   "q": "Coal electricity worldwide in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q231",
+   "q": "Hydropower in Brazil",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q232",
+   "q": "Offshore wind in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q233",
+   "q": "How much hydrogen does the EU produce in 2050?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "earlier figure: says 0.019 EJ, is 0.1354 EJ/yr"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q234",
+   "q": "Hydrogen use in transport in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q235",
+   "q": "Electricity use in buildings in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q236",
+   "q": "Electricity demand in India in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q237",
+   "q": "Oil use worldwide until 2050",
+   "faults": [
+    {
+     "kind": "start-year",
+     "text": "nobody asked for 2015; from 2020 the change is 2%, from 2015 3%"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q238",
+   "q": "Natural gas in the EU in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q239",
+   "q": "Primary energy in China",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q240",
+   "q": "Final energy demand in industry in India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q241",
+   "q": "Final energy use in transport in the USA in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q242",
+   "q": "Solar capacity in the EU in 2030",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q243",
+   "q": "Wind capacity in India",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q244",
+   "q": "What is the carbon price in China in 2030?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“stay”, but 0 US$2010/tCO2 in 2020 and 0 US$2010/tCO2 in 2030"
+    },
+    {
+     "kind": "claim",
+     "text": "0 US$2010/tCO2 to 0 US$2010/tCO2"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q244b",
+   "q": "and in 2050?",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was $0 per tonne"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q245",
+   "q": "Carbon price in the USA under NDC pledges",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q246",
+   "q": "Electricity price in the EU",
+   "faults": [
+    {
+     "kind": "only",
+     "text": "also has it in the same scenario: NEMESIS 5.0"
+    },
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero), PRIMES (eu_china_baseline)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: NEMESIS (US$2010/GJ)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q247",
+   "q": "GDP of India in 2050",
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q247b",
+   "q": "and China?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q248",
+   "q": "Population of Nigeria in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q249",
+   "q": "Will the world population peak?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    },
+    {
+     "kind": "horizon",
+     "text": "asked when it peaks: every model that goes on past 2050 peaks later (GCAM 2070, MUSE 2070, TIAM 2070)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q250",
+   "q": "How warm does it get by 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q251",
+   "q": "Global warming in 2100 under current policies",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Temperature, shown Emissions|CO2"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q252",
+   "q": "CCS worldwide in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q253",
+   "q": "How much carbon is captured in the EU in 2050?",
+   "faults": [
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was 0 million tonnes"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q254",
+   "q": "Compare CO2 emissions in the USA and the EU in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q255",
+   "q": "Compare wind and solar power worldwide in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q256",
+   "q": "Compare coal and gas power in India in 2040",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q257",
+   "q": "Compare GCAM and TIAM on wind power in the EU in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q258",
+   "q": "Compare NDC pledges and current policies for global CO2 emissions in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q259",
+   "q": "When does solar overtake gas in electricity in the EU?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q260",
+   "q": "When does wind overtake coal in China?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q261",
+   "q": "When do CO2 emissions in China peak?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q262",
+   "q": "When do emissions in India peak under NDC pledges?",
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)"
+    },
+    {
+     "kind": "note",
+     "text": "published on to 2100"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q263",
+   "q": "When does the EU reach net zero?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q264",
+   "q": "When does the USA reach net zero under long-term targets?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q265",
+   "q": "When does the world pass 1.5 degrees?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q266",
+   "q": "Which country has the most wind power in 2050?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 430 TWh, is 530"
+    },
+    {
+     "kind": "number",
+     "text": "first: says 1.5 EJ (430 TWh) under current po, is 1.909 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is China, not Poland"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 0.95 EJ, is 1.82 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.6, is 1.05 times"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 0.86 EJ, is 1.313 EJ/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: USA 1.91 (6), CHN 1.82 (6), IND 1.31 (6), POL 0.952 (2), DEU 0.644 (2), ESP 0.53 (2), BRA 0.481 (5)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q267",
+   "q": "Which country has the highest carbon price in 2030?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 43.9 (2), SWE 41.3 (2), CZE 36.4 (2), POL 35.4 (2), SVN 34.1 (1), HRV 33.7 (1), GBR 33.6 (2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q268",
+   "q": "Top 5 emitters in 2030",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "second: says 4.3 billion tonnes, is 4379 Mt CO2/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 2.7, is 2.57 times"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 3.9 billion tonnes, is 3984 Mt CO2/yr"
+    },
+    {
+     "kind": "count",
+     "text": "0 models cover all"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 11300 (4), USA 4380 (4), IND 3980 (4), RUS 1840 (4), JPN 1060 (3), KOR 768 (3), IDN 747 (2)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q268b",
+   "q": "and in 2050?",
+   "faults": [
+    {
+     "kind": "region",
+     "text": "not a country: World"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q269",
+   "q": "Which EU country emits the most CO2 in 2030?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q270",
+   "q": "Which country uses the most energy in 2050?",
+   "faults": [
+    {
+     "kind": "number",
+     "text": "first: says 110 EJ under current policies., is 103.3 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": "second is USA, not India"
+    },
+    {
+     "kind": "number",
+     "text": "second: says 72 EJ, is 62.21 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "ratio: says 1.5, is 1.66 times"
+    },
+    {
+     "kind": "number",
+     "text": "others low: says 10 EJ, is 11.84 EJ/yr"
+    },
+    {
+     "kind": "number",
+     "text": "others high: says 68 EJ, is 54.52 EJ/yr"
+    },
+    {
+     "kind": "claim",
+     "text": ""
+    },
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
+    },
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q271",
+   "q": "Which model gives the lowest emissions for China in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q272",
+   "q": "Which model is most optimistic about solar in India in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q273",
+   "q": "Which scenario has the highest carbon price in the EU in 2050?",
+   "faults": [
+    {
+     "kind": "note",
+     "text": "not ranked: TIAM_Grantham 3.2 655.5868904828026 M$2010/tCO2"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (M$2010/tCO2)"
+    },
+    {
+     "kind": "asked",
+     "text": "asked which scenario, models are ranked"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q274",
+   "q": "Which sector emits the most in the EU in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q275",
+   "q": "What is the largest source of electricity in China in 2030?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q276",
+   "q": "Share of wind in EU electricity in 2030",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q276b",
+   "q": "and in 2050",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q277",
+   "q": "What share of electricity in India comes from coal in 2050?",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q278",
+   "q": "Share of renewables in electricity worldwide in 2050",
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q279",
+   "q": "Share of electricity in final energy in the EU in 2050",
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Final Energy, shown Secondary Energy|Electricity|Coal, Secondary Energy|Electricity|Gas, Secondary Energy|Electricity|Oil, Secondary Energy|Electricity|Nuclear, Secondary Energy|Electricity|Hydro, Secondary Energy|Electricity|Biomass, Secondary Energy|Electricity|Wind, Secondary Energy|Electricity|Solar"
+    },
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q280",
+   "q": "Do models agree on coal power in China in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q281",
+   "q": "How sure are models about CO2 emissions in India?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q282",
+   "q": "Does E3ME expect EU emissions to fall?",
+   "faults": [
+    {
+     "kind": "model",
+     "text": "not asked: E4SMA-EU-TIMES 1.0"
+    },
+    {
+     "kind": "model",
+     "text": "not asked: GCAM-PR 5.3"
+    },
+    {
+     "kind": "model",
+     "text": "not asked: GEMINI-E3 7.0"
+    },
+    {
+     "kind": "model",
+     "text": "not asked: MUSE"
+    },
+    {
+     "kind": "model",
+     "text": "not asked: NEMESIS 5.0"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q283",
+   "q": "What does TIAM say about nuclear power in the world in 2050?",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q284",
+   "q": "CO2 emissions per person in China in 2030",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q285",
+   "q": "Energy use per person in the EU",
+   "faults": [],
+   "unread": []
+  },
+  {
+   "id": "q286",
+   "q": "Steel production in the EU",
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GCAM (study-4), WISEE EDM-I Steel (study-4)"
+    }
+   ],
+   "unread": []
+  },
+  {
+   "id": "q287",
+   "q": "Cement production worldwide",
+   "faults": [],
+   "unread": []
+  }
+ ]
+}

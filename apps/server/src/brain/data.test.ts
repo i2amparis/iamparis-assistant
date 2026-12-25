@@ -124,3 +124,18 @@ describe("sums after an answer", () => {
     expect(levels(rows, "region", "2050")).toEqual([{ of: "CHN", value: 5000, models: 2 }]);
   });
 });
+
+describe("the question behind the reading", () => {
+  const asked = (over: Partial<Request>) => ({ act: "data", topic: "CO2 emissions", places: [], models: [], scenarios: [], years: [], ...over }) as Request;
+  it("puts a model named as a scenario back, and reads one scenario in pledges with long-term targets", () => {
+    expect(tidy(asked({ scenarios: ["E3ME"] }), "Does E3ME expect EU emissions to fall?")).toMatchObject({ models: ["E3ME"], scenarios: [] });
+    expect(tidy(asked({ scenarios: ["NDC pledges", "long-term targets"] }), "Net zero in China under NDC pledges with long-term targets").scenarios).toEqual(["long-term targets"]);
+    expect(tidy(asked({}), "Global warming in 2100 under current policies").topic).toBe("global mean temperature");
+  });
+  it("ranks countries by the models that tell them apart when most report only the region", () => {
+    const at = (m: string, region: string, v: number) => row(m, { 2030: v }, { region });
+    const eu = ["DEU", "SWE", "CZE", "POL", "ESP", "ITA"];
+    const rows = [...["CHN", "IND", "USA"].flatMap((r) => ["e3me", "gcam", "muse", "tiam"].map((m) => at(m, r, 1))), ...eu.map((r, i) => at("e3me", r, 40 + i))];
+    expect(topPlaces(rows, "PR_CurPol_CP", "2030", false, 3).rows.map((r) => r.region)).toEqual(["ITA", "ESP", "POL"]);
+  });
+});

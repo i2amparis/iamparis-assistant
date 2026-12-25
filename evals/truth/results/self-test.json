@@ -1,30 +1,46 @@
 {
- "run": "run3",
+ "run": "replay5",
  "seen": {
   "a number 12% up": {
-   "tried": 1095,
-   "caught": 1095
+   "tried": 1528,
+   "caught": 1520
   },
   "direction": {
-   "tried": 210,
-   "caught": 210
+   "tried": 265,
+   "caught": 264
   },
   "model name": {
-   "tried": 122,
-   "caught": 121
+   "tried": 177,
+   "caught": 169
   },
   "unit": {
-   "tried": 316,
-   "caught": 315
+   "tried": 410,
+   "caught": 409
   },
   "count": {
-   "tried": 106,
-   "caught": 105
+   "tried": 168,
+   "caught": 167
   }
  },
  "missed": [
+  "q019c model name: NEMESIS is the only model in this study that covers this, going from −120 to −64 million tonnes a year [1]. The low point comes earlier, around 2025.\n\nUnder NDC pledges the 2050 figure is lower, at −77 million tonnes.",
+  "q088 direction: Germany comes out lower still, but fewer than 3 models report it.\n\nNext is the United States with 3.8 EJ; China is 1.6 times as high [1]. The other four are between 0.36 and 0.93 EJ.\n\nEach figure is the median of the five to six models that report the place; t",
+  "q128 a number 12% up: Global methane emissions rise by about 17% between 2020 and 2050 under current policies. It is measured in another unit, so the chart shows CO2 emissions only.\n\nAcross four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall inst",
+  "q129 a number 12% up: Population in India rises by about 23% between 2020 and 2050. It is measured in another unit, so the chart shows GDP at purchasing power parity only.\n\nAcross six models, the median goes from $10 to $41 trillion [1]. Results for 2050 run from $41 (GCAM) to $49 ",
+  "q142 model name: NEMESIS gets there between 2055 and 2060 and MUSE between 2055 and 2060 [1]. GEMINI-E3 does not, and still emits 3.6 billion tonnes in 2050.",
+  "q142 model name: GCAM gets there between 2055 and 2060 and GCAM between 2055 and 2060 [1]. GEMINI-E3 does not, and still emits 3.6 billion tonnes in 2050.",
   "q146 count: Of the others, GCAM comes closest and still emits 38 billion tonnes in 2050 [1]. Results are published every few years, so there is no exact date. GEMINI-E3 is furthest away, at 44 billion tonnes.\n\nUnder NDC pledges one of five does.",
   "q147 unit: None of the four models reaches 5 million tonnes for CO2 emissions in China by 2050 under current policies.",
-  "q171 model name: Only NEMESIS covers global CO2 emissions from agriculture and land use here, so there is no second model to check it against."
+  "q171 model name: Only NEMESIS covers global CO2 emissions from agriculture and land use here, so there is no second model to check it against.",
+  "q183 a number 12% up: Per person, CO2 emissions in the EU come to 5.0 tonnes in 2050 under current policies.",
+  "q183 a number 12% up: In 2020 it was 7.4. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals.",
+  "q264 model name: NEMESIS gets there between 2045 and 2050, GEMINI-E3 between 2045 and 2050 and MUSE between 2045 and 2050 [1].",
+  "q264 model name: GCAM gets there between 2045 and 2050, GEMINI-E3 between 2045 and 2050 and GCAM between 2045 and 2050 [1].",
+  "q265 model name: E3ME gets there between 2030 and 2035, NEMESIS between 2030 and 2035, GEMINI-E3 between 2030 and 2035 and MUSE between 2030 and 2035 [1].",
+  "q265 model name: E3ME gets there between 2030 and 2035, GCAM between 2030 and 2035, GEMINI-E3 between 2030 and 2035 and GCAM between 2030 and 2035 [1].",
+  "q284 a number 12% up: Per person, CO2 emissions in China come to 8.7 tonnes in 2030 under current policies.",
+  "q284 a number 12% up: In 2020 it was 9.2. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals.",
+  "q285 a number 12% up: Per person, final energy use in the EU come to 96 GJ in 2050 under current policies.",
+  "q285 a number 12% up: In 2020 it was 109. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals."
  ]
 }

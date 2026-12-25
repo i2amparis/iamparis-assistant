@@ -10,7 +10,7 @@
  "claims": 835,
  "numbers": 1194,
  "unread": 1,
- "flagged": 120,
+ "flagged": 116,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
@@ -29,9 +29,9 @@
   "unit-spelling": 16,
   "horizon": 2,
   "only": 2,
-  "ranking": 12,
+  "note": 16,
+  "ranking": 8,
   "asked": 15,
-  "note": 9,
   "scenario": 1,
   "year": 1,
   "place-code": 1,
@@ -457,6 +457,7 @@
 - number: second: says 7.4 billion tonnes, is 6369 Mt CO2/yr
 - claim: not level
 - claim: 
+- note: ranked by one model; by the median of all: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)
 - ranking: the countries are not covered by the same models and the reply does not say so: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)
 
 **q084b and in 2030?** (data | highest | CO2 emissions | - | - | - | 2030)
@@ -467,13 +468,21 @@
 
 - region: not a country: World
 
+**q085 Which country emits the least CO2 in 2050?** (data | lowest | CO2 emissions | - | - | - | 2050)
+
+> Malta has the lowest CO2 emissions in 2050: 4.2 million tonnes under current policies.
+>
+> Next is Estonia with 5.5 million tonnes; Malta is 22% lower [1]. The other four are between 5.7 and 6.5 million tonnes. / All figures come from E3ME.
+
+- note: ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), ISL 5.73 (1), LVA 5.74 (1), CYP 6.53 (1), MKD 6.55 (1), LUX 7.81 (1)
+
 **q086 Which EU country emits the most CO2 in 2030?** (data | highest | CO2 emissions | EU | - | - | 2030)
 
 > Germany has the highest CO2 emissions in 2030: 582 million tonnes under current policies.
 >
 > Next is France with 307 million tonnes; Germany is 1.9 times as high [1]. The other four are between 62 and 255 million tonnes. / All figures come from E3ME.
 
-- ranking: missing from the list: ITA; DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)
+- note: ranked by one model; by the median of all: DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)
 
 **q087 Top 5 countries by CO2 emissions in 2030** (data | highest | CO2 emissions | - | - | - | 2030)
 
@@ -521,6 +530,7 @@
 - number: others low: says 10 EJ, is 11.84 EJ/yr
 - number: others high: says 68 EJ, is 54.52 EJ/yr
 - claim: 
+- note: ranked by one model; by the median of all: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)
 - ranking: the countries are not covered by the same models and the reply does not say so: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)
 
 **q091 Which country has the highest GDP in 2050?** (data | highest | GDP | - | - | - | 2050)
@@ -1161,7 +1171,7 @@
 >
 > Next is Poland with 0.44 EJ; Germany is 2.7 times as high [1]. The other four are between 0.009 and 0.2 EJ. / All figures come from E3ME.
 
-- ranking: missing from the list: ITA, BEL; DEU 10.3 (2), POL 0.22 (2), NLD 0.196 (1), ITA 0.116 (2), BEL 0.09 (1), ESP 0.0818 (2), HUN 0.069 (1)
+- note: ranked by one model; by the median of all: DEU 10.3 (2), POL 0.22 (2), NLD 0.196 (1), ITA 0.116 (2), BEL 0.09 (1), ESP 0.0818 (2), HUN 0.069 (1)
 
 **q210 Which EU country emits the least CO2 in 2050?** (data | lowest | CO2 emissions | EU | - | - | 2050)
 
@@ -1169,8 +1179,7 @@
 >
 > Next is Greece with 49 million tonnes; Denmark is 55% lower [1]. The other four are between 129 and 218 million tonnes. / All figures come from E3ME.
 
-- ranking: first by the median of all models is MLT: MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)
-- ranking: missing from the list: MLT, EST, LVA, CYP, LUX, SVN; MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)
+- note: ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)
 
 **q211 Which country has the highest carbon price in 2050?** (data | highest | carbon price | - | - | - | 2050)
 
@@ -1178,7 +1187,7 @@
 >
 > Their results for 2050 are practically the same [1]. The other four are between $43 and $46 per tonne. / All figures come from E3ME.
 
-- ranking: first by the median of all models is SWE: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)
+- note: ranked by one model; by the median of all: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)
 
 **q213 When do greenhouse gas emissions peak worldwide?** (data | when | CO2 emissions | World | - | - | -)
 

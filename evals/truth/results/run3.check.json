@@ -8,7 +8,7 @@
  "claims": 835,
  "numbers": 1194,
  "unread": 1,
- "flagged": 120,
+ "flagged": 116,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
@@ -27,9 +27,9 @@
   "unit-spelling": 16,
   "horizon": 2,
   "only": 2,
-  "ranking": 12,
+  "note": 16,
+  "ranking": 8,
   "asked": 15,
-  "note": 9,
   "scenario": 1,
   "year": 1,
   "place-code": 1,
@@ -1035,6 +1035,10 @@
      "text": ""
     },
     {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
+    },
+    {
      "kind": "ranking",
      "text": "the countries are not covered by the same models and the reply does not say so: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
     }
@@ -1055,7 +1059,12 @@
   {
    "id": "q085",
    "q": "Which country emits the least CO2 in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), ISL 5.73 (1), LVA 5.74 (1), CYP 6.53 (1), MKD 6.55 (1), LUX 7.81 (1)"
+    }
+   ],
    "unread": []
   },
   {
@@ -1063,8 +1072,8 @@
    "q": "Which EU country emits the most CO2 in 2030?",
    "faults": [
     {
-     "kind": "ranking",
-     "text": "missing from the list: ITA; DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)"
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)"
     }
    ],
    "unread": []
@@ -1169,6 +1178,10 @@
     {
      "kind": "claim",
      "text": ""
+    },
+    {
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: CHN 103 (6), USA 62.2 (6), IND 54.5 (6), RUS 23.9 (5), SAU 11.9 (1), IDN 11.8 (3), BRA 11.1 (5)"
     },
     {
      "kind": "ranking",
@@ -2709,8 +2722,8 @@
    "q": "Which EU country has the most solar power in 2050?",
    "faults": [
     {
-     "kind": "ranking",
-     "text": "missing from the list: ITA, BEL; DEU 10.3 (2), POL 0.22 (2), NLD 0.196 (1), ITA 0.116 (2), BEL 0.09 (1), ESP 0.0818 (2), HUN 0.069 (1)"
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: DEU 10.3 (2), POL 0.22 (2), NLD 0.196 (1), ITA 0.116 (2), BEL 0.09 (1), ESP 0.0818 (2), HUN 0.069 (1)"
     }
    ],
    "unread": []
@@ -2720,12 +2733,8 @@
    "q": "Which EU country emits the least CO2 in 2050?",
    "faults": [
     {
-     "kind": "ranking",
-     "text": "first by the median of all models is MLT: MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)"
-    },
-    {
-     "kind": "ranking",
-     "text": "missing from the list: MLT, EST, LVA, CYP, LUX, SVN; MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)"
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: MLT 4.24 (1), EST 5.46 (1), LVA 5.74 (1), CYP 6.53 (1), LUX 7.81 (1), SVN 10.4 (1), LTU 10.8 (1)"
     }
    ],
    "unread": []
@@ -2735,8 +2744,8 @@
    "q": "Which country has the highest carbon price in 2050?",
    "faults": [
     {
-     "kind": "ranking",
-     "text": "first by the median of all models is SWE: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)"
+     "kind": "note",
+     "text": "ranked by one model; by the median of all: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)"
     }
    ],
    "unread": []

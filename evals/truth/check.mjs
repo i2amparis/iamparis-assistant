@@ -80,7 +80,7 @@ const short = (m) => {
   return m === "42" ? "Model “42”" : m;
 };
 const sameModel = (a, b) => a.toUpperCase().replace(/[^A-Z0-9]/g, "") === b.toUpperCase().replace(/[^A-Z0-9]/g, "");
-const PLACE = { World: ["World", "WORLD"], EU: ["EU", "EU27", "EU28", "EU27+UK"], India: ["IND", "India", "INDIA"], China: ["CHN", "China", "CHI", "CHA"], USA: ["USA"], Germany: ["DEU", "DE", "Germany"], France: ["FRA", "FR", "France"], Italy: ["ITA", "IT", "Italy"], Spain: ["ESP", "ES", "Spain"], Greece: ["GRC", "GR", "Greece"], Poland: ["POL", "PL", "Poland"], Brazil: ["BRA", "Brazil"], Indonesia: ["IDN", "Indonesia"], Japan: ["JPN", "Japan"], Malta: ["MLT", "Malta"], Estonia: ["EST", "Estonia"], Russia: ["RUS", "Russia"], Pakistan: ["PAK", "Pakistan"], "Saudi Arabia": ["SAU"], Argentina: ["ARG", "Argentina"], Colombia: ["COL", "Colombia"], Turkey: ["TUR"], Netherlands: ["NLD", "Netherlands"], "South Korea": ["KOR", "SKO", "South Korea"], Nigeria: ["NGA"], Iceland: ["ISL"], Latvia: ["LVA", "Latvia"], Denmark: ["DNK", "Denmark"], Croatia: ["HRV", "CRO", "Croatia"], Sweden: ["SWE"], Belgium: ["BEL", "Belgium"], Portugal: ["PRT"], Cyprus: ["CYP", "Cyprus"], Canada: ["CAN", "Canada"], Mexico: ["MEX", "Mexico"], "United Kingdom": ["GBR"], Australia: ["AUS"] };
+const PLACE = { World: ["World", "WORLD"], EU: ["EU", "EU27", "EU_27", "EU28", "EU27+UK"], India: ["IND", "India", "INDIA"], China: ["CHN", "China", "CHI", "CHA"], USA: ["USA"], Germany: ["DEU", "DE", "Germany"], France: ["FRA", "FR", "France"], Italy: ["ITA", "IT", "Italy"], Spain: ["ESP", "ES", "Spain"], Greece: ["GRC", "GR", "Greece"], Poland: ["POL", "PL", "Poland"], Brazil: ["BRA", "Brazil"], Indonesia: ["IDN", "Indonesia"], Japan: ["JPN", "Japan"], Malta: ["MLT", "Malta"], Estonia: ["EST", "Estonia"], Russia: ["RUS", "Russia"], Pakistan: ["PAK", "Pakistan"], "Saudi Arabia": ["SAU"], Argentina: ["ARG", "Argentina"], Colombia: ["COL", "Colombia"], Turkey: ["TUR"], Czechia: ["CZE", "Czechia"], Netherlands: ["NLD", "Netherlands"], "South Korea": ["KOR", "SKO", "South Korea"], Nigeria: ["NGA"], Iceland: ["ISL"], Latvia: ["LVA", "Latvia"], Denmark: ["DNK", "Denmark"], Croatia: ["HRV", "CRO", "Croatia"], Sweden: ["SWE"], Belgium: ["BEL", "Belgium"], Portugal: ["PRT"], Cyprus: ["CYP", "Cyprus"], Canada: ["CAN", "Canada"], Mexico: ["MEX", "Mexico"], "United Kingdom": ["GBR"], Australia: ["AUS"] };
 const EU27 = "AUT BEL BGR CYP CZE DEU DNK ESP EST FIN FRA GRC HRV HUN IRL ITA LTU LUX LVA MLT NLD POL PRT ROU SVK SVN SWE".split(" ");
 /** Three capitals that are groups of countries, not countries. */
 const GROUPS = /^(AFR|ASI|ATE|CSA|EEU|EUR|FSU|LAM|MAF|MEA|MID|ODA|REF|ROW|WEU|OAS|NEU|CAZ|CIS|EU\d*)$/;
@@ -257,6 +257,7 @@ async function check(turn) {
     else if ((m = /(fall|rise|grow)s? by about ([\d.,]+) (percentage points|°C)/.exec(t))) { same(amount(m[2], ` ${m[3]}`), Math.abs(b - a), what); if ((m[1] === "fall") !== b < a) fault("sign", what); }
     else if ((m = /(more than|roughly) (doubles?|triples?)/.exec(t))) { const w = /doub/.test(m[2]) ? 2 : 3; const q = b / a; if (m[1] === "roughly" ? Math.abs(q - w) > 0.11 : q <= w || q >= w + 1.01) fault("number", `${what}: ${m[0]}, is ${q.toFixed(2)} times`); }
     else if ((m = /(?:rise|grow)s? about (\w+)fold/.exec(t))) { if (Math.abs(b / a - counted(m[1])) > 0.51) fault("number", `${what}: ${m[0]}, is ${(b / a).toFixed(2)} times`); }
+    else if (/stays? at zero/.test(t)) { if (a || b) fault("claim", `${what}: at zero, is ${show(a)} to ${show(b)}`); }
     else if (/stays? roughly level/.test(t)) { if (dir(a, b)) fault("claim", `${what}: level, is ${show(a)} to ${show(b)}`); }
     else if ((m = new RegExp(`stays? close to (${NUM})(.*)`).exec(t))) { if (dir(a, b)) fault("claim", `${what}: level, is ${show(a)} to ${show(b)}`); same(amount(m[1], m[2]), b, what); }
     else if (/falls? to just below zero/.test(t)) { if (b >= 0 || Math.abs(b) > Math.abs(a) * 0.021) fault("claim", `${what}: just below zero, is ${show(b)}`); }
@@ -370,7 +371,8 @@ async function check(turn) {
   function when() {
     const level = /(?:net zero|net-zero)/.test(say) ? 0 : (() => { const m = new RegExp(`reach(?:es)? (${NUM})(.*?) for `).exec(say); const p = amount(m[1], m[2]); return (p.v * p.u.mult) / U.size; })();
     const horizon = turn.years.at(-1) ?? Infinity;
-    const cross1 = (x) => { const p = [...x.y].filter(([y]) => y <= horizon).sort((a, b) => a[0] - b[0]); const from = p.findIndex(([y]) => y >= 2020); let i = p.findIndex(([, v], k) => k >= Math.max(0, from) && v <= level); const back = i >= 0 && p.slice(i).some(([, v]) => v > level + Math.abs(level) * 0.01 + (level ? 0 : Math.max(...p.map((q) => Math.abs(q[1]))) * 0.02)); return { m: x.m, year: i < 0 ? undefined : p[i][0], from: i > 0 ? p[i - 1][0] : undefined, already: i === Math.max(0, from), back, last: p.at(-1) }; };
+    const up = U.dim === "°C"; // a temperature is reached from below
+    const cross1 = (x) => { const p = [...x.y].filter(([y]) => y <= horizon).sort((a, b) => a[0] - b[0]); const from = p.findIndex(([y]) => y >= 2020); let i = p.findIndex(([, v], k) => k >= Math.max(0, from) && (up ? v >= level : v <= level)); const back = !up && i >= 0 && p.slice(i).some(([, v]) => v > level + Math.abs(level) * 0.01 + (level ? 0 : Math.max(...p.map((q) => Math.abs(q[1]))) * 0.02)); return { m: x.m, year: i < 0 ? undefined : p[i][0], from: i > 0 ? p[i - 1][0] : undefined, already: i === Math.max(0, from), back, last: p.at(-1) }; };
     const c = lead.map(cross1).filter((x) => x.last);
     const hit = c.filter((x) => x.year);
     const m = /^(None of the|Neither of the|Only one of|All|Both|\w+ of) ?(\w+)? models?/.exec(say.replace(/^.*?: /, ""));
@@ -524,9 +526,12 @@ async function check(turn) {
     const told = `${text} ${(r.notes ?? []).join(" ")}`;
     const spoken = (c) => told.includes(placeOf(c)) || (/and \d+ more (?:come )/.test(told) || / more come/.test(told));
     const named = PLACE[Object.keys(PLACE).find((k) => PLACE[k].includes(itemsOf("r").list.at(/least|lowest/.test(turn.q) ? -1 : 0)?.v) || k === itemsOf("r").list.at(/least|lowest/.test(turn.q) ? -1 : 0)?.v)] ?? [];
-    if (!named.includes(want[0]) && !(/ still, but fewer than/.test(text) && spoken(want[0]))) fault("ranking", `first by the median of all models is ${want[0]}: ${line}`);
+    // One model that tells all countries apart, and the reply says so: for the reader of the check.
+    const oneModel = /All figures come from/.test(text);
+    if (oneModel) note(`ranked by one model; by the median of all: ${line}`);
+    else if (!named.includes(want[0]) && !(/ still, but fewer than/.test(text) && spoken(want[0]))) fault("ranking", `first by the median of all models is ${want[0]}: ${line}`);
     const absent = want.filter((c) => !f.region.includes(c) && !spoken(c));
-    if (absent.length) fault("ranking", `missing from the list: ${absent.join(", ")}; ${line}`);
+    if (absent.length && !oneModel) fault("ranking", `missing from the list: ${absent.join(", ")}; ${line}`);
     if (!itemsOf("r").common?.length && !/models that report the place/.test(text)) fault("ranking", `the countries are not covered by the same models and the reply does not say so: ${line}`);
   }
   // ----- the question's own words

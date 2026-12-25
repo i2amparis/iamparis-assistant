@@ -695,9 +695,11 @@ function composeValue(story: Story): Partial<Insight> {
         ? `${story.verb(/energy|capacity/.test(story.info.kind) ? "grow" : "rise")} to about`
         : since.dir < 0
           ? `${story.verb("fall")} to about`
-          : `${story.verb("stay")} near`;
+          : value === 0
+            ? story.verb("stay")
+            : `${story.verb("stay")} near`;
     headline = headlineOf(
-      `${subject} ${verb} ${story.full(value)} ${since?.dir ? "by" : "in"} ${end}`,
+      `${subject} ${verb} ${value === 0 && since && !since.dir ? "at zero" : story.full(value)} ${since?.dir ? "by" : "in"} ${end}`,
       phrase && ` ${phrase}`,
       n === 1 && `, according to ${story.model(shown[0].model)}`,
     );
@@ -2033,11 +2035,20 @@ function followupsOf(story: Story, year: number): Followup[] {
 }
 
 /** Compose the whole answer: headline, text, evidence, scope and next steps. */
-export function composeInsight(input: InsightInput): Insight {
+export function composeInsight(given: InsightInput): Insight {
+  const input = { ...given };
+  const { question } = input;
+  // "When does the world pass 1.5 degrees?" wants a year; "global warming in 2100" does not.
+  const degrees = /\b(1\.5|[2-4](?:\.\d)?)\s*(?:°|degrees?|c\b)/i.exec(question)?.[1];
+  if (/^(and |so )?(when|(in |by )?(what|which) year)\b/i.test(question) && degrees && /^Temperature/.test(input.plan.rows[0]?.variable ?? "")) Object.assign(input, { ask: "when", target: Number(degrees) });
+  else if (input.ask === "when" && question.split(/\s+/).length > 4 && !/\b(when|year|reach\w*|peak\w*|top out|net[- ]?zero|zero|neutral\w*|pass\w*|cross\w*|hit|below|above|under \d|bottom|maximum|minimum|soon|late|long|date|ever|achiev\w*|meet)\b/i.test(question))
+    input.ask = input.years.length === 1 ? "value" : "trend";
   const story = new Story(input);
   const { ask } = input;
   const several = story.variables.length > 1 || story.regions.length > 1;
-  const share = story.variables.length > 1 && asksShare.test(input.question) ? composeShare(story) : undefined;
+  // "And in 2050?" after a share: a total next to its own parts is only ever fetched for a share.
+  const partsOf = question.split(/\s+/).length <= 5 && story.variables.slice(1).every((v) => v.startsWith(`${story.variables[0]}|`));
+  const share = story.variables.length > 1 && (asksShare.test(question) || partsOf) ? composeShare(story) : undefined;
   const overtakes = /\b(overtak\w*|surpass\w*|outgrow\w*)\b/i.test(input.question) && several;
   const body = !story.all.length
     ? empty(story)
