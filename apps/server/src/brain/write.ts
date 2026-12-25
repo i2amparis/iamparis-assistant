@@ -85,10 +85,13 @@ export async function writeAnswer(
   write: Complete | undefined,
   trace: Decision[],
   onText?: (piece: string) => void,
+  /** Whether the best passage may be quoted when nothing can be written: always, or only without a model. */
+  quotable: "always" | "offline" | "never" = "always",
 ): Promise<Written | undefined> {
   const used = passages.slice(0, 3).map((p) => ({ ...p, text: excerpt(p.text, 95) }));
   if (!used.length) return undefined;
   let refused = "No local model is available.";
+  let offline = true;
   // Sentences are shown as they are finished, and only once they pass the check.
   let pending = "";
   let failed = false;
@@ -109,13 +112,14 @@ export async function writeAnswer(
         system: writePrompt,
         user: `Passages:\n${used.map((p, i) => `[${i + 1}] ${p.title}${p.heading ? `, ${p.heading}` : ""}: ${p.text.replace(/\n+/g, " ")}`).join("\n")}\nQuestion: ${question.slice(0, 400).replace(/\n+/g, " ")}`,
         prefill: "Answer:",
-        stop: ["###", "\nPassages", "\nQuestion"],
+        stop: ["\n", "###"],
         maxTokens: 170,
         onText: (piece) => show(piece),
       });
+      offline = false;
       // A reply cut off by the length limit keeps its whole sentences.
       const whole = done.tokens.output >= 170 ? (/^[\s\S]*[.!?](?:\s*\[\d+\])*/.exec(done.text)?.[0] ?? "") : done.text;
-      const text = whole.replace(/\s*[—–]\s*/g, ", ").replace(/\s+/g, " ").trim();
+      const text = whole.replace(/\s*—\s*|\s+–\s+/g, ", ").replace(/\s+/g, " ").trim();
       const sentences = sentencesOf(text);
       const problems = sentences.map((one) => problemWith(one, used, question));
       // A weak later sentence is dropped; the answer stands on its first one.
@@ -147,6 +151,7 @@ export async function writeAnswer(
     } catch {
       refused = "The local model could not be reached.";
     }
+  if (quotable === "never" || (quotable === "offline" && !offline)) return undefined;
   trace.push({ subject: "answer", question: "Quote the best passage instead.", options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted", reason: refused });
   const [headline, rest] = splitHeadline(excerpt(used[0].text, 70));
   return { headline, text: rest ? `${rest} [1]` : `More on this in the source [1].`, sources: [sourceOf(used[0], 1)] };

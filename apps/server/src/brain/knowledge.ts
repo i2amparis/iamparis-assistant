@@ -115,6 +115,9 @@ const PHRASES: [RegExp, string][] = [
   [/\bpolicy[\s-]makers?\b/g, " policymaker "],
   [/\be-?mail\b/g, " email "],
   [/\bopen[\s-]source\b/g, " opensource "],
+  [/\bfinanc(e|ing) costs?\b|\bcosts? of (finance|financing|borrowing)\b|\binterest rates?\b/g, " cost capital financing "],
+  [/\b(own|your|my) roofs?\b|\brooftop\b/g, " rooftop prosumer "],
+  [/\blate\b/g, " delay "],
   [/\bsource code\b|\bgit ?hub\b/g, " sourcecode "],
 ];
 /** Subscript digits (CO₂) and accents are written plainly. */

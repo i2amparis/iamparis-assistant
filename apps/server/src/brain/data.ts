@@ -4,6 +4,8 @@ import { curatedPick, headlineScenarios, isGeneralStudy, scenarioLabel } from ".
 import type { Results } from "../tools/results.ts";
 import { inEu, namedFacets } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
+import { median } from "./insight.ts";
+import { modelLabel } from "./names.ts";
 import { adds, type Request } from "./understand.ts";
 import { mixOf, onlyPartOf, resolveVariable, splitTopics } from "./variables.ts";
 
@@ -97,6 +99,40 @@ export function studiesNamed(text: string): Named {
   };
 }
 
+const ranksPlaces = /\b(which|what|top|biggest|largest|highest|lowest|most|least|main)\b[^?]*\b(countr(y|ies)|nations?|emitters?|polluters?|member states?)\b/i;
+const groups = /^(OECD|ASIA|LAM|MAF|REF|ROW|WEU|EEU|CPA|SAS|PAS|PAO|FSU|MEA|AFR|LAC)$/;
+const isCountry = (r: string) => {
+  const name = regionName(r) ?? r;
+  return /^[A-Z]{3}$/.test(r) && !groups.test(r) && name !== r && !/\b(rest|other|and|union|world|region)\b/i.test(name);
+};
+/** Models report some variables in different units; the unit most of them use is kept. */
+export function oneUnit(all: ResultRow[]): { rows: ResultRow[]; notes: string[] } {
+  // "US$2010/t CO2" and "US$2010/tCO2" are one unit in two spellings.
+  const spelled = new Map<string, string>();
+  for (const r of all) if (!spelled.has(r.unit.replace(/\s+/g, ""))) spelled.set(r.unit.replace(/\s+/g, ""), r.unit);
+  all = all.map((r) => ({ ...r, unit: spelled.get(r.unit.replace(/\s+/g, ""))! }));
+  const byUnit = new Map<string, Set<string>>();
+  for (const r of all) byUnit.set(r.unit, (byUnit.get(r.unit) ?? new Set()).add(r.modelName));
+  if (byUnit.size < 2) return { rows: all, notes: [] };
+  const [unit, kept] = [...byUnit].sort((a, b) => b[1].size - a[1].size)[0];
+  const dropped = [...new Set(all.map((r) => r.modelName))].filter((m) => !kept.has(m)).map(modelLabel);
+  return {
+    rows: all.filter((r) => r.unit === unit),
+    notes: dropped.length ? [`${dropped.join(", ")} ${dropped.length === 1 ? "reports" : "report"} this in another unit and ${dropped.length === 1 ? "is" : "are"} left out.`] : [],
+  };
+}
+/** The countries with the highest (or lowest) median across models in one year. */
+function topPlaces(rows: ResultRow[], scenario: string, year: string, lowest: boolean, n: number): ResultRow[] {
+  const at = new Map<string, number[]>();
+  for (const r of rows) {
+    const value = r.years[year];
+    if (r.scenario === scenario && typeof value === "number") at.set(r.region, [...(at.get(r.region) ?? []), value]);
+  }
+  const ranked = [...at].map(([region, values]) => [region, median(values)] as const).sort((a, b) => (lowest ? a[1] - b[1] : b[1] - a[1]));
+  const top = ranked.slice(0, Math.max(3, Math.min(n, 8))).map(([region]) => region);
+  return top.flatMap((region) => rows.filter((r) => r.region === region && r.scenario === scenario));
+}
+
 const defaultRegions = ["World", "EU"];
 const maxSeries = 24;
 
@@ -138,6 +174,8 @@ export async function findData(
       ...workspaces.filter((w) => !/^demo/.test(w.code)).map((w) => w.code),
     ]),
   ];
+  const ranking = ranksPlaces.test(text) && !request.models.length;
+  const inEurope = wantsEu || /\b(eu|european|member states?)\b/i.test(text);
   const general = named.codes ? order : order.slice(0, (keep.study ? 1 : 0) + 2 + wide.length);
 
   type Option2 = { code: string; variables: string[]; regions: string[]; region: string[]; lacking: string[] };
@@ -147,6 +185,10 @@ export async function findData(
     const variables = mix ?? topics.map((t) => resolveVariable(t, available, code)).filter((v): v is string => Boolean(v));
     if (!variables.length || (!mix && variables.length < topics.length)) return undefined;
     const regions = await distinct("region", { workspace_code: [code], variable: [...new Set(variables)] });
+    if (ranking) {
+      const countries = regions.filter((r) => isCountry(r) && (!inEurope || inEu(norm(regionName(r) ?? r))));
+      return countries.length > 2 ? { code, variables: [...new Set(variables)].slice(0, 1), regions, region: countries, lacking: [] } : undefined;
+    }
     const wanted = request.places.map((p) => [p, regionFor(p, regions)] as const);
     const region = [...new Set(wanted.flatMap(([, r]) => (r ? [r] : [])))];
     if (!request.places.length) {
@@ -159,6 +201,20 @@ export async function findData(
     options.find((o) => o && o.region.length && !o.lacking.length) ?? undefined;
   let seen = await Promise.all(general.map(look));
   let best = pick(seen);
+  // A model or scenario that is named decides between studies: one that has it goes first.
+  if (best && !named.codes && (request.models.length || request.scenarios.length)) {
+    const fits = seen.filter((o): o is Option2 => Boolean(o?.region.length && !o.lacking.length)).slice(0, 6);
+    const met = await Promise.all(
+      fits.map(async (o) => {
+        const base = { workspace_code: [o.code], variable: o.variables, region: o.region };
+        const [models, scenarios] = await Promise.all([distinct("modelName", base), distinct("scenario", base)]);
+        return request.models.filter((m) => modelFor(m, models)).length + request.scenarios.filter((s) => scenarioFor(s, scenarios, o.code)).length;
+      }),
+    );
+    const first = Math.max(0, fits.indexOf(best));
+    const top = Math.max(...met);
+    if (met[first] < top) best = fits[met.indexOf(top)];
+  }
   if (!best && general.length < order.length) {
     seen = [...seen, ...(await Promise.all(order.slice(general.length).map(look)))];
     best = pick(seen);
@@ -229,15 +285,13 @@ export async function findData(
   // Several places or several variables already make several lines: one scenario is enough.
   if (assumed.includes("scenario") && (best.region.length > 1 || best.variables.length > 1)) scenario = scenario.slice(0, 1);
 
-  let rows: ResultRow[] = await api.rows({ ...base, modelName, scenario });
-  const notes: string[] = [];
-  const byUnit = new Map<string, Set<string>>();
-  for (const r of rows) byUnit.set(r.unit, (byUnit.get(r.unit) ?? new Set()).add(r.modelName));
-  if (byUnit.size > 1) {
-    const [unit, kept] = [...byUnit].sort((a, b) => b[1].size - a[1].size)[0];
-    const dropped = [...new Set(rows.map((r) => r.modelName))].filter((m) => !kept.has(m));
-    rows = rows.filter((r) => r.unit === unit);
-    if (dropped.length) notes.push(`${dropped.join(", ")} ${dropped.length === 1 ? "reports" : "report"} this in another unit and ${dropped.length === 1 ? "is" : "are"} left out.`);
+  const same = oneUnit(await api.rows({ ...base, modelName, scenario }));
+  let { rows } = same;
+  const { notes } = same;
+  if (ranking) {
+    rows = topPlaces(rows, scenario[0], request.years.length === 1 ? request.years[0] : "2050", request.ask === "lowest", Number(/\btop (\d+)\b/i.exec(text)?.[1] ?? 6));
+    best.region = [...new Set(rows.map((r) => r.region))];
+    notes.push("Ranked by the median of the models, among the countries this study reports separately.");
   }
   if (modelName.length * scenario.length > maxSeries && assumed.includes("scenario")) scenario = scenario.slice(0, 1);
   rows = rows.filter((r) => scenario.includes(r.scenario) && Object.values(r.years).some((v) => v !== null));

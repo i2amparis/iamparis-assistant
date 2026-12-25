@@ -64,6 +64,8 @@ export function enrich(topic: string, text: string): string {
     const sector = sectors.find(([p]) => p.test(said));
     if (sector) extra.push(sector[0].exec(said)![0]);
   }
+  // "Both for transport emissions" is not about the energy transport uses.
+  if (candidatePaths(topic).length && !/\b(emissions?|co2|carbon|ghgs?|gases|net[- ]zero|price|sequestration|ccs)\b/.test(t) && /\bemissions?\b/.test(said)) return `${[topic, ...extra].join(" ").replace(/\b(energy )?(use|demand|consumption)\b/i, "").trim()} emissions`;
   if (first(sources, t)) {
     add(/\b(capacity|installed)\b/, "capacity");
     if (extra.at(-1) === "capacity") return `${topic.replace(/\b(electricity )?generation\b/i, "").trim()} ${extra.join(" ")}`;
@@ -100,6 +102,7 @@ export function candidatePaths(topic: string): string[] {
     return ["Carbon Sequestration|CCS", "Carbon Sequestration"];
   if (has(/\b(prices?|tax|cost of carbon|carbon cost)\b/)) {
     if (has(/\b(carbon|co2|emissions?|ets)\b/) || has(/\btax\b/)) return ["Price|Carbon"];
+    if (source === "Solar" || source === "Wind") return [`Capital Cost|Electricity|${source}`, `Capital Cost|Electricity|${source}|PV`, `Capital Cost|Electricity|${source}|Onshore`];
     if (electric) return ["Price|Secondary Energy|Electricity", "Price|Final Energy|Residential and Commercial|Residential|Electricity"];
     if (hydrogen) return ["Price|Secondary Energy|Hydrogen"];
     if (source) return [`Price|Primary Energy|${source}`, `Price|Secondary Energy|${source}`];
@@ -117,8 +120,15 @@ export function candidatePaths(topic: string): string[] {
       "Investment",
       "Investment|Energy Supply",
     ];
-  const land = has(/\bforests?\b/) ? "Forest" : has(/\bcropland|crops?\b/) ? "Cropland" : has(/\bpasture|grazing\b/) ? "Pasture" : has(/\bbuilt[- ]up\b/) ? "Built-up Area" : undefined;
-  if (land && has(/\b(area|cover|land)\b/) && !has(/\bemissions?\b/)) return [`Land Cover|${land}`];
+  const land = has(/\bforests?\b/) ? "Forest" : has(/\b(cropland|crops?|farmland|fields)\b/) ? "Cropland" : has(/\bpasture|grazing\b/) ? "Pasture" : has(/\bbuilt[- ]up\b/) ? "Built-up Area" : undefined;
+  if (land && !has(/\b(emissions?|emit\w*|co2|carbon|capacity)\b/)) return [`Land Cover|${land}`, "Emissions|CO2|AFOLU"];
+  // What a study measures of a product: "steel production".
+  const product = /\b(steel|cement|plastics?|chemicals?|aluminium|ammonia)\b/.exec(t)?.[1];
+  if (product && has(/\b(production|output|produc\w+|made|demand)\b/) && !has(/\bemissions?\b/)) {
+    const name = product[0].toUpperCase() + product.slice(1).replace(/s$/, "");
+    return [`Production|${name}`, `Production|${name}s`, ...(name === "Cement" ? ["Production|Non-Metallic Minerals|Cement"] : [])];
+  }
+  if (source && has(/\bcosts?\b/)) return [`Capital Cost|Electricity|${source}`, `Capital Cost|Electricity|${source}|PV`, `Investment|Energy Supply|Electricity|${source}`];
   if (has(/\b(imports?|exports?)\b/) && !has(/\bemission/)) {
     const flow = has(/\bimport/) ? "Import" : "Export";
     return [...(has(/\benergy\b/) || source ? [`${flow}|Energy`] : []), flow];
@@ -191,10 +201,15 @@ const narrower: [RegExp, RegExp, string][] = [
 export const onlyPartOf = (topic: string, variable: string) =>
   narrower.find(([said, path]) => said.test(topic) && !path.test(variable))?.[2];
 
+const sectorPaths = ["Emissions|CO2|Energy|Supply|Electricity", "Emissions|CO2|Energy|Demand|Transportation", "Emissions|CO2|Energy|Demand|Industry", "Emissions|CO2|Energy|Demand|Residential and Commercial"];
 const mixSources = ["Coal", "Gas", "Oil", "Nuclear", "Hydro", "Biomass", "Wind", "Solar"];
 /** "Energy mix", "electricity by source": the variables that make up the whole. */
 export function mixOf(topic: string, available: string[]): string[] | undefined {
-  if (!/\b(mix|by (source|fuel|technology)|sources of|breakdown|shares? of)\b/i.test(topic)) return undefined;
+  if (/\bsectors?\b/i.test(topic) && !/\b(transport|industr\w+|buildings?|power|electricity|residential) sectors?\b/i.test(topic) && /\b(which|what|by|per|each|emissions?|biggest|most|least)\b/i.test(topic)) {
+    const found = sectorPaths.filter((v) => available.includes(v));
+    return found.length >= 3 ? found : undefined;
+  }
+  if (!/\b(mix|by (source|fuel|technology)|(biggest|main|largest|top) sources?|sources of|source of (electricity|power|energy)|breakdown|shares? of|centrali[sz]ed|what replaces)\b/i.test(topic)) return undefined;
   const root = /\b(electric\w*|power|generation)\b/i.test(topic) ? "Secondary Energy|Electricity" : "Primary Energy";
   const found = mixSources.map((s) => `${root}|${s}`).filter((v) => available.includes(v));
   return found.length >= 3 ? found : undefined;

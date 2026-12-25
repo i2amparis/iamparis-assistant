@@ -3,7 +3,8 @@ import { knownRegions, matchOption, mentions, projectLabel } from "../tools/cata
 import { namedFacets } from "../tools/studies.ts";
 import { asksForTool } from "../turn/apps.ts";
 import type { Complete } from "./llm.ts";
-import { modelIndex } from "./knowledge.ts";
+import { modelIndex, searchKnowledge } from "./knowledge.ts";
+import { regionLabel } from "./names.ts";
 import { understandPrompt } from "./prompts.ts";
 import { candidatePaths, enrich } from "./variables.ts";
 
@@ -92,6 +93,11 @@ export function parseLine(line: string, confidence = 1): Request | undefined {
 }
 
 const wordsOf = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+/** "muse gcam tiam solar": next to other model names, an everyday word is one too. */
+const listsModels = (text: string, everyday: Set<string>, families: Set<string>) => {
+  const low = new Set([...families].map((f) => f.toLowerCase()));
+  return wordsOf(text).filter((w) => w.length > 2 && low.has(w) && !everyday.has(w)).length > 1;
+};
 /** Models named in the text by full or family name ("TIAM" for TIAM-Grantham), as typed. */
 export function modelsNamed(text: string): string[] {
   const said = new Set(wordsOf(text));
@@ -101,19 +107,27 @@ export function modelsNamed(text: string): string[] {
   return [...families].filter((f) => {
     const low = f.toLowerCase();
     if (low.length < 3 || !said.has(low)) return false;
-    return !everyday.has(low) || new RegExp(`\\b${f}\\b`).test(text) || wordsOf(text).length <= 4;
+    return !everyday.has(low) || new RegExp(`\\b${f}\\b`).test(text) || wordsOf(text).length <= 4 || listsModels(text, everyday, families);
   });
 }
 
 const dataWords =
   /\b(emission|emit|co2|carbon|ghg|greenhouse|methane|energy|electric|power|generation|capacity|solar|wind|nuclear|coal|oil|gas|hydrogen|biomass|gdp|population|price|investment|demand|consumption|temperature|warming|ccs)/i;
 
+/** Places the text names, by the names people use. */
+export function placesIn(text: string): string[] {
+  const places = knownRegions.filter((r) => matchOption([r], text)).map((r) => regionLabel(r.id));
+  if (/\b(US|USA|U\.S\.|America)\b/.test(text) && !places.some((p) => /united states/i.test(p))) places.push("United States");
+  if (/\b(eu|europe|european|european union)\b/i.test(text) && !places.some((p) => /^(eu|europe)/i.test(p))) places.push("EU");
+  if (/\b(the world|world|worldwide|globally|global(?! (south|north|warming)))\b/i.test(text) && !places.some((p) => /^world$/i.test(p))) places.push("World");
+  // "Europe" and "the world" have many codes; people mean the EU and the whole world.
+  return [...new Set(places.map((p) => (/^(the )?(world|global)/i.test(p) ? "World" : /^europe( |$)|^eu\b/i.test(p) ? "EU" : p)))];
+}
+
 /** Read a message by its wording alone: used without a model, and to correct one. */
 export function byRules(text: string, before?: Request): Request {
   const t = text.toLowerCase();
-  const places = knownRegions.filter((r) => matchOption([r], text)).map((r) => r.detail ?? r.id);
-  if (!places.length && /\b(eu|europe|european union)\b/i.test(text)) places.push("EU");
-  if (!places.length && /\b(world|global|globally|worldwide)\b/i.test(text)) places.push("World");
+  const places = placesIn(text);
   const models = modelsNamed(text);
   const years = yearsIn(text);
   const ask: AskKind = /\b(highest|most|largest|biggest|top|max\w*)\b/.test(t)
@@ -202,6 +216,7 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.ask = out.ask === "value" ? "trend" : out.ask;
     out.years = Array.from({ length: Number(typed[0]) - 2000 + 1 }, (_, i) => String(2000 + i));
   }
+  settle(out, text, before);
   if (out.act === "data" && !out.ask) out.ask = typed.length === 1 ? "value" : "trend";
   if (out.act === "data" && out.ask === "value" && out.years.length !== 1) out.ask = "trend";
   // "Net zero emissions in the EU in the net zero study" wants the numbers, not the summary.
@@ -209,7 +224,9 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.act === "study" &&
     out.places.length &&
     candidatePaths(text).length &&
-    !/\b(find|found|findings?|conclu\w+|say|says|said|about|which|what)\b/i.test(text)
+    !/\b(find|found|findings?|conclu\w+|say|says|said|about|which|what)\b/i.test(text) &&
+    !/^\s*(can|could|does|do|is|are|will|would|should|how|why)\b/i.test(text) &&
+    (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) < 25
   )
     Object.assign(out, { act: "data", ask: "trend" });
   const measured = candidatePaths(text).length > 0;
@@ -227,8 +244,8 @@ export function guard(read: Request, text: string, before?: Request): Request {
   }
   if (out.act === "model" && !out.models.length && /\bstudy\b/i.test(text)) out.act = "study";
   // "Model" is the act a small model falls back to; without the word or a name it is not one.
-  if (out.act === "model" && !out.models.length && !/\bmodels?\b|\bmodell/i.test(text) && !before?.models.length)
-    Object.assign(out, measured && byRules(text).places.length ? { act: "data", ask: "trend" } : { act: "study" });
+  if (out.act === "model" && !modelsNamed(text).length && !/\bmodels?\b|\bmodell/i.test(text) && (before?.act !== "model" || measured) && !namedFacets("project", text).length)
+    Object.assign(out, /^\s*(what if|which scenarios?)\b/i.test(text) ? { act: "study" } : measured && placesIn(text).length ? { act: "data", ask: "trend", places: placesIn(text) } : { act: "explain", models: [] });
   if (out.act === "platform" && /\bmodels\b/i.test(text) && !howTo && !/\b(upload|add|accura\w+|trust|reliab\w+|results?)\b/i.test(text)) out.act = "model";
   if (/\bpeer[- ]review|\bharmoni[sz]/i.test(text) && out.act !== "study") out.act = "platform";
   if (out.act === "study" && /\bprojects?\b/i.test(text) && !/\bstud(y|ies)\b/i.test(text)) out.act = "platform";
@@ -262,6 +279,50 @@ export function guard(read: Request, text: string, before?: Request): Request {
   if (out.act === "model" && /\bscenarios?\b/i.test(text) && !out.models.length && !mentions(text, "model"))
     out.act = "explain";
   return out;
+}
+
+const goal = /\b(1\.5|2|two)\s*(°|degrees?)?\s*(c\b|degrees?|target|goal)|\bparis (goals?|targets?|agreement goals?)\b/i;
+/** Wordings whose meaning is plain, whatever the model made of them. */
+function settle(out: Request, text: string, before?: Request): void {
+  const said = placesIn(text);
+  out.places = [...new Set(out.places.map((p) => placesIn(p)[0] ?? p))];
+  const measured = candidatePaths(text).length > 0;
+  const about = ["data", "study", "studies", "tool"].includes(out.act);
+  if (about && said.length && !said.every((p) => out.places.some((q) => q.toLowerCase() === p.toLowerCase()))) {
+    // A place that is named is meant: the model drops one now and then.
+    const extra = out.places.filter((q) => !said.some((p) => p.toLowerCase() === q.toLowerCase()) && !/^world$/i.test(q));
+    out.places = said.length === 1 && extra.length ? [...new Set([...extra, ...said])] : said;
+  }
+  if (/^\s*what if\b/i.test(text) && out.act === "data") out.act = "study";
+  const toolWord = /\b(tools?|apps?|applications?|packages?|python|maps?|dashboards?|games?|datasets?|databases?|viewers?|explorers?|calculators?|simulators?|software|websites?|library|platforms?|quiz|trackers?|atlas)\b/i;
+  if (out.act === "tool" && !toolWord.test(text) && before?.act !== "tool")
+    Object.assign(out, measured && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) < 14 ? { act: "data", ask: out.ask ?? "trend", topic: candidatePaths(out.topic).length ? out.topic : text } : { act: "study" });
+  if (["study", "studies"].includes(out.act) && measured && (/^\s*(and |now |ok |please )*(show|plot|draw|chart|graph)\b/i.test(text) || (before?.act !== undefined && /^\s*(and|what about|how about)\b/i.test(text))) && !/\bstud(y|ies)|report|finding|find\b/i.test(text)) {
+    Object.assign(out, { act: "data", ask: "trend", topic: candidatePaths(out.topic).length ? out.topic : byRules(text).topic });
+    if (!said.length && before?.places.length) out.places = before.places;
+    if (before?.act === "model" && !out.models.length) out.models = before.models;
+  }
+  if (out.act === "studies" && /^\s*(does|do|can|could|is|are|will|would|should|how|why)\b/i.test(text) && !/\bstud(y|ies)\b|\b(i|my|we|our)\b/i.test(text)) out.act = "study";
+  if (["studies", "study"].includes(out.act) && /^\s*(where|how) (can|could|do) (i|we) (compare|see|look up|explore|check|track|find)\b/i.test(text) && !measured && !/\bstud(y|ies)\b/i.test(text)) out.act = "tool";
+  if (out.act === "studies" && !/\bstud(y|ies)\b|\b(i|i'm|im|my|we|our)\b/i.test(text) && !measured && !said.length && wordsOf(text).length > 6) out.act = "study";
+  if (out.act === "data" || (measured && out.act === "explain")) {
+    if (goal.test(text) && !/\b(scenario|when|coal|gas|oil|emissions?)\b/i.test(text)) Object.assign(out, { act: "data", ask: "trend", topic: "global mean temperature", places: said.length ? said : ["World"] });
+  }
+  const pledges = /\b(pledges?|ndcs?|commitments?|climate polic(y|ies)|current polic(y|ies))\b/i;
+  if (["data", "study", "explain"].includes(out.act) && pledges.test(text) && /\b(difference|matter|enough|effect|impact|help)\b/i.test(text) && !/\bstud(y|ies)\b/i.test(text) && !/\bwhat('s| is| are)\b.*\bbetween\b/i.test(text)) {
+    if (!candidatePaths(out.topic).length || pledges.test(out.topic)) out.topic = "CO2 emissions";
+    Object.assign(out, { act: "data", ask: "compare", places: out.places.length ? out.places : ["World"], scenarios: ["current policies", "NDC pledges"] });
+  }
+  if (out.act !== "data") return;
+  if (/\b(instead of|compared (to|with)|versus|vs)\b/i.test(text) && ["trend", "when"].includes(out.ask ?? "trend")) out.ask = "compare";
+  if (/\b(agree|disagree|spread|diverge|consensus)\b/i.test(text)) out.ask = "agreement";
+  if (/\b(below|under|less than|lower than)\s+\d/i.test(text) && /\b(when|year|get|fall|drop|go|reach|stay)\w*\b/i.test(text) && !goal.test(text)) out.ask = "when";
+  if (
+    out.ask === "trend" &&
+    yearsIn(text).length === 1 &&
+    !/\b(chang\w*|trend|until|till|by|up to|evol\w*|develop\w*|over time|path\w*|grow\w*|fall\w*|ris\w+|since|from|through|graph|chart|plot|show)\b/i.test(text)
+  )
+    out.ask = "value";
 }
 
 /** Read a message with the local model, falling back to wording rules when it cannot answer. */

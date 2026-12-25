@@ -34,12 +34,14 @@ for (const message of args) {
   }
   conversation = next;
   const r = next.messages.at(-1).reply;
-  console.log(`[${r.kind} ${ms}ms] ${r.title ? `${r.title}: ` : ""}${r.text}`);
+  console.log(`[${r.kind} ${ms}ms] ${r.headline ? `**${r.headline}** ` : r.title ? `${r.title}: ` : ""}${r.text}`);
   for (const f of (r.facts ?? []).slice(0, 6)) console.log("  •", f);
-  if (r.plan) console.log(`  plan: ${r.plan.rows.length} rows ${JSON.stringify(r.filters).slice(0, 300)}`);
-  if (r.studies) console.log("  studies:", r.studies.map((s) => s.title).join(" | "));
-  if (r.apps) console.log("  apps:", r.apps.map((a) => a.title).join(" | "));
-  if (r.actions) console.log("  actions:", r.actions.map((a) => `${a.label}→${a.path ?? a.type}`).join(" | "));
-  if (r.options) console.log("  options:", r.options.slice(0, r.featured ?? 6).map((o) => o.label).join(" | "), r.options.length);
-  if (r.followups) console.log("  next:", r.followups.map((o) => o.label ?? o).join(" | "));
+  for (const b of r.blocks ?? []) console.log("  ▪", JSON.stringify(b).slice(0, 260));
+  if (r.scope?.length) console.log("  scope:", r.scope.map((c) => `${c.changed ? "*" : ""}${c.label}=${c.value}`).join(" · "));
+  for (const n of r.notes ?? []) console.log("  note:", n);
+  if (r.sources?.length) console.log("  sources:", r.sources.map((s) => s.title).join(" | "));
+  if (r.plan) console.log(`  plan: ${r.plan.rows.length} rows ${JSON.stringify(r.filters).slice(0, 240)}`);
+  for (const l of r.links ?? []) console.log("  link:", l.label, l.href);
+  if (r.options?.length) console.log("  options:", r.options.map((o) => o.label).join(" | "));
+  if (r.followups?.length) console.log("  next:", r.followups.map((f) => f.label ?? f).join(" | "));
 }
