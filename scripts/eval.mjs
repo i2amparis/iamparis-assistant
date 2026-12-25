@@ -71,9 +71,9 @@ async function newBot(query) {
   const c = await (await fetch(`http://127.0.0.1:8788/api/conversations/${conv.id}/turn`, { method: "POST", headers, body: JSON.stringify({ text: query, context: { path: "/" } }) })).json();
   const ms = Math.round(performance.now() - t);
   const reply = c.messages.at(-1).reply;
-  const route = c.draft || ["result", "review"].includes(reply.kind) || reply.filters ? "data"
-    : reply.source === "IAMPARIS model registry" || c.pending?.kind === "model" ? "model"
-    : ["navigation", "answer"].includes(reply.kind) || ["navigation", "answer"].includes(c.pending?.kind) ? "site"
+  const route = reply.kind === "result" ? "data"
+    : reply.sources?.[0]?.kind === "model" ? "model"
+    : ["navigation", "answer"].includes(reply.kind) ? "site"
     : "none";
   return { ms, route, variable: c.draft?.filters?.variable?.[0], region: c.draft?.filters?.region?.[0], kind: reply.kind };
 }

@@ -1,19 +1,6 @@
 import { dimensions, type Draft, type Plan, type ResultRow } from "../shared/types.ts";
 import { workspaces } from "../tools/catalog.ts";
 
-/** Extract literal years and bounded year ranges without inventing a time horizon. */
-export function requestedYears(text: string): string[] {
-  const range = text.match(/\b((?:19|20|21)\d{2})\s*(?:to|through|[-–])\s*((?:19|20|21)\d{2})\b/i);
-  if (range) {
-    const start = Number(range[1]),
-      end = Number(range[2]);
-    if (end < start || end - start > 200)
-      throw new Error("Choose a year range in ascending order, at most 200 years long.");
-    return Array.from({ length: end - start + 1 }, (_, i) => String(start + i));
-  }
-  return [...new Set(text.match(/\b(?:19|20|21)\d{2}\b/g) ?? [])];
-}
-
 /** Validate each selected scenario and requested year against returned observations before export. */
 export function buildPlan(draft: Draft, input: ResultRow[]): Plan {
   const rows = input.filter((row) =>

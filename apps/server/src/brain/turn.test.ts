@@ -1,0 +1,299 @@
+import { describe, expect, it } from "vitest";
+import type { ChartContext, Conversation, Filters, Reply, ResultRow } from "../shared/types.ts";
+import type { Results } from "../tools/results.ts";
+import { filterStudies } from "../tools/studies.ts";
+import { answerTurn } from "./answer.ts";
+
+/*
+ * Whole turns without a model: what the wording rules and the data lookup must get right whoever
+ * reads the question.
+ */
+
+type Study = Record<"variable" | "region" | "modelName" | "scenario", string[]>;
+const main: Study = {
+  variable: [
+    "Capacity|Electricity|Solar",
+    "Emissions|CO2",
+    "Emissions|CO2|Energy|Demand|Transportation",
+    "Final Energy",
+    "Secondary Energy|Electricity",
+    "Secondary Energy|Electricity|Solar",
+    "Secondary Energy|Electricity|Wind",
+  ],
+  region: ["World", "EU", "DEU", "IND", "India"],
+  modelName: ["e3me", "gcam"],
+  scenario: ["PR_Baseline", "PR_CurPol_CP", "PR_CurPol_EI", "PR_NDC_CP"],
+};
+/** What each study publishes; every other study has nothing. */
+const published: Record<string, Study> = {
+  "world-headed": main,
+  "eu-headed": { ...main, region: ["EU"], scenario: ["PR_WWH_CP", "PR_WWH_NDC"] },
+  "transp-transf": { ...main, variable: ["Emission Factor|CO2|Tailpipe|Diesel Car"] },
+  "circularity-in-eu-plastic-packaging": {
+    variable: ["Waste Generation|Plastics"],
+    region: ["EU"],
+    modelName: ["M"],
+    scenario: ["S"],
+  },
+};
+const fields = ["variable", "region", "modelName", "scenario"] as const;
+/** "India" by name is listed but empty, and e3me ran one scenario of the world study. */
+const has = (r: ResultRow) =>
+  r.region !== "India" &&
+  !(r.workspace_code === "world-headed" && r.modelName === "e3me" && r.scenario !== "PR_CurPol_CP");
+function rowsOf(filters: Filters): ResultRow[] {
+  return (filters.workspace_code ?? Object.keys(published)).flatMap((code) => {
+    const study = published[code];
+    if (!study) return [];
+    let rows = [
+      { workspace_code: code, unit: "Mt CO2/yr", years: { "2030": 10, "2040": 8, "2050": 5 } },
+    ] as unknown as ResultRow[];
+    for (const f of fields)
+      rows = rows.flatMap((r) =>
+        study[f]
+          .filter((v) => !filters[f] || filters[f].includes(v))
+          .map((v) => ({ ...r, [f]: v })),
+      );
+    return rows.filter(has);
+  });
+}
+const api: Results = {
+  distinct: async (d, filters) => [...new Set(rowsOf(filters).map((r) => r[d]!))].sort(),
+  rows: async (filters) => rowsOf(filters),
+};
+const conversation = (): Conversation => ({ id: "test", title: "Test", messages: [] });
+/** One turn, kept in the conversation as the API keeps it. */
+async function say(
+  c: Conversation,
+  text: string,
+  {
+    results = api,
+    path = "/",
+    chart,
+  }: { results?: Results; path?: string; chart?: ChartContext } = {},
+): Promise<Reply> {
+  const reply = await answerTurn(c, { text, context: { path, chart } }, { api: results });
+  c.messages.push(
+    { id: `${c.messages.length}`, role: "user", text },
+    { id: `${c.messages.length + 1}`, role: "assistant", text: reply.text, reply },
+  );
+  return reply;
+}
+const once = (text: string, options?: Parameters<typeof say>[2]) =>
+  say(conversation(), text, options);
+
+describe("numbers", () => {
+  it("answers a full request in one turn, with a chart to open", async () => {
+    const reply = await once("Compare CO2 emissions in Europe in 2050");
+    expect(reply.kind).toBe("result");
+    expect(reply.filters).toMatchObject({
+      workspace_code: ["eu-headed"],
+      variable: ["Emissions|CO2"],
+      region: ["EU"],
+    });
+    expect(reply.actions?.[0]).toMatchObject({
+      type: "chart.apply",
+      patch: { selectedWorkspace: "eu-headed" },
+    });
+    expect(reply.followups!.length).toBeGreaterThanOrEqual(2);
+  });
+  it("assumes the world and the study's main scenarios, and marks them as assumed", async () => {
+    const reply = await once("CO2 emissions");
+    expect(reply.filters).toMatchObject({
+      region: ["World"],
+      scenario: ["PR_CurPol_CP", "PR_NDC_CP"],
+    });
+    const assumed = reply.scope!.filter((chip) => chip.assumed).map((chip) => chip.key);
+    expect(assumed).toEqual(expect.arrayContaining(["workspace_code", "region", "scenario"]));
+  });
+  it("adds and narrows scenarios, keeping only models that ran them", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the world");
+    const more = await say(c, "add baseline");
+    expect(more.filters!.scenario).toEqual(["PR_CurPol_CP", "PR_NDC_CP", "PR_Baseline"]);
+    const fewer = await say(c, "only NDC");
+    expect(fewer.filters).toMatchObject({ scenario: ["PR_NDC_CP"], modelName: ["gcam"] });
+  });
+  it("narrows to one model and keeps the rest", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    const reply = await say(c, "only GCAM");
+    expect(reply.filters).toMatchObject({
+      modelName: ["gcam"],
+      region: ["EU"],
+      variable: ["Emissions|CO2"],
+    });
+  });
+  it("moves to a study that has the place asked for", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    const reply = await say(c, "same for Germany");
+    expect(reply.filters).toMatchObject({ workspace_code: ["world-headed"], region: ["DEU"] });
+  });
+  it("says so when no study has the place", async () => {
+    const reply = await once("CO2 emissions in Japan");
+    expect(reply.kind).toBe("answer");
+    expect(reply.headline).toMatch(/No study here publishes .* for Japan/);
+    expect(reply.plan).toBeUndefined();
+  });
+  it("keeps the detail that was named, and the region code that has data", async () => {
+    const reply = await once("CO2 emissions from transport in India");
+    expect(reply.filters).toMatchObject({
+      variable: ["Emissions|CO2|Energy|Demand|Transportation"],
+      region: ["IND"],
+    });
+  });
+  it("reads misspelled words as meant", async () => {
+    const reply = await once("co2 emisions in germny 2050");
+    expect(reply.trace[0]).toMatchObject({ subject: "spelling" });
+    expect(reply.filters).toMatchObject({ variable: ["Emissions|CO2"], region: ["DEU"] });
+  });
+  it("uses the study of a project that is named", async () => {
+    const reply = await once("TRANSIENCE results for plastic waste generation");
+    expect(reply.filters!.workspace_code).toEqual(["circularity-in-eu-plastic-packaging"]);
+  });
+  it("leaves out the model that reports another unit, and says so", async () => {
+    const mixed: Results = {
+      ...api,
+      distinct: async (d, f) => (d === "modelName" ? ["e3me", "gcam", "tiam"] : api.distinct(d, f)),
+      rows: async (f) => {
+        const rows = rowsOf({ ...f, modelName: ["gcam"] });
+        return ["e3me", "gcam", "tiam"].flatMap((modelName) =>
+          rows.map((r) => ({ ...r, modelName, unit: modelName === "tiam" ? "TWh/yr" : r.unit })),
+        );
+      },
+    };
+    const reply = await once("CO2 emissions in the EU", { results: mixed });
+    expect(reply.filters!.modelName).toEqual(["e3me", "gcam"]);
+    expect(reply.notes!.join(" ")).toMatch(/TIAM reports this in another unit and is left out/);
+  });
+});
+
+describe("the conversation", () => {
+  it("answers a definition in between and keeps the query", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    const before = structuredClone(c.draft);
+    expect((await say(c, "what's an NDC?")).headline).toContain("climate pledge");
+    expect(c.draft).toEqual(before);
+    expect((await say(c, "only GCAM")).filters!.region).toEqual(["EU"]);
+  });
+  it("keeps the query when the results service fails, and never says “not published”", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    const before = structuredClone(c.draft);
+    const down = async () => {
+      throw new Error("The IAMPARIS results service is unavailable.");
+    };
+    const reply = await say(c, "same for Germany", { results: { distinct: down, rows: down } });
+    expect(reply.kind).toBe("error");
+    expect(`${reply.headline} ${reply.text}`).not.toMatch(/publish/);
+    expect(reply.followups!.length).toBeGreaterThanOrEqual(2);
+    expect(c.draft).toEqual(before);
+  });
+  it("starts over on request", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    await say(c, "cancel");
+    expect(c.draft).toBeUndefined();
+    expect(c.last).toBeUndefined();
+  });
+  it("answers a button of the old version with a way on, changing nothing", async () => {
+    const c = conversation();
+    await say(c, "CO2 emissions in the EU");
+    const before = structuredClone(c.draft);
+    const reply = await answerTurn(c, { token: "old", option: "years" }, { api });
+    expect(reply.followups!.length).toBeGreaterThanOrEqual(2);
+    expect(c.draft).toEqual(before);
+  });
+});
+
+describe("the open chart", () => {
+  const chart: ChartContext = {
+    workspace: "eu-headed",
+    filters: { variable: ["Emissions|CO2"], region: ["EU"], scenario: ["PR_WWH_CP"] },
+    years: [2030, 2050],
+    visualizationType: "line",
+  };
+  it("says what it shows, from its own filters", async () => {
+    const reply = await once("What does my chart show?", { path: "/analysis", chart });
+    expect(reply.kind).toBe("result");
+    expect(reply.filters).toMatchObject({
+      workspace_code: ["eu-headed"],
+      scenario: ["PR_WWH_CP"],
+    });
+  });
+  it("switches its type through an action the person clicks", async () => {
+    const reply = await once("Make it a bar chart", { path: "/analysis", chart });
+    expect(reply.actions).toEqual([
+      {
+        type: "chart.apply",
+        label: "Show as bar chart",
+        patch: { visualizationType: "bar" },
+      },
+    ]);
+  });
+});
+
+describe("studies, tools, models and pages", () => {
+  it("reads sector and country from who someone is", async () => {
+    const reply = await once(
+      "I work on industry policy at the German economics ministry. Which studies matter to me?",
+    );
+    const [first] = filterStudies({ sector: ["industry"], region: ["germany"] });
+    expect(reply.kind).toBe("studies");
+    expect(reply.studies![0].code).toBe(first.code);
+    expect(reply.actions?.[0]).toMatchObject({
+      type: "navigate",
+      path: "/results?sector=industry&region=germany",
+    });
+  });
+  it("widens the region rather than return nothing, and says so", async () => {
+    expect(filterStudies({ sector: ["buildings"], region: ["greece"] })).toHaveLength(0);
+    const reply = await once("I work on buildings policy for the Greek government");
+    expect(reply.studies!.length).toBeGreaterThan(0);
+    expect(reply.text).toContain("None is only about Greece, so these are EU-wide.");
+  });
+  it("lists a project's studies", async () => {
+    const reply = await once("what studies does TRANSIENCE have?");
+    expect(reply.headline).toContain("6 studies fit TRANSIENCE");
+    expect(reply.actions?.[0]).toMatchObject({ path: "/results?project=transience" });
+  });
+  it("answers a named tool with its library page", async () => {
+    const reply = await once("where can I find Aqueduct?");
+    expect(reply.apps!.map((app) => app.title)).toEqual(["Aqueduct"]);
+    expect(reply.actions).toEqual([
+      { type: "navigate", label: "Open its page", path: reply.apps![0].path },
+    ]);
+  });
+  it("finds tools by what they are for and by type", async () => {
+    const ndc = await once("Is there a tool to explore countries' NDCs?");
+    expect(ndc.apps![0].title).toBe("NDC Explorer");
+    const maps = await once("are there apps with interactive maps for water?");
+    expect(maps.selection?.[0]).toMatchObject({
+      key: "type",
+      values: [{ id: "Interactive Maps" }],
+    });
+    for (const app of maps.apps!)
+      expect(app.chips.some((chip) => chip.label === "Interactive Maps")).toBe(true);
+  });
+  it("does not offer other tools for one the library does not have", async () => {
+    const reply = await once("where is the Frobnicator tool?");
+    expect(reply.apps).toBeUndefined();
+    expect(reply.headline).toMatch(/has nothing on/);
+  });
+  it("describes a model and links to its page", async () => {
+    const reply = await once("tell me about GCAM");
+    expect(reply.headline).toContain("Joint Global Change Research Institute");
+    expect(reply.actions?.[0]).toMatchObject({ type: "navigate", path: "/models/30" });
+  });
+  it.each([
+    ["where can I find TRANSIENCE?", "/results/transience"],
+    ["where can I find the application library?", "/application_library"],
+    ["where is the GraphMaker tool?", "/analysis"],
+  ])("opens a page only on a click: %s", async (text, path) => {
+    const reply = await once(text);
+    expect(reply.kind).toBe("navigation");
+    expect(reply.actions).toEqual([{ type: "navigate", label: "Go to page", path }]);
+  });
+});

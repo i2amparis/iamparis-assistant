@@ -1,12 +1,8 @@
 export const config = {
-  confidence: 0.72,
-  margin: 0.15,
-  maxCandidates: 70,
   apiTimeout: 20000,
   maxResponseBytes: 12_000_000,
   resultsUrl: process.env.IAM_RESULTS_URL || "https://api.iamparis.eu",
   modelsUrl: process.env.IAM_MODELS_URL || "https://cms.iamparis.eu/items/models",
-  model: process.env.TYPESAFE_MODEL || "jev-latest",
   /** Browser origins allowed to call the API: this app's own dev server and the IAMPARIS web app. */
   origins: list(
     process.env.ALLOWED_ORIGINS,
