@@ -7,7 +7,7 @@ The arithmetic, units, names and wording rules are written again here: nothing i
 PORT=8783 bash evals/with.sh node evals/truth/ask.mjs run3      # ask everything, 4 conversations at a time (about 2 minutes)
 node evals/truth/check.mjs run3                                 # check; --all lists the replies that pass as well
 node evals/truth/check.mjs run3 --self-test                     # plant one error at a time and see whether it is noticed
-cd apps/server && node --import tsx ../../evals/truth/replay.ts run5 replay5   # the same questions without the language model (20 seconds)
+cd apps/server && node --import tsx ../../evals/truth/replay.ts run6 replay6   # the same questions without the language model (20 seconds)
 ```
 
 - `questions.mjs`  the questions, and for each the variable, region, scenario, year and models it must be about
@@ -38,13 +38,20 @@ A ranking that says "All figures come from E3ME" is a note, not a fault.
 
 | run | code | questions | flagged | of these a stated fact is wrong |
 |---|---|---|---|---|
-| `run3` | f0a829c, live | first 254 | 116 | 29 |
-| `before5` | f0a829c, replay of the readings in run5 | first 254 / 81 new | 113 / 30 | 31 / 7 |
-| `run5` | f43b9fc, live | first 254 / 81 new | 12 / 6 | 1 / 3 |
-| `replay5` | after the last fixes, same readings | first 254 / 81 new | 11 / 4 | 0 / 2 |
+| `run3` | f0a829c, live | first 254 | 115 | 28 |
+| `before5` | f0a829c, replay of the readings in run5 | first 254 / 81 new | 112 / 28 | 30 / 5 |
+| `run5` | f43b9fc, live | first 254 / 81 new | 12 / 4 | 1 / 1 |
+| `run6` | 8334ecf, live | first 254 / 81 new | 10 / 2 | 0 / 0 |
+| `grid-before` | f0a829c, no language model | 1,197 | 211 | 37 |
+| `grid-replies` | 8334ecf, no language model | 1,197 | 10 | 7 |
 
-The 81 new questions (q217 on) were written after the fixes and first asked in run5; replay5 includes fixes made after reading them.
-All four are scored with the same version of `check.mjs`. "Wrong" counts the kinds number, claim, count, sign, unit, model and scenario.
+The 81 new questions (q217 on) were written after the first fixes and first asked in run5, so run5 is the fair estimate for unseen
+questions; run6 includes fixes made after reading run5. The grid (`grid.mjs`: 19 topics, 9 places, 7 forms of question) skips the language
+model; its 1,197 replies were first scored late in the work and then used to find faults too, so its last figure is not a fair estimate.
+Of the 7 left there, 6 compare two scenarios a study does not have, which the reply says, and 1 is a sentence this check misreads.
+All runs are scored with the same version of `check.mjs`, which was itself corrected along the way: each change of a rule moved the
+"before" runs too. "Wrong" counts the kinds number, claim, count, sign, unit, model and scenario.
+The large `grid*.json` files are not kept; `node evals/truth/grid.mjs` and the replay make them again.
 
 Not checked: charts, tables, stat blocks and follow-up buttons, and answers written from the study texts.
 

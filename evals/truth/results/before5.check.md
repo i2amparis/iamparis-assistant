@@ -9,20 +9,20 @@
  "claims": 1143,
  "numbers": 1623,
  "unread": 1,
- "flagged": 143,
+ "flagged": 140,
  "tally": {
   "start-year": 13,
   "only-in-study": 21,
   "no-numbers": 8,
   "not-published": 1,
   "words": 10,
-  "rounding": 4,
-  "claim": 27,
+  "number": 27,
+  "rounding": 3,
+  "claim": 23,
   "zero-gap": 15,
   "outlier": 6,
   "two-models": 4,
   "count": 21,
-  "number": 26,
   "unit-spelling": 20,
   "horizon": 3,
   "variable": 11,
@@ -144,6 +144,7 @@
 >
 > NEMESIS gives the higher figure and GCAM the lower [1].
 
+- number: high: says 0.000021 million tonnes, is 0 Mt CO2/yr
 - rounding: a number as good as zero is spelled out: 0.000021 million tonnes in 2
 
 **q022 Global wind power until 2050** (data | trend | wind electricity generation | World | - | - | 2000-2050)
@@ -209,7 +210,6 @@
 - claim: TIAM is not the one with 16.15 EJ/yr
 - claim: high point in 2045
 - claim: at an end of the period
-- rounding: “roughly level”, but the printed ends 17 and 16 differ by 6%
 - zero-gap: the 0 of a year that was not run is used
 
 **q035 Oil demand worldwide until 2050** (data | trend | oil demand | World | - | - | 2000-2050)
@@ -733,7 +733,6 @@
 >
 > That is the median of four models; one by one, their highest years run from 2030 to 2050 [1]. In 2050 they give 28 to 44 billion tonnes. Results are published for set years, so the exact year can lie in between.
 
-- claim: “still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)
 - note: published on to 2100
 
 **q150 When do CO2 emissions in India peak?** (data | when | CO2 emissions | India | - | - | -)
@@ -1173,7 +1172,6 @@
 > That is the median of four models; one by one, their highest years run from 2030 to 2050 [1]. In 2050 they give 28 to 44 billion tonnes. Results are published for set years, so the exact year can lie in between.
 
 - variable: asked ^Emissions\|Kyoto, shown Emissions|CO2
-- claim: “still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)
 - note: published on to 2100
 
 **q217 How much does Italy emit in 2040?** (data | value | CO2 emissions | Italy | - | - | 2040)
@@ -1248,15 +1246,6 @@
 
 - unit-spelling: left out although in the same unit and scenario: TIAM (GW/yr)
 
-**q244 What is the carbon price in China in 2030?** (data | value | carbon price | China | - | - | 2030)
-
-> The carbon price in China stays near $0 per tonne in 2030 under current policies.
->
-> That is the median of six models, which all land close to it [1]. The median is about the same as in 2020. / Under NDC pledges the median is higher, at $1.5 per tonne (range $0 to $12).
-
-- claim: “stay”, but 0 US$2010/tCO2 in 2020 and 0 US$2010/tCO2 in 2030
-- claim: 0 US$2010/tCO2 to 0 US$2010/tCO2
-
 **q244b and in 2050?** (data | value | carbon price | China | - | - | 2050)
 
 > The carbon price in China rises to about $5.5 per tonne by 2050 under current policies.
@@ -1330,7 +1319,6 @@
 >
 > That is the median of four models; one by one, their highest years run from 2035 to 2050 [1]. In 2050 they give 2.3 to 6.6 billion tonnes. Results are published for set years, so the exact year can lie in between.
 
-- claim: “still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)
 - note: published on to 2100
 
 **q266 Which country has the most wind power in 2050?** (data | highest | wind electricity generation | - | - | - | 2050)

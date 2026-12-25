@@ -8,20 +8,20 @@
  "claims": 835,
  "numbers": 1194,
  "unread": 1,
- "flagged": 116,
+ "flagged": 115,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
   "no-numbers": 12,
   "not-published": 1,
   "words": 8,
-  "rounding": 3,
-  "claim": 22,
+  "number": 21,
+  "rounding": 2,
+  "claim": 20,
   "zero-gap": 15,
   "outlier": 5,
   "two-models": 4,
   "count": 19,
-  "number": 20,
   "variable": 10,
   "region": 3,
   "unit-spelling": 16,
@@ -316,6 +316,10 @@
    "q": "What are EU land use emissions in 2050?",
    "faults": [
     {
+     "kind": "number",
+     "text": "high: says 0.000021 million tonnes, is 0 Mt CO2/yr"
+    },
+    {
      "kind": "rounding",
      "text": "a number as good as zero is spelled out: 0.000021 million tonnes in 2"
     }
@@ -493,10 +497,6 @@
     {
      "kind": "claim",
      "text": "at an end of the period"
-    },
-    {
-     "kind": "rounding",
-     "text": "“roughly level”, but the printed ends 17 and 16 differ by 6%"
     },
     {
      "kind": "zero-gap",
@@ -1787,10 +1787,6 @@
    "q": "When do global emissions peak?",
    "faults": [
     {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
-    },
-    {
      "kind": "note",
      "text": "published on to 2100"
     }
@@ -2763,10 +2759,6 @@
     {
      "kind": "variable",
      "text": "asked ^Emissions\\|Kyoto, shown Emissions|CO2"
-    },
-    {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
     },
     {
      "kind": "note",

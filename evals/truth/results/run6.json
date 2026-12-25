@@ -1,6 +1,13 @@
 {
- "commit": "replay",
- "from": "run5",
+ "commit": "8334ecf",
+ "edited": [
+  "M apps/server/src/brain/answer.ts",
+  " M apps/server/src/brain/understand.ts",
+  " M data/faq.json"
+ ],
+ "started": "2026-12-25T15:16:51.388Z",
+ "ended": "2026-12-25T15:17:43.783Z",
+ "node": "v24.12.0",
  "turns": [
   {
    "id": "q001",
@@ -14,6 +21,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:51.419Z",
    "line": "data | trend | CO2 emissions | EU | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -319,7 +327,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 1631,
+    "ms": 1353,
     "planRows": 6
    }
   },
@@ -335,7 +343,7 @@
    "models": [
     "E3ME"
    ],
-   "line": "",
+   "at": "2026-12-25T15:16:52.814Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions in the EU fall by about 32% between 2020 and 2050 under current policies, according to E3ME.",
@@ -520,7 +528,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 32% between 2020 and 2050 under current policies, according to E3ME.",
-    "ms": 481,
+    "ms": 384,
     "planRows": 1
    }
   },
@@ -538,6 +546,7 @@
    "models": [
     "E3ME"
    ],
+   "at": "2026-12-25T15:16:53.203Z",
    "line": "data | value | CO2 emissions | EU | E3ME 6.1 | - | 2040",
    "reply": {
     "kind": "result",
@@ -723,7 +732,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to about 2.7 billion tonnes by 2040 under current policies, according to E3ME.",
-    "ms": 93,
+    "ms": 356,
     "planRows": 1
    }
   },
@@ -739,7 +748,7 @@
     2040
    ],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:53.563Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions in India rise to about 5.6 billion tonnes by 2040 under current policies, according to E3ME.",
@@ -978,7 +987,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India rise to about 5.6 billion tonnes by 2040 under current policies, according to E3ME.",
-    "ms": 433,
+    "ms": 364,
     "planRows": 2
    }
   },
@@ -994,6 +1003,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:51.420Z",
    "line": "data | trend | CO2 emissions | World | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -1329,7 +1339,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
-    "ms": 1827,
+    "ms": 2085,
     "planRows": 4
    }
   },
@@ -1345,6 +1355,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:53.519Z",
    "line": "data | trend | CO2 emissions | World | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -1680,7 +1691,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions fall by about 10% between 2020 and 2050 under NDC pledges.",
-    "ms": 322,
+    "ms": 343,
     "planRows": 4
    }
   },
@@ -1698,6 +1709,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:16:53.867Z",
    "line": "data | value | CO2 emissions | World | - | NDC pledges | 2030",
    "reply": {
     "kind": "result",
@@ -2048,7 +2060,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions stay near 36 billion tonnes in 2030 under NDC pledges.",
-    "ms": 237,
+    "ms": 361,
     "planRows": 4
    }
   },
@@ -2062,6 +2074,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:51.422Z",
    "line": "data | trend | CO2 emissions | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -2394,7 +2407,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies.",
-    "ms": 1967,
+    "ms": 2076,
     "planRows": 8
    }
   },
@@ -2410,7 +2423,7 @@
    "models": [
     "GCAM"
    ],
-   "line": "",
+   "at": "2026-12-25T15:16:53.530Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions in China fall by about 23% between 2020 and 2050 under current policies, according to GCAM.",
@@ -2686,7 +2699,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in China fall by about 23% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 410,
+    "ms": 387,
     "planRows": 2
    }
   },
@@ -2700,7 +2713,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:53.921Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions in the United States fall by about 10% between 2020 and 2050 under current policies, according to GCAM.",
@@ -2976,7 +2989,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the United States fall by about 10% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 373,
+    "ms": 360,
     "planRows": 2
    }
   },
@@ -2990,6 +3003,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:51.426Z",
    "line": "data | trend | CO2 emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -3322,7 +3336,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 1796,
+    "ms": 1615,
     "planRows": 8
    }
   },
@@ -3338,6 +3352,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:16:53.079Z",
    "line": "data | value | CO2 emissions | India | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -3690,7 +3705,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India rise to about 5.4 billion tonnes by 2040 under current policies.",
-    "ms": 320,
+    "ms": 354,
     "planRows": 8
    }
   },
@@ -3706,6 +3721,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:16:53.438Z",
    "line": "data | value | CO2 emissions | India | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -4058,7 +4074,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India rise to about 4 billion tonnes by 2030 under current policies.",
-    "ms": 265,
+    "ms": 357,
     "planRows": 8
    }
   },
@@ -4072,6 +4088,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:53.802Z",
    "line": "data | trend | CO2 emissions | Germany | - | - | -",
    "reply": {
     "kind": "result",
@@ -4297,7 +4314,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME.",
-    "ms": 356,
+    "ms": 368,
     "planRows": 2
    }
   },
@@ -4311,7 +4328,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:54.174Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME.",
@@ -4536,7 +4553,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME.",
-    "ms": 266,
+    "ms": 424,
     "planRows": 2
    }
   },
@@ -4550,6 +4567,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:53.935Z",
    "line": "data | trend | CO2 emissions | Greece | - | - | -",
    "reply": {
     "kind": "result",
@@ -4775,7 +4793,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME.",
-    "ms": 346,
+    "ms": 482,
     "planRows": 2
    }
   },
@@ -4791,6 +4809,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:16:54.594Z",
    "line": "data | value | CO2 emissions | Greece | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -5016,7 +5035,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Greece fall to about 62 million tonnes by 2030 under current policies, according to E3ME.",
-    "ms": 172,
+    "ms": 302,
     "planRows": 2
    }
   },
@@ -5030,6 +5049,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:54.235Z",
    "line": "data | trend | CO2 emissions | Brazil | - | - | -",
    "reply": {
     "kind": "result",
@@ -5362,7 +5382,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether CO2 emissions in Brazil rise or fall by 2050 under current policies.",
-    "ms": 349,
+    "ms": 638,
     "planRows": 8
    }
   },
@@ -5376,6 +5396,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:54.288Z",
    "line": "data | trend | methane emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -5676,7 +5697,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global methane emissions rise by about 14% between 2020 and 2050 under current policies.",
-    "ms": 382,
+    "ms": 692,
     "planRows": 4
    }
   },
@@ -5690,6 +5711,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:54.665Z",
    "line": "data | trend | methane emissions | EU | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -5886,7 +5908,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Methane emissions in the EU fall by 13 to 22% between 2020 and 2050 under current policies.",
-    "ms": 206,
+    "ms": 368,
     "planRows": 2
    }
   },
@@ -5900,6 +5922,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:54.879Z",
    "line": "data | trend | nitrous oxide emissions | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -6096,7 +6119,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Nitrous oxide emissions in the EU fall by about 11% between 2020 and 2050 under current policies.",
-    "ms": 325,
+    "ms": 408,
     "planRows": 2
    }
   },
@@ -6110,6 +6133,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:54.905Z",
    "line": "data | trend | global greenhouse gas emissions | World | - | - | 2000-2100",
    "reply": {
     "kind": "result",
@@ -6394,7 +6418,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global greenhouse gas emissions rise by about 30% between 2020 and 2100 under current policies, according to GCAM.",
-    "ms": 447,
+    "ms": 587,
     "planRows": 2
    }
   },
@@ -6411,6 +6435,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:54.986Z",
    "line": "data | trend | greenhouse gas emissions | EU | - | - | 2020-2050",
    "reply": {
     "kind": "result",
@@ -6562,7 +6587,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Greenhouse gas emissions in the EU fall by about 60% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 344,
+    "ms": 455,
     "planRows": 1
    }
   },
@@ -6576,6 +6601,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:55.040Z",
    "line": "data | trend | F-gas emissions | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -6772,7 +6798,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Fluorinated gas emissions in the EU fall by 64 to 96% between 2020 and 2050 under current policies.",
-    "ms": 302,
+    "ms": 645,
     "planRows": 2
    }
   },
@@ -6786,6 +6812,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:55.295Z",
    "line": "data | trend | sulphur emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -7040,7 +7067,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global sulphur emissions fall by about 29% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 393,
+    "ms": 558,
     "planRows": 2
    }
   },
@@ -7056,6 +7083,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:55.448Z",
    "line": "data | trend | CO2 emissions transport | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -7302,7 +7330,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from transport in the EU fall by about 32% between 2020 and 2050 under current policies.",
-    "ms": 415,
+    "ms": 662,
     "planRows": 10
    }
   },
@@ -7316,6 +7344,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:56.116Z",
    "line": "data | trend | CO2 emissions from industry | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -7534,7 +7563,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from industry in the EU fall by about 44% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 160,
+    "ms": 245,
     "planRows": 10
    }
   },
@@ -7548,6 +7577,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:55.498Z",
    "line": "data | trend | CO2 emissions industrial | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -7766,7 +7796,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from industry in the EU fall by about 44% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 398,
+    "ms": 611,
     "planRows": 10
    }
   },
@@ -7780,6 +7810,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:55.694Z",
    "line": "data | trend | CO2 emissions from buildings | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -7998,7 +8029,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from buildings in the EU fall by about 26% between 2020 and 2050 under current policies.",
-    "ms": 395,
+    "ms": 487,
     "planRows": 10
    }
   },
@@ -8012,6 +8043,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:55.862Z",
    "line": "data | trend | CO2 emissions from electricity | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -8340,7 +8372,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from electricity generation in the EU fall by about 55% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 390,
+    "ms": 452,
     "planRows": 8
    }
   },
@@ -8354,6 +8386,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:56.120Z",
    "line": "data | trend | land use emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -8604,7 +8637,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions from agriculture and land use fall below zero, to −0.26 billion tonnes by 2050 under current policies, according to GCAM.",
-    "ms": 547,
+    "ms": 628,
     "planRows": 2
    }
   },
@@ -8618,7 +8651,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:56.752Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM.",
@@ -8876,7 +8909,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM.",
-    "ms": 445,
+    "ms": 398,
     "planRows": 2
    }
   },
@@ -8890,7 +8923,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:57.155Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions from agriculture and land use in the EU go from −120 to −64 million tonnes between 2020 and 2050 under current policies.",
@@ -9144,7 +9177,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from agriculture and land use in the EU go from −120 to −64 million tonnes between 2020 and 2050 under current policies.",
-    "ms": 308,
+    "ms": 267,
     "planRows": 2
    }
   },
@@ -9160,11 +9193,12 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:56.190Z",
    "line": "data | value | EU land use emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
-    "headline": "CO2 emissions from agriculture and land use in the EU are between −63 and 0 million tonnes in 2050 under current policies.",
-    "text": "NEMESIS gives the higher figure and GCAM the lower [1].",
+    "headline": "CO2 emissions from agriculture and land use in the EU rise to about −63 million tonnes by 2050 under current policies, according to GCAM.",
+    "text": "No other model in this study has comparable results for 2050 [1]. In 2020 the figure was −116 million tonnes.",
     "blocks": [
      {
       "type": "chart",
@@ -9202,23 +9236,6 @@
          -62.6
         ],
         "emphasis": true
-       },
-       {
-        "id": "PR_WWH_CP|NEMESIS 5.0",
-        "label": "NEMESIS",
-        "group": "NEMESIS",
-        "values": [
-         null,
-         0.00012539,
-         0.000031226,
-         0.000020632,
-         0.000020632,
-         0.000020632,
-         0.000020632,
-         0.000020632,
-         0.000020632,
-         0.000020632
-        ]
        }
       ],
       "caption": "Current policies, one line per model."
@@ -9254,18 +9271,13 @@
      },
      {
       "key": "modelName",
-      "label": "Models",
-      "value": "GCAM, NEMESIS",
+      "label": "Model",
+      "value": "GCAM",
       "exact": [
-       "GCAM-PR 5.3",
-       "NEMESIS 5.0"
+       "GCAM-PR 5.3"
       ],
       "assumed": true,
       "choices": [
-       {
-        "label": "Only GCAM",
-        "text": "Only GCAM"
-       },
        {
         "label": "Only NEMESIS",
         "text": "Only NEMESIS"
@@ -9323,7 +9335,9 @@
       "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
      }
     ],
-    "notes": [],
+    "notes": [
+     "NEMESIS reports 0 in every year, which means land use is not modelled there, and is left out."
+    ],
     "filters": {
      "workspace_code": [
       "eu-headed"
@@ -9335,8 +9349,7 @@
       "EU"
      ],
      "modelName": [
-      "GCAM-PR 5.3",
-      "NEMESIS 5.0"
+      "GCAM-PR 5.3"
      ],
      "scenario": [
       "PR_WWH_CP"
@@ -9355,9 +9368,9 @@
      "2050"
     ],
     "url": "https://iamparis.eu/analysis",
-    "title": "CO2 emissions from agriculture and land use in the EU are between −63 and 0 million tonnes in 2050 under current policies.",
-    "ms": 389,
-    "planRows": 2
+    "title": "CO2 emissions from agriculture and land use in the EU rise to about −63 million tonnes by 2050 under current policies, according to GCAM.",
+    "ms": 570,
+    "planRows": 1
    }
   },
   {
@@ -9370,6 +9383,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:56.322Z",
    "line": "data | trend | solar electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -9677,7 +9691,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar electricity generation in the EU grows about eightfold between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 363,
+    "ms": 767,
     "planRows": 6
    }
   },
@@ -9693,6 +9707,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:16:57.094Z",
    "line": "data | value | solar electricity generation | EU | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -10020,7 +10035,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar electricity generation in the EU grows to about 2.6 EJ (720 TWh) by 2040 under current policies.",
-    "ms": 96,
+    "ms": 321,
     "planRows": 6
    }
   },
@@ -10034,6 +10049,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:57.420Z",
    "line": "data | value | wind electricity generation | EU | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -10361,7 +10377,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in the EU grows to about 3.9 EJ (1,100 TWh) by 2040 under current policies.",
-    "ms": 229,
+    "ms": 468,
     "planRows": 6
    }
   },
@@ -10377,6 +10393,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:56.367Z",
    "line": "data | trend | wind electricity generation | World | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -10673,7 +10690,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global wind electricity generation roughly triples between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 477,
+    "ms": 826,
     "planRows": 12
    }
   },
@@ -10687,6 +10704,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:56.768Z",
    "line": "data | trend | nuclear power | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -10994,7 +11012,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether nuclear electricity generation in the EU rises or falls by 2050 under current policies.",
-    "ms": 346,
+    "ms": 513,
     "planRows": 6
    }
   },
@@ -11010,7 +11028,7 @@
    "models": [
     "TIAM"
    ],
-   "line": "",
+   "at": "2026-12-25T15:16:57.285Z",
    "reply": {
     "kind": "result",
     "headline": "Nuclear electricity generation in the EU falls by about 48% between 2020 and 2050 under current policies, according to TIAM.",
@@ -11191,7 +11209,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Nuclear electricity generation in the EU falls by about 48% between 2020 and 2050 under current policies, according to TIAM.",
-    "ms": 261,
+    "ms": 311,
     "planRows": 1
    }
   },
@@ -11205,6 +11223,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:57.200Z",
    "line": "data | trend | coal power | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -11515,7 +11534,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation from coal in India more than doubles between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 789,
+    "ms": 909,
     "planRows": 10
    }
   },
@@ -11529,7 +11548,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:16:58.114Z",
    "reply": {
     "kind": "result",
     "headline": "Electricity generation from coal in China falls by about 36% between 2020 and 2050 under current policies, but models differ widely.",
@@ -11839,7 +11858,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation from coal in China falls by about 36% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 273,
+    "ms": 334,
     "planRows": 10
    }
   },
@@ -11853,6 +11872,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:57.429Z",
    "line": "data | trend | gas power generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -12137,7 +12157,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether electricity generation from gas in the EU rises or falls by 2050 under current policies.",
-    "ms": 362,
+    "ms": 734,
     "planRows": 5
    }
   },
@@ -12151,6 +12171,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:57.602Z",
    "line": "data | trend | hydropower generation | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -12467,7 +12488,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global hydropower generation grows by about 20% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 508,
+    "ms": 674,
     "planRows": 12
    }
   },
@@ -12481,6 +12502,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:57.896Z",
    "line": "data | trend | biomass electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -12765,7 +12787,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation from biomass in the EU more than doubles between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 324,
+    "ms": 569,
     "planRows": 5
    }
   },
@@ -12781,6 +12803,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:58.171Z",
    "line": "data | trend | electricity generation | EU | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -13088,7 +13111,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation in the EU grows by about 40% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 351,
+    "ms": 573,
     "planRows": 6
    }
   },
@@ -13102,6 +13125,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:58.284Z",
    "line": "data | trend | electricity generation | Greece | - | - | -",
    "reply": {
     "kind": "result",
@@ -13379,7 +13403,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation in Greece grows by about 27% in E3ME but about eightfold in ICES between 2020 and 2050 under current policies.",
-    "ms": 285,
+    "ms": 534,
     "planRows": 4
    }
   },
@@ -13393,6 +13417,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:58.455Z",
    "line": "data | trend | final energy demand | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -13609,7 +13634,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in the EU falls by about 8% between 2020 and 2050 under current policies.",
-    "ms": 310,
+    "ms": 448,
     "planRows": 9
    }
   },
@@ -13625,6 +13650,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:16:58.908Z",
    "line": "data | value | final energy demand | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -13859,7 +13885,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in the EU falls to about 46 EJ by 2030 under current policies.",
-    "ms": 106,
+    "ms": 385,
     "planRows": 9
    }
   },
@@ -13876,6 +13902,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:58.472Z",
    "line": "data | trend | final energy use in transport | EU | - | - | 2020-2050",
    "reply": {
     "kind": "result",
@@ -14108,7 +14135,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in transport in the EU falls by about 17% between 2020 and 2050 under current policies.",
-    "ms": 386,
+    "ms": 730,
     "planRows": 8
    }
   },
@@ -14122,6 +14149,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:58.750Z",
    "line": "data | trend | final energy use in industry | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -14438,7 +14466,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in industry worldwide grows by about 46% between 2020 and 2050 under current policies.",
-    "ms": 538,
+    "ms": 585,
     "planRows": 12
    }
   },
@@ -14455,6 +14483,7 @@
     2045
    ],
    "models": [],
+   "at": "2026-12-25T15:16:58.826Z",
    "line": "data | trend | final energy use in buildings | EU | - | - | 2025-2045",
    "reply": {
     "kind": "result",
@@ -14713,7 +14742,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in buildings in the EU stays roughly level between 2025 and 2045 under current policies.",
-    "ms": 402,
+    "ms": 998,
     "planRows": 6
    }
   },
@@ -14727,6 +14756,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:59.212Z",
    "line": "data | trend | primary energy use | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -15043,7 +15073,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global primary energy supply grows by about 32% between 2020 and 2050 under current policies.",
-    "ms": 510,
+    "ms": 1053,
     "planRows": 12
    }
   },
@@ -15059,6 +15089,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:16:59.302Z",
    "line": "data | trend | oil demand | World | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -15355,7 +15386,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether global primary energy from oil rises or falls by 2050 under current policies.",
-    "ms": 551,
+    "ms": 1012,
     "planRows": 12
    }
   },
@@ -15369,6 +15400,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:59.683Z",
    "line": "data | trend | coal | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -15585,7 +15617,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from coal in the EU falls by about 47% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 401,
+    "ms": 1684,
     "planRows": 9
    }
   },
@@ -15599,6 +15631,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:16:59.832Z",
    "line": "data | trend | natural gas demand | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -15815,7 +15848,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from gas in the EU falls by about 17% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 439,
+    "ms": 529,
     "planRows": 9
    }
   },
@@ -15829,6 +15862,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:00.271Z",
    "line": "data | trend | hydrogen production | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -16065,7 +16099,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Hydrogen production in the EU grows about fivefold between 2030 and 2050 under current policies.",
-    "ms": 410,
+    "ms": 431,
     "planRows": 3
    }
   },
@@ -16081,6 +16115,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:00.706Z",
    "line": "data | value | hydrogen production | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -16337,7 +16372,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
-    "ms": 89,
+    "ms": 213,
     "planRows": 3
    }
   },
@@ -16351,6 +16386,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:00.321Z",
    "line": "data | trend | carbon price | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -16658,7 +16694,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU rises from $6 to $126 per tonne between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 326,
+    "ms": 562,
     "planRows": 6
    }
   },
@@ -16674,6 +16710,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:00.887Z",
    "line": "data | value | carbon price | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -17001,7 +17038,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU rises to about $48 per tonne by 2030 under current policies.",
-    "ms": 89,
+    "ms": 213,
     "planRows": 6
    }
   },
@@ -17017,7 +17054,7 @@
    "models": [
     "GEMINI-E3"
    ],
-   "line": "",
+   "at": "2026-12-25T15:17:01.103Z",
    "reply": {
     "kind": "result",
     "headline": "The carbon price in the EU rises to about $45 per tonne by 2030 under current policies, according to GEMINI-E3.",
@@ -17200,7 +17237,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU rises to about $45 per tonne by 2030 under current policies, according to GEMINI-E3.",
-    "ms": 249,
+    "ms": 350,
     "planRows": 1
    }
   },
@@ -17216,6 +17253,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:00.368Z",
    "line": "data | trend | carbon price | World | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -17514,7 +17552,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price worldwide rises about sevenfold between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 472,
+    "ms": 692,
     "planRows": 12
    }
   },
@@ -17530,6 +17568,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:00.926Z",
    "line": "data | trend | GDP | EU | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -17857,7 +17896,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in the EU grows by about 51% between 2020 and 2050 under current policies.",
-    "ms": 372,
+    "ms": 592,
     "planRows": 7
    }
   },
@@ -17871,6 +17910,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:01.067Z",
    "line": "data | trend | GDP | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -18189,7 +18229,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in India grows about fourfold between 2020 and 2050 under current policies.",
-    "ms": 326,
+    "ms": 763,
     "planRows": 12
    }
   },
@@ -18203,6 +18243,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:01.374Z",
    "line": "data | trend | population | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -18509,7 +18550,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global population rises by about 21% between 2020 and 2050.",
-    "ms": 521,
+    "ms": 543,
     "planRows": 10
    }
   },
@@ -18525,6 +18566,7 @@
     2100
    ],
    "models": [],
+   "at": "2026-12-25T15:17:01.921Z",
    "line": "data | value | population | World | - | - | 2100",
    "reply": {
     "kind": "result",
@@ -18853,7 +18895,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global population rises to about 9.2 billion people by 2100.",
-    "ms": 176,
+    "ms": 773,
     "planRows": 10
    }
   },
@@ -18867,15 +18909,16 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:01.461Z",
    "line": "explain | - | global temperature change | - | - | - | -",
    "reply": {
     "kind": "answer",
-    "headline": "No page answers that directly; the closest is from “Where is the world headed?”.",
-    "text": "What are the global temperature estimates across models until 2100?: This figure shows global temperature estimates until the year 2100. (The bars show ranges including all scenarios runs.). Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. [1]",
+    "headline": "Global temperature change is estimated across models until 2100, with median results around 2.2-2.9°C.",
+    "text": "NDC constrained scenarios give lower temperatures than current policy scenarios, reflecting greater ambition by 2030 and beyond [1]. Intensity scenarios (more optimistic) give lower temperatures than price scenarios [1].",
     "sources": [
      {
       "n": 1,
-      "title": "Where is the world headed?",
+      "title": "Where is the world headed?: What are the global temperature estimates across models until 2100?",
       "kind": "study",
       "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions"
      }
@@ -18883,6 +18926,7 @@
     "blocks": [
      {
       "type": "cards",
+      "title": "Related",
       "items": [
        {
         "kind": "study",
@@ -18907,8 +18951,8 @@
       ]
      }
     ],
-    "title": "No page answers that directly; the closest is from “Where is the world headed?”.",
-    "ms": 6
+    "title": "Global temperature change is estimated across models until 2100, with median results around 2.2-2.9°C.",
+    "ms": 2321
    }
   },
   {
@@ -18921,6 +18965,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:01.525Z",
    "line": "data | trend | global mean temperature | World | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -19253,7 +19298,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "No: all 5 models that report temperature pass 1.5 °C under current policies.",
-    "ms": 540,
+    "ms": 642,
     "planRows": 5
    }
   },
@@ -19269,6 +19314,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:01.837Z",
    "line": "data | trend | global mean temperature | World | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -19601,7 +19647,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree: 3 of 5 pass 2 °C under NDC pledges.",
-    "ms": 467,
+    "ms": 745,
     "planRows": 5
    }
   },
@@ -19615,6 +19661,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:02.172Z",
    "line": "data | trend | CO2 concentration | World | - | - | 2000-2100",
    "reply": {
     "kind": "result",
@@ -19881,7 +19928,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The CO2 concentration in the atmosphere worldwide rises by about 49% between 2020 and 2100 under current policies, according to GCAM.",
-    "ms": 524,
+    "ms": 851,
     "planRows": 2
    }
   },
@@ -19893,6 +19940,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:02.590Z",
    "line": "explain | - | radiative forcing | - | - | - | -",
    "reply": {
     "kind": "answer",
@@ -19936,7 +19984,7 @@
      }
     ],
     "title": "I could not find an answer to that on IAM PARIS.",
-    "ms": 3
+    "ms": 1468
    }
   },
   {
@@ -19949,6 +19997,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:02.701Z",
    "line": "data | trend | carbon capture and storage | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -20050,9 +20099,9 @@
          null,
          0,
          0,
-         0.000082543,
-         0.00008044,
-         0.000078408,
+         0,
+         0,
+         0,
          0.64341,
          0.65395,
          0.6958,
@@ -20086,7 +20135,7 @@
          null,
          0,
          null,
-         0.000039204,
+         0,
          null,
          101.26,
          null,
@@ -20254,7 +20303,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured with CCS in the EU grows from almost nothing to 324 million tonnes by 2050 under current policies, but models differ widely.",
-    "ms": 397,
+    "ms": 655,
     "planRows": 6
    }
   },
@@ -20270,6 +20319,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:03.360Z",
    "line": "data | value | carbon capture and storage | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -20386,9 +20436,9 @@
          null,
          0,
          0,
-         0.000082543,
-         0.00008044,
-         0.000078408,
+         0,
+         0,
+         0,
          0.64341,
          0.65395,
          0.6958,
@@ -20422,7 +20472,7 @@
          null,
          0,
          null,
-         0.000039204,
+         0,
          null,
          101.26,
          null,
@@ -20590,7 +20640,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured with CCS in the EU rises to about 324 million tonnes by 2050 under current policies.",
-    "ms": 135,
+    "ms": 692,
     "planRows": 6
    }
   },
@@ -20606,6 +20656,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:03.030Z",
    "line": "data | value | carbon capture and storage | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -20913,7 +20964,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured with CCS worldwide rises to about 1.6 billion tonnes by 2050 under current policies.",
-    "ms": 900,
+    "ms": 936,
     "planRows": 8
    }
   },
@@ -20927,6 +20978,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:03.789Z",
    "line": "data | trend | direct air capture | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -21143,7 +21195,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured from the air worldwide grows from almost nothing to 21 million tonnes by 2050 under current policies, according to TIAM.",
-    "ms": 418,
+    "ms": 1131,
     "planRows": 2
    }
   },
@@ -21157,6 +21209,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:03.973Z",
    "line": "studies | - | employment | EU | - | - | -",
    "reply": {
     "kind": "studies",
@@ -21261,7 +21314,7 @@
      }
     ],
     "title": "One study fits Jobs & employment: “COVID recovery packages”.",
-    "ms": 2
+    "ms": 323
    }
   },
   {
@@ -21274,6 +21327,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:04.063Z",
    "line": "studies | - | EU investment | EU | - | - | -",
    "reply": {
     "kind": "studies",
@@ -21464,7 +21518,7 @@
      }
     ],
     "title": "2 studies fit Investment & finance and EU; start with “Power to the People transitions in EU cities”.",
-    "ms": 2
+    "ms": 323
    }
   },
   {
@@ -21479,6 +21533,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:04.066Z",
    "line": "data | value | solar capacity | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -21735,7 +21790,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar capacity in the EU grows to about 304 GW by 2030 under current policies.",
-    "ms": 441,
+    "ms": 935,
     "planRows": 3
    }
   },
@@ -21751,6 +21806,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:04.302Z",
    "line": "data | trend | wind capacity | EU | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -21987,7 +22043,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind capacity in the EU roughly triples between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 550,
+    "ms": 726,
     "planRows": 3
    }
   },
@@ -22001,6 +22057,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:04.675Z",
    "line": "data | trend | electricity capacity | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -22301,7 +22358,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global power generation capacity more than doubles between 2020 and 2050 under current policies.",
-    "ms": 689,
+    "ms": 484,
     "planRows": 4
    }
   },
@@ -22315,6 +22372,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:04.926Z",
    "line": "data | trend | solar capacity | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -22482,7 +22540,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "New solar capacity in the EU grows about fivefold between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 1328,
+    "ms": 404,
     "planRows": 1
    }
   },
@@ -22496,6 +22554,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.009Z",
    "line": "data | trend | electricity price | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -22694,7 +22753,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The wholesale price of electricity in the EU rises by about 14% in GCAM but by about 90% in NEMESIS between 2020 and 2050.",
-    "ms": 863,
+    "ms": 475,
     "planRows": 2
    }
   },
@@ -22710,6 +22769,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:05.035Z",
    "line": "data | value | oil price | World | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -23012,7 +23072,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The price of oil worldwide is between $12 and $19 per GJ in 2040 under current policies.",
-    "ms": 1158,
+    "ms": 705,
     "planRows": 4
    }
   },
@@ -23026,6 +23086,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.167Z",
    "line": "data | trend | forest area | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -23280,7 +23341,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global forest area stays roughly level between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 568,
+    "ms": 702,
     "planRows": 2
    }
   },
@@ -23294,6 +23355,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.337Z",
    "line": "data | trend | cropland | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -23548,7 +23610,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global cropland stays roughly level between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 850,
+    "ms": 638,
     "planRows": 2
    }
   },
@@ -23562,6 +23624,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.491Z",
    "line": "data | trend | freight transport activity | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -23729,7 +23792,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Freight transport in the EU rises by about 31% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 1156,
+    "ms": 500,
     "planRows": 1
    }
   },
@@ -23743,6 +23806,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.747Z",
    "line": "data | trend | passenger transport activity | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -23910,7 +23974,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Passenger travel in the EU rises by about 47% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 1257,
+    "ms": 413,
     "planRows": 1
    }
   },
@@ -23924,6 +23988,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.876Z",
    "line": "data | trend | food demand | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -24178,7 +24243,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global agricultural demand for crops (food) rises by about 24% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 842,
+    "ms": 1718,
     "planRows": 2
    }
   },
@@ -24192,6 +24257,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:05.996Z",
    "line": "data | trend | household expenditure | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -24385,7 +24451,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Household spending in the EU grows by about 50% between 2020 and 2050 under current policies.",
-    "ms": 720,
+    "ms": 368,
     "planRows": 2
    }
   },
@@ -24401,6 +24467,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.000Z",
    "line": "data | value | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -24726,7 +24793,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
-    "ms": 165,
+    "ms": 320,
     "planRows": 6
    }
   },
@@ -24744,6 +24811,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.166Z",
    "line": "data | value | CO2 emissions | World | - | current policies | 2030",
    "reply": {
     "kind": "result",
@@ -25099,7 +25167,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions rise to about 38 billion tonnes by 2030 under current policies.",
-    "ms": 179,
+    "ms": 1608,
     "planRows": 4
    }
   },
@@ -25117,6 +25185,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.328Z",
    "line": "data | value | CO2 emissions | China | - | NDC pledges | 2050",
    "reply": {
     "kind": "result",
@@ -25476,7 +25545,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in China fall to about 7.8 billion tonnes by 2050 under NDC pledges.",
-    "ms": 260,
+    "ms": 352,
     "planRows": 4
    }
   },
@@ -25492,6 +25561,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.374Z",
    "line": "data | value | CO2 emissions | Poland | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -25717,7 +25787,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Poland fall to about 229 million tonnes by 2035 under current policies, according to E3ME.",
-    "ms": 279,
+    "ms": 529,
     "planRows": 2
    }
   },
@@ -25733,6 +25803,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.687Z",
    "line": "data | value | CO2 emissions | Spain | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -25958,7 +26029,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Spain fall to about 197 million tonnes by 2050 under current policies, according to E3ME.",
-    "ms": 423,
+    "ms": 387,
     "planRows": 2
    }
   },
@@ -25974,6 +26045,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:06.909Z",
    "line": "data | value | CO2 emissions | Japan | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -26320,7 +26392,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Japan fall to about 0.82 billion tonnes by 2050 under current policies.",
-    "ms": 462,
+    "ms": 497,
     "planRows": 6
    }
   },
@@ -26336,6 +26408,7 @@
     2042
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.081Z",
    "line": "data | value | CO2 emissions | the United States | - | - | 2042",
    "reply": {
     "kind": "result",
@@ -26684,7 +26757,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the United States fall to about 4.2 billion tonnes by 2040 under current policies.",
-    "ms": 264,
+    "ms": 321,
     "planRows": 8
    }
   },
@@ -26700,6 +26773,7 @@
     2033
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.411Z",
    "line": "data | value | CO2 emissions | EU | - | - | 2033",
    "reply": {
     "kind": "result",
@@ -27027,7 +27101,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to about 2.5 billion tonnes by 2035 under current policies.",
-    "ms": 92,
+    "ms": 212,
     "planRows": 6
    }
   },
@@ -27043,6 +27117,7 @@
     2100
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.416Z",
    "line": "data | value | CO2 emissions | World | - | - | 2100",
    "reply": {
     "kind": "result",
@@ -27369,7 +27444,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions are between 24 and 47 billion tonnes in 2100 under current policies.",
-    "ms": 182,
+    "ms": 445,
     "planRows": 8
    }
   },
@@ -27385,6 +27460,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.601Z",
    "line": "data | value | wind electricity generation | EU | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -27712,7 +27788,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in the EU grows to about 3.9 EJ (1,100 TWh) by 2040 under current policies.",
-    "ms": 209,
+    "ms": 386,
     "planRows": 6
    }
   },
@@ -27728,6 +27804,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.639Z",
    "line": "data | value | final energy | Italy | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -28005,7 +28082,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in Italy is between 3.1 and 4.8 EJ in 2030 under current policies.",
-    "ms": 307,
+    "ms": 563,
     "planRows": 4
    }
   },
@@ -28021,6 +28098,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.781Z",
    "line": "data | value | coal power | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -28325,7 +28403,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation from coal in the EU falls to about 0.91 EJ (250 TWh) by 2050 under current policies.",
-    "ms": 189,
+    "ms": 517,
     "planRows": 5
    }
   },
@@ -28341,6 +28419,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.869Z",
    "line": "data | value | nuclear power | France | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -28618,7 +28697,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Nuclear electricity generation in France is between 0.76 and 1.5 EJ in 2050 under current policies.",
-    "ms": 284,
+    "ms": 554,
     "planRows": 4
    }
   },
@@ -28634,6 +28713,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:07.994Z",
    "line": "data | value | carbon price | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -28967,7 +29047,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in China rises to about $5.5 per tonne by 2050 under current policies.",
-    "ms": 343,
+    "ms": 552,
     "planRows": 12
    }
   },
@@ -28983,6 +29063,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:08.208Z",
    "line": "data | value | population | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -29309,7 +29390,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Population in India rises to about 1.7 billion people by 2050.",
-    "ms": 285,
+    "ms": 455,
     "planRows": 10
    }
   },
@@ -29327,6 +29408,7 @@
    "models": [
     "E3ME"
    ],
+   "at": "2026-12-25T15:17:08.308Z",
    "line": "data | value | CO2 emissions | EU | E3ME | - | 2030",
    "reply": {
     "kind": "result",
@@ -29512,7 +29594,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to about 3 billion tonnes by 2030 under current policies, according to E3ME.",
-    "ms": 85,
+    "ms": 405,
     "planRows": 1
    }
   },
@@ -29530,6 +29612,7 @@
    "models": [
     "GCAM"
    ],
+   "at": "2026-12-25T15:17:08.430Z",
    "line": "data | value | solar electricity generation | World | GCAM | - | 2050",
    "reply": {
     "kind": "result",
@@ -29657,10 +29740,6 @@
       ],
       "assumed": false,
       "choices": [
-       {
-        "label": "Only Model “42”",
-        "text": "Only Model “42”"
-       },
        {
         "label": "Only E3ME",
         "text": "Only E3ME"
@@ -29818,7 +29897,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global solar electricity generation grows to about 52 EJ (14,000 TWh) by 2050 under current policies, according to GCAM.",
-    "ms": 382,
+    "ms": 582,
     "planRows": 2
    }
   },
@@ -29836,6 +29915,7 @@
    "models": [
     "NEMESIS"
    ],
+   "at": "2026-12-25T15:17:08.552Z",
    "line": "data | value | CO2 emissions | EU | NEMESIS | - | 2050",
    "reply": {
     "kind": "result",
@@ -30021,7 +30101,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to about 2.2 billion tonnes by 2050 under current policies, according to NEMESIS.",
-    "ms": 111,
+    "ms": 585,
     "planRows": 1
    }
   },
@@ -30037,6 +30117,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:08.669Z",
    "line": "data | highest | CO2 emissions | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -30401,7 +30482,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest CO2 emissions in 2050: 8.1 billion tonnes under current policies.",
-    "ms": 307,
+    "ms": 581,
     "planRows": 21
    }
   },
@@ -30417,6 +30498,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.254Z",
    "line": "data | highest | CO2 emissions | - | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -30781,7 +30863,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies.",
-    "ms": 225,
+    "ms": 420,
     "planRows": 22
    }
   },
@@ -30797,6 +30879,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:08.719Z",
    "line": "data | lowest | CO2 emissions | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -30985,21 +31068,7 @@
       "exact": [
        "e3me"
       ],
-      "assumed": true,
-      "choices": [
-       {
-        "label": "Only GCAM",
-        "text": "Only GCAM"
-       },
-       {
-        "label": "Only GEMINI-E3",
-        "text": "Only GEMINI-E3"
-       },
-       {
-        "label": "Only MUSE",
-        "text": "Only MUSE"
-       }
-      ]
+      "assumed": true
      },
      {
       "key": "scenario",
@@ -31107,7 +31176,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Malta has the lowest CO2 emissions in 2050: 4.2 million tonnes under current policies.",
-    "ms": 403,
+    "ms": 546,
     "planRows": 6
    }
   },
@@ -31123,6 +31192,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.019Z",
    "line": "data | highest | CO2 emissions | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -31419,7 +31489,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany has the highest CO2 emissions in 2030: 582 million tonnes under current policies.",
-    "ms": 308,
+    "ms": 460,
     "planRows": 6
    }
   },
@@ -31435,6 +31505,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.144Z",
    "line": "data | highest | CO2 emissions | - | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -31783,7 +31854,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies.",
-    "ms": 326,
+    "ms": 400,
     "planRows": 19
    }
   },
@@ -31799,6 +31870,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.271Z",
    "line": "data | highest | solar electricity generation | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -32175,7 +32247,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest solar electricity generation in 2050: 6.2 EJ (1,700 TWh) under current policies.",
-    "ms": 335,
+    "ms": 649,
     "planRows": 33
    }
   },
@@ -32191,6 +32263,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.541Z",
    "line": "data | highest | wind electricity generation | - | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -32567,7 +32640,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The United States has the highest wind electricity generation in 2040: 1.3 EJ (370 TWh) under current policies.",
-    "ms": 359,
+    "ms": 537,
     "planRows": 32
    }
   },
@@ -32583,6 +32656,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.559Z",
    "line": "data | highest | final energy use | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -32959,7 +33033,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest final energy use in 2050: 103 EJ under current policies.",
-    "ms": 397,
+    "ms": 736,
     "planRows": 31
    }
   },
@@ -32975,6 +33049,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.682Z",
    "line": "data | highest | GDP | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -33352,7 +33427,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest GDP at purchasing power parity in 2050: $56 trillion under current policies.",
-    "ms": 472,
+    "ms": 658,
     "planRows": 31
    }
   },
@@ -33368,6 +33443,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:09.927Z",
    "line": "data | highest | population | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -33738,7 +33814,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "India has the highest population in 2050: 1.7 billion people.",
-    "ms": 343,
+    "ms": 508,
     "planRows": 27
    }
   },
@@ -33754,6 +33830,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.090Z",
    "line": "data | highest | coal | - | 2030 | - | 2030",
    "reply": {
     "kind": "result",
@@ -34130,7 +34207,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest primary energy from coal in 2030: 84 EJ under current policies.",
-    "ms": 341,
+    "ms": 484,
     "planRows": 33
    }
   },
@@ -34146,6 +34223,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.305Z",
    "line": "data | highest | nuclear electricity generation | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -34522,7 +34600,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest nuclear electricity generation in 2050: 4.3 EJ (1,200 TWh) under current policies.",
-    "ms": 386,
+    "ms": 492,
     "planRows": 33
    }
   },
@@ -34538,6 +34616,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.346Z",
    "line": "data | highest | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -34816,7 +34895,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "EU-TIMES and E3ME share the highest CO2 emissions in the EU in 2050: 2.45 billion tonnes under current policies.",
-    "ms": 91,
+    "ms": 700,
     "planRows": 6
    }
   },
@@ -34832,6 +34911,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.443Z",
    "line": "data | lowest | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -35110,7 +35190,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives the lowest CO2 emissions in the EU in 2050: 0.94 billion tonnes under current policies.",
-    "ms": 93,
+    "ms": 728,
     "planRows": 6
    }
   },
@@ -35126,6 +35206,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.584Z",
    "line": "data | lowest | CO2 emissions | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -35440,7 +35521,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "MUSE gives the lowest global CO2 emissions in 2050: 28 billion tonnes under current policies.",
-    "ms": 192,
+    "ms": 814,
     "planRows": 8
    }
   },
@@ -35456,6 +35537,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:10.804Z",
    "line": "data | highest | carbon price | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -35736,7 +35818,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "ICES gives the highest carbon price in the EU in 2050: $669 per tonne under current policies.",
-    "ms": 102,
+    "ms": 728,
     "planRows": 6
    }
   },
@@ -35752,6 +35834,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.053Z",
    "line": "data | highest | solar electricity generation | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -36112,7 +36195,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives the highest global solar electricity generation in 2050: 52 EJ (14,000 TWh) under current policies.",
-    "ms": 207,
+    "ms": 705,
     "planRows": 12
    }
   },
@@ -36128,6 +36211,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.178Z",
    "line": "data | highest | hydrogen production | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -36349,7 +36433,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "EU-TIMES gives the highest hydrogen production in the EU in 2050: 1.4 EJ under current policies.",
-    "ms": 90,
+    "ms": 605,
     "planRows": 3
    }
   },
@@ -36365,74 +36449,69 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.405Z",
    "line": "data | lowest | land use emissions | World | - | - | 2050",
    "reply": {
     "kind": "result",
-    "headline": "Global CO2 emissions from agriculture and land use in 2050 are lowest under NDC pledges, at −0.33 billion tonnes.",
-    "text": "Next is current policies with −0.26 billion tonnes [1].\n\nAll figures come from GCAM.",
+    "headline": "Global CO2 emissions from agriculture and land use fall to about −0.26 billion tonnes by 2050 under current policies, according to GCAM.",
+    "text": "No other model in this study covers this [1]. In 2020 the figure was 0.73 billion tonnes.\n\nUnder NDC pledges the 2050 figure is lower, at −0.33 billion tonnes.",
     "blocks": [
      {
       "type": "chart",
-      "kind": "bar",
-      "title": "Global CO2 emissions from agriculture and land use, 2050",
+      "kind": "line",
+      "title": "Global CO2 emissions from agriculture and land use",
       "unit": "billion tonnes of CO2 a year",
       "unitShort": "Gt CO2/yr",
       "years": [
+       2005,
+       2010,
+       2015,
+       2020,
+       2025,
+       2030,
+       2035,
+       2040,
+       2045,
        2050
       ],
       "series": [
        {
-        "id": "0|NDC pledges",
-        "label": "NDC pledges",
+        "id": "PR_CurPol_CP|gcam",
+        "label": "Current policies",
+        "group": "Current policies",
         "values": [
-         -0.33386
+         1.9495,
+         2.4797,
+         3.2608,
+         0.7278,
+         0.032218,
+         -0.24382,
+         -0.3873,
+         -0.51046,
+         -0.29002,
+         -0.25994
         ],
         "emphasis": true
        },
        {
-        "id": "1|Current policies",
-        "label": "Current policies",
+        "id": "PR_NDC_CP|gcam",
+        "label": "NDC pledges",
+        "group": "NDC pledges",
         "values": [
-         -0.25994
+         1.9495,
+         2.4797,
+         3.2608,
+         0.7278,
+         -0.0017335,
+         -0.56364,
+         -0.71271,
+         -0.80592,
+         -0.44722,
+         -0.33386
         ]
        }
       ],
-      "caption": "From −0.33 billion tonnes (NDC pledges) to −0.26 billion tonnes (current policies)."
-     },
-     {
-      "type": "table",
-      "columns": [
-       {
-        "label": "Scenario"
-       },
-       {
-        "label": "2020",
-        "numeric": true
-       },
-       {
-        "label": "2050",
-        "numeric": true
-       },
-       {
-        "label": "Change",
-        "numeric": true
-       }
-      ],
-      "rows": [
-       [
-        "NDC pledges",
-        "0.728",
-        "−0.334",
-        "–"
-       ],
-       [
-        "Current policies",
-        "0.728",
-        "−0.26",
-        "–"
-       ]
-      ],
-      "caption": "In billion tonnes of CO2 a year."
+      "caption": "One line per scenario."
      }
     ],
     "scope": [
@@ -36620,8 +36699,8 @@
      "2100"
     ],
     "url": "https://iamparis.eu/analysis",
-    "title": "Global CO2 emissions from agriculture and land use in 2050 are lowest under NDC pledges, at −0.33 billion tonnes.",
-    "ms": 197,
+    "title": "Global CO2 emissions from agriculture and land use fall to about −0.26 billion tonnes by 2050 under current policies, according to GCAM.",
+    "ms": 601,
     "planRows": 2
    }
   },
@@ -36637,6 +36716,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.538Z",
    "line": "data | highest | final energy | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -36997,7 +37077,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "E3ME gives the highest final energy use in India in 2050: 72 EJ under current policies.",
-    "ms": 281,
+    "ms": 712,
     "planRows": 12
    }
   },
@@ -37013,6 +37093,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.765Z",
    "line": "data | highest | wind electricity generation | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -37293,7 +37374,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "TIAM gives the highest wind electricity generation in the EU in 2030: 5 EJ (1,400 TWh) under current policies.",
-    "ms": 105,
+    "ms": 505,
     "planRows": 6
    }
   },
@@ -37309,6 +37390,7 @@
     2100
    ],
    "models": [],
+   "at": "2026-12-25T15:17:11.790Z",
    "line": "data | highest | temperature | World | - | - | 2100",
    "reply": {
     "kind": "result",
@@ -37592,7 +37674,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives the highest global mean temperature in 2100: 2.9 °C under current policies.",
-    "ms": 184,
+    "ms": 635,
     "planRows": 10
    }
   },
@@ -37608,6 +37690,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:12.012Z",
    "line": "data | lowest | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -37910,7 +37993,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU in 2050 are lowest under NDC pledges, at 1.6 billion tonnes.",
-    "ms": 182,
+    "ms": 622,
     "planRows": 8
    }
   },
@@ -37926,6 +38009,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:12.257Z",
    "line": "data | highest | CO2 emissions | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -38220,7 +38304,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions in 2050 are highest under current policies, at 39 billion tonnes.",
-    "ms": 192,
+    "ms": 473,
     "planRows": 8
    }
   },
@@ -38237,6 +38321,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:12.277Z",
    "line": "data | compare | CO2 emissions | World | - | current policies, NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -38602,7 +38687,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.",
-    "ms": 185,
+    "ms": 555,
     "planRows": 8
    }
   },
@@ -38621,6 +38706,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:12.836Z",
    "line": "data | compare | CO2 emissions | World | - | current policies, NDC pledges | 2030",
    "reply": {
     "kind": "result",
@@ -38986,7 +39072,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions in 2030 are about 6% lower under NDC pledges than under current policies.",
-    "ms": 191,
+    "ms": 636,
     "planRows": 8
    }
   },
@@ -39005,6 +39091,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:12.432Z",
    "line": "data | compare | CO2 emissions | EU | - | current policies, NDC pledges | 2050",
    "reply": {
     "kind": "result",
@@ -39378,7 +39465,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU in 2050 are about 22% lower under NDC pledges than under current policies.",
-    "ms": 196,
+    "ms": 583,
     "planRows": 8
    }
   },
@@ -39395,6 +39482,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:12.642Z",
    "line": "data | compare | carbon price | EU | - | current policies, NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -39754,7 +39842,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies.",
-    "ms": 191,
+    "ms": 484,
     "planRows": 12
    }
   },
@@ -39773,6 +39861,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:12.738Z",
    "line": "data | compare | solar electricity generation | World | - | current policies, NDC pledges | 2050",
    "reply": {
     "kind": "result",
@@ -40130,7 +40219,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global solar electricity generation in 2050 is about 4% higher under NDC pledges than under current policies.",
-    "ms": 198,
+    "ms": 575,
     "planRows": 12
    }
   },
@@ -40147,6 +40236,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:13.023Z",
    "line": "data | compare | CO2 emissions | India | - | current policies, NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -40520,7 +40610,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India in 2050 are about 15% lower under NDC pledges than under current policies.",
-    "ms": 350,
+    "ms": 590,
     "planRows": 8
    }
   },
@@ -40539,6 +40629,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:13.136Z",
    "line": "data | compare | CO2 emissions | World | - | baseline, current policies | 2050",
    "reply": {
     "kind": "result",
@@ -40904,7 +40995,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions in 2050 are about 10% lower under current policies than in the baseline scenario.",
-    "ms": 187,
+    "ms": 632,
     "planRows": 8
    }
   },
@@ -40919,6 +41010,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:13.322Z",
    "line": "data | compare | CO2 emissions | China, India | - | - | -",
    "reply": {
     "kind": "result",
@@ -41292,7 +41384,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has higher CO2 emissions than India in 2050: 8.1 against 6.4 billion tonnes under current policies.",
-    "ms": 291,
+    "ms": 679,
     "planRows": 8
    }
   },
@@ -41309,6 +41401,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.004Z",
    "line": "data | compare | CO2 emissions | China, India | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -41682,7 +41775,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has 2.8 times the CO2 emissions of India in 2030: 11 against 4 billion tonnes under current policies.",
-    "ms": 198,
+    "ms": 438,
     "planRows": 8
    }
   },
@@ -41698,6 +41791,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:14.446Z",
    "line": "data | compare | CO2 emissions | China, India, the United States | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -42114,7 +42208,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China is the highest of the three on CO2 emissions in 2030, at 11 billion tonnes, against 4 for India under current policies.",
-    "ms": 326,
+    "ms": 665,
     "planRows": 12
    }
   },
@@ -42131,6 +42225,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:13.479Z",
    "line": "data | compare | CO2 emissions | China, the United States | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -42504,7 +42599,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has 2.1 times the CO2 emissions of the United States in 2050: 8.1 against 3.9 billion tonnes under current policies.",
-    "ms": 292,
+    "ms": 634,
     "planRows": 8
    }
   },
@@ -42522,6 +42617,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:13.620Z",
    "line": "data | compare | CO2 emissions | Germany, France, Italy | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -42810,7 +42906,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany is the highest of the three on CO2 emissions in 2050, at 433 million tonnes, against 218 for France under current policies.",
-    "ms": 288,
+    "ms": 645,
     "planRows": 3
    }
   },
@@ -42825,6 +42921,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:13.774Z",
    "line": "data | compare | CO2 emissions | Spain, Greece | - | - | -",
    "reply": {
     "kind": "result",
@@ -43089,7 +43186,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Spain has 4 times the CO2 emissions of Greece in 2050: 197 against 49 million tonnes under current policies.",
-    "ms": 275,
+    "ms": 595,
     "planRows": 2
    }
   },
@@ -43106,6 +43203,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.121Z",
    "line": "data | compare | CO2 emissions | EU, the United States | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -43479,7 +43577,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The United States has 1.6 times the CO2 emissions of the EU in 2030: 4.4 against 2.7 billion tonnes under current policies.",
-    "ms": 313,
+    "ms": 554,
     "planRows": 8
    }
   },
@@ -43496,6 +43594,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.272Z",
    "line": "data | compare | solar electricity generation | India, China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -43853,7 +43952,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has 7.1 times the solar electricity generation of India in 2050: 6.2 against 0.87 EJ under current policies.",
-    "ms": 325,
+    "ms": 550,
     "planRows": 12
    }
   },
@@ -43870,6 +43969,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.376Z",
    "line": "data | compare | carbon price | EU, the United States | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -44229,7 +44329,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The EU has 6.2 times the carbon price of the United States in 2050: $61 against $9.9 per tonne under current policies.",
-    "ms": 302,
+    "ms": 567,
     "planRows": 12
    }
   },
@@ -44246,6 +44346,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.682Z",
    "line": "data | compare | final energy use | Germany, Poland | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -44564,7 +44665,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany has 3.1 times the final energy use of Poland in 2040: 8.1 against 2.6 EJ under current policies.",
-    "ms": 283,
+    "ms": 562,
     "planRows": 4
    }
   },
@@ -44579,6 +44680,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:14.832Z",
    "line": "data | compare | land use emissions | Brazil, Indonesia | - | - | -",
    "reply": {
     "kind": "result",
@@ -44876,7 +44978,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2050: 19 against −227 million tonnes under current policies.",
-    "ms": 441,
+    "ms": 621,
     "planRows": 2
    }
   },
@@ -44893,6 +44995,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:14.949Z",
    "line": "data | compare | GDP | China, the United States | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -45252,7 +45355,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has 1.9 times the GDP at purchasing power parity of the United States in 2050: $56 against $29 trillion under current policies.",
-    "ms": 321,
+    "ms": 869,
     "planRows": 12
    }
   },
@@ -45266,6 +45369,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:15.118Z",
    "line": "data | compare | solar electricity generation, wind electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -45545,7 +45649,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models are split on whether wind or solar is higher in electricity generation in the EU in 2050 under current policies.",
-    "ms": 340,
+    "ms": 753,
     "planRows": 12
    }
   },
@@ -45561,6 +45665,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:15.875Z",
    "line": "data | compare | solar electricity generation, wind electricity generation | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -45840,7 +45945,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is 4 times as large as solar in electricity generation in the EU in 2030: 3.1 against 0.77 EJ under current policies.",
-    "ms": 137,
+    "ms": 406,
     "planRows": 12
    }
   },
@@ -45856,6 +45961,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:15.251Z",
    "line": "data | compare | solar electricity generation, nuclear electricity generation | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -46135,7 +46241,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models are split on whether solar or nuclear is higher in electricity generation in the EU in 2050 under current policies.",
-    "ms": 658,
+    "ms": 805,
     "planRows": 12
    }
   },
@@ -46151,6 +46257,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:15.460Z",
    "line": "data | compare | coal, gas, oil | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -46583,7 +46690,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Oil is the largest of the three in global primary energy supply in 2050, at 189 EJ, against 180 for coal under current policies.",
-    "ms": 555,
+    "ms": 1787,
     "planRows": 17
    }
   },
@@ -46597,6 +46704,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:15.826Z",
    "line": "data | compare | CO2 emissions transport | EU | - | transport, industry | -",
    "reply": {
     "kind": "result",
@@ -46882,7 +46990,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Transport is 2.7 times as large as industry in CO2 emissions from energy end use in the EU in 2050: 0.74 against 0.27 billion tonnes.",
-    "ms": 455,
+    "ms": 519,
     "planRows": 19
    }
   },
@@ -46898,6 +47006,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:16.063Z",
    "line": "data | compare | electricity use | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -47181,7 +47290,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use is 2.9 times as large as final electricity use in the EU in 2050: 45 against 16 EJ under current policies.",
-    "ms": 520,
+    "ms": 500,
     "planRows": 17
    }
   },
@@ -47195,6 +47304,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:16.287Z",
    "line": "data | compare | CO2 emissions, methane emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -47530,7 +47640,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
-    "ms": 437,
+    "ms": 529,
     "planRows": 4
    }
   },
@@ -47544,6 +47654,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:16.351Z",
    "line": "data | compare | GDP, population | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -47931,7 +48042,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in India grows about fourfold between 2020 and 2050 under current policies.",
-    "ms": 433,
+    "ms": 722,
     "planRows": 6
    }
   },
@@ -47945,6 +48056,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:16.570Z",
    "line": "data | when | solar electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -48224,7 +48336,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is above solar in electricity generation in the EU in every published year from 2020 to 2050 under current policies.",
-    "ms": 89,
+    "ms": 276,
     "planRows": 12
    }
   },
@@ -48238,6 +48350,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:16.822Z",
    "line": "data | when | solar electricity generation | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -48595,7 +48708,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is above solar in global electricity generation in every published year from 2020 to 2050 under current policies.",
-    "ms": 456,
+    "ms": 547,
     "planRows": 11
    }
   },
@@ -48610,6 +48723,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:16.853Z",
    "line": "data | when | CO2 emissions | India, the United States | - | - | -",
    "reply": {
     "kind": "result",
@@ -48983,7 +49097,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "India overtakes the United States on CO2 emissions between 2030 and 2035 under current policies.",
-    "ms": 298,
+    "ms": 482,
     "planRows": 8
    }
   },
@@ -49000,6 +49114,7 @@
     "GCAM",
     "TIAM"
    ],
+   "at": "2026-12-25T15:17:17.081Z",
    "line": "data | compare |   on global co2 emissions | World | GCAM, TIAM | - | -",
    "reply": {
     "kind": "result",
@@ -49265,7 +49380,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives higher global CO2 emissions than TIAM in 2050: 29 against 24 billion tonnes under current policies (harmonised).",
-    "ms": 362,
+    "ms": 493,
     "planRows": 6
    }
   },
@@ -49284,6 +49399,7 @@
     "E3ME",
     "NEMESIS"
    ],
+   "at": "2026-12-25T15:17:17.253Z",
    "line": "data | compare | CO2 emissions | EU | E3ME, NEMESIS | - | 2050",
    "reply": {
     "kind": "result",
@@ -49510,7 +49626,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "E3ME gives higher CO2 emissions in the EU than NEMESIS in 2050: 2.4 against 2.2 billion tonnes under current policies.",
-    "ms": 83,
+    "ms": 517,
     "planRows": 2
    }
   },
@@ -49529,6 +49645,7 @@
     "GEMINI-E3",
     "GCAM"
    ],
+   "at": "2026-12-25T15:17:17.341Z",
    "line": "data | compare | carbon price | EU | GCAM, GEMINI | - | 2050",
    "reply": {
     "kind": "result",
@@ -49762,7 +49879,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives a higher carbon price in the EU than GEMINI-E3 in 2050: $80 against $56 per tonne under current policies.",
-    "ms": 91,
+    "ms": 418,
     "planRows": 2
    }
   },
@@ -49782,6 +49899,7 @@
     "GCAM",
     "TIAM"
    ],
+   "at": "2026-12-25T15:17:17.374Z",
    "line": "data | compare | solar electricity generation | World | MUSE, GCAM, TIAM | - | 2050",
    "reply": {
     "kind": "result",
@@ -50120,7 +50238,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM is the highest of the three on solar electricity generation in 2050, at 52 EJ (14,000 TWh), against 17 for MUSE under current policies.",
-    "ms": 181,
+    "ms": 575,
     "planRows": 6
    }
   },
@@ -50134,6 +50252,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:17.585Z",
    "line": "data | when | CO2 emissions | EU | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -50486,7 +50605,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies.",
-    "ms": 91,
+    "ms": 372,
     "planRows": 6
    }
   },
@@ -50502,6 +50621,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:17.960Z",
    "line": "data | when | CO2 emissions | EU | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -50878,7 +50998,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches net zero CO2 emissions in the EU by 2050 under NDC pledges.",
-    "ms": 194,
+    "ms": 524,
     "planRows": 4
    }
   },
@@ -50892,6 +51012,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:17.768Z",
    "line": "data | when | CO2 emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -51253,7 +51374,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under current policies.",
-    "ms": 173,
+    "ms": 390,
     "planRows": 8
    }
   },
@@ -51269,6 +51390,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:17.777Z",
    "line": "data | when | CO2 emissions | World | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -51641,7 +51763,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under NDC pledges.",
-    "ms": 185,
+    "ms": 481,
     "planRows": 4
    }
   },
@@ -51655,6 +51777,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:17.956Z",
    "line": "data | when | CO2 emissions | Germany | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -51866,7 +51989,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "E3ME does not reach net zero CO2 emissions in Germany by 2050 under current policies.",
-    "ms": 260,
+    "ms": 500,
     "planRows": 1
    }
   },
@@ -51880,6 +52003,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.164Z",
    "line": "data | when | CO2 emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -52249,7 +52373,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches net zero CO2 emissions in India by 2050 under current policies.",
-    "ms": 179,
+    "ms": 413,
     "planRows": 8
    }
   },
@@ -52265,6 +52389,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.264Z",
    "line": "data | when | CO2 emissions | China | - | NDC pledges, long-term targets | -",
    "reply": {
     "kind": "result",
@@ -52601,7 +52726,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Two of three models reach net zero CO2 emissions in China, by 2060 under NDC pledges with long-term targets.",
-    "ms": 266,
+    "ms": 538,
     "planRows": 3
    }
   },
@@ -52617,6 +52742,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:18.470Z",
    "line": "data | when | CO2 emissions | the United States | - | current policies | 2050",
    "reply": {
     "kind": "result",
@@ -52993,7 +53119,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches net zero CO2 emissions in the United States by 2050 under current policies.",
-    "ms": 182,
+    "ms": 394,
     "planRows": 4
    }
   },
@@ -53007,6 +53133,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.498Z",
    "line": "data | when | CO2 emissions | EU | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -53174,7 +53301,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM does not reach net zero greenhouse gas emissions in the EU by 2050 under current policies.",
-    "ms": 170,
+    "ms": 473,
     "planRows": 1
    }
   },
@@ -53188,6 +53315,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.585Z",
    "line": "data | when | CO2 emissions | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -53540,7 +53668,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Only one of six models, GCAM, reaches 1 billion tonnes for CO2 emissions in the EU, between 2045 and 2050 under current policies.",
-    "ms": 86,
+    "ms": 419,
     "planRows": 6
    }
   },
@@ -53554,6 +53682,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.809Z",
    "line": "data | when | CO2 emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -53915,7 +54044,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Only one of four models, MUSE, reaches 30 billion tonnes for global CO2 emissions, between 2045 and 2050 under current policies.",
-    "ms": 351,
+    "ms": 433,
     "planRows": 8
    }
   },
@@ -53931,6 +54060,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:18.871Z",
    "line": "data | when | CO2 emissions | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -54300,7 +54430,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the four models reaches 5 billion tonnes for CO2 emissions in China by 2050 under current policies.",
-    "ms": 183,
+    "ms": 506,
     "planRows": 8
    }
   },
@@ -54314,6 +54444,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:18.979Z",
    "line": "data | when | CO2 emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -54638,7 +54769,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions do not peak by 2050, but they hardly change after 2045, at about 39 billion tonnes under current policies.",
-    "ms": 188,
+    "ms": 515,
     "planRows": 8
    }
   },
@@ -54652,6 +54783,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.012Z",
    "line": "data | when | CO2 emissions | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -54984,7 +55116,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in China peak around 2020, at about 12 billion tonnes under current policies.",
-    "ms": 179,
+    "ms": 576,
     "planRows": 8
    }
   },
@@ -54998,6 +55130,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.249Z",
    "line": "data | when | CO2 emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -55330,7 +55463,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India do not peak by 2050: they are still rising under current policies.",
-    "ms": 184,
+    "ms": 437,
     "planRows": 8
    }
   },
@@ -55344,6 +55477,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.384Z",
    "line": "data | when | oil demand | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -55660,7 +55794,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global primary energy from oil peaks around 2040, at about 186 EJ under current policies.",
-    "ms": 194,
+    "ms": 394,
     "planRows": 12
    }
   },
@@ -55674,6 +55808,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.502Z",
    "line": "data | when | coal use | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -55990,7 +56125,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from coal in India does not peak by 2050: it is still rising under current policies.",
-    "ms": 276,
+    "ms": 486,
     "planRows": 12
    }
   },
@@ -56004,6 +56139,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.594Z",
    "line": "data | when | gas demand | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -56220,7 +56356,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from gas in the EU is highest at the start, in 2020, and lower from then on under current policies.",
-    "ms": 111,
+    "ms": 288,
     "planRows": 9
    }
   },
@@ -56234,6 +56370,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.694Z",
    "line": "data | when | world population | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -56540,7 +56677,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global population peaks around 2070, at about 9.6 billion people.",
-    "ms": 195,
+    "ms": 2203,
     "planRows": 10
    }
   },
@@ -56554,6 +56691,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:19.786Z",
    "line": "data | highest | carbon price | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -56861,7 +56999,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU does not peak by 2050: it is still rising under current policies.",
-    "ms": 117,
+    "ms": 2039,
     "planRows": 6
    }
   },
@@ -56877,6 +57015,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:19.889Z",
    "line": "data | value | electricity mix | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -57391,7 +57530,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is the largest of the eight in electricity generation in the EU in 2050, at 3.4 EJ (960 TWh), against 0.19 for oil.",
-    "ms": 359,
+    "ms": 2472,
     "planRows": 44
    }
   },
@@ -57407,7 +57546,7 @@
     2050
    ],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:22.381Z",
    "reply": {
     "kind": "result",
     "headline": "Solar is the largest of the eight in electricity generation in Germany in 2050, at 1.2 EJ (330 TWh), against 0.047 for oil.",
@@ -57831,7 +57970,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar is the largest of the eight in electricity generation in Germany in 2050, at 1.2 EJ (330 TWh), against 0.047 for oil.",
-    "ms": 316,
+    "ms": 318,
     "planRows": 12
    }
   },
@@ -57847,6 +57986,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:22.703Z",
    "line": "data | value | electricity mix | Germany | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -58271,7 +58411,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is the largest of the eight in electricity generation in Germany in 2030, at 0.99 EJ (280 TWh), against 0.057 for oil.",
-    "ms": 181,
+    "ms": 490,
     "planRows": 12
    }
   },
@@ -58287,6 +58427,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:21.820Z",
    "line": "data | value | electricity mix | World | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -58854,7 +58995,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is the largest of the eight in global electricity generation in 2030, at 39 EJ (11,000 TWh), against 1.2 for oil under current policies.",
-    "ms": 640,
+    "ms": 708,
     "planRows": 44
    }
   },
@@ -58870,6 +59011,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:21.918Z",
    "line": "data | value | energy mix | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -59537,7 +59679,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is the largest of the eight in primary energy supply in India in 2050, at 44 EJ, against 0.18 for hydropower under current policies.",
-    "ms": 681,
+    "ms": 738,
     "planRows": 45
    }
   },
@@ -59553,6 +59695,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:21.920Z",
    "line": "data | value | primary energy mix | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -60220,7 +60363,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Oil is the largest of the eight in global primary energy supply in 2050, at 206 EJ, against 16 for wind under current policies.",
-    "ms": 676,
+    "ms": 773,
     "planRows": 45
    }
   },
@@ -60236,6 +60379,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:22.540Z",
    "line": "data | highest | electricity generation | EU | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -60568,7 +60712,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is the largest of the eight in electricity generation in the EU in 2040, at 3.6 EJ (990 TWh) under current policies.",
-    "ms": 103,
+    "ms": 336,
     "planRows": 44
    }
   },
@@ -60584,6 +60728,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:22.666Z",
    "line": "data | lowest | electricity generation | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -60994,7 +61139,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Oil is the smallest of the eight in global electricity generation in 2050, at 0.17 EJ (47 TWh) under current policies.",
-    "ms": 269,
+    "ms": 411,
     "planRows": 44
    }
   },
@@ -61010,6 +61155,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:22.706Z",
    "line": "data | value | renewable electricity share | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -61304,7 +61450,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Renewables make up about 58% of electricity generation in the EU in 2050 under current policies.",
-    "ms": 404,
+    "ms": 884,
     "planRows": 34
    }
   },
@@ -61320,6 +61466,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:22.884Z",
    "line": "data | value | solar electricity generation share | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -61606,7 +61753,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar makes up about 20% of electricity generation in the EU in 2050 under current policies.",
-    "ms": 375,
+    "ms": 831,
     "planRows": 12
    }
   },
@@ -61622,6 +61769,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.085Z",
    "line": "data | value | coal share in electricity | India | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -61970,7 +62118,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal makes up about 64% of electricity generation in India in 2030 under current policies.",
-    "ms": 669,
+    "ms": 828,
     "planRows": 11
    }
   },
@@ -61986,6 +62134,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.203Z",
    "line": "data | value | electricity share in final energy | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -62294,7 +62443,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity makes up about 35% of final energy use in the EU in 2050 under current policies.",
-    "ms": 315,
+    "ms": 703,
     "planRows": 17
    }
   },
@@ -62310,6 +62459,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.599Z",
    "line": "data | highest | CO2 emissions | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -62584,7 +62734,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Transport is the largest of the four in CO2 emissions from energy in the EU in 2030, at 0.98 billion tonnes under current policies.",
-    "ms": 451,
+    "ms": 546,
     "planRows": 37
    }
   },
@@ -62598,6 +62748,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:23.722Z",
    "line": "data | agreement | CO2 emissions | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -62903,7 +63054,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much.",
-    "ms": 120,
+    "ms": 208,
     "planRows": 6
    }
   },
@@ -62919,6 +63070,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.920Z",
    "line": "data | agreement | CO2 emissions | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -63243,7 +63395,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes.",
-    "ms": 186,
+    "ms": 393,
     "planRows": 8
    }
   },
@@ -63259,6 +63411,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.923Z",
    "line": "data | agreement | solar electricity generation | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -63566,7 +63719,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all six models show solar electricity generation in the EU rising by 2050, but they are far apart on how much.",
-    "ms": 91,
+    "ms": 671,
     "planRows": 6
    }
   },
@@ -63582,6 +63735,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:23.940Z",
    "line": "data | agreement | carbon price | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -63889,7 +64043,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all six models show the carbon price in the EU rising by 2050, but they are far apart on how much.",
-    "ms": 89,
+    "ms": 558,
     "planRows": 6
    }
   },
@@ -63903,6 +64057,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:24.153Z",
    "line": "data | agreement | land use emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -64153,7 +64308,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Only GCAM covers global CO2 emissions from agriculture and land use here, so there is no second model to check it against.",
-    "ms": 178,
+    "ms": 543,
     "planRows": 2
    }
   },
@@ -64167,6 +64322,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:24.322Z",
    "line": "data | agreement | CO2 emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -64499,7 +64655,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, models are far apart on CO2 emissions in India in 2050: from 2.3 to 7.5 billion tonnes.",
-    "ms": 188,
+    "ms": 479,
     "planRows": 8
    }
   },
@@ -64513,6 +64669,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:24.505Z",
    "line": "data | agreement | hydrogen in the EU | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -64749,7 +64906,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all three models show hydrogen production in the EU rising by 2050, but they differ on how much.",
-    "ms": 85,
+    "ms": 315,
     "planRows": 3
    }
   },
@@ -64766,6 +64923,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:24.601Z",
    "line": "data | trend | CO2 emissions | EU | - | - | 2030-2050",
    "reply": {
     "kind": "result",
@@ -65017,7 +65175,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 15% between 2030 and 2050 under current policies, but models differ widely.",
-    "ms": 97,
+    "ms": 393,
     "planRows": 6
    }
   },
@@ -65034,10 +65192,11 @@
     2100
    ],
    "models": [],
+   "at": "2026-12-25T15:17:24.703Z",
    "line": "data | trend | CO2 emissions | World | - | - | 2050-2100",
    "reply": {
     "kind": "result",
-    "headline": "Models disagree on whether global CO2 emissions rise or fall by 2100 under current policies.",
+    "headline": "Models disagree on whether global CO2 emissions rise or fall between 2050 and 2100 under current policies.",
     "text": "GCAM goes from 38 to 47 billion tonnes; MUSE goes from 28 to 24 billion tonnes [1].\n\nUnder NDC pledges the two give 22 to 34 billion tonnes.",
     "blocks": [
      {
@@ -65288,8 +65447,8 @@
      "2100"
     ],
     "url": "https://iamparis.eu/analysis",
-    "title": "Models disagree on whether global CO2 emissions rise or fall by 2100 under current policies.",
-    "ms": 179,
+    "title": "Models disagree on whether global CO2 emissions rise or fall between 2050 and 2100 under current policies.",
+    "ms": 2022,
     "planRows": 8
    }
   },
@@ -65306,6 +65465,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:24.809Z",
    "line": "data | trend | solar electricity generation | World | - | - | 2030-2050",
    "reply": {
     "kind": "result",
@@ -65581,7 +65741,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global solar electricity generation grows about fivefold between 2030 and 2050 under current policies, but models differ widely.",
-    "ms": 177,
+    "ms": 1920,
     "planRows": 12
    }
   },
@@ -65598,6 +65758,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:24.826Z",
    "line": "data | compare | CO2 emissions | EU | - | - | 2030-2050",
    "reply": {
     "kind": "result",
@@ -65849,7 +66010,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 15% between 2030 and 2050 under current policies, but models differ widely.",
-    "ms": 93,
+    "ms": 890,
     "planRows": 6
    }
   },
@@ -65863,6 +66024,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:25.615Z",
    "line": "data | trend | EU net zero study | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -66100,7 +66262,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU27 fall by 27 to 34% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.",
-    "ms": 174,
+    "ms": 1281,
     "planRows": 4
    }
   },
@@ -66116,6 +66278,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:26.725Z",
    "line": "data | trend | CO2 emissions | Germany | - | net zero scenario | -",
    "reply": {
     "kind": "result",
@@ -66323,7 +66486,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Germany fall to almost nothing in NEMESIS but by about 90% in EU-TIMES between 2020 and 2050.",
-    "ms": 191,
+    "ms": 350,
     "planRows": 2
    }
   },
@@ -66339,6 +66502,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:26.737Z",
    "line": "data | trend | CO2 emissions | EU | - | long-term targets | -",
    "reply": {
     "kind": "result",
@@ -66554,7 +66718,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall to just below zero by 2050 under NDC pledges with long-term targets, according to MUSE.",
-    "ms": 197,
+    "ms": 425,
     "planRows": 1
    }
   },
@@ -66570,6 +66734,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:26.741Z",
    "line": "data | value | energy investment | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -66763,7 +66928,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Investment in energy supply in the EU is between $145 and $176 billion in 2050 under current policies.",
-    "ms": 365,
+    "ms": 660,
     "planRows": 2
    }
   },
@@ -66777,6 +66942,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:26.911Z",
    "line": "data | trend | natural gas prices | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -67015,7 +67181,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The price of gas in the EU rises by about 42% between 2020 and 2050 under current policies.",
-    "ms": 399,
+    "ms": 740,
     "planRows": 3
    }
   },
@@ -67029,7 +67195,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:27.089Z",
    "reply": {
     "kind": "result",
     "headline": "Per person, CO2 emissions in the EU come to 4.4 tonnes in 2050 under current policies.",
@@ -67334,7 +67500,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Per person, CO2 emissions in the EU come to 4.4 tonnes in 2050 under current policies.",
-    "ms": 248,
+    "ms": 194,
     "planRows": 6
    }
   },
@@ -67348,6 +67514,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:27.174Z",
    "line": "studies | - | EU trade | EU | - | - | -",
    "reply": {
     "kind": "studies",
@@ -67662,7 +67829,7 @@
      }
     ],
     "title": "4 studies fit Trade and EU; start with “Implications of EU steel industry relocation”.",
-    "ms": 1
+    "ms": 134
    }
   },
   {
@@ -67675,6 +67842,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:27.290Z",
    "line": "data | trend | heat pumps | EU | - | - | -",
    "reply": {
     "kind": "answer",
@@ -67709,7 +67877,7 @@
      }
     ],
     "title": "No study here publishes heat pumps for EU.",
-    "ms": 2693
+    "ms": 2329
    }
   },
   {
@@ -67722,6 +67890,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:27.314Z",
    "line": "data | trend | cement production | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -67895,7 +68064,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Cement production in the EU27 falls by about 26% between 2020 and 2050 in the “Current ambition” scenario, according to WISEE-EDM.",
-    "ms": 553,
+    "ms": 592,
     "planRows": 2
    }
   },
@@ -67909,6 +68078,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:27.434Z",
    "line": "data | trend | steel production | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -68148,7 +68318,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global steel production rises by about 47% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 313,
+    "ms": 477,
     "planRows": 3
    }
   },
@@ -68164,6 +68334,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:27.658Z",
    "line": "data | value | CO2 captured with biomass | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -68263,9 +68434,9 @@
          null,
          0,
          0,
-         0.000030402,
-         0.000030074,
-         0.00002975,
+         0,
+         0,
+         0,
          0.22407,
          0.22999,
          0.25884,
@@ -68461,7 +68632,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured from biomass in the EU rises to about 20 million tonnes by 2050 under current policies.",
-    "ms": 338,
+    "ms": 488,
     "planRows": 5
    }
   },
@@ -68475,6 +68646,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:27.917Z",
    "line": "off | - | unemployment | EU | - | - | -",
    "reply": {
     "kind": "help",
@@ -68482,7 +68654,7 @@
     "text": "I answer questions about climate and energy models, their results and this website.",
     "blocks": [],
     "title": "That is outside what I can help with.",
-    "ms": 2
+    "ms": 111
    }
   },
   {
@@ -68497,6 +68669,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:27.919Z",
    "line": "data | value | residential energy use | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -68746,7 +68919,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in homes in the EU falls to about 10 EJ by 2050 under current policies.",
-    "ms": 345,
+    "ms": 517,
     "planRows": 3
    }
   },
@@ -68762,6 +68935,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.036Z",
    "line": "data | value | oil use in transport | EU | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -69108,7 +69282,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Liquid fuel use in transport in the EU falls to about 13 EJ by 2040 under current policies.",
-    "ms": 319,
+    "ms": 645,
     "planRows": 8
    }
   },
@@ -69124,6 +69298,7 @@
     2025
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.154Z",
    "line": "data | value | GDP | EU | - | - | 2025",
    "reply": {
     "kind": "result",
@@ -69472,7 +69647,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in the EU rises to about $21 trillion by 2025 under current policies.",
-    "ms": 95,
+    "ms": 448,
     "planRows": 7
    }
   },
@@ -69488,6 +69663,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.444Z",
    "line": "data | value | final energy | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -69724,7 +69900,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in the EU falls to about 45 EJ by 2035 under current policies.",
-    "ms": 87,
+    "ms": 241,
     "planRows": 9
    }
   },
@@ -69740,6 +69916,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.688Z",
    "line": "data | lowest | final energy | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -70039,7 +70216,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "NEMESIS gives the lowest final energy use in the EU in 2035: 38 EJ under current policies.",
-    "ms": 100,
+    "ms": 274,
     "planRows": 9
    }
   },
@@ -70055,6 +70232,7 @@
     2045
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.609Z",
    "line": "data | value | primary energy | EU | - | - | 2045",
    "reply": {
     "kind": "result",
@@ -70403,7 +70581,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy supply in the EU falls to about 61 EJ by 2045 under current policies.",
-    "ms": 190,
+    "ms": 310,
     "planRows": 8
    }
   },
@@ -70419,6 +70597,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.690Z",
    "line": "data | value | wind electricity generation | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -70747,7 +70926,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in the EU grows to about 3.5 EJ (960 TWh) by 2035 under current policies.",
-    "ms": 98,
+    "ms": 501,
     "planRows": 6
    }
   },
@@ -70763,6 +70942,7 @@
     2025
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.926Z",
    "line": "data | value | electricity generation | EU | - | - | 2025",
    "reply": {
     "kind": "result",
@@ -71086,7 +71266,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity generation in the EU stays near 13 EJ (3,700 TWh) in 2025 under current policies.",
-    "ms": 99,
+    "ms": 376,
     "planRows": 6
    }
   },
@@ -71102,6 +71282,7 @@
     2045
    ],
    "models": [],
+   "at": "2026-12-25T15:17:28.971Z",
    "line": "data | value | coal use | EU | - | - | 2045",
    "reply": {
     "kind": "result",
@@ -71338,7 +71519,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from coal in the EU falls to about 5.3 EJ by 2045 under current policies.",
-    "ms": 86,
+    "ms": 374,
     "planRows": 9
    }
   },
@@ -71355,6 +71536,7 @@
     2045
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.199Z",
    "line": "data | trend | oil demand | EU | - | - | 2025-2045",
    "reply": {
     "kind": "result",
@@ -71565,7 +71747,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from oil in the EU falls by about 29% between 2025 and 2045 under current policies, but models differ widely.",
-    "ms": 186,
+    "ms": 384,
     "planRows": 9
    }
   },
@@ -71581,6 +71763,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.308Z",
    "line": "data | lowest | final energy use | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -71880,7 +72063,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "NEMESIS gives the lowest final energy use in the EU in 2035: 38 EJ under current policies.",
-    "ms": 82,
+    "ms": 315,
     "planRows": 9
    }
   },
@@ -71896,6 +72079,7 @@
     2045
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.351Z",
    "line": "data | agreement | wind electricity generation | EU | - | - | 2045",
    "reply": {
     "kind": "result",
@@ -72204,7 +72388,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all four models show wind electricity generation in the EU rising by 2045, but they are far apart on how much.",
-    "ms": 96,
+    "ms": 488,
     "planRows": 6
    }
   },
@@ -72220,6 +72404,7 @@
     2025
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.590Z",
    "line": "data | value | transport energy use | EU | - | - | 2025",
    "reply": {
     "kind": "result",
@@ -72478,7 +72663,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in transport in the EU stays near 15 EJ in 2025 under current policies.",
-    "ms": 95,
+    "ms": 393,
     "planRows": 8
    }
   },
@@ -72494,6 +72679,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.629Z",
    "line": "data | compare | solar electricity generation, wind electricity generation | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -72801,7 +72987,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is 2.3 times as large as solar in electricity generation in the EU in 2035: 3.5 against 1.5 EJ under current policies.",
-    "ms": 90,
+    "ms": 561,
     "planRows": 12
    }
   },
@@ -72817,6 +73003,7 @@
     2035
    ],
    "models": [],
+   "at": "2026-12-25T15:17:29.632Z",
    "line": "data | value | electricity mix | EU | - | - | 2035",
    "reply": {
     "kind": "result",
@@ -73431,7 +73618,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind is the largest of the eight in electricity generation in the EU in 2035, at 3.7 EJ (1,000 TWh), against 0.21 for oil.",
-    "ms": 98,
+    "ms": 666,
     "planRows": 44
    }
   },
@@ -73445,6 +73632,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:29.846Z",
    "line": "data | when | nuclear power | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -73752,7 +73940,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether nuclear electricity generation in the EU rises or falls by 2050 under current policies.",
-    "ms": 93,
+    "ms": 553,
     "planRows": 6
    }
   },
@@ -73770,6 +73958,7 @@
    "models": [
     "TIAM"
    ],
+   "at": "2026-12-25T15:17:29.990Z",
    "line": "data | compare | final energy | EU | TIAM | - | 2035",
    "reply": {
     "kind": "result",
@@ -73951,7 +74140,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in the EU falls by about 18% between 2020 and 2040 under current policies, according to TIAM.",
-    "ms": 237,
+    "ms": 664,
     "planRows": 1
    }
   },
@@ -73967,6 +74156,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:30.200Z",
    "line": "data | value | GDP | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -74305,7 +74495,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in China rises to about $56 trillion by 2050 under current policies.",
-    "ms": 298,
+    "ms": 598,
     "planRows": 12
    }
   },
@@ -74319,6 +74509,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:30.307Z",
    "line": "data | trend | solar electricity generation | Germany | - | - | -",
    "reply": {
     "kind": "result",
@@ -74596,7 +74787,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar electricity generation in Germany grows about sixfold in E3ME but from almost nothing to 19 EJ in ICES between 2020 and 2050.",
-    "ms": 277,
+    "ms": 729,
     "planRows": 4
    }
   },
@@ -74613,6 +74804,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:30.406Z",
    "line": "data | compare | solar electricity generation | Germany, France | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -74931,7 +75123,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany has higher solar electricity generation than France in 2050 in both models: 1.2 to 19 EJ against 0.0023 to 0.12 EJ under current policies.",
-    "ms": 306,
+    "ms": 650,
     "planRows": 4
    }
   },
@@ -74947,6 +75139,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:30.797Z",
    "line": "data | highest | solar electricity generation | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -75249,7 +75442,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany has the highest solar electricity generation in 2050: 1.2 EJ (330 TWh) under current policies.",
-    "ms": 280,
+    "ms": 438,
     "planRows": 6
    }
   },
@@ -75265,6 +75458,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:30.940Z",
    "line": "data | lowest | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -75565,7 +75759,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Malta has the lowest CO2 emissions in 2050: 4.2 million tonnes under current policies.",
-    "ms": 191,
+    "ms": 408,
     "planRows": 6
    }
   },
@@ -75581,6 +75775,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.044Z",
    "line": "data | highest | carbon price | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -75898,7 +76093,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Croatia and Latvia share the highest carbon price in 2050: $49.3 per tonne under current policies.",
-    "ms": 404,
+    "ms": 585,
     "planRows": 10
    }
   },
@@ -75914,6 +76109,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.063Z",
    "line": "data | value | electricity mix | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -76581,7 +76777,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is the largest of the eight in electricity generation in China in 2050, at 9.9 EJ (2,800 TWh), against 0.026 for oil.",
-    "ms": 387,
+    "ms": 736,
     "planRows": 43
    }
   },
@@ -76595,6 +76791,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:31.320Z",
    "line": "data | when | CO2 emissions | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -76849,7 +77046,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global greenhouse gas emissions peak around 2045, at about 57 billion tonnes of CO2 equivalent under current policies.",
-    "ms": 225,
+    "ms": 423,
     "planRows": 2
    }
   },
@@ -76863,6 +77060,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:31.356Z",
    "line": "data | trend | final energy use | Poland | - | - | -",
    "reply": {
     "kind": "result",
@@ -77140,7 +77338,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in Poland falls by 4 to 20% between 2020 and 2050 under current policies.",
-    "ms": 391,
+    "ms": 590,
     "planRows": 4
    }
   },
@@ -77156,6 +77354,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.949Z",
    "line": "data | value | final energy use | Poland | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -77433,7 +77632,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in Poland is between 2.1 and 2.7 EJ in 2050 under current policies.",
-    "ms": 215,
+    "ms": 432,
     "planRows": 4
    }
   },
@@ -77449,7 +77648,7 @@
     2050
    ],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:32.384Z",
    "reply": {
     "kind": "result",
     "headline": "Final energy use in Spain is between 3.1 and 3.3 EJ in 2050 under current policies.",
@@ -77726,7 +77925,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final energy use in Spain is between 3.1 and 3.3 EJ in 2050 under current policies.",
-    "ms": 274,
+    "ms": 283,
     "planRows": 4
    }
   },
@@ -77742,6 +77941,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.636Z",
    "line": "data | compare | coal power, gas power | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -78022,7 +78222,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Gas is twice as large as coal in electricity generation in the EU in 2030: 2.5 against 1.3 EJ under current policies.",
-    "ms": 380,
+    "ms": 622,
     "planRows": 10
    }
   },
@@ -78038,6 +78238,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:32.261Z",
    "line": "data | compare | coal power, gas power | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -78318,7 +78519,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Gas is 2.6 times as large as coal in electricity generation in the EU in 2050: 2.4 against 0.91 EJ under current policies.",
-    "ms": 121,
+    "ms": 336,
     "planRows": 10
    }
   },
@@ -78334,6 +78535,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.750Z",
    "line": "data | value | CO2 emissions buildings | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -78570,7 +78772,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from buildings in the EU fall to about 406 million tonnes by 2030 under current policies.",
-    "ms": 112,
+    "ms": 277,
     "planRows": 10
    }
   },
@@ -78588,7 +78790,7 @@
    "models": [
     "NEMESIS"
    ],
-   "line": "",
+   "at": "2026-12-25T15:17:32.030Z",
    "reply": {
     "kind": "result",
     "headline": "CO2 emissions from buildings in the EU fall to about 457 million tonnes by 2030 under current policies, according to NEMESIS.",
@@ -78777,7 +78979,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from buildings in the EU fall to about 457 million tonnes by 2030 under current policies, according to NEMESIS.",
-    "ms": 249,
+    "ms": 463,
     "planRows": 1
    }
   },
@@ -78793,6 +78995,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:32.497Z",
    "line": "data | value | CO2 emissions industry | EU | NEMESIS 5.0 | - | 2030",
    "reply": {
     "kind": "result",
@@ -78982,7 +79185,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from industry in the EU fall to about 342 million tonnes by 2030 under current policies, according to NEMESIS.",
-    "ms": 230,
+    "ms": 670,
     "planRows": 1
    }
   },
@@ -78998,6 +79201,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:31.808Z",
    "line": "data | value | CO2 emissions | Italy | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -79223,7 +79427,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Italy fall to about 314 million tonnes by 2040 under current policies, according to E3ME.",
-    "ms": 261,
+    "ms": 678,
     "planRows": 2
    }
   },
@@ -79239,6 +79443,7 @@
     2040
    ],
    "models": [],
+   "at": "2026-12-25T15:17:32.491Z",
    "line": "data | value | CO2 emissions | Spain | - | - | 2040",
    "reply": {
     "kind": "result",
@@ -79464,7 +79669,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.",
-    "ms": 187,
+    "ms": 340,
     "planRows": 2
    }
   },
@@ -79479,7 +79684,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:32.836Z",
    "reply": {
     "kind": "result",
     "headline": "Italy has higher CO2 emissions than Spain in 2040: 314 against 225 million tonnes under current policies.",
@@ -79743,7 +79948,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Italy has higher CO2 emissions than Spain in 2040: 314 against 225 million tonnes under current policies.",
-    "ms": 329,
+    "ms": 271,
     "planRows": 2
    }
   },
@@ -79759,6 +79964,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:32.606Z",
    "line": "data | trend | CO2 emissions | Canada | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -80065,7 +80271,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in Canada fall by about 26% between 2020 and 2050 under current policies.",
-    "ms": 356,
+    "ms": 933,
     "planRows": 6
    }
   },
@@ -80079,6 +80285,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:32.677Z",
    "line": "data | trend | CO2 emissions | Mexico | - | - | -",
    "reply": {
     "kind": "result",
@@ -80405,7 +80612,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether CO2 emissions in Mexico rise or fall by 2050 under current policies.",
-    "ms": 375,
+    "ms": 1133,
     "planRows": 6
    }
   },
@@ -80421,6 +80628,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:33.817Z",
    "line": "data | trend | CO2 emissions | Mexico | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -80737,7 +80945,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether CO2 emissions in Mexico rise or fall by 2050 under NDC pledges.",
-    "ms": 334,
+    "ms": 627,
     "planRows": 3
    }
   },
@@ -80753,6 +80961,7 @@
     2020
    ],
    "models": [],
+   "at": "2026-12-25T15:17:33.114Z",
    "line": "data | value | CO2 emissions | EU | - | - | 2020",
    "reply": {
     "kind": "result",
@@ -81073,7 +81282,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU are about 3.3 billion tonnes in 2020 under current policies.",
-    "ms": 84,
+    "ms": 513,
     "planRows": 6
    }
   },
@@ -81090,6 +81299,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:33.174Z",
    "line": "data | trend | CO2 emissions | EU | - | - | 2030-2050",
    "reply": {
     "kind": "result",
@@ -81341,7 +81551,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 15% between 2030 and 2050 under current policies, but models differ widely.",
-    "ms": 82,
+    "ms": 643,
     "planRows": 6
    }
   },
@@ -81357,6 +81567,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:33.546Z",
    "line": "data | value | methane emissions | India | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -81657,7 +81868,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Methane emissions in India are between 38 and 40 million tonnes in 2030 under current policies.",
-    "ms": 282,
+    "ms": 579,
     "planRows": 4
    }
   },
@@ -81671,6 +81882,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:33.636Z",
    "line": "data | trend | methane from agriculture | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -81925,7 +82137,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global methane emissions from agriculture and land use rise by about 35% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 454,
+    "ms": 715,
     "planRows": 2
    }
   },
@@ -81939,6 +82151,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:33.824Z",
    "line": "data | trend | NOx emissions | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -82106,7 +82319,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "NOx emissions in the EU fall by about 64% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 464,
+    "ms": 841,
     "planRows": 1
    }
   },
@@ -82120,6 +82333,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:34.134Z",
    "line": "data | trend | transport emissions | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -82458,7 +82672,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether CO2 emissions from transport in China rise or fall by 2050 under current policies.",
-    "ms": 376,
+    "ms": 565,
     "planRows": 10
    }
   },
@@ -82472,6 +82686,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:34.703Z",
    "line": "data | trend | transport emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -82810,7 +83025,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from transport in India more than double between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 377,
+    "ms": 559,
     "planRows": 10
    }
   },
@@ -82826,6 +83041,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:34.358Z",
    "line": "data | trend | power sector emissions | India | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -83122,7 +83338,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions from electricity generation in India rise by about 78% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 381,
+    "ms": 549,
     "planRows": 12
    }
   },
@@ -83138,6 +83354,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:34.453Z",
    "line": "data | value | wind electricity generation | China | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -83474,7 +83691,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in China grows to about 2.2 EJ (600 TWh) by 2030 under current policies.",
-    "ms": 281,
+    "ms": 458,
     "planRows": 12
    }
   },
@@ -83490,6 +83707,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:34.914Z",
    "line": "data | value | wind electricity generation | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -83826,7 +84044,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in China grows to about 1.8 EJ (510 TWh) by 2050 under current policies.",
-    "ms": 195,
+    "ms": 350,
     "planRows": 12
    }
   },
@@ -83840,6 +84058,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:34.671Z",
    "line": "data | trend | solar electricity generation | the United States | - | - | -",
    "reply": {
     "kind": "result",
@@ -84156,7 +84375,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar electricity generation in the United States grows from 0.34 to 3.8 EJ between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 285,
+    "ms": 368,
     "planRows": 12
    }
   },
@@ -84170,6 +84389,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:35.043Z",
    "line": "data | trend | wind electricity generation | the United States | - | - | -",
    "reply": {
     "kind": "result",
@@ -84486,7 +84706,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind electricity generation in the United States grows by about 41% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 312,
+    "ms": 556,
     "planRows": 12
    }
   },
@@ -84502,6 +84722,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:34.917Z",
    "line": "data | value | nuclear power | France | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -84779,7 +85000,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Nuclear electricity generation in France is between 0.76 and 1.5 EJ in 2050 under current policies.",
-    "ms": 201,
+    "ms": 446,
     "planRows": 4
    }
   },
@@ -84795,6 +85016,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:35.272Z",
    "line": "data | value | coal electricity generation | World | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -85125,7 +85347,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global electricity generation from coal grows to about 39 EJ (11,000 TWh) by 2030 under current policies.",
-    "ms": 320,
+    "ms": 448,
     "planRows": 10
    }
   },
@@ -85139,6 +85361,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:35.275Z",
    "line": "data | trend | hydropower | Brazil | - | - | -",
    "reply": {
     "kind": "result",
@@ -85477,7 +85700,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether hydropower generation in Brazil rises or falls by 2050 under current policies.",
-    "ms": 315,
+    "ms": 532,
     "planRows": 10
    }
   },
@@ -85491,6 +85714,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:35.370Z",
    "line": "data | trend | offshore wind electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -85727,7 +85951,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Offshore wind electricity generation in the EU grows by about 21% between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 311,
+    "ms": 566,
     "planRows": 3
    }
   },
@@ -85743,6 +85967,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:35.606Z",
    "line": "data | value | hydrogen production | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -85999,7 +86224,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
-    "ms": 94,
+    "ms": 273,
     "planRows": 3
    }
   },
@@ -86013,6 +86238,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:35.730Z",
    "line": "data | trend | hydrogen use in transport | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -86243,7 +86469,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Hydrogen use in transport in the EU grows from almost nothing to 0.1 EJ by 2050 under current policies, but models differ widely.",
-    "ms": 341,
+    "ms": 486,
     "planRows": 5
    }
   },
@@ -86257,6 +86483,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:35.815Z",
    "line": "data | trend | electricity use in buildings | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -86564,7 +86791,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity use in buildings in the EU grows by about 34% between 2020 and 2050 under current policies.",
-    "ms": 375,
+    "ms": 640,
     "planRows": 6
    }
   },
@@ -86580,6 +86807,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:35.894Z",
    "line": "data | value | electricity demand | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -86916,7 +87144,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Final electricity use in India grows to about 20 EJ (5,500 TWh) by 2050 under current policies.",
-    "ms": 554,
+    "ms": 1111,
     "planRows": 12
    }
   },
@@ -86932,6 +87160,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:35.943Z",
    "line": "data | trend | oil use | World | - | - | 2000-2050",
    "reply": {
     "kind": "result",
@@ -87228,7 +87457,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether global primary energy from oil rises or falls by 2050 under current policies.",
-    "ms": 211,
+    "ms": 801,
     "planRows": 12
    }
   },
@@ -87244,6 +87473,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:36.222Z",
    "line": "data | value | natural gas | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -87478,7 +87708,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Primary energy from gas in the EU falls to about 15 EJ by 2030 under current policies.",
-    "ms": 86,
+    "ms": 532,
     "planRows": 9
    }
   },
@@ -87492,6 +87722,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:36.742Z",
    "line": "data | trend | primary energy | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -87808,7 +88039,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Models disagree on whether primary energy supply in China rises or falls by 2050 under current policies.",
-    "ms": 288,
+    "ms": 377,
     "planRows": 12
    }
   },
@@ -87822,6 +88053,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:36.760Z",
    "line": "data | trend | final energy demand in industry | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -88138,7 +88370,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in industry in India more than doubles between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 288,
+    "ms": 473,
     "planRows": 12
    }
   },
@@ -88154,6 +88386,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:36.762Z",
    "line": "data | value | final energy use in transport | the United States | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -88490,7 +88723,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Energy use in transport in the United States falls to about 20 EJ by 2050 under current policies.",
-    "ms": 286,
+    "ms": 614,
     "planRows": 12
    }
   },
@@ -88506,6 +88739,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.012Z",
    "line": "data | value | solar capacity | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -88762,7 +88996,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar capacity in the EU grows to about 304 GW by 2030 under current policies.",
-    "ms": 82,
+    "ms": 317,
     "planRows": 3
    }
   },
@@ -88776,6 +89010,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:37.139Z",
    "line": "data | trend | wind capacity | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -89076,7 +89311,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind capacity in India grows about sixfold in GCAM but about ninefold in TIAM between 2020 and 2050 under current policies.",
-    "ms": 279,
+    "ms": 458,
     "planRows": 4
    }
   },
@@ -89092,6 +89327,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.242Z",
    "line": "data | value | carbon price | China | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -89425,7 +89661,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in China stays at zero in 2030 under current policies.",
-    "ms": 222,
+    "ms": 391,
     "planRows": 12
    }
   },
@@ -89441,6 +89677,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.636Z",
    "line": "data | value | carbon price | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -89774,7 +90011,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in China rises to about $5.5 per tonne by 2050 under current policies.",
-    "ms": 188,
+    "ms": 448,
     "planRows": 12
    }
   },
@@ -89790,6 +90027,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:37.335Z",
    "line": "data | trend | carbon price | the United States | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -90177,7 +90415,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the United States grows from almost nothing to $57 per tonne by 2050 under NDC pledges, but models differ widely.",
-    "ms": 350,
+    "ms": 558,
     "planRows": 6
    }
   },
@@ -90191,6 +90429,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:37.383Z",
    "line": "data | trend | electricity price | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -90389,7 +90628,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The wholesale price of electricity in the EU rises by about 14% in GCAM but by about 90% in NEMESIS between 2020 and 2050.",
-    "ms": 108,
+    "ms": 369,
     "planRows": 2
    }
   },
@@ -90405,6 +90644,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.604Z",
    "line": "data | value | GDP | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -90743,7 +90983,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in India rises to about $41 trillion by 2050 under current policies.",
-    "ms": 189,
+    "ms": 373,
     "planRows": 12
    }
   },
@@ -90759,6 +90999,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.981Z",
    "line": "data | value | GDP | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -91097,7 +91338,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GDP at purchasing power parity in China rises to about $56 trillion by 2050 under current policies.",
-    "ms": 189,
+    "ms": 422,
     "planRows": 12
    }
   },
@@ -91113,11 +91354,12 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:37.759Z",
    "line": "data | value | population | Nigeria | - | - | 2050",
    "reply": {
     "kind": "result",
     "headline": "Population in Nigeria rises to about 385 million people by 2050, according to ICES.",
-    "text": "No other model in this study has comparable results for 2050 [1]. That is 87% higher than in 2020.",
+    "text": "No other model in this study covers this [1]. That is 87% higher than in 2020.",
     "blocks": [
      {
       "type": "chart",
@@ -91232,13 +91474,7 @@
       "exact": [
        "ices"
       ],
-      "assumed": true,
-      "choices": [
-       {
-        "label": "Only Model “42”",
-        "text": "Only Model “42”"
-       }
-      ]
+      "assumed": true
      },
      {
       "key": "scenario",
@@ -91343,7 +91579,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Population in Nigeria rises to about 385 million people by 2050, according to ICES.",
-    "ms": 291,
+    "ms": 538,
     "planRows": 2
    }
   },
@@ -91357,6 +91593,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:37.900Z",
    "line": "data | when | population | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -91663,7 +91900,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global population peaks around 2070, at about 9.6 billion people.",
-    "ms": 186,
+    "ms": 404,
     "planRows": 10
    }
   },
@@ -91679,27 +91916,12 @@
     2050
    ],
    "models": [],
-   "line": "data | when | temperature | World | - | - | 2050",
+   "at": "2026-12-25T15:17:38.093Z",
    "reply": {
     "kind": "result",
-    "headline": "Global mean temperature rises to about 1.8 °C by 2050 under current policies.",
-    "text": "That is the median of five models, which all land close to it, from 1.78 to 1.83 °C [1]. In 2020 the figure was 1.2 °C.\n\nUnder NDC pledges the picture is almost the same.",
+    "headline": "Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.",
+    "text": "Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.",
     "blocks": [
-     {
-      "type": "stats",
-      "items": [
-       {
-        "label": "Median in 2050",
-        "value": "1.8",
-        "detail": "degrees Celsius"
-       },
-       {
-        "label": "Range of five models",
-        "value": "1.8 to 1.8",
-        "detail": "TIAM to GCAM"
-       }
-      ]
-     },
      {
       "type": "chart",
       "kind": "line",
@@ -91707,69 +91929,123 @@
       "unit": "degrees Celsius",
       "unitShort": "°C",
       "years": [
+       2005,
+       2010,
+       2015,
        2020,
+       2025,
        2030,
+       2035,
        2040,
+       2045,
        2050
       ],
       "series": [
        {
-        "id": "median|PR_CurPol_CP",
-        "label": "Current policies",
-        "group": "Current policies",
+        "id": "PR_CurPol_CP|e3me",
+        "label": "E3ME",
+        "group": "E3ME",
         "values": [
+         null,
+         0.94137,
+         1.1241,
          1.2443,
-         1.4327,
-         1.6282,
-         1.8121
-        ],
-        "emphasis": true
+         1.3353,
+         1.4293,
+         1.5263,
+         1.6248,
+         1.7239,
+         1.8251
+        ]
        },
        {
-        "id": "median|PR_NDC_CP",
-        "label": "NDC pledges",
-        "group": "NDC pledges",
+        "id": "PR_CurPol_CP|gcam",
+        "label": "GCAM",
+        "group": "GCAM",
         "values": [
+         0.78604,
+         0.94137,
+         1.1241,
          1.2443,
-         1.4271,
-         1.6047,
-         1.7721
-        ]
-       }
-      ],
-      "bands": [
-       {
-        "group": "Current policies",
-        "low": [
-         1.2443,
-         1.4293,
-         1.6122,
-         1.7764
-        ],
-        "high": [
-         1.2443,
-         1.4413,
-         1.6387,
+         1.3367,
+         1.4315,
+         1.5286,
+         1.6282,
+         1.7277,
          1.8253
         ]
        },
        {
-        "group": "NDC pledges",
-        "low": [
+        "id": "PR_CurPol_CP|gemini_e3",
+        "label": "GEMINI-E3",
+        "group": "GEMINI-E3",
+        "values": [
+         null,
+         null,
+         1.1241,
          1.2443,
-         1.4241,
-         1.5954,
-         1.7464
-        ],
-        "high": [
-         1.2443,
-         1.4379,
-         1.6216,
-         1.8282
+         1.3338,
+         1.4347,
+         1.5346,
+         1.6387,
+         1.7132,
+         1.8121
         ]
+       },
+       {
+        "id": "PR_CurPol_CP|muse",
+        "label": "MUSE",
+        "group": "MUSE",
+        "values": [
+         null,
+         null,
+         1.1241,
+         1.2443,
+         1.3423,
+         1.4413,
+         1.5384,
+         1.6305,
+         1.7163,
+         1.7934
+        ]
+       },
+       {
+        "id": "PR_CurPol_CP|tiam",
+        "label": "TIAM",
+        "group": "TIAM",
+        "values": [
+         0.78604,
+         0.94137,
+         null,
+         1.2443,
+         null,
+         1.4327,
+         null,
+         1.6122,
+         null,
+         1.7764
+        ]
+       },
+       {
+        "id": "median",
+        "label": "Median",
+        "group": "Median",
+        "values": [
+         null,
+         null,
+         null,
+         1.2443,
+         null,
+         1.4327,
+         null,
+         1.6282,
+         null,
+         1.8121
+        ],
+        "emphasis": true
        }
       ],
-      "caption": "Lines are medians across models; bands show the full range."
+      "caption": "Current policies, one line per model."
      }
     ],
     "scope": [
@@ -91837,14 +92113,17 @@
      },
      {
       "key": "scenario",
-      "label": "Scenarios",
-      "value": "Current policies, NDC pledges",
+      "label": "Scenario",
+      "value": "Current policies",
       "exact": [
-       "PR_CurPol_CP",
-       "PR_NDC_CP"
+       "PR_CurPol_CP"
       ],
-      "assumed": true,
+      "assumed": false,
       "choices": [
+       {
+        "label": "NDC pledges",
+        "text": "Same under NDC pledges"
+       },
        {
         "label": "NDC pledges with long-term targets",
         "text": "Same under NDC pledges with long-term targets"
@@ -91942,8 +92221,7 @@
       "tiam"
      ],
      "scenario": [
-      "PR_CurPol_CP",
-      "PR_NDC_CP"
+      "PR_CurPol_CP"
      ]
     },
     "years": [
@@ -91969,9 +92247,9 @@
      "2100"
     ],
     "url": "https://iamparis.eu/analysis",
-    "title": "Global mean temperature rises to about 1.8 °C by 2050 under current policies.",
+    "title": "Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.",
     "ms": 182,
-    "planRows": 10
+    "planRows": 5
    }
   },
   {
@@ -91988,6 +92266,7 @@
     2100
    ],
    "models": [],
+   "at": "2026-12-25T15:17:38.281Z",
    "line": "data | when | CO2 emissions | World | - | current policies | 2100",
    "reply": {
     "kind": "result",
@@ -92407,7 +92686,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global mean temperature rises to about 2.5 °C by 2100 under current policies.",
-    "ms": 186,
+    "ms": 330,
     "planRows": 5
    }
   },
@@ -92423,6 +92702,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:38.303Z",
    "line": "data | value | carbon capture and storage | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -92730,7 +93010,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured with CCS worldwide rises to about 1.6 billion tonnes by 2050 under current policies.",
-    "ms": 187,
+    "ms": 426,
     "planRows": 8
    }
   },
@@ -92746,6 +93026,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:38.313Z",
    "line": "data | value | carbon capture and storage | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -92862,9 +93143,9 @@
          null,
          0,
          0,
-         0.000082543,
-         0.00008044,
-         0.000078408,
+         0,
+         0,
+         0,
          0.64341,
          0.65395,
          0.6958,
@@ -92898,7 +93179,7 @@
          null,
          0,
          null,
-         0.000039204,
+         0,
          null,
          101.26,
          null,
@@ -93066,7 +93347,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 captured with CCS in the EU rises to about 324 million tonnes by 2050 under current policies.",
-    "ms": 100,
+    "ms": 479,
     "planRows": 6
    }
   },
@@ -93083,6 +93364,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:38.410Z",
    "line": "data | compare | CO2 emissions | the United States, EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -93456,7 +93738,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The United States has 1.6 times the CO2 emissions of the EU in 2030: 4.4 against 2.7 billion tonnes under current policies.",
-    "ms": 297,
+    "ms": 716,
     "planRows": 8
    }
   },
@@ -93472,6 +93754,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:38.618Z",
    "line": "data | compare | wind and solar electricity generation | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -93829,7 +94112,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar is 1.6 times as large as wind in global electricity generation in 2050: 27 against 17 EJ under current policies.",
-    "ms": 481,
+    "ms": 810,
     "planRows": 12
    }
   },
@@ -93845,7 +94128,8 @@
     2040
    ],
    "models": [],
-   "line": "data | compare | coal power, gas power | India | - | - | 2040",
+   "at": "2026-12-25T15:17:38.742Z",
+   "line": "data | compare | coal and gas power | India | - | - | 2040",
    "reply": {
     "kind": "result",
     "headline": "Coal is 30 times as large as gas in electricity generation in India in 2040: 10 against 0.34 EJ under current policies.",
@@ -94196,7 +94480,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is 30 times as large as gas in electricity generation in India in 2040: 10 against 0.34 EJ under current policies.",
-    "ms": 281,
+    "ms": 705,
     "planRows": 10
    }
   },
@@ -94215,6 +94499,7 @@
     "GCAM",
     "TIAM"
    ],
+   "at": "2026-12-25T15:17:38.799Z",
    "line": "data | compare | wind electricity generation | EU | GCAM, TIAM | - | 2050",
    "reply": {
     "kind": "result",
@@ -94446,7 +94731,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "TIAM gives 3.9 times the wind electricity generation in the EU of GCAM in 2050: 13 against 3.4 EJ under current policies.",
-    "ms": 241,
+    "ms": 851,
     "planRows": 2
    }
   },
@@ -94465,6 +94750,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:39.132Z",
    "line": "data | compare | CO2 emissions | World | - | current policies, NDC pledges | 2030",
    "reply": {
     "kind": "result",
@@ -94830,7 +95116,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global CO2 emissions in 2030 are about 6% lower under NDC pledges than under current policies.",
-    "ms": 228,
+    "ms": 514,
     "planRows": 8
    }
   },
@@ -94844,6 +95130,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:39.435Z",
    "line": "data | when | solar electricity generation | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -95130,7 +95417,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Solar overtakes gas in electricity generation in the EU between 2040 and 2050 under current policies.",
-    "ms": 343,
+    "ms": 690,
     "planRows": 11
    }
   },
@@ -95144,6 +95431,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:39.453Z",
    "line": "data | when | wind electricity generation | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -95501,7 +95789,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is above wind in electricity generation in China in every published year from 2020 to 2050 under current policies.",
-    "ms": 438,
+    "ms": 628,
     "planRows": 11
    }
   },
@@ -95515,6 +95803,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:39.658Z",
    "line": "data | when | CO2 emissions | China | - | - | -",
    "reply": {
     "kind": "result",
@@ -95847,7 +96136,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in China peak around 2020, at about 12 billion tonnes under current policies.",
-    "ms": 201,
+    "ms": 275,
     "planRows": 8
    }
   },
@@ -95863,6 +96152,7 @@
    ],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:39.660Z",
    "line": "data | when | CO2 emissions | India | - | NDC pledges | -",
    "reply": {
     "kind": "result",
@@ -96202,7 +96492,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India do not peak by 2050: they are still rising under NDC pledges.",
-    "ms": 191,
+    "ms": 386,
     "planRows": 4
    }
   },
@@ -96216,6 +96506,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:39.941Z",
    "line": "data | when | CO2 emissions | EU | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -96568,7 +96859,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies.",
-    "ms": 252,
+    "ms": 196,
     "planRows": 6
    }
   },
@@ -96582,6 +96873,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:40.054Z",
    "line": "data | when | CO2 emissions | the United States | - | long-term targets | -",
    "reply": {
     "kind": "result",
@@ -96906,7 +97198,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "All three models reach net zero CO2 emissions in the United States, by 2050 under NDC pledges with long-term targets.",
-    "ms": 167,
+    "ms": 302,
     "planRows": 3
    }
   },
@@ -96920,6 +97212,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:40.088Z",
    "line": "data | when | temperature | World | - | current policies | -",
    "reply": {
     "kind": "result",
@@ -97294,7 +97587,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "All five models reach 1.5 °C for global mean temperature, the first by 2035 and the last by 2040 under current policies.",
-    "ms": 184,
+    "ms": 384,
     "planRows": 5
    }
   },
@@ -97310,6 +97603,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.131Z",
    "line": "data | highest | wind electricity generation | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -97686,7 +97980,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The United States has the highest wind electricity generation in 2050: 1.9 EJ (530 TWh) under current policies.",
-    "ms": 225,
+    "ms": 550,
     "planRows": 33
    }
   },
@@ -97702,6 +97996,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.143Z",
    "line": "data | highest | carbon price | - | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -98019,7 +98314,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Czechia has the highest carbon price in 2030: $35 per tonne under current policies.",
-    "ms": 197,
+    "ms": 631,
     "planRows": 10
    }
   },
@@ -98035,6 +98330,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.363Z",
    "line": "data | highest | CO2 emissions | - | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -98383,7 +98679,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies.",
-    "ms": 208,
+    "ms": 500,
     "planRows": 19
    }
   },
@@ -98399,6 +98695,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.867Z",
    "line": "data | highest | CO2 emissions | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -98747,7 +99044,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest CO2 emissions in 2050: 8.1 billion tonnes under current policies.",
-    "ms": 207,
+    "ms": 988,
     "planRows": 18
    }
   },
@@ -98763,6 +99060,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.479Z",
    "line": "data | highest | CO2 emissions | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -99059,7 +99357,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Germany has the highest CO2 emissions in 2030: 582 million tonnes under current policies.",
-    "ms": 201,
+    "ms": 485,
     "planRows": 6
    }
   },
@@ -99075,6 +99373,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.688Z",
    "line": "data | highest | energy use | - | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -99451,7 +99750,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "China has the highest final energy use in 2050: 103 EJ under current policies.",
-    "ms": 313,
+    "ms": 1060,
     "planRows": 31
    }
   },
@@ -99467,6 +99766,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.781Z",
    "line": "data | lowest | CO2 emissions | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -99789,7 +100089,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "MUSE gives the lowest CO2 emissions in China in 2050: 6.5 billion tonnes under current policies.",
-    "ms": 180,
+    "ms": 480,
     "planRows": 8
    }
   },
@@ -99805,6 +100105,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:40.970Z",
    "line": "data | highest | solar electricity generation | India | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -100165,7 +100466,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "GCAM gives the highest solar electricity generation in India in 2050: 8.2 EJ (2,300 TWh) under current policies.",
-    "ms": 324,
+    "ms": 1047,
     "planRows": 12
    }
   },
@@ -100181,6 +100482,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:41.744Z",
    "line": "data | highest | carbon price | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -100497,7 +100799,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "The carbon price in the EU in 2050 is highest under NDC pledges, at $70 per tonne.",
-    "ms": 233,
+    "ms": 303,
     "planRows": 12
    }
   },
@@ -100513,6 +100815,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:41.757Z",
    "line": "data | highest | CO2 emissions | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -100787,7 +101090,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion tonnes under current policies.",
-    "ms": 179,
+    "ms": 433,
     "planRows": 37
    }
   },
@@ -100803,6 +101106,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:41.862Z",
    "line": "data | highest | electricity generation | China | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -101213,7 +101517,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal is the largest of the eight in electricity generation in China in 2030, at 16 EJ (4,600 TWh) under current policies.",
-    "ms": 306,
+    "ms": 539,
     "planRows": 43
    }
   },
@@ -101229,6 +101533,7 @@
     2030
    ],
    "models": [],
+   "at": "2026-12-25T15:17:42.024Z",
    "line": "data | value | wind share in electricity | EU | - | - | 2030",
    "reply": {
     "kind": "result",
@@ -101515,7 +101820,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind makes up about 21% of electricity generation in the EU in 2030 under current policies.",
-    "ms": 378,
+    "ms": 707,
     "planRows": 12
    }
   },
@@ -101531,6 +101836,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:42.734Z",
    "line": "data | value | wind share in electricity | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -101817,7 +102123,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Wind makes up about 18% of electricity generation in the EU in 2050 under current policies.",
-    "ms": 86,
+    "ms": 387,
     "planRows": 12
    }
   },
@@ -101833,7 +102139,8 @@
     2050
    ],
    "models": [],
-   "line": "data | value | coal share in electricity | India | - | - | 2050",
+   "at": "2026-12-25T15:17:42.061Z",
+   "line": "data | value | coal electricity generation share | India | - | - | 2050",
    "reply": {
     "kind": "result",
     "headline": "Coal makes up about 47% of electricity generation in India in 2050 under current policies.",
@@ -102181,7 +102488,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Coal makes up about 47% of electricity generation in India in 2050 under current policies.",
-    "ms": 213,
+    "ms": 581,
     "planRows": 11
    }
   },
@@ -102197,6 +102504,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:42.197Z",
    "line": "data | value | share of renewables in electricity | World | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -102569,7 +102877,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Renewables make up about 52% of global electricity generation in 2050 under current policies.",
-    "ms": 384,
+    "ms": 654,
     "planRows": 33
    }
   },
@@ -102585,6 +102893,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:42.412Z",
    "line": "data | value | share of electricity in final energy | EU | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -102893,7 +103202,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Electricity makes up about 35% of final energy use in the EU in 2050 under current policies.",
-    "ms": 92,
+    "ms": 362,
     "planRows": 17
    }
   },
@@ -102909,6 +103218,7 @@
     2050
    ],
    "models": [],
+   "at": "2026-12-25T15:17:42.648Z",
    "line": "data | agreement | coal power | China | - | - | 2050",
    "reply": {
     "kind": "result",
@@ -103219,7 +103529,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Under current policies, all five models show electricity generation from coal in China falling by 2050, but they are far apart on how much.",
-    "ms": 187,
+    "ms": 348,
     "planRows": 10
    }
   },
@@ -103233,6 +103543,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:42.780Z",
    "line": "data | trend | CO2 emissions | India | - | - | -",
    "reply": {
     "kind": "result",
@@ -103565,7 +103876,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely.",
-    "ms": 356,
+    "ms": 457,
     "planRows": 8
    }
   },
@@ -103581,6 +103892,7 @@
    "models": [
     "E3ME"
    ],
+   "at": "2026-12-25T15:17:42.857Z",
    "line": "data | when | CO2 emissions | EU | - | E3ME | -",
    "reply": {
     "kind": "result",
@@ -103766,7 +104078,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "CO2 emissions in the EU fall by about 32% between 2020 and 2050 under current policies, according to E3ME.",
-    "ms": 80,
+    "ms": 465,
     "planRows": 1
    }
   },
@@ -103784,6 +104096,7 @@
    "models": [
     "TIAM"
    ],
+   "at": "2026-12-25T15:17:43.003Z",
    "line": "data | value | nuclear power | World | TIAM | - | 2050",
    "reply": {
     "kind": "result",
@@ -103899,10 +104212,6 @@
       ],
       "assumed": false,
       "choices": [
-       {
-        "label": "Only Model “42”",
-        "text": "Only Model “42”"
-       },
        {
         "label": "Only E3ME",
         "text": "Only E3ME"
@@ -104042,7 +104351,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global nuclear electricity generation grows to about 13 EJ (3,500 TWh) by 2050 under current policies, according to TIAM.",
-    "ms": 357,
+    "ms": 777,
     "planRows": 2
    }
   },
@@ -104058,7 +104367,7 @@
     2030
    ],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:43.129Z",
    "reply": {
     "kind": "result",
     "headline": "Per person, CO2 emissions in China come to 7.7 tonnes in 2030 under current policies.",
@@ -104390,7 +104699,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Per person, CO2 emissions in China come to 7.7 tonnes in 2030 under current policies.",
-    "ms": 315,
+    "ms": 522,
     "planRows": 8
    }
   },
@@ -104404,7 +104713,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
-   "line": "",
+   "at": "2026-12-25T15:17:43.243Z",
    "reply": {
     "kind": "result",
     "headline": "Per person, final energy use in the EU come to 85 GJ in 2050 under current policies.",
@@ -104620,7 +104929,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Per person, final energy use in the EU come to 85 GJ in 2050 under current policies.",
-    "ms": 188,
+    "ms": 211,
     "planRows": 9
    }
   },
@@ -104634,6 +104943,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:43.328Z",
    "line": "data | trend | steel production | EU | - | - | -",
    "reply": {
     "kind": "result",
@@ -104805,7 +105115,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Steel production in the EU27 falls by about 16% between 2020 and 2050 in the “1.5 °C DRI-trade” scenario, according to WISEE-EDM.",
-    "ms": 293,
+    "ms": 448,
     "planRows": 3
    }
   },
@@ -104819,6 +105129,7 @@
    "scenarios": [],
    "years": [],
    "models": [],
+   "at": "2026-12-25T15:17:43.460Z",
    "line": "data | trend | cement production | World | - | - | -",
    "reply": {
     "kind": "result",
@@ -105058,7 +105369,7 @@
     ],
     "url": "https://iamparis.eu/analysis",
     "title": "Global cement production rises by about 3% between 2020 and 2050 under current policies, according to GCAM.",
-    "ms": 205,
+    "ms": 312,
     "planRows": 3
    }
   }

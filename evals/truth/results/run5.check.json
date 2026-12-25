@@ -8,7 +8,7 @@
  "claims": 1160,
  "numbers": 1642,
  "unread": 0,
- "flagged": 18,
+ "flagged": 16,
  "tally": {
   "no-numbers": 7,
   "horizon": 1,
@@ -18,7 +18,6 @@
   "year": 1,
   "variable": 2,
   "unit-spelling": 1,
-  "claim": 2,
   "outlier": 2,
   "model": 1
  },
@@ -1860,16 +1859,7 @@
   {
    "id": "q244",
    "q": "What is the carbon price in China in 2030?",
-   "faults": [
-    {
-     "kind": "claim",
-     "text": "“stay”, but 0 US$2010/tCO2 in 2020 and 0 US$2010/tCO2 in 2030"
-    },
-    {
-     "kind": "claim",
-     "text": "0 US$2010/tCO2 to 0 US$2010/tCO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -2000,10 +1990,6 @@
    "id": "q262",
    "q": "When do emissions in India peak under NDC pledges?",
    "faults": [
-    {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)"
-    },
     {
      "kind": "note",
      "text": "published on to 2100"

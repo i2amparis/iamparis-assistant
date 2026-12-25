@@ -10,20 +10,20 @@
  "claims": 835,
  "numbers": 1194,
  "unread": 1,
- "flagged": 116,
+ "flagged": 115,
  "tally": {
   "start-year": 10,
   "only-in-study": 16,
   "no-numbers": 12,
   "not-published": 1,
   "words": 8,
-  "rounding": 3,
-  "claim": 22,
+  "number": 21,
+  "rounding": 2,
+  "claim": 20,
   "zero-gap": 15,
   "outlier": 5,
   "two-models": 4,
   "count": 19,
-  "number": 20,
   "variable": 10,
   "region": 3,
   "unit-spelling": 16,
@@ -152,6 +152,7 @@
 >
 > NEMESIS gives the higher figure and GCAM the lower [1].
 
+- number: high: says 0.000021 million tonnes, is 0 Mt CO2/yr
 - rounding: a number as good as zero is spelled out: 0.000021 million tonnes in 2
 
 **q022 Global wind power until 2050** (data | trend | wind electricity generation | World | - | - | 2000-2050)
@@ -217,7 +218,6 @@
 - claim: TIAM is not the one with 16.15 EJ/yr
 - claim: high point in 2045
 - claim: at an end of the period
-- rounding: “roughly level”, but the printed ends 17 and 16 differ by 6%
 - zero-gap: the 0 of a year that was not run is used
 
 **q035 Oil demand worldwide until 2050** (data | trend | oil demand | World | - | - | 2000-2050)
@@ -756,7 +756,6 @@
 >
 > That is the median of four models; one by one, their highest years run from 2030 to 2050 [1]. In 2050 they give 28 to 44 billion tonnes. Results are published for set years, so the exact year can lie in between.
 
-- claim: “still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)
 - note: published on to 2100
 
 **q150 When do CO2 emissions in India peak?** (data | when | CO2 emissions | India | - | - | -)
@@ -1196,5 +1195,4 @@
 > That is the median of four models; one by one, their highest years run from 2030 to 2050 [1]. In 2050 they give 28 to 44 billion tonnes. Results are published for set years, so the exact year can lie in between.
 
 - variable: asked ^Emissions\|Kyoto, shown Emissions|CO2
-- claim: “still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)
 - note: published on to 2100

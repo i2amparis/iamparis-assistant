@@ -7,20 +7,20 @@
  "claims": 1143,
  "numbers": 1623,
  "unread": 1,
- "flagged": 143,
+ "flagged": 140,
  "tally": {
   "start-year": 13,
   "only-in-study": 21,
   "no-numbers": 8,
   "not-published": 1,
   "words": 10,
-  "rounding": 4,
-  "claim": 27,
+  "number": 27,
+  "rounding": 3,
+  "claim": 23,
   "zero-gap": 15,
   "outlier": 6,
   "two-models": 4,
   "count": 21,
-  "number": 26,
   "unit-spelling": 20,
   "horizon": 3,
   "variable": 11,
@@ -311,6 +311,10 @@
    "q": "What are EU land use emissions in 2050?",
    "faults": [
     {
+     "kind": "number",
+     "text": "high: says 0.000021 million tonnes, is 0 Mt CO2/yr"
+    },
+    {
      "kind": "rounding",
      "text": "a number as good as zero is spelled out: 0.000021 million tonnes in 2"
     }
@@ -488,10 +492,6 @@
     {
      "kind": "claim",
      "text": "at an end of the period"
-    },
-    {
-     "kind": "rounding",
-     "text": "“roughly level”, but the printed ends 17 and 16 differ by 6%"
     },
     {
      "kind": "zero-gap",
@@ -1776,10 +1776,6 @@
    "q": "When do global emissions peak?",
    "faults": [
     {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
-    },
-    {
      "kind": "note",
      "text": "published on to 2100"
     }
@@ -2754,10 +2750,6 @@
      "text": "asked ^Emissions\\|Kyoto, shown Emissions|CO2"
     },
     {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (38930 Mt CO2/yr) to 2050 (39220 Mt CO2/yr)"
-    },
-    {
      "kind": "note",
      "text": "published on to 2100"
     }
@@ -3058,16 +3050,7 @@
   {
    "id": "q244",
    "q": "What is the carbon price in China in 2030?",
-   "faults": [
-    {
-     "kind": "claim",
-     "text": "“stay”, but 0 US$2010/tCO2 in 2020 and 0 US$2010/tCO2 in 2030"
-    },
-    {
-     "kind": "claim",
-     "text": "0 US$2010/tCO2 to 0 US$2010/tCO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -3240,10 +3223,6 @@
    "id": "q262",
    "q": "When do emissions in India peak under NDC pledges?",
    "faults": [
-    {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)"
-    },
     {
      "kind": "note",
      "text": "published on to 2100"

@@ -1,32 +1,31 @@
-# Check of replay5
+# Check of run6
 
 {
- "run": "replay5",
- "commit": "replay",
+ "run": "run6",
+ "commit": "8334ecf",
+ "asked": "2026-12-25T15:16:51.388Z",
  "turns": 335,
  "withNumbers": 328,
- "sentences": 1152,
- "claims": 1152,
- "numbers": 1640,
+ "sentences": 1153,
+ "claims": 1153,
+ "numbers": 1642,
  "unread": 0,
- "flagged": 15,
+ "flagged": 12,
  "tally": {
   "no-numbers": 7,
   "horizon": 1,
   "note": 17,
-  "year": 1,
   "variable": 1,
   "unit-spelling": 1,
-  "claim": 2,
   "outlier": 2
  }
 }
 
 **q044 How does global temperature change?** (explain | - | global temperature change | - | - | - | -)
 
-> No page answers that directly; the closest is from “Where is the world headed?”.
+> Global temperature change is estimated across models until 2100, with median results around 2.2-2.9°C.
 >
-> What are the global temperature estimates across models until 2100?: This figure shows global temperature estimates until the year 2100. (The bars show ranges including all scenarios runs.). Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. [1]
+> NDC constrained scenarios give lower temperatures than current policy scenarios, reflecting greater ambition by 2030 and beyond [1]. Intensity scenarios (more optimistic) give lower temperatures than price scenarios [1].
 
 - no-numbers: answered without data
 
@@ -126,14 +125,6 @@
 
 - note: published on to 2100
 
-**q175 World CO2 emissions between 2050 and 2100** (data | trend | CO2 emissions | World | - | - | 2050-2100)
-
-> Models disagree on whether global CO2 emissions rise or fall by 2100 under current policies.
->
-> GCAM goes from 38 to 47 billion tonnes; MUSE goes from 28 to 24 billion tonnes [1]. / Under NDC pledges the two give 22 to 34 billion tonnes.
-
-- year: 2050 is not in the reply
-
 **q183 CO2 emissions per person in the EU** ()
 
 > Per person, CO2 emissions in the EU come to 4.4 tonnes in 2050 under current policies.
@@ -192,14 +183,6 @@
 
 - note: ranked by one model; by the median of all: SWE 62.8 (2), DEU 54 (2), HRV 49.3 (1), LVA 49.2 (1), CZE 48.3 (2), ESP 46.8 (2), SVN 46.5 (1)
 
-**q244 What is the carbon price in China in 2030?** (data | value | carbon price | China | - | - | 2030)
-
-> The carbon price in China stays at zero in 2030 under current policies.
->
-> That is the median of six models, which all land close to it [1]. The median is about the same as in 2020. / Under NDC pledges the median is higher, at $1.5 per tonne (range $0 to $12).
-
-- claim: 0 US$2010/tCO2 to 0 US$2010/tCO2
-
 **q259 When does solar overtake gas in electricity in the EU?** (data | when | solar electricity generation | EU | - | - | -)
 
 > Solar overtakes gas in electricity generation in the EU between 2040 and 2050 under current policies.
@@ -214,7 +197,6 @@
 >
 > That is the median of four models; one by one, their highest years run from 2035 to 2050 [1]. In 2050 they give 2.3 to 6.6 billion tonnes. Of the two models that run to 2100, GCAM peaks around 2090. Results are published for set years, so the exact year can lie in between.
 
-- claim: “still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)
 - note: published on to 2100
 
 **q267 Which country has the highest carbon price in 2030?** (data | highest | carbon price | - | - | - | 2030)

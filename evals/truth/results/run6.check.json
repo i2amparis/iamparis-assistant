@@ -1,21 +1,20 @@
 {
- "run": "replay5",
- "commit": "replay",
+ "run": "run6",
+ "commit": "8334ecf",
+ "asked": "2026-12-25T15:16:51.388Z",
  "turns": 335,
  "withNumbers": 328,
- "sentences": 1152,
- "claims": 1152,
- "numbers": 1640,
+ "sentences": 1153,
+ "claims": 1153,
+ "numbers": 1642,
  "unread": 0,
- "flagged": 15,
+ "flagged": 12,
  "tally": {
   "no-numbers": 7,
   "horizon": 1,
   "note": 17,
-  "year": 1,
   "variable": 1,
   "unit-spelling": 1,
-  "claim": 2,
   "outlier": 2
  },
  "results": [
@@ -1323,12 +1322,7 @@
   {
    "id": "q175",
    "q": "World CO2 emissions between 2050 and 2100",
-   "faults": [
-    {
-     "kind": "year",
-     "text": "2050 is not in the reply"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -1857,12 +1851,7 @@
   {
    "id": "q244",
    "q": "What is the carbon price in China in 2030?",
-   "faults": [
-    {
-     "kind": "claim",
-     "text": "0 US$2010/tCO2 to 0 US$2010/tCO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -1988,10 +1977,6 @@
    "id": "q262",
    "q": "When do emissions in India peak under NDC pledges?",
    "faults": [
-    {
-     "kind": "claim",
-     "text": "“still rising”, but level from 2045 (5274 Mt CO2/yr) to 2050 (5394 Mt CO2/yr)"
-    },
     {
      "kind": "note",
      "text": "published on to 2100"
