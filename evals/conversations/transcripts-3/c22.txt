@@ -1,0 +1,52 @@
+c22 journalist 
+
+1> is nuclear dead in europe
+  want: Reads it as the trend of nuclear in the EU and answers.
+[result 1479ms] **Models disagree on whether nuclear electricity generation in the EU rises or falls by 2050 under current policies.** Across six models, the median goes from 2.9 to 3.1 EJ a year [1]. Three show a rise and two a fall; in 2050 they run from 1.4 (TIAM) to 6.8 EJ (GCAM).
+  chart: Nuclear electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Nuclear electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest nuclear electricity generation in the EU in 2050?} | How far do the models agree? {How far do the models agree on nuclear electricity generation in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | nuclear power | EU | - | - | -   [The model wrote: data | trend | nuclear power | Europe | - | - | -]
+
+2> says who
+  want: Names models and study.
+[answer 4ms] **The numbers come from the study “Where is the EU headed?”.** They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, ICES, NEMESIS and TIAM [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?
+  next: How do I cite it? {How do I cite the study “Where is the EU headed?”?} | What did the study find? {What did the study “Where is the EU headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+3> and france
+  want: Nuclear in France.
+[result 643ms] **Nuclear electricity generation in France grows by 9 to 32% between 2020 and 2050 under current policies.** E3ME goes from 1.4 to 1.5 EJ; ICES goes from 0.58 to 0.76 EJ [1].
+
+Under NDC pledges the two give 0.78 to 1.3 EJ.
+  chart: Nuclear electricity generation in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for nuclear electricity generation in France} | And worldwide? {Show global nuclear electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | nuclear power | France | - | - | -   [The model wrote: data | trend | nuclear power | France | - | - | -]
+
+4> how many reactors is that
+  want: Says reactors are not reported; gives capacity or generation.
+[result 264ms] **Roughly 40 large reactors in 2050, if each makes about 8 TWh a year.** The results do not count reactors. They give 1.2 EJ, which is 321 TWh, for France under current policies [1]; the 8 TWh is my assumption for a reactor of about 1 GW.
+  chart: Nuclear electricity generation in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for nuclear electricity generation in France} | And worldwide? {Show global nuclear electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Nuclear
+
+5> show me a graph
+  want: Chart of nuclear in France.
+[result 254ms] **Here are the same results; you can change the chart in the Studio.** Nuclear electricity generation in France grows by 9 to 32% between 2020 and 2050 under current policies.
+  chart: Nuclear electricity generation in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for nuclear electricity generation in France} | And worldwide? {Show global nuclear electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Nuclear

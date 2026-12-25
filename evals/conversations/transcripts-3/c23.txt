@@ -1,0 +1,64 @@
+c23 badtyper 
+
+1> hw much solr in 2050
+  want: Solar worldwide or EU in 2050 with a number.
+[result 560ms] **Global solar electricity generation grows to about 27 EJ (7,500 TWh) by 2050 under current policies.** That is the median of six models, which run from 17 (MUSE) to 52 EJ (GCAM) [1]. The median is 9 times the 2020 level.
+
+Under NDC pledges the median is higher, at 28 EJ (range 16 to 55).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"27","detail":"exajoules a year"},{"label":"Range of six models","value":"17 to 52","detail":"MUSE to GCAM"},{"label":"Change from 2020","value":"+804%","detail":"from 3"}]}
+  chart: Global solar electricity generation exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global solar electricity generation in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How far do the models agree? {How far do the models agree on global solar electricity generation?}
+  read as: data | value | solar electricity generation | - | - | - | 2050   [The model wrote: data | value | solar electricity generation | - | - | - | 2050]
+
+2> eu
+  want: Solar in the EU in 2050.
+[result 434ms] **Solar electricity generation in the EU grows to about 3.9 EJ (1,100 TWh) by 2050 under current policies.** That is the median of six models, which run from 2.1 (GEMINI-E3) to 19 EJ (ICES) [1]. The median is 7.1 times the 2020 level.
+
+Under NDC pledges the picture is almost the same.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"3.9","detail":"exajoules a year"},{"label":"Range of six models","value":"2.1 to 19","detail":"GEMINI-E3 to ICES"},{"label":"Change from 2020","value":"+614%","detail":"from 0.55"}]}
+  chart: Solar electricity generation in the EU exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest solar electricity generation in the EU in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in the EU} | How far do the models agree? {How far do the models agree on solar electricity generation in the EU?}
+  read as: data | value | solar electricity generation | EU | - | - | 2050   [The model wrote: data | value | solar electricity generation | EU | - | - | 2050]
+
+3> germny
+  want: Solar in Germany in 2050.
+[result 529ms] **Solar electricity generation in Germany is between 1.2 and 19 EJ in 2050 under current policies.** ICES gives the higher figure and E3ME the lower [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Solar electricity generation in Germany exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=Germany · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in Germany} | How does it change over time? {How does solar electricity generation in Germany change over time?} | And worldwide? {Show global solar electricity generation}
+  read as: data | value | solar electricity generation | Germany | - | - | 2050   [The model wrote: data | value | solar electricity generation | Germany | - | - | 2050]
+
+4> an wind
+  want: Wind in Germany in 2050.
+[result 788ms] **Wind electricity generation in Germany is between 0.45 and 0.84 EJ in 2050 under current policies.** E3ME gives the higher figure and ICES the lower [1].
+
+Under NDC pledges the two give 0.48 to 0.77 EJ.
+  chart: Wind electricity generation in Germany exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation · region=Germany · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for wind electricity generation in Germany} | How does it change over time? {How does wind electricity generation in Germany change over time?} | And worldwide? {Show global wind electricity generation}
+  read as: data | value | wind electricity generation | Germany | - | - | 2050   [The model wrote: data | value | wind electricity generation | Germany | - | - | 2050]
+
+5> togehter
+  want: Solar and wind in Germany together.
+[result 422ms] **Solar is above wind in electricity generation in Germany in 2050 in both models: 1.2 to 19 EJ against 0.45 to 0.84 EJ.** Across the two models that cover both, the midpoint is 0.64 EJ (range 0.45 to 0.84) for wind and 10 (1.2 to 19) for solar [1]. Both models give the higher figure for solar.
+
+In 2020 it was the other way round: 0.57 for wind and 0.13 for solar.
+  chart: Wind and solar in electricity generation in Germany exajoules a year 4 lines: E3ME, wind; ICES, wind; E3ME, solar; ICES, solar
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Solar , 0.126 , 10.3 , – , 1.18 to 19.4 // Wind , 0.568 , 0.644 , +13% , 0.45 to 0.837
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation, solar electricity generation · region=Germany · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only wind {Show wind electricity generation in Germany}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Wind, Secondary Energy|Electricity|Solar

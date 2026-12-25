@@ -1,0 +1,64 @@
+c60 ngo 
+
+1> meat and diets, anything?
+  want: Studies on diets, AFOLU or behaviour.
+[studies 486ms] **IAM PARIS publishes 28 studies; these four are the usual place to start.** Tell me your country, sector or topic and I will narrow them down.
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  next: Studies about transport | Studies about industry | Studies about Greece
+  read as: studies | - | meat and diets | - | - | - | -   [The model wrote: studies | - | meat and diets | - | - | - | -]
+
+2> how much would it cut emissions
+  want: Effect size from that study or says it is not stated.
+[answer 288ms] **IAM PARIS has no published results on meat and diets.** These come closest.
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); WTMBT (/models/66)
+  next: What data does IAM PARIS have? | Studies about meat and diets
+  read as: data | trend | meat and diets | - | - | - | -   [The model wrote: studies | - | meat and diets | - | - | - | -]
+
+3> which study
+  want: Names it.
+[answer 241ms] **IAM PARIS has no published results on which study.** These come closest.
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions); Baseline (/results/eu-china-bridge/baseline/policy_questions); Atlas of Climate Policy Barriers (/application_library/477)
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: studies | - | which study | - | - | - | -   [The model wrote: studies | - | which study | - | - | - | -]
+
+4> and food waste
+  want: What the studies say on food waste.
+[studies 257ms] **One study is about food waste: “Circularity in the German chemical industry”.** Picked by what they write about. Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Circularity in the German chemical industry” find?} | Studies about chemicals | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?}
+  read as: studies | - | food waste | - | - | - | -   [The model wrote: studies | - | food waste | - | - | - | -]
+
+5> ok different topic: air pollution in India
+  want: Air pollutants for India.
+[result 626ms] **Sulphur emissions in India rise by about 8% between 2020 and 2050 under current policies, according to GCAM.** It is the only model in this study that covers this, going from 16 to 17 million tonnes of sulphur dioxide a year [1]. The high point comes earlier, around 2040.
+
+Under NDC pledges the picture is almost the same.
+  chart: Sulphur emissions in India million tonnes of sulphur dioxide a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Sulphur emissions · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for sulphur emissions in India} | And worldwide? {Show global sulphur emissions} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | air pollution | India | - | - | -   [The model wrote: data | trend | air pollution | India | - | - | -]
+
+6> from cars
+  want: Transport air pollution in India or nearest.
+[result 391ms] **There are no separate numbers for cars; this is the whole it belongs to.** Sulphur emissions in India rise by about 8% between 2020 and 2050 under current policies, according to GCAM. There are no separate numbers for cars, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from 16 to 17 million tonnes of sulphur dioxide a year [1]. The high point comes earlier, around 2040.
+
+Under NDC pledges the picture is almost the same.
+  chart: Sulphur emissions in India million tonnes of sulphur dioxide a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Sulphur emissions · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare air pollution in India with the world}
+  read as: data | trend | air pollution from cars | India | - | - | -   [The model wrote: data | trend | air pollution from cars | India | - | - | -]
+
+7> back to diets
+  want: Returns to the diets subject.
+[studies 6ms] **4 studies are about diets; start with “Behavioural changes for climate policy”.** Picked by what they write about. Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Behavioural changes for climate policy” find?} | Studies about behavioural change | Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?}
+  read as: (fixed route) 

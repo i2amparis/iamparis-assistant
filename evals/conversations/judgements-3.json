@@ -1,0 +1,453 @@
+{
+ "about": "Judged by reading, one verdict per turn (good, weak, wrong), by the agent that also fixed the answers; code of commit df48b1b, one run. Round 3 of the 60 conversations, transcripts-3/. A reply that says the same as in round 2 keeps its verdict.",
+ "c01": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c02": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c03": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "good"
+ ],
+ "c04": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c05": [
+  "good",
+  "good",
+  "good",
+  "weak",
+  "wrong",
+  "good"
+ ],
+ "c06": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c07": [
+  "weak",
+  "wrong",
+  "weak",
+  "weak",
+  "good",
+  "weak"
+ ],
+ "c08": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c09": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c10": [
+  "weak",
+  "good",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c11": [
+  "good",
+  "weak",
+  "good",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c12": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c13": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c14": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c15": [
+  "good",
+  "wrong",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c16": [
+  "weak",
+  "weak",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c17": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c18": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c19": [
+  "weak",
+  "weak",
+  "good",
+  "weak",
+  "weak"
+ ],
+ "c20": [
+  "weak",
+  "good",
+  "good",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c21": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c22": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c23": [
+  "good",
+  "good",
+  "weak",
+  "good",
+  "weak"
+ ],
+ "c24": [
+  "good",
+  "good",
+  "weak",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c25": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c26": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c27": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c28": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c29": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c30": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c31": [
+  "good",
+  "good",
+  "good",
+  "weak",
+  "wrong"
+ ],
+ "c32": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "wrong"
+ ],
+ "c33": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c34": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c35": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c36": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c37": [
+  "weak",
+  "wrong",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c38": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "good"
+ ],
+ "c39": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c40": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c41": [
+  "good",
+  "weak",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c42": [
+  "good",
+  "good",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c43": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c44": [
+  "good",
+  "good",
+  "good",
+  "weak",
+  "good",
+  "good"
+ ],
+ "c45": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c46": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "weak"
+ ],
+ "c47": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c48": [
+  "good",
+  "good",
+  "weak",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c49": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c50": [
+  "wrong",
+  "weak",
+  "good",
+  "good",
+  "good"
+ ],
+ "c51": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c52": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c53": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c54": [
+  "good",
+  "weak",
+  "weak",
+  "wrong",
+  "good",
+  "weak"
+ ],
+ "c55": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c56": [
+  "good",
+  "good",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c57": [
+  "wrong",
+  "good",
+  "good",
+  "good",
+  "weak",
+  "wrong",
+  "good"
+ ],
+ "c58": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c59": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "good",
+  "good"
+ ],
+ "c60": [
+  "wrong",
+  "weak",
+  "wrong",
+  "wrong",
+  "good",
+  "good",
+  "good"
+ ]
+}

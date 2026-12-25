@@ -1,0 +1,39 @@
+c77 school pupil 
+
+1> what is a scenario
+  want: Definition.
+[answer 4ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
+  read as: (fixed route) answer:scenario
+
+2> give me one example
+  want: An example scenario.
+[answer 429ms] **I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.** Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.
+  sources: Results | Models
+  next: How much CO2 does the EU emit in 2050? | What did the EU path to net zero study find? | Compare GCAM and TIAM
+  read as: explain | - | example | - | - | - | -   [The model wrote: model | - | example | - | GCAM | - | -]
+
+3> what happens to the temperature in it
+  want: Temperature or says not published.
+[answer 938ms] **The temperature rises by about 2.2 to 2.9 °C by 2100.** Source: Where is the world headed? [1].
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Where is the world headed?
+  next: Studies about temperature | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | temperature | - | - | - | -   [The model wrote: model | - | temperature | - | GCAM | - | -]
+
+4> is that bad
+  want: Context, honest.
+[answer 1972ms] **The answer is not clear because the model shows that heat pumps are the most competitive technology for low-temperature steam, but biomass boilers become more cost-effective after 2035.** Source: Industrial decarbonisation in the Basque Country: Pulp and paper: decarbonisation is a steam question [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Pulp and paper: decarbonisation is a steam question
+  next: Studies about is temperature bad | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | is temperature bad | - | - | - | -   [The model wrote: explain | - | is temperature bad | - | - | - | -]
+
+5> what can i do to help
+  want: Kind, says not a personal advice tool, offers study on lifestyles.
+[answer 4ms] **The study “Behavioural changes for climate policy” looks at exactly that: what changes in daily life can do.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); Electricity Map Live CO2 intensity map (/application_library/519); Carbon Monitor (/application_library/481)
+  sources: Behavioural changes for climate policy
+  next: What did the study find? {What did the study “Behavioural changes for climate policy” find?} | Studies about citizens {Studies about citizens and prosumers} | Where do emissions come from? {CO2 emissions by sector worldwide}
+  read as: (fixed route) 

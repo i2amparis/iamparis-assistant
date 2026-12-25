@@ -1,0 +1,59 @@
+c79 civil servant, Greece 
+
+1> Greek electricity mix 2050
+  want: Mix for Greece.
+[result 1020ms] **Wind is the largest of the eight in electricity generation in Greece in 2050, at 0.12 EJ (33 TWh), against 0 for nuclear.** In between: gas at 0.1, coal at 0.014 and hydropower at 0.011 EJ [1]. All figures come from E3ME.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in electricity generation in Greece exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change // Wind , 0.032 , 0.12 , +275% // Gas , 0.072 , 0.101 , +40% // Coal , 0.054 , 0.014 , −74% // Hydropower , 0.014 , 0.011 , −21% // Biomass , 0.004 , 0.01 , +150% // Solar , 0.02 , 0.009 , −55%
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation from coal, electricity generation from gas and electricity generation from oil in Greece} | Only coal {Show electricity generation from coal in Greece}
+  read as: data | value | electricity mix | Greece | - | - | 2050   [The model wrote: data | trend | electricity mix | Greece | - | - | 2050]
+
+2> how much of it is renewable
+  want: Share.
+[result 958ms] **Renewables make up about 74% of electricity generation in Greece in 2050 under current policies.** That is the midpoint of two models, which run from 56% (E3ME) to 93% (ICES) [1]. In 2020 it was 26%. Each share is worked out inside one model.
+
+Counted here: wind, solar, hydropower, biomass and geothermal.
+  chart: Renewables, share of electricity generation in Greece % 2 lines: E3ME; ICES
+  scope: ~workspace_code=Where is the world headed? · variable=6 variables · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation, wind electricity generation and solar electricity generation in Greece} | Only electricity {Show electricity generation in Greece}
+  read as: data | value | renewable electricity mix | Greece | - | - | 2050   [The model wrote: data | value | renewable electricity mix | Greece | - | - | 2050]
+
+3> and today
+  want: 2020/2025 share.
+[result 456ms] **That does not change the picture: renewables make up about 74% of electricity generation in Greece in 2050 under current policies.** That is the midpoint of two models, which run from 56% (E3ME) to 93% (ICES) [1]. In 2020 it was 26%. Each share is worked out inside one model.
+
+Counted here: wind, solar, hydropower, biomass and geothermal.
+  chart: Renewables, share of electricity generation in Greece % 2 lines: E3ME; ICES
+  scope: ~workspace_code=Where is the world headed? · variable=6 variables · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation, wind electricity generation and solar electricity generation in Greece} | Only electricity {Show electricity generation in Greece}
+  read as: data | value | renewable electricity mix | Greece | - | - | 2050   [The model wrote: data | value | renewable electricity mix | Greece | - | - | 2050]
+
+4> same for Portugal please
+  want: Portugal.
+[result 283ms] **Renewables make up about 77% of electricity generation in Portugal in 2050 under current policies.** This is what E3ME gives [1]. In 2020 it was 51%. Each share is worked out inside one model.
+
+Counted here: wind, solar, hydropower, biomass and geothermal.
+  chart: Renewables, share of electricity generation in Portugal % 1 lines: E3ME
+  scope: ~workspace_code=Where is the world headed? · variable=6 variables · region=Portugal · ~modelName=E3ME · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation, wind electricity generation and solar electricity generation in Portugal} | Only electricity {Show electricity generation in Portugal}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity, Secondary Energy|Electricity|Wind, Secondary Energy|Electricity|Solar, Secondary Energy|Electricity|H
+
+5> which of the two is greener
+  want: Compares both.
+[result 627ms] **Wind is the largest of the eight in electricity generation in Portugal in 2050, at 0.16 EJ (44 TWh), against 0 for nuclear.** In between: coal at 0.041, biomass at 0.014 and gas at 0.013 EJ [1]. All figures come from E3ME.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in electricity generation in Portugal exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change // Wind , 0.071 , 0.159 , +124% // Coal , 0.044 , 0.041 , −7% // Biomass , 0.014 , 0.014 , 0% // Gas , 0.052 , 0.013 , −75% // Solar , 0.007 , 0.013 , +86% // Hydropower , 0.014 , 0.01 , −29%
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=Portugal · ~modelName=E3ME · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only coal {Show electricity generation from coal in Portugal}
+  read as: data | compare | renewable electricity mix | Portugal | - | - | 2050   [The model wrote: data | compare | renewable electricity mix | Portugal | - | - | 2050]

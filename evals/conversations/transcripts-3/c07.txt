@@ -1,0 +1,51 @@
+c07 teacher 
+
+1> I teach geography to 14 year olds, what can I use here?
+  want: Offers suitable tools, games or simple charts for a class.
+[answer 5ms] **Start with the big picture, then let people change one thing at a time.** A chart of world emissions, the difference between two scenarios and one of the interactive tools make a good first lesson.
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  sources: Application library
+  next: What is an IAM? {What is an integrated assessment model?} | What is a scenario? | Show world emissions {Global CO2 emissions}
+  read as: (fixed route) 
+
+2> the second one
+  want: Tells about the second item listed in the last reply.
+[answer 295ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: explain | - | differences between models | - | - | - | -   [The model wrote: model | - | differences between models | - | - | - | -]
+
+3> is it in english
+  want: Answers about that tool or says the listing does not say.
+[answer 1033ms] **The site is in English only.** It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when you search.
+  sources: IAM PARIS
+  next: Where do I start? | What can you do?
+  read as: explain | - | language | - | - | - | -   [The model wrote: model | - | language | - | GCAM | - | -]
+
+4> something easier
+  want: Offers an easier alternative tool.
+[answer 5ms] **Data stories are short illustrated pages that explain one finding with charts; there are 5 of them.** They are a good first read if a full study is too much. Some studies also have insight pages that answer a single question.
+  sources: Results
+  next: What stands in the way of mitigation in Kenya? | Where do I start?
+  read as: (fixed route) answer:stories
+
+5> show me a simple chart of world temperature
+  want: Shows a chart of global temperature.
+[result 757ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+
+Under NDC pledges the picture is almost the same.
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: data | trend | chart of world temperature | World | - | - | -   [The model wrote: tool | - | chart of world temperature | - | - | - | -]
+
+6> what does it mean
+  want: Explains the temperature chart in plain words.
+[answer 2712ms] **It means that under current policies, global temperature will rise by 0.57 °C between 2020 and 2050.** The median temperature rise across five models is 1.24 to 1.81 °C by 2050 [1]. The models all agree on the temperature rise by 2050, from 1.78 to 1.83 °C [1].
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: (fixed route) answer:screen

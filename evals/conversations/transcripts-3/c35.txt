@@ -1,0 +1,57 @@
+c35 modeller 
+
+1> Which studies use GCAM?
+  want: Lists studies that use GCAM.
+[answer 4ms] **GCAM is used in 13 studies on IAM PARIS.** 
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); EU path to net zero (/results/paris-reinforce/e
+  next: What is GCAM? | What does GCAM cover? | CO2 emissions in the EU from GCAM
+  read as: (fixed route) 
+
+2> the last one
+  want: Tells about the last study listed.
+[answer 2154ms] **The study is a multi-model analysis of EU's transition from "Fit for 55" in 2030 to net zero by 2050.** It asks: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero? [1]. It uses five climate-economy models from different modelling paradigms and theories [2].
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  sources: EU path to net zero: About this study | EU path to net zero: Introduction
+  next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
+  read as: (fixed route) answer:study:net-zero:checked-on-clean-power-date
+
+3> what variables does it have
+  want: Lists the variables of that study.
+[answer 11ms] **“EU path to net zero” has results for 684 variables.** The first 12 are listed; the study's data page has all of them [1].
+  list: Demand for crops and livestock products; Agricultural demand for crops (energy); Agricultural demand for crops (feed); Agricultural demand for crops (food); Agricultural demand for crops (other); Demand for livestock products; Agricultural demand for livestock (food); Agricultural demand for livestock (other); New biomass power capacity; New biomass power capacity with CCS; New biomass power capacity without CCS; New coal power capacity
+  sources: EU path to net zero
+  next: What did the study find? {What did the study “EU path to net zero” find?} | Which scenarios? {Which scenarios are in the study “EU path to net zero”?}
+  read as: (fixed route) 
+
+4> the scenarios?
+  want: Lists the scenarios of that study.
+[answer 206ms] **“EU path to net zero” has results for 7 scenarios.** They are Baseline, Current policies, Net zero benchmark, high, Net zero benchmark, low, Net zero benchmark, medium, Net zero with EU policies and Where is the world headed, 2021. They are read from the study's published results [1].
+  list: Baseline; Current policies; Net zero benchmark, high; Net zero benchmark, low; Net zero benchmark, medium; Net zero with EU policies; Where is the world headed, 2021
+  sources: EU path to net zero
+  next: What did the study find? {What did the study “EU path to net zero” find?} | What does it measure? {Which variables are in the study “EU path to net zero”?} | Which models are in it? {Which models are in the study “EU path to net zero”?}
+  read as: (fixed route) 
+
+5> show me CO2 from it
+  want: CO2 emissions from that study.
+[result 199ms] **Global CO2 emissions rise by 19 to 34% between 2020 and 2050 in the baseline scenario.** GCAM goes from 38 to 46 billion tonnes; GEMINI-E3 goes from 35 to 47 billion tonnes [1]. The low point comes earlier, around 2030.
+
+Under current policies the two give 27 to 29 billion tonnes.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 4 lines: GCAM, baseline; GEMINI-E3, baseline; GCAM, current policies; GEMINI-E3, current policies
+  scope: ~workspace_code=EU path to net zero · variable=CO2 emissions · ~region=World · ~modelName=GCAM, GEMINI-E3 · ~scenario=Baseline, Current policies · ~years=2005 to 2100
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Compare baseline and current policies {Compare baseline and current policies for global CO2 emissions} | And in the United States? {Show CO2 emissions in the United States}
+  read as: (fixed route) study:net-zero, variable:Emissions|CO2
+
+6> only for the EU
+  want: Same for the EU, same study if it has it.
+[result 177ms] **CO2 emissions in the EU27 fall by 27 to 34% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** EU-TIMES goes from 2.7 to 2 billion tonnes; NEMESIS goes from 2.7 to 1.8 billion tonnes [1].
+
+In the “Net zero with EU policies” scenario the two give −0.028 to 0.032 billion tonnes.
+  chart: CO2 emissions in the EU27 billion tonnes of CO2 a year 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=CO2 emissions · region=EU27 · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: GCAM and GEMINI-E3 report the EU with the United Kingdom, so they are not in this figure.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in the EU27?} | Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for CO2 emissions in the EU27} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:net-zero, variable:Emissions|CO2

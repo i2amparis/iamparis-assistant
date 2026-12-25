@@ -1,0 +1,67 @@
+c33 student 
+
+1> population of Nigeria in 2050
+  want: Nigeria's population or says nearest region (Africa).
+[result 1086ms] **Population in Nigeria rises to about 385 million people by 2050, according to ICES.** No other model in this study covers this [1]. That is 87% higher than in 2020.
+  chart: Population in Nigeria million people 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Population · region=Nigeria · ~modelName=ICES · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Nigeria} | How does it change over time? {How does population in Nigeria change over time?} | And worldwide? {Show global population}
+  read as: data | value | population | Nigeria | - | - | 2050   [The model wrote: data | trend | population | Nigeria | - | - | 2050]
+
+2> and Africa
+  want: Africa's population in 2050.
+[result 319ms] **Population in Africa rises to about 2.2 billion people by 2050.** GEMINI-E3 and TIAM agree on this [1]. That is 63% higher than in 2020.
+  chart: Population in Africa billion people 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Population · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Africa} | How does it change over time? {How does population in Africa change over time?} | And worldwide? {Show global population}
+  read as: data | value | population | Africa | - | - | 2050   [The model wrote: data | value | population | Africa | - | - | 2050]
+
+3> gdp?
+  want: GDP for Africa in 2050.
+[result 717ms] **GDP at purchasing power parity in Africa is between $16 and $23 trillion in 2050 under current policies.** GEMINI-E3 gives the higher figure and TIAM the lower [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: GDP at purchasing power parity in Africa trillion US dollars a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=GDP at purchasing power parity · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for GDP at purchasing power parity in Africa} | How does it change over time? {How does GDP at purchasing power parity in Africa change over time?} | And worldwide? {Show global GDP at purchasing power parity}
+  read as: data | value | gdp | Africa | - | - | 2050   [The model wrote: data | value | gdp | Africa | - | - | 2050]
+
+4> per capita
+  want: GDP per head or says how to get it.
+[result 181ms] **GDP at purchasing power parity in Africa comes to 8,980 dollars per person in 2050 under current policies.** I divide the published total by the published population, model by model, and take the median of two models [1].
+  chart: GDP at purchasing power parity in Africa trillion US dollars a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=GDP at purchasing power parity · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for GDP at purchasing power parity in Africa} | How does it change over time? {How does GDP at purchasing power parity in Africa change over time?} | And worldwide? {Show global GDP at purchasing power parity}
+  read as: (fixed route) study:post-glasgow, variable:GDP|PPP
+
+5> and emissions
+  want: Emissions for Africa in 2050.
+[result 775ms] **CO2 emissions in Africa rise to about 2.4 billion tonnes by 2050 under current policies, according to GEMINI-E3.** No other model in this study covers this [1]. That is 75% higher than in 2020.
+
+Under NDC pledges the picture is almost the same.
+  chart: CO2 emissions in Africa billion tonnes of CO2 a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Africa} | How does it change over time? {How do CO2 emissions in Africa change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Africa | - | - | 2050   [The model wrote: data | value | CO2 emissions | Africa | - | - | 2050]
+
+6> go back to population
+  want: Population for Africa again.
+[result 196ms] **Population in Nigeria rises by about 87% between 2020 and 2050, according to ICES.** It is the only model in this study that covers this, going from 206 to 385 million people [1].
+  chart: Population in Nigeria million people 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Population · region=Nigeria · ~modelName=ICES · ~scenario=Current policies, NDC pledges · ~years=2015 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for population in Nigeria} | And worldwide? {Show global population} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Population

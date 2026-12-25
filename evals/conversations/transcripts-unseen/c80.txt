@@ -1,0 +1,54 @@
+c80 typo writer 
+
+1> elektricity prise in polend
+  want: Electricity price in Poland.
+[result 674ms] **The wholesale price of electricity in Poland more than doubles between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** NEMESIS is the only model in this study that covers this, going from $26 to $65 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $69 per GJ.
+  chart: The wholesale price of electricity in Poland US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Poland · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in Poland} | And worldwide? {Show the wholesale price of electricity worldwide} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: data | trend | electricity price | Poland | - | - | -   [The model wrote: data | trend | electricity price | Poland | - | - | -]
+
+2> wy so hi
+  want: Reason or honest.
+[help 372ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+3> compair wit czech
+  want: Poland and Czechia.
+[result 421ms] **The two scenarios put the wholesale price of electricity in Poland in 2050 at $65 and $69 per GJ.** Czech Republic is not in this data.
+
+Both figures come from NEMESIS, $65 per GJ and $69 [1].
+  chart: The wholesale price of electricity in Poland US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  table: Scenario , 2020 , 2050 , Change // Net zero with EU policies , $25.9 , $68.8 , +166% // Where is the world headed, 2021 , $26.1 , $64.6 , +148%
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Poland · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | How does it change over time? {How does the wholesale price of electricity in Poland change over time?} | And worldwide? {Show the wholesale price of electricity worldwide}
+  read as: data | compare | electricity price | Poland, Czech Republic | - | - | -   [The model wrote: data | compare | electricity price | Poland, Czech Republic | - | - | -]
+
+4> wat about 2040
+  want: 2040 for both.
+[result 491ms] **The two scenarios put the wholesale price of electricity in Poland in 2040 at $50 and $79 per GJ.** Czech Republic is not in this data.
+
+Both figures come from NEMESIS, $50 per GJ and $79 [1].
+  chart: The wholesale price of electricity in Poland US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  table: Scenario , 2020 , 2040 , Change // Net zero with EU policies , $25.9 , $79.4 , +207% // Where is the world headed, 2021 , $26.1 , $50.3 , +93%
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Poland · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2040
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | How does it change over time? {How does the wholesale price of electricity in Poland change over time?} | And worldwide? {Show the wholesale price of electricity worldwide}
+  read as: data | compare | electricity price | Poland, Czech Republic | - | - | 2040   [The model wrote: data | compare | electricity price | Poland, Czech Republic | - | - | 2040]
+
+5> tnx
+  want: Close.
+[help 3ms] **You're welcome.** Ask another question whenever you like.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 

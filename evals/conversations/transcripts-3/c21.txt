@@ -1,0 +1,83 @@
+c21 policy 
+
+1> I'm preparing a briefing on Spain
+  want: Offers what exists on Spain: studies and numbers.
+[studies 1028ms] **16 studies are about Spain; start with “Industrial decarbonisation in the Basque Country”.** The first is about Spain; the others are EU-wide. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  actions: Open in Results /results?region=spain
+  next: What did the first one find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?}
+  read as: studies | - | energy policy | Spain | - | - | -   [The model wrote: studies | - | energy policy | Spain | - | - | -]
+
+2> start with emissions
+  want: Emissions for Spain.
+[result 527ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 297 to 197 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | emissions | Spain | - | - | -   [The model wrote: studies | - | emissions | Spain | - | - | -]
+
+3> renewables
+  want: Renewables in Spain.
+[result 901ms] **Electricity generation from renewables other than biomass in Spain more than doubles between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 0.41 to 0.94 EJ a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 0.83 EJ.
+  chart: Electricity generation from renewables other than biomass in Spain exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from renewables other than biomass · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from renewables other than biomass in Spain} | And worldwide? {Show global electricity generation from renewables other than biomass} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | renewable energy | Spain | - | - | -   [The model wrote: data | trend | renewable energy | Spain | - | - | -]
+
+4> and how does it compare to Italy
+  want: Compares renewables in Spain and Italy.
+[result 343ms] **Spain has higher electricity generation from renewables other than biomass than Italy in 2050: 0.94 against 0.79 EJ under current policies.** Both figures come from E3ME, 0.94 EJ and 0.79 [1].
+
+In 2020 it was the other way round: 0.45 for Italy and 0.41 for Spain.
+  chart: Electricity generation from renewables other than biomass: Spain and Italy exajoules a year 2 lines: Spain; Italy
+  table: Region , 2020 , 2050 , Change // Spain , 0.407 , 0.938 , +130% // Italy , 0.445 , 0.791 , +78%
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from renewables other than biomass · region=Spain, Italy · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Spain {Show electricity generation from renewables other than biomass in Spain}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Non-Biomass Renewables
+
+5> sorry, France not Italy
+  want: Compares Spain and France.
+[result 649ms] **Spain has higher electricity generation from renewables other than biomass than France in 2050: 0.94 against 0.79 EJ under current policies.** Both figures come from E3ME, 0.94 EJ and 0.79 [1].
+
+From 2020, Spain more than doubles and France more than doubles.
+  chart: Electricity generation from renewables other than biomass: Spain and France exajoules a year 2 lines: Spain; France
+  table: Region , 2020 , 2050 , Change // Spain , 0.407 , 0.938 , +130% // France , 0.33 , 0.792 , +140%
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from renewables other than biomass · region=Spain, France · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Spain {Show electricity generation from renewables other than biomass in Spain}
+  read as: data | compare | renewable energy | Spain, France | - | - | -   [The model wrote: data | compare | renewable energy | Spain, France | - | - | -]
+
+6> back to emissions
+  want: Emissions for Spain (and France), not another country.
+[result 182ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 297 to 197 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+7> summarise what we have
+  want: A short summary of the Spanish numbers.
+[result 108ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 297 to 197 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes. “Current policies” means that climate policies already in place continue.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) 

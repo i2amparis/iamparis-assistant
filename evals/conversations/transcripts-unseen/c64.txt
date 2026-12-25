@@ -1,0 +1,66 @@
+c64 energy analyst 
+
+1> Wind capacity Germany 2030 vs 2040
+  want: Both years for Germany.
+[result 807ms] **The two scenarios put wind capacity in Germany in 2040 at 65 and 120 GW.** Across the two models that cover both, the midpoint is 65 GW (range 57 to 73) in the “Where is the world headed, 2021” scenario and 120 (114 to 127) in the “Net zero with EU policies” scenario [1]. Both models give the higher figure in the “Net zero with EU policies” scenario.
+  chart: Wind capacity in Germany gigawatts 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  table: Scenario , 2030 , 2040 , Change , Range in 2040 // Net zero with EU policies , 77.6 , 120 , +55% , 114 to 127 // Where is the world headed, 2021 , 64.1 , 65 , +1% , 56.9 to 73
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity · region=Germany · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2030 to 2040
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | How does it change over time? {How does wind capacity in Germany change over time?} | And worldwide? {Show global wind capacity}
+  read as: data | compare | wind capacity | Germany | - | - | 2030-2040   [The model wrote: data | compare | wind electricity generation | Germany | - | - | 2030-2040]
+
+2> Add France
+  want: Germany and France.
+[result 706ms] **Germany has 3.5 times the wind capacity of France in 2040: 65 against 18 GW in the “Where is the world headed, 2021” scenario.** Across the two models that cover both, the midpoint is 65 GW (range 57 to 73) for Germany and 18 (14 to 23) for France [1]. Both models give the higher figure for Germany.
+
+From 2030, Germany stays roughly level and France grows by 16%.
+  chart: Wind capacity: Germany and France gigawatts 4 lines: EU-TIMES, germany; NEMESIS, germany; EU-TIMES, france; NEMESIS, france
+  table: Region , 2030 , 2040 , Change , Range in 2040 // Germany , 64.1 , 65 , +1% , 56.9 to 73 // France , 15.8 , 18.4 , +16% , 13.7 to 23.1
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity · region=Germany, France · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021 · years=2030 to 2040
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | Only Germany {Show wind capacity in Germany}
+  read as: data | compare | wind capacity | Germany, France | - | - | 2030-2040   [The model wrote: data | compare | wind capacity | Germany, France | - | - | 2030-2040]
+
+3> Which grows faster?
+  want: Names one with growth.
+[answer 92ms] **France grows by 64% between 2020 and 2050, Germany grows by 28%.** These are medians of the models [1].
+  sources: EU path to net zero
+  next: Per person? {per person} | Do the models agree? | How much together? {how much is that together}
+  read as: (fixed route) 
+
+4> Drop Germany
+  want: France alone.
+[result 689ms] **The two scenarios put wind capacity in France in 2040 at 18 and 33 GW.** Across the two models that cover both, the midpoint is 18 GW (range 14 to 23) in the “Where is the world headed, 2021” scenario and 33 (26 to 41) in the “Net zero with EU policies” scenario [1]. Both models give the higher figure in the “Net zero with EU policies” scenario.
+  chart: Wind capacity in France gigawatts 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  table: Scenario , 2030 , 2040 , Change , Range in 2040 // Net zero with EU policies , 19 , 33.3 , +75% , 26 to 40.6 // Where is the world headed, 2021 , 15.8 , 18.4 , +16% , 13.7 to 23.1
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity · region=France · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2030 to 2040
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | How does it change over time? {How does wind capacity in France change over time?} | And worldwide? {Show global wind capacity}
+  read as: data | compare | wind capacity | France | - | - | 2030-2040   [The model wrote: data | compare | wind capacity | France | - | - | 2030-2040]
+
+5> What about offshore only
+  want: Offshore wind for France or says it is not split.
+[result 935ms] **The two scenarios put offshore wind capacity in France in 2040 at 1.9 and 3.6 GW.** Across the two models that cover both, the midpoint is 1.9 GW (range 0 to 3.7) in the “Where is the world headed, 2021” scenario and 3.6 (0 to 7.2) in the “Net zero with EU policies” scenario [1]. One of the two models gives the higher figure in the “Net zero with EU policies” scenario.
+  chart: Offshore wind capacity in France gigawatts 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  table: Scenario , 2030 , 2040 , Change , Range in 2040 // Net zero with EU policies , 2.78 , 3.6 , +30% , 0 to 7.21 // Where is the world headed, 2021 , 1.98 , 1.86 , −6% , 0 to 3.72
+  scope: ~workspace_code=EU path to net zero · variable=Offshore wind capacity · region=France · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2030 to 2040
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | How does it change over time? {How does offshore wind capacity in France change over time?} | And worldwide? {Show global offshore wind capacity}
+  read as: data | compare | offshore wind capacity | France | - | - | 2030-2040   [The model wrote: data | compare | offshore wind capacity | France | - | - | 2030-2040]
+
+6> Back to total wind
+  want: Total wind, France.
+[result 90ms] **Wind capacity in Germany stays roughly level in EU-TIMES but grows by about 63% in NEMESIS between 2020 and 2050.** EU-TIMES goes from 57 to 57 GW; NEMESIS goes from 47 to 76 GW [1].
+
+In the “Net zero with EU policies” scenario the two give 161 to 172 GW.
+  chart: Wind capacity in Germany gigawatts 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity · region=Germany · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for wind capacity in Germany} | And worldwide? {Show global wind capacity} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: (fixed route) study:net-zero, variable:Capacity|Electricity|Wind

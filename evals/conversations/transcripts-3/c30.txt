@@ -1,0 +1,41 @@
+c30 teacher 
+
+1> is there a game about climate?
+  want: Names a game or simulation from the library.
+[apps 6ms] **One tool fits: Shortfall - Power Grid Optimisation Game.** You are an energy planner. Build a portfolio of power plants across 3 years that meets rising electricity demand at the lowest possible total cost. Cost includes capital, operating, shortfall penalties, and carbon tax (or bonus).
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  actions: Open the app library /application_library
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: (fixed route) 
+
+2> is it free
+  want: Says what the listing says on cost, about that game.
+[answer 6ms] **The library does not record what Shortfall - Power Grid Optimisation Game costs.** It opens on its own site, run by Leigh Martindale, where you can see its terms [1].
+  sources: Shortfall - Power Grid Optimisation Game
+  actions: Open its page /application_library/630
+  next: How do I use it? | Find similar tools {Is there a tool about power grid?} | Studies about power grid
+  read as: (fixed route) 
+
+3> another one
+  want: Offers a different game or simulation.
+[apps 5ms] **The library has no other game; En-ROADS, HectorUI for climate model simulation and Kapsarc Data Portal come closest.** En-ROADS is an online simulator that provides policymakers, educators, businesses, the media, and the public with the ability to test and explore cross-sector climate solutions.
+  cards: En-ROADS (/application_library/520); HectorUI for climate model simulation (/application_library/552); Kapsarc Data Portal (/application_library/569)
+  actions: Open the app library /application_library
+  next: Tools with interactive maps | Tell me about En-ROADS
+  read as: (fixed route) 
+
+4> for younger kids
+  want: Offers something simpler or says ages are not listed.
+[apps 8ms] **The library has no other game; CLEWs-EU results visualiser comes closest.** This application visualises how Europe’s energy, land and water systems could develop under different policy scenarios, as simulated through the CLEWs-EU model.
+  cards: CLEWs-EU results visualiser (/application_library/633)
+  actions: Open the app library /application_library
+  next: Tools with interactive maps | Tell me about CLEWs-EU results visualiser
+  read as: (fixed route) 
+
+5> thanks! what about the results, is there anything pupils can read
+  want: Points to readable findings or insight pages.
+[apps 315ms] **4 tools fit; CLEWs-EU results visualiser is the closest match.** This application visualises how Europe’s energy, land and water systems could develop under different policy scenarios, as simulated through the CLEWs-EU model.
+  cards: CLEWs-EU results visualiser (/application_library/633); IAM results online validation (/application_library/627); Stakeholder-Tailored Results from IAM COMPACT (/application_library/609); STITCHES emulator (/application_library/611)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about results, is there anything pupils can read} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: tool | - | climate education | - | - | - | -   [The model wrote: tool | - | climate education | - | - | - | -]

@@ -1,0 +1,50 @@
+c41 journalist 
+
+1> What happened to emissions during covid?
+  want: Speaks to the COVID period from study or data.
+[answer 4ms] **The dip of 2020 itself is not in these results: most models report one value every five years.** What is studied is the recovery after it. “COVID recovery packages”: an analysis of climate-employment co-benefits of green recovery packages in six major emitting regions [1]
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  sources: COVID recovery packages
+  next: What did that study find? {What did the study “COVID recovery packages” find?} | Emissions since 2020 {CO2 emissions in the world since 2020} | Studies about jobs {Studies about jobs and employment}
+  read as: (fixed route) 
+
+2> in italy?
+  want: Same subject for Italy.
+[result 324ms] **CO2 emissions in Italy fall by about 22% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 362 to 282 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 247 million tonnes.
+  chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Italy · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Italy?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Italy} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | CO2 emissions | Italy | - | - | -   [The model wrote: data | trend | CO2 emissions | Italy | - | - | -]
+
+3> no, I meant Spain
+  want: Same subject for Spain.
+[result 313ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 297 to 197 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | CO2 emissions | Spain | - | - | -   [The model wrote: data | trend | CO2 emissions | Spain | - | - | -]
+
+4> and after that
+  want: What happens in Spain after covid.
+[answer 1735ms] **After that, emissions fall by 34% from 2020 to 2050 under current policies.** The model E3ME shows this, going from 297 to 197 million tonnes a year [1].
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | CO2 emissions | Spain | - | - | -   [The model wrote: data | trend | CO2 emissions | Spain | - | - | -]
+
+5> which study is it
+  want: Names the study used.
+[answer 4ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies and NDC pledges. The model is E3ME [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 

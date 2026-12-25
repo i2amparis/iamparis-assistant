@@ -1,0 +1,50 @@
+c73 PhD applicant on /results/iam-compact/behavioural-changes-for-climate-policy/policy_questions
+
+1> what is this study about
+  want: Describes it.
+[answer 5ms] **Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition.** That is how the page of “Behavioural changes for climate policy” puts it. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  actions: Open its data /results/iam-compact/behavioural-changes-for-climate-policy/graphs
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) 
+
+2> who did it
+  want: Project or institutions.
+[answer 1038ms] **The study was done by the IAM COMPACT project.** Source: Behavioural changes for climate policy: About this study [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: About this study
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | who conducted it | - | - | - | -   [The model wrote: study | - | who conducted it | - | - | - | -]
+
+3> which models
+  want: Its models.
+[answer 4ms] **“Behavioural changes for climate policy” has results for one model: GCAM 7.0.** They are read from the study's published results [1].
+  list: GCAM 7.0
+  sources: Behavioural changes for climate policy
+  next: What did the study find? {What did the study “Behavioural changes for climate policy” find?} | What does it measure? {Which variables are in the study “Behavioural changes for climate policy”?} | Which scenarios? {Which scenarios are in the study “Behavioural changes for climate policy”?}
+  read as: (fixed route) 
+
+4> does it look at diets
+  want: Yes, diets.
+[answer 5ms] **“Behavioural changes for climate policy” looks at this, but its text does not state the result.** The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) 
+
+5> what else have they published
+  want: Other studies of the project.
+[answer 1772ms] **They have published a study on the economic effects of behavioral change and social innovations in the context of the energy transition.** The study also looks at how varying discount rates across consumer categories affect clean technology adoption [1]. It assesses the effects on GDP, GHG emissions, investments, employment, and regional uniformity [2].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: About this study | Behavioural changes for climate policy: Introduction
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) answer:study:study-7:about-this-study
+
+6> the most recent one
+  want: One of these.
+[answer 814ms] **“Behavioural changes for climate policy” does not say this in its published text.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | most recent study | - | - | - | -   [The model wrote: study | - | most recent study | - | - | - | -]

@@ -1,0 +1,68 @@
+c40 analyst 
+
+1> primary energy China by source
+  want: China's energy mix by source.
+[result 729ms] **Coal is the largest of the eight in primary energy supply in China in 2050, at 59 EJ, against 1.7 for wind under current policies.** In between: oil at 27, gas at 22 and biomass at 13 EJ [1]. Each figure is the median of the same three models; the table gives their range.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in primary energy supply in China exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Coal , 81.9 , 59.4 , −27% , 46.2 to 61.7 // Oil , 28 , 27.4 , −2% , 17.2 to 31.5 // Gas , 12 , 22.1 , +84% , 14.8 to 23.4 // Biomass , 7.47 , 12.7 , +70% , 11.8 to 15.3 // Nuclear , 3.08 , 12.2 , +295% , 6.52 to 12.6 // Solar , 1.75 , 10.2 , +481% , 6.57 to 26.4
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=China · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare primary energy from coal, primary energy from gas and primary energy from oil in China} | Only coal {Show primary energy from coal in China}
+  read as: data | trend | primary energy by source | China | - | - | -   [The model wrote: data | trend | primary energy by source | China | - | - | -]
+
+2> only fossil
+  want: Coal, oil and gas in China.
+[result 585ms] **Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
+
+Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
+  chart: Primary energy from fossil fuels in China exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from fossil fuels · region=China · ~modelName=E3ME, GEMINI-E3, MUSE · ~scenario=Current policies, NDC pledges · ~years=2010 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest primary energy from fossil fuels in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from fossil fuels in China} | How far do the models agree? {How far do the models agree on primary energy from fossil fuels in China?}
+  read as: data | trend | fossil fuels | China | - | - | -   [The model wrote: data | trend | fossil fuels | China | - | - | -]
+
+3> as shares
+  want: Shares of each in the total.
+[result 536ms] **Primary energy from fossil fuels is 65%, primary energy from coal 38%, primary energy from oil 18%, primary energy from gas 11%, primary energy from nuclear 7.8% and primary energy from hydropower 4.4% of primary energy supply in China in 2050 under current policies.** Each share is worked out inside one model and then I take the median of three models [1].
+  chart: Primary energy from nuclear in China exajoules a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // NDC pledges , 1.8 , 5.85 , +225% , 1.88 to 11.6 // Current policies , 1.8 , 5.8 , +222% , 1.88 to 12.6
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from nuclear · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest primary energy from nuclear in China in 2050?} | How far do the models agree? {How far do the models agree on primary energy from nuclear in China?}
+  read as: (fixed route) study:world-headed, variable:Primary Energy|Nuclear
+
+4> in 2050
+  want: Shares in 2050.
+[result 283ms] **That was already for 2050: primary energy from fossil fuels is 65%, primary energy from coal 38%, primary energy from oil 18%, primary energy from gas 11%, primary energy from nuclear 7.8% and primary energy from hydropower 4.4% of primary energy supply in China in 2050 under current policies.** Each share is worked out inside one model and then I take the median of three models [1].
+  chart: Primary energy from nuclear in China exajoules a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // NDC pledges , 1.8 , 5.85 , +225% , 1.88 to 11.6 // Current policies , 1.8 , 5.8 , +222% , 1.88 to 12.6
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from nuclear · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare primary energy from fossil fuels and primary energy from coal and primary energy from gas and primary energy from oil an in China with the world}
+  read as: (fixed route) study:world-headed, variable:Primary Energy|Nuclear
+
+5> vs 2020
+  want: Compares 2050 with 2020 for the same.
+[result 1303ms] **Fossil fuels are the largest of the four in primary energy supply in China in 2020, at 125 EJ, against 11 for gas.** In between: coal at 84 and oil at 29 EJ [1]. Each figure is the median of the same three models; the table gives their range.
+  chart: Fossil fuels, coal, gas and oil in primary energy supply in China exajoules a year 4 lines: Fossil fuels; Coal; Gas; Oil
+  table: Variable , 2015 , 2020 , Change , Range in 2020 // Fossil fuels , 113 , 125 , +10% , 115 to 129 // Coal , 78.6 , 83.6 , +6% , 79.2 to 88.7 // Oil , 24.2 , 28.8 , +19% , 24.6 to 29 // Gas , 8.8 , 11.1 , +26% , 11 to 12.5
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=China · ~modelName=6 models · ~scenario=Current policies · years=2020
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only fossil fuels {Show primary energy from fossil fuels in China}
+  read as: data | compare | primary energy from fossil fuels and primary energy from coal and primary energy from gas and primary energy from oil | China | - | - | 2020   [The model wrote: data | compare | primary energy from fossil fuels and primary energy from coal and primary energy from gas and primary energy from oil | China | - | - | 2020]
+
+6> and the same for India
+  want: Same comparison for India.
+[result 792ms] **Fossil fuels are the largest of the four in primary energy supply in India in 2020, at 33 EJ, against 2.9 for gas.** In between: coal at 19 and oil at 11 EJ [1]. Each figure is the median of the same three models; the table gives their range.
+  chart: Fossil fuels, coal, gas and oil in primary energy supply in India exajoules a year 4 lines: Fossil fuels; Coal; Gas; Oil
+  table: Variable , 2015 , 2020 , Change , Range in 2020 // Fossil fuels , 27.1 , 32.9 , +21% , 32 to 34.1 // Coal , 16.5 , 19.2 , +16% , 15.5 to 21.5 // Oil , 8.02 , 10.7 , +34% , 10.2 to 13.3 // Gas , 1.97 , 2.92 , +49% , 2.41 to 3.24
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=India · ~modelName=6 models · ~scenario=Current policies · years=2020
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only fossil fuels {Show primary energy from fossil fuels in India}
+  read as: data | compare | primary energy from fossil fuels and primary energy from coal and primary energy from gas and primary energy from oil | India | - | - | 2020   [The model wrote: data | compare | primary energy from fossil fuels and primary energy from coal and primary energy from gas and primary energy from oil | India | - | - | 2020]

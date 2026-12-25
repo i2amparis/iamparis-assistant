@@ -1,0 +1,40 @@
+c75 sceptic 
+
+1> gas is clean why are you against it
+  want: Neutral: site presents model results; gas figures.
+[help 211ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+2> so does it go up or down
+  want: Gas trend.
+[answer 983ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Studio (/analysis); Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | how it works | - | - | - | -   [The model wrote: model | - | how it works | - | GCAM | - | -]
+
+3> in europe?
+  want: EU gas.
+[result 329ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in the EU?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | trend | CO2 emissions | EU | - | - | -   [The model wrote: data | trend | CO2 emissions | Europe | - | - | -]
+
+4> that cant be right
+  want: Explains where it comes from, how to check, other models.
+[help 391ms] **Sorry, that answer missed.** Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the team from the contact page.
+  cards: Privacy and cookies (/privacy); Results (/results)
+  next: How do CO2 emissions change in India? | What can you do? | How do I contact the team?
+  read as: chat | - | complaint | - | - | - | -   [The model wrote: chat | - | complaint | - | - | - | -]
+
+5> which model is the odd one out
+  want: Names the outlier.
+[answer 527ms] **Euro-Calliope comes closest to odd one out.** It is worth noting that the resulting energy system configuration can be a green field result, if assuming that no existing capacity is kept in operation, or a brown field one, in which the capacity expands starting from the current one. [1]
+  cards: Euro-Calliope (/models/25)
+  sources: Euro-Calliope
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | which model is the odd one out | - | - | - | -   [The model wrote: model | - | which model is the odd one out | - | - | - | -]

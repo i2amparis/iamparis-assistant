@@ -1,0 +1,39 @@
+c38 partner 
+
+1> how do I get my results on the site
+  want: Explains the upload steps.
+[answer 4ms] **Write to the team through the contact page: they set up your study and your access.** Say which project, models and variables you have. With an editor account you then sign in, open Results in the dashboard and choose Upload results. [1]
+  sources: Contact
+  actions: Contact the team /contact
+  next: What format do results need? | How do I upload results? | Who runs IAM PARIS?
+  read as: (fixed route) 
+
+2> which file format
+  want: Names the format.
+[answer 4ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) answer:iamc-format
+
+3> where do i upload
+  want: Names the page and links it.
+[answer 3ms] **Sign in with an editor account, open Results in the dashboard and choose Upload results.** The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.
+  sources: Uploading results | File format | Contact
+  actions: Go to page /docs/uploading-results
+  next: What is the IAMC format? | How do I add a study? | Why is my data not showing?
+  read as: (fixed route) answer:upload
+
+4> what if a variable is not in the list
+  want: Explains how unknown variables are handled.
+[answer 1403ms] **If a variable is not in the list, type it in the search field to find all variables the study has.** Source: Building an insight page: Building one [1].
+  sources: Building an insight page: Building one
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | adding variables | - | - | - | -   [The model wrote: platform | - | adding variables | - | - | - | -]
+
+5> can someone help me
+  want: Points to contact.
+[answer 3ms] **Yes: write to the team through the contact page, and a person will read it.** Say what you were trying to do and on which page [1]. I can help right away with results, studies, models and tools.
+  sources: Contact
+  actions: Contact the team /contact
+  next: What can you do? | How do I report an error? | How do I upload results?
+  read as: (fixed route) 

@@ -1,0 +1,69 @@
+c01 policy 
+
+1> CO2 emissions in Italy in 2030
+  want: Gives the 2030 level or model range for Italy with scenario and unit.
+[result 1557ms] **CO2 emissions in Italy fall to about 340 million tonnes by 2030 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 6% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 325 million tonnes.
+  chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Italy · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Italy} | How does it change over time? {How do CO2 emissions in Italy change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Italy | - | - | 2030   [The model wrote: data | value | CO2 emissions | Italy | - | - | 2030]
+
+2> and for Poland?
+  want: Same quantity and year for Poland.
+[result 735ms] **CO2 emissions in Poland fall to about 246 million tonnes by 2030 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 13% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 233 million tonnes.
+  chart: CO2 emissions in Poland million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Poland · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Poland} | How does it change over time? {How do CO2 emissions in Poland change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Poland | - | - | 2030   [The model wrote: data | value | CO2 emissions | Poland | - | - | 2030]
+
+3> and Romania
+  want: Same quantity and year for Romania, or says it is missing and offers the nearest.
+[result 526ms] **CO2 emissions in Romania fall to about 70 million tonnes by 2030 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 11% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 67 million tonnes.
+  chart: CO2 emissions in Romania million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Romania} | How does it change over time? {How do CO2 emissions in Romania change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Romania | - | - | 2030   [The model wrote: data | value | CO2 emissions | Romania | - | - | 2030]
+
+4> in percent since 2020
+  want: States the percentage change 2020 to 2030 for Romania.
+[result 335ms] **CO2 emissions in Romania change by −11% between 2020 and 2030 under current policies.** It comes from E3ME, the one model with both years [1].
+  chart: CO2 emissions in Romania million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Romania} | How does it change over time? {How do CO2 emissions in Romania change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+5> compare the three
+  want: Puts Italy, Poland and Romania side by side in 2030.
+[result 281ms] **Italy is the highest of the three on CO2 emissions in 2030, at 340 million tonnes, against 70 for Romania under current policies.** In between: Poland at 246 million tonnes [1]. All figures come from E3ME.
+  chart: CO2 emissions: Romania, Poland and Italy million tonnes of CO2 a year 3 lines: Romania; Poland; Italy
+  table: Region , 2020 , 2030 , Change // Italy , 362 , 340 , −6% // Poland , 282 , 246 , −13% // Romania , 78.2 , 69.5 , −11%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania, Poland, Italy · ~modelName=E3ME · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Romania {Show CO2 emissions in Romania}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+6> which one cuts the most?
+  want: Names the country with the largest cut among the three.
+[result 288ms] **CO2 emissions in Poland fall by 13% between 2020 and 2030 under current policies, the largest cut of the three.** Romania falls by 11% and Italy falls by 5.9% [1].
+  chart: CO2 emissions: Romania, Poland and Italy million tonnes of CO2 a year 3 lines: Romania; Poland; Italy
+  table: Region , 2020 , 2030 , Change // Italy , 362 , 340 , −6% // Poland , 282 , 246 , −13% // Romania , 78.2 , 69.5 , −11%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania, Poland, Italy · ~modelName=E3ME · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Romania {Show CO2 emissions in Romania}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2

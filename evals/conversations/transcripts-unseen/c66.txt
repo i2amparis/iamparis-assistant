@@ -1,0 +1,53 @@
+c66 policy officer on /results/paris-reinforce/post-glasgow-targets/policy_questions
+
+1> summarise this in two sentences
+  want: Short summary of Post-Glasgow targets.
+[answer 2399ms] **The study found that emissions stabilise or start declining in the current decade, reaching 33-38 Gt by 2030.** If this trend continues, emissions drop to 24-30 Gt by 2050 [2]. Following NDC targets leads to stronger reductions, reaching 19-23 Gt by 2050 [3].
+  list: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Findings | Post-Glasgow targets: Findings | Post-Glasgow targets: Findings
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: (fixed route) answer:finding0
+
+2> what's the main message for India
+  want: India results or says what the study says on India.
+[answer 4ms] **Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030.** If this trend is followed beyond 2030, emissions are further reduced to 24-30 Gt by 2050. [1]
+  sources: Post-Glasgow targets
+  actions: Open the study /results/paris-reinforce/post-glasgow-targets/policy_questions
+  next: What is the trajectory of global fossil CO2 emissions… {What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?} | Which models did it use? {Which models are in the study “Post-Glasgow targets”?}
+  read as: (fixed route) 
+
+3> and Brazil
+  want: Same for Brazil.
+[result 379ms] **CO2 emissions in Brazil fall by about 28% between 2020 and 2050 under current policies, but models differ widely.** Across three models, the median goes from 0.5 to 0.36 billion tonnes a year [1]. GCAM falls most, by 75%, and GEMINI-E3 least, by 20%.
+
+Under NDC pledges the median is lower, at 0.32 billion tonnes (range 0.14 to 0.36).
+  chart: CO2 emissions in Brazil billion tonnes of CO2 a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Brazil · ~modelName=GCAM, GEMINI-E3, MUSE · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in Brazil?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in Brazil in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Brazil}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2
+
+4> which scenario is most ambitious
+  want: Names it for this study.
+[result 627ms] **The lowest is NDC pledges with long-term targets, with CO2 emissions in Brazil at 70 Mt CO2 a year in 2050.** The others: NDC pledges 341 and current policies 370 [1]. Each figure is the middle of the models that ran that scenario.
+  chart: CO2 emissions in Brazil billion tonnes of CO2 a year 3 lines: NDC pledges with long-term targets; NDC pledges; Current policies
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 0.501 , 0.361 , −28% , 0.137 to 0.38 // NDC pledges , 0.501 , 0.324 , −35% , 0.144 to 0.359 // NDC pledges with long-term targets , 0.501 , −0.0012 , – , −0.0314 to 0.141
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Brazil · ~modelName=GCAM, GEMINI-E3, MUSE · scenario=NDC pledges with long-term targets, NDC pledges, Current policies · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Post-Glasgow targets” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in Brazil in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in Brazil?}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2
+
+5> show me emissions in that scenario
+  want: Emissions in that scenario of this study.
+[result 212ms] **CO2 emissions in Brazil fall to just below zero by 2050 under NDC pledges with long-term targets, but models differ widely.** Across three models, the median goes from 0.5 billion tonnes to −1.2 million tonnes a year [1]. Results for 2050 run from −0.031 (GCAM) to 0.14 billion tonnes (GEMINI-E3).
+
+Under NDC pledges the median is higher, at 0.32 billion tonnes (range 0.14 to 0.36).
+  chart: CO2 emissions in Brazil billion tonnes of CO2 a year 3 lines: NDC pledges with long-term targets; NDC pledges; Current policies
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Brazil · ~modelName=GCAM, GEMINI-E3, MUSE · scenario=NDC pledges with long-term targets, NDC pledges, Current policies · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in Brazil?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in Brazil in 2050?} | Compare NDC pledges with long-term targets and NDC pledges {Compare NDC pledges with long-term targets and NDC pledges for CO2 emissions in Brazil}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2

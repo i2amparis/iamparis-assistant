@@ -1,0 +1,63 @@
+c32 investor 
+
+1> hydrogen production in the EU by 2050
+  want: Hydrogen in the EU to 2050 with numbers.
+[result 584ms] **Hydrogen production in the EU grows about fivefold between 2030 and 2050 under current policies.** Across three models, the median goes from 0.23 to 1.3 EJ a year [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
+  chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | hydrogen production | EU | - | - | 2050   [The model wrote: data | trend | hydrogen production | EU | - | - | 2050]
+
+2> green or blue?
+  want: Splits hydrogen by source or says what is reported.
+[result 862ms] **These results do not answer that; this is what they do show.** Hydrogen production in the EU grows about fivefold between 2030 and 2050 under current policies. Across three models, the median goes from 0.23 to 1.3 EJ a year [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
+  chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare hydrogen production in EU with the world}
+  read as: data | trend | hydrogen production | EU | - | - | 2050   [The model wrote: data | trend | hydrogen production | EU | - | - | 2050]
+
+3> which country leads
+  want: Names the leading country or says results are EU-wide.
+[result 470ms] **Germany and Spain share the highest hydrogen production in 2050: 0.457 EJ in the baseline scenario.** Their results for 2050 are practically the same [1]. The other four are between 0.15 and 0.19 EJ.
+
+All figures come from OPEN-PROM.
+  chart: Hydrogen production, 2050 exajoules a year 6 lines: Germany; Spain; Belgium; France; The Netherlands; Italy
+  table: Region , 2020 , 2050 , Change // Germany , 0 , 0.457 , – // Spain , 0 , 0.456 , – // Belgium , 0 , 0.191 , – // France , 0 , 0.171 , – // The Netherlands , 0 , 0.167 , – // Italy , 0 , 0.15 , –
+  scope: ~workspace_code=Baseline · variable=Hydrogen production · region=6 regions · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2050
+  notes: Ranked among the 27 countries this study reports separately.
+  sources: Baseline
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Baseline” conclude?} | Compare them over time {Compare hydrogen production in Germany, Spain and Belgium} | Only Germany {Show hydrogen production in Germany}
+  read as: data | highest | hydrogen production | EU | - | - | 2050   [The model wrote: data | highest | hydrogen production | EU | - | - | 2050]
+
+4> no I meant worldwide
+  want: Hydrogen for the world or by world region.
+[result 416ms] **The United States has the highest hydrogen production in 2050: 3.2 EJ in the baseline scenario.** Next is India with 1.6 EJ; the United States is twice as high [1]. The other four are between 0.25 and 0.46 EJ.
+
+All figures come from OPEN-PROM.
+  chart: Hydrogen production, 2050 exajoules a year 6 lines: The United States; India; Germany; Spain; Japan; The UK
+  table: Region , 2020 , 2050 , Change // The United States , 0 , 3.18 , – // India , 0 , 1.6 , – // Germany , 0 , 0.457 , – // Spain , 0 , 0.456 , – // Japan , 0 , 0.419 , – // The UK , 0 , 0.251 , –
+  scope: ~workspace_code=Baseline · variable=Hydrogen production · ~region=6 regions · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2050
+  notes: Ranked among the 31 countries this study reports separately.
+  sources: Baseline
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Baseline” conclude?} | Compare them over time {Compare hydrogen production in the United States, India and Germany} | Only the United States {Show hydrogen production in the United States}
+  read as: data | highest | hydrogen production | World | - | - | 2050   [The model wrote: data | highest | hydrogen production | World | - | - | 2050]
+
+5> in 2030
+  want: World hydrogen in 2030.
+[result 660ms] **Spain has the highest hydrogen production in 2030: 0.19 EJ in the baseline scenario.** Next is Germany with 0.18 EJ; Spain is 10% higher [1]. The other four are between 0.053 and 0.099 EJ.
+
+All figures come from OPEN-PROM.
+  chart: Hydrogen production, 2030 exajoules a year 6 lines: Spain; Germany; France; Italy; Belgium; Poland
+  table: Region , 2020 , 2030 , Change // Spain , 0 , 0.193 , – // Germany , 0 , 0.176 , – // France , 0 , 0.0992 , – // Italy , 0 , 0.0956 , – // Belgium , 0 , 0.0741 , – // Poland , 0 , 0.0534 , –
+  scope: ~workspace_code=Baseline · variable=Hydrogen production · region=6 regions · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2030
+  notes: Ranked among the 27 countries this study reports separately.
+  sources: Baseline
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Baseline” conclude?} | Compare them over time {Compare hydrogen production in Spain, Germany and France} | Only Spain {Show hydrogen production in Spain}
+  read as: data | highest | hydrogen production | - | - | - | 2030   [The model wrote: data | highest | hydrogen production | - | - | - | 2030]

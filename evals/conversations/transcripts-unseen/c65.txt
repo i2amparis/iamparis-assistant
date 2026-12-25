@@ -1,0 +1,39 @@
+c65 retired teacher 
+
+1> My grandson says the climate models are all wrong. Are they?
+  want: Fair answer on uncertainty and what models are for.
+[answer 901ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Contact (/contact); Results (/results); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | why climate models are wrong | - | - | - | -   [The model wrote: explain | - | why climate models are wrong | - | - | - | -]
+
+2> But how do you know they are any good?
+  want: Validation, model comparison, harmonisation.
+[answer 4ms] **Trust them as careful “what if” calculations, not as measurements or forecasts.** Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.
+
+The platform gives its content for information only and accepts no responsibility for how it is used.
+  sources: Results | IPCC AR6 Working Group III, chapter 3 | Privacy and cookies
+  next: Why do models disagree? | Which studies are peer-reviewed? | Are these forecasts?
+  read as: (fixed route) answer:trust
+
+3> Can you show me an example where they disagree
+  want: A real result with wide spread.
+[answer 2945ms] **Yes, the EU climate policies could lower GDP in some models but raise it in others.** For example, GEMINI-E3 and ICES show a loss of GDP compared with no policy, while E3ME shows a gain [1]. The difference comes from how each model describes the economy [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?: Main findings
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | examples of model disagreement | - | - | - | -   [The model wrote: explain | - | examples of model disagreement | - | - | - | -]
+
+4> Why do they disagree there
+  want: Reasons for model differences.
+[answer 240ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: explain | - | why models disagree | - | - | - | -   [The model wrote: explain | - | why models disagree | - | - | - | -]
+
+5> Thank you dear
+  want: Kind close.
+[help 187ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | greeting | - | - | - | -   [The model wrote: chat | - | greeting | - | - | - | -]

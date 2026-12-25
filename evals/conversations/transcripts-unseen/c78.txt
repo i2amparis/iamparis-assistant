@@ -1,0 +1,39 @@
+c78 modeller 
+
+1> I want to add my model to the platform
+  want: How to submit / contact.
+[answer 3ms] **Write to the team through the contact page: they add models and tools.** Give its name, a link and who maintains it. [1]
+  sources: Contact
+  actions: Contact the team /contact
+  next: What format do results need? | Which models are there? {Which models are on IAM PARIS?} | Who runs IAM PARIS?
+  read as: (fixed route) 
+
+2> what do you need from me
+  want: Requirements or contact.
+[answer 2704ms] **To delete a batch of data, click the Delete batch button at the bottom of the page’s side column.** This removes every row for good [1]. If you only want to take the data out of its study, move it out of the study instead [1].
+  sources: Checking & correcting data: Delete a batch
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | what data to provide | - | - | - | -   [The model wrote: platform | - | what data to provide | - | - | - | -]
+
+3> which template
+  want: Data template or contact.
+[answer 4ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) answer:iamc-format
+
+4> is there a deadline
+  want: Says not stated; contact.
+[answer 749ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Privacy and cookie policy (/privacy); Checking & correcting data (/docs/correcting-results); Assigning to a study (/docs/assigning-results)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: platform | - | deadlines for data | - | - | - | -   [The model wrote: platform | - | deadlines for data | - | - | - | -]
+
+5> who do i talk to
+  want: Contact.
+[answer 4ms] **Yes: write to the team through the contact page, and a person will read it.** Say what you were trying to do and on which page [1]. I can help right away with results, studies, models and tools.
+  sources: Contact
+  actions: Contact the team /contact
+  next: What can you do? | How do I report an error? | How do I upload results?
+  read as: (fixed route) 

@@ -1,0 +1,39 @@
+c71 tourist, small talk 
+
+1> yo
+  want: Greets and offers.
+[help 3ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+2> what is this site for
+  want: IAM PARIS purpose.
+[answer 4ms] **IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.** It holds 28 studies from 9 research projects, documentation of 70 models, and 152 climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.
+  sources: IAM PARIS | Results | Models
+  next: What can I do here? | Who is behind this? | What is an integrated assessment model?
+  read as: (fixed route) answer:what-is-iam-paris
+
+3> who pays for all this
+  want: Funders.
+[answer 4ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: (fixed route) answer:funding
+
+4> boring. anything fun?
+  want: Games or simulators.
+[help 1041ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+5> ok ill try the second
+  want: Opens or describes second item.
+[help 480ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+6> bye
+  want: Close.
+[help 3ms] **Good.** These are some places to go next.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 

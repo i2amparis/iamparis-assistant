@@ -1,0 +1,39 @@
+c45 teacher 
+
+1> What's the difference between weather and climate models
+  want: Explains climate models versus these energy-economy models.
+[answer 5ms] **IAM PARIS has no page that compares weather models with climate models.** The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.
+  sources: En-ROADS | Models
+  next: What is an integrated assessment model? | What is En-ROADS?
+  read as: (fixed route) answer:weather-model
+
+2> and these models here?
+  want: Explains what integrated assessment models do.
+[answer 4ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
+  sources: Models
+  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
+  read as: (fixed route) answer:how-many-models
+
+3> can a pupil run one?
+  want: Points to runnable simulators such as En-ROADS or C-ROADS.
+[apps 4ms] **Not the research models, but En-ROADS and C-ROADS run in a browser and show the same idea.** The models behind the results here are run by the institutes that built them. En-ROADS is an online simulator that provides policymakers, educators, businesses, the media, and the public with the ability to test and explore cross-sector climate solutions.
+  cards: En-ROADS (/application_library/520); C-ROADS (/application_library/480)
+  actions: Open its page /application_library/520
+  next: Tell me about En-ROADS | Something for pupils {for pupils}
+  read as: (fixed route) 
+
+4> show me that
+  want: Opens or shows that simulator.
+[answer 2405ms] **En-ROADS is an online simulator for testing climate solutions.** It lets users see how policies like electrifying transport, carbon pricing, and better farming affect energy prices, temperature, air quality, and sea level rise [1]. It is made by Climate Interactive [1].
+  sources: En-ROADS
+  actions: Open its page /application_library/520
+  next: How do I use it? | Find similar tools {Is there a tool about adaptation?} | Studies about adaptation
+  read as: (fixed route) answer:tool
+
+5> what else is like it
+  want: Lists similar simulators.
+[apps 5ms] **Closest to En-ROADS: NOAA Climate.gov, IMF Climate Dashboard and Energy Policy Tracker.** The Climate.gov Maps & Data section contains more than 280 descriptions of datasets and services spanning a wide range of climate-related subjects.
+  cards: NOAA Climate.gov (/application_library/583); IMF Climate Dashboard (/application_library/560); Energy Policy Tracker (/application_library/524); Subak Data Catalogue (/application_library/612)
+  actions: Open the app library /application_library
+  next: Tell me about NOAA Climate.gov | Tools with interactive maps
+  read as: (fixed route) 

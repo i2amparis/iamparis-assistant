@@ -1,0 +1,40 @@
+c10 student on /results/iam-compact/behavioural-changes-for-climate-policy/policy_questions
+
+1> explain this in two sentences
+  want: Summarises the behavioural changes study shortly.
+[answer 489ms] **The figures show the projected annual energy use for passenger transport in EU27 countries under two scenarios.** Source: Behavioural changes for climate policy: Harmonisation: Model Intercomparison [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Harmonisation: Model Intercomparison
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) answer:study:study-7:harmonisation-model-intercomparison
+
+2> which behaviours
+  want: Names the behaviours studied.
+[answer 1345ms] **The study models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.** Source: Behavioural changes for climate policy: Main findings [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Main findings
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | behaviours | - | - | - | -   [The model wrote: study | - | behaviours | - | - | - | -]
+
+3> how much does it save
+  want: Gives the effect on emissions or energy that the study found.
+[answer 1579ms] **The study does not say how much it saves; it only models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.** Source: Behavioural changes for climate policy: Main findings [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Main findings
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | energy savings | - | - | - | -   [The model wrote: study | - | energy savings | - | - | - | -]
+
+4> which model says that
+  want: Names the model or models used in the study.
+[answer 99ms] **“Behavioural changes for climate policy” has results from GCAM.** Its findings rest on that one model [1].
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) 
+
+5> what about flying less
+  want: Says what the study says on flying, or that it does not.
+[answer 1466ms] **“Behavioural changes for climate policy” does not say this in its published text.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | energy savings from flying less | - | - | - | -   [The model wrote: study | - | energy savings from flying less | - | - | - | -]

@@ -1,0 +1,75 @@
+c29 analyst on /analysis
+
+1> what am I looking at
+  want: Describes the open chart: China CO2.
+[result 99ms] **CO2 emissions in China fall by about 25% between 2020 and 2050 in the baseline scenario, but models differ widely.** Across four models, the median goes from 13 to 9.4 billion tonnes a year [1]. GEMINI-E3 shows a rise instead, and results for 2050 run from 6.6 (MUSE) to 17 billion tonnes (GEMINI-E3). The high point comes earlier, around 2030.
+
+Under current policies the median is lower, at 8.1 billion tonnes (range 6.5 to 9.9).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"9.4","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"6.6 to 17","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"−25%","detail":"from 13"}]}
+  chart: CO2 emissions in China billion tonnes of CO2 a year 8 lines: Baseline; Current policies; Current policies, energy intensity; NDC pledges; NDC pledges, energy intensity; Baseline, not harmonised
+  scope: workspace_code=Where is the world headed? · variable=CO2 emissions · region=China · modelName=4 models · scenario=8 scenarios · ~years=2005 to 2100
+  sources: Where is the world headed?
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in China?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in China in 2050?} | Compare baseline and current policies {Compare baseline and current policies for CO2 emissions in China}
+  read as: (fixed route) 
+
+2> when does it peak
+  want: Gives the peak year for China's CO2.
+[result 923ms] **CO2 emissions in China peak around 2020, at about 12 billion tonnes under current policies.** That is the median of four models; one by one, their highest years run from 2020 to 2030 [1]. In 2050 they give 6.5 to 9.9 billion tonnes. Results are published for set years, so the exact year can lie in between.
+  chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in China} | How far do the models agree? {How far do the models agree on CO2 emissions in China?}
+  read as: data | when | CO2 emissions | China | - | - | -   [The model wrote: data | when | CO2 emissions | China | - | - | -]
+
+3> add India
+  want: Adds India to China.
+[result 908ms] **China is above India on CO2 emissions in every published year from 2015 to 2050 under current policies.** Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for China.
+
+Models differ from each other by more than that, so read the difference with care. From 2020, China falls by 31% and India more than doubles.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 2 lines: China; India
+  table: Region , 2020 , 2050 , Change , Range in 2050 // China , 11.7 , 8.07 , −31% , 6.54 to 9.94 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China and India} | Only China {Show CO2 emissions in China}
+  read as: data | when | CO2 emissions | China, India | - | - | -   [The model wrote: data | when | CO2 emissions | China, India | - | - | -]
+
+4> only after 2030
+  want: Limits to years after 2030.
+[result 477ms] **India has higher CO2 emissions than China in 2100: 4.3 against 3.4 billion tonnes under current policies.** Across the two models that cover both, the midpoint is 3.4 billion tonnes (range 2.3 to 4.5) for China and 4.3 (1.3 to 7.2) for India [1]. One of the two models gives the higher figure for India.
+
+In 2030 it was the other way round: 12 for China and 3.6 for India.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 4 lines: GCAM, china; MUSE, china; GCAM, india; MUSE, india
+  table: Region , 2030 , 2100 , Change , Range in 2100 // India , 3.62 , 4.26 , +18% , 1.3 to 7.21 // China , 12.1 , 3.43 , −72% , 2.33 to 4.52
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · years=2030 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China and India} | Only China {Show CO2 emissions in China}
+  read as: data | trend | CO2 emissions | China, India | - | - | 2030-2100   [The model wrote: data | when | CO2 emissions | China, India | - | - | 2030+]
+
+5> why is GCAM so different
+  want: Says how GCAM differs here or why models differ.
+[result 100ms] **The results do not give one reason; what differs is how GCAM describes technology, costs and behaviour.** India has higher CO2 emissions than China in 2100: 4.3 against 3.4 billion tonnes under current policies. Across the two models that cover both, the midpoint is 3.4 billion tonnes (range 2.3 to 4.5) for China and 4.3 (1.3 to 7.2) for India [1]. One of the two models gives the higher figure for India.
+
+In 2030 it was the other way round: 12 for China and 3.6 for India.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 4 lines: GCAM, china; MUSE, china; GCAM, india; MUSE, india
+  table: Region , 2030 , 2100 , Change , Range in 2100 // India , 3.62 , 4.26 , +18% , 1.3 to 7.21 // China , 12.1 , 3.43 , −72% , 2.33 to 4.52
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · years=2030 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What is GCAM? | Why do models give different results?
+  read as: (fixed route) 
+
+6> drop India again
+  want: Back to China only.
+[result 415ms] **CO2 emissions in China fall by 60 to 82% between 2030 and 2100 under current policies.** GCAM goes from 11 to 4.5 billion tonnes; MUSE goes from 13 to 2.3 billion tonnes [1].
+
+Under NDC pledges the two give 2.4 to 4.7 billion tonnes.
+  chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2030 to 2100
+  notes: Left out, without values for both 2030 and 2100: E3ME and GEMINI-E3.
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in China?} | Which model is highest in 2100? {Which model gives the highest CO2 emissions in China in 2100?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in China}
+  read as: data | trend | CO2 emissions | China | - | - | 2030-2100   [The model wrote: data | trend | CO2 emissions | China | - | - | 2030-2100]

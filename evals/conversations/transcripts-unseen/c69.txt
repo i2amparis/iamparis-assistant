@@ -1,0 +1,51 @@
+c69 NGO campaigner 
+
+1> which countries are doing the worst on emissions
+  want: Ranking of emitters.
+[answer 776ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); HEB (/models/33); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | emissions performance | - | - | - | -   [The model wrote: study | - | emissions performance | - | - | - | -]
+
+2> not total, per person
+  want: Per person ranking.
+[answer 2208ms] **per person** Source: MENA-EDS model: Policy questions and SDGs: Key policies that can be addressed [1].
+  cards: NEMESIS 5.0 (/models/47); ICES-XPS 1.0 (/models/35)
+  sources: MENA-EDS model: Policy questions and SDGs: Key policies that can be addressed
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | emissions performance per person | - | - | - | -   [The model wrote: study | - | emissions performance per person | - | - | - | -]
+
+3> and who improved
+  want: Largest fall.
+[answer 1804ms] **“Industrial decarbonisation in the Basque Country” does not say this in its published text.** Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass. [1]
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country
+  next: Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | What scenarios does it compare? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?} | Find similar studies {Studies about Cement}
+  read as: study | - | emissions performance per person | - | - | - | -   [The model wrote: study | - | emissions performance per person | - | - | - | -]
+
+4> what about Poland
+  want: Poland, same subject.
+[result 289ms] **CO2 emissions in Poland fall by about 42% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 282 to 163 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 147 million tonnes.
+
+These numbers come from another study than “Industrial decarbonisation in the Basque Country”.
+  chart: CO2 emissions in Poland million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Poland · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Poland?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Poland} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+5> is their coal going away
+  want: Coal in Poland.
+[result 583ms] **Primary energy from coal in Poland falls by 45 to 59% between 2020 and 2050 under current policies.** E3ME goes from 1.5 to 0.64 EJ; ICES goes from 2 to 1.1 EJ [1].
+
+Under NDC pledges the two give 0.52 to 2 EJ.
+  chart: Primary energy from coal in Poland exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from coal · region=Poland · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from coal in Poland} | And worldwide? {Show global primary energy from coal} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | coal use | Poland | - | - | -   [The model wrote: data | trend | coal use | Poland | - | - | -]

@@ -1,0 +1,62 @@
+c48 firsttime 
+
+1> Greece
+  want: Offers what exists for Greece.
+[studies 505ms] **3 studies are about Greece; start with “People-centered national energy systems”.** A study on people-centered and 100% renewable-based national energy systems in Greece
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  actions: Open in Results /results?region=greece
+  next: What did the first one find? {What did the study “People-centered national energy systems” find?} | Studies about citizens & prosumers | Which models did it use? {Which models are in the study “People-centered national energy systems”?}
+  read as: studies | - | - | Greece | - | - | -   [The model wrote: page | - | Greece | - | - | - | -]
+
+2> emissions
+  want: Emissions for Greece.
+[result 814ms] **CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 74 to 49 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 43 million tonnes.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Greece?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | emissions | Greece | - | - | -   [The model wrote: studies | - | emissions | Greece | - | - | -]
+
+3> is that good
+  want: Puts Greece's path in context.
+[answer 3527ms] **Yes, falling emissions are good.** The E3ME model shows a 34% drop in emissions from 2020 to 2050 under current policies [1].
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Greece?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | emissions | Greece | - | - | -   [The model wrote: data | trend | emissions | Greece | - | - | -]
+
+4> what is net zero
+  want: Defines net zero.
+[answer 2801ms] **Net zero means that remaining CO2 emissions are balanced by CO2 removals over a period of time.** It applies to all greenhouse gases, weighted by a metric such as GWP100 [1]. The EU aims to reach net zero emissions by 2050 [2].
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Net zero emissions | EU path to net zero: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?
+  next: Studies about net zero | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | net zero | - | - | - | -   [The model wrote: explain | - | net zero | - | - | - | -]
+
+5> do they reach it
+  want: Says if Greece reaches net zero.
+[result 874ms] **E3ME does not reach net zero CO2 emissions in Greece by 2050 under current policies.** It still emits 49 million tonnes in 2050 [1].
+
+Under NDC pledges none gets there either.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | How does it change over time? {How do CO2 emissions in Greece change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | when | emissions | Greece | - | - | -   [The model wrote: data | when | emissions | Greece | - | - | -]
+
+6> when
+  want: The year or that it does not by the end of results.
+[result 2164ms] **These results do not answer that; this is what they do show.** E3ME does not reach net zero CO2 emissions in Greece by 2050 under current policies. It still emits 49 million tonnes in 2050 [1].
+
+Under NDC pledges none gets there either.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare emissions in Greece with the world}
+  read as: data | when | emissions | Greece | - | - | -   [The model wrote: data | when | emissions | Greece | - | - | -]

@@ -1,0 +1,38 @@
+c63 student on /models
+
+1> which of these is best for looking at land use
+  want: Models that cover land use.
+[answer 1339ms] **En-ROADS** Source: En-ROADS [1].
+  sources: En-ROADS
+  next: Studies about land use | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | land use | - | - | - | -   [The model wrote: model | - | land use | - | - | - | -]
+
+2> tell me more about the first
+  want: Describes the first model listed.
+[answer 1700ms] **The first scenario assumes that current policies are followed until 2030 and then emission intensity is kept constant until 2050.** Source: Post-Glasgow targets: Introduction [1].
+  cards: SISGEMA (/models/57); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Introduction
+  next: Studies about land use | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | land use | - | - | - | -   [The model wrote: explain | - | land use | - | - | - | -]
+
+3> who made it
+  want: Developer of that model.
+[answer 737ms] **HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS.** EPU-NTUA is a research unit of the National Technical University of Athens. The studies and model descriptions come from the teams of 9 research projects that share the platform, funded by the European Union.
+  sources: Contact | Projects
+  next: Who funds it? {Who funds IAM PARIS?} | Which projects are on the platform? | How do I contact you?
+  read as: explain | - | who developed it | - | - | - | -   [The model wrote: explain | - | who developed it | - | - | - | -]
+
+4> is there a similar one
+  want: Another land use model.
+[answer 2270ms] **The “Fossil fuel-dependent planning” scenario shares similarities with the “Centralized planning” one in terms of reliance on top-down policymaking and ensuring national security in supply.** However, it presents notable differences as regards combating the climate crisis [1].
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); FORECAST (/models/27)
+  sources: People-centered national energy systems: Introduction
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | similar models | - | - | - | -   [The model wrote: model | - | similar models | - | - | - | -]
+
+5> whats the difference between them
+  want: Difference of those two.
+[answer 168ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: explain | - | differences between models | - | - | - | -   [The model wrote: model | - | differences between models | - | - | - | -]

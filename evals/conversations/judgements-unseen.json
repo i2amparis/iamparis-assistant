@@ -1,0 +1,146 @@
+{
+ "about": "Judged by reading, one verdict per turn (good, weak, wrong), by the agent that also fixed the answers; code of commit df48b1b, one run. The 20 of unseen.json, first and only run, nothing was changed after it; transcripts-unseen/.",
+ "c61": [
+  "good",
+  "good",
+  "wrong",
+  "good",
+  "good"
+ ],
+ "c62": [
+  "good",
+  "weak",
+  "good",
+  "good",
+  "good"
+ ],
+ "c63": [
+  "wrong",
+  "wrong",
+  "wrong",
+  "wrong",
+  "wrong"
+ ],
+ "c64": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good",
+  "wrong"
+ ],
+ "c65": [
+  "wrong",
+  "good",
+  "good",
+  "good",
+  "wrong"
+ ],
+ "c66": [
+  "good",
+  "wrong",
+  "good",
+  "good",
+  "weak"
+ ],
+ "c67": [
+  "wrong",
+  "wrong",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c68": [
+  "good",
+  "good",
+  "wrong",
+  "wrong",
+  "wrong"
+ ],
+ "c69": [
+  "wrong",
+  "wrong",
+  "wrong",
+  "good",
+  "good"
+ ],
+ "c70": [
+  "weak",
+  "wrong",
+  "wrong",
+  "wrong",
+  "wrong"
+ ],
+ "c71": [
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong",
+  "weak"
+ ],
+ "c72": [
+  "good",
+  "good",
+  "good",
+  "good"
+ ],
+ "c73": [
+  "good",
+  "good",
+  "good",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c74": [
+  "wrong",
+  "weak",
+  "good",
+  "wrong",
+  "wrong"
+ ],
+ "c75": [
+  "wrong",
+  "wrong",
+  "wrong",
+  "weak",
+  "wrong"
+ ],
+ "c76": [
+  "weak",
+  "good",
+  "good",
+  "good",
+  "good",
+  "wrong"
+ ],
+ "c77": [
+  "good",
+  "wrong",
+  "good",
+  "wrong",
+  "good"
+ ],
+ "c78": [
+  "good",
+  "wrong",
+  "good",
+  "weak",
+  "good"
+ ],
+ "c79": [
+  "good",
+  "good",
+  "wrong",
+  "good",
+  "wrong"
+ ],
+ "c80": [
+  "good",
+  "wrong",
+  "weak",
+  "weak",
+  "good"
+ ]
+}

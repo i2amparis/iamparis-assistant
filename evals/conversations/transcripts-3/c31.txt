@@ -1,0 +1,67 @@
+c31 utility 
+
+1> electricity price in Germany
+  want: Electricity price for Germany or says what exists.
+[result 556ms] **The wholesale price of electricity in Germany roughly doubles between 2020 and 2050 in the “Where is the world headed, 2021” scenario, according to NEMESIS.** It is the only model in this study that covers this, going from $22 to $44 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $49 per GJ.
+  chart: The wholesale price of electricity in Germany US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Germany · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in Germany} | And worldwide? {Show the wholesale price of electricity worldwide} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: data | trend | electricity price | Germany | - | - | -   [The model wrote: data | trend | electricity price | Germany | - | - | -]
+
+2> for households
+  want: Says whether household prices exist, offers nearest.
+[result 285ms] **There are no separate numbers for households; this is the whole it belongs to.** The wholesale price of electricity in Germany roughly doubles between 2020 and 2050 in the “Where is the world headed, 2021” scenario, according to NEMESIS. There are no separate numbers for households, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from $22 to $44 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $49 per GJ.
+  chart: The wholesale price of electricity in Germany US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Germany · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare electricity price in Germany with the world}
+  read as: data | trend | electricity price for households | Germany | - | - | -   [The model wrote: data | trend | electricity price for households | Germany | - | - | -]
+
+3> and in the EU
+  want: Electricity price for the EU.
+[result 653ms] **The wholesale price of electricity in the EU27 rises by about 85% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** There are no separate numbers for households, so this covers the whole sector.
+
+NEMESIS is the only model in this study that covers this, going from $28 to $52 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $56 per GJ.
+  chart: The wholesale price of electricity in the EU27 US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=EU27 · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars. / GCAM reports the EU with the United Kingdom, so it is not in this figure.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in the EU27} | And worldwide? {Show the wholesale price of electricity worldwide} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: data | trend | electricity price for households | EU | - | - | -   [The model wrote: data | trend | electricity price for households | EU | - | - | -]
+
+4> will it go down
+  want: Direction of the EU electricity price.
+[result 1343ms] **These results do not answer that; this is what they do show.** The wholesale price of electricity in the EU27 rises by about 85% between 2020 and 2050 in the “Where is the world headed, 2021” scenario. There are no separate numbers for households, so this covers the whole sector.
+
+NEMESIS is the only model in this study that covers this, going from $28 to $52 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $56 per GJ. These are model results, not forecasts.
+  chart: The wholesale price of electricity in the EU27 US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=EU27 · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars. / GCAM reports the EU with the United Kingdom, so it is not in this figure.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare electricity price for households in EU with the world}
+  read as: data | trend | electricity price for households | EU | - | - | -   [The model wrote: data | trend | electricity price for households | EU | - | - | -]
+
+5> why
+  want: Reasons for that direction.
+[answer 2290ms] **The energy penalty the sector feared does not appear because chemical recycling leaves electricity prices untouched.** This means that electricity prices stay the same in the German chemical industry, 2025–2050 [1]. The emissions ledger is thin because under current policies, German greenhouse gas emissions fall from roughly 600 MtCO₂e a year in 2025 to around 200 Mt by 2050 [1].
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  sources: Circularity in the German chemical industry: The energy penalty the sector feared does not appear — but neither do emissions savings
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | why electricity prices are high | - | - | - | -   [The model wrote: explain | - | why electricity prices are high | - | - | - | -]

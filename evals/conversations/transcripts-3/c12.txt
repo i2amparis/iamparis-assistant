@@ -1,0 +1,71 @@
+c12 policy 
+
+1> electricity generation from coal in Germany
+  want: Gives the trend of coal power in Germany.
+[result 916ms] **Electricity generation from coal in Germany falls by about 66% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 0.55 to 0.19 EJ a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 0.14 EJ.
+  chart: Electricity generation from coal in Germany exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from coal · region=Germany · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Germany} | And worldwide? {Show global electricity generation from coal} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | coal electricity generation | Germany | - | - | -   [The model wrote: data | trend | coal electricity generation | Germany | - | - | -]
+
+2> no, I meant Greece
+  want: Same for Greece.
+[result 1080ms] **Electricity generation from coal in Greece falls by about 74% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 0.054 to 0.014 EJ a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 0.012 EJ.
+  chart: Electricity generation from coal in Greece exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from coal · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Greece} | And worldwide? {Show global electricity generation from coal} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | coal electricity generation | Greece | - | - | -   [The model wrote: data | trend | coal electricity generation | Greece | - | - | -]
+
+3> and gas
+  want: Gas power in Greece.
+[result 938ms] **Electricity generation from gas in Greece grows by about 40% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 0.072 to 0.1 EJ a year [1]. The high point comes earlier, around 2035.
+
+Under NDC pledges the 2050 figure is lower, at 0.069 EJ.
+  chart: Electricity generation from gas in Greece exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from gas · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from gas in Greece} | And worldwide? {Show global electricity generation from gas} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | natural gas electricity generation | Greece | - | - | -   [The model wrote: data | trend | natural gas electricity generation | Greece | - | - | -]
+
+4> and solar
+  want: Solar power in Greece.
+[result 541ms] **Solar electricity generation in Greece falls by about 55% between 2020 and 2050 under current policies.** E3ME goes from 0.02 to 0.009 EJ; ICES goes from 0 to 0 EJ [1]. The low point comes earlier, around 2035.
+
+Under NDC pledges the two give 0 to 0.008 EJ.
+  chart: Solar electricity generation in Greece exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in Greece} | And worldwide? {Show global solar electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | solar electricity generation | Greece | - | - | -   [The model wrote: data | trend | solar electricity generation | Greece | - | - | -]
+
+5> which of these is biggest in 2030
+  want: Ranks coal, gas and solar power in Greece in 2030.
+[result 523ms] **Electricity generation from gas is the highest of the three in 2030, at 0.11 EJ a year under current policies.** Electricity generation from coal: 0.024 and Solar electricity generation: 0.003 [1]. Each figure is the median of the models that cover it.
+  chart: Solar, gas and coal in electricity generation in Greece exajoules a year 3 lines: Solar; Gas; Coal
+  table: Variable , 2020 , 2030 , Change // Gas , 0.072 , 0.11 , +53% // Coal , 0.054 , 0.024 , −56% // Solar , 0.02 , 0.006 , −70%
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation, electricity generation from gas, electricity generation from coal · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only solar {Show solar electricity generation in Greece}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Solar, Secondary Energy|Electricity|Gas, Secondary Energy|Electricity|Coal
+
+6> in percent of the total
+  want: Gives shares of Greek power generation in 2030.
+[result 291ms] **Electricity generation from gas is 50%, electricity generation from coal 11% and solar electricity generation 2.7% of electricity generation in Greece in 2030 under current policies.** Each share is worked out inside one model and then I take the one model that has both [1].
+  chart: Solar, gas and coal in electricity generation in Greece exajoules a year 3 lines: Solar; Gas; Coal
+  table: Variable , 2020 , 2030 , Change // Gas , 0.072 , 0.11 , +53% // Coal , 0.054 , 0.024 , −56% // Solar , 0.02 , 0.006 , −70%
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation, electricity generation from gas, electricity generation from coal · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only solar {Show solar electricity generation in Greece}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Solar, Secondary Energy|Electricity|Gas, Secondary Energy|Electricity|Coal

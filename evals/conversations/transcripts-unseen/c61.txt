@@ -1,0 +1,62 @@
+c61 city planner 
+
+1> we run a bus fleet, what happens to oil demand in transport
+  want: Oil or energy use in transport, probably world, with place offered.
+[result 1090ms] **Models disagree on whether liquid fuel use in transport worldwide rises or falls by 2050 under current policies.** Across six models, the median goes from 104 to 98 EJ a year [1]. Two show a rise and three a fall; in 2050 they run from 66 (TIAM) to 119 EJ (E3ME).
+
+Under NDC pledges the picture is almost the same.
+  chart: Liquid fuel use in transport worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Liquid fuel use in transport · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest liquid fuel use in transport worldwide in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for liquid fuel use in transport worldwide} | How far do the models agree? {How far do the models agree on liquid fuel use in transport worldwide?}
+  read as: data | trend | oil demand in transport | - | - | - | -   [The model wrote: data | trend | oil demand in transport | - | - | - | -]
+
+2> europe please
+  want: Same for the EU.
+[result 661ms] **Liquid fuel use in transport in the EU falls by about 34% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 15 to 10 EJ a year [1]. TIAM falls most, by 69%, and GEMINI-E3 least, by 21%.
+
+Under NDC pledges the picture is almost the same.
+  chart: Liquid fuel use in transport in the EU exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Liquid fuel use in transport · region=EU · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest liquid fuel use in transport in the EU in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for liquid fuel use in transport in the EU} | How far do the models agree? {How far do the models agree on liquid fuel use in transport in the EU?}
+  read as: data | trend | oil demand in transport | EU | - | - | -   [The model wrote: data | trend | oil demand in transport | Europe | - | - | -]
+
+3> is that a lot compared to electricity
+  want: Electricity in EU transport next to oil.
+[result 294ms] **The world has 9.6 times the liquid fuel use in transport of the EU in 2050: 98 against 10 EJ under current policies.** Across the six models that cover both, the median is 10 EJ (range 4.8 to 15) for the EU and 98 (66 to 119) for the world [1]. All six models give the higher figure for the world.
+
+From 2020, the world falls by 6% and the EU falls by 34%.
+  chart: Liquid fuel use in transport: the EU and the world exajoules a year 2 lines: The EU; The world
+  table: Region , 2020 , 2050 , Change , Range in 2050 // The world , 104 , 98.5 , −6% , 66.2 to 119 // The EU , 15.5 , 10.3 , −34% , 4.78 to 14.8
+  scope: ~workspace_code=Where is the world headed? · variable=Liquid fuel use in transport · region=EU, World · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only the EU {Show liquid fuel use in transport in the EU}
+  read as: (fixed route) study:world-headed, variable:Final Energy|Transportation|Liquids
+
+4> and beyond 2050?
+  want: Says whether results go past 2050 and gives them if so.
+[result 822ms] **The world has 28 times the liquid fuel use in transport of the EU in 2100: 108 against 3.9 EJ under current policies.** Across the three models that cover both, the median is 3.9 EJ (range 3.7 to 14 in GCAM) for the EU and 108 (45 to 220) for the world [1]. All three models give the higher figure for the world.
+
+Models differ from each other by more than that, so read the difference with care. From 2050, the world grows by 15% and the EU falls by 53%.
+  chart: Liquid fuel use in transport: the EU and the world exajoules a year 2 lines: The EU; The world
+  table: Region , 2050 , 2100 , Change , Range in 2100 // The world , 94.5 , 108 , +15% , 44.9 to 220 // The EU , 8.2 , 3.89 , −53% , 3.66 to 14
+  scope: ~workspace_code=Where is the world headed? · variable=Liquid fuel use in transport · region=EU, World · ~modelName=6 models · ~scenario=Current policies · years=2050 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare liquid fuel use in transport in the EU and the world} | Only the EU {Show liquid fuel use in transport in the EU}
+  read as: data | trend | oil demand in transport | EU, World | - | - | 2050-2100   [The model wrote: data | compare | oil demand in transport | EU, World | - | - | 2051-2050]
+
+5> ok where can i download it
+  want: Data download route (CSV in the Studio).
+[result 92ms] **The Download button under this answer saves these numbers as a CSV file.** To change the selection first, open it in the Studio. Every study also has its own data page with a download.
+  chart: Liquid fuel use in transport: the EU and the world exajoules a year 2 lines: The EU; The world
+  table: Region , 2050 , 2100 , Change , Range in 2100 // The world , 94.5 , 108 , +15% , 44.9 to 220 // The EU , 8.2 , 3.89 , −53% , 3.66 to 14
+  scope: ~workspace_code=Where is the world headed? · variable=Liquid fuel use in transport · region=EU, World · ~modelName=6 models · ~scenario=Current policies · years=2050 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare liquid fuel use in transport in the EU and the world} | Only the EU {Show liquid fuel use in transport in the EU}
+  read as: (fixed route) 

@@ -1,0 +1,47 @@
+c43 officer on /results/transience/decarbonising-the-port-of-rotterdam/policy_questions
+
+1> what are the main findings
+  want: Findings of the Rotterdam study.
+[answer 4ms] **Decarbonising Rotterdam's chemical cluster would work, but raise critical material demand.** Climate change impacts across the whole life cycle fall from approximately 3.8 Mt CO₂-equivalent per year in 2025 to between 1.4 and 2.2 Mt in 2050, with the steepest reduction between 2025 and 2045. [1]
+  sources: Decarbonising the Port of Rotterdam
+  actions: Open the study /results/transience/decarbonising-the-port-of-rotterdam/policy_questions
+  next: What are the climate, human toxicity and critical material… {What are the climate, human toxicity and critical material impacts of deeply decarbonising the Rotterdam petrochemical cluster, across the global supply chain?} | Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?}
+  read as: (fixed route) 
+
+2> which model
+  want: The model used in the Rotterdam study.
+[answer 107ms] **“Decarbonising the Port of Rotterdam” has results for one model: TRANSIENCE_LCAv2.** They are read from the study's published results [1].
+  list: TRANSIENCE_LCAv2
+  sources: Decarbonising the Port of Rotterdam
+  next: What did the study find? {What did the study “Decarbonising the Port of Rotterdam” find?} | What does it measure? {Which variables are in the study “Decarbonising the Port of Rotterdam”?} | Which scenarios? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?}
+  read as: (fixed route) 
+
+3> how much CO2 does the port emit
+  want: The port's emissions from the study or its data.
+[answer 1742ms] **The port emits about 3.8 Mt CO₂-equivalent per year in 2025.** By 2050, emissions fall to between 1.4 and 2.2 Mt CO₂-equivalent per year [1].
+  sources: Decarbonising the Port of Rotterdam: Climate and other environmental impacts fall
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: data | trend | CO2 emissions | - | - | - | -   [The model wrote: data | trend | CO2 emissions | port | - | - | -]
+
+4> and in 2050
+  want: The port's emissions in 2050.
+[answer 2445ms] **In 2050, the port emits between 1.4 and 2.2 Mt CO₂-equivalent per year.** Source: Decarbonising the Port of Rotterdam [1].
+  sources: Decarbonising the Port of Rotterdam
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | trend | CO2 emissions | - | - | - | 2050   [The model wrote: study | trend | CO2 emissions | - | - | - | 2050]
+
+5> any other ports?
+  want: Says no other port study, offers nearest.
+[answer 1363ms] **“Decarbonising the Port of Rotterdam” does not say this in its published text.** A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain. [1]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | trend | CO2 emissions | - | - | - | 2050   [The model wrote: study | trend | CO2 emissions | - | - | - | 2050]
+
+6> who funded it
+  want: Names TRANSIENCE and its funder.
+[answer 1777ms] **The TRANSIENCE project, funded by the European Union.** Source: Decarbonising the Port of Rotterdam: How this was modelled [1].
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam: How this was modelled
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | - | who funded it | - | - | - | -   [The model wrote: study | - | who funded it | - | - | - | -]

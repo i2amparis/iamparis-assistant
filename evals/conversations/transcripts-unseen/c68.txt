@@ -1,0 +1,39 @@
+c68 developer 
+
+1> do you have an API
+  want: Says how data can be reached.
+[answer 4ms] **The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.** Both load directly in Python or R, in the IAMC layout that packages such as pyam read. If you need live access, ask the team.
+  sources: IAM PARIS Scenario Database on Zenodo | Contact
+  next: How do I download the data? | What is the IAMC format?
+  read as: (fixed route) answer:api
+
+2> how do i filter by region
+  want: Explains filter or points to docs/Studio.
+[answer 1877ms] **Use the Add filter button to choose regions.** This button is on the board, and it lets you select regions from a list [1].
+  sources: Boards & charts: The board
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | filtering by region | - | - | - | -   [The model wrote: platform | - | filtering by region | - | - | - | -]
+
+3> python example?
+  want: Honest: gives or points to what exists.
+[apps 483ms] **One tool fits: Silicone Python package.** Silicone is a Python package which can be used to infer emissions from other emissions data.
+  cards: Silicone Python package (/application_library/606)
+  actions: Open the app library /application_library
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: tool | - | python example | - | - | - | -   [The model wrote: tool | - | python example | - | - | - | -]
+
+4> what's the variable name for solar electricity
+  want: Secondary Energy|Electricity|Solar or the like.
+[apps 494ms] **3 tools fit; iTEM Open Database is the closest match.** International Transport Energy Modeling , or iTEM , is an open group of people and organizations interested in the role of energy in the world’s transport system.
+  cards: iTEM Open Database (/application_library/567); Global Solar Atlas (/application_library/545); Electricity Map Live CO2 intensity map (/application_library/519)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about solar electricity variable name} | Studies about solar electricity variable name | What do models say about solar electricity variable name?
+  read as: tool | - | solar electricity variable name | - | - | - | -   [The model wrote: tool | - | solar electricity variable name | - | - | - | -]
+
+5> and its unit
+  want: EJ/yr.
+[answer 346ms] **The library's entry for iTEM Open Database does not say.** International Transport Energy Modeling , or iTEM , is an open group of people and organizations interested in the role of energy in the world’s transport system. Its own site is the place to check [1].
+  sources: iTEM Open Database
+  actions: Open its page /application_library/567
+  next: How do I use it? | Find similar tools {Is there a tool about climate policy?}
+  read as: (fixed route) answer:Write an answer from these passages only.

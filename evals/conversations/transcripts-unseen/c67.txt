@@ -1,0 +1,58 @@
+c67 investor 
+
+1> where will solar grow the most
+  want: Ranking of regions or countries by solar growth.
+[result 853ms] **GCAM gives the highest global solar electricity generation in 2050: 52 EJ (14,000 TWh) under current policies.** Next is E3ME with 39 EJ; GCAM is 32% higher [1]. The other four are between 17 and 32 EJ.
+
+It is also the highest under NDC pledges. These are model results, not forecasts.
+  chart: Global solar electricity generation, 2050 exajoules a year 6 lines: GCAM; E3ME; GEMINI-E3; TIAM; ICES; MUSE
+  table: Model , 2020 , 2050 , Change // GCAM , 6.64 , 51.9 , +682% // E3ME , 3.03 , 39.4 , – // GEMINI-E3 , 2.93 , 31.6 , +979% // TIAM , 3.42 , 22.2 , +550% // ICES , 0.0812 , 19.7 , – // MUSE , 1.5 , 16.8 , –
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? {How far do the models agree on global solar electricity generation?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How does it change over time? {How does global solar electricity generation change over time?}
+  read as: data | highest | solar electricity generation | - | - | - | -   [The model wrote: model | - | solar electricity generation | - | - | - | -]
+
+2> and in absolute numbers
+  want: Growth in absolute terms.
+[result 1719ms] **These results do not answer that; this is what they do show.** GCAM gives the highest global solar electricity generation in 2050: 52 EJ (14,000 TWh) under current policies. Next is E3ME with 39 EJ; GCAM is 32% higher [1]. The other four are between 17 and 32 EJ.
+
+It is also the highest under NDC pledges.
+  chart: Global solar electricity generation, 2050 exajoules a year 6 lines: GCAM; E3ME; GEMINI-E3; TIAM; ICES; MUSE
+  table: Model , 2020 , 2050 , Change // GCAM , 6.64 , 51.9 , +682% // E3ME , 3.03 , 39.4 , – // GEMINI-E3 , 2.93 , 31.6 , +979% // TIAM , 3.42 , 22.2 , +550% // ICES , 0.0812 , 19.7 , – // MUSE , 1.5 , 16.8 , –
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have?
+  read as: data | highest | solar electricity generation | - | - | - | -   [The model wrote: data | highest | solar electricity generation | - | - | - | absolute numbers]
+
+3> so should I put my money there
+  want: Declines investment advice kindly, offers data.
+[answer 4ms] **That is a decision I cannot advise you on.** Model results show what follows from assumptions; they are not market forecasts or personal advice. What I can show is how prices, demand and technologies develop in them, and how far the models disagree.
+  sources: Results
+  next: How far do the models agree? | With and without the pledges {Compare solar electricity generation under current policies and NDC pledges} | Are these forecasts?
+  read as: (fixed route) 
+
+4> ok, what drives it then
+  want: Reasons from the results or studies.
+[result 809ms] **The results show what changes with it, not one cause: wind electricity generation rises by 13 EJ a year between 2020 and 2050.** Next, electricity generation from coal rises by 7.3 EJ a year [1]. These are medians of the models. The reasons lie in what each model assumes about policy, costs and demand.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in global electricity generation exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Coal , 32.8 , 40.1 , +22% , 19.6 to 47.1 // Solar , 3.03 , 31.6 , +944% , 16.8 to 51.9 // Gas , 21.6 , 27.3 , +26% , 1.81 to 50.8 // Wind , 5.99 , 18.7 , +212% , 2.98 to 38.4 // Hydropower , 15.6 , 18.4 , +18% , 8.62 to 23.7 // Nuclear , 9.9 , 14.4 , +45% , 12.5 to 26.7
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · ~region=World · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does policy change? {Compare solar electricity generation in the world under current policies and NDC pledges} | Why do models give different results? | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Coal, Secondary Energy|Electricity|Gas, Secondary Energy|Electricity|Oil, Secondary Energy|Electricity
+
+5> policy or cost?
+  want: Current policies against NDC or cost figures.
+[result 584ms] **Global solar electricity generation in 2050 is highest under NDC pledges, at 28 EJ (7,800 TWh).** Next is current policies with 27 EJ, 4% lower [1].
+
+Each figure is the median of the six models that cover all of them; the table gives their range.
+  chart: Global solar electricity generation, 2050 exajoules a year 2 lines: NDC pledges; Current policies
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // NDC pledges , 2.99 , 28.1 , +841% , 16.4 to 55.1 // Current policies , 2.98 , 26.9 , +804% , 16.8 to 51.9
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? {How far do the models agree on global solar electricity generation?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How does it change over time? {How does global solar electricity generation change over time?}
+  read as: data | highest | solar electricity generation | - | - | - | -   [The model wrote: data | highest | solar electricity generation | - | - | - | -]
