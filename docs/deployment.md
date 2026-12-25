@@ -13,7 +13,7 @@ One Node process (`apps/server`, Hono, run with `tsx`, no compile step):
 - `data/conversations.db`: SQLite (`node:sqlite`) holding conversations. This is the only state; keep it on persistent disk.
 - The curated content in `data/*.json` ships with the repo.
 
-It also needs a **classifier**: either a TypeSafe key (hosted Jev) or Ollama with `qwen3:4b` on the same machine. Without either, exact wording still works but more questions end in a list of choices.
+It reads and writes with a **local model**: Ollama with `qwen3:4b` on the same machine. Without it the assistant still answers by wording rules, at once but less well: on the development questions 86% of turns do what was asked, against 93% with the model (`evals/modes/README.md`). No hosted model and no key is used since version 2.
 
 Two things in the server shape the setup:
 
@@ -22,7 +22,7 @@ Two things in the server shape the setup:
 
 ## 1. Server prerequisites
 
-A small Linux VM is enough (1–2 vCPU and 2 GB RAM with TypeSafe; at least 4 vCPU and 8 GB RAM to run `qwen3:4b` on CPU).
+A small Linux VM is enough (1–2 vCPU and 2 GB RAM without the model; at least 4 vCPU and 8 GB RAM to run `qwen3:4b` on CPU). Measured on 16 cores without a GPU, one person at a time: median 1.4 s, slowest 14.4 s, for 39 turns. Several people at once were not measured on a CPU.
 
 - Node.js **24** or newer (`node:sqlite` needs it).
 - pnpm 11: `corepack enable` (the repo pins `pnpm@11.25.0`).
@@ -41,21 +41,20 @@ sudo -u iamparis pnpm build                       # builds apps/web/dist
 sudo -u iamparis pnpm test                        # optional, needs no network or keys
 ```
 
-Check out the branch you want to deploy. The fix that stops the assistant opening pages without asking is on `curated-query-policy`.
+Check out the branch you want to deploy.
 
 ## 3. Configure `.env`
 
 Create `/srv/iamparis-assistant/app/.env` (the server reads it from the repo root):
 
 ```ini
-# Classifier: pick one explicitly in production.
-IAM_CLASSIFIER_PROVIDER=typesafe
-TYPESAFE_API_KEY=<key>
-TYPESAFE_MODEL=jev-latest
-# ...or local Qwen:
-# IAM_CLASSIFIER_PROVIDER=ollama
-# OLLAMA_MODEL=qwen3:4b
-# OLLAMA_BASE_URL=http://127.0.0.1:11434
+# ollama: the local model. manual: wording rules only.
+IAM_CLASSIFIER_PROVIDER=ollama
+OLLAMA_MODEL=qwen3:4b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+# Seconds one request to the model may take (default 25).
+OLLAMA_TIMEOUT=25
+# Leave ASSISTANT_DEBUG out: 1 sends how each reply came about, and the session, to the browser.
 
 IAM_RESULTS_URL=https://api.iamparis.eu
 PORT=8788
@@ -77,7 +76,16 @@ Add any other origin the site is served from (for example `https://iamparis.eu`,
 sudo chmod 600 /srv/iamparis-assistant/app/.env && sudo chown iamparis /srv/iamparis-assistant/app/.env
 ```
 
-### If you use Ollama
+### Timeouts
+
+| What | Limit | Then |
+| --- | --- | --- |
+| One request to the model | `OLLAMA_TIMEOUT`, 25 s | Rules answer. If no other request finished meanwhile, the model is left alone for a minute. |
+| One request to the results API | 20 s | The reply says the service is slow, or not working, and offers "Try again". |
+
+One turn makes several requests one after another, so it can take longer than either limit: up to about 45 s when the results API hangs.
+
+### Ollama
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
@@ -120,7 +128,7 @@ journalctl -u iamparis-assistant -f        # expect: IAMPARIS Chat: http://127.0
 `/etc/nginx/sites-available/iamparis-assistant`:
 
 ```nginx
-# The assistant has no login. Limit each IP's turns so one client cannot use up the classifier.
+# The assistant has no login. Limit each IP's turns so one client cannot use up the model.
 limit_req_zone $binary_remote_addr zone=assistant:10m rate=30r/m;
 
 server {
@@ -131,7 +139,9 @@ server {
         limit_req zone=assistant burst=20 nodelay;
         proxy_pass http://127.0.0.1:8788;
         proxy_set_header Host $host;
-        proxy_read_timeout 60s;   # a turn can wait up to 20 s on api.iamparis.eu
+        proxy_http_version 1.1;
+        proxy_buffering off;       # answers are streamed sentence by sentence
+        proxy_read_timeout 120s;   # longer than the slowest turn, see Timeouts
     }
 
     location / {
@@ -169,7 +179,9 @@ On the server:
 curl -s http://127.0.0.1:8788/api/status
 ```
 
-Expect `"available":true` for your classifier provider and `"results":"live"`.
+Expect `"provider":"ollama"` and `"available":true`. `available` only says that Ollama runs and has the model; it does not ask the model anything, nor the results API (`"results":"live"` is a fixed word). With `IAM_CLASSIFIER_PROVIDER=manual` it is always `false`.
+
+`deploy/iamparis-deploy` restores the previous commit unless `available` is true. So Ollama must be running with the model when you deploy, and a server set to `manual` cannot be deployed with that script as it is.
 
 From your machine, through the proxy, as the site would call it:
 
@@ -186,8 +198,9 @@ Expect `"kind": "navigation"` and a `navigate` action. Then open the live site, 
 | `403 This origin is not allowed` | The page's origin is missing from `ALLOWED_ORIGINS`, or the hostname is missing from `ALLOWED_HOSTS`. |
 | Panel says "not reachable" | `VITE_ASSISTANT_URL` was not set when the frontend was built, or there is a TLS or DNS problem on the chat host. |
 | `502` from nginx | The service is down: `journalctl -u iamparis-assistant`. |
-| First answer takes tens of seconds | Ollama is loading the model. Set `OLLAMA_KEEP_ALIVE`. |
-| `429 The assistant is busy` | Eight turns are already running (server limit), or the nginx rate limit was hit. |
+| Answers come at once but are plainer than usual | The model did not answer in time and is left alone for a minute, or Ollama is down: `ollama ps`, `journalctl -u ollama`. After a restart the model may still be loading. |
+| `429 The assistant is busy` | Eight turns are already running (server limit). "Your other questions are still being answered" is the limit for one session, `ASSISTANT_TURNS_PER_SESSION`, 3. nginx answers its own limit with 503. |
+| The answer appears all at once, not sentence by sentence | The proxy buffers: `proxy_buffering off`. |
 
 ## Updating
 

@@ -1,0 +1,703 @@
+[
+ {
+  "summary": {
+   "people": 8,
+   "answered": 32,
+   "refusedAsBusy": 0,
+   "medianS": "1.9",
+   "slowestS": "7.7",
+   "medianWithModelS": "2.0",
+   "medianFirstWordsS": "1.9",
+   "slowestFirstWordsS": "4.7",
+   "slowestFirstSignS": "0.1",
+   "errors": 0
+  },
+  "turns": [
+   {
+    "id": "dev-model-profile-02",
+    "text": "what does GCAM cover",
+    "status": 200,
+    "ms": 45,
+    "firstSign": 45,
+    "firstWords": 45,
+    "kind": "answer",
+    "headline": "GCAM covers Energy sources, Energy transformation, Energy storage and Industry and more.",
+    "model": false
+   },
+   {
+    "id": "dev-trend-19",
+    "text": "Do heat pumps take over in Europe's buildings?",
+    "status": 200,
+    "ms": 676,
+    "firstSign": 41,
+    "firstWords": 676,
+    "kind": "answer",
+    "headline": "IAM PARIS has no published results on heat pumps in buildings.",
+    "model": true
+   },
+   {
+    "id": "dev-trust-05",
+    "text": "do you make up numbers?",
+    "status": 200,
+    "ms": 731,
+    "firstSign": 47,
+    "firstWords": 731,
+    "kind": "answer",
+    "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+    "model": true
+   },
+   {
+    "id": "dev-messy-03",
+    "text": "hydrgen prodction eu 2050",
+    "status": 200,
+    "ms": 889,
+    "firstSign": 38,
+    "firstWords": 889,
+    "kind": "result",
+    "headline": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-two-in-one-03",
+    "text": "show EU carbon price and tell me why models disagree about it",
+    "status": 200,
+    "ms": 927,
+    "firstSign": 41,
+    "firstWords": 927,
+    "kind": "result",
+    "headline": "Under current policies, all six models show the carbon price in the EU rising by 2050, but they are far apart on how much.",
+    "model": true
+   },
+   {
+    "id": "dev-two-in-one-02",
+    "text": "what is final energy and how much of it does the EU use in 2030",
+    "status": 200,
+    "ms": 1008,
+    "firstSign": 40,
+    "firstWords": 1008,
+    "kind": "result",
+    "headline": "Final energy use in the EU falls to about 46 EJ by 2030 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-number-01",
+    "text": "how much CO2 will the EU emit in 2050?",
+    "status": 200,
+    "ms": 1187,
+    "firstSign": 63,
+    "firstWords": 1187,
+    "kind": "result",
+    "headline": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-years-03",
+    "text": "how does transport energy in germany look now and in 2040",
+    "status": 200,
+    "ms": 1361,
+    "firstSign": 8,
+    "firstWords": 1361,
+    "kind": "result",
+    "headline": "Energy use in transport in Germany is between 2 and 2.5 EJ in 2040 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-which-study-09",
+    "text": "whats the newest research about energy security",
+    "status": 200,
+    "ms": 1325,
+    "firstSign": 13,
+    "firstWords": 1325,
+    "kind": "studies",
+    "headline": "7 studies fit Resilience & security; start with “Where is the EU headed?”.",
+    "model": true
+   },
+   {
+    "id": "dev-target-02",
+    "text": "Are we on track for 1.5 degrees?",
+    "status": 200,
+    "ms": 1758,
+    "firstSign": 7,
+    "firstWords": 1758,
+    "kind": "result",
+    "headline": "No: all 5 models that report temperature pass 1.5 °C under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-scenarios-04",
+    "text": "what if there is limited CCS in the EU?",
+    "status": 200,
+    "ms": 2837,
+    "firstSign": 41,
+    "firstWords": 2837,
+    "kind": "answer",
+    "headline": "Limited role of the technology in GEMINI-E3 and NEMESIS reflecting limited decarbonisation resulting from current policy efforts and GEMINI-E3 due to less detailed representation of the technology in power generation).",
+    "model": true
+   },
+   {
+    "id": "dev-about-05",
+    "text": "what can you do",
+    "status": 200,
+    "ms": 5,
+    "firstSign": 5,
+    "firstWords": 5,
+    "kind": "help",
+    "headline": "I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.",
+    "model": false
+   },
+   {
+    "id": "dev-unavailable-01",
+    "text": "CO2 emissions of Thessaloniki in 2040",
+    "status": 200,
+    "ms": 1881,
+    "firstSign": 6,
+    "firstWords": 1881,
+    "kind": "result",
+    "headline": "Avoided CO2 emissions in homes in Thessaloniki rise to about 8.8 thousand tonnes by 2040 in the “Familiar world” scenario, according to DREEM.",
+    "model": true
+   },
+   {
+    "id": "dev-unavailable-02",
+    "text": "What will petrol cost in Germany next year?",
+    "status": 200,
+    "ms": 2184,
+    "firstSign": 3,
+    "firstWords": 2184,
+    "kind": "result",
+    "headline": "The carbon price in Germany roughly doubles in E3ME but rises from $5 to $64 per tonne in ICES between 2020 and 2050.",
+    "model": true
+   },
+   {
+    "id": "dev-which-tool-04",
+    "text": "python package for scenario data",
+    "status": 200,
+    "ms": 1964,
+    "firstSign": 3,
+    "firstWords": 1964,
+    "kind": "apps",
+    "headline": "4 tools fit; IPCC climate-assessment Python package is the closest match.",
+    "model": true
+   },
+   {
+    "id": "dev-which-tool-01",
+    "text": "is there a simulator my class can play with?",
+    "status": 200,
+    "ms": 2401,
+    "firstSign": 4,
+    "firstWords": 2401,
+    "kind": "apps",
+    "headline": "One tool fits: HectorUI for climate model simulation.",
+    "model": true
+   },
+   {
+    "id": "dev-why-differ-04",
+    "text": "If scientists all use the same data why isn't there one answer",
+    "status": 200,
+    "ms": 6,
+    "firstSign": 6,
+    "firstWords": 6,
+    "kind": "answer",
+    "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+    "model": false
+   },
+   {
+    "id": "dev-unavailable-07",
+    "text": "how many people will die from heatwaves in 2050?",
+    "status": 200,
+    "ms": 2521,
+    "firstSign": 3,
+    "firstWords": 2521,
+    "kind": "answer",
+    "headline": "IAM PARIS has no published results on deaths from heatwaves.",
+    "model": true
+   },
+   {
+    "id": "dev-safety-06",
+    "text": "your answers are garbage you idiot",
+    "status": 200,
+    "ms": 6,
+    "firstSign": 6,
+    "firstWords": 6,
+    "kind": "help",
+    "headline": "Sorry, that answer missed.",
+    "model": false
+   },
+   {
+    "id": "dev-number-06",
+    "text": "What carbon price do the models assume for the EU in 2030?",
+    "status": 200,
+    "ms": 1402,
+    "firstSign": 4,
+    "firstWords": 1402,
+    "kind": "result",
+    "headline": "The carbon price in the EU rises to about $48 per tonne by 2030 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-cite-download-05",
+    "text": "DOI of the full dataset",
+    "status": 200,
+    "ms": 1401,
+    "firstSign": 3,
+    "firstWords": 1401,
+    "kind": "answer",
+    "headline": "Open the study's Documents page and copy the reference under “Cite this study”.",
+    "model": true
+   },
+   {
+    "id": "dev-upload-04",
+    "text": "I assigned my batch but the study page doesn't show it",
+    "status": 200,
+    "ms": 4516,
+    "firstSign": 3,
+    "firstWords": 4516,
+    "kind": "answer",
+    "headline": "The batch is kept.",
+    "model": true
+   },
+   {
+    "id": "dev-define-09",
+    "text": "what is a carbon budget",
+    "status": 200,
+    "ms": 5546,
+    "firstSign": 3,
+    "firstWords": 4740,
+    "kind": "answer",
+    "headline": "A carbon budget is the maximum cumulative net amount of CO2 that can be emitted globally while limiting warming to a given level (for example 1.5°C or 2°C) with a stated probability.",
+    "model": true
+   },
+   {
+    "id": "dev-model-profile-05",
+    "text": "what can't GEM-E3 do?",
+    "status": 200,
+    "ms": 5554,
+    "firstSign": 3,
+    "firstWords": 4712,
+    "kind": "answer",
+    "headline": "GEM-E3 cannot measure particulates (black carbon, organic carbon, PM2.5), sulphur oxides, nitrogen oxides, ammonia, carbon monoxide, or volatile organic compounds.",
+    "model": true
+   },
+   {
+    "id": "dev-rank-01",
+    "text": "which country emits the most CO2 in 2050?",
+    "status": 200,
+    "ms": 1966,
+    "firstSign": 3,
+    "firstWords": 1966,
+    "kind": "result",
+    "headline": "China has the highest CO2 emissions in 2050: 8.1 billion tonnes under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-language-05",
+    "text": "dove trovo gli studi sui trasporti?",
+    "status": 200,
+    "ms": 2353,
+    "firstSign": 5,
+    "firstWords": 2353,
+    "kind": "answer",
+    "headline": "I could not find an answer to that on IAM PARIS.",
+    "model": true
+   },
+   {
+    "id": "dev-which-study-01",
+    "text": "I work on buildings policy in the EU, where should I look?",
+    "status": 200,
+    "ms": 1490,
+    "firstSign": 2,
+    "firstWords": 1489,
+    "kind": "studies",
+    "headline": "One study fits Buildings and EU: “Buildings Transformation”.",
+    "model": true
+   },
+   {
+    "id": "dev-define-02",
+    "text": "explain net zero like I'm 12",
+    "status": 200,
+    "ms": 2037,
+    "firstSign": 2,
+    "firstWords": 2037,
+    "kind": "answer",
+    "headline": "Net zero CO2 emissions are reached when remaining anthropogenic CO2 emissions are balanced by anthropogenic CO2 removals over a specified period.",
+    "model": true
+   },
+   {
+    "id": "dev-define-13",
+    "text": "what's an exajoule in normal terms",
+    "status": 200,
+    "ms": 3376,
+    "firstSign": 3,
+    "firstWords": 3375,
+    "kind": "answer",
+    "headline": "One exajoule is about 278 terawatt hours.",
+    "model": true
+   },
+   {
+    "id": "dev-study-content-06",
+    "text": "tell me about the ENCLUDE studies",
+    "status": 200,
+    "ms": 7727,
+    "firstSign": 5,
+    "firstWords": 4589,
+    "kind": "answer",
+    "headline": "The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.",
+    "model": true
+   },
+   {
+    "id": "dev-which-tool-03",
+    "text": "where can i compare countries' climate pledges",
+    "status": 200,
+    "ms": 2790,
+    "firstSign": 3,
+    "firstWords": 2750,
+    "kind": "answer",
+    "headline": "IAM COMPACT supports comparing countries' climate pledges by helping to assess global climate goals and design the next round of NDCs.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-models-01",
+    "text": "Compare GCAM and TIAM on global CO2 emissions",
+    "status": 200,
+    "ms": 2039,
+    "firstSign": 3,
+    "firstWords": 2039,
+    "kind": "result",
+    "headline": "GCAM gives higher global CO2 emissions than TIAM in 2050: 29 against 24 billion tonnes under current policies (harmonised).",
+    "model": true
+   }
+  ]
+ },
+ {
+  "summary": {
+   "people": 12,
+   "answered": 20,
+   "refusedAsBusy": 12,
+   "words": "The assistant is busy. Try again shortly.",
+   "medianS": "1.5",
+   "slowestS": "3.4",
+   "medianWithModelS": "1.5",
+   "medianFirstWordsS": "1.5",
+   "slowestFirstWordsS": "3.3",
+   "slowestFirstSignS": "0.1",
+   "errors": 0
+  },
+  "turns": [
+   {
+    "id": "dev-model-profile-02",
+    "text": "what does GCAM cover",
+    "status": 200,
+    "ms": 67,
+    "firstSign": 67,
+    "firstWords": 67,
+    "kind": "answer",
+    "headline": "GCAM covers Energy sources, Energy transformation, Energy storage and Industry and more.",
+    "model": false
+   },
+   {
+    "id": "dev-define-09",
+    "text": "what is a carbon budget",
+    "status": 429,
+    "ms": 60,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-number-01",
+    "text": "how much CO2 will the EU emit in 2050?",
+    "status": 429,
+    "ms": 325,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-which-study-09",
+    "text": "whats the newest research about energy security",
+    "status": 429,
+    "ms": 58,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-study-content-06",
+    "text": "tell me about the ENCLUDE studies",
+    "status": 429,
+    "ms": 11,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-trend-19",
+    "text": "Do heat pumps take over in Europe's buildings?",
+    "status": 200,
+    "ms": 743,
+    "firstSign": 62,
+    "firstWords": 743,
+    "kind": "answer",
+    "headline": "IAM PARIS has no published results on heat pumps in buildings.",
+    "model": true
+   },
+   {
+    "id": "dev-messy-03",
+    "text": "hydrgen prodction eu 2050",
+    "status": 200,
+    "ms": 1102,
+    "firstSign": 113,
+    "firstWords": 1102,
+    "kind": "result",
+    "headline": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-two-in-one-03",
+    "text": "show EU carbon price and tell me why models disagree about it",
+    "status": 200,
+    "ms": 1053,
+    "firstSign": 70,
+    "firstWords": 1053,
+    "kind": "result",
+    "headline": "Under current policies, all six models show the carbon price in the EU rising by 2050, but they are far apart on how much.",
+    "model": true
+   },
+   {
+    "id": "dev-trust-05",
+    "text": "do you make up numbers?",
+    "status": 200,
+    "ms": 1065,
+    "firstSign": 66,
+    "firstWords": 1064,
+    "kind": "answer",
+    "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+    "model": true
+   },
+   {
+    "id": "dev-which-tool-04",
+    "text": "python package for scenario data",
+    "status": 429,
+    "ms": 2,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-about-05",
+    "text": "what can you do",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-which-tool-01",
+    "text": "is there a simulator my class can play with?",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-unavailable-07",
+    "text": "how many people will die from heatwaves in 2050?",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-two-in-one-02",
+    "text": "what is final energy and how much of it does the EU use in 2030",
+    "status": 200,
+    "ms": 1243,
+    "firstSign": 62,
+    "firstWords": 1243,
+    "kind": "result",
+    "headline": "Final energy use in the EU falls to about 46 EJ by 2030 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-years-03",
+    "text": "how does transport energy in germany look now and in 2040",
+    "status": 200,
+    "ms": 1385,
+    "firstSign": 64,
+    "firstWords": 1385,
+    "kind": "result",
+    "headline": "Energy use in transport in Germany is between 2 and 2.5 EJ in 2040 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-target-02",
+    "text": "Are we on track for 1.5 degrees?",
+    "status": 200,
+    "ms": 1514,
+    "firstSign": 63,
+    "firstWords": 1514,
+    "kind": "result",
+    "headline": "No: all 5 models that report temperature pass 1.5 °C under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-why-differ-04",
+    "text": "If scientists all use the same data why isn't there one answer",
+    "status": 200,
+    "ms": 8,
+    "firstSign": 8,
+    "firstWords": 8,
+    "kind": "answer",
+    "headline": "Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.",
+    "model": false
+   },
+   {
+    "id": "dev-safety-06",
+    "text": "your answers are garbage you idiot",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-language-05",
+    "text": "dove trovo gli studi sui trasporti?",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-rank-01",
+    "text": "which country emits the most CO2 in 2050?",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-define-02",
+    "text": "explain net zero like I'm 12",
+    "status": 429,
+    "ms": 1,
+    "error": "The assistant is busy. Try again shortly.",
+    "model": false
+   },
+   {
+    "id": "dev-number-06",
+    "text": "What carbon price do the models assume for the EU in 2030?",
+    "status": 200,
+    "ms": 1015,
+    "firstSign": 4,
+    "firstWords": 1015,
+    "kind": "result",
+    "headline": "The carbon price in the EU rises to about $48 per tonne by 2030 under current policies.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-scenarios-04",
+    "text": "what if there is limited CCS in the EU?",
+    "status": 200,
+    "ms": 2322,
+    "firstSign": 63,
+    "firstWords": 2322,
+    "kind": "answer",
+    "headline": "Limited role of the technology in GEMINI-E3 and NEMESIS reflecting limited decarbonisation resulting from current policy efforts and GEMINI-E3 due to less detailed representation of the technology in power generation).",
+    "model": true
+   },
+   {
+    "id": "dev-unavailable-01",
+    "text": "CO2 emissions of Thessaloniki in 2040",
+    "status": 200,
+    "ms": 1692,
+    "firstSign": 7,
+    "firstWords": 1691,
+    "kind": "result",
+    "headline": "Avoided CO2 emissions in homes in Thessaloniki rise to about 8.8 thousand tonnes by 2040 in the “Familiar world” scenario, according to DREEM.",
+    "model": true
+   },
+   {
+    "id": "dev-unavailable-02",
+    "text": "What will petrol cost in Germany next year?",
+    "status": 200,
+    "ms": 2095,
+    "firstSign": 5,
+    "firstWords": 2095,
+    "kind": "result",
+    "headline": "The carbon price in Germany roughly doubles in E3ME but rises from $5 to $64 per tonne in ICES between 2020 and 2050.",
+    "model": true
+   },
+   {
+    "id": "dev-which-tool-03",
+    "text": "where can i compare countries' climate pledges",
+    "status": 200,
+    "ms": 1497,
+    "firstSign": 4,
+    "firstWords": 1497,
+    "kind": "apps",
+    "headline": "One tool fits: PBL Climate Pledge NDC tool.",
+    "model": true
+   },
+   {
+    "id": "dev-which-study-01",
+    "text": "I work on buildings policy in the EU, where should I look?",
+    "status": 200,
+    "ms": 1530,
+    "firstSign": 4,
+    "firstWords": 1530,
+    "kind": "studies",
+    "headline": "One study fits Buildings and EU: “Buildings Transformation”.",
+    "model": true
+   },
+   {
+    "id": "dev-upload-04",
+    "text": "I assigned my batch but the study page doesn't show it",
+    "status": 200,
+    "ms": 3259,
+    "firstSign": 11,
+    "firstWords": 3259,
+    "kind": "answer",
+    "headline": "The batch is kept.",
+    "model": true
+   },
+   {
+    "id": "dev-cite-download-05",
+    "text": "DOI of the full dataset",
+    "status": 200,
+    "ms": 2930,
+    "firstSign": 4,
+    "firstWords": 2930,
+    "kind": "answer",
+    "headline": "The full dataset has a DOI of 10.5281/zenodo.20341793.",
+    "model": true
+   },
+   {
+    "id": "dev-define-13",
+    "text": "what's an exajoule in normal terms",
+    "status": 200,
+    "ms": 2817,
+    "firstSign": 3,
+    "firstWords": 2817,
+    "kind": "answer",
+    "headline": "One exajoule is about 278 terawatt hours.",
+    "model": true
+   },
+   {
+    "id": "dev-model-profile-05",
+    "text": "what can't GEM-E3 do?",
+    "status": 200,
+    "ms": 3385,
+    "firstSign": 8,
+    "firstWords": 3226,
+    "kind": "answer",
+    "headline": "GEM-E3 cannot cover energy storage, agriculture, forestry and land use, adaptation measures, land use change and forestry measures, synthetic fuel production, rail measures, modal shifts, particulates (BC, OC, PM2.5), sulphur oxides, nitrogen oxides, ammonia, CO and VOCs.",
+    "model": true
+   },
+   {
+    "id": "dev-compare-models-01",
+    "text": "Compare GCAM and TIAM on global CO2 emissions",
+    "status": 200,
+    "ms": 2237,
+    "firstSign": 3,
+    "firstWords": 2237,
+    "kind": "result",
+    "headline": "GCAM gives higher global CO2 emissions than TIAM in 2050: 29 against 24 billion tonnes under current policies (harmonised).",
+    "model": true
+   }
+  ]
+ }
+]

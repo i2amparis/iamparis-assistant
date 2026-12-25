@@ -30,6 +30,20 @@ Leaving readers: `results/disconnect.json`, `after-disconnect.json`. Load, after
 | 8 | 32 | 0 | 1.4 s | 6.5 s |
 | 12 | 20 | 12 | 1.3 s | 4.4 s |
 
+## After the fixes for outages (commit 14b37b4, files `fixed-*`)
+
+| Mode | Turns right | Median | Slowest |
+| --- | --- | --- | --- |
+| No model | 344/401 (86%) | 0.01 s | 2.9 s |
+| Model hangs / stalls | 52/55 / 52/55 | 0.0 s | 25.4 / 25.3 s |
+| Results API hangs / stalls | 27/55 / 27/55, 23 honest errors each, no turn without a reply | 17.5 / 17.8 s | 44.7 / 46.6 s |
+| 8 people at once | 32 answered, 0 refused | 1.9 s | 7.7 s |
+| 12 people at once | 20 answered, 12 refused | 1.5 s | 3.4 s |
+
+With a hung model the first 7 turns, asked together, waited 25 s; the rest were answered by rules at once.
+The wordings for the no-model mode were written after reading its failures on this same question set, so 86% is flattering.
+The model mode was not run again on this commit.
+
 ## How far to trust this
 
 - Other programs used the same GPU during most runs except the load test, so times of different runs do not compare well. The
