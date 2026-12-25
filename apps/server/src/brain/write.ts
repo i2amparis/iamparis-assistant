@@ -7,9 +7,12 @@ export type Written = { headline: string; text: string; sources: Source[] };
 
 const numbersIn = (text: string) =>
   (text.replace(/\[\d+\]/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,(?=\d{3}\b)/g, ""));
-/** The first sentence, and the rest. Abbreviations and decimals do not end a sentence. */
+/**
+ * The first sentence, and the rest. Abbreviations and decimals do not end a sentence. A source does,
+ * whatever letter comes next, so that nothing can hide behind a sentence that is well supported.
+ */
 export function splitHeadline(text: string): [string, string] {
-  const end = /[.!?](?:\s*\[\d+\])*(?=\s+[A-Z“"])/.exec(text.replace(/\b(e\.g|i\.e|etc|vs|approx|No|Fig|et al)\./g, (m) => m.replace(/\./g, "\u2024")));
+  const end = /(?:\[\d+\][.!?](?:\s*\[\d+\])*|[.!?](?:\s*\[\d+\])+)(?=\s+[^\s[])|[.!?](?=\s+[A-Z“"])/.exec(text.replace(/\b(e\.g|i\.e|etc|vs|approx|No|Fig|et al)\./g, (m) => m.replace(/\./g, "\u2024")));
   if (!end) return [text.trim(), ""];
   const at = end.index + end[0].length;
   return [text.slice(0, at).trim(), text.slice(at).trim()];
@@ -33,6 +36,11 @@ const sourceOf = (p: Passage, n: number): Source => ({
   url: p.url,
 });
 
+/** Web and mail addresses, without the dot that ends a sentence. */
+const addressesIn = (text: string): string[] =>
+  text.toLowerCase().match(/\bhttps?:\/\/[^\s)\]”"]*[^\s)\]”".,;:!?]|\b[\w-]+(?:[.@][\w-]+)*\.[a-z]{2,}\b/g) ?? [];
+const denies = /\b(no|not|none|never|neither|nothing|cannot|without)\b|n[’']t\b/i;
+
 const content = (text: string) => text.toLowerCase().match(/\p{L}{5,}/gu) ?? [];
 /** The sentences of an answer, each with the citations that follow it. */
 export const sentencesOf = (text: string) => {
@@ -55,7 +63,11 @@ export function problemWith(sentence: string, passages: Passage[], question: str
   const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
   if (cited.some((n) => n < 1 || n > passages.length)) return "It cites a passage that was not given.";
   const basis = (cited.length ? cited.map((n) => passages[n - 1]) : passages).map((p) => `${p.title} ${p.heading ?? ""} ${p.text}`).join(" ");
-  const given = new Set(numbersIn(`${question} ${basis}`));
+  const addresses = addressesIn(basis);
+  const strange = addressesIn(sentence).filter((a) => !addresses.includes(a));
+  if (strange.length) return `It names an address that its source does not have: ${strange.join(", ")}.`;
+  // A number from the question proves nothing, unless the sentence says that it is not so.
+  const given = new Set(numbersIn(denies.test(sentence) ? `${question} ${basis}` : basis));
   const invented = numbersIn(sentence).filter((n) => !given.has(n));
   if (invented.length) return `It uses a number that its source does not have: ${invented.join(", ")}.`;
   const stem = (w: string) => w.slice(0, 6);
@@ -65,12 +77,16 @@ export function problemWith(sentence: string, passages: Passage[], question: str
   return undefined;
 }
 
-/** The model reads the cited source once more and says whether it carries the sentence. */
-async function disagrees(sentence: string, whole: string, passages: Passage[], write: Complete): Promise<string | undefined> {
-  const numbers = (t: string) => [...new Set([...t.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))].filter((n) => passages[n - 1]);
-  const cited = numbers(sentence).length ? numbers(sentence) : numbers(whole);
+const citedIn = (text: string) => [...new Set([...text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))];
+
+/**
+ * The model reads each source a sentence names once more; the first that carries it is returned. A
+ * sentence that names none is held against the sources of the whole answer.
+ */
+async function carriedBy(sentence: string, whole: string, passages: Passage[], write: Complete): Promise<number | undefined> {
+  const numbers = (t: string) => citedIn(t).filter((n) => passages[n - 1]);
   const claim = sentence.replace(/\s*\[\d+\]/g, "");
-  for (const n of cited.length ? cited : [1]) {
+  for (const n of numbers(sentence).length ? numbers(sentence) : numbers(whole)) {
     const p = passages[n - 1];
     const verdict = await write({
       system: verifyPrompt,
@@ -79,9 +95,9 @@ async function disagrees(sentence: string, whole: string, passages: Passage[], w
       stop: ["\n"],
       maxTokens: 3,
     });
-    if (/^\s*supported/i.test(verdict.text)) return undefined;
+    if (/^\s*supported/i.test(verdict.text)) return n;
   }
-  return `On a second reading its source does not say this: “${claim}”.`;
+  return undefined;
 }
 
 /** Keep only cited sources and number them in the order they are cited. */
@@ -125,22 +141,31 @@ export async function writeAnswer(
       // A reply cut off by the length limit keeps its whole sentences.
       const whole = done.tokens.output >= 170 ? (/^[\s\S]*[.!?](?:\s*\[\d+\])*/.exec(done.text)?.[0] ?? "") : done.text;
       const text = whole.replace(/\s*—\s*|\s+–\s+/g, ", ").replace(/\s+/g, " ").trim();
-      const sentences = sentencesOf(text);
-      const problems: (string | undefined)[] = [];
-      let shown = 0;
-      if (!/NOT FOUND/.test(text))
-        for (const one of sentences.slice(0, 4)) {
-          const problem = problemWith(one, used, question) ?? (await disagrees(one, text, used, write));
-          problems.push(problem);
-          if (problem && !shown) break;
-          // Each sentence is shown once its own source has been read again and agrees with it.
-          if (!problem) onText?.(one.replace(/\s*\[\d+\]/g, ""), shown++ === 0);
+      const kept: string[] = [];
+      // Nothing is shown before it is certain to stay: an answer without any source is refused first.
+      let problem = !text || /NOT FOUND/.test(text) ? "The passages do not answer the question." : citedIn(text).length ? undefined : "It cites nothing.";
+      if (!problem)
+        for (const one of sentencesOf(text).slice(0, 4)) {
+          let wrong = problemWith(one, used, question);
+          let source: number | undefined;
+          if (!wrong)
+            try {
+              source = await carriedBy(one, text, used, write);
+              if (!source) wrong = `On a second reading its source does not say this: “${one.replace(/\s*\[\d+\]/g, "")}”.`;
+            } catch (error) {
+              // The model is lost half way: what was read again and shown stays, the rest is left out.
+              if (!kept.length) throw error;
+              break;
+            }
+          // The answer stands on its first sentence; a weak later one is dropped.
+          if (wrong && !kept.length) {
+            problem = wrong;
+            break;
+          }
+          if (wrong) continue;
+          onText?.(one.replace(/\s*\[\d+\]/g, ""), !kept.length);
+          kept.push(citedIn(one).length ? one : one.replace(/([.!?]?)$/, ` [${source}]$1`));
         }
-      // A weak later sentence is dropped; the answer stands on its first one.
-      const text2 = sentences.slice(0, problems.length).filter((_, i) => !problems[i]).join(" ");
-      const problem = !text || /NOT FOUND/.test(text)
-        ? "The passages do not answer the question."
-        : (problems[0] ?? (/\[\d+\]/.test(text2) ? undefined : "It cites nothing."));
       trace.push({
         subject: "answer",
         question: "Write an answer from these passages only.",
@@ -156,7 +181,7 @@ export async function writeAnswer(
         state: question,
       });
       if (!problem) {
-        const done2 = renumber(text2, used);
+        const done2 = renumber(kept.join(" "), used);
         const [headline, rest] = splitHeadline(done2.text);
         return { headline: headline.replace(/\s*\[\d+\]/g, ""), text: rest || (done2.sources.length ? `Source: ${done2.sources[0].title} [1].` : ""), sources: done2.sources };
       }
@@ -164,6 +189,7 @@ export async function writeAnswer(
       refused = problem;
     } catch {
       refused = "The local model could not be reached.";
+      offline = true;
     }
   if (quotable === "never" || (quotable === "offline" && !offline)) return undefined;
   trace.push({ subject: "answer", question: "Quote the best passage instead.", options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted", reason: refused });

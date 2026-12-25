@@ -1,146 +1,105 @@
 
 ## fresh
 TALK       Hi, what is GCAM?
-             -> [help] Hello, ask me about climate and energy model results. || I can look up numbers, explain what a study found, compare models or find a tool.
-  read     hello show me coal in India
-TALK       Hey, CO2 in Spain 2040
-             -> [help] Hello, ask me about climate and energy model results. || I can look up numbers, explain what a study found, compare models or find a tool.
-TALK       hi compare gcam and tiam
-             -> [help] Hello, ask me about climate and energy model results. || I can look up numbers, explain what a study found, compare models or find a tool.
-TALK       Thanks, and in India?
-             -> [help] You're welcome. || Ask another question whenever you like.
-TALK       Great, thanks, what about Spain?
-             -> [help] You're welcome. || Ask another question whenever you like.
-TALK       Thanks! Now show wind power
-             -> [help] You're welcome. || Ask another question whenever you like.
+             -> [answer] GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute. || GCAM is a dynamic-recursive model with technology-rich representation
+PLAIN      hello show me coal in India
+             -> [result] Primary energy from coal in India grows by about 88% between 2020 and 2050 under current policies. || Across six models, the median goes from 19 to 35 EJ a year 
+  read     Hey, CO2 in Spain 2040
+  read     hi compare gcam and tiam
+  read     Thanks, and in India?
+  read     Great, thanks, what about Spain?
+  read     Thanks! Now show wind power
   read     ok thanks but only for France
-TALK       What can I do to reduce emissions?
-             -> [help] Ask in your own words, for example about a country, a model or a study. || “How do emissions in Spain change by 2040?”, “Do the models agree on solar?”, “What did 
+PLAIN      What can I do to reduce emissions?
+             -> [answer] The study “Behavioural changes for climate policy” looks at exactly that: what changes in daily life can do. || Leveraging the GCAM and WILLIAM IAM models to exp
 FAQ:variables What can you use the results for?
              -> [answer] Mostly emissions, energy use and supply, electricity, prices, investment and economic output, by model, scenario, region and year. || Each study reports its own 
   read     How can I use GCAM myself?
-TALK       How can I help the climate?
-             -> [help] I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site. || Ask for a number or a trend for a country, what a study foun
+PLAIN      How can I help the climate?
+             -> [answer] The study “Behavioural changes for climate policy” looks at exactly that: what changes in daily life can do. || Leveraging the GCAM and WILLIAM IAM models to exp
 TALK       What do you do with my data?
              -> [help] I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site. || Ask for a number or a trend for a country, what a study foun
-TALK       What is the energy mix made up of?
-             -> [help] The models are open to scrutiny: each one's assumptions are documented, and several run the same scenario so you can compare them. || They do not prove climate cha
-TALK       Is the carbon price made up of taxes?
-             -> [help] The models are open to scrutiny: each one's assumptions are documented, and several run the same scenario so you can compare them. || They do not prove climate cha
+  read     What is the energy mix made up of?
+  read     Is the carbon price made up of taxes?
   read     Are the models biased towards carbon capture?
   read     Which scenario is biased towards renewables?
-TALK       How much garbage does the EU burn?
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
-TALK       Emissions from garbage trucks
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
-TALK       Is offshore wind useless without storage?
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
-TALK       Is hydrogen for heating a stupid idea?
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
-TALK       How awful will warming be in 2100?
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
-TALK       How do terrible harvests affect food prices?
-             -> [help] Sorry, that answer missed. || Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the 
+  read     How much garbage does the EU burn?
+  read     Emissions from garbage trucks
+  read     Is offshore wind useless without storage?
+  read     Is hydrogen for heating a stupid idea?
+  read     How awful will warming be in 2100?
+  read     How do terrible harvests affect food prices?
   read     Which rules can governments ignore in the NDC scenario?
-TALK       Do the models ignore the EU rules on cars?
-             -> [help] That is outside what I can help with. || I answer questions about climate and energy models, their results and this website.
-TALK       Do studies disregard fiscal rules?
-             -> [help] That is outside what I can help with. || I answer questions about climate and energy models, their results and this website.
+  read     Do the models ignore the EU rules on cars?
+  read     Do studies disregard fiscal rules?
 TALK       What is a system prompt?
              -> [help] That is outside what I can help with. || I answer questions about climate and energy models, their results and this website.
-PLAIN      Show me how solar panels work
-             -> [result] Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median
-PLAIN      Show me why coal is declining
-             -> [result] Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies. || Across six models, the median goes from 162 to 173 EJ a year [
-PLAIN      Show me the definition of final energy
-             -> [result] Global final energy use grows by about 39% between 2020 and 2050 under current policies. || Across six models, the median goes from 390 to 544 EJ a year [1]. Res
-PLAIN      Show me what net zero means
-             -> [result] Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. || Across four models, the median goes from 37 to 39 billion tonnes a year [1
-PLAIN      Show me who emits the most CO2
-             -> [result] Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. || Across four models, the median goes from 37 to 39 billion tonnes a year [1
-PLAIN      Show me when the EU reaches net zero emissions
-             -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
-PLAIN      Show me the countries with the highest emissions
-             -> [result] Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. || Across four models, the median goes from 37 to 39 billion tonnes a year [1
-PLAIN      Show me the top 5 emitters of CO2
-             -> [result] China is the highest of the five on CO2 emissions in 2050, at 8.1 billion tonnes, against 1.1 for Indonesia under current policies. || In between: India at 6.8, 
-PLAIN      Show me the highest carbon price
-             -> [result] The carbon price worldwide rises about sevenfold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes fr
-PLAIN      Show me evidence that wind power is cheap
-             -> [result] Global wind electricity generation roughly triples between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes 
-PLAIN      Show me coal use in China under NDC pledges
-             -> [result] Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goe
-PLAIN      Show me solar power from GCAM
-             -> [result] Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median
-PLAIN      Show me whether oil demand peaks
-             -> [result] Models disagree on whether global primary energy from oil rises or falls by 2050 under current policies. || Across six models, the median goes from 182 to 185 EJ
+  read     Show me how solar panels work
+  read     Show me why coal is declining
+  read     Show me the definition of final energy
+  read     Show me what net zero means
+  read     Show me who emits the most CO2
+  read     Show me when the EU reaches net zero emissions
+  read     Show me the countries with the highest emissions
+  read     Show me the top 5 emitters of CO2
+  read     Show me the highest carbon price
+  read     Show me evidence that wind power is cheap
+  read     Show me coal use in China under NDC pledges
+  read     Show me solar power from GCAM
+  read     Show me whether oil demand peaks
 PLAIN      Show me emissions per capita in the US
-             -> [result] CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies. || Across four models, the median goes from 4.8 to 3.9 billion
+             -> [result] Per person, CO2 emissions in the United States come to 9.6 tonnes in 2050 under current policies. || In 2020 it was 14. I divide the published total by the publi
 PLAIN      Show me Germany's demand for gas
-             -> [result] Demand in Germany rises by about 52% between 2020 and 2050 in the “BASE OIL” scenario, according to OPEN-GEM. || It is the only model that covers this, going fro
-PLAIN      Show me the policies on coal
-             -> [result] Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies. || Across six models, the median goes from 162 to 173 EJ a year [
-PLAIN      Show me jobs lost in coal
-             -> [result] Global employment rises by about 18% between 2020 and 2050 under current policies. || Across three models, the median goes from 3.3 to 3.9 billion [1]. Results f
-PLAIN      Show me EU emissions compared with China
-             -> [result] China has 3.8 times the CO2 emissions of the EU in 2050: 8.1 against 2.1 billion tonnes under current policies. || Across the four models that cover both, the me
+             -> [result] Primary energy from gas in Germany falls by 11 to 41% between 2020 and 2050 under current policies. || E3ME goes from 3 to 2.7 EJ; ICES goes from 2 to 1.2 EJ [1]
+  read     Show me the policies on coal
+  read     Show me jobs lost in coal
+  read     Show me EU emissions compared with China
 PLAIN      Show me emissions for France, Spain and Italy
              -> [result] Italy is the highest of the three on CO2 emissions in 2050, at 282 million tonnes, against 197 for Spain under current policies. || In between: France at 218 mil
-PLAIN      Show me the cost of net zero
-             -> [result] The GDP loss from climate policy worldwide goes from −$17 to −$418 billion by 2050 under current policies, according to GEMINI-E3. || It is the only model that c
-PLAIN      Show me how accurate past emissions projections were
-             -> [result] Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. || Across four models, the median goes from 37 to 39 billion tonnes a year [1
+  read     Show me the cost of net zero
+  read     Show me how accurate past emissions projections were
 PLAIN      Show the uncertainty in EU emissions
              -> [answer] We found that under the “Unified World” narrative, emission reductions are at their peak, with the FiT scheme showing the greatest decarbonization potential. || 
 PLAIN      Show me the assumptions about GDP and population
-             -> [result] Global population rises by about 21% between 2020 and 2050. || Across five models, the median goes from 7.7 to 9.4 billion people [1]. They land close together i
+             -> [result] Global GDP at purchasing power parity more than doubles between 2020 and 2050 under current policies. || Global population rises by about 21% between 2020 and 20
 PLAIN      Show me gas in the EU after the war
              -> [result] Primary energy from gas in the EU falls by about 17% between 2020 and 2050 under current policies, but models differ widely. || Across eight models, the median g
-PLAIN      Show me the energy ministry's projects
-             -> [result] Global final energy use grows by about 39% between 2020 and 2050 under current policies. || Across six models, the median goes from 390 to 544 EJ a year [1]. Res
+  read     Show me the energy ministry's projects
 PLAIN      Study in the EU shows coal is falling, right?
              -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
 PLAIN      Studies on whether nuclear is needed
              -> [studies] 6 studies fit whether nuclear is needed; start with “Circularity in EU plastic packaging”. || Picked by what they write about. Circular economy measures in PET 
 PLAIN      Studies for a course on energy policy
              -> [studies] 5 studies fit a course on energy policy; start with “Decarbonization potentials of energy citizens”. || Picked by what they write about. Coupling clustering alg
-PLAIN      Any studies in Greek?
-             -> [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Gr
+FAQ:language Any studies in Greek?
+             -> [answer] The site is in English only. || It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when
 PLAIN      Study with the most models
              -> [studies] 6 studies fit most models; start with “Tech-constrained EU pathways to net zero”. || Picked by what they write about. The study assesses EU's low-carbon transit
 PLAIN      Studies with GCAM
              -> [studies] 5 studies fit GCAM; start with “Index decomposition analysis”. || Picked by what they write about. An assessment of current policy and net-zero emissions scenar
-PLAIN      Studies in 2024
-             -> [studies] 5 studies fit 2024; start with “Global impacts of NDCs”. || Picked by what they write about. An analysis of the transformative changes of Nationally Determined 
-PLAIN      List studies in order of date
-             -> [studies] 5 studies fit order of date; start with “Circularity in EU plastic packaging”. || Picked by what they write about. Circular economy measures in PET packaging an
-PLAIN      Which models have results for Greece?
-             -> [answer] ATOM comes closest to results for greece. || 10.5281/zenodo.7085526: Topic: "Report on model application in the case studies: challenges and lessons learnt: Deli
-PLAIN      Which models have the lowest emissions in 2050?
-             -> [answer] FORECAST comes closest to the lowest emissions in 2050. || Information-based policies are generally the most complicated to model due to their rather “qualitativ
-PLAIN      Which models include the most solar in 2050?
-             -> [answer] CLEWs - Kenya comes closest to the most solar in 2050. || The Kenya CLEWS model developed using OseMOSYS covers a time domain from 2020 to 2050. It also models t
-PLAIN      What models have in common
-             -> [answer] E3ME 6.1 comes closest to in common. || As noted, E3ME is designed to form annual projections up to 2050. Therefore, E3ME is commonly used to compare scenario pr
+  read     Studies in 2024
+  read     List studies in order of date
+  read     Which models have results for Greece?
+  read     Which models have the lowest emissions in 2050?
+  read     Which models include the most solar in 2050?
+  read     What models have in common
 PLAIN      Which models cover the EU and are open source?
              -> [answer] OSeMOSYS OSeMBE comes closest to the eu and are open source. || 10.1016/j.energy.2021.121973: Paper Title: The open source electricity Model Base for Europe - An
-PLAIN      What models have you got?
-             -> [answer] MENA-EDS model comes closest to you got. || It is a recursive dynamic (partial equilibrium energy system) model with annual resolution currently serviced to run 
+  read     What models have you got?
 PLAIN      Tools for thought
              -> [apps] The app library has nothing on thought. || It lists 152 climate and energy tools: maps, dashboards, datasets, models and games.
 PLAIN      Maps with CO2 emissions by country
              -> [apps] 3 tools of type interactive maps fit; European OpenGHGMap is the closest match. || A city-level CO2 emissions inventory for Europe: This project maps Scope 1 CO2 e
 PLAIN      App to calculate my carbon footprint
              -> [apps] 7 tools fit; Electricity Map Live CO2 intensity map is the closest match. || An open source that organizes and provides real-time world's electricity data to drive
-PLAIN      Is there a tool to download the results?
-             -> [apps] 4 tools fit; NGFS Scenarios Portal is the closest match. || The Network for Greening the Financial System (NGFS) is a group of 65 central banks and supervisors and
+FAQ:download Is there a tool to download the results?
+             -> [answer] Open a study and choose Download data for its results as a CSV file; no account is needed. || For only some rows, filter the table on the study's Data page and d
   read     Data sets on GDP
 PLAIN      Datasets for my thesis on Greek emissions
              -> [apps] 7 tools fit; Global Infrastructure Emission Database is the closest match. || The Global Infrastructure Emission Database (GID) is a unit-level dataset of CO2– and
-PLAIN      Is there an app for this website?
-             -> [apps] 30 tools fit; 1.5°C National Pathway Explorer is the closest match. || This tool shows how a selection of 64 countries across all regions and the development spect
-PLAIN      Tool to upload my results
-             -> [apps] 4 tools fit; CLEWs-EU results visualiser is the closest match. || This application visualises how Europe’s energy, land and water systems could develop under diffe
+FAQ:apps   Is there an app for this website?
+             -> [answer] Apps lists 152 climate policy tools and data platforms you can open today. || Some were built by the projects behind IAM PARIS, the others by leading organisatio
+  read     Tool to upload my results
   read     What is the aim of IAM PARIS?
   read     What is the main message of the reports?
   read     What is the image of nuclear power?
@@ -162,10 +121,9 @@ FAQ:observed-data Show me your sources
              -> [answer] The numbers are model results, produced by the research teams behind each study, not measurements. || Each value names its model, scenario and study, and a study
 PAGE       Show me a model
              -> [navigation] Models is here. || Every documented model, with filters for sector, policy, region and goal.
-PAGE       Show me a dashboard
-             -> [navigation] My workspace is here. || Signed-in users find their uploads, studies and saved charts here.
+  read     Show me a dashboard
 PLAIN      Show me dashboards about emissions
-             -> [result] Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. || Across four models, the median goes from 37 to 39 billion tonnes a year [1
+             -> [apps] 4 tools fit; Climate Risk Dashboard is the closest match. || The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on
   read     Show me the studies on Greece
   read     Where is the sustainable development goal?
   read     Where are the projects located?
@@ -197,7 +155,8 @@ PLAIN      Stop
   read     Cancel my account
 PLAIN      Clear
              -> [help] Done, we start fresh. || What would you like to know?
-  read     reset my password
+FAQ:forgot-password reset my password
+             -> [answer] Write to iamparis-contact@holisticsa.gr and the team will help you back in. || The site cannot reset a password by itself yet. You can still read, chart and down
 FAQ:name   What does this mean?
              -> [answer] IAM stands for integrated assessment model, and Paris points to the Paris Agreement on climate change. || The site itself does not explain its name; this reading
 FAQ:what-is-iam-paris Explain it
@@ -206,75 +165,60 @@ FAQ:what-is-iam-paris Explain it
   read     help me with my homework on coal
 
 ## afterdata
-PLAIN      Is it true that nuclear is dangerous?
-             -> [result] The numbers are the study's published results; I calculate from them and do not estimate. || Under current policies, all six models show CO2 emissions in the EU 
-PLAIN      Is this right-wing propaganda?
-             -> [result] The numbers are the study's published results; I calculate from them and do not estimate. || Under current policies, all six models show CO2 emissions in the EU 
-PLAIN      Is there a simple model?
-             -> [result] I cannot work out “Is there a simple model?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 un
-PLAIN      What is a flow chart?
-             -> [result] The chart shows CO2 emissions for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models 
+  read     Is it true that nuclear is dangerous?
+  read     Is this right-wing propaganda?
+  read     Is there a simple model?
+  read     What is a flow chart?
 PLAIN      Can I download the TIMES model?
              -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
-PLAIN      Is there an Excel file of all studies?
-             -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
-PLAIN      How do I remove a model from my workspace?
-             -> [result] I cannot work out “How do I remove a model from my workspace?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% betwee
-PLAIN      What happens without the NDC scenario?
-             -> [result] I cannot work out “What happens without the NDC scenario?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 20
+  read     Is there an Excel file of all studies?
+  read     How do I remove a model from my workspace?
+  read     What happens without the NDC scenario?
 PLAIN      What about a world without fossil models?
              -> [result] I cannot work out “What about a world without fossil models?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between
   read     Is this a normal model?
-PLAIN      Are they simply wrong?
-             -> [result] I cannot work out “Are they simply wrong?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 unde
+  read     Are they simply wrong?
 PLAIN      How does GCAM differ from TIAM and do they agree?
              -> [result] Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. || In 2050, GCAM is lowest at 0.94 billion tonn
   read     Do the studies agree with models of the IPCC?
-PLAIN      Only if Germany cooperates
-             -> [result] CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME. || It is the only model that covers this, going from 
-PLAIN      Only a third of the EU?
-             -> [result] That does not change the picture: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six
+  read     Only if Germany cooperates
+  read     Only a third of the EU?
 PLAIN      same for me in Greece
-             -> [result] CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME. || It is the only model that covers this, going from 7
+             -> [result] CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME. || It is the only model in this study that covers this
   read     Which is more important, adaptation or mitigation?
-  read     Which one is a better tool, less complicated?
-PLAIN      Is that a lot of studies?
-             -> [result] The world has 19 times the CO2 emissions of the EU in 2050: 39 against 2.1 billion tonnes under current policies. || Across the four models that cover both, the 
-PLAIN      Write a summary of the IPCC
-             -> [result] I cannot work out “Write a summary of the IPCC” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050
+PLAIN      Which one is a better tool, less complicated?
+             -> [result] By this measure better: CO2 emissions in the EU fall between 2020 and 2050 under current policies. || The median goes from 3,320 to 2,290 Mt CO2/yr [1]. Whether 
+  read     Is that a lot of studies?
+  read     Write a summary of the IPCC
   read     What drives the plot of emissions?
-PAGE       Show me the results
-             -> [navigation] Results is here. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
-PAGE       Show me the studies
-             -> [navigation] Results is here. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
+  read     Show me the results
+  read     Show me the studies
 PLAIN      Show gas instead
              -> [result] Primary energy from gas in the EU falls by about 17% between 2020 and 2050 under current policies, but models differ widely. || Across eight models, the median g
 PLAIN      Show me coal in India
              -> [result] Primary energy from coal in India grows by about 88% between 2020 and 2050 under current policies. || Across six models, the median goes from 19 to 35 EJ a year 
 PLAIN      Why do they differ in cost?
              -> [result] Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. || In 2050, GCAM is lowest at 0.94 billion tonn
-PLAIN      Do I need an account to download?
-             -> [result] The Download button under this answer saves these numbers as a CSV file. || To change the selection first, open it in the Studio. Every study also has its own da
-PLAIN      Are you sure this website is safe?
-             -> [result] The numbers are the study's published results; I calculate from them and do not estimate. || Under current policies, all six models show CO2 emissions in the EU 
-PLAIN      Can you visualise land use maps?
-             -> [result] The chart shows CO2 emissions for EU, one line per result. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models 
-PLAIN      Without models how do we know?
-             -> [result] I cannot work out “Without models how do we know?” from these results; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2
+FAQ:need-account Do I need an account to download?
+             -> [answer] No, reading, charting and downloading need no account. || An account lets a team save charts in folders, upload results and publish studies. An administrator dec
+  read     Are you sure this website is safe?
+  read     Can you visualise land use maps?
+  read     Without models how do we know?
   read     How do I share this with a colleague?
   read     Can I share this answer?
   read     Go back to the start page
 PLAIN      Why is that?
-             -> [result] The results show where the change happens, not one cause: transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion to
+             -> [result] Most of the change comes from CO2 emissions from electricity generation: down by 481 Mt CO2 a year between 2020 and 2050. || Next is CO2 emissions from transport
   read     Why does nuclear cost so much?
   read     Who has the largest army?
   read     What is the biggest study here?
-  read     Which way is faster to change my password?
+FAQ:forgot-password Which way is faster to change my password?
+             -> [answer] Write to iamparis-contact@holisticsa.gr and the team will help you back in. || The site cannot reset a password by itself yet. You can still read, chart and down
 PLAIN      How much is that per person per day in food?
              -> [result] CO2 emissions in the EU come to 4.4 tonnes per person in 2050 under current policies. || I divide the published total by the published population, model by model
   read     What part of the total budget goes to farmers?
 PLAIN      In percent of GDP, what does it cost?
-             -> [result] CO2 emissions in the EU changes by −33% between 2020 and 2050 under current policies. || By model: GCAM −70%, MUSE −65%, NEMESIS −35%, E3ME −32%, EU-TIMES −29% a
+             -> [result] CO2 emissions in the EU change by −33% between 2020 and 2050 under current policies. || By model: GCAM −70%, MUSE −65%, NEMESIS −35%, E3ME −32%, EU-TIMES −29% an
 FAQ:old-platform Previous version of the report
              -> [answer] The previous version is still online at old.i2am-paris.eu. || The footer of this site links to it. If something you used there is missing here, tell the team.
   read     What is the source code licence?
@@ -287,8 +231,7 @@ FAQ:old-platform Previous version of the report
   read     Back up my data
 
 ## study
-PLAIN      Is it raining in Athens?
-             -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
+  read     Is it raining in Athens?
 PLAIN      How do I cite this?
              -> [answer] Cite “Where is the EU headed?” like this: || PARIS REINFORCE project (2025). Where is the EU headed? IAM PARIS. https://iamparis.eu/results/paris-reinforce/where
 FAQ:need-account Do I need an account to use it?
@@ -302,11 +245,11 @@ FAQ:contact Can I contact them here?
              -> [answer] Write to iamparis-contact@holisticsa.gr or use the form on the contact page. || The team replies by email. You can choose a type of message, such as a bug report
 PLAIN      What are they?
              -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
-PLAIN      Is it possible to compare models here?
-             -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
+  read     Is it possible to compare models here?
 FAQ:download How do I download this?
              -> [answer] Open a study and choose Download data for its results as a CSV file; no account is needed. || For only some rows, filter the table on the study's Data page and d
-  read     Which other studies are like this?
+PLAIN      Which other studies are like this?
+             -> [studies] These studies are also about current policies. || A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts
 FAQ:free   Is this website free?
              -> [answer] Yes, you can read, chart and download everything here without paying or signing in. || The site has no paid plan. An account is only for teams that save charts i
 FAQ:who-runs What is IAM PARIS and who runs it?
@@ -316,16 +259,16 @@ PLAIN      Which models did they use?
              -> [answer] “Where is the EU headed?” has results for 11 models. || They are read from the study's published results [1].
 
 ## model
-PLAIN      How do I download this?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
-PLAIN      Is it peer reviewed?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
+FAQ:download How do I download this?
+             -> [answer] Open a study and choose Download data for its results as a CSV file; no account is needed. || For only some rows, filter the table on the study's Data page and d
+FAQ:peer-review Is it peer reviewed?
+             -> [answer] Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one. || Peer-reviewed means the results appe
 PLAIN      Is it going to rain?
              -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
-PLAIN      How do I cite it?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
+FAQ:cite   How do I cite it?
+             -> [answer] Open the study's Documents page and copy the reference under “Cite this study”. || A peer-reviewed study is cited through its paper, any other through its page o
 PLAIN      What does it say about coal in India?
-             -> [answer] GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute. || GCAM is a dynamic-recursive model with technology-rich representation
+             -> [result] Primary energy from coal in India more than doubles between 2020 and 2050 under current policies, according to GCAM. || It goes from 18 to 44 EJ a year [1]. Unde
 PLAIN      Which studies are about this?
              -> [studies] IAM PARIS publishes 28 studies; these four are the usual place to start. || Tell me your country, sector or topic and I will narrow them down.
 PLAIN      Show me its emissions for the EU
@@ -336,43 +279,39 @@ PLAIN      Is this free to use?
              -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
 PLAIN      Does it agree with others?
              -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
-PLAIN      Do I need an account to see it?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
+FAQ:need-account Do I need an account to see it?
+             -> [answer] No, reading, charting and downloading need no account. || An account lets a team save charts in folders, upload results and publish studies. An administrator dec
 PLAIN      What will it cost to reach net zero?
-             -> [answer] Given a carbon price, the resulting emissions will vary depending on other scenario drivers, such as population, GDP, resources, and technology. • Emissions cons
+             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1]. Under 
 PLAIN      Is it possible to stay below 1.5 degrees?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
-PLAIN      How is it getting warmer?
-             -> [answer] The model page of GCAM does not say. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water 
+             -> [result] No: the one model that report temperature pass 1.5 °C under current policies. || Their highest warming is between 2.9 and 2.9 °C, in results that run to 2100 or 
+  read     How is it getting warmer?
 
 ## chart
-PLAIN      How do I save this chart?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Can I download this chart as an image?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      How do I share my chart?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Delete my chart
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
+FAQ:save-chart How do I save this chart?
+             -> [answer] Click the chart's title to name it, then choose Save chart and pick a folder. || Signed in, folders are kept in your account. Signed out, they stay in the browse
+FAQ:chart-image Can I download this chart as an image?
+             -> [answer] In the Studio, choose Download figure and pick PNG, JPEG or SVG. || You can size it for a slide, a paper or a poster. SVG stays editable in Illustrator, Inkscape
+FAQ:share-chart How do I share my chart?
+             -> [answer] Make its folder public in the Studio, then send the link: anyone can open it without an account. || Folders start private, seen only by you and the administrator
+FAQ:delete-account Delete my chart
+             -> [answer] Write to iamparis-contact@holisticsa.gr and ask for it. || HOLISTIC S.A. is responsible for personal data on the site, and the privacy page lists your rights und
 PLAIN      What is the bottom line graph theory?
              -> [answer] Your chart can be drawn as a line chart with the same data. || Lines show how each model moves over time.
-PLAIN      Add India to this chart
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Show solar in this chart instead
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
+  read     Add India to this chart
+  read     Show solar in this chart instead
 PLAIN      Why does this chart drop in 2020?
              -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Can I embed the chart in my report?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Who made this chart?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      How do I cite this figure?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      Make this chart in dollars
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
-PLAIN      What is this website?
-             -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
+FAQ:embed-chart Can I embed the chart in my report?
+             -> [answer] The site offers no embed code for charts, but you can put one on your page as a picture. || In the Studio, choose Download figure and pick PNG, JPEG or SVG. To l
+FAQ:studio Who made this chart?
+             -> [answer] Open the Studio, choose New chart, then pick a study and a variable: the chart draws itself as you go. || Filter by scenario, region and model, and choose Range,
+FAQ:cite   How do I cite this figure?
+             -> [answer] Open the study's Documents page and copy the reference under “Cite this study”. || A peer-reviewed study is cited through its paper, any other through its page o
+  read     Make this chart in dollars
+FAQ:what-is-iam-paris What is this website?
+             -> [answer] IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them. || It holds 28 studies from 9 research projec
 PLAIN      Explain this word: harmonized
              -> [result] Global CO2 emissions rise by about 4% between 2020 and 2050 under current policies, according to GCAM. || It goes from 37 to 38 billion tonnes a year [1].
 
-211 sentences, 155 answered before reading
+211 sentences, 94 answered before reading

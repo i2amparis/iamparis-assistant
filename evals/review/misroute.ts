@@ -1,6 +1,8 @@
+// MODEL=1: let the local model read what no rule catches, and print that answer too.
 // Natural sentences that a wording rule could catch by mistake. Prints which rule answered before the message was ever read.
 import { readFileSync } from "node:fs";
 import { fresh, show, turn } from "./lib.ts";
+import { complete } from "../../apps/server/src/brain/llm.ts";
 import { pageAsked } from "../../apps/server/src/brain/pages.ts";
 import { smallTalk } from "../../apps/server/src/brain/talk.ts";
 import { modelIndex } from "../../apps/server/src/brain/knowledge.ts";
@@ -19,9 +21,9 @@ for (const [where, list] of Object.entries(sets)) {
     const c = fresh();
     if (where === "afterdata") await turn(c, "How do CO2 emissions change in the EU?", { write: undefined });
     let read = false;
-    const r = await turn(c, q, { context: context[where], write: async (o) => { if (o.stop?.length === 1 && o.maxTokens === 70) read = true; throw new Error("off"); } });
+    const r = await turn(c, q, { context: context[where], write: async (o) => { if (o.stop?.length === 1 && o.maxTokens === 70) read = true; if (process.env.MODEL) return complete(o); throw new Error("off"); } });
     const faq = r.trace.find((t) => t.question.startsWith("Is this a question"));
-    if (read) { console.log(`  read     ${q}`); continue; }
+    if (read) { console.log(`  read     ${q}${process.env.MODEL ? `\n             => ${r.trace.find((t) => t.subject === "request")?.options[0]?.label}\n             -> ${show(r).slice(0, 170)}` : ""}`); continue; }
     plain++;
     const by = smallTalk(q) ? "TALK" : pageAsked(q) ? "PAGE" : faq ? `FAQ:${faq.choice}` : "PLAIN";
     console.log(`${by.padEnd(10)} ${q}\n             -> ${show(r).slice(0, 170)}`);

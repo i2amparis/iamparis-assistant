@@ -1,0 +1,165 @@
+SHOWN   what if there is limited CCS in the EU?
+    raw: If CCS is limited in the EU, it would mean that the technology is deployed at a slower rate due to technological and social challenges [2]. This scenario is called the NDC-LTT-LimCCS [2]. It is part of a set of tech-constrained pathways to net zero that also include limited renewable energy and limited biomass scenarios [2].
+    out: If CCS is limited in the EU, it would mean that the technology is deployed at a slower rate due to technological and social challenges. | This scenario is called the NDC-LTT-LimCCS [1]. It is part of a set of tech-constrained pathways to net zero that also include limited renewable energy and limited biomass scenarios [1].
+SHOWN   greece power mix: centralised or decentralised?
+    raw: Greece’s power mix in the Centralized case shows 211% more solar PV and 561% more wind power by 2050 compared to 2025 [1]. In the Decentralized case, wind power increases by 449% by 2050 [1]. The Centralized case has higher wind power growth (561% vs 449%) and more solar PV growth (211% vs 0) [1].
+    out: Greece’s power mix in the Centralized case shows 211% more solar PV and 561% more wind power by 2050 compared to 2025. | In the Decentralized case, wind power increases by 449% by 2050 [1].
+SHOWN   why do models give different answers?
+    raw: Models give different answers because they use different assumptions about drivers like population, economic growth, technology and policy [2]. They also differ in their structure, which affects how they calculate results [1]. Comparing models on the same scenario shows how much the answer depends on model structure [1].
+    out: Models give different answers because they use different assumptions about drivers like population, economic growth, technology and policy. | Source: Scenario: scenario, a scenario, pathway, emission pathway [1].
+SHOWN   Why does GCAM show so little reduction in transport compared to PROMETHEUS?
+    raw: GCAM shows a small reduction in transport emissions (8% below CP levels) because it focuses on the current economic structure and does not restructure the transport sector as much as PROMETHEUS does [1]. PROMETHEUS achieves a much larger reduction (67% below CP levels) by restructuring the transport sector through electric vehicles and other clean energy options [1].
+    out: GCAM shows a small reduction in transport emissions (8% below CP levels) because it focuses on the current economic structure and does not restructure the transport sector as much as PROMETHEUS does. | PROMETHEUS achieves a much larger reduction (67% below CP levels) by restructuring the transport sector through electric vehicles and other clean energy options [1].
+SHOWN   If scientists all use the same data why isn't there one answer
+    raw: The data is not one answer but a set of results from different models, scenarios and assumptions [3]. Each study has its own data, so the results can vary [3]. The full results dataset is on Zenodo, under a CC BY 4.0 licence [3].
+    out: The data is not one answer but a set of results from different models, scenarios and assumptions. | Each study has its own data, so the results can vary [1]. The full results dataset is on Zenodo, under a CC BY 4.0 licence [1].
+SHOWN   what's in the 'Where is the EU headed?' study
+    raw: The 'Where is the EU headed?' study is part of the PARIS REINFORCE project, which assesses where the EU is headed given its current climate policy [1]. It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector? What is the future of hydrogen in the EU? [1].
+    out: The 'Where is the EU headed?' study is part of the PARIS REINFORCE project, which assesses where the EU is headed given its current climate policy. | It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector?
+REFUSED Which models took part in the tech-constrained EU study?
+    raw: The study used three models: GCAM, PROMETHEUS and TIAM [1]. These models cover the EU28, EU27 (excluding the UK), and have differences in how they handle technology choices and early investments [2].
+    why: On a second reading its source does not say this: “The study used three models: GCAM, PROMETHEUS and TIAM.”. The model wrote: The study used three models: GCAM, PROMETHEUS and TIAM [1]. These models c
+SHOWN   which scenarios are in the behavioural change study?
+    raw: The study uses four scenarios: “NDC_LTT”, “NDC_LTT_Trans”, “NDC_LTT_LED” and “NDC_LTT_LIFE” [3].
+    out: The study uses four scenarios: “NDC_LTT”, “NDC_LTT_Trans”, “NDC_LTT_LED” and “NDC_LTT_LIFE”. | Source: Behavioural changes for climate policy: Scenario Protocol [1].
+REFUSED which countries does the EU path to net zero data cover
+    raw: The EU path to net zero data covers 27 EU countries plus the UK [2]. It includes regions like AT, BE, BE_LU_NL, BG, CH, CY, CZ, DE, DK, EE, ES, EU27 and 27 more [2].
+    why: On a second reading its source does not say this: “The EU path to net zero data covers 27 EU countries plus the UK.”. The model wrote: The EU path to net zero data covers 27 EU countries plus the UK [
+SHOWN   What years does the world headed study run to?
+    raw: The study runs to 2100 [1].
+    out: The study runs to 2100. | Source: Where is the world headed?: What are the global temperature estimates across models until 2100? [1].
+SHOWN   tell me about the ENCLUDE studies
+    raw: ENCLUDE has 3 published studies on IAM PARIS: People-centered national energy systems; Decarbonization potentials of energy citizens; Power to the People transitions in EU cities [1]. Its models are ATOM, DREEM, and OSeMOSYS [1]. It received EU funding under grant agreement No. 101022791 [1].
+    out: ENCLUDE has 3 published studies on IAM PARIS: People-centered national energy systems; Decarbonization potentials of energy citizens; Power to the People transitions in EU cities. | Its models are ATOM, DREEM, and OSeMOSYS [1]. It received EU funding under grant agreement No. 101022791 [1].
+SHOWN   steel
+    raw: Steel is a key material for the EU's car industry, with circular economy measures cutting steel demand for cars by up to 13% [1]. Green iron trade could increase global steel production by 12-21% in 2050 [2]. EU steel industry relocation could affect costs, CO2 emissions, energy demand and labour in the transition to a carbon-neutral EU [3].
+    out: Steel is a key material for the EU's car industry, with circular economy measures cutting steel demand for cars by up to 13%. | Source: Circularity in EU passenger cars: Cutting a tenth of the steel demand for Europe's cars would barely change its net steel imports [1].
+SHOWN   is there something on electric cars
+    raw: Yes, electric cars are mentioned in the electrification of transport section [3]. They are an example of replacing fossil fuels with electricity in the transport sector [3].
+    out: Yes, electric cars are mentioned in the electrification of transport section. | They are an example of replacing fossil fuels with electricity in the transport sector [1].
+SHOWN   what's an NDC?
+    raw: An NDC is a country's climate pledge under the Paris Agreement, setting out its emission-reduction targets and actions [1].
+    out: An NDC is a country's climate pledge under the Paris Agreement, setting out its emission-reduction targets and actions. | Source: Nationally Determined Contribution (NDC): ndc, ndcs, nationally determined contribution, nationally determined contributions [1].
+REFUSED explain net zero like I'm 12
+    raw: Net zero means that the amount of CO2 emitted by a country or company is equal to the amount removed from the atmosphere by natural processes or carbon capture [1]. This is a target to stop climate change by balancing emissions with removals [1].
+    why: Too little of it is in its source. The model wrote: Net zero means that the amount of CO2 emitted by a country or company is equal to the amount removed from the atmosphere by natural processes or car
+SHOWN   What does 'current policies' mean here?
+    raw: A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added [1].
+    out: A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added. | Source: Current policies scenario: current policies, current policy, current policies scenario, current policy scenario [1].
+SHOWN   difference between primary and final energy
+    raw: Primary energy is energy in natural resources before conversion (e.g., coal, oil, gas) [1]. Final energy is energy delivered to users after conversion (e.g., electricity, fuels) [2]. The difference is that primary energy is raw, while final energy is the end product for use [1][2].
+    out: Primary energy is energy in natural resources before conversion (e.g., coal, oil, gas). | Final energy is energy delivered to users after conversion (e.g., electricity, fuels) [2]. The difference is that primary energy is raw, while final energy is the end product for use [1][2].
+SHOWN   what is an IAM
+    raw: An integrated assessment model (IAM) combines knowledge from the economy, energy, land use, emissions and climate into one consistent framework [1]. It creates scenarios based on assumptions, not predictions [1].
+    out: An integrated assessment model (IAM) combines knowledge from the economy, energy, land use, emissions and climate into one consistent framework. | It creates scenarios based on assumptions, not predictions [1].
+SHOWN   whats ccs
+    raw: Carbon capture and storage separates CO2 from industrial or energy-related sources, transports it and stores it long-term, usually in geological formations [1]. Combined with bioenergy (BECCS) or direct air capture (DACCS) it can remove CO2 from the atmosphere [1].
+    out: Carbon capture and storage separates CO2 from industrial or energy-related sources, transports it and stores it long-term, usually in geological formations. | Combined with bioenergy (BECCS) or direct air capture (DACCS) it can remove CO2 from the atmosphere [1].
+SHOWN   AFOLU??
+    raw: AFOLU stands for agriculture, forestry and other land use [1]. It covers emissions and removals from farming, forests and land-use change [1]. In IAM PARIS, it appears in variables like `Emissions|CO2|AFOLU` [1].
+    out: AFOLU stands for agriculture, forestry and other land use. | It covers emissions and removals from farming, forests and land-use change [1]. In IAM PARIS, it appears in variables like `Emissions|CO2|AFOLU` [1].
+SHOWN   harmonisation: what do you mean by it
+    raw: Harmonisation adjusts model results to match common historical data in a base year, so results from different models can be compared [1]. In IAM PARIS, scenarios with `|Harmonized` in their name are adjusted versions of the original scenarios [1].
+    out: Harmonisation adjusts model results to match common historical data in a base year, so results from different models can be compared. | In IAM PARIS, scenarios with `|Harmonized` in their name are adjusted versions of the original scenarios [1].
+SHOWN   what is a carbon budget
+    raw: A carbon budget is the maximum cumulative net amount of CO2 that can be emitted globally while limiting warming to a given level (for example 1.5°C or 2°C) with a stated probability [1]. The remaining carbon budget counts from a recent reference date [1].
+    out: A carbon budget is the maximum cumulative net amount of CO2 that can be emitted globally while limiting warming to a given level (for example 1.5°C or 2°C) with a stated probability. | The remaining carbon budget counts from a recent reference date [1].
+REFUSED SSP2 meaning
+    raw: SSP2 is the middle-of-the-road scenario, where society develops in a balanced way without extreme choices [2].
+    why: Too little of it is in its source. The model wrote: SSP2 is the middle-of-the-road scenario, where society develops in a balanced way without extreme choices [2].
+SHOWN   what's the ETS
+    raw: An emissions trading system caps total emissions from covered sectors and lets participants trade emission allowances, so a market price for emissions emerges [1]. The EU Emissions Trading System (EU ETS) is the largest example [1].
+    out: An emissions trading system caps total emissions from covered sectors and lets participants trade emission allowances, so a market price for emissions emerges. | The EU Emissions Trading System (EU ETS) is the largest example [1].
+SHOWN   what does Mt CO2/yr mean
+    raw: Mt CO2/yr means million tonnes of CO2 per year [1].
+    out: Mt CO2/yr means million tonnes of CO2 per year. | Source: File format: The layout [1].
+SHOWN   how do I read these charts?
+    raw: You can read charts without an account [2]. Charts are saved in folders, and you can choose which ones to show [1]. Charts follow the data, so if you take data out of a study, charts that used it become empty [3].
+    out: You can read charts without an account. | Charts are saved in folders, and you can choose which ones to show [2]. Charts follow the data, so if you take data out of a study, charts that used it become empty [3].
+SHOWN   what does the shaded area mean
+    raw: The shaded areas show the range of emissions for each model and scenario [1]. They represent the uncertainty in the emissions estimates [1].
+    out: The shaded areas show the range of emissions for each model and scenario. | They represent the uncertainty in the emissions estimates [1].
+REFUSED Why are there so many lines on the graph
+    raw: The graph shows lines for different scenarios, each line representing a different level of ambition for circularity in the EU passenger car fleet [3].
+    why: On a second reading its source does not say this: “The graph shows lines for different scenarios, each line representing a different level of ambition for circularity in the EU passenger car fleet.”. 
+REFUSED what does it mean when emissions are negative
+    raw: Emissions being negative means that the amount of CO2 removed from the atmosphere exceeds the amount emitted [2]. This happens when biogenic emissions are captured and counted as removal, not as emissions [1]. In the cement sector, emissions turn net-negative by 2050 due to widespread capture [1].
+    why: Too little of it is in its source. The model wrote: Emissions being negative means that the amount of CO2 removed from the atmosphere exceeds the amount emitted [2]. This happens when biogenic emissio
+REFUSED can I trust these numbers?
+    raw: The numbers are not trustworthy because they are based on a model that assumes low public trust in green energy [2]. This model shows that low public trust leads to low acceptance of low-carbon solutions [2].
+    why: Too little of it is in its source. The model wrote: The numbers are not trustworthy because they are based on a model that assumes low public trust in green energy [2]. This model shows that low publi
+SHOWN   Is this a prediction of what will happen?
+    raw: No, IAM results are scenario projections, not forecasts [1]. They show what would happen if assumptions held, not how likely that future is [1]. They are not predictions of what will happen [1].
+    out: No, IAM results are scenario projections, not forecasts. | They show what would happen if assumptions held, not how likely that future is [1]. They are not predictions of what will happen [1].
+SHOWN   how reliable are projections to 2100
+    raw: IAM projections are uncertain because they depend on assumptions about socioeconomic development, technology costs and availability, policy, behaviour and resources, and on model structure [1]. The spread across models is one indication of structural uncertainty [1]. The median 2100 temperature results across models are around 2.2-2.9°C [2].
+    out: IAM projections are uncertain because they depend on assumptions about socioeconomic development, technology costs and availability, policy, behaviour and resources, and on model structure. | The spread across models is one indication of structural uncertainty [1]. The median 2100 temperature results across models are around 2.2-2.9°C [2].
+REFUSED Are the studies peer reviewed?
+    raw: Yes, both studies are peer-reviewed [2][3].
+    why: On a second reading its source does not say this: “Yes, both studies are peer-reviewed.”. The model wrote: Yes, both studies are peer-reviewed [2][3].
+SHOWN   do you make up numbers?
+    raw: No, the numbers are real. The production volume behind the numbers [1] shows that under Carbon Looping, total polymer production at the port falls from about 1.5 Mt per year in 2025 to around 0.8 Mt in 2050 — close to half. This is a real figure from the Port of Rotterdam decarbonisation plan [1].
+    out: No, the numbers are real. | The production volume behind the numbers [1] shows that under Carbon Looping, total polymer production at the port falls from about 1.5 Mt per year in 2025 to around 0.8 Mt in 2050, close to half. This is a real figure from the Port of Rotterdam decarbonisation plan [1].
+SHOWN   How are the scenarios harmonised between models?
+    raw: Harmonisation adjusts model results to match common historical data in a base year, making results from different models easier to compare [1]. In IAM PARIS, scenarios ending in `|Harmonized` are the harmonised versions [1]. This process ensures that model results can be compared across different models [1].
+    out: Harmonisation adjusts model results to match common historical data in a base year, making results from different models easier to compare. | In IAM PARIS, scenarios ending in `|Harmonized` are the harmonised versions [1]. This process ensures that model results can be compared across different models [1].
+SHOWN   what assumptions are behind the current policies scenario
+    raw: The current policies scenario assumes only climate policies already implemented are in place and no further policies are added [1]. It uses two post-2030 assumptions: constant emissions intensity or carbon prices rising with per capita GDP [3].
+    out: The current policies scenario assumes only climate policies already implemented are in place and no further policies are added. | It uses two post-2030 assumptions: constant emissions intensity or carbon prices rising with per capita GDP [2].
+SHOWN   how was the temperature calculated?
+    raw: The temperature is calculated using a climate model that projects the levels of climate change as a function of human GHG emissions [1]. It includes feedbacks from the carbon cycle and land use, which affect the temperature [1]. The model also uses the median temperature results from multiple scenarios to estimate the range of possible outcomes [2].
+    out: The temperature is calculated using a climate model that projects the levels of climate change as a function of human GHG emissions. | It includes feedbacks from the carbon cycle and land use, which affect the temperature [1]. The model also uses the median temperature results from multiple scenarios to estimate the range of possible outcomes [2].
+SHOWN   What is index decomposition analysis?
+    raw: Index decomposition analysis is a study of the PARIS REINFORCE project: An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise [2]. It asks: How do the models compare over time based on benchmarking indicators? What levers are employed by the models to achieve emission reductions? [2].
+    out: Index decomposition analysis is a study of the PARIS REINFORCE project: An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise. | It asks: How do the models compare over time based on benchmarking indicators? What levers are employed by the models to achieve emission reductions? [1].
+SHOWN   how do i cite the EU path to net zero study
+    raw: Cite EU path to net zero as: Baptiste Boitier et al. (2023). A multi-model analysis of the EU’s path to net zero. Joule. https://doi.org/10.1016/j.joule.2023.11.002 [1]. The study is peer-reviewed and has no licence [1].
+    out: Cite EU path to net zero as: Baptiste Boitier et al. (2023). | A multi-model analysis of the EU’s path to net zero. Joule. https://doi.org/10.1016/j.joule.2023.11.002 [1]. The study is peer-reviewed and has no licence [1].
+SHOWN   where can i download the data
+    raw: Download CSV exports the batch in IAMC layout [2]. Data as CSV downloads the rows of the chart [3].
+    out: Download CSV exports the batch in IAMC layout. | Data as CSV downloads the rows of the chart [2].
+SHOWN   Is there an API?
+    raw: Yes, MARIO has a simple and intuitive API for common IO tasks [1].
+    out: Yes, MARIO has a simple and intuitive API for common IO tasks. | Source: MARIO: Overview [1].
+SHOWN   am I allowed to use your charts in an article? licence?
+    raw: Yes, you can reuse the charts with attribution [1]. The licence is CC BY 4.0 [1]. The results are preliminary and subject to revision [1].
+    out: Yes, you can reuse the charts with attribution. | The licence is CC BY 4.0 [1]. The results are preliminary and subject to revision [1].
+SHOWN   DOI of the full dataset
+    raw: The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0 [1]. The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0 [2]. The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0 [3].
+    out: The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0. | The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0 [2]. The full IAM PARIS dataset on Zenodo is licensed under CC BY 4.0 [3].
+SHOWN   can I get this in excel or csv
+    raw: Yes, you can upload Excel or CSV files up to 50 MB [1]. The file must have one sheet and be in the correct format [2].
+    out: Yes, you can upload Excel or CSV files up to 50 MB. | Source: Tutorial: Upload results [1].
+SHOWN   how do I make my own chart
+    raw: In the Studio, pick a study from the results database, an uploaded file, or paste data, then filter by model, scenario, region and variable, and choose how to draw it [1]. Signed in users keep charts in folders in their account; signed out users have them in this browser [1].
+    out: In the Studio, pick a study from the results database, an uploaded file, or paste data, then filter by model, scenario, region and variable, and choose how to draw it. | Signed in users keep charts in folders in their account; signed out users have them in this browser [1].
+SHOWN   can i upload my own csv to plot it
+    raw: Yes, you can upload your own CSV file to plot it [3]. You need to be signed in, and the file must be one sheet, up to 50 MB [3].
+    out: Yes, you can upload your own CSV file to plot it. | You need to be signed in, and the file must be one sheet, up to 50 MB [1].
+REFUSED How do I share a chart board with a colleague?
+    raw: Save the chart board as a folder [2]. Then share the folder with your colleague [3].
+    why: On a second reading its source does not say this: “Save the chart board as a folder.”. The model wrote: Save the chart board as a folder [2]. Then share the folder with your colleague [3].
+REFUSED do I need an account to build a chart?
+    raw: No, you can build a chart without an account [1]. But to save it, share it, or publish it, you need an account [2].
+    why: On a second reading its source does not say this: “No, you can build a chart without an account.”. The model wrote: No, you can build a chart without an account [1]. But to save it, share it, or publi
+SHOWN   how to show the median and range of models in a chart
+    raw: Use a chart with a line for the median and a band for the range [3].
+    out: Use a chart with a line for the median and a band for the range. | Source: Studio chart guide: Kinds of chart [1].
+SHOWN   How do I upload our model results?
+    raw: In Results, press Upload results. Drop an IAMC file on the page: Excel or CSV, one sheet, up to 50 MB. Choose a study if you have one, and press Upload and assign [2].
+    out: In Results, press Upload results. | Drop an IAMC file on the page: Excel or CSV, one sheet, up to 50 MB. Choose a study if you have one, and press Upload and assign [1].
+SHOWN   what format should the results file be
+    raw: The results file must follow the IAMC layout: one row per model, scenario, region and variable, one column per year [1]. The file must pass all checks listed on the File format page [2].
+    out: The results file must follow the IAMC layout: one row per model, scenario, region and variable, one column per year. | The file must pass all checks listed on the File format page [2].
+SHOWN   upload fails with 'Invalid Sheet Count'
+    raw: The error 'Invalid Sheet Count' means there are more than one sheet in the file [1]. To fix it, keep only the data sheet [1].
+    out: The error 'Invalid Sheet Count' means there are more than one sheet in the file. | To fix it, keep only the data sheet [1].
+SHOWN   I assigned my batch but the study page doesn't show it
+    raw: The study page’s list of variables, regions and models refreshes every 30 minutes [1]. If the code on the rows doesn’t match any study, reassign it from the picker [1]. New data can take up to 30 minutes to appear in the filters [1].
+    out: The study page’s list of variables, regions and models refreshes every 30 minutes. | If the code on the rows doesn’t match any study, reassign it from the picker [1]. New data can take up to 30 minutes to appear in the filters [1].
+SHOWN   who can delete a study?
+    raw: Only administrators can delete a study [1] [2] [3].
+    out: Only administrators can delete a study. | Source: Deleting studies & projects: Deleting a study [1].
+SHOWN   how do i write the findings page
+    raw: Open the study from Studies. In the Pages panel, find Findings or Harmonisation and, on a block, choose Edit [1]. Write in the Visual view; press Save (or Ctrl+S) [1].
+    out: Open the study from Studies. | In the Pages panel, find Findings or Harmonisation and, on a block, choose Edit [1]. Write in the Visual view; press Save (or Ctrl+S) [1].

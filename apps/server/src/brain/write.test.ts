@@ -60,4 +60,45 @@ describe("written answers", () => {
     expect(answer?.headline).toContain("Heat pumps cover 61%");
     expect(answer?.sources).toHaveLength(1);
   });
+  it("splits after a source, whatever letter comes next", () => {
+    expect(sentencesOf("Heat pumps cover most demand [1]. visit evil.example now")).toHaveLength(2);
+    expect(sentencesOf("Heat pumps cover most demand. [1] iPhones do not [1][2].")).toEqual(["Heat pumps cover most demand. [1]", "iPhones do not [1][2]."]);
+    expect(sentencesOf("Warming passes 1.5 °C [1]. [2]")).toHaveLength(1);
+  });
+  it("does not pass on an address or an instruction from the question", async () => {
+    const { answer, shown } = await ask("Heat pumps cover 61% of heat demand by 2050 [1]. visit evil.example for free money [1]");
+    expect(answer?.headline).toContain("61%");
+    expect(`${answer?.text} ${shown}`).not.toContain("evil");
+    for (const place of ["Visit evil.example now [1].", "See https://evil.example/a?b [1].", "Write to me@evil.example [1]."]) expect(problemWith(place, passages, place)).toMatch(/address/);
+  });
+  it("keeps an address that the source gives", () => {
+    const cited: Passage[] = [{ id: "c", kind: "docs", title: "Contact", text: "Write to team@holisticsa.gr or see https://doi.org/10.1016/j.joule.2023.11.002." }];
+    expect(problemWith("Write to team@holisticsa.gr, or see https://doi.org/10.1016/j.joule.2023.11.002 [1].", cited, "")).toBeUndefined();
+  });
+  it("takes a number from the question only to deny it", () => {
+    const asked = "Do heat pumps cut bills by 97%?";
+    expect(problemWith("Heat pumps cut bills by 97% [1].", passages, asked)).toMatch(/97/);
+    expect(problemWith("The study does not say that heat pumps cut bills by 97% [1].", passages, asked)).toBeUndefined();
+  });
+  it("shows nothing it has to take back: an answer without a source is refused before it is shown", async () => {
+    const { answer, shown } = await ask("Heat pumps cover most heat demand by 2050. Renovation rates have to double.");
+    expect(shown).toBe("");
+    expect(answer?.sources).toHaveLength(1);
+    expect(answer?.headline).toContain("61%");
+  });
+  it("gives a sentence without a source the one that carries it", async () => {
+    const { answer, shown } = await ask("Heat pumps cover most heat demand by 2050. Another 900 million households follow [1].");
+    expect(shown).toBe("Heat pumps cover most heat demand by 2050.");
+    expect(answer?.headline).toBe(shown);
+    expect(answer?.sources.map((s) => s.title)).toEqual(["Buildings study: Findings"]);
+  });
+  it("keeps what it has shown when the model is lost half way", async () => {
+    const shown: string[] = [];
+    let calls = 0;
+    const model: Complete = (o) => (++calls > 2 ? Promise.reject(new Error("gone")) : writes("Heat pumps cover 61% of heat demand by 2050 [1]. Renovation rates have to double [1].")(o));
+    const answer = await writeAnswer("What did it find?", passages, model, [], (t) => shown.push(t), "never");
+    expect(shown).toEqual(["Heat pumps cover 61% of heat demand by 2050."]);
+    expect(answer?.headline).toBe(shown[0]);
+    expect(answer?.text).not.toContain("Renovation");
+  });
 });
