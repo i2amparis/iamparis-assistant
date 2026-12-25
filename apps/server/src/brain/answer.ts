@@ -45,6 +45,14 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const joined = (list: string[]) => (list.length < 2 ? (list[0] ?? "") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
 
+/** A next step that would find nothing is not offered. */
+function works({ text }: Followup): boolean {
+  const studiesOn = /^Studies about (.+)$/.exec(text)?.[1];
+  if (studiesOn) return !/^(what|why|how|who|which)\b|\bIAM PARIS\b/i.test(studiesOn) && (facetKeys.some((k) => namedFacets(k, studiesOn).length) || (searchKnowledge(studiesOn, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) >= 9);
+  const mapsOn = /^Interactive maps about (.+)$/.exec(text)?.[1];
+  if (mapsOn) return searchApps(mapsOn, { type: namedAppTypes("interactive maps").map((t) => t.id) }).hits.length > 0;
+  return true;
+}
 const studyByCode = (code?: string) => studies.find((s) => s.code === code);
 /** The study, model or project whose page the person is on. */
 function pageSubject(path = "") {
@@ -620,6 +628,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         followups: [say("Tools with interactive maps"), say("Is there a tool to explore countries' NDCs?"), say(`Studies about ${request.topic || "energy"}`)],
       };
     const best = shown[0];
+    // What the search was about, without the kind of tool: "map of Greece" is about Greece.
+    const subject = named.length ? "" : request.topic.replace(/\b(interactive|online|an?|the|tools?|apps?|maps?|games?|dashboards?|datasets?|data|of|about|for|to explore)\b/gi, " ").replace(/\s+/g, " ").trim();
     return {
       kind: "apps",
       headline: named.length === 1 ? `${best.title} is in the app library.` : hits.length === 1 ? `One tool fits: ${best.title}.` : `${upper(plural(hits.length, "tool"))} ${types.length ? `of type ${joined(types.slice(0, 2)).toLowerCase()} ` : ""}fit; ${best.title} is the closest match.`,
@@ -629,7 +639,12 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       facts: shown.map((a) => a.title),
       selection: types.length ? [{ key: "type", label: "type", values: types.map((t) => ({ id: t, label: t })) }] : undefined,
       actions: [{ type: "navigate", label: named.length ? "Open its page" : "Open the app library", path: named.length ? `${libraryPath}/${best.id}` : libraryPath }],
-      followups: [...(types.length ? [] : [say("Only maps", `Interactive maps about ${request.topic}`)]), say(`Studies about ${request.topic}`), say(`What do models say about ${request.topic}?`)].slice(0, 3),
+      followups: [
+        ...(types.length || named.length ? [] : [say("Only maps", `Interactive maps about ${subject}`)]),
+        ...(subject ? [say(`Studies about ${subject}`)] : []),
+        ...(subject && candidatePaths(subject).length ? [say(`What do models say about ${subject}?`)] : []),
+        ...(named.length ? [say("Tools with interactive maps"), say("Tools with data to download", "Datasets about emissions")] : []),
+      ].slice(0, 3),
     };
   }
 
@@ -781,6 +796,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       return aboutModels(asked("model", ""), model.id);
     if (here.model && !modelsNamed(t).length && /\b(this model|it|its|this)\b/i.test(t) && !/\b(page|site|website|chart)\b/i.test(t)) return aboutModels(asked("model", t), here.model);
     if (here.study && !title && !modelsNamed(t).length && /\b(this|it|its|here|they|these)\b/i.test(t) && !candidatePaths(t).length && !matchFaq(t)) return aboutStudy(asked("study", ""), here.study);
+    const sayOn = /^what do models say about (.+)$/i.exec(t)?.[1];
+    if (sayOn && candidatePaths(sayOn).length) return data(asked("data", sayOn, { ask: "trend", places: placesIn(sayOn).length ? placesIn(sayOn) : ["World"] }));
+    if (/^which studies are (there|on iam paris)$/i.test(t)) return listStudies(asked("studies"));
     if (/^compare (their|the) results$/i.test(t) && before?.models.length) return data(asked("data", "CO2 emissions", { ask: "compare", places: ["EU"], models: before.models }));
     return undefined;
   }
@@ -877,8 +895,16 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     };
   }
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
+  // Never an answer that leads nowhere: the pages nearest to the question, when it names none itself.
+  const leads = Boolean(answer.actions?.length || answer.plan || answer.sources?.some((s) => s.path ?? s.url) || answer.blocks?.some((b) => b.type === "cards" && b.items.length));
+  if (!leads && answer.kind === "answer") {
+    const near = unique(passageCards(searchKnowledge(text, { limit: 5 }).map((h) => h.passage).filter((p) => p.path))).slice(0, 2);
+    answer.blocks = [...(answer.blocks ?? []), { type: "cards", title: "Related", items: near.length ? near : [{ kind: "page", title: "Results", summary: "All published studies, with their findings and data.", path: "/results" }] }];
+  }
   const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const followups = answer.followups?.filter((f, i, all) => plain(f.text) !== plain(text) && all.findIndex((g) => plain(g.label) === plain(f.label) || plain(g.text) === plain(f.text)) === i).slice(0, 4);
+  const offered = [...(answer.followups ?? []).filter(works), ...(answer.kind === "error" ? [] : [say("Which studies are there?", "Which studies are on IAM PARIS?"), say("What can I do here?")])];
+  const enough = Math.max(2, (answer.followups ?? []).filter(works).length);
+  const followups = offered.filter((f, i, all) => plain(f.text) !== plain(text) && all.findIndex((g) => plain(g.label) === plain(f.label) || plain(g.text) === plain(f.text)) === i).slice(0, Math.min(4, enough));
   const blocks = answer.blocks?.filter((b: Block) => !("items" in b) || b.items.length) ?? [];
   conversation.pending = undefined;
   return { ...answer, followups, blocks, title: answer.title ?? answer.headline, trace, ms: Math.round(performance.now() - started) };

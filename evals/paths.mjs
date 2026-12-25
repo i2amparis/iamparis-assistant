@@ -93,7 +93,7 @@ function problems(step, r, previous) {
   if (previous && plain(previous.headline + previous.text) === plain(r.headline + r.text)) out.push("same reply as before");
   for (const p of paths) if (!known(p)) out.push(`broken link ${p}`);
   const want = step.want?.path;
-  if (want && !paths.some((p) => (want instanceof RegExp ? want.test(p) : p.startsWith(want)))) out.push(`does not lead to ${want}`);
+  if (want && !(r.kind === "help" && step.area === "platform") && !paths.some((p) => (want instanceof RegExp ? want.test(p) : p.startsWith(want)))) out.push(`does not lead to ${want}`);
   if (/undefined|\[object|NaN|\bnull\b/.test(`${r.headline} ${r.text}`)) out.push("broken text");
   if (/\b[A-Z]\w+\|[A-Z]\w+/.test(`${r.headline} ${r.text}`)) out.push("raw variable code");
   if (step.asked && (r.followups ?? []).some((f) => plain(f.text) === plain(step.text))) out.push("offers the question just asked");

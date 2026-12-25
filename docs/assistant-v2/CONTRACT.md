@@ -6,12 +6,17 @@ Until v2 the model only picked from lists and code filled templates. Replies des
 returned a menu. v2 answers first, shows evidence, says what it assumed, and offers the next step.
 
 ## The pipeline
-1. **Understand** (`apps/server/src/brain/understand.ts`): one structured call to the local model turns the message (plus the
-   conversation so far) into a small typed request. Wording rules decide the obvious cases without the model, and take over when it is down.
-2. **Act**: code only. Data (`turn/`, `brain/insight.ts`), knowledge search (`brain/knowledge.ts`), studies, tools, pages, models.
-3. **Answer**: numbers and rankings are worded by code from the rows (`brain/insight.ts`). Open "why / how / what does it say"
-   questions are written by the model from retrieved passages only, streamed, and checked: a number that is not in the passages is refused
-   and the best passage is quoted instead.
+1. **Route what is plain** (`brain/answer.ts` `plainly`, `brain/pages.ts`, `data/faq.json`): page names, study and model titles,
+   checked answers, and every next step this assistant itself offers. A click never depends on how the model reads it.
+2. **Understand** (`brain/understand.ts`): the local model writes one line, `act | ask | topic | places | models | scenarios | years`,
+   as plain text completion (this build of qwen3:4b thinks aloud in a chat template). `guard` and `settle` correct what it is known to get
+   wrong; wording rules read the message when no model answers.
+3. **Act**: code only. Data (`brain/data.ts`, `brain/variables.ts`), knowledge search (`brain/knowledge.ts`), studies, tools, pages, models.
+   The study is chosen by who has the variable, place, models and scenarios that were named. A lookup that fails is reported as such,
+   never as "not published".
+4. **Answer**: numbers and rankings are worded by code from the rows (`brain/insight.ts`). Open questions are written by the model from
+   at most three passages (`brain/write.ts`). Each sentence is held against the passage it cites (numbers, words), then read once more
+   against it by the model; only what passes is shown. If nothing passes, the closest passage is quoted and named as such.
 
 Rules: never a bare menu as an answer; at most one question back, and only together with something useful; no raw variable path
 (`Emissions|CO2`) in a sentence, readable names instead (the path stays in `scope` and exports); say what the numbers are (model
@@ -35,7 +40,12 @@ Types are in `apps/server/src/shared/types.ts`. New fields:
 ## Streaming
 `POST /api/conversations/:id/turn` with `Accept: text/event-stream` answers with server-sent events:
 - `event: status`  `data: {"text":"Reading 6 models"}`  what is happening now; replaces the previous status
-- `event: delta`   `data: {"text":"…"}`  more of the answer text, only for written answers
+- `event: headline`  `data: {"text":"..."}`  the checked first sentence of a written answer, before any delta
+- `event: delta`   `data: {"text":"…"}`  the next checked sentence of a written answer
 - `event: done`    `data: <Conversation>`  the same body the JSON answer has; replaces whatever was streamed
 - `event: error`   `data: {"error":"…","status":500}`
 Without that header the answer is JSON as before.
+
+## A next step always works
+`evals/paths.mjs` walks every pathway and clicks every next step; `docs/assistant-v2/PATHWAYS.md` is written from it. A reply is a dead end,
+and a fault, when it has no headline, no next step, no place to go, a link that does not exist, or repeats the reply before it.
