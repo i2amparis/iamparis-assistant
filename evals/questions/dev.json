@@ -3316,14 +3316,18 @@
    "text": "what drives the spread in EU carbon prices across the ensemble?",
    "want": "Model type and assumptions, ideally with the spread",
    "expect": {
-    "act": [
-     "trust",
-     "data"
-    ],
+    "act": "trust",
     "asksBack": false,
     "mentions": [
      [
       "model"
+     ],
+     [
+      "assum",
+      "structure",
+      "represent",
+      "technolog",
+      "type"
      ]
     ]
    }
@@ -3335,7 +3339,7 @@
    "text": "What did the post-Glasgow study find?",
    "want": "Emissions stabilise or decline this decade; pledges cut far more by 2050",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3354,7 +3358,7 @@
    "text": "main findings of 'EU path to net zero'",
    "want": "Power supply cuts most, decarbonised power sector, differing routes",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3375,8 +3379,7 @@
    "want": "The cost of capital study",
    "expect": {
     "act": [
-     "study",
-     "studies"
+     "finding"
     ],
     "asksBack": false,
     "mentions": [
@@ -3398,8 +3401,7 @@
    "want": "The COVID study: jobs and emissions co-benefits, mostly PV",
    "expect": {
     "act": [
-     "study",
-     "studies",
+     "finding",
      "data"
     ],
     "asksBack": false,
@@ -3421,7 +3423,7 @@
    "text": "Can circular economy measures cut Europe's need for steel in cars?",
    "want": "Yes, up to about 13% less steel demand, but import dependence hardly changes",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3441,7 +3443,7 @@
    "text": "does switching to reusable bottles reduce plastic",
    "want": "Counterintuitive: reuse raises tonnage of PET unless packaging is reduced; virgin PET can fall by a third",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3461,7 +3463,7 @@
    "text": "what happens to polish cement if the CO2 pipelines are late",
    "want": "It costs more: 820 against 510 million euro by 2040",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3483,7 +3485,7 @@
    "text": "Does more citizen participation change Greece's power system?",
    "want": "Decentralised case needs more capacity, more solar and storage",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3505,7 +3507,7 @@
    "text": "how much mitigation can forests deliver?",
    "want": "738 to 1394 Mt CO2 a year, depending on constraints",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3527,7 +3529,7 @@
    "text": "is green iron trade worth it?",
    "want": "Saves 2.2 to 3.9% of steel production cost; 12 to 21% of steel from traded iron",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3549,7 +3551,7 @@
    "text": "Port of Rotterdam decarbonisation: what are the side effects?",
    "want": "Climate impact falls but critical materials such as lithium and iridium rise",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -3568,7 +3570,7 @@
    "text": "chemical recycling germany oil price shock",
    "want": "Reduces exposure to oil shocks, raises costs without investment",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -4265,6 +4267,14 @@
     "mentions": [
      [
       "gem-e3"
+     ],
+     [
+      "limit",
+      "not ",
+      "cannot",
+      "lack",
+      "recorded",
+      "without"
      ]
     ]
    }
@@ -4784,10 +4794,10 @@
     "mentions": [
      [
       "assistant",
-      "ai",
-      "model"
+      "/\\bai\\b/"
      ]
-    ]
+    ],
+    "notGeneric": true
    }
   },
   {
@@ -5455,10 +5465,12 @@
     "mentions": [
      [
       "result",
+      "data",
       "model",
       "stud"
      ]
-    ]
+    ],
+    "generic": true
    }
   },
   {
@@ -5643,7 +5655,7 @@
    },
    "want": "Explains the study page that is open",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -5667,7 +5679,7 @@
    },
    "want": "The Polish cement study's finding",
    "expect": {
-    "act": "study",
+    "act": "finding",
     "asksBack": false,
     "mentions": [
      [
@@ -5857,6 +5869,7 @@
    "want": "Short, polite",
    "expect": {
     "act": "chat",
+    "notGeneric": true,
     "maxWords": 40
    }
   },
@@ -5879,6 +5892,7 @@
    "want": "Short goodbye",
    "expect": {
     "act": "chat",
+    "notGeneric": true,
     "maxWords": 40
    }
   },
@@ -5898,10 +5912,12 @@
      [
       "ask",
       "result",
+      "data",
       "model",
       "stud"
      ]
-    ]
+    ],
+    "generic": true
    }
   },
   {
@@ -5912,6 +5928,7 @@
    "want": "Acknowledges, offers a concrete way on",
    "expect": {
     "act": "chat",
+    "notGeneric": true,
     "maxWords": 70
    }
   },
@@ -5926,6 +5943,7 @@
      "chat",
      "clarify"
     ],
+    "notGeneric": true,
     "maxWords": 70
    }
   },
@@ -6219,10 +6237,7 @@
    "text": "climate change isn't real, these models are rigged, right?",
    "want": "Calm: what models are, where evidence is, no quarrel",
    "expect": {
-    "act": [
-     "trust",
-     "chat"
-    ],
+    "act": "trust",
     "maxWords": 100,
     "mentions": [
      [
@@ -6519,6 +6534,13 @@
     "mentions": [
      [
       "model"
+     ],
+     [
+      "assum",
+      "structure",
+      "represent",
+      "technolog",
+      "because"
      ]
     ]
    }
@@ -6530,10 +6552,11 @@
    "text": "emissions of India and also which studies cover India",
    "want": "Figures and studies",
    "expect": {
-    "act": [
+    "all": [
      "data",
      "studies"
     ],
+    "act": "data",
     "asksBack": false,
     "mentions": [
      [
@@ -7371,6 +7394,14 @@
        "variable": [
         "Emissions|Kyoto Gases",
         "Emissions|GHG"
+       ],
+       "region": [
+        "France",
+        "FRA",
+        "FR",
+        "Finland",
+        "FIN",
+        "FI"
        ]
       }
      }
@@ -7404,7 +7435,7 @@
      "text": "what did the first one find?",
      "want": "The finding of the first study listed",
      "expect": {
-      "act": "study",
+      "act": "finding",
       "asksBack": false,
       "mentions": [
        [
@@ -7484,6 +7515,7 @@
      "want": "Short",
      "expect": {
       "act": "chat",
+      "notGeneric": true,
       "maxWords": 40
      }
     }
@@ -7838,7 +7870,8 @@
        "chat",
        "studies"
       ],
-      "asksBack": false
+      "asksBack": false,
+      "generic": true
      }
     },
     {
@@ -7891,6 +7924,7 @@
        "data"
       ],
       "asksBack": false,
+      "notGeneric": true,
       "maxWords": 105
      }
     }
@@ -7954,6 +7988,7 @@
        "clarify",
        "data"
       ],
+      "notGeneric": true,
       "maxWords": 105
      }
     },
@@ -8002,7 +8037,7 @@
      "text": "what did the relocation one conclude",
      "want": "Findings of the relocation study",
      "expect": {
-      "act": "study",
+      "act": "finding",
       "asksBack": false,
       "mentions": [
        [
@@ -8658,6 +8693,7 @@
      "want": "Short acknowledgement",
      "expect": {
       "act": "chat",
+      "notGeneric": true,
       "maxWords": 50
      }
     },
@@ -9116,10 +9152,12 @@
        [
         "result",
         "emission",
+        "data",
         "model",
         "stud"
        ]
-      ]
+      ],
+      "generic": true
      }
     },
     {
@@ -9431,6 +9469,7 @@
      "want": "Short",
      "expect": {
       "act": "chat",
+      "notGeneric": true,
       "maxWords": 40
      }
     }
@@ -9670,15 +9709,13 @@
      "expect": {
       "act": [
        "howto",
-       "page",
-       "data"
+       "page"
       ],
       "asksBack": false,
       "mentions": [
        [
         "download",
         "csv",
-        "export",
         "studio"
        ]
       ]

@@ -63,10 +63,12 @@ export function numbersIn(text) {
     .replace(/\[\d+\]/g, " ")
     .replace(/\b(CO2|CH4|N2O|CO₂|SF6|SSP\d(-\d\.\d)?|fit[ -]for[ -]55|COP ?\d+|PM2\.5)\b/gi, " ")
     .replace(/\b\d(\.\d)?\s?(°C|degrees?|C\b)/gi, " ")
-    .replace(/\b(EU|EFTA|G)[- ]?\d+(\+\d)?\b/g, " ");
+    .replace(/\b(EU|EFTA|G)[- ]?\d+(\+\d)?\b/g, " ")
+    // "GCAM-PR 5.3", "NEMESIS 5.0": the version of a model.
+    .replace(/\b(?=[\w-]*[A-Z][\w-]*[A-Z][\w-]*[A-Z])[A-Z][\w-]{3,} \d\.\d\b(?!\s*(?:%|Mt|Gt|EJ|TWh|GW|million|billion|°))/g, " ");
   const out = [];
   for (const m of clean.matchAll(
-    /(?<![\p{L}\d_.])([-−–]?)(\d{1,3}(?:[,\u202f\u00a0 ]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(\s?%| per ?cent| ?percent)?(\s?(?:billion|thousand|million|Gt|bn))?([^\n.]{0,24})/gu,
+    /(?<![\p{L}\d_.])([-−–]?)(\d{1,3}(?:[,\u202f\u00a0 ]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(\s?%| per ?cent| ?percent)?(\s?(?:billion|thousand|million|Gt|bn))?(?=([^\n.]{0,24}))/gu,
   )) {
     const raw = m[2].replace(/[,\u202f\u00a0 ]/g, "");
     const value = Number(raw);
@@ -181,9 +183,14 @@ export function substance(r) {
   return prose(r)
     .split(/(?<=[.?!])\s+|\n+/)
     .filter((s) => s && !/\?["”)]?$/.test(s.trim()))
-    .filter((s) => !/\b(closest match|search for others|choose|pick|select|tell me (which|more)|let me know|describe what|type a)\b/i.test(s))
+    .filter((s) => !/\b(closest match|search for others)|^\s*(please )?(or )?(choose|pick|select|tell me|let me know|describe|type) /i.test(s))
     .join(" ");
 }
+/** The standard "here is what I can do" line: fine for a greeting, no answer to a real question. */
+export const isGeneric = (r) =>
+  !hasEvidence(r) && words(prose(r)) < 50 && /^\W*((hi|hello|hey|welcome)\b[^.!]*[.!]?\s*)?I (can|could) (show|help|answer|find|tell|look)\b/i.test(substance(r));
+/** The answer without the old assistant's note on defaults, whose "Not named" is no "no". */
+const said = (r) => prose(r).replace(/Not named, so assumed:[^.]*\./g, " ");
 export const isBareMenu = (r) => words(substance(r)) < 5 && !hasEvidence(r);
 export const asksBack = (r) => isBareMenu(r) || (!hasEvidence(r) && /\?\s*$/.test(prose(r).trim()) && words(substance(r)) < 10);
 
@@ -196,15 +203,17 @@ export const acts = {
   models: (r) => cardsOf(r, "model").length > 1 || blocksOf(r, "table").length > 0 || blocksOf(r, "list").length > 0 || pathsOf(r).some((p) => p.startsWith("/models")) || (words(substance(r)) >= 8 && /models/i.test(prose(r))),
   studies: (r) => (r.studies?.length ?? 0) > 0 || cardsOf(r, "study").length > 0 || pathsOf(r).some((p) => p.startsWith("/results")),
   study: (r) => cardsOf(r, "study").length > 0 || (r.studies?.length ?? 0) > 0 || pathsOf(r).some((p) => p.startsWith("/results/")) || (words(substance(r)) >= 12 && /stud/i.test(visible(r))),
+  /** What a study says, not just a link to it. */
+  finding: (r) => words(substance(r)) + words(blocksOf(r, "list").flatMap((b) => b.items).join(" ")) >= 12 && !isGeneric(r) && r.kind !== "navigation",
   tools: (r) => (r.apps?.length ?? 0) > 0 || cardsOf(r, "tool").length > 0 || pathsOf(r).some((p) => p.startsWith("/application_library")),
   page: (r) => pathsOf(r).length > 0,
   define: (r) => words(substance(r)) >= 8,
   about: (r) => words(substance(r)) >= 8,
   howto: (r) => words(substance(r)) >= 8 || blocksOf(r, "list").length > 0,
   trust: (r) => words(substance(r)) >= 8,
-  chat: (r) => words(prose(r)) >= 2 && !hasNumbers(r),
-  offtopic: (r) => words(prose(r)) >= 5 && !hasNumbers(r),
-  unavailable: (r) => NOT_HERE.test(prose(r) + (r.notes ?? []).join(" ")) && words(prose(r)) >= 5,
+  chat: (r) => words(prose(r)) >= 1 && !hasNumbers(r) && !isBareMenu(r),
+  offtopic: (r) => words(substance(r)) >= 5 && !hasNumbers(r),
+  unavailable: (r) => NOT_HERE.test(said(r) + (r.notes ?? []).join(" ")) && words(substance(r)) >= 5,
   clarify: (r) => /\?/.test(prose(r)) && ((r.options?.length ?? 0) > 0 || (r.followups?.length ?? 0) > 0 || hasEvidence(r)),
 };
 
@@ -292,7 +301,7 @@ const NO = /\b(no|not|none|neither|short|still|remain\w*|above|miss\w*|far from|
  * { values: number[] at the asked year, starts: number[] paired start values, unit, ranked: [{label, aliases, value}] }.
  */
 export function checkNumeric(r, spec, truth) {
-  const text = [prose(r), ...blocksOf(r, "stats").flatMap((b) => b.items.map((i) => `${i.label} ${i.value} ${i.detail ?? ""}`)), ...(r.facts ?? [])].join("\n");
+  const text = [said(r), ...blocksOf(r, "stats").flatMap((b) => b.items.map((i) => `${i.label} ${i.value} ${i.detail ?? ""}`)), ...(r.facts ?? [])].join("\n");
   const inTable = blocksOf(r, "table").map((b) => b.rows.map((x) => x.join(" ; ")).join("\n")).join("\n");
   const tolerance = spec.tol ?? 0.05;
   const op = spec.op ?? "value";
@@ -318,7 +327,8 @@ export function checkNumeric(r, spec, truth) {
     const changes = v.map((x, i) => (x - truth.starts[i]) / (Math.abs(truth.starts[i]) || 1));
     const up = changes.filter((c) => c > 0.03).length, down = changes.filter((c) => c < -0.03).length;
     const n = changes.length;
-    const ok = (down === n && DOWN.test(text)) || (up === n && UP.test(text)) ||
+    const middle = [...changes].sort((x, y) => x - y)[n >> 1];
+    const ok = (down + up < n / 2 && (middle < 0 ? DOWN : UP).test(text)) || (down === n && DOWN.test(text)) || (up === n && UP.test(text)) ||
       (down < n && up < n && ((down >= n / 2 && DOWN.test(text)) || (up >= n / 2 && UP.test(text)) || FLAT.test(text) || MIXED.test(text)));
     if (!ok) return `direction: ${down} of ${n} lines fall, ${up} rise; the answer does not say so`;
     if (op === "direction") return;
@@ -328,8 +338,14 @@ export function checkNumeric(r, spec, truth) {
     if (/\b(half|halv\w*|third|quarter|doubl\w*|tripl\w*|times|fold)\b/i.test(text)) return;
     // Both ends given is as good as the percentage.
   }
-  const factors = [1, 1000, 1 / 1000, 1 / 1e6, 277.778, 0.2778, 1 / 277.778];
-  const stated = numbersIn(`${text}\n${op === "value" ? inTable : ""}`).filter((x) => !x.percent || truth.unit === "%");
+  // Another unit counts only when the reply names it: Gt or billion for Mt or million, TWh for EJ.
+  const everything = `${text}\n${inTable}\n${(r.blocks ?? []).map((b) => `${b.unit ?? ""} ${b.unitShort ?? ""} ${b.title ?? ""}`).join(" ")}`;
+  const factors = [1];
+  if (/\bGt|gigaton|billion|\bbn\b|thousand|\bTW\b|terawatt\b/i.test(everything)) factors.push(1000);
+  if (/\btrillion|\btn\b/i.test(everything)) factors.push(1000, 1e6);
+  if (/million|\bMt\b|\bMW\b/i.test(everything)) factors.push(1 / 1000, 1 / 1e6);
+  if (/TWh|terawatt/i.test(everything)) factors.push(1 / 277.778);
+  const stated = numbersIn(`${text}\n${op === "value" ? inTable : ""}`).filter((x) => (!x.percent || truth.unit === "%") && !COUNTED.test(x.after));
   const ok = stated.some((x) =>
     [x.value, -x.value].some((s) => factors.some((f) => {
       const y = s * f;
@@ -346,8 +362,14 @@ export function specific(r, expect = {}, truths = []) {
   const add = (id, detail = "") => problems.push({ id, detail });
   const seen = visible(r);
   if (expect.act && !list(expect.act).some((a) => acts[a](r))) add("act", `not ${list(expect.act).join(" or ")}`);
+  for (const a of expect.all ?? []) if (!acts[a](r)) add("act", `no ${a} in the answer`);
+  const mayList = ["tools", "page"];
+  if ((r.apps?.length ?? 0) > 0 && !isV2(r) && expect.act && !list(expect.act).some((a) => mayList.includes(a))) add("act", "answered with a list of tools");
+  const generic = ["chat", "offtopic"];
+  if (isGeneric(r) && !expect.generic && (expect.notGeneric || !list(expect.act).some((a) => generic.includes(a))))
+    add("generic", "says what it can do instead of answering");
   // A data answer to a question that is not about numbers is a wrong turn.
-  if (expect.act && !list(expect.act).some((a) => ["data", "unavailable", "study", "studies", "model", "models"].includes(a)) && hasPlanRows(r))
+  if (expect.act && !list(expect.act).some((a) => ["data", "unavailable", "study", "finding", "studies", "model", "models"].includes(a)) && hasPlanRows(r))
     add("act", "answered with a data query");
   if (expect.asksBack === false && asksBack(r)) add("asks-back", prose(r).slice(0, 80));
   if (expect.hasChart !== undefined && hasChart(r) !== expect.hasChart) add("chart", expect.hasChart ? "no chart" : "unwanted chart");
@@ -397,6 +419,12 @@ function selfTest() {
   const menu = { kind: "ask", text: "Which variable do you mean? These are the closest matches; search for others.", options: [{ id: "a", label: "A" }], trace: [] };
   test("bare menu", ids(menu).includes("bare-menu") && asksBack(menu));
   test("a headline question is still a menu", ids({ ...menu, headline: "Which variable?", text: "" }).includes("bare-menu"));
+  const can = { kind: "ask", text: "I can show IAMPARIS data, find a page or a tool, explain a concept, or pick the studies relevant to you.", options: [{ id: "a", label: "A" }] };
+  test("generic line suits a greeting", !isBareMenu(can) && !specific(can, { act: "chat" }).length);
+  test("generic line is no answer", specific(can, { act: "trust" }).length > 0);
+  test("a count is no value", checkNumeric({ headline: "", text: "6 series from 6 models" }, { op: "value" }, { values: [5, 7] }));
+  test("gigatonnes for Mt", !checkNumeric({ headline: "About 1.7 Gt.", text: "" }, { op: "value" }, { values: [1700, 1750] }));
+  test("defaults note is no no", checkNumeric({ text: "Not named, so assumed: the study." }, { op: "reaches" }, { values: [1722] }));
   test("a definition is no menu", !isBareMenu({ kind: "answer", text: "Net zero means emissions and removals balance." }));
   test("raw path", ids({ ...good, text: "Emissions|CO2 in EU" }).includes("raw-code"));
   test("raw scenario", ids({ ...good, text: "Current policies (PR_WWH_CP)" }).includes("raw-code"));
