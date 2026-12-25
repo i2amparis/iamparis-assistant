@@ -90,12 +90,13 @@ export function createApp(
   /** The local model; `null` answers by wording rules only. */
   model: Complete | null = complete,
 ) {
-  const app = new Hono<{ Variables: { session: string } }>();
+  const app = new Hono<{ Variables: { session: string; arrived: Request } }>();
   /** Conversations being answered, and the session each belongs to. */
   const busy = new Map<string, string>();
   const originAllowed = (origin: string, self: string) =>
     origin === self || config.origins.has(origin);
   app.use("*", async (c, next) => {
+    c.set("arrived", c.req.raw);
     const url = new URL(c.req.url);
     const origin = c.req.header("origin");
     if (!config.hosts.has(url.hostname) || (origin && !originAllowed(origin, url.origin)))
@@ -187,9 +188,11 @@ export function createApp(
       signal.addEventListener("abort", () => fail(signal.reason), { once: true }),
     );
     gone.catch(() => undefined);
-    const request = c.req.raw.signal;
-    if (request.aborted) leave();
-    else request.addEventListener("abort", leave, { once: true });
+    // The body limit wraps a request of unannounced length in a new one. When the first is cleaned up from
+    // memory the new one no longer hears the reader leave, so the first is listened to and held until the end.
+    const arrived = c.get("arrived");
+    if (arrived.signal.aborted) leave();
+    else arrived.signal.addEventListener("abort", leave, { once: true });
 
     const question = { id: randomUUID(), role: "user" as const, text };
     /** Add the question; one that was left unanswered and is asked again takes the place of the first. */
@@ -236,7 +239,7 @@ export function createApp(
       store.save(before);
     };
     const free = () => {
-      request.removeEventListener("abort", leave);
+      arrived.signal.removeEventListener("abort", leave);
       busy.delete(id);
     };
     busy.set(id, session);

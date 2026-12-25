@@ -1,3 +1,5 @@
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.ts";
 import { openStore } from "./db/store.ts";
@@ -164,6 +166,24 @@ describe("a reader who leaves", () => {
     expect(left.last).toBeUndefined();
     expect((await post(app, c.id, "hello")).status).toBe(200);
     expect((await read(app, c.id)).messages.map((m) => m.role)).toEqual(["user", "user", "assistant"]);
+  });
+  it.each([true, false])("hears it after memory was cleaned up while the model was busy (stream: %s)", async (stream) => {
+    // A request whose length is not announced is wrapped in a new one; the first must live on, or its signal goes silent.
+    setFlagsFromString("--expose-gc");
+    const clean = runInNewContext("gc") as () => void;
+    const { seen, model } = hanging();
+    const app = setup(nothing, model);
+    const c = await create(app);
+    const reader = new AbortController();
+    const turn = Promise.resolve(post(app, c.id, question, { signal: reader.signal, stream })).then((r) => r.text(), () => "");
+    await soon(() => expect(seen.asked).toBe(1));
+    for (let i = 0; i < 5; i++) {
+      clean();
+      await new Promise((ok) => setTimeout(ok, 5));
+    }
+    reader.abort();
+    await soon(() => expect(seen.stopped).toBe(1));
+    await turn;
   });
   it("starts no more lookups, and does not repeat a question that is asked again", async () => {
     let lookups = 0;
