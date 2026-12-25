@@ -4,6 +4,8 @@
     {
       "id": "what-is-iam-paris",
       "ask": [
+        "what does this tool do",
+        "what is this site about",
         "what is IAM PARIS",
         "what is this website",
         "what is this platform for",
@@ -62,6 +64,7 @@
     {
       "id": "where-to-start",
       "ask": [
+        "what topics can I explore here",
         "where do I start",
         "how do I get started",
         "I am new here",
@@ -181,6 +184,8 @@
     {
       "id": "funding",
       "ask": [
+        "who paid for this research",
+        "is this site run by the EU",
         "who funds this",
         "who pays for IAM PARIS",
         "how is the platform funded",
@@ -405,6 +410,7 @@
     {
       "id": "free",
       "ask": [
+        "do you charge for access",
         "is it free",
         "how much does it cost",
         "do I have to pay",
@@ -454,6 +460,8 @@
     {
       "id": "licence",
       "ask": [
+        "can I use a figure in my slides",
+        "do I need permission to use a chart",
         "what is the licence",
         "under what licence is the data",
         "can I reuse the data",
@@ -608,6 +616,9 @@
     {
       "id": "trust",
       "ask": [
+        "could these numbers be wrong",
+        "are these projections realistic",
+        "how reliable is this",
         "can I trust these numbers",
         "is this reliable",
         "how accurate is the data",
@@ -763,6 +774,8 @@
     {
       "id": "disagree",
       "ask": [
+        "why is there such a big spread between models",
+        "why do the models differ so much",
         "why do models disagree",
         "why are the results of the models different",
         "why do two models give different numbers",
@@ -812,6 +825,7 @@
     {
       "id": "which-model",
       "ask": [
+        "which model should I trust",
         "which model should I use",
         "which model is best",
         "what is the best model",
@@ -901,6 +915,8 @@
     {
       "id": "common-scenarios",
       "ask": [
+        "what does NDC_LTT mean",
+        "what is NDC_EI",
         "what is the difference between current policies and NDC scenarios",
         "current policies vs net zero scenario",
         "what do the scenario names mean",
@@ -1159,6 +1175,7 @@
     {
       "id": "countries",
       "ask": [
+        "which regions can I choose",
         "which countries are covered",
         "what regions do you have",
         "is my country included",
@@ -1207,6 +1224,7 @@
     {
       "id": "years",
       "ask": [
+        "until what year does the data go",
         "which years are covered",
         "what time period does the data cover",
         "how far into the future do the results go",
@@ -1390,6 +1408,8 @@
     {
       "id": "observed-data",
       "ask": [
+        "what are your sources",
+        "how were these numbers calculated",
         "is this real data",
         "are these measurements",
         "is this observed data",
@@ -1505,6 +1525,8 @@
     {
       "id": "read-band",
       "ask": [
+        "how should I interpret the band",
+        "what do the line and the band show",
         "what does the shaded band mean",
         "how do I read this chart",
         "what is the shaded area",
@@ -2013,6 +2035,7 @@
     {
       "id": "upload",
       "ask": [
+        "how can I upload a spreadsheet of model output",
         "how do I upload results",
         "can I submit my own results",
         "how do I contribute data",
@@ -2117,6 +2140,7 @@
     {
       "id": "add-model",
       "ask": [
+        "can my university put its model here",
         "how do I add my model",
         "can I add a model to the catalogue",
         "how do I register my model",
@@ -2378,6 +2402,8 @@
     {
       "id": "contact",
       "ask": [
+        "what is your email",
+        "who do I email with a problem",
         "how do I contact you",
         "what is your email address",
         "how can I get in touch",
@@ -2461,6 +2487,7 @@
     {
       "id": "privacy",
       "ask": [
+        "is my email address safe",
         "what data do you collect about me",
         "do you use cookies",
         "is my privacy protected",
@@ -2510,6 +2537,7 @@
     {
       "id": "chat-privacy",
       "ask": [
+        "do you store conversations",
         "are my chats stored",
         "do you keep what I type here",
         "is this conversation private",
@@ -2549,6 +2577,8 @@
     {
       "id": "language",
       "ask": [
+        "can you speak Greek",
+        "can I write in my own language",
         "is the site available in other languages",
         "can I read this in French",
         "do you have a Greek version",
@@ -2593,7 +2623,7 @@
         "give me example questions",
         "how do I use this assistant"
       ],
-      "patterns": ["^help( me)?( please)?\\W*$", "^\\?+$"],
+      "patterns": ["^(tell me )?what (do|can) you do\\W*$", "^help( me)?( please)?\\W*$", "^\\?+$"],
       "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
       "text": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
       "sources": [
@@ -2723,6 +2753,9 @@
     {
       "id": "assistant-trust",
       "ask": [
+        "why should I trust you",
+        "you gave me a wrong answer",
+        "that answer is wrong",
         "can I trust your answers",
         "do you make mistakes",
         "are your answers correct",

@@ -119,7 +119,11 @@ const PHRASES: [RegExp, string][] = [
 ];
 /** Subscript digits (CO₂) and accents are written plainly. */
 function clean(text: string) {
-  let out = text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']s\b/g, "");
+  let out = text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[’']s\b/g, "");
   for (const [pattern, word] of PHRASES) out = out.replace(pattern, word);
   return out;
 }
@@ -158,15 +162,19 @@ const STOP = new Set(
     "so some such t tell than that the their them then there these they this those to too up us ve " +
     "very want was we were what whats when where which who whom whose why will with would you your " +
     "about know explain describe say says said thing things something anything hi hello hey thanks ok okay " +
-    "also between both vs versus actually really exactly mean means different"
+    "also between both vs versus actually really exactly mean means different much many help helps " +
+    "worth use uses used using good bad green difference compare made make makes"
   ).split(" "),
 );
 const raw = (text: string) => clean(text).match(/[a-z0-9]+/g) ?? [];
-const tokens = (text: string) => raw(text).filter((w) => !STOP.has(w)).map(stem);
+const tokens = (text: string) =>
+  raw(text)
+    .filter((w) => !STOP.has(w))
+    .map(stem);
 
 /** What people say, and the words the site uses for it. Each word of a group finds the others. */
 const SYNONYMS = [
-  "transport transportation car vehicle ev truck road mobility aviation shipping",
+  "transport transportation car vehicle ev truck road mobility aviation shipping train rail plane flight ship bus",
   "afolu agriculture farming farm food land forest forestry livestock",
   "building house housing home heating cooling residential insulation",
   "industry industrial factory manufacturing steel cement chemical",
@@ -174,6 +182,7 @@ const SYNONYMS = [
   "solar photovoltaic pv",
   "warming temperature climate",
   "netzero decarbonization",
+  "ndc pledge commitment target",
   "ccs capture sequestration",
   "emission pollution co2 ghg",
   "cost expense price money investment",
@@ -307,16 +316,34 @@ const modelNames = Object.entries(knowledge.models).map(([id, model]) => ({
   full: raw(model.name).join(" "),
   family: family(model.name),
 }));
+/** Names that are also words: "how many times" does not ask about TIMES, nor "the forecast" about FORECAST. */
+const ORDINARY = new Set(
+  "atom chance dice euro forecast gem leap manage maple muse open times diva mario remind eu".split(
+    " ",
+  ),
+);
+const meant = (m: { id: string; family: string }, text: string) =>
+  !ORDINARY.has(m.family) ||
+  new RegExp(
+    `\\b${m.family.toUpperCase()}\\b|\\b${m.family} model\\b|\\bmodel ${m.family}\\b`,
+  ).test(text);
 /** Models a question names: the full name first, else every model of that family. */
 function namedModels(text: string): Set<string> {
   const said = ` ${raw(text).join(" ")} `;
-  const full = modelNames.filter((m) => m.full.length > 1 && said.includes(` ${m.full} `));
+  const full = modelNames.filter(
+    (m) => m.full.length > 1 && said.includes(` ${m.full} `) && meant(m, text),
+  );
   const inside = (m: (typeof full)[number]) =>
     full.some((o) => o !== m && ` ${o.full} `.includes(` ${m.full} `));
   const found = new Set(full.filter((m) => !inside(m)).map((m) => m.id));
   const families = new Set(full.map((m) => m.family));
   for (const m of modelNames)
-    if (m.family.length > 2 && !families.has(m.family) && said.includes(` ${m.family} `))
+    if (
+      m.family.length > 2 &&
+      !families.has(m.family) &&
+      said.includes(` ${m.family} `) &&
+      meant(m, text)
+    )
       found.add(m.id);
   return found;
 }
@@ -347,8 +374,24 @@ function allowed(passage: Passage, options: SearchOptions) {
 }
 const pageOf = (passage: Passage) => passage.path?.split(/[?#]/)[0] ?? passage.id;
 /** Asking what something leaves out: the coverage records answer that. */
-const GAPS = /\b(not|n't|cannot|without|lacks?|missing|limits?|limitations?|gaps?|weakness\w*|leaves? out)\b/i;
-const FINDINGS = /\b(find|found|findings?|results?|conclu\w+|say|says|show|shows|learn\w*|takeaways?|main message|summar\w+)\b/i;
+const GAPS =
+  /\b(not|n't|cannot|without|lacks?|missing|limits?|limitations?|gaps?|weakness\w*|leaves? out)\b/i;
+const FINDINGS =
+  /\b(find|found|findings?|results?|conclu\w+|say|says|show|shows|learn\w*|takeaways?|main message|summar\w+)\b/i;
+
+const COMPARE = /\b(compare|comparison|differ\w*|versus|vs|similar\w*)\b/i;
+const REFERENCE =
+  /\b(cit(e|es|ed|ing|ation)|references?|licen[cs]e\w*|authors?|papers?|publications?|published|doi|documents?|reuse)\b/i;
+const WHO = /\b(who|institut\w*|universit\w*|team|develop\w*)\b/i;
+const HOWTO =
+  /\b(upload\w*|dashboard|folders?|boards?|batch\w*|drafts?|publish\w*|roles?|editors?|admin\w*|tutorial|docs|documentation|chart\w*|insight pages?|columns?|file|delete|how (do|can|to))\b/i;
+/** Passages that hold a study's main findings. */
+const main = new Set(
+  passages.flatMap((passage, at) => {
+    const found = passage.study ? knowledge.studies[passage.study]?.findings : undefined;
+    return found?.some(({ text }) => passage.text.includes(text.slice(12))) ? [at] : [];
+  }),
+);
 
 /**
  * The passages that best answer a question, best first. With a `study`, `model` or `project` and
@@ -399,6 +442,9 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
   const projects = options.project ? new Set<string>() : namedProjects(query);
   const gaps = GAPS.test(query);
   const findings = FINDINGS.test(query);
+  const compare = COMPARE.test(query);
+  const reference = REFERENCE.test(query);
+  const howto = HOWTO.test(query);
   const hits: Hit[] = [];
   for (const [at, sum] of scores) {
     const passage = passages[at];
@@ -407,17 +453,31 @@ export function searchKnowledge(query: string, options: SearchOptions = {}): Hit
     let score = sum * (0.35 + 0.65 * Math.min(1, (matched.get(at) ?? 0) / (total || 1)));
     if (passage.model && models.has(passage.model)) {
       score *= 1.7;
-      if (gaps && passage.heading?.startsWith("Coverage")) score *= 1.5;
+      const overview = passage.heading === "Overview";
+      if (gaps && passage.heading?.startsWith("Coverage gaps")) score *= 3;
+      else if (WHO.test(query) && passage.id.endsWith(":overview")) score *= 4;
+      else if (overview && (compare || asked.length <= 2))
+        score *= passage.id.endsWith(":overview") ? 3.2 : 2;
+      else if (compare && passage.heading?.startsWith("Coverage")) score *= 1.4;
     } else if (models.size && passage.kind === "model") score *= 0.6;
     if (passage.kind === "project" && projects.has(passage.project!)) score *= 1.6;
     if (passage.kind === "study") {
       if (projects.has(passage.project!)) score *= 1.15;
+      if (!reference && passage.path?.endsWith("/library")) score *= 0.6;
+      if (main.has(at)) score *= findings ? 1.5 : 1.15;
+      score *= 1.15;
       // Papers and data lists support an answer; the study's own words are the answer.
       if (findings && passage.path?.endsWith("/policy_questions")) score *= 1.25;
     }
+    // The documentation is for people who publish here: it answers how, seldom what.
+    if (passage.kind === "docs" && !howto && !options.kinds) score *= 0.6;
     // There are three model passages to every other one, so an even match goes to the rest.
     if (passage.kind === "model" && !models.size && !options.kinds) score *= 0.8;
-    if (passage.kind === "glossary" && asked.length <= 3) score *= 1.25;
+    if (passage.kind === "glossary") {
+      if (asked.length <= 3) score *= 1.25;
+      // The question names the term itself.
+      if (tokens(passage.title).every((word) => asked.includes(word))) score *= 1.8;
+    }
     hits.push({ passage, score });
   }
   if (!hits.length) {
@@ -461,7 +521,7 @@ const CONCEPTS = new Map(
     "free cost costs pay paid payment charge fee fees subscription price paywall",
     "fund funds funded funding funder funders finance financed finances sponsor sponsors sponsored pays money",
     "cite citation citing cited reference referencing credit attribute attribution acknowledge",
-    "licence license licensing licences reuse reused republish permission permissions copyright commercial commercially",
+    "licence license licensing licences reuse reused republish copyright commercial commercially",
     "download downloads downloading export exporting csv excel xlsx spreadsheet",
     "upload uploads uploading submit submitting contribute contributing import send",
     "account register registration signup login login signin log sign",
@@ -475,8 +535,8 @@ const CONCEPTS = new Map(
     "current recent latest updated update date fresh old often",
     "platform site website portal page iamparis iampari",
     "band shaded shading shade range area envelope",
-    "disagree disagreement differ differs different differences diverge contradict vary varies",
-    "bot assistant chatbot ai chat you",
+    "disagree agree disagreement differ differs different differences diverge contradict vary varies",
+    "bot assistant chatbot ai chat chats conversation conversations you",
     "language languages translate translated translation french german greek spanish",
     "sector sectors",
     "api programmatic programmatically endpoint python script",
@@ -495,7 +555,7 @@ const FAQ_STOP = new Set(
     "a an and are as at be but by can could did do does for from had has have i if im in into is it its " +
     "just me my of on or our please so some that the their them there these they this those to us was we " +
     "were will with would your am s t ve ll re d about tell know want like would get give show should " +
-    "really actually exactly any all here hi hello hey thanks ok okay also much many very than then"
+    "really actually exactly any all here hi hello hey thanks ok okay also much many very than then such come may might don doesn isn aren won each other anything something"
   ).split(" "),
 );
 const faqTokens = (text: string) => [
@@ -508,11 +568,16 @@ const faqTokens = (text: string) => [
 const fill = (text: string) =>
   text.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
     key === "builtAt"
-      ? new Date(knowledge.builtAt).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
+      ? new Date(knowledge.builtAt).toLocaleDateString("en-GB", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        })
       : String(knowledge.totals[key] ?? ""),
   );
 const faqs = (read("faq") as { faqs: FaqRecord[] }).faqs.map((faq) => ({
   asks: faq.ask.map(faqTokens),
+  wordings: new Set(faq.ask.map((ask) => raw(ask).join(" "))),
   patterns: (faq.patterns ?? []).map((pattern) => new RegExp(pattern, "i")),
   faq: {
     id: faq.id,
@@ -524,21 +589,26 @@ const faqs = (read("faq") as { faqs: FaqRecord[] }).faqs.map((faq) => ({
 }));
 const faqFrequency = new Map<string, number>();
 for (const { asks } of faqs)
-  for (const word of new Set(asks.flat())) faqFrequency.set(word, (faqFrequency.get(word) ?? 0) + 1);
+  for (const word of new Set(asks.flat()))
+    faqFrequency.set(word, (faqFrequency.get(word) ?? 0) + 1);
 const faqWords = [...faqFrequency.keys()].filter((w) => w.length > 3 && w[0] !== "=");
 const conceptWords = [...CONCEPTS.keys()].filter((w) => w.length > 4);
 /** Rare words weigh more. One no question uses weighs most: it makes the message about something else. */
 const faqWeight = (word: string) => {
   const n = faqFrequency.get(word);
-  if (!n) return 3.2;
-  return 0.35 + Math.log(1 + faqs.length / n) * (/^(what|how|who|why|when|where|which)$/.test(word) ? 0.35 : 1);
+  // A word of climate and energy makes it a question for the studies.
+  if (!n) return related.has(word) || /\d/.test(word) ? 8 : postings.has(word) ? 6 : 3;
+  return (
+    0.35 +
+    Math.log(1 + faqs.length / n) * (/^(what|how|who|why|when|where|which)$/.test(word) ? 0.35 : 1)
+  );
 };
 const weigh = (words: Iterable<string>) => {
   let sum = 0;
   for (const word of words) sum += faqWeight(word);
   return sum;
 };
-const CONFIDENT = 0.66;
+const CONFIDENT = 0.7;
 const LEAD = 0.03;
 
 /** Every curated answer, for menus and tests. */
@@ -553,8 +623,12 @@ export const faqById = (id: string): Faq | undefined => faqs.find(({ faq }) => f
 export function matchFaq(text: string): { faq: Faq; score: number } | undefined {
   const plain = text.replace(/\s+/g, " ").trim();
   if (!plain || plain.length > 220) return undefined;
-  for (const { faq, patterns } of faqs)
-    if (patterns.some((pattern) => pattern.test(plain))) return { faq, score: 1 };
+  const words = raw(plain).join(" ");
+  for (const { faq, patterns, wordings } of faqs)
+    if (wordings.has(words) || patterns.some((pattern) => pattern.test(plain)))
+      return { faq, score: 1 };
+  // A question about one model or project is about that, whatever else it says.
+  if (namedModels(plain).size || namedProjects(plain).size) return undefined;
   const said = new Set(
     faqTokens(plain).map((word) => {
       if (word[0] === "=" || faqFrequency.has(word)) return word;
@@ -593,7 +667,19 @@ export function studyBrief(code: string): StudyBrief | undefined {
   if (!study) return undefined;
   const { title, path, project, summary, findings, questions } = study;
   const { models, years, status, licence, citation } = study;
-  return { title, path, project, summary, findings, questions, models, years, status, licence, citation };
+  return {
+    title,
+    path,
+    project,
+    summary,
+    findings,
+    questions,
+    models,
+    years,
+    status,
+    licence,
+    citation,
+  };
 }
 
 /** A model's record, for a profile or side by side with another. `id` as in the model registry. */
