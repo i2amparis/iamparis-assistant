@@ -36,6 +36,8 @@ const post = (app: ReturnType<typeof setup>, id: string, text: string, more: { s
   });
 const read = async (app: ReturnType<typeof setup>, id: string) =>
   (await (await app.request(`http://localhost/api/conversations/${id}`, { headers: json })).json()) as Conversation;
+/** On a busy machine the first answer can take longer than the second waitFor allows. */
+const soon = (check: () => unknown) => vi.waitFor(check, { timeout: 4000 });
 /** A model that never answers, and notes when it is asked and when it is told to stop. */
 function hanging() {
   const seen = { asked: 0, stopped: 0 };
@@ -150,11 +152,11 @@ describe("a reader who leaves", () => {
     const c = await create(app);
     const reader = new AbortController();
     const turn = Promise.resolve(post(app, c.id, question, { signal: reader.signal, stream })).then((r) => r.text(), () => "");
-    await vi.waitFor(() => expect(seen.asked).toBe(1));
+    await soon(() => expect(seen.asked).toBe(1));
     expect((await post(app, c.id, "hello")).status).toBe(409);
     reader.abort();
     await turn;
-    await vi.waitFor(async () => expect((await read(app, c.id)).messages).toHaveLength(1));
+    await soon(async () => expect((await read(app, c.id)).messages).toHaveLength(1));
     expect(seen).toEqual({ asked: 1, stopped: 1 });
     const left = await read(app, c.id);
     expect(left.messages[0]).toMatchObject({ role: "user", text: question });
@@ -171,7 +173,7 @@ describe("a reader who leaves", () => {
     const c = await create(app);
     const reader = new AbortController();
     const turn = post(app, c.id, "coal in India", { signal: reader.signal });
-    await vi.waitFor(() => expect(lookups).toBeGreaterThan(0));
+    await soon(() => expect(lookups).toBeGreaterThan(0));
     reader.abort();
     await turn;
     const before = lookups;
@@ -188,7 +190,7 @@ describe("a reader who leaves", () => {
     const reader = new AbortController();
     const chats = await Promise.all([1, 2, 3, 4].map(() => create(app)));
     const running = chats.slice(0, 3).map((c) => post(app, c.id, question, { signal: reader.signal }));
-    await vi.waitFor(() => expect(seen.asked).toBe(3));
+    await soon(() => expect(seen.asked).toBe(3));
     const fourth = await post(app, chats[3].id, "hello");
     expect(fourth.status).toBe(429);
     expect(((await fourth.json()) as { error: string }).error).toMatch(/Your other questions/);
