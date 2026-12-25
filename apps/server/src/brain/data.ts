@@ -192,7 +192,7 @@ export function topPlaces(rows: ResultRow[], scenario: string, wanted: string, l
       [...at].filter(([, m]) => m.size * 2 < most).map(([place, m]) => ({ region: [...m.values()][0].region, place, value: value([...m.values()]), year, change: Boolean(change), only: [...m.keys()].map(modelLabel) })),
     ),
     note: `Ranked among the ${covered.length} countries ${most > 2 ? `that at least ${few} of the models report` : "this study reports separately"}.${among.length ? ` ${and(among.slice(0, 4))} would rank here too, but fewer models report ${among.length === 1 ? "it" : "them"}.` : ""}`,
-    beyond: above.length && !change ? `${above.length > 3 ? `${above.slice(0, 3).join(", ")} and ${above.length - 3} more` : and(above)} ${above.length === 1 ? "comes" : "come"} out ${lowest ? "lower" : "higher"} still, but fewer than ${few} models report ${above.length === 1 ? "it" : "them"}.` : undefined,
+    beyond: above.length ? `${above.length > 3 ? `${above.slice(0, 3).join(", ")} and ${above.length - 3} more` : and(above)} ${change ? `${above.length === 1 ? "changes" : "change"} more` : `${above.length === 1 ? "comes" : "come"} out ${lowest ? "lower" : "higher"}`} still, but fewer than ${few} models report ${above.length === 1 ? "it" : "them"}.` : undefined,
   };
 }
 /** Slips in the reading of a message that its own words put right. */

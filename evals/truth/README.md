@@ -51,6 +51,9 @@ model; its 1,197 replies were first scored late in the work and then used to fin
 Of the 7 left there, 6 compare two scenarios a study does not have, which the reply says, and 1 is a sentence this check misreads.
 All runs are scored with the same version of `check.mjs`, which was itself corrected along the way: each change of a rule moved the
 "before" runs too. "Wrong" counts the kinds number, claim, count, sign, unit, model and scenario.
+After the rankings by change and the shares by place were added, the same questions were replayed (`replay7.check.md`: 12 of 335, one of them, q046, a
+reply this check misreads) and the grid again (10 of 1,197). These two new kinds of reply are not read by the check; four of their figures were
+recomputed separately from the published rows and matched.
 The large `grid*.json` files are not kept; `node evals/truth/grid.mjs` and the replay make them again.
 
 Not checked: charts, tables, stat blocks and follow-up buttons, and answers written from the study texts.
