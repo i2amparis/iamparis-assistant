@@ -11,7 +11,9 @@ const here = new URL("./results/", import.meta.url);
 const saved = JSON.parse(readFileSync(new URL(`${from}.json`, here), "utf8"));
 const lines = new Map<string, string>(saved.turns.map((t: { id: string; line?: string }) => [t.id, t.line ?? ""]));
 const api = liveResults();
-const todo = conversations.filter((c: { id: string }[]) => !only || only.split(",").includes(c[0].id));
+// A run without replies ("grid") brings its own questions.
+const asked: { id: string; q: string }[][] = saved.turns.some((t: { reply?: unknown; error?: string }) => t.reply || t.error) ? conversations : saved.turns.map((t: { id: string; q: string }) => [t]);
+const todo = asked.filter((c: { id: string }[]) => !only || only.split(",").includes(c[0].id));
 const done: Record<string, unknown>[] = [];
 let next = 0;
 async function worker() {

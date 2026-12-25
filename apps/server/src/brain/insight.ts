@@ -531,7 +531,7 @@ function secondScenario(story: Story, span: Span): Sentence | undefined {
   const a = medianAt(own, span.end);
   const b = medianAt(group, span.end);
   const phrase = upperFirst(scenarioPhrase(other));
-  if (Math.abs(b - a) < Math.max(Math.abs(a), Math.abs(b)) * 0.03)
+  if (Math.abs(b - a) < Math.max(Math.abs(a), Math.abs(b)) * 0.03 || (a === b) || (story.bare(a) === "0" && story.bare(b) === "0"))
     return { text: `${phrase} the picture is almost the same.`, rank: 3, para: 2 };
   const { bottom, high } = ends(group, span.end);
   return {
@@ -539,7 +539,7 @@ function secondScenario(story: Story, span: Span): Sentence | undefined {
       group.length > 2
         ? `${phrase} the ${middle(story)} is ${b > a ? "higher" : "lower"}, at ${story.say(b)} (range ${story.bare(bottom)} to ${story.bare(high)}).`
         : group.length === 2
-          ? `${phrase} the two give ${story.span(bottom, high)}.`
+          ? `${phrase} ${span.kept.length === 2 ? "the two" : "two models"} give ${story.span(bottom, high)}.`
           : `${phrase} the ${span.end} figure is ${b > a ? "higher" : "lower"}, at ${story.say(b)}.`,
     rank: 3,
     para: 2,
@@ -571,24 +571,33 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
     .filter((x): x is { s: Series; percent: number } => x.percent !== undefined)
     .sort((x, y) => y.percent - x.percent);
   const allFall = moves.length === n && moves.every((x) => x.percent <= -3);
+  const allRise = moves.length === n && moves.every((x) => x.percent >= 3 && x.percent < 100);
   const size = (percent: number) => `${percentOf(percent)}%`;
 
   // The middle of two models that are far apart is a figure neither of them gives.
   const growth = (s: Series) => at(s, end) / at(s, base);
   const apart =
-    n === 2 && kept.every((s) => at(s, base) > 0 && at(s, end) > 0) && Math.max(...kept.map(growth)) / Math.min(...kept.map(growth)) >= 1.5
+    n === 2 &&
+    kept.every((s) => at(s, base) > 0 && at(s, end) > 0) &&
+    // One moves and the other hardly does, or both move at a very different pace.
+    (Math.max(...kept.map(growth)) / Math.min(...kept.map(growth)) >= 1.5 || (up.length + down.length === 1 && moves[0].percent - moves.at(-1)!.percent >= 10))
       ? [...kept].sort((x, y) => growth(x) - growth(y))
       : undefined;
 
   let headline: string;
   if (split)
     headline = headlineOf(
-      `Models disagree on whether ${subject} ${story.verb("rise")} or ${story.verb("fall")} by ${end}`,
+      `Models disagree on whether ${subject} ${story.verb("rise")} or ${story.verb("fall")} ${story.range && base > 2020 ? `between ${base} and` : "by"} ${end}`,
       phrase && ` ${phrase}`,
     );
   else if (n === 2 && allFall && moves[0].percent - moves[1].percent >= 5)
     headline = headlineOf(
       `${subject} ${story.verb("fall")} by ${size(moves[0].percent).slice(0, -1)} to ${size(moves[1].percent)} between ${base} and ${end}`,
+      phrase && ` ${phrase}`,
+    );
+  else if (n === 2 && allRise && moves[0].percent - moves[1].percent >= 10 && !apart)
+    headline = headlineOf(
+      `${subject} ${story.verb(/energy|capacity|money/.test(story.info.kind) ? "grow" : "rise")} by ${size(moves[1].percent).slice(0, -1)} to ${size(moves[0].percent)} between ${base} and ${end}`,
       phrase && ` ${phrase}`,
     );
   else if (apart)
@@ -632,8 +641,12 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
     n === 1
       ? `${story.lone}, going ${path}${yearly} [1].`
           .replace("It, going", "It goes")
+          .replace(/(goes|, going) from 0 to 0[^[]*/, (_, how) => (how === "goes" ? "gives zero in both years " : ", with zero in both years "))
           // The headline had no room for the name.
+          .replace(/^No other model in this study has comparable results here\. It goes /, headline.includes(story.model(kept[0].model)) ? "$&" : `No other model in this study has comparable results here. ${story.model(kept[0].model)} goes `)
           .replace(/^It (is|goes) /, headline.includes(story.model(kept[0].model)) ? "It $1 " : `${story.model(kept[0].model)} $1 `)
+      : n === 2 && kept.every((s) => at(s, base) === 0 && at(s, end) === 0)
+        ? `Both ${kept.map((s) => story.model(s.model)).join(" and ")} give zero in both years [1].`
       : n === 2
         ? `${kept
             .map(
@@ -718,7 +731,7 @@ function composeValue(story: Story): Partial<Insight> {
         : `${owner} is about the same as in ${base}.`);
   const who =
     n === 1
-      ? `${story.input.assumed.includes("modelName") ? (story.others || story.models.length > 1 ? `No other model in this study has comparable results for ${end}` : "No other model in this study covers this") : `This is what ${story.model(shown[0].model)} gives`} [1].`
+      ? `${story.input.assumed.includes("modelName") ? (story.others || story.models.length > 1 ? `No other model in this study has comparable results for ${end}` : (headline.includes(story.model(shown[0].model)) ? "No other model in this study covers this" : `${story.model(shown[0].model)} is the only model in this study that covers this`)) : `This is what ${story.model(shown[0].model)} gives`} [1].`
       : n === 2
         ? `${same ? `${story.model(top.model)} and ${story.model(low.model)} agree on this` : `${story.model(top.model)} gives the higher figure and ${story.model(low.model)} the lower`} [1].`
         : same
@@ -983,9 +996,13 @@ function composePeak(story: Story, highest: boolean): Partial<Insight> {
   const long = open ? everyone.filter((s) => lastOf(s) >= 2080) : [];
   const horizon = Math.min(...long.map(lastOf));
   const turnsLate = (among: Series[]) => {
-    const years = yearsOf(among).filter((y) => y >= 2020 && y <= horizon && among.every((s) => has(s, y)));
+    const years = yearsOf(among).filter((y) => y <= horizon && among.every((s) => has(s, y)));
     const path = years.map((y) => ({ y, v: medianAt(among, y) }));
     const best = path.reduce((a, b) => ((highest ? b.v > a.v : b.v < a.v) ? b : a), path[0]);
+    // Three models that run on, and lie below the others until then, do not say when all of them peak.
+    const until = everyone.filter((s) => has(s, close));
+    const now = until.length ? medianAt(until, close) : undefined;
+    if (best && among.length > 1 && now !== undefined && (highest ? best.v < now * 0.95 : best.v > now * 1.05) && now > 0) return undefined;
     return best && best.y > close && best.y < horizon ? best.y : undefined;
   };
   // The middle of one path that peaked long ago and one that peaks late says nothing.
@@ -1011,7 +1028,7 @@ function composePeak(story: Story, highest: boolean): Partial<Insight> {
   const { subject, phrase } = story;
   const info = story.info;
   const before = common.at(-2);
-  const nearlyLevel = before !== undefined && Math.abs(value - medianAt(kept, before)) < Math.abs(value) * 0.0015 * (end - before);
+  const nearlyLevel = before !== undefined && Math.abs(value - medianAt(kept, before)) <= Math.abs(value) * 0.0015 * (end - before);
   const headline =
     year === end && nearlyLevel
       ? headlineOf(
@@ -1042,14 +1059,16 @@ function composePeak(story: Story, highest: boolean): Partial<Insight> {
           kept.length === 1
             ? `This is what ${story.model(kept[0].model)} gives [1].`
             : years.length === 1
-              ? `All ${count(kept.length)} models put it in ${years[0]} [1].`
+              ? `${kept.length === 2 ? "Both" : `All ${count(kept.length)}`} models put it in ${years[0]} [1].`
               : `That is the ${middle(story)} of ${modelsIn(story, kept)}; one by one, their ${highest ? "highest" : "lowest"} years run from ${years[0]} to ${years.at(-1)} [1].`,
         rank: 1,
       },
       {
         text:
           kept.length > 1
-            ? `In ${end} they give ${story.span(bottom, high)}.`
+            ? kept.length > 2 && bottom >= 0 && high > at(byValue(kept, end)[1], end) * 2.5
+              ? `Results for ${end} run from ${story.bare(bottom)} (${story.model(byValue(kept, end).at(-1)!.model)}) to ${story.say(high)} (${story.model(byValue(kept, end)[0].model)}).`
+              : `In ${end} they give ${story.span(bottom, high)}.`
             : year === end
               ? `In ${end} it gives ${story.say(value)}.`
               : `By ${end} it is at ${story.say(medianAt(kept, end))}.`,
@@ -1101,7 +1120,7 @@ function composeCompare(story: Story): Partial<Insight> {
   const [top, low] = [ranked[0], ranked.at(-1)!];
   const extra = story.extraFor([top.amount, low.amount]);
   const gap = top.amount - low.amount;
-  const level = gap < Math.max(Math.abs(top.amount), Math.abs(low.amount)) * 0.03;
+  const level = gap < Math.max(Math.abs(top.amount), Math.abs(low.amount)) * 0.03 || (story.bare(top.amount) === "0" && story.bare(low.amount) === "0");
   const ratio = low.amount > 0 && !story.unit.absolute ? top.amount / low.amount : undefined;
   const infoOf = (i: Ranked) => story.infoOf(by, i.value);
   const model = (i: Ranked, m: string) =>
@@ -1505,7 +1524,7 @@ function composeAgreement(story: Story): Partial<Insight> {
       },
       n > 2 && { text: `The ${middle(story)} of the ${count(n)} is ${story.say(value)}.`, rank: 3 },
       odd.length > 0 && {
-        text: `Most move the same way from ${base}; ${list(odd.map((s) => story.model(s.model)))} ${odd.length === 1 ? "goes" : "go"} the other way.`,
+        text: `${(Math.max(up.length, down.length) * 2 > n ? "Most move the same way" : `${upperFirst(count(Math.max(up.length, down.length)))} ${up.length >= down.length ? "rise" : "fall"}`)} from ${base}; ${list(odd.map((s) => story.model(s.model)))} ${odd.length === 1 ? "goes" : "go"} the other way.`,
         rank: 2,
       },
       flat.length > 0 &&
@@ -2056,6 +2075,8 @@ export function composeInsight(given: InsightInput): Insight {
       ? share
     : overtakes && (story.variables.length === 2 || story.regions.length === 2)
       ? composeCrossing(story)
+    : (ask === "highest" || ask === "lowest") && !several && story.models.length === 1 && /\bmodels?\b/i.test(question)
+      ? composeValue(story)
     : ask === "highest" || ask === "lowest"
       ? composeRank(story, ask === "highest")
       : ask === "when"

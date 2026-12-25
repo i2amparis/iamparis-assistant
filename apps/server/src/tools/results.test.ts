@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ResultRow } from "../shared/types.ts";
 import { canonicalUnit } from "./curation.ts";
-import { withoutGaps, yearsNotRun } from "./results.ts";
+import { withoutDust, withoutGaps, yearsNotRun } from "./results.ts";
 
 const row = (variable: string, years: Record<string, number | null>, modelName = "TIAM"): ResultRow => ({
   workspace_code: "eu-headed",
@@ -40,4 +40,11 @@ it("reads spellings of one unit as the same", () => {
   expect(canonicalUnit("GW/yr", "Capacity|Electricity|Wind")).toBe("GW");
   expect(canonicalUnit("GW/yr", "Capacity Additions|Electricity|Wind")).toBe("GW/yr");
   expect(canonicalUnit("Mt CO2/yr")).not.toBe(canonicalUnit("Mt CO2-equiv/yr"));
+});
+
+describe("withoutDust", () => {
+  it("reads what a solver leaves behind as 0 and keeps small results", () => {
+    const row = (unit: string, v: number) => ({ workspace_code: "a", modelName: "m", scenario: "s", region: "DEU", variable: "x", unit, years: { 2050: v } });
+    expect(withoutDust([row("EJ/yr", 0.000015), row("EJ/yr", 0.0003), row("million", 0.00001)]).map((r) => r.years[2050])).toEqual([0, 0.0003, 0.00001]);
+  });
 });

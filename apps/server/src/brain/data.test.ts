@@ -139,3 +139,13 @@ describe("the question behind the reading", () => {
     expect(topPlaces(rows, "PR_CurPol_CP", "2030", false, 3).rows.map((r) => r.region)).toEqual(["ITA", "ESP", "POL"]);
   });
 });
+
+describe("two models that move apart", () => {
+  const plan = (rows: ResultRow[]) => buildPlan({ filters: { workspace_code: ["world-headed"], variable: ["Emissions|CO2"], region: ["CHN"], modelName: ["gcam", "muse"], scenario: ["PR_CurPol_CP"] }, years: [], goal: "" }, rows);
+  const told = (a: number, b: number) =>
+    composeInsight({ plan: plan([row("gcam", { 2020: 100, 2050: a }, { region: "CHN", variable: "Emissions|CO2", unit: "Mt CO2/yr" }), row("muse", { 2020: 100, 2050: b }, { region: "CHN", variable: "Emissions|CO2", unit: "Mt CO2/yr" })]), ask: "trend", question: "CO2 emissions in China", assumed: ["modelName", "scenario"], years: [] }).headline;
+  it("does not give a middle that neither of them has", () => {
+    expect(told(72, 101)).toMatch(/fall by about 28% in GCAM but stay roughly level in MUSE/);
+    expect(told(106, 125)).toMatch(/rise by 6 to 25%/);
+  });
+});

@@ -440,6 +440,12 @@ export async function findData(
       loaded = loaded.filter((r) => !gone.includes(r.variable));
     }
   }
+  // Land-use emissions of exactly 0 in every year mean the model has no land in it.
+  const landless = [...new Set(loaded.map((r) => r.modelName))].filter((m) => loaded.every((r) => r.modelName !== m || (/AFOLU|^Land Cover/.test(r.variable) && Object.values(r.years).every((v) => Math.abs(v ?? 0) < 0.01))));
+  if (landless.length && loaded.some((r) => !landless.includes(r.modelName))) {
+    loaded = loaded.filter((r) => !landless.includes(r.modelName));
+    euNote.push(`${landless.map(modelLabel).join(" and ")} ${landless.length === 1 ? "reports" : "report"} 0 in every year, which means land use is not modelled there, and ${landless.length === 1 ? "is" : "are"} left out.`);
+  }
   const same = oneUnit(loaded);
   let { rows } = same;
   const notes = [...euNote, ...same.notes];

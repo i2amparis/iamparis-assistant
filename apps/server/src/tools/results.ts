@@ -69,6 +69,15 @@ export function withoutGaps<T extends ResultRow>(rows: T[], notRun: Set<string> 
   });
 }
 
+/** 15 tonnes of CO2 or 0.000015 EJ in a country is what a solver leaves behind, not a result. */
+export function withoutDust<T extends ResultRow>(rows: T[]): T[] {
+  return rows.map((row) => {
+    const dust = /^EJ\b/.test(row.unit) ? 2e-5 : /^(Mt|GW)\b/.test(row.unit) ? 1e-4 : 0;
+    if (!dust || !Object.values(row.years).some((v) => v && Math.abs(v) < dust)) return row;
+    return { ...row, years: Object.fromEntries(Object.entries(row.years).map(([y, v]) => [y, v && Math.abs(v) < dust ? 0 : v])) };
+  });
+}
+
 /** Read bounded JSON from the configured results service; redirects are refused. */
 async function post(path: string, body: unknown): Promise<unknown> {
   const response = await fetch(`${config.resultsUrl.replace(/\/$/, "")}${path}`, {
@@ -169,7 +178,7 @@ export function liveResults(): Results {
       // Only results with a 0 among real values can have such gaps.
       const codes = [...new Set(read.filter((r) => Object.values(r.years).some((v) => v === 0) && Object.values(r.years).some(Boolean)).flatMap((r) => r.workspace_code ?? []))];
       const notRun = new Set((await Promise.all(codes.map(notRunIn))).flatMap((s) => [...s]));
-      return withoutGaps(read, notRun);
+      return withoutDust(withoutGaps(read, notRun));
     },
   };
 }

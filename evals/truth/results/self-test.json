@@ -1,25 +1,25 @@
 {
- "run": "replay5",
+ "run": "replay6",
  "seen": {
   "a number 12% up": {
-   "tried": 1528,
-   "caught": 1520
+   "tried": 1535,
+   "caught": 1527
   },
   "direction": {
-   "tried": 265,
-   "caught": 264
+   "tried": 267,
+   "caught": 266
   },
   "model name": {
-   "tried": 177,
-   "caught": 169
+   "tried": 178,
+   "caught": 170
   },
   "unit": {
-   "tried": 410,
-   "caught": 409
+   "tried": 412,
+   "caught": 411
   },
   "count": {
-   "tried": 168,
-   "caught": 167
+   "tried": 170,
+   "caught": 169
   }
  },
  "missed": [
