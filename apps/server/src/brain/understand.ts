@@ -321,6 +321,9 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.years = Array.from({ length: Number(typed[0]) - 2000 + 1 }, (_, i) => String(2000 + i));
   }
   const policy = /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i;
+  // A year is no model, and a sector or fuel no scenario.
+  out.models = out.models.filter((m) => !/^(19|20|21)\d\d$/.test(m.trim()));
+  read = { ...read, scenarios: read.scenarios.filter((s) => !/^(the )?(transport\w*|buildings?|industry|power|electricity|energy|agriculture|land use|solar|wind|coal|gas|oil|nuclear|hydrogen|renewables?|emissions?)( sector)?$/i.test(s.trim())) };
   // A scenario nobody spoke of was made up; other words for one have to name one as well.
   out.scenarios = read.scenarios.filter((s) => {
     if (/^\d{4}$/.test(s.trim())) return false;
@@ -451,6 +454,14 @@ function settle(out: Request, text: string, before?: Request): void {
   if (out.act === "data" && !yearsIn(text).length && /\b(shock|recycl\w+|relocat\w+|pipelines?|reus\w+|circular\w*|prosumer\w*|citizens?)\b/i.test(text) && (searchKnowledge(text, { limit: 1, kinds: ["study"] })[0]?.score ?? 0) >= 18) out.act = "study";
   // The pandemic has a study of its own.
   if (["data", "explain"].includes(out.act) && /\b(covid\w*|corona\w*|pandemic|lockdowns?)\b/i.test(text)) out.act = "study";
+  // "How does global temperature change?" is a number the results hold.
+  if (["study", "explain", "studies"].includes(out.act) && /\b(temperatures?|warming)\b/i.test(text) && /^\s*(and |so )?(how (does|do|will|did|much|far)|what (is|will) (the )?(global )?(temperature|warming))\b/i.test(text) && /\b(chang\w*|ris\w+|rose|increas\w*|develop\w*|evolv\w*|grow\w*|go up|be|get|by|in) ?/i.test(text) && !/\b(stud(y|ies)|affect\w*|influence\w*|impact\w*|damage\w*|measured|models? (work|calculate)|calculated)\b/i.test(text))
+    Object.assign(out, { act: "data", ask: yearsIn(text).length === 1 ? "value" : "trend", topic: "global mean temperature", places: said.length ? said : ["World"] });
+  if (out.act === "data") {
+    // All greenhouse gases, not CO2 alone, and the scenario that was named.
+    if (/\b(greenhouse|ghgs?)\b/i.test(text) && !/greenhouse|ghg/i.test(out.topic)) out.topic = /\bemissions?\b/i.test(out.topic) ? out.topic.replace(/\b(co2 |carbon )?emissions?\b/i, "greenhouse gas emissions") : `greenhouse gas ${out.topic || "emissions"}`;
+    if (/\blong[- ]term (targets?|goals?|strateg\w+)\b/i.test(text) && !out.scenarios.some((s) => /long|ltt|lts/i.test(s))) out.scenarios = [...out.scenarios, "long-term targets"];
+  }
   if (out.act !== "data") return;
   const added = before?.act === "data" ? /^\s*and (?!in\b|for\b|the\b|what\b|how\b)([a-z ]+)\??$/i.exec(text)?.[1] : undefined;
   if (added && candidatePaths(added).length && candidatePaths(out.topic)[0] === candidatePaths(before!.topic)[0]) out.topic = added.trim();

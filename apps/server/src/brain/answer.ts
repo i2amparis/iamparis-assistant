@@ -233,7 +233,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const cards = unique([...passageCards(near.map((h) => h.passage)).slice(0, 2), ...(tool ? [appToCard(tool.id)!] : [])]);
     return {
       kind: "answer",
-      headline: `IAM PARIS has no published results on ${topic || "that"}${place ? ` for ${place}` : ""}.`,
+      headline: `IAM PARIS has no published results on ${topic || "that"}${place ? ` for ${placeName(place)}` : ""}.`,
       text: cards.length ? "These come closest." : "It covers emissions, energy, electricity, prices and the economy from climate and energy models.",
       blocks: cards.length ? [{ type: "cards", items: cards }] : [],
       followups: [
@@ -261,7 +261,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       .replace(/\s+/g, " ");
     const same = { ...request, act: "data" as const, topic: before!.topic, ask: ask as Request["ask"], years, by: "rules" as const };
     let reply: Draftless;
-    if (!named.length && !request.models.length) reply = await data({ ...same, places: europe ? ["EU"] : [], models: [] }, { as: europe && !/\beu|europe/i.test(goal) ? `${goal} in the EU` : goal, question: goal });
+    const again = europe && !/\beu|europe/i.test(goal) ? `${goal} in the EU` : goal;
+    if (named.length < 2) reply = await data({ ...same, places: europe ? ["EU"] : [] }, { as: again, question: goal, among: named[0] });
     else {
       const ranked = [...new Set((lastDraft?.filters.region ?? []).map(regionLabel))].filter((p) => !/^(world|eu)$/i.test(p));
       const topic = `${ask} ${before!.topic}`;
@@ -330,8 +331,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         const offer = ["World", "EU", ...names].filter((r, i, all) => all.indexOf(r) === i && (found.places!.includes(r) || names.includes(r)));
         return {
           kind: "answer",
-          headline: `No study here publishes ${found.topic} for ${found.place}.`,
-          text: `It is published for ${plural(found.places.length, "other region")}${offer.length ? `, such as ${joined(offer.slice(0, 4))}` : ""}.`,
+          headline: `No study here publishes ${found.topic} for ${placeName(found.place)}.`,
+          text: offer.length && found.places.length <= 3 ? `It is published for ${joined(offer.map((p) => placeName(p)))} only.` : `It is published for ${plural(found.places.length, "other region")}${offer.length ? `, such as ${joined(offer.slice(0, 4).map((p) => placeName(p)))}` : ""}.`,
           followups: offer.slice(0, 3).map((r) => say(`${upper(found.topic)} for ${r}`)),
         };
       }
@@ -348,15 +349,20 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       reply.text = `${reply.headline} ${reply.text}`;
       reply.headline = `These results stop at ${end}, so there is nothing after it.`;
     }
-    if (extra.among) {
+    if (extra.among && found.standing) {
+      const list = found.standing.filter((x) => !x.only);
+      const at = list.findIndex((x) => x.place === extra.among);
+      const own = found.standing.find((x) => x.only && x.place === extra.among);
       const scenario = found.plan.filters.scenario?.[0];
-      const year = request.years[0] ?? "2050";
-      const list = levels(found.plan.rows.filter((r) => r.scenario === scenario), "region", year).sort((a, b) => (request.ask === "lowest" ? a.value - b.value : b.value - a.value));
-      const at = list.findIndex((x) => regionLabel(x.of) === extra.among);
-      if (at >= 0) {
-        const nth = ["highest", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][at] ?? "last";
-        reply.text = `${reply.headline} ${reply.text}`;
-        reply.headline = `${upper(placeName(list[at].of))} is ${at ? nth : request.ask === "lowest" ? "the lowest" : "the highest"} of these ${list.length} countries in ${year}, at ${round(list[at].value)} ${found.plan.rows[0].unit.replace(/\/yr\b/, " a year")}${scenario ? ` under ${lowerFirst(scenarioName(scenario))}` : ""}.`;
+      const under = scenario ? ` under ${lowerFirst(scenarioName(scenario))}` : "";
+      const nth = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
+      reply.text = `${reply.headline} ${reply.text}`;
+      const unit = found.plan.rows[0].unit.replace(/\/yr\b/, " a year");
+      if (own) reply.headline = `${upper(placeName(own.region))} is not ranked, because only ${joined(own.only!)} ${own.only!.length === 1 ? "reports" : "report"} it: ${own.change ? `a change of ${round(own.value)} ${unit} from 2020 to ${own.year}` : `${round(own.value)} ${unit} in ${own.year}`}${under}.`;
+      else if (at < 0) reply.headline = `${upper(placeName(extra.among))} is not in this ranking: these models do not report it on its own.`;
+      else {
+        const { region, value, year, change } = list[at];
+        reply.headline = `${upper(placeName(region))} ranks ${nth(at + 1)} of ${list.length} countries in ${year}, ${change ? `with a change of ${round(value)} ${unit} from 2020` : `at ${round(value)} ${unit}`}${under}.`;
       }
     }
     // "When does China stop using coal": the end is not in sight, and that is the answer.
@@ -1874,7 +1880,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         const what = seen.variable.length === 1 ? lowerFirst(variableName(seen.variable[0])) : "this comparison";
         return {
           ...own,
-          headline: `${upper(label(list[at].of))} is ${/last|lowest/.test(nth) || at >= words.length ? "last" : words[at]} of the ${list.length} shown for ${what} in ${year}, at ${round(list[at].value)} ${unit}${seen.scenario?.[0] ? ` under ${lowerFirst(scenarioName(seen.scenario[0]))}` : ""}.`,
+          headline: `${upper(label(list[at].of))} is ${nth === "lowest" ? "the lowest" : /last/.test(nth) || at >= words.length ? "last" : words[at]} of the ${list.length} shown for ${what} in ${year}, at ${round(list[at].value)} ${unit}${seen.scenario?.[0] ? ` under ${lowerFirst(scenarioName(seen.scenario[0]))}` : ""}.`,
           text: `The order: ${joined(list.slice(0, 8).map((x) => `${label(x.of)} ${round(x.value)}`))} [1].`,
           followups: [...(at + 1 < Math.min(list.length, words.length) ? [say(`Who is ${words[at + 1]}?`)] : []), say("How far do the models agree?")],
         };
@@ -2224,6 +2230,15 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       conversation.draft = undefined;
       return { kind: "help", headline: "Done, we start fresh.", text: "What would you like to know?", followups: smallTalk("hello")!.followups };
     }
+    // "How does it work" and "studies on that" mean what was just described, not this assistant or more of the same.
+    const saidNow = text.replace(/[?!.\s]+$/, "").replace(/^(and|so|ok|okay)[, ]+/i, "").toLowerCase();
+    if (before?.act === "model" && last?.model && before.models.length < 2 && /^(how does (it|this|that) work|(the |any )?(other|similar) models?( like (it|this|that))?|models? like (it|this|that))$/.test(saidNow)) {
+      const step = await moves(saidNow);
+      if (step) return step;
+    }
+    if (before?.act === "tool" && /^(any |the |which |what |are there (any )?)?stud(y|ies) (on|about|for|with) (it|that|this|the same( subject| topic)?|them)$/.test(saidNow)) return listStudies(asked("studies", before.topic));
+    const sayOf = before?.act === "study" && last?.study ? /^what (?:does|did) (?:it|this|the study|they) (?:say|find|show|conclude) (?:about|on) (.+)$/.exec(saidNow)?.[1] : undefined;
+    if (sayOf) return aboutStudy(asked("study", sayOf), last!.study);
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
     const named = await onSubject();

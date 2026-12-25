@@ -174,3 +174,18 @@ describe("what a few words add to the talk", () => {
     expect(onlyScope("and today?")).toBe(true);
   });
 });
+
+describe("what the message says stays in the request", () => {
+  it("keeps the gases and the scenario that were named", () => {
+    expect(guard(line("data | trend | CO2 emissions | EU | - | - | -"), "greenhouse gas emissions in the EU").topic).toMatch(/greenhouse gas/i);
+    expect(guard(line("data | trend | CO2 emissions | EU | - | - | -"), "EU emissions under long-term targets").scenarios).toEqual(["long-term targets"]);
+  });
+  it("takes no sector for a scenario and no year for a model", () => {
+    const read = guard(line("data | value | CO2 emissions | EU | 2030 | transport | 2030"), "CO2 emissions from transport in the EU in 2030");
+    expect(read).toMatchObject({ models: [], scenarios: [] });
+  });
+  it("answers how the temperature changes with numbers", () => {
+    expect(guard(line("explain | - | global temperature | - | - | - | -"), "How does global temperature change?")).toMatchObject({ act: "data", topic: "global mean temperature", places: ["World"] });
+    expect(guard(line("study | - | temperature and health | - | - | - | -"), "How does temperature affect health?").act).toBe("study");
+  });
+});
