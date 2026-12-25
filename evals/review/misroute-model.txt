@@ -143,20 +143,20 @@ PLAIN      Show me gas in the EU after the war
              => data | trend | energy policy | Greece | - | - | -
              -> [result] Final energy use in Greece falls by 11 to 86% between 2020 and 2050 under current policies. || E3ME goes from 0.68 to 0.61 EJ; ICES goes from 7.6 to 1 EJ [1]. Un
 PLAIN      Study in the EU shows coal is falling, right?
-             -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
+             -> [studies] 14 studies are about EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current
 PLAIN      Studies on whether nuclear is needed
-             -> [studies] 6 studies fit whether nuclear is needed; start with “Circularity in EU plastic packaging”. || Picked by what they write about. Circular economy measures in PET 
+             -> [studies] 6 studies are about whether nuclear is needed; start with “Circularity in EU plastic packaging”. || Picked by what they write about. Circular economy measures i
 PLAIN      Studies for a course on energy policy
-             -> [studies] 5 studies fit a course on energy policy; start with “Decarbonization potentials of energy citizens”. || Picked by what they write about. Coupling clustering alg
+             -> [studies] 5 studies are about a course on energy policy; start with “Decarbonization potentials of energy citizens”. || Picked by what they write about. Coupling clusteri
 FAQ:language Any studies in Greek?
              -> [answer] The site is in English only. || It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when
 PLAIN      Study with the most models
              -> [studies] IAM PARIS publishes 28 studies; these four are the usual place to start. || Tell me your country, sector or topic and I will narrow them down.
 PLAIN      Studies with GCAM
-             -> [studies] 5 studies fit GCAM; start with “Index decomposition analysis”. || Picked by what they write about. An assessment of current policy and net-zero emissions scenar
+             -> [studies] 5 studies are about GCAM; start with “Index decomposition analysis”. || Picked by what they write about. An assessment of current policy and net-zero emissions 
   read     Studies in 2024
              => studies | - | studies in 2024 | - | - | - | 2024
-             -> [studies] 6 studies fit studies in 2024; start with “Global impacts of NDCs”. || Picked by what they write about. An analysis of the transformative changes of Nationally 
+             -> [studies] 6 studies are about studies in 2024; start with “Global impacts of NDCs”. || Picked by what they write about. An analysis of the transformative changes of Natio
   read     List studies in order of date
              => studies | - | studies by date | - | - | - | -
              -> [studies] IAM PARIS publishes 28 studies; these four are the usual place to start. || Tell me your country, sector or topic and I will narrow them down.
@@ -240,7 +240,7 @@ PLAIN      Show me dashboards about emissions
              -> [apps] 4 tools fit; Climate Risk Dashboard is the closest match. || The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on
   read     Show me the studies on Greece
              => studies | - | Greece | Greece | - | - | -
-             -> [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Gr
+             -> [studies] 3 studies are about Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems
   read     Where is the sustainable development goal?
              => study | - | sustainable development goal | - | - | - | -
              -> [answer] The sustainable development goals are 17 in total. || NATEM has indicators for 9 of them [1].
@@ -258,7 +258,7 @@ PAGE       Where can I find datasets?
              -> [navigation] This opens the results page. || Every study here has its data to filter and download. Datasets made by others are in the application library.
   read     Where can I find the model results?
              => platform | - | finding model results | - | - | - | -
-             -> [answer] On the Results page, you can find the model results for a study. || The Results page lists the policy questions answered with models, and you can open a study to
+             -> [answer] On the Results page, you can find the model results by opening a study to read its Findings, explore its data, or cite it. || The data can be charted and downloa
 PAGE       I want to see results
              -> [navigation] This opens the results page. || All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
 PAGE       I want to see a chart builder
@@ -280,7 +280,7 @@ PAGE       Open a project
              -> [navigation] This opens the projects page. || The research projects that publish their studies here.
   read     Where can I find studies for the EU?
              => studies | - | EU studies | EU | - | - | -
-             -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
+             -> [studies] 14 studies are about EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current
   read     Show me where the models are
              => model | - | where are the models | - | - | - | -
              -> [answer] IAM PARIS documents 70 models. || The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the stud
@@ -305,7 +305,7 @@ FAQ:what-is-iam-paris Explain it
              -> [answer] HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS. || EPU-NTUA is a research unit of the National Technical University of Athens. The studi
   read     help me with my homework on coal
              => studies | - | coal | - | - | - | -
-             -> [studies] 5 studies fit coal; start with “Where is the EU headed?”. || Picked by what they write about. A stakeholder-driven model inter-comparison assessing where the EU
+             -> [studies] 5 studies are about coal; start with “Where is the EU headed?”. || Picked by what they write about. A stakeholder-driven model inter-comparison assessing where 
 
 ## afterdata
   read     Is it true that nuclear is dangerous?
@@ -343,8 +343,8 @@ PLAIN      What about a world without fossil models?
 PLAIN      How does GCAM differ from TIAM and do they agree?
              -> [result] Under current policies, all six models show CO2 emissions in the EU falling by 2050, but they differ on how much. || In 2050, GCAM is lowest at 0.94 billion tonn
   read     Do the studies agree with models of the IPCC?
-             => study | - | IPCC models | - | - | - | -
-             -> [answer] “Where is the EU headed?” does not say this in its published text. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its curr
+             => data | agreement | co2 emissions | World | - | IPCC models | -
+             -> [result] Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes. || This study has no “IPCC models” scenario for this, so its
   read     Only if Germany cooperates
              => data | trend | co2 emissions change eu | Germany | - | - | -
              -> [result] CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME. || It is the only model in this study that covers thi
@@ -361,13 +361,13 @@ PLAIN      same for me in Greece
              -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
   read     Is that a lot of studies?
              => studies | - | number of studies | EU | - | - | -
-             -> [studies] 14 studies fit EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current clima
+             -> [studies] 14 studies are about EU; start with “Where is the EU headed?”. || A stakeholder-driven model inter-comparison assessing where the EU is headed given its current
   read     Write a summary of the IPCC
              => study | - | IPCC | - | - | - | -
              -> [answer] The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990. || The 40% target is within reach, but the 55% target is 
   read     What drives the plot of emissions?
              => explain | - | what drives emissions | EU | - | - | -
-             -> [answer] Power generation drives emissions in the electricity supply sector. || Renewables reduce emissions by varying amounts across models [1].
+             -> [answer] The plot of emissions is driven by power generation in the electricity supply sector. || Source: Index decomposition analysis: What levers are employed by the mo
   read     Show me the results
              => data | trend | co2 emissions change eu | EU | - | - | -
              -> [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 
@@ -384,13 +384,13 @@ FAQ:need-account Do I need an account to download?
              -> [answer] Reading, charting and downloading need no account. || An account lets a team save charts in folders, upload results and publish studies. An administrator decides
   read     Are you sure this website is safe?
              => platform | - | website security | - | - | - | -
-             -> [answer] The site uses Google Analytics and Microsoft Clarity to see how it is used, and you can change your choice at any time. || Open Cookie settings on the privacy pa
+             -> [answer] Yes, the site uses Google Analytics and Microsoft Clarity to track usage in anonymised form. || IP addresses are recorded only in anonymised form [1]. The websit
   read     Can you visualise land use maps?
              => tool | - | land use maps | - | - | - | -
              -> [apps] 8 tools of type interactive maps fit; Climate Central Data Tools is the closest match. || Climate Central communicates climate change science, effects, and solutio
   read     Without models how do we know?
-             => explain | - | how models help | - | - | - | -
-             -> [answer] I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool. || Ask in ordinary words, such as how much CO2 the EU
+             => explain | - | how models are used | - | - | - | -
+             -> [answer] I could not find an answer to that on IAM PARIS. || These pages are the closest. The team can answer the rest through the contact page.
   read     How do I share this with a colleague?
              => platform | - | sharing data | - | - | - | -
              -> [answer] Make the folder public in the Studio, then send the link. || Anyone can open it without an account [1].
@@ -419,7 +419,7 @@ FAQ:forgot-password Which way is faster to change my password?
              => data | trend | budget for farmers | EU | - | - | -
              -> [answer] IAM PARIS has no published results on budget for farmers. || These come closest.
   read     In percent of GDP, what does it cost?
-             => data | trend | cost of CO2 emissions reduction | EU | - | - | -
+             => data | trend | cost of CO2 emissions change in EU | EU | - | - | -
              -> [result] There are no separate numbers for cost; this is the whole it belongs to. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policie
 FAQ:old-platform Previous version of the report
              -> [answer] The previous version is still online at old.i2am-paris.eu. || The footer of this site links to it. If something you used there is missing here, tell the team.

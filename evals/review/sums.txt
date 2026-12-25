@@ -34,13 +34,13 @@
     [answer] Fairly sure: 5 models end close together. || The numbers are copied exactly from the published results. What is uncertain is the future: they are projections under stated assumptions, not forecasts.
 
 > Which country has the highest CO2 emissions per person?
-    [result] Taiwan has the highest CO2 emissions per person of 14 countries in 2050: 18 tonnes under current policies. || Next: Russia 13, South Korea 12, the United States 9.6, Canada 9.4 and Japan 7.5. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals.
+    [result] Taiwan has the highest CO2 emissions per person of 14 countries in 2050: 18 tonnes under current policies. || Next: Russia 13, South Korea 12, the United States 9.6, Canada 9.4 and Japan 7.5. I divide the published total by the published population, model by model, and take the median [1]. Only countries with both figures are ranked. The chart shows the totals.
 
 > Which countries have the lowest emissions per capita in the EU?
-    [result] Sweden has the lowest CO2 emissions per person of 9 countries in 2050: 2.5 tonnes under current policies. || Next: France 3, Spain 3.9, Finland 4.5, Poland 4.7 and Italy 5. I divide the published total by the published population, model by model [1]. The chart shows the totals.
+    [result] Sweden has the lowest CO2 emissions per person of 9 countries in 2050: 2.5 tonnes under current policies. || Next: France 3, Spain 3.9, Finland 4.5, Poland 4.7 and Italy 5. I divide the published total by the published population, model by model [1]. Only countries with both figures are ranked. The chart shows the totals.
 
 > Who emits the most CO2 per person in 2030?
-    [result] Taiwan has the highest CO2 emissions per person of 14 countries in 2030: 15 tonnes under current policies. || Next: South Korea 15, Canada 13, Russia 13, the United States 12 and Australia 10. Saudi Arabia (16) and Iceland (16) would rank first, but fewer models report them. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals.
+    [result] Taiwan has the highest CO2 emissions per person of 14 countries in 2030: 15 tonnes under current policies. || Next: South Korea 15, Canada 13, Russia 13, the United States 12 and Australia 10. Saudi Arabia (16) and Iceland (16) would rank first, but fewer models report them. I divide the published total by the published population, model by model, and take the median [1]. Only countries with both figures are ranked. The chart shows the totals.
 
 > CO2 emissions per person in India under NDC pledges
     [result] Per person, CO2 emissions in India come to 3.2 tonnes in 2050 under NDC pledges. || In 2020 it was 2. I divide the published total by the published population, model by model, and take the median [1]. The chart shows the totals.
