@@ -265,6 +265,9 @@ describe("searchKnowledge", () => {
     ["what do floods at the coast cost", "decipher:checked-flood-costs"],
     ["does making cement cost more in future", "silesia-case:checked-"],
     ["would one of your researchers speak at our event", "page:checked-present-to-us"],
+    ["Do reusable bottles save plastic?", "plastic-packaging:checked-reuse"],
+    ["are European climate laws strong enough", "eu-headed:checked-eu-2030-target"],
+    ["Who asked the experts about financing costs?", "study-6:checked-method"],
   ])("finds the fact in plain words: %s", (question, id) => {
     expect(searchKnowledge(question, { limit: 1 })[0].passage.id).toContain(id);
   });

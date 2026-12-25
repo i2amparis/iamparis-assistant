@@ -1,0 +1,26 @@
+# A third fresh set, written after the last fixes and never tuned for.
+h.01 | Would a national pledge be enough to clean up the world's power stations?
+h.02 | Is it better for Greece to plan its energy centrally?
+h.03 | What makes solar panels pay off faster in Paris?
+h.04 | Can planting trees solve climate change?
+h.05 | Is a circular car industry worth the effort?
+h.06 | What happens to the port of Rotterdam when chemicals go green?
+h.07 | Did recovery money after the pandemic help the climate in India?
+h.08 | How much of our power sector progress is due to renewables rather than nuclear?
+h.09 | Can Europe live without imported energy?
+h.10 | What did the study on energy citizens in Greece and the Netherlands do?
+h.11 | What is the main result of EU path to net zero?
+h.12 | How was the glass industry studied?
+h.13 | What are the main findings of Cost of capital evolution effects on regional mitigation pathways?
+h.14 | What question does Where is the EU headed? answer?
+h.15 | Give me one number from Industrial transformation
+h.16 | Does expensive borrowing hold back green energy?
+h.17 | My login does not work any more
+h.18 | Do I have to pay for any of this?
+h.19 | Can I print a chart for a poster?
+h.20 | Which paper should I reference for a study?
+h.21 | Is my upload visible to everyone straight away?
+h.22 | Who funds you?
+h.23 | Is the site available in Greek?
+h.24 | Are these figures up to date?
+h.25 | What is a scenario?

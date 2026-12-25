@@ -1,0 +1,31 @@
+# A second fresh set, written after the fixes and never tuned for.
+g.01 | Is going vegetarian good for the climate?
+g.02 | Do we need new forests to reach net zero?
+g.03 | Who benefits if Greek households install their own solar panels?
+g.04 | Will clean steel cost more?
+g.05 | Is Poland ready to capture CO2 from cement plants?
+g.06 | What happens to European factories if climate rules get stricter?
+g.07 | Are the EU's climate laws strong enough?
+g.08 | How should a government spend a green recovery budget?
+g.09 | Can the paper industry live without gas?
+g.10 | Do reusable bottles save plastic?
+g.11 | Does the energy transition need rare metals?
+g.12 | How big a difference would keeping all climate promises make?
+g.13 | What is the main finding of People-centered national energy systems?
+g.14 | How did the Industrial transformation study work?
+g.15 | What did Tech-constrained EU pathways to net zero look at? | How was it done?
+g.16 | What did Implications of EU steel industry relocation find?
+g.17 | What is the headline number of Decarbonising the Port of Rotterdam?
+g.18 | Which experts were asked in the cost of capital study?
+g.19 | Explain the AFOLU study to me simply
+g.20 | What does the Danish solar study say?
+g.21 | I cannot get into my account
+g.22 | Is there a mobile version?
+g.23 | May my students use these graphs in their theses?
+g.24 | Can you send me updates by email?
+g.25 | Who sees the messages I send you?
+g.26 | How do I know a number here is right?
+g.27 | Where do I send a complaint?
+g.28 | Can we host our own model results with you?
+g.29 | What does Gt stand for?
+g.30 | How much coal does Germany burn in 2030?

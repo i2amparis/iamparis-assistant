@@ -471,7 +471,9 @@
         "am I allowed to republish a figure",
         "what are the terms of use",
         "is this creative commons",
-        "copyright of the results"
+        "copyright of the results",
+        "may my students use these graphs in their theses",
+        "can I use a chart in my thesis"
       ],
       "headline": "The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own.",
       "text": "The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
@@ -2064,7 +2066,8 @@
         "can I add my scenario data",
         "how to import results",
         "I want to upload a file",
-        "how can my team publish results here"
+        "how can my team publish results here",
+        "where do I submit our results"
       ],
       "headline": "Sign in with an editor account, open Results in the dashboard and choose Upload results.",
       "text": "The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
@@ -2439,7 +2442,10 @@
         "is there a support address",
         "who can I ask for help",
         "where do I send feedback",
-        "how can I talk to a human"
+        "how can I talk to a human",
+        "where do I send a complaint",
+        "who do I complain to",
+        "I want to make a complaint"
       ],
       "headline": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page.",
       "text": "The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
@@ -2925,7 +2931,8 @@
         "how do I follow the project",
         "any webinars or workshops",
         "how can I stay informed about new studies",
-        "can I get an alert when a new study appears"
+        "can I get an alert when a new study appears",
+        "can you send me updates by email"
       ],
       "headline": "The site has no newsletter or events page.",
       "text": "Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
@@ -3115,7 +3122,9 @@
         "can I change my password",
         "my password does not work",
         "forgot my login",
-        "I cannot remember my password"
+        "I cannot remember my password",
+        "I cannot get into my account",
+        "I am locked out of my account"
       ],
       "patterns": ["\\b(forgot|forgotten|remember|lost|reset|change)\\b.{0,20}\\bpassword\\b"],
       "headline": "Write to iamparis-contact@holisticsa.gr and the team will help you back in.",
@@ -4078,7 +4087,8 @@
           "repo": "data/knowledge.json",
           "quote": "increased secondary steel production, hydrogen or natural gas-based iron ore reduction, and carbon capture and storage (CCS)"
         }
-      ]
+      ],
+      "heading": "Background"
     },
     {
       "id": "on-smaller-cars",
@@ -4297,7 +4307,7 @@
         "are CO2 pipelines worth it for the cement industry",
         "does delaying carbon storage save money"
       ],
-      "headline": "Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest 60% more by 2040.",
+      "headline": "Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million.",
       "text": "That is €820 million instead of €510 million, because plants have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
       "sources": [
         {
@@ -4578,6 +4588,26 @@
         ]
       }
     ],
+    "energy-systems": [
+      {
+        "text": "For Greece, a national plan with less rooftop solar is €4.8 billion cheaper by 2050 than a decentralised power system.",
+        "evidence": [
+          "Overall, the energy planning in the BAU case will lead to cost savings of 4.8 billion €"
+        ]
+      },
+      {
+        "text": "A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power.",
+        "evidence": [
+          "the total capacity in the BAU case is expected to increase by 76.9 GW by 2050 compared to 2025, while the Decentralized case projects a higher growth of 101.6 GW"
+        ]
+      },
+      {
+        "text": "People who put solar panels on their roof early gain the most.",
+        "evidence": [
+          "those who invest in solar rooftop PV sooner can reap greater socioeconomic benefits"
+        ]
+      }
+    ],
     "study-6": [
       {
         "text": "If countries keep their pledges and long-term targets, the results match scenarios that keep warming to about 2 °C; with less ambition they match scenarios above 2 °C.",
@@ -4648,7 +4678,11 @@
     {
       "study": "eu-headed",
       "id": "eu-2030-target",
-      "ask": ["Is the EU on track for its 55% climate target?"],
+      "ask": [
+        "Is the EU on track for its 55% climate target?",
+        "Are the climate laws of the EU strong enough?",
+        "Do European climate policies go far enough?"
+      ],
       "text": "With the policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.",
       "evidence": [
         "GHG emissions reduction in 2030 will range between −39% and −51%, compared to 1990 levels",
@@ -4860,6 +4894,23 @@
       "evidence": [
         "Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035, as the carbon price penalises unabated emissions faster than capture can be installed"
       ]
+    },
+    {
+      "study": "circularity-in-eu-plastic-packaging",
+      "id": "reuse",
+      "ask": ["Do reusable bottles save plastic?", "Is reuse better than recycling for packaging?"],
+      "text": "Reusable bottles save new plastic, although more plastic is in circulation. A reusable bottle weighs nearly two and a half times as much as a single-use one, so total PET need is 55% higher in 2050 than with recycling alone, but demand for virgin PET is 20% lower.",
+      "evidence": [
+        "it weighs nearly two and a half times a 42 g single-use bottle",
+        "55% higher. Yet R2's demand for virgin PET is 20% lower"
+      ]
+    },
+    {
+      "study": "study-4",
+      "id": "results",
+      "ask": ["What did the study on moving steel production find?"],
+      "text": "The study's page does not state its results in words. It says that preliminary results were presented in December 2023; the figures are on its Data page.",
+      "evidence": ["with preliminary results presented in December 2023"]
     }
   ]
 }

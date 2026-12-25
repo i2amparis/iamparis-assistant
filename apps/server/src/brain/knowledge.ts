@@ -79,6 +79,8 @@ type ModelRecord = ModelSheet & { projects: string[] };
 type FaqRecord = Omit<Faq, "sources"> & {
   /** Set when the answer is about a study's subject rather than the platform: `code` of the study. */
   study?: string;
+  /** What the passage is called in the search, when it is not a main finding. */
+  heading?: string;
   ask: string[];
   /** Regular expressions that settle the match, for wordings too short to compare. */
   patterns?: string[];
@@ -125,9 +127,9 @@ const passages: Passage[] = [
   ...curated.notes.map(({ study, id, text, ask, heading }) =>
     plainly(study, id, text, ask, heading),
   ),
-  ...curated.faqs.flatMap(({ study, id, ask, headline, text, sources }): Passage[] => {
+  ...curated.faqs.flatMap(({ study, id, ask, heading, headline, text, sources }): Passage[] => {
     const said = `${headline} ${text}`;
-    if (study) return [plainly(study, id, said, ask)];
+    if (study) return [plainly(study, id, said, ask, heading)];
     const page = sources.find(({ path }) => path);
     if (!page || said.includes("{{builtAt}}")) return [];
     askedAs.set(`page:checked-${id}`, ask.join(" "));
