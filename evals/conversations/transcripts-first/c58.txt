@@ -1,0 +1,55 @@
+c58 policy 
+
+1> ¿Cuánto CO2 emite España en 2030?
+  want: Gives Spain's CO2 in 2030.
+[result 3796ms] **CO2 emissions in Spain fall to about 255 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 14% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 247 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2030   [The model wrote: data | trend | CO2 emissions | Spain | - | - | 2030]
+
+2> ¿y en 2050?
+  want: Spain in 2050.
+[result 3016ms] **CO2 emissions in Spain fall to about 197 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2050   [The model wrote: data | value | CO2 emissions | Spain | - | - | 2050]
+
+3> ¿por qué?
+  want: Reasons, in relation to Spain's decline.
+[help 4006ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+4> in english please
+  want: Same in English.
+[result 94ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes. “Current policies” means that climate policies already in place continue.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) 
+
+5> what about Portugal
+  want: Portugal, same quantity.
+[result 2848ms] **CO2 emissions in Portugal fall to about 42 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 29% lower than in 2020.
+
+Under NDC pledges the 2050 figure is lower, at 38 million tonnes.
+  chart: CO2 emissions in Portugal million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Portugal · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Portugal} | How does it change over time? {How do CO2 emissions in Portugal change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Portugal | - | - | 2050   [The model wrote: data | value | CO2 emissions | Portugal | - | - | 2050]

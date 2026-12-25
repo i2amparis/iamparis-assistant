@@ -1,0 +1,38 @@
+c26 firsttime 
+
+1> what is a scenario
+  want: Defines scenario.
+[answer 3ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
+  read as: (fixed route) answer:scenario
+
+2> like what?
+  want: Gives examples of scenarios used here.
+[help 373ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+3> which is the most realistic
+  want: Says scenarios have no probabilities, and what current policies means.
+[answer 2318ms] **MUSE is the most realistic model because it uses agents to model investment decisions in each sector, capturing the most important features for each sector.** It is a hybrid modular approach that allows for more realistic representation of energy system transitions [1].
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: MUSE: Economic rationale and model solution
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | which model is most realistic | - | - | - | -   [The model wrote: model | - | which model is most realistic | - | - | - | -]
+
+4> show me that one for the world
+  want: Shows world emissions under current policies.
+[answer 4872ms] **MUSE-Global is a global model that characterises 28 regions of the world and runs from 2010 to 2100.** It can be used to explore how to mitigate climate change given realistic constraints and frictions on system change [1]. It has been applied to show that slightly sub-optimal transition pathways may be more likely to succeed than optimal ones [1].
+  cards: MUSE (/models/45); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: MUSE: Overview
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | which model is most realistic | World | - | - | -   [The model wrote: model | - | which model is most realistic | World | - | - | -]
+
+5> and the best case
+  want: World emissions under the most ambitious scenario.
+[answer 1491ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: MicroGridsPy (/models/44); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | which model is most realistic | World | - | best case | -   [The model wrote: explain | - | which model is most realistic | World | - | best case | -]

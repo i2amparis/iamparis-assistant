@@ -69,15 +69,17 @@ export function yearsIn(text: string): string[] {
 
 /** The line the model writes and reads back: "data | trend | CO2 emissions | EU | - | - | 2050". */
 export function lineOf(r: Request): string {
+  // A published path has bars of its own.
+  const safe = (v: string) => v.replace(/\|/g, "¦");
   const years =
     r.years.length > 2 ? `${r.years[0]}-${r.years.at(-1)}` : r.years.join(", ");
-  return [r.act, r.ask, r.topic, r.places.join(", "), r.models.join(", "), r.scenarios.join(", "), years]
+  return [r.act, r.ask, safe(r.topic ?? ""), r.places.join(", "), r.models.join(", "), safe(r.scenarios.join(", ")), years]
     .map((v) => v || "-")
     .join(" | ");
 }
 
 export function parseLine(line: string, confidence = 1): Request | undefined {
-  const [act, ask, topic, places, models, scenarios, years] = line.split("|").map((v) => v.trim());
+  const [act, ask, topic, places, models, scenarios, years] = line.split("|").map((v) => v.trim().replace(/¦/g, "|"));
   if (!(acts as readonly string[]).includes(act) || topic === undefined) return undefined;
   return {
     act: act as Act,
@@ -218,7 +220,31 @@ export function guard(read: Request, text: string, before?: Request): Request {
     out.ask = out.ask === "value" ? "trend" : out.ask;
     out.years = Array.from({ length: Number(typed[0]) - 2000 + 1 }, (_, i) => String(2000 + i));
   }
+  // A scenario nobody spoke of was made up.
+  out.scenarios = read.scenarios.filter((s) => {
+    const own = wordsOf(s).filter((w) => w.length > 2 && !["scenario", "scenarios", "the", "and", "with"].includes(w));
+    return !own.length || own.some((w) => wordsOf(text).some((t) => t.startsWith(w.slice(0, 5)) || w.startsWith(t) && t.length > 3)) || own.some((w) => earlier.includes(w)) || /\b(ndcs?|pledges?|promis\w+|polic\w+|targets?|net[- ]?zero|baseline|ltt|lts|business as usual|bau|paris|ambitio\w+|1\.5|2 ?°)/i.test(text);
+  });
+  // A list of studies was shown and now a quantity is named: numbers for the same place.
+  if (before?.act === "studies" && ["studies", "study", "explain", "tool", "model"].includes(out.act) && candidatePaths(text).length && text.split(/\s+/).length <= 9 && !/\b(stud(y|ies)|papers?|reports?|tools?|apps?|models?|find|found|why|how do|what is)\b/i.test(text))
+    Object.assign(out, { act: "data", ask: "trend", places: placesIn(text).length ? placesIn(text) : before.places });
   settle(out, text, before);
+  // "Drop India", "France, not Italy".
+  const gone = /\b(not|drop|remove|without|except|excluding|exclude|minus|leave out|take out)\s+(.+)$/i.exec(text)?.[2];
+  if (gone && out.act === "data") {
+    const [places, models] = [placesIn(gone), modelsNamed(gone)];
+    if (places.length) {
+      const kept = [...new Set([...placesIn(text), ...(/\bnot\b/i.test(text) ? [] : (before?.places ?? []))])].filter((p) => !places.includes(p));
+      if (kept.length) out.places = kept;
+    }
+    if (models.length) out.models = (out.models.length ? out.models : (before?.models ?? [])).filter((m) => !models.some((g) => m.toLowerCase().startsWith(g.toLowerCase())));
+  }
+  // "Only after 2030": from there on.
+  const since = /\b(?:after|beyond|from|since|post)[- ]((?:19|20)\d\d)\b(?!\s*(?:to|until|-))/i.exec(text)?.[1];
+  if (since && out.act === "data" && typed.length === 1 && Number(since) >= 2025) {
+    out.years = Array.from({ length: 2100 - Number(since) + 1 }, (_, i) => String(Number(since) + i));
+    if (out.ask === "value" || out.ask === "when") out.ask = "trend";
+  }
   if (out.act === "data" && !out.ask) out.ask = typed.length === 1 ? "value" : "trend";
   if (out.act === "data" && out.ask === "value" && out.years.length !== 1) out.ask = "trend";
   // "Net zero emissions in the EU in the net zero study" wants the numbers, not the summary.

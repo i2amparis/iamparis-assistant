@@ -1,0 +1,62 @@
+c36 policy 
+
+1> transport emissions in France
+  want: Transport CO2 for France.
+[result 2159ms] **CO2 emissions from transport in France fall by 28 to 59% between 2020 and 2050 under current policies.** E3ME goes from 142 to 59 million tonnes; ICES goes from 293 to 212 million tonnes [1].
+
+Under NDC pledges the two give 54 to 255 million tonnes.
+  chart: CO2 emissions from transport in France million tonnes of CO2 a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from transport · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions from transport in France?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from transport in France} | And worldwide? {Show global CO2 emissions from transport}
+  read as: data | trend | transport emissions | France | - | - | -   [The model wrote: data | trend | transport emissions | France | - | - | -]
+
+2> no, freight only
+  want: Freight transport emissions or energy, or says only what exists.
+[result 1013ms] **CO2 emissions from transport in France fall by 28 to 59% between 2020 and 2050 under current policies.** There are no separate numbers for freight, so this covers the whole sector.
+
+E3ME goes from 142 to 59 million tonnes; ICES goes from 293 to 212 million tonnes [1].
+
+Under NDC pledges the two give 54 to 255 million tonnes.
+  chart: CO2 emissions from transport in France million tonnes of CO2 a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from transport · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions from transport in France?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from transport in France} | And worldwide? {Show global CO2 emissions from transport}
+  read as: data | trend | freight transport emissions | France | - | - | -   [The model wrote: data | trend | freight transport emissions | France | - | - | -]
+
+3> ok, passenger
+  want: Passenger transport for France.
+[result 1157ms] **CO2 emissions from transport in France fall by 28 to 59% between 2020 and 2050 under current policies.** E3ME goes from 142 to 59 million tonnes; ICES goes from 293 to 212 million tonnes [1].
+
+Under NDC pledges the two give 54 to 255 million tonnes.
+  chart: CO2 emissions from transport in France million tonnes of CO2 a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from transport · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions from transport in France?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from transport in France} | And worldwide? {Show global CO2 emissions from transport}
+  read as: data | trend | passenger transport emissions | France | - | - | -   [The model wrote: data | trend | passenger transport emissions | France | - | - | -]
+
+4> and buildings?
+  want: Buildings emissions for France.
+[result 637ms] **Energy use in buildings in France falls by about 5% between 2020 and 2050 under current policies.** E3ME goes from 2.4 to 2.2 EJ; ICES goes from 3.3 to 3.3 EJ [1]. The low point comes earlier, around 2035.
+
+Under NDC pledges the picture is almost the same.
+  chart: Energy use in buildings in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in buildings · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in buildings in France} | And worldwide? {Show energy use in buildings worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | buildings | France | - | - | -   [The model wrote: data | trend | passenger transport emissions | France | - | - | -]
+
+5> which sector is the biggest
+  want: Ranks sectors of France's emissions.
+[result 773ms] **Transport is the largest of the four in CO2 emissions from energy in France in 2050, at 135 million tonnes, against 34 for industry.** In between: buildings at 52 and electricity (supply) at 34 million tonnes [1]. Each figure is the midpoint of the same two models; the table gives their range.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in France million tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 218 , 135 , −38% , 58.6 to 212 // Buildings , 103 , 52.2 , −49% , 34 to 70.3 // Electricity (supply) , 65.6 , 34.4 , −47% , 19.6 to 49.3 // Industry , 41.9 , 34.4 , −18% , 32.4 to 36.3
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions from electricity generation, CO2 emissions from transport and CO2 emissions from industry in France} | Only electricity (supply) {Show CO2 emissions from electricity generation in France}
+  read as: data | trend | biggest sector | France | - | - | -   [The model wrote: data | trend | biggest sector | France | - | - | -]

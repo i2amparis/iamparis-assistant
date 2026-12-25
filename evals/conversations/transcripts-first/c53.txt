@@ -1,0 +1,71 @@
+c53 analyst 
+
+1> wind and solar in Denmark 2030
+  want: Wind and solar for Denmark in 2030.
+[result 3609ms] **Wind is 95 times as large as solar in electricity generation in Denmark in 2030: 0.095 against 0.001 EJ under current policies.** Both figures come from E3ME, 0.095 EJ and 0.001 [1].
+
+From 2020, wind grows by 36% and solar falls by 75%.
+  chart: Wind and solar in electricity generation in Denmark exajoules a year 2 lines: Wind; Solar
+  table: Variable , 2020 , 2030 , Change // Wind , 0.07 , 0.095 , +36% // Solar , 0.004 , 0.001 , −75%
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation, solar electricity generation · region=Denmark · ~modelName=E3ME · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare wind electricity generation and solar electricity generation in Denmark} | Only wind {Show wind electricity generation in Denmark}
+  read as: data | value | wind and solar electricity generation | Denmark | - | - | 2030   [The model wrote: data | trend | wind and solar electricity generation | Denmark | - | - | 2030]
+
+2> capacity not generation
+  want: Capacity in GW.
+[result 3674ms] **Wind is 6 times as large as solar in power generation capacity in Denmark in 2030: 7.4 against 1.2 GW.** Across the two models that cover both, the midpoint is 7.4 GW (range 6.7 to 8.1) for wind and 1.2 (1 to 1.5) for solar [1]. Both models give the higher figure for wind.
+
+From 2020, wind grows by 24% and solar grows by 26%.
+  chart: Wind and solar in power generation capacity in Denmark gigawatts 4 lines: EU-TIMES, wind; NEMESIS, wind; EU-TIMES, solar; NEMESIS, solar
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Wind , 5.96 , 7.37 , +24% , 6.67 to 8.08 // Solar , 0.975 , 1.23 , +26% , 1.01 to 1.45
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity, solar capacity · region=Denmark · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021 · years=2030
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | Compare them over time {Compare wind capacity and solar capacity in Denmark} | Only wind {Show wind capacity in Denmark}
+  read as: data | value | wind and solar capacity | Denmark | - | - | 2030   [The model wrote: data | value | wind and solar capacity | Denmark | - | - | 2030]
+
+3> add Sweden
+  want: Denmark and Sweden.
+[result 3569ms] **Wind is 6 times as large as solar in power generation capacity in Denmark in 2030: 7.4 against 1.2 GW.** Across the two models that cover both, the midpoint is 7.4 GW (range 6.7 to 8.1) for wind and 1.2 (1 to 1.5) for solar [1]. Both models give the higher figure for wind.
+
+From 2020, wind grows by 24% and solar grows by 26%.
+  chart: Wind and solar in power generation capacity in Denmark gigawatts 4 lines: EU-TIMES, wind; NEMESIS, wind; EU-TIMES, solar; NEMESIS, solar
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Wind , 5.96 , 7.37 , +24% , 6.67 to 8.08 // Solar , 0.975 , 1.23 , +26% , 1.01 to 1.45
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity, solar capacity · region=Denmark, Sweden · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021 · years=2030
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | Compare them over time {Compare wind capacity and solar capacity in Denmark} | Only wind {Show wind capacity in Denmark}
+  read as: data | value | wind and solar capacity | Denmark, Sweden | - | - | 2030   [The model wrote: data | value | wind and solar capacity | Denmark, Sweden | - | - | 2030]
+
+4> remove Denmark
+  want: Sweden only.
+[result 4028ms] **Wind is 25 times as large as solar in power generation capacity in Sweden in 2030: 12 against 0.48 GW.** Across the two models that cover both, the midpoint is 12 GW (range 11 to 13) for wind and 0.48 (0.22 to 0.75) for solar [1]. Both models give the higher figure for wind.
+
+From 2020, wind grows by 33% and solar grows by 59%.
+  chart: Wind and solar in power generation capacity in Sweden gigawatts 4 lines: EU-TIMES, wind; NEMESIS, wind; EU-TIMES, solar; NEMESIS, solar
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Wind , 9.2 , 12.2 , +33% , 11.5 to 12.9 // Solar , 0.304 , 0.484 , +59% , 0.218 to 0.749
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity, solar capacity · region=Sweden, Denmark · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021 · years=2030
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | Compare them over time {Compare wind capacity and solar capacity in Sweden} | Only wind {Show wind capacity in Sweden}
+  read as: data | value | wind and solar capacity | Sweden, Denmark | - | - | 2030   [The model wrote: data | value | wind and solar capacity | Sweden | - | - | 2030]
+
+5> download
+  want: How to download these numbers.
+[result 93ms] **The Download button under this answer saves these numbers as a CSV file.** To change the selection first, open it in the Studio. Every study also has its own data page with a download.
+  chart: Wind and solar in power generation capacity in Sweden gigawatts 4 lines: EU-TIMES, wind; NEMESIS, wind; EU-TIMES, solar; NEMESIS, solar
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Wind , 9.2 , 12.2 , +33% , 11.5 to 12.9 // Solar , 0.304 , 0.484 , +59% , 0.218 to 0.749
+  scope: ~workspace_code=EU path to net zero · variable=Wind capacity, solar capacity · region=Sweden, Denmark · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021 · years=2030
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “EU path to net zero” conclude?} | Compare them over time {Compare wind capacity and solar capacity in Sweden} | Only wind {Show wind capacity in Sweden}
+  read as: (fixed route) 
+
+6> what unit is it
+  want: States the unit, GW.
+[answer 4ms] **Emissions are in million tonnes of CO2 a year (Mt CO2/yr) and energy usually in exajoules a year (EJ/yr).** 1,000 Mt is one gigatonne (Gt). One exajoule is about 278 terawatt hours. Studies can use other units, so check the one shown with each number.
+  sources: File format
+  next: What data do you have? | Global CO2 emissions in 2050
+  read as: (fixed route) answer:units

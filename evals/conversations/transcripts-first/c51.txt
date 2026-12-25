@@ -1,0 +1,48 @@
+c51 student 
+
+1> can you explain GCAM like I'm five
+  want: A plain explanation of GCAM.
+[answer 20859ms] **GCAM is a model that simulates the world economy over time.** After solving each period, it uses the results of decisions made in that period, like resource depletion and capital retirements, to move to the next time step [1]. It runs in five-year steps until 2100, but can be adjusted for different time horizons [1]. The model is used in studies that look at climate and energy, such as the EU path to net zero [2].
+  cards: GCAM (/models/30); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  sources: GCAM: Economic rationale and model solution | EU path to net zero: Introduction
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | GCAM for beginners | - | - | - | -   [The model wrote: explain | - | GCAM for beginners | - | - | - | -]
+
+2> and TIAM
+  want: The same for TIAM.
+[answer 14316ms] **TIAM is a model that covers the EU27 countries (excluding the UK).** It uses perfect foresight, which means it assumes early investments in alternative mitigation technologies and energy efficiency measures, leading to higher electrification [2].
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU: Harmonisation: Model Intercomparison | Tech-constrained EU pathways to net zero: Harmonisation: Model Intercomparison
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | GCAM for beginners | - | TIAM | - | -   [The model wrote: explain | - | GCAM for beginners | - | TIAM | - | -]
+
+3> so whats the difference
+  want: The main difference between GCAM and TIAM.
+[answer 3286ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: explain | - | differences between models | - | - | - | -   [The model wrote: model | - | differences between models | - | TIAM, GCAM | - | -]
+
+4> which gives higher emissions for the world
+  want: Names the higher of the two for world emissions.
+[result 3988ms] **Global CO2 emissions fall by 23 to 42% between 2020 and 2050 under current policies (harmonised).** GCAM goes from 37 to 29 billion tonnes; TIAM goes from 41 to 24 billion tonnes [1].
+
+Under NDC pledges (harmonised) the two give 18 to 19 billion tonnes.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 3 lines: Current policies (harmonised); NDC pledges (harmonised); NDCs with long-term strategies (harmonised)
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=World · modelName=GCAM, TIAM · ~scenario=Current policies (harmonised), NDC pledges (harmonised), NDCs with long-term strategies (harmonised) · ~years=2010 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Compare current policies (harmonised) and NDC pledges (harmonised) {Compare current policies (harmonised) and NDC pledges (harmonised) for global CO2 emissions} | And in the EU? {Show CO2 emissions in the EU}
+  read as: data | trend | which model has higher emissions | World | TIAM, GCAM | - | -   [The model wrote: model | - | which model has higher emissions | World | TIAM, GCAM | - | -]
+
+5> show me the numbers
+  want: Shows numbers for both.
+[result 2811ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+
+Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: data | trend | - | - | - | - | -   [The model wrote: data | value | - | - | - | - | -]

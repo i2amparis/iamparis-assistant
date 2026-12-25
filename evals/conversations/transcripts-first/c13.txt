@@ -1,0 +1,54 @@
+c13 modeller 
+
+1> Emissions|CO2|Energy, World, NDC_LTT, GCAM
+  want: Gives energy CO2 for the world for that scenario and model.
+[result 987ms] **Global CO2 emissions from energy fall by about 74% between 2020 and 2050 under NDC pledges with long-term targets, according to GCAM.** Only the NDC pledges with long-term targets scenario has results here, so there is nothing to set it against. It goes from 32 to 8.4 billion tonnes a year [1].
+  chart: Global CO2 emissions from energy billion tonnes of CO2 a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=World · modelName=GCAM · scenario=NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do global CO2 emissions from energy change over time?} | And in the EU? {Show CO2 emissions from energy in the EU}
+  read as: data | compare | emissions|co2|energy world ndc_ltt  | World | GCAM | NDC_LTT | -   [The model wrote: model | - | what it is | - | GCAM | NDC_LTT | -]
+
+2> same for TIAM
+  want: Same with TIAM instead of GCAM.
+[answer 1602ms] **No study here publishes emissions for co2.** It is published for 96 other regions, such as World, EU, Argentina and Australia.
+  cards: TIAM_Grantham (/models/59); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  next: Emissions for World | Emissions for EU | Emissions for Argentina
+  read as: data | compare | emissions | co2 | energy world ndc_ltt | TIAM | -   [The model wrote: data | compare | emissions | co2 | energy world ndc_ltt | TIAM | -]
+
+3> same but EU
+  want: TIAM, NDC_LTT, EU.
+[result 470ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** co2 is not in this data. energy world ndc_ltt has no results for this, so these are the models that do. This study has no “TIAM” scenario for this, so its main ones are shown.
+
+Only the current policies scenario has results here, so there is nothing to set it against. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1].
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | emissions | co2, EU | energy world ndc_ltt | TIAM | -   [The model wrote: data | compare | emissions | co2 | energy world ndc_ltt | TIAM | EU]
+
+4> now current policies
+  want: TIAM, EU, current policies.
+[result 404ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** co2 is not in this data. current policies has no results for this, so these are the models that do. This study has no “TIAM” scenario for this, so its main ones are shown.
+
+Only the current policies scenario has results here, so there is nothing to set it against. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1].
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | emissions | co2, EU | current policies | TIAM | -   [The model wrote: data | compare | emissions | co2, EU | current policies | TIAM | -]
+
+5> difference in 2050?
+  want: Gives the difference between the two scenarios in 2050 for the EU.
+[result 983ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** co2 is not in this data. current policies has no results for this, so these are the models that do. This study has no “TIAM” scenario for this, so its main ones are shown.
+
+Only the current policies scenario has results here, so there is nothing to set it against. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1].
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | emissions | co2, EU | current policies | TIAM | 2050   [The model wrote: data | compare | emissions | co2, EU | current policies | TIAM | 2050]

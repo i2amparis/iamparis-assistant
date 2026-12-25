@@ -1,0 +1,53 @@
+c25 modeller 
+
+1> which models cover land use?
+  want: Lists models covering land use.
+[answer 4ms] **32 models on IAM PARIS cover land use, GCAM, TIAM-Grantham and MUSE among them.** These document it in most detail. The Models page shows the full coverage of each.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); MUSE (/models/45); CLEWs (/models/13); CLEWs - Kenya (/models/11); DYNERIO (/models/17)
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM? | Studies about land use
+  read as: (fixed route) 
+
+2> the second one
+  want: Describes the second model listed.
+[answer 1226ms] **TIAM_Grantham is a Partial Equilibrium model developed by Grantham, E4SMA.** ETSAP is recalibrating and improving the geographical resolution of the TIAM model. The new version of the model will be available in 2020 and will cover 31 regions, with the same details and general approach of the existing version of the model. [1]
+  table: TIAM_Grantham ,  // Type , Partial Equilibrium // Developed by , Grantham, E4SMA // Projects , PARIS REINFORCE, IAM COMPACT // Sectors , 6 of 7 topics covered // Mitigation and adaptation , 14 of 15 topics covered // Emissions , 3 of 10 topics covered
+  sources: TIAM_Grantham
+  actions: Open model page /models/59
+  next: What does TIAM_Grantham cover? | Which studies use TIAM_Grantham? | How does it differ from GCAM? {Compare TIAM_Grantham and GCAM}
+  read as: model | - | TIAM Grantham | - | TIAM_Grantham | - | -   [The model wrote: model | - | TIAM Grantham | - | TIAM_Grantham | - | -]
+
+3> what does it not cover
+  want: Lists what that model lacks.
+[answer 448ms] **TIAM_Grantham covers Energy sources, Energy transformation, Industry and Transportation and more.** Not covered: Energy storage, Adaptation measures, F-gases, Land-use CO₂ and Particulates (BC, OC, PM2.5). This is what the model's team documented [1].
+  table: TIAM_Grantham ,  // Type , Partial Equilibrium // Developed by , Grantham, E4SMA // Projects , PARIS REINFORCE, IAM COMPACT // Sectors , 6 of 7 topics covered // Mitigation and adaptation , 14 of 15 topics covered // Emissions , 3 of 10 topics covered
+  sources: TIAM_Grantham
+  actions: Open model page /models/59
+  next: What does TIAM_Grantham cover? | Which studies use TIAM_Grantham? | How does it differ from GCAM? {Compare TIAM_Grantham and GCAM}
+  read as: model | - | what it does not cover | - | TIAM_Grantham | - | -   [The model wrote: model | - | what it does not cover | - | TIAM_Grantham | - | -]
+
+4> compare it with GCAM
+  want: Compares that model with GCAM.
+[answer 467ms] **TIAM_Grantham and GCAM are different kinds of model: Partial Equilibrium and Partial equilibrium.** All of them cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, b
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: model | - | differences between TIAM_Grantham and GCAM | - | TIAM_Grantham, GCAM | - | -   [The model wrote: model | - | differences between TIAM_Grantham and GCAM | - | TIAM_Grantham, GCAM | - | -]
+
+5> which of them is better
+  want: Explains neither is right and what each suits.
+[answer 516ms] **TIAM_Grantham and GCAM are different kinds of model: Partial Equilibrium and Partial equilibrium.** All of them cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, b
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: model | - | which model is better | - | TIAM_Grantham, GCAM | - | -   [The model wrote: model | - | which model is better | - | TIAM_Grantham, GCAM | - | -]
+
+6> who developed the first
+  want: Names the developer of the first of the two compared.
+[answer 682ms] **TIAM_Grantham and GCAM are different kinds of model: Partial Equilibrium and Partial equilibrium.** All of them cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, b
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: model | - | who developed the first | - | TIAM_Grantham, GCAM | - | -   [The model wrote: model | - | who developed the first | - | TIAM_Grantham, GCAM | - | -]

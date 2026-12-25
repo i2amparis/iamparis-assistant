@@ -1,0 +1,64 @@
+c29 analyst on /analysis
+
+1> what am I looking at
+  want: Describes the open chart: China CO2.
+[help 768ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+2> when does it peak
+  want: Gives the peak year for China's CO2.
+[result 785ms] **CO2 emissions in China peak around 2020, at about 12 billion tonnes under current policies.** That is the median of four models; one by one, their highest years run from 2020 to 2030 [1]. In 2050 they give 6.5 to 9.9 billion tonnes. Results are published for set years, so the exact year can lie in between.
+  chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in China} | How far do the models agree? {How far do the models agree on CO2 emissions in China?}
+  read as: data | when | CO2 emissions | China | - | - | -   [The model wrote: data | when | CO2 emissions | China | - | - | -]
+
+3> add India
+  want: Adds India to China.
+[result 765ms] **India does not overtake China on CO2 emissions by 2050 under current policies.** Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for China.
+
+Models differ from each other by more than that, so read the difference with care. From 2020, China falls by 31% and India more than doubles.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 2 lines: China; India
+  table: Region , 2020 , 2050 , Change , Range in 2050 // China , 11.7 , 8.07 , −31% , 6.54 to 9.94 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China and India} | Only China {Show CO2 emissions in China}
+  read as: data | when | CO2 emissions | China, India | - | - | -   [The model wrote: data | when | CO2 emissions | India | - | - | -]
+
+4> only after 2030
+  want: Limits to years after 2030.
+[result 955ms] **India does not overtake China on CO2 emissions by 2030 under current policies.** Across the four models that cover both, the median is 11 billion tonnes (range 11 to 13) for China and 4 (3.2 to 4.3) for India [1]. All four models give the higher figure for China.
+
+From 2020, China falls by 4% and India rises by 42%.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 2 lines: China; India
+  table: Region , 2020 , 2030 , Change , Range in 2030 // China , 11.7 , 11.3 , −4% , 11.1 to 12.8 // India , 2.8 , 3.98 , +42% , 3.2 to 4.28
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China and India} | Only China {Show CO2 emissions in China}
+  read as: data | when | CO2 emissions | China, India | - | - | 2030   [The model wrote: data | when | CO2 emissions | China, India | - | - | 2030+]
+
+5> why is GCAM so different
+  want: Says how GCAM differs here or why models differ.
+[answer 1933ms] **GCAM uses carbon capture and storage (CCS) much earlier than the other models.** In GCAM, CCS already has a large contribution to decarbonisation in WWH (-58%), while in EU TIMES it contributes -13% [1].
+  cards: GCAM (/models/30); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: What levers are employed by the models to achieve emission reductions?
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | why GCAM is different | - | - | - | -   [The model wrote: explain | - | why GCAM is different | - | - | - | -]
+
+6> drop India again
+  want: Back to China only.
+[result 274ms] **India does not overtake China on CO2 emissions by 2030 under current policies.** Across the four models that cover both, the median is 11 billion tonnes (range 11 to 13) for China and 4 (3.2 to 4.3) for India [1]. All four models give the higher figure for China.
+
+From 2020, China falls by 4% and India rises by 42%.
+  chart: CO2 emissions: China and India billion tonnes of CO2 a year 2 lines: China; India
+  table: Region , 2020 , 2030 , Change , Range in 2030 // China , 11.7 , 11.3 , −4% , 11.1 to 12.8 // India , 2.8 , 3.98 , +42% , 3.2 to 4.28
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China, India · ~modelName=4 models · ~scenario=Current policies · years=2030
+  sources: Where is the world headed?
+  actions: Apply to my chart
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China and India} | Only China {Show CO2 emissions in China}
+  read as: data | when | CO2 emissions | China, India | - | - | 2030   [The model wrote: data | when | CO2 emissions | China | - | - | 2030]

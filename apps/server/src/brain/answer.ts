@@ -19,6 +19,7 @@ import { facetLabel, filterStudies, inEu, namedFacets, selectionQuery, studies, 
 import { buildPlan } from "../turn/analysis.ts";
 import { chartFilters, planPatch, usableChart } from "../turn/chart.ts";
 import { findData, oneUnit, studiesNamed, type Found } from "./data.ts";
+import { changes, convert, levels, nameOf, perHead, placeName, round, shares } from "./again.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import { matchFaq, modelIndex, modelSheet, searchKnowledge, studyBrief, type Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
@@ -118,10 +119,22 @@ export function targetIn(text: string, unit = ""): number | undefined {
 /** "What did the first one find?": the study, model or tool that stood there in the last answer. */
 function ordinal(text: string, conversation: Conversation): string {
   const m = /\bthe (first|second|third|fourth|last|top) (one|study|model|tool|result)?\b/i.exec(text);
-  const cards = conversation.messages.filter((x) => x.role === "assistant").at(-1)?.reply?.blocks?.flatMap((b) => (b.type === "cards" ? b.items : [])) ?? [];
-  if (!m || cards.length < 2 || !m[2]) return text;
-  const card = /last/i.test(m[1]) ? cards.at(-1) : cards[Math.max(0, ["first", "second", "third", "fourth"].indexOf(m[1].toLowerCase()))];
-  return card ? text.replace(m[0], card.kind === "study" ? `the study “${card.title}”` : card.title) : text;
+  if (!m) return text;
+  const place = Math.max(0, ["first", "second", "third", "fourth"].indexOf(m[1].toLowerCase()));
+  const nth = <T,>(list: T[]) => (/last/i.test(m[1]) ? list.at(-1) : list[place]);
+  // The latest replies that listed something: cards, a comparison of models, a plain list.
+  for (const { reply } of conversation.messages.filter((x) => x.role === "assistant").slice(-3).reverse()) {
+    const cards = reply?.blocks?.flatMap((b) => (b.type === "cards" && b.title !== "Related" ? b.items : [])) ?? [];
+    const card = nth(cards);
+    if (card && (cards.length > 1 || place === 0)) return text.replace(m[0], card.kind === "study" ? `the study “${card.title}”` : card.title);
+    const table = reply?.blocks?.find((b) => b.type === "table");
+    const column = table?.type === "table" && reply?.sources?.some((s) => s.kind === "model") ? nth(table.columns.slice(1).map((c) => c.label)) : undefined;
+    if (column) return text.replace(m[0], column);
+    const items = reply?.blocks?.flatMap((b) => (b.type === "list" ? b.items : [])) ?? [];
+    const item = nth(items);
+    if (item && items.length > 1) return text.replace(m[0], `“${item}”`);
+  }
+  return text;
 }
 const unique = (cards: Card[]) => cards.filter((c, i) => cards.findIndex((d) => d.title === c.title) === i);
 
@@ -132,7 +145,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   const { api } = tools;
   const status = tools.status ?? (() => undefined);
   const raw = "text" in input ? input.text.trim() : "";
-  const { text, fixes } = correctSpelling(ordinal(raw, conversation));
+  const { text, fixes } = correctSpelling(ordinal(raw.replace(/\bCP\b/g, "current policies").replace(/\bLTTs?\b/g, "long-term targets"), conversation));
   if (fixes.length)
     trace.push({ subject: "spelling", question: `Read ${fixes.map(([a, b]) => `“${a}” as “${b}”`).join(", ")}.`, options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted" });
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
@@ -177,7 +190,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   /** "Do we stay below 1.5 degrees?" is a yes or no, read from every model's whole path. */
   function goalReply(reply: Draftless, found: Found): Draftless {
-    const limit = /\b(1\.5|2)\s*(°|degrees?|c\b)/i.exec(text)?.[1] ?? (/\bparis\b/i.test(text) ? "1.5" : undefined);
+    const limit = /\b(1\.5|2)\s*(°|degrees?|c\b)/i.exec(text)?.[1] ?? (/\bparis\b/i.test(text) ? "1.5" : /^(and |what about |how about )*(for )?(1\.5|2)\b/i.exec(text)?.[3]);
     if (!limit || !/^Temperature/.test(found.plan.filters.variable?.[0] ?? "")) return reply;
     const scenario = found.plan.filters.scenario?.[0];
     const peaks = found.plan.rows
@@ -213,6 +226,11 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
 
   async function data(request: Request, extra: { simple?: boolean; question?: string; ask?: Ask } = {}): Promise<Draftless> {
     status(`Looking up ${request.topic || "results"}${request.places.length ? ` for ${joined(request.places)}` : ""}`);
+    // A few words with no place in them are about the place the talk was about.
+    if (!request.places.length && before && text.split(/\s+/).length <= 5 && !/\b(world\w*|global\w*|countr\w+|everywhere|most|highest|lowest)\b/i.test(text)) {
+      const place = last?.places?.[0];
+      if (place && !/^world$/i.test(place)) request = { ...request, places: [place] };
+    }
     const continues = before?.act === "data" && request.topic.toLowerCase() === before.topic.toLowerCase();
     const found = await findData(request, text, api, trace, {
       study: chart?.workspace ?? (continues ? last?.study : here.study),
@@ -254,10 +272,20 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     status("Reading what the studies and guides say");
     const hits = searchKnowledge(query, { limit: 4, ...scope });
     const passages = hits.map((h) => h.passage);
+    // On a data story, its own words come first.
+    const story = /^\/datastories\/./.test(input.context?.path ?? "") ? input.context!.path!.split(/[?#]/)[0] : undefined;
+    if (story && !scope.study && !scope.model) {
+      const own = searchKnowledge(query, { limit: 12, kinds: ["story"] }).map((h) => h.passage).filter((p) => p.path?.startsWith(story));
+      passages.splice(0, passages.length, ...[...own.slice(0, 3), ...passages.filter((p) => !own.includes(p))].slice(0, 4));
+    }
+    // A definition leads when one was asked for; otherwise it only fills in.
     if (entry && !scope.study && !scope.model)
-      passages.unshift({ id: term!.id, kind: "glossary", title: entry.term, text: entry.definition });
+      passages[/\b(what('s| is| are| does)|mean\w*|defin\w+|explain|differ\w*|stand for)\b/i.test(text) || text.split(/\s+/).length <= 4 || (hits[0]?.score ?? 0) < 15 ? "unshift" : "push"]({ id: term!.id, kind: "glossary", title: entry.term, text: entry.definition });
     const written = await writeAnswer(text, passages, tools.write, trace, tools.delta, entry ? "always" : (hits[0]?.score ?? 0) >= 15 ? "offline" : "never");
     if (!written) return nothingSaid(request, passages, (hits[0]?.score ?? 0) >= 11);
+    // "The study" would be read as the one being talked about.
+    const from = written.sources?.[0];
+    if (!scope.study && from?.kind === "study" && written.headline) written.headline = written.headline.replace(/^(The|This) study\b/, `“${from.title}”`);
     const related = unique(passageCards(passages.filter((p) => p.study || p.model))).slice(0, 2);
     return {
       kind: "answer",
@@ -336,7 +364,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const inText = studiesNamed(text).codes ?? studiesNamed(request.topic).codes;
     // Loose wording can match a title; a passage that fits far better decides.
     const named = inText?.length === 1 && top && top.score >= 25 && top.passage.study !== inText[0] && !/\bstudy\b/i.test(text) ? undefined : inText;
-    const follows = refersHere.test(text) || !request.topic || (before?.act === "study" && request.topic.toLowerCase() === before.topic.toLowerCase());
+    const held = last?.study && before?.act === "study" && !inText?.length && (!top || top.score < 25 || top.passage.study === last.study || /\b(it|they|them|its|their|that|study|conclu\w*|find|found)\b/i.test(text));
+    const follows = held || refersHere.test(text) || /\b(it|they|them)\b/i.test(text) || !request.topic || (before?.act === "study" && request.topic.toLowerCase() === before.topic.toLowerCase());
     const code = given ? given : named?.length === 1 ? named[0] : follows ? (here.study ?? last?.study) : undefined;
     if (!code) {
       if (named?.length && (searchKnowledge(text, { limit: 1 })[0]?.score ?? 0) < 15) return listStudies(request);
@@ -534,14 +563,14 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     remember({ ...request, act: "model", models: sheets.map((s) => s.name) }, { model: ids[0] });
     const only = (i: number) => sheets[i].covers.filter((c) => sheets.every((s, j) => j === i || !s.covers.includes(c)));
     const shared = sheets[0].covers.filter((c) => sheets.every((s) => s.covers.includes(c)));
-    const labels = [...new Set(sheets.flatMap((s) => s.facts.map((f) => f.label)))].filter((l) => sheets.filter((s) => s.facts.some((f) => f.label === l)).length > 1).slice(0, 6);
+    const labels = [...new Set(sheets.flatMap((s) => s.facts.map((f) => f.label)))].filter((l) => !/^(type|model type|developed by|developer|institute)$/i.test(l)).filter((l) => sheets.filter((s) => s.facts.some((f) => f.label === l)).length > 1).slice(0, 6);
     const rows = [
       ["Type", ...sheets.map((s) => s.type ?? "Not stated")],
       ["Developed by", ...sheets.map((s) => s.institute ?? "Not stated")],
       ...labels.map((l) => [l, ...sheets.map((s) => s.facts.find((f) => f.label === l)?.value ?? "Not stated")]),
       ["Only it covers", ...sheets.map((_, i) => joined(only(i).slice(0, 5)) || "Nothing the others lack")],
     ];
-    const types = [...new Set(sheets.map((s) => s.type).filter(Boolean))];
+    const types = [...new Set(sheets.map((s) => s.type?.toLowerCase().trim()).filter(Boolean))];
     const unlike = sheets.map((s, i) => ({ s, own: only(i) })).filter((x) => x.own.length);
     return {
       kind: "answer",
@@ -748,7 +777,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (/^(now )?(just|only|show( me)?( just| only)?) the (median|average|middle)\b/.test(t)) return again("trend", true);
     if (short && /\b(chart|graph|plot|draw|visuali[sz]e)\b/.test(t) && !candidatePaths(t).length && !placesIn(text).length && !/\b(download|save|png|how|bar|studio)\b/.test(t)) {
       const reply = await again("trend");
-      return { ...reply, headline: `The chart shows ${lowerFirst(topicNow)}${before.places.length ? ` for ${joined(before.places)}` : ""}, one line per ${reply.blocks?.some((b) => b.type === "chart" && b.series.length > 1) ? "result" : "model"}.`, text: `${reply.headline} ${reply.text}` };
+      return { ...reply, headline: `The chart shows ${lastDraft.filters.variable!.length === 1 ? lowerFirst(variableName(lastDraft.filters.variable![0])) : lowerFirst(topicNow)}${before.places.length ? ` for ${joined(before.places)}` : ""}, one line per ${reply.blocks?.some((b) => b.type === "chart" && b.series.length > 1) ? "result" : "model"}.`, text: `${reply.headline} ${reply.text}` };
     }
     if (short && /\b(one[- ]line|one sentence|headline for|summar(y|ise|ize)|sum (it|this|that) up|in english)\b/.test(t) && !/\bstud(y|ies)\b/.test(t)) return again("trend", true);
     if (short && /\b(simple|simpler|simply|plain(er)? (english|words)|in short|eli5|dumb it down|too complicated|up or down|don'?t understand|tl;?dr)\b/.test(t)) return again("trend", true);
@@ -771,11 +800,216 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
    */
   function cite(code: string): Draftless | undefined {
     const brief = studyBrief(code);
+    if (brief) remember(asked("study"), { study: code });
     return brief && { kind: "answer", headline: `Cite “${brief.title}” like this:`, text: `${brief.citation} [1]`, sources: [{ n: 1, title: brief.title, kind: "study", path: brief.path }], blocks: [], followups: nextFor({ topic: "" } as Request, { study: code }) };
   }
 
+  /** Short follow-ups that lean on what was said: the place, the models, the last definition. */
+  const asked = (act: Request["act"], topic = "", more: Partial<Request> = {}): Request => ({ act, topic, places: [], models: [], scenarios: [], years: [], by: "rules", confidence: 1, ...more });
+  /** Sums on the numbers just shown, and steps back and forth between them. */
+  async function operate(t: string): Promise<Draftless | undefined> {
+    const f = lastDraft?.filters;
+    if (before?.act !== "data" || !f?.variable?.length || !f.region?.length || t.split(/\s+/).length > 14) return undefined;
+    // The results shown so far, newest first.
+    const past = conversation.messages.flatMap((m) => (m.role === "assistant" && m.reply?.kind === "result" && m.reply.filters?.variable ? [m.reply.filters] : [])).reverse();
+    const same = (a?: string[], b?: string[]) => JSON.stringify(a) === JSON.stringify(b);
+    /** Places (or variables) of the last answers that share everything else that matters. */
+    const recent = (by: "region" | "variable") => {
+      const other = by === "region" ? "variable" : "region";
+      const out: string[] = [];
+      for (const p of past.slice(0, 5)) {
+        if (!same(p[other], f[other]) || !p[by]) break;
+        for (const v of p[by]!) if (!out.includes(v)) out.push(v);
+      }
+      return out.slice(0, 6);
+    };
+    const year = yearsIn(t)[0] ?? (lastDraft!.years?.length === 1 ? lastDraft!.years[0] : "2050");
+    const scenario = f.scenario?.slice(0, 1);
+    const under = scenario?.[0] ? ` under ${lowerFirst(scenarioName(scenario[0]))}` : "";
+    const placeOf = (region: string) => regionLabel(region);
+    const model = (n: number) => (n === 1 ? "one model" : `the middle of ${n} models`);
+    const on = async (filters: typeof f) => oneUnit(await api.rows({ workspace_code: f.workspace_code, ...filters })).rows;
+    /** The numbers behind the sum stay on screen under it. */
+    const over = async (headline: string, body: string, change: Partial<Request> = {}): Promise<Draftless> => {
+      const base = Object.keys(change).length ? await data({ ...before, years: [], ...change, by: "rules" }) : await data({ ...before, years: lastDraft!.years ?? [], by: "rules" });
+      return { ...base, headline, text: body };
+    };
+    const regions = recent("region");
+    const variables = recent("variable");
+
+    // "Go back", "back to the two models": the results before the last change.
+    if (/^(ok |please )?(go back|back|undo|previous( one)?|the one before)\b(?!.*\b(study|studies|page)\b)/i.test(t) && !placesIn(t).length && !candidatePaths(t).length) {
+      const earlier = past.find((p) => !same(p.region, f.region) || !same(p.variable, f.variable) || !same(p.modelName, f.modelName) || !same(p.scenario, f.scenario));
+      if (earlier)
+        return data({ ...before, ask: "trend", topic: earlier.variable!.length === 1 ? earlier.variable![0] : earlier.variable!.map(variableName).join(" and "), places: (earlier.region ?? []).slice(0, 4).map(placeOf), models: (earlier.modelName?.length ?? 9) <= 3 ? earlier.modelName! : [], scenarios: [], years: [], by: "rules" });
+    }
+    if (/\bper (person|head|capita|inhabitant)\b/i.test(t) && !candidatePaths(t.replace(/\bper .*$/i, "").replace(/\bemissions?\b/gi, "")).length) {
+      const wanted = (placesIn(t).length ? [] : regions).length ? regions : f.region;
+      const [rows, people] = await Promise.all([on({ variable: f.variable.slice(0, 1), region: wanted, scenario }), on({ variable: ["Population"], region: wanted })]);
+      const sum = perHead(rows, people, wanted, year);
+      if (sum) {
+        const list = [...sum.figures].sort((a, b) => b.value - a.value);
+        const what = lowerFirst(variableName(f.variable[0]));
+        return over(
+          list.length > 1 ? `Per person, ${placeName(list[0].of)} has the most ${what} in ${year}: ${round(list[0].value)} ${sum.unit}, against ${joined(list.slice(1).map((x) => `${round(x.value)} in ${placeName(x.of)}`))}${under}.` : `${upper(what)} in ${placeName(list[0].of)} come to ${round(list[0].value)} ${sum.unit} per person in ${year}${under}.`,
+          `I divide the published total by the published population, model by model, and take ${model(Math.max(...list.map((x) => x.models)))} [1].`,
+          list.length > 1 ? { ask: "compare", places: list.map((x) => placeOf(x.of)) } : {},
+        );
+      }
+      return { ...(await data({ ...before, by: "rules" })), headline: "This study has no figure per person for this.", text: "It does not publish what is needed to work one out. These are the totals [1]." };
+    }
+    if (/\b(share|proportion|percent(age)? of|part of (the|its) (total|whole)|(in|as( a)?) (%|percent\w*)|what percent\w*)(\b|$)|^%$/i.test(t) && !/\b(change|since|fall|rise|grow\w*|drop)\b/i.test(t) && !placesIn(t).length) {
+      const total = f.variable[0].split("|").slice(0, -1).join("|");
+      const parts = (variables.length > 1 ? variables : f.variable).filter((v) => v.startsWith(`${total}|`));
+      const rows = total ? await on({ variable: [...parts, total], region: f.region.slice(0, 1), scenario }) : [];
+      const list = shares(rows, parts, total, year).sort((a, b) => b.value - a.value);
+      if (list.length) {
+        const whole = lowerFirst(variableName(total));
+        return over(
+          `${upper(joined(list.map((x, i) => `${nameOf("variable", x.of)} ${i ? "" : "is "}${round(x.value)}%`)))} of ${whole} in ${placeName(f.region[0])} in ${year}${under}.`,
+          `Each share is worked out inside one model and then I take ${model(list[0].models)} [1].`,
+          parts.length > 1 ? { ask: "compare", topic: parts.map(variableName).join(" and ") } : {},
+        );
+      }
+    }
+    if (/\b(in|as( a)?) (%|percent\w*)|\bpercent\w* (change|since)|\bchange in percent/i.test(t)) {
+      const from = yearsIn(t).find((y) => y !== year) ?? (yearsIn(t).length === 1 && Number(yearsIn(t)[0]) < 2030 ? yearsIn(t)[0] : "2020");
+      const to = yearsIn(t).length > 1 ? yearsIn(t)[1] : from === year ? "2050" : year;
+      const rows = await on({ variable: f.variable.slice(0, 1), region: f.region.slice(0, 1), scenario, modelName: f.modelName });
+      const list = changes(rows, "modelName", from, to).sort((a, b) => a.value - b.value);
+      const [all] = changes(rows, "variable", from, to);
+      if (all) {
+        const sign = (n: number) => `${n > 0 ? "+" : ""}${round(n)}%`;
+        return over(`${upper(variableName(f.variable[0]))} in ${placeName(f.region[0])} changes by ${sign(all.value)} between ${from} and ${to}${under}.`, list.length > 1 ? `By model: ${joined(list.slice(0, 8).map((x) => `${modelLabel(x.of)} ${sign(x.value)}`))} [1].` : `It comes from ${modelLabel(list[0].of)}, the one model with both years [1].`);
+      }
+    }
+    const several = regions.length > 1 ? "region" : variables.length > 1 ? "variable" : undefined;
+    if (several && /\b(which|who|what)\b/i.test(t) && !/\b(models?|scenarios?|stud(y|ies))\b/i.test(t) && !candidatePaths(t).length && !placesIn(t).length) {
+      const fast = /\b(fall\w*|drop\w*|cut\w*|declin\w+|shrink\w*|reduc\w+|grow\w*|ris\w+|increas\w+|chang\w+|improv\w+)\b/i.exec(t)?.[1];
+      const most = /\b(biggest|largest|highest|most|lowest|smallest|least|higher|lower|bigger|larger|smaller)\b/i.exec(t)?.[1];
+      const items = several === "region" ? regions : variables;
+      if (fast || most) {
+        const rows = await on({ ...(several === "region" ? { variable: f.variable, region: items } : { variable: items, region: f.region }), scenario });
+        const change: Partial<Request> = several === "region" ? { ask: "compare", places: items.slice(0, 4).map(placeOf) } : { ask: "compare", topic: items.slice(0, 4).map(variableName).join(" and ") };
+        if (fast) {
+          const list = changes(rows, several, "2020", year).sort((a, b) => (/^(grow|ris|increas)/i.test(fast) ? b.value - a.value : a.value - b.value));
+          if (list.length > 1) {
+            const say1 = (x: (typeof list)[number]) => (Math.abs(x.value) < 1 ? "hardly changes" : `${x.value < 0 ? "falls" : "grows"} by ${round(Math.abs(x.value))}%`);
+            const subject = several === "region" ? `${lowerFirst(variableName(f.variable[0]))} in ` : "";
+            return over(`${upper(subject + nameOf(several, list[0].of))} ${say1(list[0])} between 2020 and ${year}${under}, ${/^(grow|ris|increas)/i.test(fast) ? "the fastest growth" : "the largest cut"} of the ${list.length === 2 ? "two" : `${list.length}`}.`.replace("the largest cut", list[0].value < 0 ? "the largest cut" : "the least growth"), `${joined(list.slice(1).map((x) => `${upper(nameOf(several, x.of))} ${say1(x)}`))} [1].`, change);
+          }
+        }
+        if (most) {
+          const list = levels(rows, several, year).sort((a, b) => (/^(low|small|least)/i.test(most) ? a.value - b.value : b.value - a.value));
+          const unit = rows[0]?.unit.replace(/\/yr\b/, " a year") ?? "";
+          if (list.length > 1) return over(`${upper(nameOf(several, list[0].of))} is the ${/^(low|small|least)/i.test(most) ? "lowest" : "highest"} of the ${list.length === 2 ? "two" : list.length} in ${year}, at ${round(list[0].value)} ${unit}${under}.`, `${joined(list.slice(1).map((x) => `${upper(nameOf(several, x.of))}: ${round(x.value)}`))} [1]. Each figure is the middle of the models that cover it.`, change);
+        }
+      }
+    }
+    if (regions.length > 2 && /^(now |ok |and |please )*compare (the |all )*(three|four|all|them|these|those|countries|regions|of them|\s)+$/i.test(t)) return data({ ...before, ask: "compare", places: regions.slice(0, 4).map(placeOf), years: [], by: "rules" });
+    const wanted = /^(?:and |so |what('?s| is) (?:that|it|this) |how (?:much|many) is (?:that|it) |convert (?:it|that|this)? ?(?:in)?to )*(?:in )?((?:million |billion |thousand )?(?:twh|gwh|mwh|mtoe|pj|gt|mt|hectares?|ha|square kilomet\w+|km2|km²|tonnes?|tons?|euros?|€|gigatonn\w*|megatonn\w*|terawatt[- ]hours?))$/i.exec(t)?.[2];
+    if (wanted) {
+      const rows = await on({ variable: f.variable.slice(0, 1), region: f.region.slice(0, 1), scenario, modelName: f.modelName });
+      const [now] = levels(rows, "region", year);
+      const other = now && convert(now.value, rows[0].unit, wanted);
+      if (other) return over(`That is ${round(other.value)} ${other.unit} in ${year}${under}.`, `${upper(variableName(f.variable[0]))} in ${placeName(f.region[0])}: ${round(now.value)} ${rows[0].unit}, ${model(now.models)} [1].`);
+      if (/euro|€/i.test(wanted)) return over("I can only give the published dollars: the results contain no exchange rate.", "Money in the results is in US dollars of a fixed year, which the note under the chart names [1].");
+    }
+    return undefined;
+  }
+
+  /** "Source?", "which scenario is that": where the last answer comes from. */
+  function whence(t: string): Draftless | undefined {
+    if (!/^((what('s| is|s)?|give me|show me|where is) )?((the|your|a|any) )?(sources?|references?|evidence|proof)( (for|of|please)\b.*)?$|^says who$|^who says( (so|that|this))?$|^(and )?where (does|do|did|is|are) (it|that|this|these|those|they|the numbers?|the data)( \w+)? from$|^(which|what) (study|scenarios?|dataset|data) (is|are|was) (that|this|it|these|they)( from)?$|^(which|what) (study|scenario) \w* ?(that|this|it)$/i.test(t)) return undefined;
+    const reply = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
+    const sources = reply?.sources?.filter((s) => s.path ?? s.url) ?? [];
+    const f = reply?.kind === "result" ? reply.filters : undefined;
+    const study = studyByCode(f?.workspace_code?.[0]);
+    if (f && study) {
+      const scenarios = (f.scenario ?? []).map(scenarioName);
+      const models = (f.modelName ?? []).map(modelLabel);
+      return {
+        kind: "answer",
+        headline: /scenario/i.test(t) ? `${scenarios.length === 1 ? "The scenario is" : "The scenarios are"} ${joined(scenarios)}.` : `The numbers come from the study “${study.title}”.`,
+        text: `${/scenario/i.test(t) ? `They belong to the study “${study.title}”. ` : `They are its published results for ${joined(scenarios.slice(0, 4))}. `}${models.length === 1 ? "The model is" : "The models are"} ${joined(models.slice(0, 8))} [1].`,
+        sources: [{ n: 1, title: study.title, kind: "study", path: study.path }],
+        blocks: [{ type: "cards", items: [studyToCard(study)] }],
+        followups: [say("How do I cite it?", `How do I cite the study “${study.title}”?`), say("What did the study find?", `What did the study “${study.title}” find?`), say("Can I trust these numbers?")],
+      };
+    }
+    if (!sources.length) return undefined;
+    return { kind: "answer", headline: `That comes from ${joined(sources.slice(0, 3).map((s) => `“${s.title}”`))}.`, text: "Open it to read the whole passage.", sources, blocks: [], actions: sources[0].path ? [{ type: "navigate", label: "Open the page", path: sources[0].path }] : [], followups: sources[0].kind === "study" ? [say("How do I cite it?", `How do I cite the study “${sources[0].title}”?`), say("What did the study find?", `What did the study “${sources[0].title}” find?`)] : [] };
+  }
+
+  /** "Why?" and "what can be done?" after numbers: the parts that make the change, then what the studies say. */
+  async function reasons(t: string): Promise<Draftless | undefined> {
+    const f = lastDraft?.filters;
+    if (before?.act !== "data" || !f?.variable?.length || candidatePaths(t).length || t.split(/\s+/).length > 9) return undefined;
+    const why = /^(and |but |so |ok )*(why|how come|what (causes|caused|drives|explains|is behind) (it|this|that))\b(?!.*\b(models?|differ|disagree|spread)\b)/i.test(t);
+    const act = /\bwhat (can|could|should) (be done|we do|they do|help|governments do)\b|\bhow (can|could|do) (we|they|you) (fix|cut|reduce|stop|change|lower|solve)\b/i.test(t);
+    if (!why && !act) return undefined;
+    const [variable] = f.variable;
+    const parts = /^Emissions\|CO2/.test(variable) ? "CO2 emissions by sector" : /^(Primary Energy|Secondary Energy)/.test(variable) ? (/Electricity/.test(variable) ? "electricity mix by source" : "energy mix by source") : /^Final Energy/.test(variable) ? "final energy by sector" : undefined;
+    if (!parts) return undefined;
+    const reply = await data(asked("data", parts, { ask: act ? "highest" : "compare", places: before.places, scenarios: before.scenarios }), { question: parts });
+    if (reply.kind !== "result") return undefined;
+    return {
+      ...reply,
+      headline: act ? `The results show where most is left to cut: ${lowerFirst(reply.headline ?? "")}` : `The results show where the change happens, not one cause: ${lowerFirst(reply.headline ?? "")}`,
+      text: `${reply.text}\n\nEach model reaches this in its own way, from what it assumes about policy, costs and demand.`,
+      followups: [say("What do studies say about it?", `What do the studies say about cutting ${parts.replace(/ by .*/, "")}?`), say("Why do models give different results?"), ...(reply.followups ?? []).slice(0, 1)],
+    };
+  }
+
+  async function leaning(): Promise<Draftless | undefined> {
+    const t = text.replace(/[?!.\s]+$/, "");
+    const direct = whence(t) ?? (await operate(t)) ?? (await reasons(t));
+    if (direct) return direct;
+    const recent = conversation.messages.filter((m) => m.role === "user").slice(-3).map((m) => m.text ?? "").join(" ");
+    if (t.split(/\s+/).length > 14) return undefined;
+    const held = [...(last?.places ?? []), ...placesIn(recent)].filter((p) => !/^world$/i.test(p));
+    // "Which studies used it?", "show its global emissions": the model just described.
+    if (last?.model && before?.act === "model" && /\b(its|it)\b/i.test(t) && candidatePaths(t).length && !modelsNamed(t).length)
+      return data(asked("data", t.replace(/\b(show|me|its|it|what|are|is|about)\b/gi, " ").replace(/\s+/g, " ").trim(), { ask: "trend", places: placesIn(t).length ? placesIn(t) : ["World"], models: [modelSheet(last.model)?.name ?? ""].filter(Boolean) }));
+    // "and CO2 for the country as a whole?", "coal and gas power in that scenario"
+    if (held.length && !placesIn(t).length && candidatePaths(t).length && /\b(the|that|this|same) (country|region|place)\b|\b(in|under) (that|this|the same) scenario\b|\bthere\b(?! (are|is|any))/i.test(t))
+      return data(asked("data", t.replace(/^(and|now|so|show( me)?|what about) /i, "").replace(/\b(for|in|of|under) (the|that|this|same)( same)? (country|region|place|scenario)( as a whole)?\b|\bthere\b/gi, "").trim(), { ask: "trend", places: held.slice(0, 1), scenarios: /scenario/i.test(t) ? (before?.scenarios ?? []) : [] }));
+    if (/^(the |i mean(t)? |in )*(the )?country$/i.test(t) && before?.places.length) return data(asked("data", before.topic || "CO2 emissions", { places: before.places }));
+    const against = /^(?:and |now |ok )?(?:how does (?:that|it|this) compare|compare(?: (?:it|this|that|them))?) (?:with|to|against) (.+)$/i.exec(t)?.[1];
+    if (against && before && !candidatePaths(against).length) {
+      const other = modelsNamed(against);
+      const mine = before.models.length ? before.models : last?.model ? [modelSheet(last.model)?.name ?? ""].filter(Boolean) : [];
+      if (other.length && mine.length && before.act === "data") return data({ ...before, ask: "compare", models: [...new Set([...mine, ...other])], by: "rules" });
+      const places = placesIn(against);
+      const from = before.places.length ? before.places : held.slice(0, 1);
+      if (places.length && from.length && before.act === "data") return data({ ...before, ask: "compare", places: [...new Set([...from.slice(0, 2), ...places])], by: "rules" });
+    }
+    const scenarioTalk = before?.act !== "data" && /current polic|ndc|pledge|long-term target|net[- ]zero scenario|scenario/i.test(`${before?.topic ?? ""} ${recent}`);
+    if (/scenario/i.test(`${recent} ${before?.topic ?? ""}`) && /\b(most|more) (realistic|likely|probable|plausible)\b|\bwhich (one )?will happen\b/i.test(t))
+      return { kind: "answer", headline: "None of them: the scenarios carry no probability.", text: "Each one shows what follows if its assumptions hold. Current policies is the usual starting point, because it adds nothing to what is already in force.", sources: [], blocks: [], followups: [say("Show current policies for the world", "Global CO2 emissions under current policies"), say("Which scenarios are common here?"), say("Are these forecasts?")] };
+    if (/scenario/i.test(`${recent} ${before?.topic ?? ""}`) && !/^data$/.test(before?.act ?? "") && /^(like what|such as( what)?|for example|examples?|which ones|name (some|a few))$/i.test(t)) {
+      const common = matchFaq("Which scenarios are common here?");
+      if (common) return fromFaq(common.faq);
+    }
+    if (scenarioTalk && /\b(more|most|less|least) (ambitious|strict|stringent)\b|\b(stricter|strictest|toughest)\b/i.test(t) && !studiesNamed(t).codes)
+      return {
+        kind: "answer",
+        headline: "NDC pledges are more ambitious than current policies, and long-term targets go further still.",
+        text: "Current policies keep to what is already in force. NDC pledges add what countries promised for 2030. Long-term targets add their net zero promises for later.",
+        sources: [{ n: 1, title: "Where is the world headed?", kind: "study", path: studyByCode("world-headed")?.path }],
+        blocks: [],
+        followups: [say("Show the difference for the world", "How do global CO2 emissions differ between current policies and NDC pledges?"), say("Does that keep warming below 2 °C?", "Do NDC pledges keep warming below 2 °C?")],
+      };
+    if (scenarioTalk && /\b(show|what('s| is)|how big is)\b.*\bdifference\b/i.test(t) && placesIn(t).length && !candidatePaths(t).length)
+      return data(asked("data", "CO2 emissions", { ask: "compare", places: placesIn(t), scenarios: ["current policies", "NDC pledges"] }));
+    if (/\b(an? )?examples? of (one|it|that|this|them|such)\b|^(like|such as) (what|which)( one)?$|^for example$/i.test(t) && /\bmodel|\bIAMs?\b/i.test(`${before?.topic ?? ""} ${recent}`)) {
+      const gcam = modelIndex().find((m) => m.name === "GCAM");
+      if (gcam) return aboutModels(asked("model", ""), gcam.id);
+    }
+    return undefined;
+  }
+
   async function plainly(): Promise<Draftless | undefined> {
-    const asked = (act: Request["act"], topic = "", more: Partial<Request> = {}): Request => ({ act, topic, places: [], models: [], scenarios: [], years: [], by: "rules", confidence: 1, ...more });
     const t = text.replace(/[?!.\s]+$/, "");
     // The chips and buttons under an answer with numbers: they change one thing and keep the rest.
     if (before?.act === "data") {
@@ -834,6 +1068,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     }
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
+    const leant = await leaning();
+    if (leant) return leant;
     const onChart = await aboutChart();
     if (onChart) return onChart;
     const onLast = await onLastAnswer();
@@ -869,7 +1105,14 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (here.model && /^\s*(what (is|can|does|am i)|explain|describe|tell me about) (this|it|looking at)?\s*(model)?\b/i.test(text)) return profileOf(here.model);
     const defined = /\b(means?|meaning|definition|define|stands? for|abbreviation)\b/i.test(text) ? matchOption(answerOptions, text) : undefined;
     // "And X?" and "show X" continue the conversation; they are not one of the standard questions.
-    const faq = defined || (before && /^\s*(and|what about|how about|show|plot)\b/i.test(text)) ? undefined : matchFaq(text);
+    // After an answer about results, a few words or "it" belong to that answer, unless they name the site.
+    const earlierReply = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply;
+    const about = earlierReply && (earlierReply.kind === "result" || earlierReply.kind === "studies" || earlierReply.kind === "apps" || earlierReply.sources?.some((s) => s.kind === "study" || s.kind === "model"));
+    const leansOn =
+      (about || here.study || here.model) &&
+      (text.split(/\s+/).length <= 4 || /\b(it|its|that|this|these|those|they|them)\b/i.test(text)) &&
+      !/\b(iam ?paris|sites?|website|platform|accounts?|upload\w*|download\w*|export|licen[cs]\w*|cit\w+|api|studio|sav(e|ing)|share|log ?in|sign|register|contact|privacy|cookies?|language|you|your|chat|trust|peer|open source|median|band|units?|harmoni\w*|median|models? (differ|disagree|give))\b/i.test(text);
+    const faq = defined || leansOn || (before && /^\s*(and|what about|how about|show|plot)\b/i.test(text)) ? undefined : matchFaq(text);
     if (faq) return fromFaq(faq.faq);
 
     status("Reading your question");
@@ -920,6 +1163,14 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   // A chip that changes nothing says so, instead of the same words again.
   const lastSaid = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply?.headline;
   if (answer.kind === "result" && answer.headline && answer.headline === lastSaid && /^(only |same (in|for|under|with) |show \d{4})/i.test(text)) answer.headline = `That does not change the picture: ${lowerFirst(answer.headline)}`;
+  // The same results again for a different question: say that they do not answer it.
+  const asksAgain = conversation.messages.filter((m) => m.role === "user").at(-1)?.text?.trim().toLowerCase() === raw.toLowerCase();
+  if (answer.kind === "result" && answer.headline && answer.headline === lastSaid && !asksAgain && !/^(show|open|yes|ok)\b/i.test(text)) {
+    answer.text = `${answer.headline} ${answer.text}`;
+    answer.headline = `I cannot work out “${excerpt(raw, 12)}” from these results; this is what they do show.`;
+    const topic = before?.topic ?? "CO2 emissions";
+    answer.followups = [say("How far do the models agree?"), say("Which model is highest in 2050?"), say("What data does IAM PARIS have?"), ...(before?.places.length ? [say(`Compare with the world`, `Compare ${topic} in ${before.places[0]} with the world`)] : [])];
+  }
   // Never an answer that leads nowhere: the pages nearest to the question, when it names none itself.
   const leads = Boolean(answer.actions?.length || answer.plan || answer.sources?.some((s) => s.path ?? s.url) || answer.blocks?.some((b) => b.type === "cards" && b.items.length));
   if (!leads && (answer.kind === "answer" || /^Sorry/.test(answer.headline ?? ""))) {

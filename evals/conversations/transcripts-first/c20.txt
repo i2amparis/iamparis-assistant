@@ -1,0 +1,48 @@
+c20 officer 
+
+1> what did iam compact deliver
+  want: Says what the project produced: studies, models or tools.
+[studies 451ms] **7 studies fit IAM COMPACT; start with “Post-Glasgow targets”.** A global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_question
+  actions: Open in Results /results?project=iam-compact
+  next: What did the first one find? {What did the study “Post-Glasgow targets” find?} | Studies about NDCs | Which models did it use? {Which models are in the study “Post-Glasgow targets”?}
+  read as: study | - | IAM Compact | - | - | - | -   [The model wrote: study | - | IAM Compact | - | - | - | -]
+
+2> the steel one
+  want: Turns to the EU steel relocation study.
+[answer 2348ms] **The study is part of the IAM COMPACT project, which uses three IAMs, one sectoral bottom-up model, and one Input, Output (I/O) model to assess the impacts of potential EU steel industry relocation to other regions due to high energy and CO2 prices in the EU.** It focuses on trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand, and labor [1].
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: About this study
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | EU steel industry relocation | - | - | - | -   [The model wrote: study | - | EU steel industry relocation | - | - | - | -]
+
+3> what did it conclude
+  want: Gives the conclusion of the steel study.
+[answer 3798ms] **The study found that 12-21% of global crude steel production in 2050 would come from traded green iron.** This trade could save 2.2-3.9% of global annual steel production costs through hydrogen consumption [1]. The study also found that the EU 27, Japan and South Korea would import 95 Mt/a of green iron by 2050 [1].
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: Industrial transformation: What are the impacts of an increased global trade of green iron on global steel production?
+  next: Studies about conclusions | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | conclusions | - | - | - | -   [The model wrote: study | - | conclusions | - | - | - | -]
+
+4> how sure are they
+  want: Speaks to uncertainty or limits of that study.
+[answer 2510ms] **The study is quite sure about the adoption rates of PV systems, as they show almost identical results across different policy cases with narrow uncertainty gaps.** This confidence comes from citizens’ trust in PV investments, which leads to stable adoption [1].
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Power to the People transitions in EU cities: How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems by 2030 in different cities across the EU? What is the associated decarbonization potential?
+  next: Studies about confidence in conclusions | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | confidence in conclusions | - | - | - | -   [The model wrote: study | - | confidence in conclusions | - | - | - | -]
+
+5> other studies like it
+  want: Lists similar studies on industry.
+[answer 4ms] **There are 28 published studies.** The Results page lists them all, with filters for sector, region, topic and project. Name a subject here, such as steel or Greece, and I can narrow them down.
+  sources: Results
+  next: Which studies cover Greece? | Which studies look at industry? | Which studies are peer-reviewed?
+  read as: (fixed route) answer:how-many-studies
+
+6> (click 1) Which studies cover Greece?
+  want: Gives a real answer to the offered step.
+[studies 4ms] **3 studies fit Greece; start with “People-centered national energy systems”.** A study on people-centered and 100% renewable-based national energy systems in Greece
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  actions: Open in Results /results?region=greece
+  next: What did the first one find? {What did the study “People-centered national energy systems” find?} | Studies about citizens & prosumers | Which models did it use? {Which models are in the study “People-centered national energy systems”?}
+  read as: (fixed route) 

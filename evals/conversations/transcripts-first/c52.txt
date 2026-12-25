@@ -1,0 +1,53 @@
+c52 policy 
+
+1> Has the EU a target for 2040?
+  want: Says what is on the site about the EU 2040 target.
+[answer 3029ms] **IAM PARIS has no published results on EU targets.** These come closest.
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); COP21 RIPPLES Scenario Explorer (/application_library/509)
+  next: What data does IAM PARIS have? | Studies about EU targets
+  read as: data | when | EU targets | EU | - | - | 2040   [The model wrote: data | when | EU targets | EU | - | - | 2040]
+
+2> how far are the models from it
+  want: Compares EU results in 2040 with that target.
+[answer 2895ms] **IAM PARIS has no published results on EU targets.** These come closest.
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); COP21 RIPPLES Scenario Explorer (/application_library/509)
+  next: What data does IAM PARIS have? | Studies about EU targets
+  read as: data | when | EU targets | EU | - | - | 2040   [The model wrote: data | when | EU targets | EU | - | - | 2040]
+
+3> in million tonnes
+  want: Same in Mt.
+[answer 3181ms] **IAM PARIS has no published results on EU targets.** These come closest.
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); COP21 RIPPLES Scenario Explorer (/application_library/509)
+  next: What data does IAM PARIS have? | Studies about EU targets
+  read as: data | when | EU targets | EU | - | - | 2040   [The model wrote: data | when | EU targets | EU | - | - | 2040]
+
+4> only CO2 or everything?
+  want: Says which gases the number covers.
+[result 3607ms] **None of the six models reaches net zero CO2 emissions in the EU by 2040 under current policies.** The closest, GCAM, still emits 1.7 billion tonnes in 2040 [1]. E3ME is furthest away, at 2.7 billion tonnes.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2040 , 1.7 in 2040 // MUSE , Not by 2040 , 2 in 2040 // NEMESIS , Not by 2040 , 2.4 in 2040 // EU-TIMES , Not by 2040 , 2.5 in 2040 // GEMINI-E3 , Not by 2040 , 2.5 in 2040 // E3ME , Not by 2040 , 2.7 in 2040
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2040? {Which model gives the highest CO2 emissions in the EU in 2040?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | when | CO2 emissions | EU | - | - | 2040   [The model wrote: data | when | CO2 emissions | EU | - | - | 2040]
+
+5> give me all greenhouse gases then
+  want: EU greenhouse gas emissions.
+[result 4328ms] **Methane emissions in the EU fall by 14 to 22% between 2020 and 2040 under current policies.** GCAM goes from 21 to 17 million tonnes; GEMINI-E3 goes from 19 to 16 million tonnes [1].
+  chart: Methane emissions in the EU million tonnes of methane a year 2 lines: GCAM; GEMINI-E3
+  scope: ~workspace_code=Where is the EU headed? · variable=Methane emissions · region=EU · ~modelName=GCAM, GEMINI-E3 · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How do methane emissions in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | when | CO2 emissions, methane, nitrous oxide, ... | EU | - | - | 2040   [The model wrote: data | when | CO2 emissions, methane, nitrous oxide, ... | EU | - | - | 2040]
+
+6> in 2040
+  want: EU greenhouse gases in 2040.
+[result 3633ms] **Methane emissions in the EU fall by 14 to 22% between 2020 and 2040 under current policies.** GCAM goes from 21 to 17 million tonnes; GEMINI-E3 goes from 19 to 16 million tonnes [1].
+  chart: Methane emissions in the EU million tonnes of methane a year 2 lines: GCAM; GEMINI-E3
+  scope: ~workspace_code=Where is the EU headed? · variable=Methane emissions · region=EU · ~modelName=GCAM, GEMINI-E3 · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How do methane emissions in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | when | CO2 emissions, methane, nitrous oxide, ... | EU | - | - | 2040   [The model wrote: data | when | CO2 emissions, methane, nitrous oxide, ... | EU | - | - | 2040]

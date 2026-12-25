@@ -1,0 +1,40 @@
+c10 student on /results/iam-compact/behavioural-changes-for-climate-policy/policy_questions
+
+1> explain this in two sentences
+  want: Summarises the behavioural changes study shortly.
+[answer 1331ms] **The figures show the projected annual energy use for passenger transport in EU27 countries under two scenarios.** Source: Behavioural changes for climate policy: Harmonisation: Model Intercomparison [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Harmonisation: Model Intercomparison
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) answer:study:study-7:harmonisation-model-intercomparison
+
+2> which behaviours
+  want: Names the behaviours studied.
+[answer 412ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); What does the NDC_LTT pathway ask of the EU’s energy system? (/datastories/insights/result-indicators)
+  actions: Contact the team /contact
+  next: Studies about behaviours | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | behaviours | - | - | - | -   [The model wrote: study | - | behaviours | - | - | - | -]
+
+3> how much does it save
+  want: Gives the effect on emissions or energy that the study found.
+[answer 4ms] **Click the chart's title to name it, then choose Save chart and pick a folder.** Signed in, folders are kept in your account. Signed out, they stay in the browser you used, so clearing its data removes them.
+  sources: Studio | Folders
+  next: How do I share a chart? | How do I create an account?
+  read as: (fixed route) answer:save-chart
+
+4> which model says that
+  want: Names the model or models used in the study.
+[answer 455ms] **MENA-EDS model comes closest to says that.** It is a recursive dynamic (partial equilibrium energy system) model with annual resolution currently serviced to run up to the year 2050 (the process to extend model horizon to 2100 is ongoing). [1]
+  cards: MENA-EDS model (/models/43); WISEE-EDM (/models/63); CLEWs-EU (/models/81); DYNERIO (/models/17)
+  sources: MENA-EDS model
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | which model says that | - | - | - | -   [The model wrote: model | - | which model says that | - | - | - | -]
+
+5> what about flying less
+  want: Says what the study says on flying, or that it does not.
+[answer 1178ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | flying less | - | - | - | -   [The model wrote: study | - | flying less | - | - | - | -]

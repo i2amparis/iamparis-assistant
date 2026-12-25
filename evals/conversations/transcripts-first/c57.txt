@@ -1,0 +1,56 @@
+c57 modeller 
+
+1> do you have Trade variables for steel
+  want: Steel trade variable or nearest.
+[answer 8020ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel trade | - | - | - | -   [The model wrote: tool | - | steel trade | - | - | - | -]
+
+2> steel production then
+  want: Steel production for the world or EU.
+[answer 6464ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel production | - | - | - | -   [The model wrote: study | - | steel production | - | - | - | -]
+
+3> India
+  want: Steel production in India.
+[studies 3548ms] **One study fits India: “Transportation Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Transportation sector
+  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
+  actions: Open in Results /results?region=india
+  next: What did the first one find? {What did the study “Transportation Transformation” find?} | Studies about electric vehicles | Which models did it use? {Which models are in the study “Transportation Transformation”?}
+  read as: studies | - | energy policy | India | - | - | -   [The model wrote: studies | - | energy policy | India | - | - | -]
+
+4> China
+  want: Steel production in China.
+[studies 3968ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
+  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
+  actions: Open in Results /results?region=china
+  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
+  read as: studies | - | energy policy | China | - | - | -   [The model wrote: studies | - | energy policy | China | - | - | -]
+
+5> both
+  want: India and China together.
+[studies 2257ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
+  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
+  actions: Open in Results /results?region=china
+  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
+  read as: studies | - | energy policy | China | - | - | -   [The model wrote: studies | - | energy policy | China | - | - | -]
+
+6> until 2070
+  want: Extends to 2070 or says where results end.
+[studies 3786ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
+  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
+  actions: Open in Results /results?region=china
+  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
+  read as: studies | - | energy policy | China | - | - | 2000-2070   [The model wrote: studies | - | energy policy | China | - | - | 2070]
+
+7> which model is this
+  want: Names the models.
+[answer 4ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
+  sources: Models
+  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
+  read as: (fixed route) answer:how-many-models

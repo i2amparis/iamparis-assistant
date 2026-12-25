@@ -1,0 +1,38 @@
+c34 journalist 
+
+1> hey can you tell me if the paris agreement is working
+  want: Answers from results: current policies against the goals.
+[help 746ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | greeting | - | - | - | -   [The model wrote: chat | - | greeting | - | - | - | -]
+
+2> according to whom
+  want: Names the study or models.
+[answer 1153ms] **HOLISTIC and EPU-NTUA, both in Athens, designed and developed IAM PARIS.** EPU-NTUA is a research unit of the National Technical University of Athens. The studies and model descriptions come from the teams of 9 research projects that share the platform, funded by the European Union.
+  sources: Contact | Projects
+  next: Who funds it? {Who funds IAM PARIS?} | Which projects are on the platform? | How do I contact you?
+  read as: explain | - | who developed it | - | - | - | -   [The model wrote: model | - | who developed it | - | GCAM | - | -]
+
+3> what if countries do more
+  want: Shows effect of more ambitious scenarios.
+[answer 1890ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka? (/datastories/insights/mitigation-barriers)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | if countries more | - | - | - | -   [Read by wording rules; the local model was not available.]
+
+4> how many degrees is that
+  want: Temperature under the more ambitious scenario.
+[answer 1935ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); E4SMA-EU-TIMES 1.0 (/models/20); NATEM (/models/46)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | how many degrees | - | - | - | -   [The model wrote: explain | - | how many degrees | - | - | - | -]
+
+5> and if they do nothing
+  want: Temperature under current policies or baseline.
+[answer 2850ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions); Tutorial (/docs/tutorial); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | how many degrees | - | - | - | -   [The model wrote: explain | - | how many degrees | - | - | - | -]

@@ -1,0 +1,48 @@
+c28 policy 
+
+1> how do I cite the post-glasgow targets study
+  want: Gives the citation of that study.
+[answer 4ms] **Cite “Post-Glasgow targets” like this:** Dirk-Jan van de Ven et al. (2023). A multimodel analysis of post-Glasgow climate targets and feasibility challenges. Nature Climate Change. https://doi.org/10.1038/s41558-023-01661-0 [1]
+  sources: Post-Glasgow targets
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: (fixed route) 
+
+2> and what did it find?
+  want: Gives its finding.
+[answer 5426ms] **The study found that extending circular measures across the automotive sector and other sectors driving EU steel demand growth to 2050 would be where the leverage is.** Downstream and upstream measures need pairing, and demand-side circularity must be combined with recycling interventions [1]. Higher recycling rates could increase scrap exports instead of reducing primary steel use [1]. Reducing material demand directly helps resilience [1].
+  cards: Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Circularity in EU passenger cars: What this means
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | what it found | - | - | - | -   [The model wrote: model | - | what it found | - | GCAM | - | -]
+
+3> for India specifically
+  want: What it says or shows for India.
+[result 694ms] **CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely.** Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonnes.
+
+Under NDC pledges the median is lower, at 5.4 billion tonnes (range 2.3 to 6.6).
+  chart: CO2 emissions in India billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=India · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in India?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in India in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in India}
+  read as: data | trend | CO2 emissions | India | - | - | -   [The model wrote: data | trend | CO2 emissions | India | - | - | -]
+
+4> in 2030
+  want: India in 2030 with a number.
+[result 683ms] **CO2 emissions in India rise to about 4 billion tonnes by 2030 under current policies.** That is the median of four models, which run from 3.2 (MUSE) to 4.3 billion tonnes (GEMINI-E3) [1]. The median is 42% higher than in 2020.
+
+Under NDC pledges the median is lower, at 3.9 billion tonnes (range 3.2 to 4.3).
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"4","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"3.2 to 4.3","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"+42%","detail":"from 2.8"}]}
+  chart: CO2 emissions in India billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=India · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest CO2 emissions in India in 2030?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in India} | How far do the models agree? {How far do the models agree on CO2 emissions in India?}
+  read as: data | value | CO2 emissions | India | - | - | 2030   [The model wrote: data | trend | CO2 emissions | India | - | - | 2030]
+
+5> source?
+  want: Names the same study.
+[answer 5ms] **The numbers are model results, produced by the research teams behind each study, not measurements.** Each value names its model, scenario and study, and a study's page lists its models and documents. For measured emissions or energy use, go to official statistics.
+  sources: Results | Models
+  next: Can I trust these numbers? | Which projects are on the platform?
+  read as: (fixed route) answer:observed-data
