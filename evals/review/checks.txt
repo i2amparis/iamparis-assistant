@@ -1,0 +1,15 @@
+temperature [ 'Temperature|Global Mean' ] 
+  e3me ends 2050, highest 1.83 in 2050, 2050 1.825097
+  gcam ends 2100, highest 2.92 in 2100, 2050 1.825314
+  gemini_e3 ends 2050, highest 1.81 in 2050, 2050 1.812107
+  muse ends 2100, highest 2.42 in 2100, 2050 1.793404
+  tiam ends 2100, highest 2.52 in 2100, 2050 1.776399
+
+CO2 per person 2050, all 30 countries: highest TWN 17.7 (2), RUS 13.0 (4), KOR 11.8 (3), USA 9.6 (4), CAN 9.4 (3), NZL 9.1 (1), JPN 7.5 (3), AUS 6.3 (2), CZE 6.3 (1), CHN 5.9 (4) | lowest CHL 2.7 (1), SWE 2.5 (1), COL 2.5 (2), BRA 1.7 (4), PAK 1.6 (1), NGA 0.4 (1)
+
+largest cuts 2020-2050 POL -42% (1), FIN -39% (1), DEU -38% (1), IRL -37% (1), CHE -37% (1), CZE -36% (1), FRA -35% (1), NLD -35% (1)
+
+Germany and EU e3me DEU 432.75 | e3me EU 2358.549 | gcam EU 1118.3468 | gemini_e3 EU 2341.7773 | muse EU 1871.26 [
+  { of: 'DEU', value: 432.75, models: 1 },
+  { of: 'EU', value: 2106.51865, models: 4 }
+]

@@ -1,16 +1,14 @@
-person B reads a chat, quiet server: 1 ms
-person B's request is dropped: ECONNRESET
-the same while A sent 190 letters: 29304 ms
+person B reads a chat, quiet server: 2 ms
+the same while A sent 190 letters: 1 ms
 left: AbortError
-next message accepted after 4120 ms, status 200
+next message accepted after 19 ms, status 200
 kept: [
   'user: How can the EU cut emissions from heavy industry?',
-  'assistant: The EU can cut emissions from heavy industry by using carbon',
   'user: hello',
   'assistant: Hello, ask me about climate and energy model results.\n\nI can'
 ]
-person B after A left eight turns: 429 answered after 11509 ms
+person B after A left eight turns: 200 answered after 7 ms
 fields sent: id,session,title,messages,draft,last | trace entries 2
-reply after 4 turns: 46 KB
-reply after 8 turns: 88 KB
-reply after 12 turns: 133 KB
+reply after 4 turns: 47 KB
+reply after 8 turns: 89 KB
+reply after 12 turns: 135 KB

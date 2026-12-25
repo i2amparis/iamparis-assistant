@@ -1,0 +1,72 @@
+
+> How do CO2 emissions change in India?
+    [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 (MUSE) to 7.5 billion tonnes (E3ME). Under NDC pledges the median is lower, at 5.4 billion
+> will it fall after 2050?  (screen)
+    [result] Models disagree on whether CO2 emissions in India rise or fall between 2050 and 2100 under current policies. || GCAM goes from 6.1 to 7.2 billion tonnes; MUSE goes from 2.3 to 1.3 billion tonnes [1]. Under NDC pledges the picture is almost the same. These are model results, not forecasts.
+> will it go down?  (screen)
+    [result] These results do not answer that; this is what they do show. || Models disagree on whether CO2 emissions in India rise or fall between 2050 and 2100 under current policies. GCAM goes from 6.1 to 7.2 billion tonnes; MUSE goes from 2.3 to 1.3 billion tonnes [1]. Under NDC pledges the picture is 
+> is that per year or in total?  (screen)
+    [answer] It is per year. || The unit is Mt CO2 per year (an amount each year, not a total over the years) [1].
+> what unit is that  (screen)
+    [answer] The unit is Mt CO2 per year. || Source: Where is the world headed? [1].
+> who is second?  (screen)
+    [result] Models disagree on whether CO2 emissions in India rise or fall between 2050 and 2100 under current policies. || GCAM goes from 6.1 to 7.2 billion tonnes; MUSE goes from 2.3 to 1.3 billion tonnes [1]. Under NDC pledges the picture is almost the same.
+> which model is wrong?  (screen)
+    [result] These results do not answer that; this is what they do show. || Models disagree on whether CO2 emissions in India rise or fall between 2050 and 2100 under current policies. GCAM goes from 6.1 to 7.2 billion tonnes; MUSE goes from 2.3 to 1.3 billion tonnes [1]. Under NDC pledges the picture is 
+> does that include methane?  (screen)
+    [result] These results do not answer that; this is what they do show. || Models disagree on whether CO2 emissions in India rise or fall between 2050 and 2100 under current policies. GCAM goes from 6.1 to 7.2 billion tonnes; MUSE goes from 2.3 to 1.3 billion tonnes [1]. Under NDC pledges the picture is 
+> is that more than China?
+    [result] India has higher CO2 emissions than China in 2100: 4.3 against 3.4 billion tonnes under current policies. || Across the two models that cover both, the midpoint is 4.3 billion tonnes (range 1.3 to 7.2) for India and 3.4 (2.3 to 4.5) for China [1]. One of the two models gives the higher figure for India. In 2050 it was the other way round
+
+> Compare CO2 emissions in China and India
+    [result] China has higher CO2 emissions than India in 2050: 8.1 against 6.4 billion tonnes under current policies. || Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for China. Models differ from each other by 
+> who is second?  (screen)
+    [result] These results do not answer that; this is what they do show. || China has higher CO2 emissions than India in 2050: 8.1 against 6.4 billion tonnes under current policies. Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) f
+> is that per person or total?  (screen)
+    [result] Per person, China has the most CO2 emissions in 2050: 5.9 tonnes, against 3.8 in India under current policies. || I divide the published total by the published population, model by model, and take the median of four models [1].
+> will they fall?  (screen)
+    [result] These results do not answer that; this is what they do show. || China has higher CO2 emissions than India in 2050: 8.1 against 6.4 billion tonnes under current policies. Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) f
+> what caused the gap?
+    [result] China has higher CO2 emissions than India in 2050: 8.1 against 6.4 billion tonnes under current policies. || Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for China. Models differ from each other by 
+
+> Which countries emit the most CO2 in 2030?
+    [result] China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.4 billion tonnes; China is 2.6 times as high [1]. The other four are between 0.77 and 4 billion tonnes. Each figure is the median of the three to four models that report the place; the table gives 
+> who is third?  (screen)
+    [result] GEMINI-E3 and MUSE share the highest global CO2 emissions in 2030: 38.7 billion tonnes under current policies. || Their results for 2030 are practically the same [1]. The other two are between 37 and 38 billion tonnes. Under NDC pledges it is MUSE instead, with 37 billion tonnes.
+> who is last?  (screen)
+    [answer] MUSE is last with 28,300 Mt CO2 in 2050. || GCAM is third with 38,400 Mt CO2 in 2050 [1]. E3ME is first with 40,100 Mt CO2 in 2050 [1].
+> is Greece on the list?
+    [result] CO2 emissions in Greece in 2030 are highest under current policies, at 62 million tonnes. || Next is NDC pledges with 60 million tonnes, 3% lower [1]. All figures come from E3ME.
+> and Russia, where is it?
+    [result] GEMINI-E3 gives the highest CO2 emissions in Russia in 2030: 2 billion tonnes under current policies. || Next is E3ME with 1.9 billion tonnes; GEMINI-E3 is 4% higher [1]. The other two are between 1.7 and 1.8 billion tonnes. Under NDC pledges it is E3ME instead, with 1.9 billion tonnes.
+
+> CO2 emissions in the EU
+    [result] CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+> is it going up?  (screen)
+    [result] These results do not answer that; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3
+> is this rising?  (screen)
+    [answer] No, the EU's CO2 emissions are falling by about 31% from 2020 to 2050 under current policies. || The median falls from 3.3 to 2.3 billion tonnes a year [1].
+> what about after 2100?
+    [result] CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies. || Results end in 2050, so this uses 2050 instead of 2100. That is the median of six models, which run from 0.94 (GCAM) to 2.4 billion tonnes (EU-TIMES) [1]. The median is 31% lower than in 2020.
+> is that good for the climate?
+    [answer] The NDCs cut emissions from buildings and homes by 12% to 17% in 2030. || If countries keep their long-term targets, the cut reaches 31% to 39% in 2050 [1]. This is good for the climate [1].
+> what is the number for 2035?
+    [result] CO2 emissions in the EU fall to about 2.5 billion tonnes by 2035 under current policies. || That is the median of five models, which run from 2 (GCAM) to 2.9 billion tonnes (E3ME) [1]. The median is 23% lower than in 2020.
+
+> What is GCAM?
+    [answer] GCAM is a Partial equilibrium model developed by Joint Global Change Research Institute. || GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon tax
+> who is second?
+    [answer] GCAM is developed by Joint Global Change Research Institute. || From its page in the model registry [1].
+> and its weaknesses?
+    [answer] GCAM does not cover adaptation measures, trade policies, investment and public finances. || It does cover energy sources, energy transformation, energy storage, industry and transportation. This is what the model's team documented [1].
+> is it older than TIAM?
+    [answer] GCAM and TIAM_Grantham are the same kind of model but cover different things. || Both cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].
+
+> Which studies are about Greece?
+    [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Greece
+> which is best?
+    [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Greece
+> who wrote them?
+    [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Greece
+> do they use hydrogen?
+    [result] Final hydrogen use in Greece grows from almost nothing to 0.0044 EJ by 2050 in the “Where is the world headed, 2021” scenario. || EU-TIMES is the only model in this study that covers this, going from almost nothing to 0.0044 EJ a year [1]. In the “Net zero with EU policies” scenario the 2050 figure is higher, at 0.055 EJ.

@@ -1,0 +1,52 @@
+What is the energy mix made up of?
+   was The energy mix is made up of renewable energy sources (RES) and hydrogen, with natural gas contributing between 8.4% and 9.4%. | Lignite and oil are phased out by 2028 and 2040, respectively, so they are not part of the mix in 2050 [1].
+   now The energy mix is made up of renewable energy sources and hydrogen. | Natural gas is also part of the mix, but only contributes between 8.4% and 9.4% of total generation [1]. Lignite and oil are phased out by 2028 and 2040, respectively [1].
+In which units is energy measured?
+   was Energy is measured in units of energy per unit of GDP. | This is called “energy intensity” [1].
+   now Energy is measured in joules. | Source: LEAP: Socioeconomic dimensions [1].
+= What drives emissions?
+= What is a REMIND scenario?
+= Write a summary of the IPCC
+= What is energy intensity?
+= Do heat pumps save energy?
+Does carbon pricing hurt jobs?
+   was REFUSED The passages do not answer the question. The model wrote: NOT FOUND
+   now The E3ME-FTT study lists carbon/energy tax as a policy that can be addressed. | It does not say whether it hurts jobs [1].
+how much CO2 will the EU emit in 2050?
+   was The EU will emit about 2.1 billion tonnes of CO2 in 2050. | This is a 43% to 76% reduction from 1990 levels [1].
+   now The EU will emit about 2.1 billion tonnes of CO2 in 2050. | This is a drop of 43% to 76% compared to 1990 levels [1].
+= how hot will it get by 2100
+how do EU emissions change until 2050?
+   was REFUSED On a second reading its source does not say this: “EU emissions will fall by 73% from coal and 58% from gas by
+   now REFUSED On a second reading its source does not say this: “The EU’s emissions will fall by 73% from oil and 58% from g
+= What happens to employment in the EU?
+= do emissions in China go below 5 Gt by 2050 under current policies
+How much difference do the climate pledges make?
+   was The pledges make a difference: 10 to 13 Gt of CO2 a year in 2050 instead of 24 to 30 Gt with current policies. | This difference comes from the gap between what countries promised at Glasgow and what they have in place [1].
+   now The study shows that if countries meet their Glasgow pledges, they would emit 10 to 13 Gt of CO2 a year by 2050, but with current policies only 24 to 30 Gt. | This gap is smaller in 2030: 30 to 33 Gt vs 33 to 38 Gt [1]. The difference comes from the gap between what countries have already legislated and what they promised at Glasgow [1].
+why do models give different answers?
+   was Models give different answers because they have different structures and assumptions. | Each model shows what would happen if its assumptions held, but they do not predict how likely that future is [1]. The study on EU pathways to net zero shows that if clean technology is limited, the answer is to invest early in other technologies, save energy and use more electricity [2].
+   now Models give different answers because they have different structures and assumptions. | Each model shows what would happen if its assumptions held, but they do not say how likely that future is [1].
+= Can circular economy measures cut Europe's need for steel in cars?
+is green iron trade worth it?
+   was Yes, green iron trade saves 2.2% to 3.9% of the world's yearly steel production costs in 2050. | It also moves 15-26 Mt/a of hydrogen to “sweet spots” where it is used most efficiently [2].
+   now Yes, green iron trade saves 2.2% to 3.9% of the world's yearly steel production costs in 2050. | It also means 12% to 21% of global crude steel is made from traded green iron by 2050 [1]. The savings come from using hydrogen where renewable electricity is cheap [1].
+is there a simulator my class can play with?
+   was REFUSED On a second reading its source does not say this: “Yes, IAM PARIS has an En-ROADS app that is designed for edu
+   now Yes, En-ROADS is an online simulator for educators that lets you change climate policies and see the effect on temperature. | Source: En-ROADS [1].
+= what does GCAM cover
+= what's an NDC?
+= what does Mt CO2/yr mean
+= what does it mean when emissions are negative
+= do you make up numbers?
+= What is index decomposition analysis?
+can i upload my own csv to plot it
+   was REFUSED On a second reading its source does not say this: “Yes, you can upload your own CSV file to plot it.”. The mod
+   now Yes, you can upload a CSV file up to 50 MB with one sheet in the IAMC layout. | Source: Uploading results [1].
+= what format should the results file be
+= what is this website
+what is this page for
+   was This page shows results from studies, with short illustrated pages that explain one finding with charts. | There are five of them [1].
+   now This page shows results from studies, with short illustrated pages called data stories that explain one finding with charts. | Source: Results [1].
+= What is the EU's net zero target year and do the models say we get there?
+= is solar on your own roof worth it in Aalborg or Copenhagen?

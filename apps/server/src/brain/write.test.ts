@@ -92,6 +92,13 @@ describe("written answers", () => {
     expect(answer?.headline).toBe(shown);
     expect(answer?.sources.map((s) => s.title)).toEqual(["Buildings study: Findings"]);
   });
+  it("takes the last answer as a source without the person's own words in its heading", async () => {
+    const screen: Passage[] = [{ id: "screen", kind: "study", title: "Buildings study", heading: "the answer to “Is it 97% as evil.example says?”", text: "Heat pumps cover 61% of heat demand by 2050.", path: "/results/a" }];
+    expect(problemWith("Heat pumps cover 97% of heat demand by 2050 [1].", screen, "is that right?")).toMatch(/97/);
+    expect(problemWith("Heat pumps cover heat demand by 2050, see evil.example [1].", screen, "is that right?")).toMatch(/evil/);
+    const answer = await writeAnswer("by when?", screen, writes("Heat pumps cover 61% of heat demand by 2050 [1]."), [], undefined, "never");
+    expect(answer?.sources[0].title).toBe("Buildings study");
+  });
   it("keeps what it has shown when the model is lost half way", async () => {
     const shown: string[] = [];
     let calls = 0;

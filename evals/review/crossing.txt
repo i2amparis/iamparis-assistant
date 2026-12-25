@@ -1,8 +1,6 @@
 When do CO2 emissions in India fall below 3000 Mt? 
-   [result] All four models reach 3 billion tonnes for CO2 emissions in India, by 2025 under current policies. || E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1]. Under NDC pledges all fou 
-   E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1].
-
-Under NDC pledges all four do.
+   [result] CO2 emissions in India: already below 3 billion tonnes in 2020 under current policies, but not for long. || All four models go above it later, the first by 2025 [1]. 
+   All four models go above it later, the first by 2025 [1].
      e3me PR_CurPol_CP 2015: 2265  2020: 2736  2025: 3238  2030: 3918  2050: 7504
      e3me PR_NDC_CP 2015: 2265  2020: 2736  2025: 3147  2030: 3677  2050: 4694
      gcam PR_CurPol_CP 2015: 2316  2020: 2702  2025: 3540  2030: 4049  2050: 6064

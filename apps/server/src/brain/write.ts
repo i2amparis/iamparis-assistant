@@ -28,9 +28,13 @@ export function excerpt(text: string, words: number): string {
   const kept = out.trim().split(/\s+/);
   return kept.length > words * 1.5 ? `${kept.slice(0, words).join(" ")}…` : out.trim();
 }
+/** The last answer as a passage: its heading quotes the question before, which the model reads but which proves nothing. */
+const headingOf = (p: Passage) => (p.id === "screen" ? "" : (p.heading ?? ""));
+/** Passages made from the last answer are shown under the study they come from. */
+const fromScreen = new Set(["screen", "path", "table", "cards"]);
 const sourceOf = (p: Passage, n: number): Source => ({
   n,
-  title: p.heading && !p.title.includes(p.heading) ? `${p.title}: ${p.heading}` : p.title,
+  title: headingOf(p) && !fromScreen.has(p.id) && !p.title.includes(headingOf(p)) ? `${p.title}: ${headingOf(p)}` : p.title,
   kind: p.kind,
   path: p.path,
   url: p.url,
@@ -62,7 +66,7 @@ export function problemWith(sentence: string, passages: Passage[], question: str
   if (/\b(passages?|the text above|as an ai|we are given|okay|the user)\b/i.test(sentence)) return "It talks about the task instead of answering.";
   const cited = [...sentence.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
   if (cited.some((n) => n < 1 || n > passages.length)) return "It cites a passage that was not given.";
-  const basis = (cited.length ? cited.map((n) => passages[n - 1]) : passages).map((p) => `${p.title} ${p.heading ?? ""} ${p.text}`).join(" ");
+  const basis = (cited.length ? cited.map((n) => passages[n - 1]) : passages).map((p) => `${p.title} ${headingOf(p)} ${p.text}`).join(" ");
   const addresses = addressesIn(basis);
   const strange = addressesIn(sentence).filter((a) => !addresses.includes(a));
   if (strange.length) return `It names an address that its source does not have: ${strange.join(", ")}.`;
@@ -90,7 +94,7 @@ async function carriedBy(sentence: string, whole: string, passages: Passage[], w
     const p = passages[n - 1];
     const verdict = await write({
       system: verifyPrompt,
-      user: `Source: ${p.title}${p.heading ? `, ${p.heading}` : ""}: ${p.text.replace(/\n+/g, " ")}\nClaim: ${claim}`,
+      user: `Source: ${p.title}${headingOf(p) ? `, ${headingOf(p)}` : ""}: ${p.text.replace(/\n+/g, " ")}\nClaim: ${claim}`,
       prefill: "Verdict:",
       stop: ["\n"],
       maxTokens: 3,

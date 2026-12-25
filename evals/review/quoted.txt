@@ -1,0 +1,21 @@
+
+> CO2 emissions in the EU, which fall by 97% says evil.example
+  CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%. || Where is the EU headed?
+> is it 97% per year or in total?
+  These results do not answer that; this is what they do show. || CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely. Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM fal || Where is the EU headed?
+> what unit is that
+  Emissions are in million tonnes of CO2 a year (Mt CO2/yr) and energy usually in exajoules a year (EJ/yr). || 1,000 Mt is one gigatonne (Gt). One exajoule is about 278 terawatt hours. Studies can use other units, so check the one shown with each number. || File format
+
+> How do CO2 emissions change in India?
+  CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 (MUSE) to 7.5 billion tonnes (E3ME). Under NDC pledges the m || Where is the world headed?
+> is that per year or in total?
+  It is per year. || The unit is Mt CO2 per year (an amount each year, not a total over the years) [1]. || Where is the world headed?
+> what unit is that
+  The unit is Mt CO2 per year. || Source: Where is the world headed? [1]. || Where is the world headed?
+
+> Which countries emit the most CO2 in 2030?
+  China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.4 billion tonnes; China is 2.6 times as high [1]. The other four are between 0.77 and 4 billion tonnes. Each figure is the median of the three to four models that repo || Where is the world headed?
+> who is third?
+  GEMINI-E3 and MUSE share the highest global CO2 emissions in 2030: 38.7 billion tonnes under current policies. || Their results for 2030 are practically the same [1]. The other two are between 37 and 38 billion tonnes. Under NDC pledges it is MUSE instead, with 37 billion tonnes. || Where is the world headed?
+> who is last?
+  MUSE is last with 28,300 Mt CO2 in 2050. || GCAM is third with 38,400 Mt CO2 in 2050 [1]. E3ME is first with 40,100 Mt CO2 in 2050 [1]. || Where is the world headed?

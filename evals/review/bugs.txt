@@ -1,26 +1,26 @@
 
 ### redos small talk
 10 x goodbye: 1 ms
-16 x goodbye: 2 ms
-20 x goodbye: 21 ms
-23 x goodbye: 167 ms
-26 x goodbye: 1365 ms
+16 x goodbye: 0 ms
+20 x goodbye: 0 ms
+23 x goodbye: 0 ms
+26 x goodbye: 0 ms
 
 ### goal polarity
 Will global warming exceed 1.5 degrees? 
-    [result] No: all 5 models that report temperature pass 1.5 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
+    [result] Yes: all 5 models that report temperature pass 1.5 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
 Does warming stay below 1.5 degrees? 
     [result] No: all 5 models that report temperature pass 1.5 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
 Will the world pass 2 degrees of warming under current policies? 
     [result] Models disagree: 3 of 5 pass 2 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
 What does IAM PARIS say about global temperature? 
-    [result] No: all 5 models that report temperature pass 1.5 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
+    [result] Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies. || Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C. Under NDC pledges the picture is almost th
 How much warming do we get in the 2 degrees scenario? 
-    [result] Models disagree: 3 of 5 pass 2 °C under current policies. || Their highest warming is between 1.8 and 2.9 °C, in results that run to 2050 or later [1]. These are model results, not forecasts.
+    [result] Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies. || Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C. Under NDC pledges the picture is almost th
 
 ### target
-below 1,000 Mt 1
-below 3,500 Mt 3.5
+below 1,000 Mt 1000
+below 3,500 Mt 3500
 below 0,5 Gt 500
 
 ### line
@@ -28,14 +28,14 @@ data | trend | Emissions¦CO2 | EU | - | - | - => {"act":"data","ask":"trend","t
 data | trend | coal | - | - | - | 2020-2050 => {"act":"data","ask":"trend","topic":"coal","places":[],"models":[],"scenarios":[],"years":["2020","2021","2022","2023","2024","2025","2026","2027","2028","2029","2030","2031","2032","2033","2034","203
 data | trend | coal | Korea, South | - | - | - => {"act":"data","ask":"trend","topic":"coal","places":["Korea","South"],"models":[],"scenarios":[],"years":[],"by":"model","confidence":1}
 labels with commas: []
-[result] CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME. || It is the only model that covers this, going from 693 to 433 million tonnes a year [1]. Under NDC pledges the 2050 figure is lower, at 350 million tonnes.
+[result] CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME. || It is the only model in this study that covers this, going from 693 to 433 million tonnes a year [1]. Under NDC pledges the 2050 figure is lower, at 350 million
 {
   line: 'data | trend | Emissions¦CO2 | Germany | - | - | -',
   study: 'world-headed',
   model: undefined,
   places: [ 'Germany' ]
 }
-[result] CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME. || It is the only model that covers this, going from 336 to 218 million tonnes a year [1]. Under NDC pledges the 2050 figure is lower, at 186 million tonnes.
+[result] CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME. || It is the only model in this study that covers this, going from 336 to 218 million tonnes a year [1]. Under NDC pledges the 2050 figure is lower, at 186 million
 {
   line: 'data | trend | Emissions¦CO2 | France | - | - | -',
   study: 'world-headed',
@@ -46,33 +46,65 @@ labels with commas: []
 ### paths
 
 ### failed lookup
-[answer] IAM PARIS has no published results on CO2 emissions for EU. || These come closest.
-[error] The results service did not answer properly. || The operation was aborted due to timeout
-[error] The results service did not answer properly. || Invalid array length
+[answer] Error: The IAM PARIS results service is slow to answer right now. Send the question again in a moment.
+    at findData (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\data.ts:377:62)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async data (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:276:19)
+    at async respond (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1757:19)
+    at async answerTurn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1820:14)
+    at async turn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\lib.ts:12:17)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:42:20)
+    at async part (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:13:111)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:40:1)
+[error] The results service did not answer properly. || The IAM PARIS results service is slow to answer right now. Send the question again in a moment.
+[answer] DOMException [TimeoutError]: The operation was aborted due to timeout
+    at new DOMException (node:internal/per_context/domexception:76:18)
+    at Object.rows (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:43:53)
+    at findData (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\data.ts:412:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async data (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:276:19)
+    at async respond (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1757:19)
+    at async answerTurn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1820:14)
+    at async turn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\lib.ts:12:17)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:44:20)
+    at async part (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:13:111)
+[error] The results service did not answer properly. || Nothing is lost: send the question again in a moment. I can still answer questions about studies, models and tools.
+[answer] RangeError: Invalid array length
+    at Object.rows (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:45:52)
+    at findData (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\data.ts:412:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async data (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:276:19)
+    at async respond (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1757:19)
+    at async answerTurn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1820:14)
+    at async turn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\lib.ts:12:17)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:46:13)
+    at async part (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:13:111)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\bugs.ts:40:1)
+[error] Something went wrong while I worked that out. || Nothing is lost: send the question again in a moment. I can still answer questions about studies, models and tools.
 
 ### ranking year
 Which country has the highest CO2 emissions in 2023? 
-    [answer] IAM PARIS has no published results on country has highest co2 emissions 2023. || These come closest.
+    [result] China has the highest CO2 emissions in 2025: 12 billion tonnes under current policies. || Results are published for 2020 and 2025 but not 2023, so this uses 2025. Next is the United States with 4.5 billion tonnes; China is 2.5 times as high [1]. The 
 Which country has the highest CO2 emissions in 2030? 
-    [result] China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.3 billion tonnes; China is 2.7 times as high [1]. The other four are between 0.77 and 3.9 billion tonnes. Each figure is the me
+    [result] China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.4 billion tonnes; China is 2.6 times as high [1]. The other four are between 0.77 and 4 billion tonnes. Each figure is the medi
 Which countries emit the most CO2 from 2020 to 2030? 
-    [result] China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.1 billion tonnes; China is 2.7 times as high [1]. The other four are between 0.64 and 3.9 billion tonnes. All figures come from
+    [result] China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies. || Next is the United States with 4.4 billion tonnes; China is 2.6 times as high [1]. The other four are between 0.75 and 4 billion tonnes. Each figure is the medi
 
 ### dropped
 Show me coal in China from GCAM 
-    [result] Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and results for 2050 run from 46 to 122 EJ. Under NDC pledges the pic 
-     {"workspace_code":["world-headed"],"variable":["Primary Energy|Coal"],"region":["CHN"],"modelName":["e3me","gcam","gemini_e3","ices","muse","tiam"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
+    [result] Primary energy from coal in China falls by about 25% between 2020 and 2050 under current policies, according to GCAM. || China has no results for this. It goes from 82 to 62 EJ a year [1]. Under NDC pledges the picture is almost the same. 
+     {"workspace_code":["world-headed"],"variable":["Primary Energy|Coal"],"region":["CHN"],"modelName":["gcam"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
 Show me CO2 emissions in China under NDC pledges 
-    [result] CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies. || Across four models, the median goes from 12 to 8.1 billion tonnes a year [1]. MUSE falls most, by 47%, and GEMINI-E3 least, by 17%. Under NDC pledges the median 
-     {"workspace_code":["world-headed"],"variable":["Emissions|CO2"],"region":["CHN"],"modelName":["e3me","gcam","gemini_e3","muse"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
+    [result] CO2 emissions in China fall by about 33% between 2020 and 2050 under NDC pledges. || China has no results for this, so these are the models that do. Across four models, the median goes from 12 to 7.8 billion tonnes a year [1]. MUSE falls most, b 
+     {"workspace_code":["world-headed"],"variable":["Emissions|CO2"],"region":["CHN"],"modelName":["e3me","gcam","gemini_e3","muse"],"scenario":["PR_NDC_CP"]}
 Show me Germany's demand for gas 
-    [result] Demand in Germany rises by about 52% between 2020 and 2050 in the “BASE OIL” scenario, according to OPEN-GEM. || It is the only model that covers this, going from $7.1 to $11 trillion [1]. In the baseline scenario the picture is almost the same. 
-     {"workspace_code":["transience-germany-case"],"variable":["Demand"],"region":["Germany"],"modelName":["OPEN-GEMv1.0"],"scenario":["BASE_OIL","Baseline","CHM_REC","CHM_REC_INV"]}
+    [result] Primary energy from gas in Germany falls by 11 to 41% between 2020 and 2050 under current policies. || E3ME goes from 3 to 2.7 EJ; ICES goes from 2 to 1.2 EJ [1]. Under NDC pledges the two give 1.6 to 1.9 EJ. 
+     {"workspace_code":["world-headed"],"variable":["Primary Energy|Gas"],"region":["DEU"],"modelName":["e3me","ices"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
 Show me how solar panels work 
     [result] Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 3 to 27 EJ a year [1]. Results for 2050 run from 17 (MUSE) to 52 EJ (GCAM). Under NDC pledges the median is higher, at 2 
      {"workspace_code":["world-headed"],"variable":["Secondary Energy|Electricity|Solar"],"region":["World"],"modelName":["e3me","gcam","gemini_e3","ices","muse","tiam"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
 Show me why coal is declining 
-    [result] Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies. || Across six models, the median goes from 162 to 173 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 154 to 200 EJ. Under NDC pledges the  
+    [result] Global primary energy from coal grows by about 7% between 2020 and 2050 under current policies. || Across six models, the median goes from 162 to 173 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 154 (TIAM) to 200 EJ (ICES). Under ND 
      {"workspace_code":["world-headed"],"variable":["Primary Energy|Coal"],"region":["World"],"modelName":["e3me","gcam","gemini_e3","ices","muse","tiam"],"scenario":["PR_CurPol_CP","PR_NDC_CP"]}
 Show me the definition of final energy 
     [result] Global final energy use grows by about 39% between 2020 and 2050 under current policies. || Across six models, the median goes from 390 to 544 EJ a year [1]. Results for 2050 run from 441 (MUSE) to 601 EJ (ICES). Under NDC pledges the median is lower,  
@@ -82,6 +114,6 @@ Show me the definition of final energy
 words spelling 1 rules 9
 oneword spelling 0 rules 4
 caps spelling 0 rules 13
-pipes spelling 0 rules 14
+pipes spelling 0 rules 13
 years spelling 0 rules 9
 the spelling 0 rules 11

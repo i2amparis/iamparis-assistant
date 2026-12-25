@@ -1,33 +1,43 @@
 
 # a new subject keeps the study, model and years?
   > Show me coal in China 
-      [result] Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and results for 2050 run from 46 to 122 EJ. Under NDC pledges the pic
+      [result] Primary energy from coal in China falls by about 27% between 2020 and 2050 under current policies, but models differ widely. || China has no results for this, so these are the models that do. Across six models, the median goes from 85 to 62 EJ a year [1]. ICES shows a rise instead, and r
   > only GCAM 
       [result] Primary energy from coal in China falls by about 25% between 2020 and 2050 under current policies, according to GCAM. || It goes from 82 to 62 EJ a year [1]. Under NDC pledges the picture is almost the same.
   > Show me solar 
-      [result] Solar electricity generation in China grows about sevenfold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 0.83 to 6.2 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 0.033 to 26 EJ. Under NDC pledges th
+      [result] Solar electricity generation in China grows about sevenfold between 2020 and 2050 under current policies, but models differ widely. || Across six models, the median goes from 0.83 to 6.2 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 0.033 (ICES) to 26 EJ (E3ME). Under 
       [ 'e3me', 'gcam', 'gemini_e3', 'ices', 'muse', 'tiam' ]
 
 # one failed lookup moves the answer to another study
   > Show me CO2 emissions in India 
-      [result] Models disagree on whether CO2 emissions in India rise or fall by 2050 under current policies. || GEMINI-E3 goes from 2.3 to 3.2 billion tonnes; MUSE goes from 3 to 2 billion tonnes [1]. The high point comes earlier, around 2030. Under NDC pledges the two gi
+      [result] Models disagree on whether CO2 emissions in India rise or fall by 2050 under current policies. || Part of the results service did not answer, so another study may fit better. Across three models, the median goes from 2.6 to 3.2 billion tonnes a year [1]. Two
       [ 'post-glasgow' ] notes [] failed lookups 1
 
 # years in the future of the data, or before it
   > Which countries emit the most CO2 in 2024? 
-      [answer] IAM PARIS has no published results on countries emit most co2 2024. || These come closest.
+      [result] China has the highest CO2 emissions in 2025: 12 billion tonnes under current policies. || Results are published for 2020 and 2025 but not 2024, so this uses 2025. Next is the United States with 4.5 billion tonnes; China is 2.5 times as high [1]. The 
   > Which country has the highest CO2 emissions in 2015? 
-      [result] China has the highest CO2 emissions in 2015: 9.4 billion tonnes under current policies. || Next is the United States with 5.4 billion tonnes; China is 1.8 times as high [1]. The other four are between 0.87 and 2.3 billion tonnes. All figures come from
+      [result] China has the highest CO2 emissions in 2015: 11 billion tonnes under current policies. || Next is the United States with 5.3 billion tonnes; China is 2.1 times as high [1]. The other four are between 0.81 and 2.3 billion tonnes. Each figure is the me
   > Which countries emit the most CO2 in 2033? 
-      [answer] IAM PARIS has no published results on countries emit most co2 2033. || These come closest.
+      [result] China has the highest CO2 emissions in 2035: 11 billion tonnes under current policies. || Results are published for 2030 and 2035 but not 2033, so this uses 2035. Next is India with 4.6 billion tonnes; China is 2.4 times as high [1]. The other four a
   > CO2 emissions in the EU in 2023 
       [result] CO2 emissions in the EU fall to about 3.1 billion tonnes by 2025 under current policies. || Results are published for 2020 and 2025 but not 2023, so this uses 2025. That is the median of six models, which run from 2.7 (GCAM) to 3.2 billion tonnes (EU-T
   > CO2 emissions in the EU in 1990 
-      [result] CO2 emissions in the EU are about 4.2 billion tonnes in 2005 under current policies, according to GCAM. || Results start in 2005, so this uses 2005 instead of 1990. No other model covers this [1].
+      [result] CO2 emissions in the EU are about 4.2 billion tonnes in 2005 under current policies, according to GCAM. || Results start in 2005, so this uses 2005 instead of 1990. No other model in this study has comparable results for 2005 [1].
 
 # error, then the same conversation
   > Show me CO2 emissions in India 
-      [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonne
+      [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 (MUSE) to 7.5 billio
+[answer] Error: fetch failed
+    at Object.rows (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\more.ts:13:120)
+    at findData (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\data.ts:412:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async data (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:276:19)
+    at async respond (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1757:19)
+    at async answerTurn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\apps\server\src\brain\answer.ts:1820:14)
+    at async turn (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\lib.ts:12:17)
+    at async say (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\more.ts:4:70)
+    at async <anonymous> (C:\Users\steft\PROGRAMMING\IAMPARIS\iamparis-bot\iamparis-chat-v2\evals\review\more.ts:13:191)
   > same for China 
       [error] The results service did not answer properly. || Nothing is lost: send the question again in a moment. I can still answer questions about studies, models and tools.
       state changed by the failed turn: false
@@ -36,9 +46,9 @@
 
 # target with a thousands separator
   > When do CO2 emissions in India fall below 3,000 Mt? 
-      [result] None of the four models reaches 0.003 billion tonnes for CO2 emissions in India by 2050 under current policies. || The closest, MUSE, still emits 2.3 billion tonnes in 2050 [1]. E3ME is furthest away, at 7.5 billion tonnes. Those that run to 2100 do not get there later eithe
+      [result] CO2 emissions in India: already below 3 billion tonnes in 2020 under current policies, but not for long. || All four models go above it later, the first by 2025 [1].
   > When do CO2 emissions in India fall below 3000 Mt? 
-      [result] All four models reach 3 billion tonnes for CO2 emissions in India, by 2025 under current policies. || E3ME gets there between 2020 and 2025, GCAM between 2020 and 2025, GEMINI-E3 between 2020 and 2025 and MUSE between 2020 and 2025 [1]. Under NDC pledges all fou
+      [result] CO2 emissions in India: already below 3 billion tonnes in 2020 under current policies, but not for long. || All four models go above it later, the first by 2025 [1].
 
 # short and long topic before the same follow-up
   > Studies about renewable energy in the european union and heat pumps  
@@ -49,15 +59,15 @@
   > Studies about renewable energy in the european union and heat pumps renewable en 
       [studies] 2 studies fit Energy supply and EU; start with “Power to the People transitions in EU cities”. || Empowering prosumerism and citizen investments in photovoltaic and storage systems
   > and in India? 
-      [result] CO2 emissions in India more than double between 2020 and 2050 under current policies, but models differ widely. || Across four models, the median goes from 2.8 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 to 7.5 billion tonne
-      The model wrote: data | trend | CO2 emissions | India | - | current policies | -
+      [studies] 2 studies fit Energy supply, EU and India; start with “Power to the People transitions in EU cities”. || Empowering prosumerism and citizen investments in photovoltaic and storage systems
+      The model wrote: studies | - | renewable energy in the european union and heat pumps renewable energy in the european union and heat pumps renewable en | India | - | - | -
 
 # the last model named on a page
   > What did the first one find? 
-      [answer] No page answers that directly; the closest is from “Enhancing renewable energy system metrics”. || Methods and key findings: Flexibility is explored through an assessment of peak electricity demands and residual electricity demands relative to dispatchable an
+      [answer] In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100 per tonne. || Paper mills use no natural gas from 2035: heat pumps and biomass replace it. In cement no single technology is enough: plants first change fuel, then add carbon
   > Which studies are about Greece? 
       [studies] 3 studies fit Greece; start with “People-centered national energy systems”. || A study on people-centered and 100% renewable-based national energy systems in Greece
   > Show me the second study 
-      [answer] Decarbonization potentials of energy citizens is a study of the ENCLUDE project: Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens. || It asks: How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems in Greece and the Netherlands by 2030 for
-  > What did the second one find? 
       [answer] Our results show that the application of a FiT scheme with a fixed price equal to 87 €/MWh has the greatest impact on the adoption of small-scale solar PV systems in the residential sector. || More on this in the source [1].
+  > What did the second one find? 
+      [answer] No page answers that directly; the closest is from “Enhancing renewable energy system metrics”. || Main findings: A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding come

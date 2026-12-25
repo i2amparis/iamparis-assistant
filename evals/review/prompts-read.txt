@@ -1,0 +1,103 @@
+Show me the energy ministry's projects
+   was studies | - | energy policy | Greece | - | - | -
+   now studies | - | energy policy | - | - | - | -
+I work for the ministry of energy
+   was studies | - | energy policy | - | - | - | -
+   now studies | - | energy policy | - | - | - | -
+I am a policy officer, what is here for me?
+   was studies | - | policy tools | - | - | - | -
+   now studies | - | policy relevance | - | - | - | -
+I work at the Greek energy ministry
+   was studies | - | energy policy | Greece | - | - | -
+   now studies | - | energy policy | - | - | - | -
+I am an adviser at the Spanish environment ministry, what can I use?
+   was studies | - | environmental policy | Spain | - | - | -
+   now studies | - | environmental policy | - | - | - | -
+I am a teacher in Portugal, anything for my class?
+   was studies | - | energy education | Portugal | - | - | -
+   now studies | - | climate education | Portugal | - | - | -
+our ministry needs energy scenarios
+   was studies | - | energy scenarios | - | - | - | -
+   now studies | - | energy scenarios | - | - | - | -
+useful studies for a utility in Italy
+   was studies | - | energy policy | Italy | - | - | -
+   now studies | - | energy policy | Italy | - | - | -
+what is the US projected to emit in 2050 with current policies
+   was data | value | CO2 emissions | US | - | current policies | 2050
+   now data | value | CO2 emissions | United States | - | current policies | 2050
+what happens to coal in europe
+   was model | - | coal | Europe | - | - | -
+   now data | trend | coal | Europe | - | - | -
+is fit for 55 achieved in the scenarios
+   was study | - | EU energy policy | - | - | - | -
+   now study | - | EU Fit for 55 | - | - | - | -
+will Germany be climate neutral by 2045?
+   was data | when | climate neutrality | Germany | - | current policies | 2045
+   now data | when | CO2 emissions | Germany | - | current policies | 2045
+How much difference do the climate pledges make?
+   was data | compare | climate pledges | - | - | current policies, NDC pledges | -
+   now data | compare | climate pledges | - | - | - | -
+EU CO2 2030 vs 2050
+   was data | compare | CO2 emissions | EU | - | 2030, 2050 | - | -
+   now data | compare | CO2 emissions | EU | - | - | 2030-2050
+Does more citizen participation change Greece's power system?
+   was studies | - | citizen participation in power system | Greece | - | - | -
+   now study | - | citizen participation and power system | Greece | - | - | -
+what's in the 'Where is the EU headed?' study
+   was study | - | EU energy policy | EU | - | - | -
+   now study | - | EU energy policy | - | - | - | -
+which scenarios are in the behavioural change study?
+   was study | - | behavioural change study | - | - | - | -
+   now studies | - | behavioural change study | - | - | - | -
+studies about Greece
+   was studies | - | Greece | Greece | - | - | -
+   now studies | - | Greece | - | - | - | -
+where can i compare countries' climate pledges
+   was tool | - | compare countries' climate pledges | - | - | - | -
+   now studies | - | country climate pledges | - | - | - | -
+what models include water and land?
+   was model | - | water and land | - | - | - | -
+   now model | - | water, land | - | - | - | -
+power market model for Europe?
+   was model | - | power market model | Europe | - | - | -
+   now model | - | power market model | EU | - | - | -
+How are the scenarios harmonised between models?
+   was model | - | how scenarios are harmonised | - | - | - | -
+   now model | - | harmonisation of scenarios | - | - | - | -
+how was the temperature calculated?
+   was model | - | temperature calculation | - | GCAM | - | -
+   now explain | - | how temperature is calculated | - | - | - | -
+I assigned my batch but the study page doesn't show it
+   was studies | - | batch upload | - | - | - | -
+   now platform | - | uploading studies | - | - | - | -
+how do i write the findings page
+   was platform | - | writing a findings page | - | - | - | -
+   now page | - | writing the findings page | - | - | - | -
+how do I register
+   was platform | - | account registration | - | - | - | -
+   now platform | - | registration | - | - | - | -
+which projects share the platform
+   was platform | - | projects sharing the platform | - | - | - | -
+   now platform | - | sharing projects | - | - | - | -
+same but for solar
+   was model | - | what it is | - | GCAM, solar | - | -
+   now model | - | what it is | - | - | - | -
+which models were used here?
+   was model | - | models used | - | - | - | -
+   now model | - | which models were used | - | - | - | -
+emissions of India and also which studies cover India
+   was studies | - | India | India | - | - | -
+   now studies | - | India | - | - | - | -
+Which policy questions did stakeholders bring to IAM COMPACT?
+   was studies | - | stakeholder questions for IAM COMPACT | - | - | - | -
+   now studies | - | stakeholder policy questions | - | - | - | -
+is solar on your own roof worth it in Aalborg or Copenhagen?
+   was tool | - | solar on roof cost | Denmark | - | - | -
+   now tool | - | solar on roof | Aalborg, Copenhagen | - | - | -
+Basque country industry: what fuels do they switch to
+   was study | - | fuels switching in industry | Basque Country | - | - | -
+   now study | - | industry fuel switching | Basque Country | - | - | -
+what is France's NDC target exactly?
+   was study | - | France's NDC target | France | - | - | -
+   now study | - | France's NDC target | - | - | - | -
+237 of 268 lines the same
