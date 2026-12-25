@@ -198,7 +198,84 @@ export type ChartPatch = {
 export type ClientAction =
   | { type: "navigate"; label: string; path: string }
   | { type: "chart.apply"; label: string; patch: ChartPatch };
+/** A next message offered to the user: the button's words, and what is sent when it is clicked. */
+export type Followup = { label: string; text: string };
+/** Where a statement comes from; `n` is the number cited as [n] in the text. */
+export type Source = {
+  n: number;
+  title: string;
+  kind: "study" | "model" | "project" | "glossary" | "docs" | "story" | "tool" | "data" | "page";
+  /** Site path, or an external address. */
+  path?: string;
+  url?: string;
+};
+/** One thing the numbers are about ("Region: EU"). `assumed`: the user did not say it. */
+export type ScopeChip = {
+  key: Dimension | "years";
+  label: string;
+  value: string;
+  /** The exact catalogue values behind `value` ("Emissions|CO2"), for the tooltip. */
+  exact?: string[];
+  assumed: boolean;
+  choices?: Followup[];
+};
+export type ChartSeries = {
+  id: string;
+  label: string;
+  /** What colours it: the scenario, model or region it belongs to. */
+  group?: string;
+  /** One entry per chart year; null where nothing is published. */
+  values: (number | null)[];
+  /** The line the answer is about, drawn strongest. */
+  emphasis?: boolean;
+};
+export type ChartBlock = {
+  type: "chart";
+  kind: "line" | "bar";
+  title: string;
+  /** Readable unit ("million tonnes of CO2 per year") and its short form for the axis ("Mt CO2/yr"). */
+  unit: string;
+  unitShort: string;
+  years: number[];
+  series: ChartSeries[];
+  /** The spread across models, drawn as a band behind the lines. */
+  bands?: { group: string; low: (number | null)[]; high: (number | null)[] }[];
+  /** One sentence for screen readers and under the chart. */
+  caption?: string;
+};
+export type Card = {
+  kind: "study" | "model" | "tool" | "page" | "project" | "story";
+  title: string;
+  summary?: string;
+  path?: string;
+  url?: string;
+  /** Short facts: project, year, type of model. */
+  meta?: string[];
+  /** Why it is here: "Covers Greece". */
+  reason?: string;
+};
+export type Block =
+  | { type: "stats"; items: { label: string; value: string; detail?: string }[] }
+  | ChartBlock
+  | {
+      type: "table";
+      title?: string;
+      columns: { label: string; numeric?: boolean }[];
+      rows: string[][];
+      caption?: string;
+    }
+  | { type: "cards"; title?: string; items: Card[]; more?: { label: string; path: string } }
+  | { type: "list"; title?: string; items: string[] };
 export type Reply = {
+  /** The answer in one sentence, shown first (docs/assistant-v2/CONTRACT.md). */
+  headline?: string;
+  /** Evidence, in reading order. */
+  blocks?: Block[];
+  scope?: ScopeChip[];
+  sources?: Source[];
+  followups?: Followup[];
+  /** Short caveats, shown small. */
+  notes?: string[];
   kind:
     | "ask"
     | "answer"
