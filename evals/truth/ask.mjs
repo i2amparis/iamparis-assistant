@@ -9,6 +9,7 @@ const here = new URL("./results/", import.meta.url);
 mkdirSync(here, { recursive: true });
 const todo = conversations.filter((c) => !only || only.split(",").some((id) => c[0].id === id));
 const commit = execSync("git rev-parse --short HEAD", { cwd: new URL(".", import.meta.url) }).toString().trim();
+const edited = execSync("git status --short apps data", { cwd: new URL("../../", import.meta.url) }).toString().trim().split("\n").filter(Boolean);
 const started = new Date().toISOString();
 const done = [];
 let next = 0;
@@ -37,5 +38,5 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 done.sort((a, b) => (a.id < b.id ? -1 : 1));
-writeFileSync(new URL(`${name}.json`, here), JSON.stringify({ commit, started, ended: new Date().toISOString(), node: process.version, turns: done }, null, 1));
+writeFileSync(new URL(`${name}.json`, here), JSON.stringify({ commit, edited, started, ended: new Date().toISOString(), node: process.version, turns: done }, null, 1));
 console.log(done.length, "turns,", done.filter((d) => d.error).length, "errors");

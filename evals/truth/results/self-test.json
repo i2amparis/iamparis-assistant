@@ -1,0 +1,30 @@
+{
+ "run": "run3",
+ "seen": {
+  "a number 12% up": {
+   "tried": 1095,
+   "caught": 1095
+  },
+  "direction": {
+   "tried": 210,
+   "caught": 210
+  },
+  "model name": {
+   "tried": 122,
+   "caught": 121
+  },
+  "unit": {
+   "tried": 316,
+   "caught": 315
+  },
+  "count": {
+   "tried": 106,
+   "caught": 105
+  }
+ },
+ "missed": [
+  "q146 count: Of the others, GCAM comes closest and still emits 38 billion tonnes in 2050 [1]. Results are published every few years, so there is no exact date. GEMINI-E3 is furthest away, at 44 billion tonnes.\n\nUnder NDC pledges one of five does.",
+  "q147 unit: None of the four models reaches 5 million tonnes for CO2 emissions in China by 2050 under current policies.",
+  "q171 model name: Only NEMESIS covers global CO2 emissions from agriculture and land use here, so there is no second model to check it against."
+ ]
+}

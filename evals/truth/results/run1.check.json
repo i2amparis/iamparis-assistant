@@ -4,22 +4,31 @@
  "asked": "2026-12-25T04:15:59.597Z",
  "turns": 223,
  "withNumbers": 214,
- "sentences": 731,
- "claims": 728,
- "numbers": 1017,
- "unread": 3,
- "flagged": 46,
+ "sentences": 732,
+ "claims": 732,
+ "numbers": 1026,
+ "unread": 0,
+ "flagged": 85,
  "tally": {
+  "only-in-study": 16,
   "no-numbers": 9,
-  "number": 8,
-  "claim": 11,
-  "unit": 16,
-  "count": 2,
-  "variable": 5,
+  "not-published": 1,
+  "words": 9,
+  "rounding": 3,
+  "zero-gap": 6,
+  "outlier": 6,
+  "two-models": 4,
+  "unit-spelling": 10,
+  "horizon": 2,
+  "variable": 8,
   "only": 2,
+  "ranking": 5,
   "region": 2,
+  "asked": 14,
   "note": 8,
-  "scenario": 2,
+  "claim": 3,
+  "scenario": 1,
+  "place-code": 2,
   "year": 1
  },
  "results": [
@@ -104,25 +113,45 @@
   {
    "id": "q005",
    "q": "How do CO2 emissions in Germany change?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from OPEN-PROM (transience-germany-case), EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q005b",
    "q": "Same for France",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q006",
    "q": "CO2 emissions in Greece over time",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q006b",
    "q": "in 2030",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
@@ -152,7 +181,12 @@
   {
    "id": "q011",
    "q": "Global greenhouse gas emissions until 2100",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
@@ -168,6 +202,10 @@
     {
      "kind": "no-numbers",
      "text": "answered without data"
+    },
+    {
+     "kind": "not-published",
+     "text": "it is: world-headed has Emissions|F-Gases for EU"
     }
    ],
    "unread": []
@@ -175,7 +213,12 @@
   {
    "id": "q014",
    "q": "Sulphur emissions worldwide",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GEMINI-E3 (post-glasgow), MUSE (post-glasgow), TIAM (post-glasgow)"
+    }
+   ],
    "unread": []
   },
   {
@@ -211,7 +254,12 @@
   {
    "id": "q019",
    "q": "Land use emissions worldwide",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GEMINI-E3 (post-glasgow), MUSE (post-glasgow), TIAM (post-glasgow), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
@@ -223,13 +271,27 @@
   {
    "id": "q019c",
    "q": "Same for the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (eu-headed), NEMESIS (net-zero)"
+    },
+    {
+     "kind": "words",
+     "text": "all from gcam, which is not said"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q020",
    "q": "What are EU land use emissions in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "rounding",
+     "text": "a number as good as zero is spelled out: 0.000021 million tonnes in 2"
+    }
+   ],
    "unread": []
   },
   {
@@ -259,13 +321,23 @@
   {
    "id": "q023",
    "q": "Nuclear power in the EU over time",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "zero-gap",
+     "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q023b",
    "q": "Only TIAM",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "zero-gap",
+     "text": "the turning point in 2025 is made by the 0 that TIAM_Grantham 3.2 has there instead of a value"
+    }
+   ],
    "unread": []
   },
   {
@@ -289,7 +361,12 @@
   {
    "id": "q026",
    "q": "Hydropower generation in the world",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ices gives 162.5 EJ/yr, over three times the next, 23.71 EJ/yr; the reply does not name it"
+    }
+   ],
    "unread": []
   },
   {
@@ -307,7 +384,12 @@
   {
    "id": "q029",
    "q": "Electricity generation in Greece",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: E3ME ×1.27, ICES ×8.46"
+    }
+   ],
    "unread": []
   },
   {
@@ -337,7 +419,16 @@
   {
    "id": "q033",
    "q": "Final energy in buildings in the EU between 2025 and 2045",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "zero-gap",
+     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 20.3, 2020: 20.9, 2025: 0, 2030: 17.7, 2035: 0; counted as a value. Median in 2025: 16.98 EJ/yr, without the gap 17.44 EJ/yr"
+    },
+    {
+     "kind": "rounding",
+     "text": "“roughly level”, but the printed ends 17 and 16 differ by 6%"
+    }
+   ],
    "unread": []
   },
   {
@@ -369,20 +460,12 @@
    "q": "Hydrogen production in the EU",
    "faults": [
     {
-     "kind": "number",
-     "text": "headline: says 1.3 EJ by 2050 under current poli, is 1.036 EJ/yr"
+     "kind": "words",
+     "text": "the start year, 2025, is not said"
     },
     {
-     "kind": "claim",
-     "text": "headline: from almost nothing, is 0.1382 EJ/yr"
-    },
-    {
-     "kind": "number",
-     "text": "high: says 1.4 EJ, is 1.26 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "EU-TIMES is not the one with 1.26 EJ/yr"
+     "kind": "zero-gap",
+     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 0, 2020: 0.176, 2025: 0, 2030: 0.176, 2035: 0; counted as a value. Median in 2025: 0.01917 EJ/yr, without the gap 0.1354 EJ/yr"
     }
    ],
    "unread": []
@@ -390,60 +473,30 @@
   {
    "id": "q038b",
    "q": "in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "zero-gap",
+     "text": "TIAM_Grantham 3.2 has 0 in 2025 between 2015: 0, 2020: 0.176, 2025: 0, 2030: 0.176, 2035: 0; counted as a value. Median in 2025: 0.01917 EJ/yr, without the gap 0.1354 EJ/yr"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q039",
    "q": "How does the carbon price in the EU develop?",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "headline: “$120 per tonne between 2020 and 20” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "headline (start): “$5.6” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "low: “$56 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "high: “$669 per tonne” but published in US$2010/t CO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q039b",
    "q": "in 2030",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "median: “$50 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "low: “$26 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "high: “$413 per tonne” but published in US$2010/t CO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q039c",
    "q": "Only GEMINI-E3",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "median: “$45 per tonne” but published in US$2010/t CO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -451,36 +504,8 @@
    "q": "World carbon price until 2050",
    "faults": [
     {
-     "kind": "unit",
-     "text": "headline: “$5.6 per tonne by 2050 under curre” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "claim",
-     "text": "headline: from almost nothing, is 1.343 US$2010/tCO2"
-    },
-    {
-     "kind": "count",
-     "text": "says five, 6 have 2050"
-    },
-    {
-     "kind": "unit",
-     "text": "low: “$3 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "high: “$42 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other scenario: “$25 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other low: “$4.9 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other high: “$81 per tonne” but published in US$2010/tCO2"
+     "kind": "words",
+     "text": "the start year, 2015, is not said"
     }
    ],
    "unread": []
@@ -488,13 +513,23 @@
   {
    "id": "q041",
    "q": "GDP of the EU until 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q042",
    "q": "GDP of India",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
    "unread": []
   },
   {
@@ -528,16 +563,7 @@
   {
    "id": "q045",
    "q": "Do we stay below 1.5 degrees?",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "lowest peak: “1.8 °C” has no unit I know (published °C)"
-    },
-    {
-     "kind": "unit",
-     "text": "highest peak: “2.9 °C” has no unit I know (published °C)"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -545,12 +571,8 @@
    "q": "Does the world stay below 2 degrees under NDC pledges?",
    "faults": [
     {
-     "kind": "unit",
-     "text": "lowest peak: “1.8 °C” has no unit I know (published °C)"
-    },
-    {
-     "kind": "unit",
-     "text": "highest peak: “2.7 °C” has no unit I know (published °C)"
+     "kind": "horizon",
+     "text": "all 3 models that run to 2100 pass it; E3ME, GEMINI-E3 stop in 2050"
     }
    ],
    "unread": []
@@ -581,7 +603,12 @@
   {
    "id": "q049b",
    "q": "in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was 0 million tonnes"
+    }
+   ],
    "unread": []
   },
   {
@@ -593,7 +620,12 @@
   {
    "id": "q051",
    "q": "Direct air capture worldwide",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from GCAM (study-1), MUSE (post-glasgow)"
+    }
+   ],
    "unread": []
   },
   {
@@ -621,13 +653,27 @@
   {
    "id": "q054",
    "q": "Solar capacity in the EU in 2030",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q055",
    "q": "Wind capacity in the EU until 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    },
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×4.07, GCAM ×15.80"
+    }
+   ],
    "unread": []
   },
   {
@@ -643,6 +689,14 @@
     {
      "kind": "variable",
      "text": "asked ^Capacity Additions\\|Electricity\\|Solar, shown Capacity|Electricity|Solar"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: TIAM (GW/yr)"
+    },
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×3.08, GCAM ×10.26"
     }
    ],
    "unread": []
@@ -654,6 +708,14 @@
     {
      "kind": "only",
      "text": "also has it in the same scenario: NEMESIS 5.0"
+    },
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero), PRIMES (eu_china_baseline)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: NEMESIS (US$2010/GJ)"
     }
    ],
    "unread": []
@@ -673,19 +735,34 @@
   {
    "id": "q061",
    "q": "Cropland worldwide",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "rounding",
+     "text": "“roughly level”, but the printed ends 1.6 and 1.7 differ by 6%"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q062",
    "q": "Freight transport activity in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Energy Service.*Freight, shown Final Energy|Transportation|Freight"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q063",
    "q": "Passenger transport activity in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked ^Energy Service.*Passenger, shown Final Energy|Transportation|Passenger"
+    }
+   ],
    "unread": []
   },
   {
@@ -726,13 +803,23 @@
   {
    "id": "q069",
    "q": "CO2 emissions in Poland in 2035",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q070",
    "q": "CO2 emissions in Spain in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from EU-TIMES (net-zero), NEMESIS (net-zero), OPEN-PROM (eu_china_baseline), OPEN-PROM (-)"
+    }
+   ],
    "unread": []
   },
   {
@@ -788,32 +875,12 @@
    "q": "What is the carbon price in China in 2050?",
    "faults": [
     {
-     "kind": "unit",
-     "text": "median: “$5.5 per tonne” but published in US$2010/tCO2"
+     "kind": "zero-gap",
+     "text": "tiam has 0 in 2050 between 2040: 8.76, 2050: 0, 2060: 6.14; counted as a value. Median in 2050: 5.456 US$2010/tCO2, without the gap 5.456 US$2010/tCO2"
     },
     {
-     "kind": "unit",
-     "text": "low: “$0.052 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "high: “$63 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "earlier figure: “$0 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other scenario: “$11 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other low: “$0 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "other high: “$82 per tonne” but published in US$2010/tCO2"
+     "kind": "words",
+     "text": "In 2020 the figure was $0 per tonne"
     }
    ],
    "unread": []
@@ -845,7 +912,12 @@
   {
    "id": "q084",
    "q": "Which country emits the most CO2 in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "first by the median of all models is CHN: CHN 8070 (4), IND 6370 (4), USA 3850 (4), RUS 1830 (4), IDN 1140 (2), SAU 998 (1), JPN 820 (3)"
+    }
+   ],
    "unread": []
   },
   {
@@ -862,22 +934,18 @@
   {
    "id": "q085",
    "q": "Which country emits the least CO2 in 2050?",
-   "faults": [
-    {
-     "kind": "claim",
-     "text": "lowest is MLT with 4.238 Mt CO2/yr, not Malta"
-    },
-    {
-     "kind": "claim",
-     "text": "second is EST, not Estonia"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q086",
    "q": "Which EU country emits the most CO2 in 2030?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "missing from the list: ITA; DEU 582 (1), ITA 340 (1), FRA 307 (1), ESP 255 (1), POL 246 (1), NLD 179 (1), BEL 111 (1)"
+    }
+   ],
    "unread": []
   },
   {
@@ -889,7 +957,12 @@
   {
    "id": "q088",
    "q": "Which country has the most solar power in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: DEU 10.3 (2), CHN 6.2 (6), USA 3.77 (6), PAK 1.21 (1), JPN 0.934 (5), IND 0.869 (6), KOR 0.548 (5)"
+    }
+   ],
    "unread": []
   },
   {
@@ -907,13 +980,23 @@
   {
    "id": "q091",
    "q": "Which country has the highest GDP in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q092",
    "q": "Which country has the largest population in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "the countries are not covered by the same models and the reply does not say so: IND 1660 (5), CHN 1360 (5), USA 401 (5), NGA 385 (1), PAK 318 (1), IDN 318 (2), BRA 236 (4)"
+    }
+   ],
    "unread": []
   },
   {
@@ -923,16 +1006,27 @@
     {
      "kind": "region",
      "text": "not a country: World"
+    },
+    {
+     "kind": "words",
+     "text": "a year read as a model: “2030 has no results for this, so these are the models that do”"
+    },
+    {
+     "kind": "asked",
+     "text": "asked which country, models are ranked"
     }
    ],
-   "unread": [
-    "2030 has no results for this, so these are the models that do"
-   ]
+   "unread": []
   },
   {
    "id": "q094",
    "q": "Which country has the most nuclear power in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "ranking",
+     "text": "first by the median of all models is CHN: CHN 4.26 (6), USA 2.8 (6), FRA 1.16 (2), RUS 1.01 (5), KOR 0.917 (5), JPN 0.849 (5), IND 0.729 (6)"
+    }
+   ],
    "unread": []
   },
   {
@@ -958,28 +1052,8 @@
    "q": "Which model gives the highest carbon price in the EU in 2050?",
    "faults": [
     {
-     "kind": "unit",
-     "text": "first: “$669 per tonne under current polic” but published in US$2010/t CO2"
-    },
-    {
      "kind": "note",
      "text": "not ranked: TIAM_Grantham 3.2 655.5868904828026 M$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second: “$132 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "others low: “$56 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "others high: “$120 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "median of all: “$120 per tonne” but published in US$2010/t CO2"
     }
    ],
    "unread": []
@@ -1022,30 +1096,18 @@
   {
    "id": "q104",
    "q": "Which model gives the highest temperature in 2100?",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "first: “2.9 °C under current policies.” has no unit I know (published °C)"
-    },
-    {
-     "kind": "unit",
-     "text": "second: “2.5 °C” has no unit I know (published °C)"
-    },
-    {
-     "kind": "unit",
-     "text": "gap: “0.41 °C” has no unit I know (published °C)"
-    },
-    {
-     "kind": "unit",
-     "text": "third: “2.4 °C” has no unit I know (published °C)"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q105",
    "q": "Which scenario gives the lowest EU CO2 emissions in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "asked which scenario, models are ranked"
+    }
+   ],
    "unread": []
   },
   {
@@ -1077,28 +1139,8 @@
    "q": "Compare current policies and NDC pledges for the carbon price in the EU",
    "faults": [
     {
-     "kind": "unit",
-     "text": "first median: “$61 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second median: “$70 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "first low: “$39 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "first high: “$305 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second low: “$29 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second high: “$398 per tonne” but published in US$2010/tCO2"
+     "kind": "outlier",
+     "text": "tiam gives 305.5 US$2010/tCO2, over three times the next, 70.59 US$2010/tCO2; the reply does not name it"
     }
    ],
    "unread": []
@@ -1148,7 +1190,12 @@
   {
    "id": "q115",
    "q": "Compare Germany, France and Italy on CO2 emissions in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "words",
+     "text": "all from e3me, which is not said"
+    }
+   ],
    "unread": []
   },
   {
@@ -1174,41 +1221,11 @@
    "q": "Compare the carbon price in the EU and the USA in 2050",
    "faults": [
     {
-     "kind": "unit",
-     "text": "higher: “$61 per tonne under current polic” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "lower: “$9.9 per tonne under current polic” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "first median: “$61 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second median: “$9.9 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "first low: “$39 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "first high: “$305 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second low: “$0 per tonne” but published in US$2010/tCO2"
-    },
-    {
-     "kind": "unit",
-     "text": "second high: “$38 per tonne” but published in US$2010/tCO2"
+     "kind": "outlier",
+     "text": "tiam gives 305.5 US$2010/tCO2, over three times the next, 70.59 US$2010/tCO2; the reply does not name it"
     }
    ],
-   "unread": [
-    "All six models give the higher figure for the EU.\n\nModels differ from each other by more than that, so read the difference with care"
-   ]
+   "unread": []
   },
   {
    "id": "q120",
@@ -1225,13 +1242,23 @@
   {
    "id": "q122",
    "q": "Compare GDP in China and the USA in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (billion US$2010/yr OR local currency), GEMINI-E3 (billion US$2010/yr OR local currency)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q123",
    "q": "Compare solar and wind power in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 22.24 EJ/yr, over three times the next, 5.283 EJ/yr; the reply does not name it"
+    }
+   ],
    "unread": []
   },
   {
@@ -1243,7 +1270,12 @@
   {
    "id": "q124",
    "q": "Solar versus nuclear in the EU in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 22.24 EJ/yr, over three times the next, 5.283 EJ/yr; the reply does not name it"
+    }
+   ],
    "unread": []
   },
   {
@@ -1255,37 +1287,87 @@
   {
    "id": "q126",
    "q": "Compare transport and industry CO2 emissions in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q127",
    "q": "Compare electricity and final energy in the EU in 2050",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q128",
    "q": "Compare CO2 and methane emissions worldwide",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“only one scenario has results”, but these do too: PR_Baseline, PR_CurPol_EI, PR_NDC_CP, PR_NDC_EI, Unharmonised baseline"
+    },
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q129",
    "q": "Compare GDP and population in India",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "claim",
+     "text": "“only one scenario has results”, but these do too: PR_Baseline, PR_CurPol_CPO, PR_CurPol_EI, PR_NDC_CP, PR_NDC_CPO"
+    },
+    {
+     "kind": "asked",
+     "text": "one of the two things to compare is dropped, and the reason given is about scenarios"
+    },
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q130",
    "q": "When does solar overtake wind in the EU?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q131",
    "q": "When does solar overtake coal worldwide?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "two things are asked about, one is shown"
+    }
+   ],
    "unread": []
   },
   {
@@ -1311,24 +1393,8 @@
    "q": "GEMINI-E3 versus GCAM on the carbon price in the EU in 2050",
    "faults": [
     {
-     "kind": "unit",
-     "text": "higher: “$80 per tonne under current polic” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "lower: “$56 per tonne under current polic” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "gap: “$24 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "since 2020, GCAM-PR 5.3: “$80 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "since 2020, GCAM-PR 5.3 (start): “$6.4” but published in US$2010/t CO2"
+     "kind": "words",
+     "text": "GCAM gives higher carbon price in the EU than GEMINI-E3 in 2050: $80 against $56 per tonne under current policies"
     }
    ],
    "unread": []
@@ -1387,6 +1453,10 @@
     {
      "kind": "scenario",
      "text": "leads with NDC_EI"
+    },
+    {
+     "kind": "place-code",
+     "text": "left out although in the same unit and scenario: GCAM (Mt CO2/yr, code China), MUSE (Mt CO2/yr, code CHN)"
     }
    ],
    "unread": []
@@ -1488,6 +1558,10 @@
     {
      "kind": "note",
      "text": "published on to 2100"
+    },
+    {
+     "kind": "horizon",
+     "text": "asked when it peaks: every model that goes on past 2050 peaks later (GCAM 2070, MUSE 2070, TIAM 2070)"
     }
    ],
    "unread": []
@@ -1497,12 +1571,8 @@
    "q": "When is the carbon price in the EU highest?",
    "faults": [
     {
-     "kind": "unit",
-     "text": "low: “$56 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "high: “$669 per tonne” but published in US$2010/t CO2"
+     "kind": "outlier",
+     "text": "ICES-XPS 1.1 gives 668.6 US$2010/t CO2, over three times the next, 132 US$2010/t CO2; the reply does not name it"
     }
    ],
    "unread": []
@@ -1510,16 +1580,7 @@
   {
    "id": "q156",
    "q": "What is the electricity mix of the EU in 2050?",
-   "faults": [
-    {
-     "kind": "number",
-     "text": "between 2: says 2.4 EJ, is 2.796 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Secondary Energy|Electricity|Nuclear, not  and gas"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -1537,46 +1598,19 @@
   {
    "id": "q157",
    "q": "Global electricity mix in 2030",
-   "faults": [
-    {
-     "kind": "number",
-     "text": "between 2: says 11 EJ, is 16.45 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Secondary Energy|Electricity|Hydro, not  and nuclear"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q158",
    "q": "Energy mix of India in 2050",
-   "faults": [
-    {
-     "kind": "number",
-     "text": "between 2: says 8.1 EJ, is 10.87 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Primary Energy|Biomass, not  and gas"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q159",
    "q": "Primary energy mix of the world in 2050",
-   "faults": [
-    {
-     "kind": "number",
-     "text": "between 2: says 94 EJ, is 166.3 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Primary Energy|Coal, not  and biomass"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -1586,6 +1620,10 @@
     {
      "kind": "note",
      "text": "not ranked: 42 -11.4883546314345 Mt CO2/yr"
+    },
+    {
+     "kind": "asked",
+     "text": "asked which source, models are ranked"
     }
    ],
    "unread": []
@@ -1593,7 +1631,12 @@
   {
    "id": "q161",
    "q": "Which source gives the least electricity worldwide in 2050?",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "asked which source, models are ranked"
+    }
+   ],
    "unread": []
   },
   {
@@ -1601,12 +1644,8 @@
    "q": "What share of electricity in the EU is renewable in 2050?",
    "faults": [
     {
-     "kind": "number",
-     "text": "between 2: says 2.4 EJ, is 2.796 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Secondary Energy|Electricity|Nuclear, not  and gas"
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
     }
    ],
    "unread": []
@@ -1616,12 +1655,8 @@
    "q": "What share of EU electricity comes from solar in 2050?",
    "faults": [
     {
-     "kind": "number",
-     "text": "between 2: says 2.4 EJ, is 2.796 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "Secondary Energy|Electricity|Nuclear, not  and gas"
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
     }
    ],
    "unread": []
@@ -1629,7 +1664,12 @@
   {
    "id": "q164",
    "q": "Share of coal in electricity in India in 2030",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
+    }
+   ],
    "unread": []
   },
   {
@@ -1638,7 +1678,11 @@
    "faults": [
     {
      "kind": "variable",
-     "text": "asked Final Energy, shown Secondary Energy|Electricity"
+     "text": "asked ^Final Energy, shown Secondary Energy|Electricity"
+    },
+    {
+     "kind": "asked",
+     "text": "a share is asked for, no percentage is given"
     }
    ],
    "unread": []
@@ -1670,29 +1714,14 @@
   {
    "id": "q170",
    "q": "Do models agree on the carbon price in the EU in 2050?",
-   "faults": [
-    {
-     "kind": "unit",
-     "text": "lowest: “$56 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "highest: “$669 per tonne” but published in US$2010/t CO2"
-    },
-    {
-     "kind": "unit",
-     "text": "median: “$120 per tonne” but published in US$2010/t CO2"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
    "id": "q171",
    "q": "How far do the models agree on land use emissions worldwide?",
    "faults": [],
-   "unread": [
-    "It gives −0.26 billion tonnes in 2050"
-   ]
+   "unread": []
   },
   {
    "id": "q172",
@@ -1703,32 +1732,7 @@
   {
    "id": "q173",
    "q": "Do models agree on hydrogen in the EU?",
-   "faults": [
-    {
-     "kind": "count",
-     "text": "2 models"
-    },
-    {
-     "kind": "number",
-     "text": "highest: says 1.4 EJ, is 1.26 EJ/yr"
-    },
-    {
-     "kind": "claim",
-     "text": "EU-TIMES is not the one with 1.26 EJ/yr"
-    },
-    {
-     "kind": "number",
-     "text": "ratio: says 1.8, is 1.55 times"
-    },
-    {
-     "kind": "count",
-     "text": "2"
-    },
-    {
-     "kind": "number",
-     "text": "median: says 1.3 EJ, is 1.036 EJ/yr"
-    }
-   ],
+   "faults": [],
    "unread": []
   },
   {
@@ -1763,19 +1767,34 @@
   {
    "id": "q178",
    "q": "CO2 emissions in the EU in the net zero study",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "place-code",
+     "text": "left out although in the same unit and scenario: GCAM (Mt CO2/yr, code EU28), GEMINI-E3 (Mt CO2/yr, code EU28)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q179",
    "q": "CO2 emissions in Germany in the net zero scenario",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "two-models",
+     "text": "headline gives the middle of two models that are far apart: EU-TIMES ×0.10, NEMESIS ×0.01"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q180",
    "q": "CO2 emissions in the EU after Glasgow with long-term targets",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from PROMETHEUS (ndcs-impacts), E3ME (eu-headed), EU-TIMES (eu-headed), GCAM (eu-headed), GEMINI-E3 (eu-headed), NEMESIS (eu-headed), EU-TIMES (net-zero), GCAM (net-zero), GEMINI-E3 (net-zero), NEMESIS (net-zero), E3ME (world-headed), GCAM (world-headed), GEMINI-E3 (world-headed), PROMETHEUS (study-1), PROMETHEUS (study-3), PRIMES (eu_china_baseline)"
+    }
+   ],
    "unread": []
   },
   {
@@ -1785,6 +1804,14 @@
     {
      "kind": "only",
      "text": "also has it in the same scenario: NEMESIS 5.0"
+    },
+    {
+     "kind": "only-in-study",
+     "text": "other studies have it from NEMESIS (net-zero)"
+    },
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: NEMESIS (billion US$2010/yr)"
     }
    ],
    "unread": []
@@ -1792,13 +1819,23 @@
   {
    "id": "q182",
    "q": "Price of natural gas in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "unit-spelling",
+     "text": "left out although in the same unit and scenario: GCAM (US$2010/GJ or local currency/GJ)"
+    }
+   ],
    "unread": []
   },
   {
    "id": "q183",
    "q": "CO2 emissions per person in the EU",
-   "faults": [],
+   "faults": [
+    {
+     "kind": "variable",
+     "text": "asked (capita|per person|/), shown Emissions|CO2"
+    }
+   ],
    "unread": []
   },
   {
@@ -1828,16 +1865,8 @@
    "q": "Cement production in the EU",
    "faults": [
     {
-     "kind": "unit",
-     "text": "start: “167 million tonnes a year” but published in Mt cement / yr"
-    },
-    {
-     "kind": "unit",
-     "text": "end: “124 million tonnes a year” but published in Mt cement / yr"
-    },
-    {
-     "kind": "scenario",
-     "text": "““Increased ambition” scenario” is not among Current_ambition,Increased_ambition"
+     "kind": "only-in-study",
+     "text": "other studies have it from ITOMv2.0 (transience-silesia-case)"
     }
    ],
    "unread": []
@@ -1847,12 +1876,8 @@
    "q": "Steel production worldwide",
    "faults": [
     {
-     "kind": "unit",
-     "text": "start: “1.9 billion tonnes a year” but published in Mt/yr"
-    },
-    {
-     "kind": "unit",
-     "text": "end: “2.8 billion tonnes a year” but published in Mt/yr"
+     "kind": "only-in-study",
+     "text": "other studies have it from WISEE-EDM (industrial-transf)"
     }
    ],
    "unread": []
@@ -1864,6 +1889,10 @@
     {
      "kind": "variable",
      "text": "asked Biomass, shown Carbon Sequestration|CCS"
+    },
+    {
+     "kind": "words",
+     "text": "In 2020 the figure was 0 million tonnes"
     }
    ],
    "unread": []

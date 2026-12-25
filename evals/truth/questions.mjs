@@ -63,8 +63,8 @@ Electricity price in the EU | ^Price.*Electricity | EU
 Oil price worldwide in 2040 | ^Price.*Oil | World | | 2040
 Forest area worldwide | ^Land Cover\|Forest | World
 Cropland worldwide | ^Land Cover\|Cropland | World
-Freight transport activity in the EU | Freight | EU
-Passenger transport activity in the EU | Passenger | EU
+Freight transport activity in the EU | ^Energy Service.*Freight | EU
+Passenger transport activity in the EU | ^Energy Service.*Passenger | EU
 Food demand worldwide | Food | World
 Household expenditure in the EU | (Expenditure\|household|Consumption) | EU
 How much CO2 does the EU emit in 2050? | ^Emissions\|CO2 | EU | | 2050
@@ -166,7 +166,7 @@ Which source gives the least electricity worldwide in 2050? | ^Secondary Energy\
 What share of electricity in the EU is renewable in 2050? | Electricity | EU | | 2050
 What share of EU electricity comes from solar in 2050? | Electricity | EU | | 2050
 Share of coal in electricity in India in 2030 | Electricity | India | | 2030
-How much of final energy in the EU is electricity in 2050? | Final Energy | EU | | 2050
+How much of final energy in the EU is electricity in 2050? | ^Final Energy | EU | | 2050
 Which sector emits the most CO2 in the EU in 2030? | ^Emissions\|CO2 | EU | | 2030
 How far do the models agree on EU CO2 emissions? | ^Emissions\|CO2 | EU
 How far do the models agree on global CO2 emissions in 2050? | ^Emissions\|CO2 | World | | 2050
@@ -184,7 +184,7 @@ CO2 emissions in Germany in the net zero scenario | ^Emissions\|CO2 | Germany | 
 CO2 emissions in the EU after Glasgow with long-term targets | ^Emissions\|CO2 | EU | ltt
 How much does the EU spend on energy investment in 2050? | ^Investment | EU | | 2050
 Price of natural gas in the EU | ^Price.*Gas | EU
-CO2 emissions per person in the EU | (pc|capita|Emissions) | EU
+CO2 emissions per person in the EU | (capita|per person|/) | EU
 Trade in the EU: exports | ^Export | EU
 Heat pumps in the EU | . | EU
 Cement production in the EU | Cement | EU
@@ -192,7 +192,32 @@ Steel production worldwide | Steel | World
 CO2 captured with biomass in the EU in 2050 | Biomass | EU | | 2050
 Unemployment in the EU | Unemployment | EU
 Residential energy use in the EU in 2050 | ^Final Energy\|Residential and Commercial\|Residential | EU | | 2050
-Oil use in transport in the EU in 2040 | ^Final Energy\|Transportation | EU | | 2040
+Oil use in transport in the EU in 2040 | ^Final Energy\|Transportation\|.*(Oil|Liquids) | EU | | 2040
+GDP of the EU in 2025 | ^GDP | EU | | 2025
+Final energy in the EU in 2035 | ^Final Energy$ | EU | | 2035 >> Which model gives the lowest? | = | EU | | 2035
+Primary energy in the EU in 2045 | ^Primary Energy$ | EU | | 2045
+Wind power in the EU in 2035 | Electricity\|Wind | EU | | 2035
+Electricity generation in the EU in 2025 | ^Secondary Energy\|Electricity$ | EU | | 2025
+Coal use in the EU in 2045 | Energy\|Coal | EU | | 2045
+Oil demand in the EU between 2025 and 2045 | ^Primary Energy\|Oil | EU | | 2025,2045
+Which model gives the lowest final energy in the EU in 2035? | ^Final Energy$ | EU | | 2035
+How far do the models agree on wind power in the EU in 2045? | Electricity\|Wind | EU | | 2045
+Energy use in transport in the EU in 2025 | ^Final Energy\|Transportation | EU | | 2025
+Compare solar and wind power in the EU in 2035 | Electricity\|(Solar|Wind) | EU | | 2035
+What is the electricity mix of the EU in 2035? | ^Secondary Energy\|Electricity | EU | | 2035
+When does nuclear power in the EU reach its low point? | Electricity\|Nuclear | EU
+Only TIAM: final energy in the EU in 2035 | ^Final Energy$ | EU | | 2035 | TIAM
+GDP of China in 2050 | ^GDP | China | | 2050
+How does solar power in Germany grow? | Electricity\|Solar | Germany
+Compare solar power in Germany and France in 2050 | Electricity\|Solar | Germany,France | | 2050
+Which EU country has the most solar power in 2050? | Electricity\|Solar | * | | 2050
+Which EU country emits the least CO2 in 2050? | ^Emissions\|CO2 | * | | 2050
+Which country has the highest carbon price in 2050? | ^Price\|Carbon | * | | 2050
+Electricity mix of China in 2050 | ^Secondary Energy\|Electricity | China | | 2050
+When do greenhouse gas emissions peak worldwide? | ^Emissions\|Kyoto | World
+Final energy use in Poland over time | ^Final Energy$ | Poland >> in 2050 | = | Poland | | 2050 >> Same for Spain | = | Spain | | 2050
+Compare coal and gas power in the EU in 2030 | Electricity\|(Coal|Gas) | EU | | 2030 >> in 2050 | = | EU | | 2050
+How much CO2 do buildings in the EU emit in 2030? | ^Emissions\|CO2.*(Residential|Commercial) | EU | | 2030 >> Only NEMESIS | = | EU | | 2030 | NEMESIS >> Same for industry | ^Emissions\|CO2.*Industr | EU | | 2030
 `;
 export const conversations = lines.trim().split("\n").map((line, c) => {
   let before = {};
