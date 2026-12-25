@@ -1,5 +1,5 @@
 {
-  "_comment": "Conversations the assistant must answer the same way every time. Each turn lists the expected reply kind and the filters that must match exactly (fields left out are not checked). For a study search the filters are its facets: sector, region, tag. For a tool search they are type and topic, and `tools` lists the titles the reply must begin with. Run with: node scripts/curation-check.mjs",
+  "_comment": "Conversations the assistant must answer the same way every time. Each turn lists the expected reply kind and the filters that must match exactly (fields left out are not checked). For a study search the filters are its facets: sector, region, tag. For a tool search they are type and topic, and `tools` lists the titles the reply must begin with. `says` is wording the headline or text must contain. Run with: node scripts/curation-check.mjs",
   "cases": [
     {
       "turns": [
@@ -195,13 +195,17 @@
         }
       ]
     },
-    { "turns": [{ "text": "GDP of India", "kind": "ask" }] },
+    {
+      "turns": [
+        { "text": "GDP of India", "kind": "result", "variable": ["GDP|PPP"], "region": ["IND"] }
+      ]
+    },
     { "turns": [{ "text": "Where can I find the model catalogue?", "kind": "navigation" }] },
     { "turns": [{ "text": "What is a baseline scenario?", "kind": "answer" }] },
     {
       "turns": [
         { "text": "tell me about GCAM", "kind": "answer" },
-        { "text": "who developed it?", "kind": "answer" }
+        { "text": "who developed it?", "kind": "answer", "says": "Joint Global Change" }
       ]
     },
     {
@@ -222,7 +226,7 @@
     },
     {
       "turns": [
-        { "text": "I'm a policy maker, which studies are relevant for me?", "kind": "ask" },
+        { "text": "I'm a policy maker, which studies are relevant for me?", "kind": "studies" },
         { "text": "transport", "kind": "studies", "sector": ["transport"] }
       ]
     },
@@ -232,7 +236,8 @@
           "text": "I work on buildings policy for the Greek government",
           "kind": "studies",
           "sector": ["buildings"],
-          "region": ["greece", "eu"]
+          "region": ["eu"],
+          "says": "None is only about Greece"
         }
       ]
     },
@@ -350,7 +355,7 @@
           "workspace_code": ["net-zero"],
           "variable": ["Emissions|CO2"]
         },
-        { "text": "what scenarios are in this study?", "kind": "answer" }
+        { "text": "what scenarios are in this study?", "kind": "answer", "says": "has results for" }
       ]
     },
     {
@@ -364,19 +369,28 @@
     },
     {
       "turns": [
-        { "text": "show me greenhouse gas emissions for Greece", "kind": "ask", "region": ["GRC"] }
+        {
+          "text": "show me greenhouse gas emissions for Greece",
+          "kind": "result",
+          "variable": ["Emissions|Kyoto Gases"],
+          "region": ["GRC"]
+        }
       ]
     },
     {
       "turns": [
         { "text": "tell me about TIAM", "kind": "answer" },
-        { "text": "who built it?", "kind": "answer" }
+        { "text": "who built it?", "kind": "answer", "says": "TIAM" }
       ]
     },
     {
       "turns": [
-        { "text": "How do I upload my model results to IAM PARIS?", "kind": "navigation" },
-        { "text": "what file format do you need?", "kind": "navigation" }
+        {
+          "text": "How do I upload my model results to IAM PARIS?",
+          "kind": "answer",
+          "says": "Excel or CSV"
+        },
+        { "text": "what file format do you need?", "kind": "answer", "says": "Model, Scenario" }
       ]
     },
     {

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Conversation, TurnInput } from "../../server/src/shared/types.ts";
-import { request } from "./api.ts";
+import { request, streamTurn } from "./api.ts";
 import { ReplyCard } from "./components/ReplyCard.tsx";
 import { Inspector } from "./components/Inspector.tsx";
 import { Icon } from "./components/Icon.tsx";
 import type { IconName } from "./icons.ts";
 
-// Each is a case in scripts/curation-cases.json, so it is known to answer well.
+// Each is a case in scripts/curation-cases.json.
 const prompts: [IconName, string, string][] = [
   ["chart", "Build an analysis", "How much power will the EU get from wind in 2050?"],
   [
@@ -33,6 +33,8 @@ const kinds: Record<string, string> = {
 };
 type Status = { classifier: string; provider?: string; model?: string | null };
 type Theme = "dark" | "light";
+/** The turn being answered: the question, what is happening and what has been written so far. */
+type Live = { question?: string; status: string; headline: string; text: string };
 
 /** Same storage key as the IAMPARIS site, read before first paint by index.html. */
 function useTheme(): [Theme, () => void] {
@@ -54,13 +56,14 @@ function useTheme(): [Theme, () => void] {
   ];
 }
 
-/** Chat workspace with saved conversations, constrained actions and a per-reply explanation. */
+/** Chat workspace with saved conversations, answers shown as they are written and a per-reply explanation. */
 export function App() {
   const [conversations, setConversations] = useState<{ id: string; title: string }[]>([]);
   const [chat, setChat] = useState<Conversation>();
   const [status, setStatus] = useState<Status>({ classifier: "loading" });
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [live, setLive] = useState<Live>();
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<string>();
   const [inspect, setInspect] = useState(() => window.innerWidth >= 1150);
@@ -79,7 +82,7 @@ export function App() {
   }, []);
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
-  }, [chat?.messages.length, busy]);
+  }, [chat?.messages.length, busy, live?.headline]);
   function reset() {
     setChat(undefined);
     setSelected(undefined);
@@ -101,10 +104,18 @@ export function App() {
     if (busy) return;
     setBusy(true);
     setError("");
+    const question = "text" in input ? input.text : undefined;
+    setLive({ question, status: "Reading your question", headline: "", text: "" });
+    const show = (change: (now: Live) => Partial<Live>) =>
+      setLive((now) => now && { ...now, ...change(now) });
     try {
       const current = chat ?? (await request<Conversation>("/conversations", {}));
       setChat(current);
-      const updated = await request<Conversation>(`/conversations/${current.id}/turn`, input);
+      const updated = await streamTurn<Conversation>(`/conversations/${current.id}/turn`, input, {
+        status: (status) => show(() => ({ status })),
+        headline: (headline) => show(() => ({ headline })),
+        delta: (piece) => show((now) => ({ text: now.text + piece })),
+      });
       setChat(updated);
       setSelected(updated.messages.at(-1)?.id);
       setText("");
@@ -113,17 +124,18 @@ export function App() {
       setError((e as Error).message);
     } finally {
       setBusy(false);
+      setLive(undefined);
     }
   }
   const last = chat?.messages.findLast((m) => m.role === "assistant");
   const inspected = chat?.messages.find((m) => m.id === selected) ?? last;
   // The user message a reply answers sits right before it.
   const inspectedInput = inspected && chat?.messages[chat.messages.indexOf(inspected) - 1]?.text;
-  const classifierReady = ["configured", "ready"].includes(status.classifier);
-  const classifierLabel =
+  const modelReady = ["configured", "ready"].includes(status.classifier);
+  const modelLabel =
     status.classifier === "loading"
       ? "Checking"
-      : classifierReady
+      : modelReady
         ? (status.model ?? "Ready")
         : status.classifier === "manual"
           ? "Off"
@@ -162,7 +174,7 @@ export function App() {
               <i /> Live results, studies, tools and curated knowledge
             </span>
             <span title={status.provider ? `Provider: ${status.provider}` : undefined}>
-              <i className={classifierReady ? "" : "warn"} /> Classifier: {classifierLabel}
+              <i className={modelReady ? "" : "warn"} /> Model: {modelLabel}
             </span>
           </div>
           <button
@@ -198,15 +210,14 @@ export function App() {
             <Icon name="panel" /> <span>Behind the answer</span>
           </button>
         </header>
-        {!classifierReady && status.classifier !== "loading" && (
+        {!modelReady && status.classifier !== "loading" && (
           <div className="banner">
             <Icon name="alert" />
             <span>
               {status.classifier === "manual"
-                ? "The classifier is switched off."
-                : `The classifier${status.model ? ` (${status.model})` : ""} is not reachable.`}{" "}
-              Exact wording, curated phrases and guided choices still work; free phrasing may need a
-              clarifying question.
+                ? "The language model is switched off."
+                : `The language model${status.model ? ` (${status.model})` : ""} is not reachable.`}{" "}
+              Numbers, studies, tools and pages still work; open questions are answered with quotes.
             </span>
           </div>
         )}
@@ -266,11 +277,7 @@ export function App() {
                     <div className="message-body">
                       <ReplyCard
                         reply={message.reply}
-                        active={
-                          !busy &&
-                          message.id === last?.id &&
-                          message.reply.token === chat.pending?.token
-                        }
+                        active={!busy && message.id === last?.id}
                         send={send}
                       />
                     </div>
@@ -278,12 +285,19 @@ export function App() {
                 </article>
               ),
             )}
+            {live?.question && <div className="user-message">{live.question}</div>}
+            {live?.headline && (
+              <div className="message-body live">
+                <h3>{live.headline}</h3>
+                <p className="reply-text">{live.text}</p>
+              </div>
+            )}
             {busy && (
               <div role="status" className="loading">
                 <span className="dot" />
                 <span className="dot" />
                 <span className="dot" />
-                Checking available choices
+                {live?.status ?? "Opening the conversation"}
               </div>
             )}
             {error && (
@@ -317,7 +331,7 @@ export function App() {
               }}
             />
             <div className="composer-row">
-              <span>Answers come from curated content and live data, never generated text.</span>
+              <span>Numbers come from published results. Written answers name their sources.</span>
               <button className="send" aria-label="Send message" disabled={busy || !text.trim()}>
                 <Icon name="arrowUp" />
               </button>

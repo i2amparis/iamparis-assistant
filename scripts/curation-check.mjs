@@ -61,7 +61,7 @@ async function run(turns) {
         ),
       series: reply.plan?.rows.length,
       tools: reply.apps?.map((app) => app.title),
-      text: reply.text,
+      text: [reply.headline, reply.text].filter(Boolean).join(" "),
     });
   }
   return replies;
@@ -87,6 +87,7 @@ for (const { turns } of cases) {
     // A tool search: the listed tools begin with the expected ones, in order.
     if (turn.tools && !same(first.tools?.slice(0, turn.tools.length), turn.tools))
       problems.push(`tools ${JSON.stringify(first.tools)}, expected ${JSON.stringify(turn.tools)}`);
+    if (turn.says && !first.text.includes(turn.says)) problems.push(`does not say “${turn.says}”`);
     if (
       replies.some(
         (r) =>

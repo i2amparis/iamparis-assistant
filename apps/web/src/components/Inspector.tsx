@@ -8,11 +8,6 @@ const outcomeOf = (d: Decision): Outcome =>
 const percent = (p?: number) => (p === undefined ? "—" : `${Math.round(p * 100)}%`);
 const title = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const subjectOf = (d: Decision) => title(d.subject ?? "decision");
-const dimensionNames: Record<string, string> = {
-  workspace_code: "study",
-  modelName: "model",
-  tag: "topic",
-};
 /** "a, b and c" */
 const list = (items: string[]) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
@@ -25,15 +20,15 @@ function sourceBadge(d: Decision): { label: string; tone: string; hint: string }
     return {
       label: "Your words",
       tone: "success",
-      hint: "Found word for word in the message, so the classifier was not asked.",
+      hint: "Found word for word in the message, so the model was not needed.",
     };
   if (d.source === "policy")
     return { label: "Rule", tone: "neutral", hint: "A fixed rule in the assistant's code." };
   const p = d.choice ? d.probabilities[d.choice] : undefined;
   return {
-    label: p === undefined ? "Classifier" : `Classifier · ${percent(p)}`,
+    label: p === undefined ? "Model" : `Model · ${percent(p)}`,
     tone: "info",
-    hint: `Picked from a fixed list by ${d.model ?? "the classifier"}; it never writes text.`,
+    hint: `Read or written by ${d.model ?? "the language model"}, then checked by the assistant's code.`,
   };
 }
 
@@ -149,51 +144,6 @@ function Fact({ decision, open: initial = false }: { decision: Decision; open?: 
   );
 }
 
-/** What the next message will be read against, as label/value rows. */
-function memoryRows(message: Message): [string, string][] {
-  const state = message.reply?.state;
-  if (!state) return [];
-  const { draft, brief, finder, pending } = state;
-  const rows: [string, string][] = [];
-  rows.push([
-    "Waiting for",
-    !pending
-      ? "a new request"
-      : pending.kind === "review" ||
-          pending.kind === "apps" ||
-          (pending.kind === "studies" && !pending.facet)
-        ? "a change, or a new request"
-        : `your ${dimensionNames[pending.facet ?? pending.dimension ?? ""] ?? pending.facet ?? pending.dimension ?? pending.kind}`,
-  ]);
-  if (brief) {
-    for (const [key, values] of Object.entries(brief.selection))
-      if (values?.length) {
-        const evidence = brief.evidence[key as keyof typeof brief.evidence];
-        rows.push([
-          title(dimensionNames[key] ?? key),
-          `${values.join(", ")}${evidence ? ` (${evidence})` : ""}`,
-        ]);
-      }
-    if (brief.settled.length)
-      rows.push(["Won't ask again", brief.settled.map((k) => dimensionNames[k] ?? k).join(", ")]);
-  }
-  if (finder) {
-    if (finder.query) rows.push(["Looking for", finder.query]);
-    for (const [key, values] of Object.entries(finder.selection))
-      if (values?.length) rows.push([`Tool ${key}`, values.join(", ")]);
-  }
-  if (draft) {
-    for (const [key, values] of Object.entries(draft.filters))
-      if (values?.length)
-        rows.push([
-          title(dimensionNames[key] ?? key),
-          `${values.length > 4 ? `${values.slice(0, 4).join(", ")} +${values.length - 4}` : values.join(", ")}${draft.assumed?.includes(key as never) ? " (assumed)" : ""}`,
-        ]);
-    rows.push(["Years", draft.years.length ? draft.years.join(", ") : "all published"]);
-  }
-  return rows;
-}
-
 function Section({
   heading,
   count,
@@ -216,8 +166,7 @@ function Section({
 
 /**
  * How one reply came about, sorted by what a reader wants to know: what went wrong, what was
- * understood from the message, what rules filled in, what was not mentioned, and what is
- * remembered for the next message. Each understood value opens to show its evidence.
+ * understood from the message, what rules filled in and what was not mentioned. Each understood value opens to show its evidence.
  */
 export function Inspector({
   message,
@@ -242,8 +191,7 @@ export function Inspector({
     ...new Map(trace.filter((d) => outcomeOf(d) === "none").map((d) => [subjectOf(d), d] as const)),
   ];
   const model = trace.find((d) => d.model)?.model;
-  const memory = message ? memoryRows(message) : [];
-  // Errors usually share one cause (the classifier is down), so they read as one line.
+  // Errors usually share one cause (the model is down), so they read as one line.
   const errorGroups = new Map<string, Decision[]>();
   for (const d of errors) {
     const key = d.error ?? "No valid answer came back.";
@@ -309,8 +257,7 @@ export function Inspector({
                   <Icon name="alert" />
                   <p>
                     <strong>
-                      The classifier could not decide the{" "}
-                      {list(group.map((d) => d.subject ?? "decision"))}.
+                      This went wrong: {list(group.map((d) => d.subject ?? "decision"))}.
                     </strong>
                     <small>{error}</small>
                   </p>
@@ -360,26 +307,11 @@ export function Inspector({
             </Section>
           )}
 
-          {memory.length > 0 && (
-            <details className="memory">
-              <summary>
-                <Icon name="chevronDown" className="chevron" />
-                Remembered for your next message
-              </summary>
-              <dl>
-                {memory.map(([key, value], i) => (
-                  <div key={i}>
-                    <dt>{key}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-          )}
-
           <p className="pane-foot">
-            {model ? `The classifier (${model})` : "The classifier"} only picks from fixed lists;
-            every sentence in the reply is written by the assistant's code.
+            Numbers are read and worded by code from the published results.{" "}
+            {model
+              ? `The language model (${model}) reads questions and writes answers to open ones; each sentence is checked against its source.`
+              : "No language model was used for this reply."}
           </p>
         </div>
       )}

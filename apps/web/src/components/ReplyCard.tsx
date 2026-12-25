@@ -1,8 +1,14 @@
 import { useState } from "react";
-import type { Reply, ResultRow, TurnInput } from "../../../server/src/shared/types.ts";
+import type {
+  Plan,
+  Reply,
+  ResultRow,
+  Source,
+  TurnInput,
+} from "../../../server/src/shared/types.ts";
+import { BlockView, hrefOf, site } from "./Blocks.tsx";
 import { Icon } from "./Icon.tsx";
 
-const site = "https://iamparis.eu";
 const fieldLabels: Record<string, string> = {
   workspace_code: "Study",
   variable: "Variable",
@@ -11,15 +17,51 @@ const fieldLabels: Record<string, string> = {
   scenario: "Scenario",
 };
 
-function download(value: unknown, name: string) {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
-  );
+function download(content: string, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function csvOf(plan: Plan) {
+  const cell = (value: string | number | null) => {
+    const text = String(value ?? "");
+    return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  };
+  const rows = plan.rows.map((r) => [
+    r.modelName,
+    r.scenario,
+    r.region,
+    r.variable,
+    r.unit,
+    ...plan.years.map((y) => r.years[y]),
+  ]);
+  return [["Model", "Scenario", "Region", "Variable", "Unit", ...plan.years], ...rows]
+    .map((row) => row.map(cell).join(","))
+    .join("\n");
+}
+
+/** Text with its [1] marks linked to the sources they stand for. */
+function Cited({ text, sources = [] }: { text: string; sources?: Source[] }) {
+  return text.split(/\s*(\[\d+\])/).map((part, i) => {
+    const source = sources.find((s) => part === `[${s.n}]`);
+    return source ? (
+      <a
+        key={i}
+        className="cite"
+        href={hrefOf(source)}
+        title={source.title}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {source.n}
+      </a>
+    ) : (
+      part
+    );
+  });
 }
 
 /** The current choices: a few suggestions first, the rest behind "Other…" with search. */
@@ -99,7 +141,10 @@ function Choices({
   );
 }
 
-/** Render a deterministic answer, a list of studies or tools, current choices, or a validated data preview. */
+/**
+ * One reply: the answer, its evidence, what it is about, its sources and where to go next. Replies
+ * saved before version 2 have no headline or blocks and show their older fields.
+ */
 export function ReplyCard({
   reply,
   active,
@@ -110,6 +155,7 @@ export function ReplyCard({
   send: (input: TurnInput) => void;
 }) {
   const assumed = reply.state?.draft?.assumed ?? [];
+  const evidence = Boolean(reply.blocks?.length);
   // Label rows by whatever differs between them (models, scenarios, …).
   const varying = (["modelName", "scenario", "region", "variable"] as const).filter(
     (field) => new Set(reply.plan?.rows.map((row: ResultRow) => row[field])).size > 1,
@@ -118,9 +164,37 @@ export function ReplyCard({
   const pages = (reply.actions ?? []).flatMap((a) => (a.type === "navigate" ? [a] : []));
   return (
     <>
-      {reply.title && <h3>{reply.title}</h3>}
-      <p className={`reply-text ${reply.kind === "error" ? "notice" : ""}`}>{reply.text}</p>
-      {reply.selection && reply.selection.length > 0 && (
+      {(reply.headline ?? reply.title) && <h3>{reply.headline ?? reply.title}</h3>}
+      {reply.text && (
+        <p className={`reply-text ${reply.kind === "error" ? "notice" : ""}`}>
+          <Cited text={reply.text} sources={reply.sources} />
+        </p>
+      )}
+      {reply.blocks?.map((block, i) => (
+        <BlockView key={i} block={block} />
+      ))}
+      {reply.scope && reply.scope.length > 0 && (
+        <div className="selection" aria-label="What the numbers are about">
+          {reply.scope.map((chip) => (
+            <span
+              key={chip.key}
+              title={[chip.assumed && "Assumed: you did not say this", ...(chip.exact ?? [])]
+                .filter(Boolean)
+                .join("\n")}
+            >
+              <em>{chip.label}</em>
+              {chip.value}
+              {chip.assumed && " (assumed)"}
+            </span>
+          ))}
+        </div>
+      )}
+      {reply.notes?.map((note) => (
+        <small className="source" key={note}>
+          {note}
+        </small>
+      ))}
+      {!evidence && reply.selection && reply.selection.length > 0 && (
         <div className="selection" aria-label="Active filters">
           {reply.selection.map((facet) => (
             <span key={facet.key}>
@@ -130,7 +204,7 @@ export function ReplyCard({
           ))}
         </div>
       )}
-      {reply.studies ? (
+      {evidence ? null : reply.studies ? (
         <div className="studies">
           {reply.studies.map((study) => (
             <a className="study" key={study.code} href={study.url} target="_blank" rel="noreferrer">
@@ -194,7 +268,7 @@ export function ReplyCard({
           </ul>
         )
       )}
-      {reply.filters && Object.keys(reply.filters).length > 0 && (
+      {!reply.scope && reply.filters && Object.keys(reply.filters).length > 0 && (
         <dl className="filters">
           {Object.entries(reply.filters).map(([key, values]) => (
             <div key={key}>
@@ -229,12 +303,13 @@ export function ReplyCard({
         ))}
         {!pages.length && reply.url && (
           <a className="link-button" href={reply.url} target="_blank" rel="noreferrer">
-            {reply.plan ? "Open Analysis" : "Open IAMPARIS page"} <Icon name="arrowRight" />
+            {reply.plan ? "Open the Studio" : "Open the page"} <Icon name="arrowRight" />
           </a>
         )}
       </div>
       {reply.plan && (
-        <>
+        <details className="numbers">
+          <summary>All numbers</summary>
           <div className="table-scroll">
             <table>
               <thead>
@@ -267,18 +342,52 @@ export function ReplyCard({
             published years · validated {new Date(reply.plan.validatedAt).toLocaleString()}
             {reply.plan.rows.length > 40 && " · first 40 shown, the download has all"}
           </small>
-          <div className="export-actions">
-            <button onClick={() => download(reply.plan, "iamparis-data.json")}>
-              <Icon name="download" /> Data
-            </button>
-            <button onClick={() => download(reply.plan!.graphConfig, "iamparis-analysis.json")}>
-              <Icon name="download" /> GraphMaker configuration
-            </button>
-          </div>
-        </>
+        </details>
       )}
-      <Choices reply={reply} active={active} send={send} />
+      {reply.plan && (
+        <div className="export-actions">
+          <button onClick={() => download(csvOf(reply.plan!), "text/csv", "iamparis-data.csv")}>
+            <Icon name="download" /> Download
+          </button>
+          <button
+            onClick={() =>
+              download(
+                JSON.stringify(reply.plan!.graphConfig, null, 2),
+                "application/json",
+                "iamparis-analysis.json",
+              )
+            }
+          >
+            <Icon name="download" /> Studio configuration
+          </button>
+        </div>
+      )}
       {reply.source && <small className="source">Source: {reply.source}</small>}
+      {reply.sources && reply.sources.length > 0 && (
+        <ol className="source-list" aria-label="Sources">
+          {reply.sources.map((source) => (
+            <li key={source.n} value={source.n}>
+              {hrefOf(source) ? (
+                <a href={hrefOf(source)} target="_blank" rel="noreferrer">
+                  {source.title}
+                </a>
+              ) : (
+                source.title
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+      {reply.token && <Choices reply={reply} active={active} send={send} />}
+      {active && reply.followups && reply.followups.length > 0 && (
+        <div className="option-list followups" aria-label="Next questions">
+          {reply.followups.map((next) => (
+            <button key={next.text} title={next.text} onClick={() => send({ text: next.text })}>
+              {next.label}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
 }
