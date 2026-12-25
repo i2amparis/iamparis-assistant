@@ -266,7 +266,9 @@ const fuels: Record<string, string> = {
 const beforeNoun = (fuel: string) =>
   / from | and other /.test(fuel)
     ? undefined
-    : fuel.replace(/(fuel|product|source|biofuel|renewable|crop|cell)s$/, "$1").replace(/ gases$/, " gas");
+    : fuel
+        .replace(/(fuel|product|source|biofuel|renewable|crop|cell)s$/, "$1")
+        .replace(/ gases$/, " gas");
 /** A carrier with its origin: "Liquids|Biomass" is liquid biofuels, not two fuels. */
 const carriers: Record<string, string> = {
   "Solids|Biomass": "solid biomass",
@@ -418,10 +420,7 @@ const etsPrice = named("the carbon price in the EU emissions trading system", "p
 const nonEtsPrice = named("the carbon price outside the EU ETS", "price");
 const exceptions: Record<string, Named> = {
   "Final Energy": named("final energy use", "energy"),
-  "Final Energy (w/o bunkers)": named(
-    "final energy use without international transport",
-    "energy",
-  ),
+  "Final Energy (w/o bunkers)": named("final energy use without international transport", "energy"),
   "Final Energy w/o bunkers": named("final energy use without international transport", "energy"),
   "Primary Energy": named("primary energy supply", "energy"),
   "Secondary Energy": named("secondary energy production", "energy"),
@@ -621,8 +620,7 @@ const productDetails = ["Energy", "Non-Energy", "Material", "By-Product"];
 function emissions(parts: string[], gross: boolean): Named {
   const [gas = "", ...rest] = parts.map(clean);
   const fluor = /^(HFC|PFC|SF6|C\dF\d+|CF4)/.test(gas);
-  const gasName =
-    gases[gas] ?? (fluor && rest[0] ? rest.shift()! : gas ? gas : "greenhouse gas");
+  const gasName = gases[gas] ?? (fluor && rest[0] ? rest.shift()! : gas ? gas : "greenhouse gas");
   const head = `${gross ? "gross " : ""}${gasName} emissions`;
   const done = (source?: string, extra: string[] = [], lead = ""): Named => ({
     ...named(
@@ -737,8 +735,7 @@ const supplyOutputs: Record<string, string> = {
 };
 function carbonStorage(root: string, parts: string[]): Named {
   const rest = parts.map(clean);
-  const removal = (name: string, extra: string[] = []) =>
-    named(withExtra(name, extra), "removal");
+  const removal = (name: string, extra: string[] = []) => named(withExtra(name, extra), "removal");
   if (/Direct Air Capture|DACCS/.test(rest[0] ?? "")) return removal("CO2 captured from the air");
   if (root !== "Carbon Capture") {
     if (!rest.length)
@@ -763,9 +760,7 @@ function carbonStorage(root: string, parts: string[]): Named {
     origin === "Biomass" ? " from biomass" : origin === "Fossil" ? " from fossil fuels" : "";
   const supply = rest.indexOf("Supply");
   if (supply >= 0)
-    return removal(
-      `CO2 captured${from} in ${supplyOutputs[rest[supply + 1]] ?? "energy supply"}`,
-    );
+    return removal(`CO2 captured${from} in ${supplyOutputs[rest[supply + 1]] ?? "energy supply"}`);
   const p = parse(rest);
   const where =
     p.sector ??
@@ -852,7 +847,10 @@ function primary(parts: string[]): Named {
   if (into && into !== "Other" && supplyOutputs[into] && source !== "Non-Biomass Renewables") {
     const p = parse(more);
     return named(
-      withExtra(join(fuels[source] ?? plain(source), "used for", supplyOutputs[into], p.mod), p.extra),
+      withExtra(
+        join(fuels[source] ?? plain(source), "used for", supplyOutputs[into], p.mod),
+        p.extra,
+      ),
       "energy",
     );
   }
@@ -928,6 +926,7 @@ const costMeasures: Record<string, string> = {
 
 function compose(path: string): Named {
   const parts = path
+    .replace(/ (w\/o? CCS)$/, "|$1")
     .split("|")
     .map(clean)
     .filter((p, i) => p || i === 0);
@@ -1072,7 +1071,9 @@ function compose(path: string): Named {
   }
   const share = root.match(/^(.*) Investment Share$/)?.[1];
   if (share)
-    return named(`the share of investment going to ${share === "PV" ? "solar PV" : lowerFirst(share)}`);
+    return named(
+      `the share of investment going to ${share === "PV" ? "solar PV" : lowerFirst(share)}`,
+    );
   if (lifeCycle[root])
     return named(`${lifeCycle[root]}${rest.length ? ` of ${rest.map(plain).join(", ")}` : ""}`);
   const list = lists[root];
@@ -1099,9 +1100,10 @@ function compose(path: string): Named {
     })
     .map(plain);
   // "cement production" reads better than "production of cement".
-  const name = /Production$/.test(root) && noun === "production"
-    ? `${first} production`
-    : `${noun} ${preposition} ${first}`;
+  const name =
+    /Production$/.test(root) && noun === "production"
+      ? `${first} production`
+      : `${noun} ${preposition} ${first}`;
   return named(withExtra(name, form ? [...detail, form] : detail), kind, plural);
 }
 
@@ -1141,7 +1143,9 @@ export function variableParts(
     const rest = split[i].slice(depth);
     // "Transportation|Road" keeps its parents' meaning; "Solar" needs only itself.
     const p = parse(rest);
-    const main = p.fuel ? join(p.fuel, p.mod, p.sector && `in ${p.sector}`) : (p.sector ?? p.extra.shift());
+    const main = p.fuel
+      ? join(p.fuel, p.mod, p.sector && `in ${p.sector}`)
+      : (p.sector ?? p.extra.shift());
     if (!main || p.mod === main) return undefined;
     parts.set(path, withExtra(main, p.extra));
   }

@@ -122,12 +122,16 @@ const tidy = (value: number) => {
 /** One series per model, scenario, region and variable; repeated rows fill each other's gaps. */
 function readSeries(rows: ResultRow[]): Series[] {
   const found = new Map<string, Series>();
-  for (const row of rows) {
-    const key = [row.variable, row.region, row.scenario, row.modelName].join("\n");
+  // One study can publish the same place under two codes ("India" and IND).
+  const places = new Map<string, string>();
+  for (const { region, ...row } of rows) {
+    const place = places.get(regionLabel(region)) ?? region;
+    places.set(regionLabel(region), place);
+    const key = [row.variable, place, row.scenario, row.modelName].join("\n");
     const series = found.get(key) ?? {
       model: row.modelName,
       scenario: row.scenario,
-      region: row.region,
+      region: place,
       variable: row.variable,
       points: new Map<number, number>(),
     };
@@ -185,17 +189,18 @@ class Story {
         .filter(([year]) => this.inRange(year) && (this.range || end <= 2050 || year <= 2050))
         .map(([, value]) => Math.abs(value)),
     );
-    const unit = unitName(
-      plan.rows[0]?.unit ?? "",
-      Math.max(0, ...shown),
-      this.variables[0] ?? "",
-    );
-    // "CO2 emissions … 2.3 billion tonnes": the subject already names the substance.
+    this.unit = this.unitFor(Math.max(0, ...shown));
+  }
+
+  /** The unit at the magnitude of a value, without a substance the subject already names. */
+  private unitFor(largest: number): UnitInfo {
+    const unit = unitName(this.input.plan.rows[0]?.unit ?? "", largest, this.variables[0] ?? "");
+    // "CO2 emissions … 2.3 billion tonnes", not "… 2.3 billion tonnes of CO2".
     const substance = unit.after.match(/ of ([^ ]+(?: [^ ]+)?)$/)?.[1];
-    const named =
+    const said =
       (substance && this.info.name.includes(substance)) ||
-      (substance === "CO2" && this.info.name === "the carbon price");
-    this.unit = named ? { ...unit, after: unit.after.replace(` of ${substance}`, "") } : unit;
+      (substance === "CO2" && this.info.name.startsWith("the carbon price"));
+    return said ? { ...unit, after: unit.after.replace(` of ${substance}`, "") } : unit;
   }
 
   inRange(year: number) {
@@ -246,6 +251,12 @@ class Story {
   get subject() {
     return variableIn(this.variables[0], this.regions[0]);
   }
+  /** Whether one model stands alone because no other covers this, or because it was picked. */
+  get lone() {
+    return this.input.assumed.includes("modelName")
+      ? "It is the only model that covers this"
+      : "It";
+  }
   /** Population is an assumption shared by the scenarios, not something a policy changes. */
   get phrase() {
     return this.variables[0].startsWith("Population") ? "" : scenarioPhrase(this.scenarios[0]);
@@ -266,9 +277,23 @@ class Story {
   say(value: number, extra = 0) {
     return `${this.bare(value, extra)}${this.unit.after}`;
   }
+  /** A value on its own, in its own magnitude: "17 million tonnes", not "0.017 billion tonnes". */
+  alone(value: number) {
+    if (value === 0 || Math.abs(value * this.unit.scale) >= 0.1) return this.say(value);
+    const unit = this.unitFor(Math.abs(value));
+    const sign = value < 0 ? "−" : "";
+    return `${sign}${unit.before}${formatValue(Math.abs(value) * unit.scale, 2)}${unit.after}`;
+  }
+  /** "from 3.3 to 2.3 billion tonnes". */
+  path(a: number, b: number) {
+    const extra = this.extraFor([a, b]);
+    if (this.alone(b) !== this.say(b)) return `from ${this.say(a)} to ${this.alone(b)}`;
+    const start = Math.abs(a) < Math.abs(b) * 0.02 ? "almost nothing" : this.bare(a, extra);
+    return `from ${start} to ${this.say(b, extra)}`;
+  }
   /** The same, with terawatt-hours for electricity in exajoules. */
   full(value: number, extra = 0) {
-    const text = this.say(value, extra);
+    const text = extra ? this.say(value, extra) : this.alone(value);
     return this.info.electricity && this.unit.after === " EJ" && value !== 0
       ? `${text} (${formatValue(value * 277.778, 2)} TWh)`
       : text;
@@ -329,18 +354,16 @@ function moveOf(story: Story, a: number, b: number, info: VariableInfo = story.i
   const fromZero = Math.abs(a) < scale * 0.02;
   if (Math.abs(b) < scale * 0.02)
     return a < 0
-      ? { dir: 1, text: `${v("rise")} from ${story.say(a, 2)} to about zero` }
+      ? { dir: 1, text: `${v("rise")} from ${story.say(a)} to about zero` }
       : { dir: -1, text: `${v("fall")} to almost nothing` };
   if (b < 0) return { dir: -1, text: `${v("fall")} below zero, to ${story.say(b)},` };
-  if (fromZero)
-    return { dir: 1, text: `${v("grow")} from almost nothing to ${story.say(b, 2)}` };
+  if (fromZero) return { dir: 1, text: `${v("grow")} from almost nothing to ${story.say(b)}` };
   if (a < 0) return { dir: 1, text: `${v("rise")} from below zero to ${story.say(b)}` };
   const ratio = b / a;
   const percent = (ratio - 1) * 100;
   const done = (text: string): Move => ({ dir, text, percent });
   if (Math.abs(percent) < 3) return { dir: 0, text: `${v("stay")} roughly level`, percent };
-  if (ratio >= 10.5)
-    return done(`${v(rise)} from ${story.bare(a)} to ${story.say(b)}`);
+  if (ratio >= 10.5) return done(`${v(rise)} from ${story.bare(a)} to ${story.say(b)}`);
   if (ratio >= 3.5) return done(`${v(rise)} about ${count(Math.round(ratio))}fold`);
   if (ratio > 3.1) return done(`more than ${v("triple")}`);
   if (ratio >= 2.9) return done(`roughly ${v("triple")}`);
@@ -351,9 +374,9 @@ function moveOf(story: Story, a: number, b: number, info: VariableInfo = story.i
 }
 /** "by about 45% between 2020 and 2050", but "to almost nothing by 2050". */
 const during = (move: Move, base: number, end: number) =>
-    / (to|at) /.test(move.text) && !/ from (−|[$€])?\d/.test(move.text)
-      ? `${move.text} by ${end}`.replace(/,, by/, " by").replace(/, by/, " by")
-      : `${move.text} between ${base} and ${end}`;
+  / (to|at) /.test(move.text) && !/ from (−|[$€])?\d/.test(move.text)
+    ? `${move.text} by ${end}`.replace(/,, by/, " by").replace(/, by/, " by")
+    : `${move.text} between ${base} and ${end}`;
 
 /** The last year most series share (2050 when a few models run on to 2100), and a base before it. */
 function spanOf(story: Story, group: Series[]): Span | undefined {
@@ -426,8 +449,7 @@ function headlineOf(core: string, ...tails: (string | undefined | false)[]) {
   return upperFirst(`${line.replace(/\s+/g, " ").replace(/,$/, "")}.`);
 }
 
-const forecastWords =
-  /\b(will|forecast|predict\w*|going to|expect\w*|future|likely|chance)\b/i;
+const forecastWords = /\b(will|forecast|predict\w*|going to|expect\w*|future|likely|chance)\b/i;
 const caveat = (story: Story): Sentence | false =>
   forecastWords.test(story.input.question) && {
     text: "These are model results, not forecasts.",
@@ -476,7 +498,7 @@ function turn(kept: Series[], base: number, end: number) {
 /** Lead with the first scenario; say in one sentence what the next one changes. */
 function secondScenario(story: Story, span: Span): Sentence | undefined {
   const other = story.scenarios[1];
-  if (!other || !span.kept.length) return undefined;
+  if (!other || !span.kept.length || !story.phrase) return undefined;
   const group = story
     .group({ scenario: other })
     .filter((s) => has(s, span.end) && span.kept.some((k) => k.model === s.model));
@@ -546,15 +568,13 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
       far && ", but models differ widely",
     );
 
-  const extra = story.extraFor([a, b]);
-  const tiny = Math.abs(a) < Math.abs(b) * 0.02;
-  const path = `from ${tiny ? "almost nothing" : story.bare(a, extra)} to ${story.say(b, extra)}`;
+  const path = story.path(a, b);
   const spread = (): string => {
     if (split)
       return `${upperFirst(count(up.length))} ${up.length === 1 ? "shows" : "show"} a rise and ${count(down.length)} a fall; in ${end} they run from ${story.bare(bottom)} (${story.model(low.model)}) to ${story.say(high)} (${story.model(top.model)}).`;
     const odd = move.dir > 0 ? down : move.dir < 0 ? up : [];
     if (odd.length)
-      return `${list(odd.map((s) => story.model(s.model)))} ${odd.length === 1 ? "goes" : "go"} the other way, and results for ${end} run from ${story.span(bottom, high)}.`;
+      return `${list(odd.map((s) => story.model(s.model)))} ${odd.length === 1 ? "shows" : "show"} a ${move.dir > 0 ? "fall" : "rise"} instead, and results for ${end} run from ${story.span(bottom, high)}.`;
     if (allFall && moves[0].percent - moves.at(-1)!.percent >= 5)
       return `${story.model(moves.at(-1)!.s.model)} falls most, by ${size(moves.at(-1)!.percent)}, and ${story.model(moves[0].s.model)} least, by ${size(moves[0].percent)}.`;
     if (high - bottom <= Math.abs(b) * 0.03) return `All of them land close to that.`;
@@ -563,7 +583,7 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
   const yearly = story.unit.long.endsWith("a year") && !story.unit.before ? " a year" : "";
   const first =
     n === 1
-      ? `It is the only model that covers this, going ${path}${yearly} [1].`
+      ? `${story.lone}, going ${path}${yearly} [1].`.replace("It, going", "It goes")
       : n === 2
         ? `${kept
             .map(
@@ -571,7 +591,9 @@ function composeTrend(story: Story, wide = false, remark?: Sentence): Partial<In
                 `${story.model(s.model)} goes from ${story.bare(at(s, base))} to ${story.say(at(s, end))}`,
             )
             .join("; ")} [1].`
-        : `Across ${count(n)} models, the ${middle(story)} goes ${path}${yearly} [1].`;
+        : / from /.test(move.text)
+          ? `That is the ${middle(story)} of ${count(n)} models [1].`
+          : `Across ${count(n)} models, the ${middle(story)} goes ${path}${yearly} [1].`;
   const steps = turn(kept, base, end);
   return {
     headline,
@@ -605,9 +627,7 @@ function composeValue(story: Story): Partial<Insight> {
   const { ranked, top, low, high, bottom } = ends(shown, end);
   // Only compare with the base year when the same models give both figures.
   const since =
-    base < end && span.kept.length === n
-      ? moveOf(story, medianAt(shown, base), value)
-      : undefined;
+    base < end && span.kept.length === n ? moveOf(story, medianAt(shown, base), value) : undefined;
   const same = high - bottom <= Math.abs(value) * 0.03;
   let headline: string;
   if (n === 2 && !same)
@@ -641,9 +661,9 @@ function composeValue(story: Story): Partial<Insight> {
         : `${owner} is about the same as in ${base}.`);
   const who =
     n === 1
-      ? `Only ${story.model(shown[0].model)} covers this [1].`
+      ? `${story.input.assumed.includes("modelName") ? "No other model covers this" : `This is what ${story.model(shown[0].model)} gives`} [1].`
       : n === 2
-        ? `${story.model(top.model)} and ${story.model(low.model)} are the only models that cover it${same ? ", and they agree" : `; ${story.model(top.model)} is the higher`} [1].`
+        ? `${same ? `${story.model(top.model)} and ${story.model(low.model)} agree on this` : `${story.model(top.model)} gives the higher figure and ${story.model(low.model)} the lower`} [1].`
         : same
           ? `All ${count(n)} models land close to that figure [1].`
           : `That is the ${middle(story)} of ${count(n)} models, which run from ${story.bare(bottom)} (${story.model(low.model)}) to ${story.say(high)} (${story.model(top.model)}) [1].`;
@@ -703,16 +723,13 @@ function itemsOf(story: Story, by: Item) {
         );
   if (shared.length)
     for (const g of present) g.group = g.group.filter((s) => shared.includes(s.model));
-  const items = present.map(
-    (g): Ranked => ({
-      value: g.value,
-      label: story.label(by, g.value),
-      amount: medianAt(g.group, end),
-      before:
-        base < end && g.group.every((s) => has(s, base)) ? medianAt(g.group, base) : undefined,
-      group: g.group,
-    }),
-  );
+  const items = present.map((g): Ranked => ({
+    value: g.value,
+    label: story.label(by, g.value),
+    amount: medianAt(g.group, end),
+    before: base < end && g.group.every((s) => has(s, base)) ? medianAt(g.group, base) : undefined,
+    group: g.group,
+  }));
   const missing = values.filter((v) => !items.some((i) => i.value === v));
   return {
     span,
@@ -732,9 +749,7 @@ function rankedBy(story: Story): Item | "year" {
   if (/\bmodels?\b/.test(q) && many("model")) return "model";
   if (/\b(scenarios?|pathways?|polic(y|ies))\b/.test(q) && many("scenario")) return "scenario";
   if (/\b(countr(y|ies)|regions?|where)\b/.test(q) && many("region")) return "region";
-  return (
-    (["variable", "region", "model", "scenario"] as const).find((by) => many(by)) ?? "year"
-  );
+  return (["variable", "region", "model", "scenario"] as const).find((by) => many(by)) ?? "year";
 }
 const times = (ratio: number) =>
   ratio >= 1.95 && ratio <= 2.05 ? "twice" : `${formatValue(ratio, 2)} times`;
@@ -790,14 +805,15 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
             ? `${percentOf((1 - 1 / ratio) * 100)}% lower`
             : `${percentOf((ratio - 1) * 100)}% higher`
       : ratio === undefined
-      ? `${who} is ${story.unit.after === "%" ? `${formatValue(Math.abs(first.amount - second.amount), 2)} points` : story.say(Math.abs(first.amount - second.amount), 2)} ${highest ? "above" : "below"} that`
-      : ratio < 1.03
-        ? "the two are practically level"
-        : ratio >= 1.5 && highest
-          ? `${who} is ${times(ratio)} as high`
-          : `${who} is ${percentOf(highest ? (ratio - 1) * 100 : (1 - 1 / ratio) * 100)}% ${highest ? "higher" : "lower"}`;
+        ? `${who} is ${story.unit.after === "%" ? `${formatValue(Math.abs(first.amount - second.amount), 2)} points` : story.say(Math.abs(first.amount - second.amount))} ${highest ? "above" : "below"} that`
+        : ratio < 1.03
+          ? "the two are practically level"
+          : ratio >= 1.5 && highest
+            ? `${who} is ${times(ratio)} as high`
+            : `${who} is ${percentOf(highest ? (ratio - 1) * 100 : (1 - 1 / ratio) * 100)}% ${highest ? "higher" : "lower"}`;
   const others = rest.map((i) => i.amount);
-  const outlier = highest && by === "model" && items.length >= 4 && ratio !== undefined && ratio >= 2;
+  const outlier =
+    highest && by === "model" && items.length >= 4 && ratio !== undefined && ratio >= 2;
   const next =
     by === "scenario"
       ? `Next is ${scenarioPhrase(second.value).replace(/^(under|in) /, "")}`
@@ -827,7 +843,7 @@ function composeRank(story: Story, highest: boolean): Partial<Insight> {
       otherScenarioRank(story, by, highest, end, first.value),
       by !== "model" &&
         shared.length > 1 && {
-          text: `Each figure is the ${middle(story)} of the ${count(shared.length)} models that cover all of them; the table gives their range.`,
+          text: `Each figure is the ${shared.length > 2 ? middle(story) : "midpoint"} of the ${count(shared.length)} models that cover all of them; the table gives their range.`,
           rank: 1,
           para: 2,
         },
@@ -885,9 +901,7 @@ function composePeak(story: Story, highest: boolean): Partial<Insight> {
   const inside = (s: Series) => [...s.points].filter(([y]) => y <= end && y >= from);
   const extreme = (points: [number, number][]) =>
     points.reduce((a, b) => ((highest ? b[1] > a[1] : b[1] < a[1]) ? b : a));
-  const common = yearsOf(kept).filter(
-    (y) => y <= end && y >= from && kept.every((s) => has(s, y)),
-  );
+  const common = yearsOf(kept).filter((y) => y <= end && y >= from && kept.every((s) => has(s, y)));
   const [year, value] = extreme(common.map((y): [number, number] => [y, medianAt(kept, y)]));
   const years = unique(kept.map((s) => extreme(inside(s))[0])).sort(ascending);
   const { subject, phrase } = story;
@@ -915,7 +929,7 @@ function composePeak(story: Story, highest: boolean): Partial<Insight> {
       {
         text:
           kept.length === 1
-            ? `Only ${story.model(kept[0].model)} covers this [1].`
+            ? `This is what ${story.model(kept[0].model)} gives [1].`
             : years.length === 1
               ? `All ${count(kept.length)} models put it in ${years[0]} [1].`
               : `That is the ${middle(story)} of ${modelsIn(story, kept)}; one by one, their ${highest ? "highest" : "lowest"} years run from ${years[0]} to ${years.at(-1)} [1].`,
@@ -962,7 +976,7 @@ function composeCompare(story: Story): Partial<Insight> {
       false,
       story.input.ask === "compare" && story.input.years.length < 2
         ? {
-            text: `${scenarioName(story.scenarios[0])} is the only scenario published for this, so there is nothing to set it against.`,
+            text: `Only the ${lowerFirst(scenarioName(story.scenarios[0]))} scenario has results here, so there is nothing to set it against.`,
             rank: 0,
           }
         : undefined,
@@ -977,30 +991,40 @@ function composeCompare(story: Story): Partial<Insight> {
   const level = gap < Math.max(Math.abs(top.amount), Math.abs(low.amount)) * 0.03;
   const ratio = low.amount > 0 && !story.unit.absolute ? top.amount / low.amount : undefined;
   const infoOf = (i: Ranked) => story.infoOf(by, i.value);
-  const model = (i: Ranked, m: string) => at(i.group.find((s) => s.model === m)!, end);
+  const model = (i: Ranked, m: string) =>
+    at(
+      i.group.find((s) => s.model === m)!,
+      end,
+    );
   const higher =
     items.length === 2 ? shared.filter((m) => model(top, m) > model(low, m)).length : n;
   // A small gap between medians means little when the models disagree on its sign.
   const torn =
     n > 2 && by !== "scenario" && (ratio ?? 1) < 1.5 && higher <= n * 0.67 && higher >= n * 0.33;
   let headline: string;
-  if (by === "scenario" && items.length > 2)
+  if (by === "scenario" && items.length > 2) {
+    const range = `${subject} in ${end} ${story.verb("range")} from ${story.bare(low.amount, extra)}`;
+    const named = `${range} ${scenarioPhrase(low.value)} to ${story.say(top.amount, extra)} ${scenarioPhrase(top.value)}`;
     headline = headlineOf(
-      `${subject} in ${end} ${story.verb("range")} from ${story.bare(low.amount, extra)} ${scenarioPhrase(low.value)} to ${story.say(top.amount, extra)} ${scenarioPhrase(top.value)}`,
+      words(named) <= headlineWords
+        ? named
+        : `${range} to ${story.say(top.amount, extra)} across the ${count(items.length)} scenarios`,
     );
-  else if (by === "scenario") {
+  } else if (by === "scenario") {
     const [reference, other] = items;
     const percent = moveOf(story, reference.amount, other.amount).percent;
     const than = scenarioPhrase(reference.value);
-    headline = level
-      ? headlineOf(
-          `${subject} in ${end} ${story.verb("are")} almost the same ${than} and ${scenarioPhrase(other.value)}`,
-        )
-      : headlineOf(
-          percent !== undefined && percent >= 100
-            ? `${subject} in ${end} ${story.verb("are")} ${times(percent / 100 + 1)} as high ${scenarioPhrase(other.value)} as ${than}`
-            : `${subject} in ${end} ${story.verb("are")} ${percent !== undefined ? `about ${percentOf(percent)}% ` : ""}${other.amount > reference.amount ? "higher" : "lower"} ${scenarioPhrase(other.value)} than ${than}`,
-        );
+    const here = `${subject} in ${end} ${story.verb("are")}`;
+    const core = level
+      ? `${here} almost the same ${than} and ${scenarioPhrase(other.value)}`
+      : percent !== undefined && percent >= 100
+        ? `${here} ${times(percent / 100 + 1)} as high ${scenarioPhrase(other.value)} as ${than}`
+        : `${here} ${percent !== undefined ? `about ${percentOf(percent)}% ` : ""}${other.amount > reference.amount ? "higher" : "lower"} ${scenarioPhrase(other.value)} than ${than}`;
+    headline = headlineOf(
+      words(core) <= headlineWords
+        ? core
+        : `The two scenarios put ${subject} in ${end} at ${story.bare(reference.amount, extra)} and ${story.say(other.amount, extra)}`,
+    );
   } else if (items.length > 2)
     headline = headlineOf(
       `${top.label} ${story.verb("are", infoOf(top))} the ${by === "variable" ? "largest" : "highest"} of the ${count(items.length)}${by === "variable" ? ` ${story.arena}` : ` on ${story.info.name}`} in ${end}, at ${story.full(top.amount, extra)}`,
@@ -1016,19 +1040,19 @@ function composeCompare(story: Story): Partial<Insight> {
           phrase && ` ${phrase}`,
         )
       : level
-      ? headlineOf(
-          `${top.label} and ${low.label} are practically level in ${end}${by === "variable" ? ` ${story.arena}` : ` on ${noun}`}: ${versus}`,
-          phrase && ` ${phrase}`,
-        )
-      : by === "variable"
         ? headlineOf(
-            `${top.label} ${story.verb("are", infoOf(top))} ${ratio === undefined ? "above" : ratio >= 1.5 ? `${times(ratio)} as large as` : `${percentOf((ratio - 1) * 100)}% above`} ${low.label} ${story.arena} in ${end}: ${versus}`,
+            `${top.label} and ${low.label} are practically level in ${end}${by === "variable" ? ` ${story.arena}` : ` on ${noun}`}: ${versus}`,
             phrase && ` ${phrase}`,
           )
-        : headlineOf(
-            `${top.label} ${by === "region" ? "has" : "gives"} ${ratio !== undefined && ratio >= 1.5 ? `${times(ratio)} the ${noun} of` : `higher ${noun} than`} ${low.label} in ${end}: ${versus}`,
-            phrase && ` ${phrase}`,
-          );
+        : by === "variable"
+          ? headlineOf(
+              `${top.label} ${story.verb("are", infoOf(top))} ${ratio === undefined ? "above" : ratio >= 1.5 ? `${times(ratio)} as large as` : `${percentOf((ratio - 1) * 100)}% above`} ${low.label} ${story.arena} in ${end}: ${versus}`,
+              phrase && ` ${phrase}`,
+            )
+          : headlineOf(
+              `${top.label} ${by === "region" ? "has" : "gives"} ${ratio !== undefined && ratio >= 1.5 ? `${times(ratio)} the ${noun} of` : `higher ${noun} than`} ${low.label} in ${end}: ${versus}`,
+              phrase && ` ${phrase}`,
+            );
   }
   const agree = (() => {
     if (items.length !== 2 || n < 2 || level) return undefined;
@@ -1041,16 +1065,23 @@ function composeCompare(story: Story): Partial<Insight> {
     const { bottom, high } = ends(i.group, end);
     return `${story.bare(bottom)} to ${story.bare(high)}`;
   };
+  const extremes =
+    by === "scenario" && !headline.includes(scenarioName(top.value))
+      ? `The lowest is “${low.label}” and the highest “${top.label}”. `
+      : "";
   const lead =
     items.length > 2
-      ? `In between: ${list(
+      ? `${extremes}In between: ${list(
           ranked
             .slice(1, -1)
             .slice(0, 3)
-            .map((i) => `${i.label} at ${story.bare(i.amount)}`),
+            .map(
+              (i, k, some) =>
+                `${by === "scenario" ? `“${i.label}”` : i.label} at ${k === some.length - 1 ? story.say(i.amount) : story.bare(i.amount)}`,
+            ),
         )} [1].`
       : by === "model"
-        ? `The gap is ${story.say(gap, 2)} [1].`
+        ? `The gap is ${story.say(gap)} [1].`
         : n > 1
           ? `Across the ${count(n)} models that cover both, the ${n > 2 ? middle(story) : "midpoint"} is ${story.say(items[0].amount, extra)} (range ${rangeOf(items[0])}) ${by === "scenario" ? scenarioPhrase(items[0].value) : `for ${items[0].label}`} and ${story.bare(items[1].amount, extra)} (${rangeOf(items[1])}) ${by === "scenario" ? scenarioPhrase(items[1].value) : `for ${items[1].label}`} [1].`
           : n === 1
@@ -1061,11 +1092,12 @@ function composeCompare(story: Story): Partial<Insight> {
     moveOf(story, i.before!, i.amount, infoOf(i))
       .text.replace(/ by about/, " by")
       .replace(/,$/, "");
-  const since = !both || by === "scenario"
-    ? undefined
-    : top.before! < low.before!
-      ? `In ${span.base} it was the other way round: ${story.bare(low.before!)} for ${low.label} and ${story.bare(top.before!)} for ${top.label}.`
-      : `From ${span.base}, ${top.label} ${short(top)} and ${low.label} ${short(low)}.`;
+  const since =
+    !both || by === "scenario"
+      ? undefined
+      : top.before! < low.before!
+        ? `In ${span.base} it was the other way round: ${story.bare(low.before!)} for ${low.label} and ${story.bare(top.before!)} for ${top.label}.`
+        : `From ${span.base}, ${top.label} ${short(top)} and ${low.label} ${short(low)}.`;
   const spread = Math.max(
     ...items.map((i) => {
       const { bottom, high } = ends(i.group, end);
@@ -1080,7 +1112,7 @@ function composeCompare(story: Story): Partial<Insight> {
       { text: lead, rank: 1 },
       items.length > 2 &&
         n > 1 && {
-          text: `Each figure is the ${middle(story)} of the same ${count(n)} models; the table gives their range.`,
+          text: `Each figure is the ${n > 2 ? middle(story) : "midpoint"} of the same ${count(n)} models; the table gives their range.`,
           rank: 1,
         },
       agree ? { text: agree, rank: 3 } : undefined,
@@ -1141,9 +1173,7 @@ function composeWhen(story: Story): Partial<Insight> {
       ? { year: shared, value: at(c.s, shared) }
       : { year: c.lastYear, value: c.lastValue };
   const distance = (c: (typeof crossings)[number]) => Math.abs(latest(c).value - level);
-  const reached = crossings
-    .filter((c) => c.year !== undefined)
-    .sort((a, b) => a.year! - b.year!);
+  const reached = crossings.filter((c) => c.year !== undefined).sort((a, b) => a.year! - b.year!);
   const missed = crossings
     .filter((c) => c.year === undefined)
     .sort((a, b) => distance(a) - distance(b));
@@ -1151,7 +1181,9 @@ function composeWhen(story: Story): Partial<Insight> {
   const until = `by ${lastYears[0]}`;
   const region = story.regions[0];
   const where = isWorld(region) ? "worldwide" : `in ${regionLabel(region)}`;
-  const what = zero ? `net zero ${story.info.name} ${where}` : `${story.say(level)} for ${story.subject}`;
+  const what = zero
+    ? `net zero ${story.info.name} ${where}`
+    : `${story.say(level)} for ${story.subject}`;
   const when = (c: { from?: number; year?: number }) =>
     c.from !== undefined ? `between ${c.from} and ${c.year}` : `in ${c.year}`;
   const name = (c: { s: Series }) => story.model(c.s.model);
@@ -1185,7 +1217,7 @@ function composeWhen(story: Story): Partial<Insight> {
         rank: 1,
       },
       closest && {
-        text: `${n === 1 ? "It" : reached.length ? `Of the ${missed.length === 1 ? "models" : "others"}, ${name(closest)} ${missed.length === 1 ? "does not and" : "comes closest and"}` : `The closest, ${name(closest)},`} still ${verb} ${story.say(latest(closest).value)} in ${latest(closest).year}${reached.length > 1 ? "" : " [1]"}.`,
+        text: `${n === 1 ? "It" : reached.length ? (missed.length === 1 ? `${name(closest)} does not, and` : `Of the others, ${name(closest)} comes closest and`) : `The closest, ${name(closest)},`} still ${verb} ${story.alone(latest(closest).value)} in ${latest(closest).year}${reached.length > 1 ? "" : " [1]"}.`,
         rank: 1,
       },
       reached.length === 1 && {
@@ -1193,7 +1225,7 @@ function composeWhen(story: Story): Partial<Insight> {
         rank: 3,
       },
       furthest && {
-        text: `${name(furthest)} is furthest away, at ${story.say(latest(furthest).value)}.`,
+        text: `${name(furthest)} is furthest away, at ${story.alone(latest(furthest).value)}.`,
         rank: 3,
       },
       !reached.length &&
@@ -1314,7 +1346,9 @@ function composeAgreement(story: Story): Partial<Insight> {
   const odd = split || oneWay || base === end ? [] : up.length >= down.length ? down : up;
   return {
     headline: headlineOf(
-      phrase && words(`${phrase} ${core}`) <= headlineWords ? `${phrase}, ${lowerFirst(core)}` : core,
+      phrase && words(`${phrase} ${core}`) <= headlineWords
+        ? `${phrase}, ${lowerFirst(core)}`
+        : core,
     ),
     text: fit([
       notice(story),
@@ -1390,9 +1424,7 @@ function statsBlock(story: Story, span: Span, move?: Move): Block {
   return { type: "stats", items };
 }
 const signed = (percent: number) =>
-  Math.abs(percent) < 0.5
-    ? "0%"
-    : `${percent > 0 ? "+" : "−"}${percentOf(percent)}%`;
+  Math.abs(percent) < 0.5 ? "0%" : `${percent > 0 ? "+" : "−"}${percentOf(percent)}%`;
 
 function barChart(
   story: Story,
@@ -1403,7 +1435,9 @@ function barChart(
     story.regions.length > 1
       ? story.info.name
       : story.variables.length > 1
-        ? (story.family ? variableIn(story.family.variable, story.regions[0]) : `results in ${regionLabel(story.regions[0])}`)
+        ? story.family
+          ? variableIn(story.family.variable, story.regions[0])
+          : `results in ${regionLabel(story.regions[0])}`
         : story.subject;
   const last = bars.at(-1)!;
   return {
@@ -1424,13 +1458,7 @@ function barChart(
 }
 
 /** Base, end, change, and the range across models where a figure is a median. */
-function itemTable(
-  story: Story,
-  by: Item,
-  items: Ranked[],
-  base: number,
-  end: number,
-): Block {
+function itemTable(story: Story, by: Item, items: Ranked[], base: number, end: number): Block {
   const heading = { variable: "Variable", region: "Region", scenario: "Scenario", model: "Model" };
   const changes = items.some((i) => i.before !== undefined);
   const ranges = items.some((i) => i.group.length > 1);
@@ -1702,7 +1730,11 @@ function scopeOf(story: Story): ScopeChip[] {
     chip(
       "years",
       "Years",
-      story.focus !== undefined ? String(story.focus) : from === to ? `${from}` : `${from} to ${to}`,
+      story.focus !== undefined
+        ? String(story.focus)
+        : from === to
+          ? `${from}`
+          : `${from} to ${to}`,
       shown.map(String),
       spans.map(([a, b]) => ({ label: `${a} to ${b}`, text: `Show ${a} to ${b}` })),
     ),
