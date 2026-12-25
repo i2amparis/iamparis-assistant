@@ -22,7 +22,7 @@ import { findData, oneUnit, studiesNamed, type Found } from "./data.ts";
 import { composeInsight, type Ask } from "./insight.ts";
 import { matchFaq, modelIndex, modelSheet, searchKnowledge, studyBrief, type Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
-import { lowerFirst, regionLabel, scenarioName, variableName } from "./names.ts";
+import { lowerFirst, modelLabel, regionLabel, scenarioName, variableName } from "./names.ts";
 import { pageAsked, pageAt, type SitePage } from "./pages.ts";
 import { smallTalk, starters } from "./talk.ts";
 import { modelsNamed, parseLine, lineOf, placesIn, understand, yearsIn, type Request } from "./understand.ts";
@@ -769,15 +769,37 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
    * Wordings with one possible meaning, which includes every next step this assistant offers: they
    * are routed here, so that a click never depends on how the model happens to read it.
    */
+  function cite(code: string): Draftless | undefined {
+    const brief = studyBrief(code);
+    return brief && { kind: "answer", headline: `Cite “${brief.title}” like this:`, text: `${brief.citation} [1]`, sources: [{ n: 1, title: brief.title, kind: "study", path: brief.path }], blocks: [], followups: nextFor({ topic: "" } as Request, { study: code }) };
+  }
+
   async function plainly(): Promise<Draftless | undefined> {
     const asked = (act: Request["act"], topic = "", more: Partial<Request> = {}): Request => ({ act, topic, places: [], models: [], scenarios: [], years: [], by: "rules", confidence: 1, ...more });
     const t = text.replace(/[?!.\s]+$/, "");
+    // The chips and buttons under an answer with numbers: they change one thing and keep the rest.
+    if (before?.act === "data") {
+      const only = /^only (.+)$/i.exec(t)?.[1];
+      const chosen = only && lastDraft?.filters.modelName?.find((m) => modelLabel(m) === only || m === only);
+      if (only && (chosen || modelsNamed(only).length)) return data({ ...before, models: [chosen ?? only], scenarios: chosen ? before.scenarios : [], by: "rules", confidence: 1 });
+      if (only && placesIn(only).length) return data({ ...before, places: placesIn(only), by: "rules", confidence: 1 });
+      const sameFor = /^same for (.+)$/i.exec(t)?.[1];
+      if (sameFor && placesIn(sameFor).length) return data({ ...before, places: placesIn(sameFor), by: "rules", confidence: 1 });
+    }
+    const shown = /^show (?:me )?(?:the )?(.+?)( instead)?$/i.exec(t);
+    if (shown && !/\b(studies|models?|tools?|apps?|maps?|page|table|chart|graph|bars?|lines?|sources?|median|gap|difference|numbers|more|all|only|same)\b|\b(19|20)\d\d\b/i.test(shown[1]) && candidatePaths(shown[1]).length) {
+      const places = placesIn(shown[1]);
+      return data(asked("data", shown[1].replace(/ (in|for) (the )?[^ ]+( [^ ]+)?$/i, (m) => (places.length ? "" : m)), { ask: "trend", places: places.length ? places : (before?.places ?? []) }));
+    }
+    if (here.study && /^(how (was|is|were) (this|it) (modell?ed|done|made|studied)|(what|which) (method\w*|models?) (did|does|was|were|do) (they|this|it)\b.*)$/i.test(t))
+      return (await contents(here.study, asked("study"))) ?? aboutStudy(asked("study", ""), here.study);
     // A study named by its full title, in quotes or not.
     const low = ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `;
     const title = studies
-      .filter((s) => low.includes(` ${s.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `) && (/\s/.test(s.title) || /\bstudy\b|“/.test(t)))
+      .filter((s) => low.includes(` ${s.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `) && (/\s/.test(s.title) || /\bstudy\b|“|\b(are|is) in [A-Z]/.test(t)))
       .sort((a, b) => b.title.length - a.title.length)[0];
-    if (title && !/\b(cite|citation)\b/i.test(t)) {
+    if (title && /\b(cite|citation)\b/i.test(t)) return cite(title.code);
+    if (title) {
       const inside = await contents(title.code, asked("study"));
       if (inside) return inside;
       if (/\b(find|found|findings?|conclu\w+|about|summar\w+|results? of)\b/i.test(t) && !/^(stud(y|ies)|compare)\b/i.test(t)) return aboutStudy(asked("study", ""), title.code);
@@ -789,7 +811,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const toolsOn = /^(?:is there an? |are there |find |show me )?(?:interactive )?(?:tools?|apps?|maps?|games?|dashboards?|datasets?)(?: or (?:tools?|maps?|apps?))? (?:about|on|for|with|to) (.+)$/i.exec(t);
     if (toolsOn) return findTools(asked("tool", toolsOn[1]));
     const tool = /^(?:what is|what's|tell me about|open) (.+)$/i.exec(t)?.[1];
-    if (tool && !modelsNamed(t).length && apps.some((a) => a.title.toLowerCase() === tool.toLowerCase())) return findTools(asked("tool", tool));
+    if (tool && !modelIndex().some((m) => m.name.toLowerCase() === tool.toLowerCase()) && apps.some((a) => a.title.trim().toLowerCase() === tool.toLowerCase())) return findTools(asked("tool", tool));
     // The words of a model page: its own model, whatever else the sentence could mean.
     const model = modelIndex().filter((m) => low.includes(` ${m.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `)).sort((a, b) => b.name.length - a.name.length)[0];
     if (model && !/^compare|\bdiffer|\bstudy “/i.test(t) && /^(what is|what does .+ cover|which studies use|who (developed|made|built|develops|runs)|tell me about)\b/i.test(t) && !candidatePaths(low.replace(model.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), " ")).length)
@@ -829,21 +851,21 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       const list = await listStudies({ act: "studies", topic: "", places: placesIn(text), models: [], scenarios: [], years: [], by: "rules", confidence: 1 });
       return { ...numbers, blocks: [...(numbers.blocks ?? []), ...(list.blocks ?? []).map((b) => (b.type === "cards" ? { ...b, title: list.headline } : b))], studies: list.studies };
     }
+    const exact = await plainly();
+    if (exact) return exact;
     const cited = /\b(cite|citation|reference)\b/i.test(text) ? (studiesNamed(text).codes ?? (/\b(this|it|that)\b/i.test(text) && studyHere ? [studyHere] : undefined)) : undefined;
     const brief = cited?.length === 1 ? studyBrief(cited[0]) : undefined;
-    if (brief)
-      return { kind: "answer", headline: `Cite “${brief.title}” like this:`, text: `${brief.citation} [1]`, sources: [{ n: 1, title: brief.title, kind: "study", path: brief.path }], blocks: [], followups: nextFor({ topic: "" } as Request, { study: cited![0] }) };
+    if (brief) return cite(cited![0])!;
     if (studyHere && /\b(here|they|this study|it|this|the study)\b/i.test(text) && before?.act !== "data") {
       const inside = await contents(studyHere);
       if (inside) return inside;
     }
     if (here.study && /^(what (am i|is this|does this)|explain this|summar\w+)\b/i.test(text)) return aboutStudy({ act: "study", topic: "", places: [], models: [], scenarios: [], years: [], by: "rules", confidence: 1 });
-    const exact = await plainly();
-    if (exact) return exact;
     const site = pageAsked(text);
     if (site) return toPage(site, `${site.title} is here.`);
     const current = here.study || here.model || chart ? undefined : pageAt((input.context?.path ?? "").split(/[?#]/)[0]);
     if (current && current.path !== "/" && /^\s*(help( me)?\W*$|i'?m lost|explain this( page)?|what('s| is| am i| does| can i do)\b.{0,20}\b(this|here|page|looking at|for)|where (do|should) i start|how does this (page )?work)\b/i.test(text)) return toPage(current, `You are on ${current.title}.`, true);
+    if (/^\s*((help,? )?i('?m| am) (lost|confused|new here)|where (do|should) i (start|begin))\b/i.test(text)) return { ...smallTalk("what can you do")!, headline: "Start with a question, a study or a model." };
     if (here.model && /^\s*(what (is|can|does|am i)|explain|describe|tell me about) (this|it|looking at)?\s*(model)?\b/i.test(text)) return profileOf(here.model);
     const defined = /\b(means?|meaning|definition|define|stands? for|abbreviation)\b/i.test(text) ? matchOption(answerOptions, text) : undefined;
     // "And X?" and "show X" continue the conversation; they are not one of the standard questions.
@@ -897,7 +919,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
   // Never an answer that leads nowhere: the pages nearest to the question, when it names none itself.
   const leads = Boolean(answer.actions?.length || answer.plan || answer.sources?.some((s) => s.path ?? s.url) || answer.blocks?.some((b) => b.type === "cards" && b.items.length));
-  if (!leads && answer.kind === "answer") {
+  if (!leads && (answer.kind === "answer" || /^Sorry/.test(answer.headline ?? ""))) {
     const near = unique(passageCards(searchKnowledge(text, { limit: 5 }).map((h) => h.passage).filter((p) => p.path))).slice(0, 2);
     answer.blocks = [...(answer.blocks ?? []), { type: "cards", title: "Related", items: near.length ? near : [{ kind: "page", title: "Results", summary: "All published studies, with their findings and data.", path: "/results" }] }];
   }

@@ -323,6 +323,14 @@ export async function findData(
     if (holds(harmonized) > holds(scenario)) scenario = [...new Set(harmonized)];
     loaded = loaded.filter((r) => scenario.includes(r.scenario));
   }
+  // The usual scenarios may be ones this model did not run: then the ones it did run.
+  if (!loaded.some((r) => Object.values(r.years).some((v) => v !== null)) && assumed.includes("scenario")) {
+    const any = (await api.rows({ ...base, modelName, scenario: scenarios })).filter((r) => Object.values(r.years).some((v) => v !== null));
+    if (any.length) {
+      scenario = [...new Set(any.map((r) => r.scenario))].slice(0, 2);
+      loaded = any.filter((r) => scenario.includes(r.scenario));
+    }
+  }
   const same = oneUnit(loaded);
   let { rows } = same;
   const { notes } = same;

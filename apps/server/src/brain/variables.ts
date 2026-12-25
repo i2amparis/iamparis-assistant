@@ -86,6 +86,8 @@ export function candidatePaths(topic: string): string[] {
   const hydrogen = /\b(hydrogen|h2)\b/.test(t);
   const has = (p: RegExp) => p.test(t);
 
+  for (const [use, words] of [["Water", /\b(hot water|water heating)\b/], ["Space", /\bspace heating\b/]] as const)
+    if (has(words)) return ["Residential", "Commercial"].flatMap((b) => [`Final Energy|Residential and Commercial|${b}|Heating|${use}`, `Final Energy|${b}|${use} Heating`]);
   // Ratios and other things that share a word with a variable but are not it.
   if (has(/\b(intensity|efficien\w*|per (person|capita|unit)|heat pumps?|water|food|waste heat)\b/) && !has(/\bemissions?\b/)) return [];
   if (has(/\bair (pollution|quality)|pollutants?\b/)) return ["Emissions|Sulfur", "Emissions|NOx", "Emissions|BC"];
