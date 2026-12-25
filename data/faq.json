@@ -4479,7 +4479,7 @@
         "does delaying carbon storage save money"
       ],
       "headline": "Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million.",
-      "text": "That is €820 million instead of €510 million, because plants have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
+      "text": "Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
       "sources": [
         {
           "title": "Decarbonising the Polish cement sector",
@@ -4864,7 +4864,7 @@
       "study": "index-decomp",
       "id": "power-levers",
       "ask": ["What cuts emissions from electricity generation in Europe the most?"],
-      "text": "Renewables contribute a cut of 31% (NEMESIS) to 74% (GCAM) in power sector emissions under current policies. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES, and nothing in the other two models. Nuclear power's share shrinks in every model except GCAM.",
+      "text": "In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES, and nothing in the other two models. Nuclear power's share shrinks in every model except GCAM.",
       "evidence": [
         "range from -31% relative emission reduction in NEMESIS to -74% in GCAM",
         "CCS already has a large contribution to decarbonisation in WWH (-58%). In EU TIMES, it contributes -13% to emission reduction",
@@ -5023,7 +5023,7 @@
       "study": "study-3",
       "id": "tech-limits",
       "ask": ["What if Europe cannot get enough solar panels and batteries from abroad?"],
-      "text": "One scenario of the study limits renewables, batteries and electric vehicles because of geopolitical trouble and material shortages. In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity.",
+      "text": "The study tests what happens if Europe cannot get enough clean technology: one scenario limits solar panels and other renewables, batteries and electric vehicles because of geopolitical trouble and material shortages. In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity.",
       "evidence": [
         "envisions challenges in adopting renewable energy, batteries, and electric vehicles due to geopolitical issues and material shortages",
         "dictates early investments, due to earlier implementation of alternative mitigation technologies alongside energy efficiency measures, increasing electrification"

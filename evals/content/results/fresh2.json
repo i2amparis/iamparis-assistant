@@ -1,0 +1,3053 @@
+[
+ {
+  "id": "g.01.1",
+  "text": "Is going vegetarian good for the climate?",
+  "ms": 8757,
+  "reply": {
+   "kind": "answer",
+   "headline": "No page answers that directly; the closest is from “Behavioural changes for climate policy”.",
+   "text": "Main findings: The study models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. Its text does not say how much they save; the results are on its Data page. [1]",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Behavioural changes for climate policy",
+     "kind": "study",
+     "path": "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Behavioural changes for climate policy",
+       "summary": "Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition",
+       "path": "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "WTMBT",
+       "summary": "The WTMBT optimizes the global international trade patterns within a given set of constraints and by considering the comparative advantage as the only production and trade mechanism for one time period.",
+       "path": "/models/66",
+       "meta": [
+        "Top-down input output model",
+        "Politecnico di Milano and Fondazione Eni Enrico Mattei"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Behavioural changes for climate policy”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Behavioural changes for climate policy”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Behavioural change"
+    }
+   ],
+   "title": "No page answers that directly; the closest is from “Behavioural changes for climate policy”.",
+   "ms": 8735
+  }
+ },
+ {
+  "id": "g.02.1",
+  "text": "Do we need new forests to reach net zero?",
+  "ms": 5586,
+  "reply": {
+   "kind": "result",
+   "headline": "GCAM reaches net zero CO2 emissions from agriculture and land use worldwide between 2025 and 2030 under current policies.",
+   "text": "Results are published every few years, so there is no exact date [1].",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Global CO2 emissions from agriculture and land use",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050,
+      2055,
+      2060,
+      2065,
+      2070,
+      2075,
+      2080,
+      2085,
+      2090,
+      2095,
+      2100
+     ],
+     "series": [
+      {
+       "id": "PR_CurPol_CP|gcam",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        1.9495,
+        2.4797,
+        3.2608,
+        0.7278,
+        0.032218,
+        -0.24382,
+        -0.3873,
+        -0.51046,
+        -0.29002,
+        -0.25994,
+        -0.28051,
+        -0.3065,
+        -0.25821,
+        -0.30326,
+        -0.28576,
+        -0.25464,
+        -0.28587,
+        -0.27791,
+        -0.31244,
+        -0.33024
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions from agriculture and land use",
+     "exact": [
+      "Emissions|CO2|AFOLU"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Model",
+     "value": "GCAM",
+     "exact": [
+      "gcam"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_CurPol_CP"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "NDC pledges",
+       "text": "Same under NDC pledges"
+      },
+      {
+       "label": "NDC pledges with long-term targets",
+       "text": "Same under NDC pledges with long-term targets"
+      },
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2100",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Compare current policies and NDC pledges",
+     "text": "Compare current policies and NDC pledges for global CO2 emissions from agriculture and land use"
+    },
+    {
+     "label": "How does it change over time?",
+     "text": "How do global CO2 emissions from agriculture and land use change over time?"
+    },
+    {
+     "label": "And in the EU?",
+     "text": "Show CO2 emissions from agriculture and land use in the EU"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2|AFOLU"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "gcam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2|AFOLU · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2|AFOLU"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "gcam"
+       ],
+       "scenario": [
+        "PR_CurPol_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "GCAM reaches net zero CO2 emissions from agriculture and land use worldwide between 2025 and 2030 under current policies.",
+   "ms": 5579,
+   "rows": 1
+  }
+ },
+ {
+  "id": "g.03.1",
+  "text": "Who benefits if Greek households install their own solar panels?",
+  "ms": 5580,
+  "reply": {
+   "kind": "result",
+   "headline": "Models disagree on whether energy use in homes in Greece rises or falls by 2050 in the “Where is the world headed, 2021” scenario.",
+   "text": "Across three models, the median goes from 0.16 to 0.14 EJ a year [1]. One shows a rise and two a fall; in 2050 they run from 0.099 (FORECAST) to 0.24 EJ (NEMESIS).\n\nIn the “Net zero with EU policies” scenario the median is lower, at 0.12 EJ (range 0.099 to 0.14).",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Energy use in homes in Greece",
+     "unit": "exajoules a year",
+     "unitShort": "EJ/yr",
+     "years": [
+      2010,
+      2020,
+      2025,
+      2030,
+      2040,
+      2050
+     ],
+     "series": [
+      {
+       "id": "median|WWH21",
+       "label": "Where is the world headed, 2021",
+       "group": "Where is the world headed, 2021",
+       "values": [
+        0.18214,
+        0.16412,
+        0.15418,
+        0.14971,
+        0.1476,
+        0.14359
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "median|NZE_EUPol_Stand",
+       "label": "Net zero with EU policies",
+       "group": "Net zero with EU policies",
+       "values": [
+        0.18214,
+        0.16412,
+        0.15113,
+        0.14417,
+        0.12532,
+        0.12491
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "group": "Where is the world headed, 2021",
+       "low": [
+        0.17795,
+        0.13125,
+        0.12153,
+        0.11579,
+        0.1061,
+        0.099384
+       ],
+       "high": [
+        0.19538,
+        0.19196,
+        0.18614,
+        0.19023,
+        0.20796,
+        0.23953
+       ]
+      },
+      {
+       "group": "Net zero with EU policies",
+       "low": [
+        0.17914,
+        0.13009,
+        0.11346,
+        0.10486,
+        0.096846,
+        0.098602
+       ],
+       "high": [
+        0.19538,
+        0.19194,
+        0.17763,
+        0.16102,
+        0.13029,
+        0.1384
+       ]
+      }
+     ],
+     "caption": "Lines are medians across models; bands show the full range."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "EU path to net zero",
+     "exact": [
+      "net-zero"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "Energy use in homes",
+     "exact": [
+      "Final Energy|Residential and Commercial|Residential"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "Greece",
+     "exact": [
+      "GR"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "EU-TIMES, FORECAST, NEMESIS",
+     "exact": [
+      "E4SMA-EU-TIMES 1.0",
+      "FORECAST",
+      "NEMESIS 5.1"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only FORECAST",
+       "text": "Only FORECAST"
+      },
+      {
+       "label": "Only NEMESIS",
+       "text": "Only NEMESIS"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenarios",
+     "value": "Where is the world headed, 2021, Net zero with EU policies",
+     "exact": [
+      "WWH21",
+      "NZE_EUPol_Stand"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2010 to 2050",
+     "exact": [
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest energy use in homes in Greece in 2050?"
+    },
+    {
+     "label": "Compare where is the world headed, 2021 and net zero with EU policies",
+     "text": "Compare where is the world headed, 2021 and net zero with EU policies for energy use in homes in Greece"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on energy use in homes in Greece?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "EU path to net zero",
+     "kind": "study",
+     "path": "/results/paris-reinforce/eu-path-to-net-zero/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/eu-path-to-net-zero/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "net-zero"
+    ],
+    "variable": [
+     "Final Energy|Residential and Commercial|Residential"
+    ],
+    "region": [
+     "GR"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "FORECAST",
+     "NEMESIS 5.1"
+    ],
+    "scenario": [
+     "WWH21",
+     "NZE_EUPol_Stand"
+    ]
+   },
+   "years": [
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Final Energy|Residential and Commercial|Residential · GR",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "net-zero",
+      "queryFilters": {
+       "variable": [
+        "Final Energy|Residential and Commercial|Residential"
+       ],
+       "region": [
+        "GR"
+       ],
+       "modelName": [
+        "E4SMA-EU-TIMES 1.0",
+        "FORECAST",
+        "NEMESIS 5.1"
+       ],
+       "scenario": [
+        "WWH21",
+        "NZE_EUPol_Stand"
+       ],
+       "years": [
+        2010,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Models disagree on whether energy use in homes in Greece rises or falls by 2050 in the “Where is the world headed, 2021” scenario.",
+   "ms": 5554,
+   "rows": 6
+  }
+ },
+ {
+  "id": "g.04.1",
+  "text": "Will clean steel cost more?",
+  "ms": 4290,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS has no published results on clean steel cost.",
+   "text": "These come closest.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Polish cement sector",
+       "summary": "Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure.",
+       "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Industrial decarbonisation in the Basque Country",
+       "summary": "Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.",
+       "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "Country-level Social Cost of Carbon / Database Explorer",
+       "summary": "The Country-level Social Cost of Carbon Database Explorer presents the work of Ricke et al. (2018).",
+       "path": "/application_library/510",
+       "url": "https://country-level-scc.github.io/explorer/",
+       "meta": [
+        "RFF-CMCC",
+        "2018"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "What data does IAM PARIS have?",
+     "text": "What data does IAM PARIS have?"
+    },
+    {
+     "label": "Studies about clean steel cost",
+     "text": "Studies about clean steel cost"
+    }
+   ],
+   "title": "IAM PARIS has no published results on clean steel cost.",
+   "ms": 4284
+  }
+ },
+ {
+  "id": "g.05.1",
+  "text": "Is Poland ready to capture CO2 from cement plants?",
+  "ms": 4625,
+  "reply": {
+   "kind": "result",
+   "headline": "CO2 captured with CCS in Poland falls by about 16% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.",
+   "text": "There are no separate numbers for cement, so this covers the whole sector.\n\nEU-TIMES goes from 0 to 0 million tonnes; NEMESIS goes from 0 to 0 million tonnes [1].\n\nIn the “Net zero with EU policies” scenario the two give 0 to 31 million tonnes.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "CO2 captured with CCS in Poland",
+     "unit": "million tonnes of CO2 a year",
+     "unitShort": "Mt CO2/yr",
+     "years": [
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "WWH21|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES, where is the world headed, 2021",
+       "group": "Where is the world headed, 2021",
+       "values": [
+        0,
+        null,
+        0,
+        0,
+        0,
+        null,
+        0,
+        null,
+        0
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "WWH21|NEMESIS 5.1",
+       "label": "NEMESIS, where is the world headed, 2021",
+       "group": "Where is the world headed, 2021",
+       "values": [
+        0,
+        0,
+        0.0000028688,
+        0.0000027432,
+        0.0000026273,
+        0.0000025427,
+        0.0000024639,
+        0.0000024395,
+        0.0000024154
+       ]
+      },
+      {
+       "id": "NZE_EUPol_Stand|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES, net zero with EU policies",
+       "group": "Net zero with EU policies",
+       "values": [
+        0,
+        null,
+        0,
+        0,
+        0,
+        null,
+        2.1355e-12,
+        null,
+        5.8522e-12
+       ]
+      },
+      {
+       "id": "NZE_EUPol_Stand|NEMESIS 5.1",
+       "label": "NEMESIS, net zero with EU policies",
+       "group": "Net zero with EU policies",
+       "values": [
+        0,
+        0,
+        0.0000028688,
+        0.0000027432,
+        0.0000026273,
+        3.5981,
+        14.36,
+        18.898,
+        30.715
+       ]
+      }
+     ],
+     "caption": "One line per scenario and model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "EU path to net zero",
+     "exact": [
+      "net-zero"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 captured with CCS",
+     "exact": [
+      "Carbon Sequestration|CCS"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "Poland",
+     "exact": [
+      "PL"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "World",
+       "text": "Same for the world"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "EU-TIMES, NEMESIS",
+     "exact": [
+      "E4SMA-EU-TIMES 1.0",
+      "NEMESIS 5.1"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only NEMESIS",
+       "text": "Only NEMESIS"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenarios",
+     "value": "Where is the world headed, 2021, Net zero with EU policies",
+     "exact": [
+      "WWH21",
+      "NZE_EUPol_Stand"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2010 to 2050",
+     "exact": [
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Compare where is the world headed, 2021 and net zero with EU policies",
+     "text": "Compare where is the world headed, 2021 and net zero with EU policies for CO2 captured with CCS in Poland"
+    },
+    {
+     "label": "And worldwide?",
+     "text": "Show CO2 captured with CCS worldwide"
+    },
+    {
+     "label": "What does the study conclude?",
+     "text": "What does the study “EU path to net zero” conclude?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "EU path to net zero",
+     "kind": "study",
+     "path": "/results/paris-reinforce/eu-path-to-net-zero/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/eu-path-to-net-zero/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "net-zero"
+    ],
+    "variable": [
+     "Carbon Sequestration|CCS"
+    ],
+    "region": [
+     "PL"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "NEMESIS 5.1"
+    ],
+    "scenario": [
+     "WWH21",
+     "NZE_EUPol_Stand"
+    ]
+   },
+   "years": [
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Carbon Sequestration|CCS · PL",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "net-zero",
+      "queryFilters": {
+       "variable": [
+        "Carbon Sequestration|CCS"
+       ],
+       "region": [
+        "PL"
+       ],
+       "modelName": [
+        "E4SMA-EU-TIMES 1.0",
+        "NEMESIS 5.1"
+       ],
+       "scenario": [
+        "WWH21",
+        "NZE_EUPol_Stand"
+       ],
+       "years": [
+        2010,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "CO2 captured with CCS in Poland falls by about 16% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.",
+   "ms": 4620,
+   "rows": 4
+  }
+ },
+ {
+  "id": "g.06.1",
+  "text": "What happens to European factories if climate rules get stricter?",
+  "ms": 18665,
+  "reply": {
+   "kind": "answer",
+   "headline": "European factories could switch to blue hydrogen by 2050, but most would still use grey hydrogen made from natural gas.",
+   "text": "This is because current policies are not enough to switch the EU to green hydrogen by 2050 [1]. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050 [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?: Main findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "model",
+       "title": "NEMESIS 5.0",
+       "summary": "The NEMESIS model is a detailed sector macroeconomic model for the European Union.",
+       "path": "/models/47",
+       "meta": [
+        "Macro-Econometric",
+        "SEURECO"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Where is the EU headed?",
+       "summary": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+       "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "11 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about European factories and climate rules",
+     "text": "Studies about European factories and climate rules"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "European factories could switch to blue hydrogen by 2050, but most would still use grey hydrogen made from natural gas.",
+   "ms": 18659
+  }
+ },
+ {
+  "id": "g.07.1",
+  "text": "Are the EU's climate laws strong enough?",
+  "ms": 19037,
+  "reply": {
+   "kind": "answer",
+   "headline": "The EU's climate laws are not strong enough to switch to green hydrogen by 2050.",
+   "text": "Most hydrogen in 2030 would still be grey, made from natural gas [1]. By 2050, models show a shift to blue hydrogen, which still uses gas and carbon capture [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?: Main findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Port of Rotterdam",
+       "summary": "A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain.",
+       "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Post-Glasgow targets",
+       "summary": "A global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities",
+       "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "IAM COMPACT",
+        "4 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about EU climate laws",
+     "text": "Studies about EU climate laws"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "The EU's climate laws are not strong enough to switch to green hydrogen by 2050.",
+   "ms": 19032
+  }
+ },
+ {
+  "id": "g.08.1",
+  "text": "How should a government spend a green recovery budget?",
+  "ms": 18735,
+  "reply": {
+   "kind": "answer",
+   "headline": "A government should spend most of its recovery budget on solar power and onshore wind.",
+   "text": "This would put over half of the money into solar power and over a tenth into onshore wind [1]. The rest depends on the country, the priority (jobs or emissions), and the model used [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "COVID recovery packages: Main findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "COVID recovery packages",
+       "summary": "An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions",
+       "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "3 models"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "GEMINI-E3 EU",
+       "summary": "GEMINI-E3-EU is an advanced Computable General Equilibrium (CGE) model designed to simulate the functioning of an economy as a complex system of interdependent markets.",
+       "path": "/models/85",
+       "meta": [
+        "Computable General Equilibrium (CGE)",
+        "EPFL"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about green recovery",
+     "text": "Studies about green recovery"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "A government should spend most of its recovery budget on solar power and onshore wind.",
+   "ms": 18731
+  }
+ },
+ {
+  "id": "g.09.1",
+  "text": "Can the paper industry live without gas?",
+  "ms": 17798,
+  "reply": {
+   "kind": "answer",
+   "headline": "Yes, the paper industry in the Basque Country can stop using natural gas by 2035.",
+   "text": "Gas use falls from 7.21 million GJ in 2025 to 2.54 million GJ in 2030 and then to zero [1]. Heat pumps supply the low-temperature steam, with biomass boilers behind them [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Industrial decarbonisation in the Basque Country: Main findings",
+     "kind": "study",
+     "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Industrial decarbonisation in the Basque Country",
+       "summary": "Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.",
+       "path": "/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Enhancing renewable energy system metrics",
+       "summary": "This study utilises energy system model EnergyPLAN, as well as the IAMs MARIO and WILIAM to assess EU's energy security and resilience.",
+       "path": "/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about paper industry and gas",
+     "text": "Studies about paper industry and gas"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Yes, the paper industry in the Basque Country can stop using natural gas by 2035.",
+   "ms": 17794
+  }
+ },
+ {
+  "id": "g.10.1",
+  "text": "Do reusable bottles save plastic?",
+  "ms": 14041,
+  "reply": {
+   "kind": "answer",
+   "headline": "Reusable bottles do not save plastic overall.",
+   "text": "Source: Circularity in EU plastic packaging: Reuse means using more plastic in order to use less [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Circularity in EU plastic packaging: Reuse means using more plastic in order to use less",
+     "kind": "study",
+     "path": "/results/transience/circularity-in-eu-plastic-packaging/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Circularity in EU plastic packaging",
+       "summary": "Circular economy measures in PET packaging and their effects on EU polymer demand, trade flows, and import dependence.",
+       "path": "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Circularity in the German chemical industry",
+       "summary": "Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.",
+       "path": "/results/transience/circularity-in-the-german-chemical-industry/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about reusable bottles and plastic",
+     "text": "Studies about reusable bottles and plastic"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Reusable bottles do not save plastic overall.",
+   "ms": 14037
+  }
+ },
+ {
+  "id": "g.11.1",
+  "text": "Does the energy transition need rare metals?",
+  "ms": 22335,
+  "reply": {
+   "kind": "answer",
+   "headline": "Yes, the energy transition needs rare metals.",
+   "text": "In the Port of Rotterdam study, lithium use rises more than tenfold between 2025 and 2045 [1]. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck [1]. WILIAM includes non-fuel materials like rare metals in its model [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Decarbonising the Port of Rotterdam: Main findings",
+     "kind": "study",
+     "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "WILIAM: Key features",
+     "kind": "model",
+     "path": "/models/62?tab=docs&section=key-features"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Port of Rotterdam",
+       "summary": "A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain.",
+       "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Power to the People transitions in EU cities",
+       "summary": "Empowering prosumerism and citizen investments in photovoltaic and storage systems",
+       "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about energy transition and rare metals",
+     "text": "Studies about energy transition and rare metals"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Yes, the energy transition needs rare metals.",
+   "ms": 22330
+  }
+ },
+ {
+  "id": "g.12.1",
+  "text": "How big a difference would keeping all climate promises make?",
+  "ms": 4633,
+  "reply": {
+   "kind": "result",
+   "headline": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under NDC pledges.",
+   "text": "The closest, MUSE, still emits 25 billion tonnes in 2050 [1]. GEMINI-E3 is furthest away, at 42 billion tonnes. Those that run to 2100 do not get there later either.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Global CO2 emissions",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_NDC_CP|e3me",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        31.521,
+        34.433,
+        34.381,
+        34.617,
+        35.314,
+        35.532,
+        34.813,
+        33.66,
+        33.018
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|gcam",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        31.426,
+        36.147,
+        39.196,
+        36.891,
+        36.234,
+        35.221,
+        35.376,
+        35.48,
+        34.601,
+        33.106
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|gemini_e3",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        34.859,
+        36.411,
+        36.477,
+        36.801,
+        37.916,
+        39.585,
+        40.741,
+        41.731
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|muse",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        36.322,
+        37.758,
+        37.803,
+        36.999,
+        34.28,
+        31.704,
+        29.062,
+        25.043
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        35.591,
+        36.651,
+        36.355,
+        36.058,
+        35.454,
+        35.147,
+        34.131,
+        33.062
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "NDC pledges, one line per model."
+    },
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "Model"
+      },
+      {
+       "label": "Net zero"
+      },
+      {
+       "label": "Last result, Gt CO2/yr",
+       "numeric": true
+      }
+     ],
+     "rows": [
+      [
+       "MUSE",
+       "Not by 2100",
+       "22 in 2100"
+      ],
+      [
+       "E3ME",
+       "Not by 2050",
+       "33 in 2050"
+      ],
+      [
+       "GCAM",
+       "Not by 2100",
+       "34 in 2100"
+      ],
+      [
+       "GEMINI-E3",
+       "Not by 2050",
+       "42 in 2050"
+      ]
+     ]
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "Germany",
+       "text": "Same for Germany"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "4 models",
+     "exact": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "muse"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "NDC pledges",
+     "exact": [
+      "PR_NDC_CP"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "Current policies",
+       "text": "Same under current policies"
+      },
+      {
+       "label": "NDC pledges with long-term targets",
+       "text": "Same under NDC pledges with long-term targets"
+      },
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2100",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest global CO2 emissions in 2050?"
+    },
+    {
+     "label": "Compare NDC pledges and current policies",
+     "text": "Compare NDC pledges and current policies for global CO2 emissions"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on global CO2 emissions?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_NDC_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "e3me",
+        "gcam",
+        "gemini_e3",
+        "muse"
+       ],
+       "scenario": [
+        "PR_NDC_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "None of the four models reaches net zero CO2 emissions worldwide by 2050 under NDC pledges.",
+   "ms": 4628,
+   "rows": 4
+  }
+ },
+ {
+  "id": "g.13.1",
+  "text": "What is the main finding of People-centered national energy systems?",
+  "ms": 5761,
+  "reply": {
+   "kind": "answer",
+   "headline": "In the “Familiar World” narrative, the total capacity in the BAU case is expected to increase by 76.9 GW by 2050 compared to 2025, while the Decentralized case projects a higher growth of 101.6 GW.",
+   "text": "More on this in the source [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "People-centered national energy systems: Findings",
+     "kind": "study",
+     "path": "/results/enclude/people-centered-national-energy-systems/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "title": "Questions the study answers",
+     "items": [
+      "How does citizen participation in the power sector's planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future?",
+      "What are the potential socioeconomic benefits derived from citizen-led investments and how do these benefits compare among different policy mixes and potential future evolutions of the surrounding environment?"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "People-centered national energy systems",
+       "summary": "A study on people-centered and 100% renewable-based national energy systems in Greece",
+       "path": "/results/enclude/people-centered-national-energy-systems/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “People-centered national energy systems”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “People-centered national energy systems”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Citizens & prosumers"
+    }
+   ],
+   "title": "In the “Familiar World” narrative, the total capacity in the BAU case is expected to increase by 76.9 GW by 2050 compared to 2025, while the Decentralized case projects a higher growth of 101.6 GW.",
+   "ms": 4669
+  }
+ },
+ {
+  "id": "g.14.1",
+  "text": "How did the Industrial transformation study work?",
+  "ms": 17021,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study assessed the potential impact of a global green iron trade by comparing three scenarios: The Domestic scenario, assuming strict regional co-location of green iron and steel production; The Max Trade scenario, assuming early emergence of a global green iron market; and The Intermediate Trade scenario, assuming late emergence of a global green iron market.",
+   "text": "It focused on the steel industry, using a system boundary that includes raw material agglomeration and processing, ironmaking and steelmaking up to slabs, billets and blooms, but not steel finishing [2]. It only considered direct emissions (Scope 1) and not indirect emissions (Scope 2) [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Industrial transformation: Introduction: Methodology",
+     "kind": "study",
+     "path": "/results/ndc-aspects/industrial-transformation/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Industrial transformation: Introduction: Methodology",
+     "kind": "study",
+     "path": "/results/ndc-aspects/industrial-transformation/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Industrial transformation",
+       "summary": "An analysis of opportunities and constraints for decarbonisation in the Industry sector",
+       "path": "/results/ndc-aspects/industrial-transformation/policy_questions",
+       "meta": [
+        "NDC ASPECTS",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Industrial transformation”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Industrial transformation”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Steel"
+    }
+   ],
+   "title": "The study assessed the potential impact of a global green iron trade by comparing three scenarios: The Domestic scenario, assuming strict regional co-location of green iron and steel production; The Max Trade scenario, assuming early emergence of a global green iron market; and The Intermediate Trade scenario, assuming late emergence of a global green iron market.",
+   "ms": 17016
+  }
+ },
+ {
+  "id": "g.15.1",
+  "text": "What did Tech-constrained EU pathways to net zero look at?",
+  "ms": 6443,
+  "reply": {
+   "kind": "answer",
+   "headline": "One scenario of the study limits renewables, batteries and electric vehicles because of geopolitical trouble and material shortages.",
+   "text": "In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity. [1]",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Tech-constrained EU pathways to net zero: Main findings",
+     "kind": "study",
+     "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Tech-constrained EU pathways to net zero",
+       "summary": "The study assesses EU's low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations. Study uses the well-established IAMs GCAM, PROMETHEUS and TIAM.",
+       "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "3 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Tech-constrained EU pathways to net zero”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Tech-constrained EU pathways to net zero”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Resilience & security"
+    }
+   ],
+   "title": "One scenario of the study limits renewables, batteries and electric vehicles because of geopolitical trouble and material shortages.",
+   "ms": 6439
+  }
+ },
+ {
+  "id": "g.15.2",
+  "text": "How was it done?",
+  "ms": 12025,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study used IAM COMPACT scenarios, which were adjusted for geopolitical events and technological limitations, focusing on supply chain constraints for specific clean energy technologies.",
+   "text": "The models used were PROMETHEUS, TIAM, and GCAM, each with different coverage and assumptions [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Tech-constrained EU pathways to net zero: Tech-constrained pathways scenario design",
+     "kind": "study",
+     "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Tech-constrained EU pathways to net zero: Harmonisation: Model Intercomparison",
+     "kind": "study",
+     "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/harmonization"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Tech-constrained EU pathways to net zero",
+       "summary": "The study assesses EU's low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations. Study uses the well-established IAMs GCAM, PROMETHEUS and TIAM.",
+       "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "3 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Tech-constrained EU pathways to net zero”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Tech-constrained EU pathways to net zero”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Resilience & security"
+    }
+   ],
+   "title": "The study used IAM COMPACT scenarios, which were adjusted for geopolitical events and technological limitations, focusing on supply chain constraints for specific clean energy technologies.",
+   "ms": 12020
+  }
+ },
+ {
+  "id": "g.16.1",
+  "text": "What did Implications of EU steel industry relocation find?",
+  "ms": 11856,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study found that blast furnaces cause about 7% of global CO2 emissions.",
+   "text": "It also found that moving steel production to regions with lower CO2 prices or cheaper renewable energy could happen if high CO2 prices drive steel plants out of Europe [2]. The study uses a multi-model approach and has preliminary results from December 2023 [3].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Implications of EU steel industry relocation: Main findings",
+     "kind": "study",
+     "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Implications of EU steel industry relocation: Main findings",
+     "kind": "study",
+     "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions"
+    },
+    {
+     "n": 3,
+     "title": "Implications of EU steel industry relocation: Introduction",
+     "kind": "study",
+     "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Implications of EU steel industry relocation",
+       "summary": "This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU.",
+       "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "3 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Implications of EU steel industry relocation”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Implications of EU steel industry relocation”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Steel"
+    }
+   ],
+   "title": "The study found that blast furnaces cause about 7% of global CO2 emissions.",
+   "ms": 11851
+  }
+ },
+ {
+  "id": "g.17.1",
+  "text": "What is the headline number of Decarbonising the Port of Rotterdam?",
+  "ms": 13893,
+  "reply": {
+   "kind": "answer",
+   "headline": "The headline number is that polymer production falls from 1.5 million tonnes per year in 2025 to 0.8 million in 2050.",
+   "text": "This drop happens because clean production routes require cheap renewable electricity, which is less available in Rotterdam [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Decarbonising the Port of Rotterdam: The production volume behind the numbers",
+     "kind": "study",
+     "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Port of Rotterdam",
+       "summary": "A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain.",
+       "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Decarbonising the Port of Rotterdam”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Decarbonising the Port of Rotterdam”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Chemicals"
+    }
+   ],
+   "title": "The headline number is that polymer production falls from 1.5 million tonnes per year in 2025 to 0.8 million in 2050.",
+   "ms": 13889
+  }
+ },
+ {
+  "id": "g.18.1",
+  "text": "Which experts were asked in the cost of capital study?",
+  "ms": 13708,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study asked 20 stakeholders, including people from the European Commission's DG Trade and DG ECFIN, the European Central Bank, and the National Bank of Belgium.",
+   "text": "These experts were surveyed to understand how perceived costs may evolve for different technologies and countries [2].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Cost of capital evolution effects on regional mitigation pathways: How it was done",
+     "kind": "study",
+     "path": "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions"
+    },
+    {
+     "n": 2,
+     "title": "Cost of capital evolution effects on regional mitigation pathways: Background",
+     "kind": "study",
+     "path": "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Cost of capital evolution effects on regional mitigation pathways",
+       "summary": "The study uses two well-established IAMs (GCAM, TIAM) and highlights the importance of examining how realistic financing costs and perceived investment risks might evolve over time.",
+       "path": "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Investment & finance"
+    }
+   ],
+   "title": "The study asked 20 stakeholders, including people from the European Commission's DG Trade and DG ECFIN, the European Central Bank, and the National Bank of Belgium.",
+   "ms": 13704
+  }
+ },
+ {
+  "id": "g.19.1",
+  "text": "Explain the AFOLU study to me simply",
+  "ms": 14861,
+  "reply": {
+   "kind": "answer",
+   "headline": "The AFOLU study shows that forests can remove or save 0.7 to 1.4 billion tonnes of CO2 a year by 2050.",
+   "text": "The study warns that models often ignore these land limits, so they might overestimate how much forests can help [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "AFOLU transformation: Main findings",
+     "kind": "study",
+     "path": "/results/ndc-aspects/afolu-transformation/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "AFOLU transformation",
+       "summary": "An analysis of opportunities and constraints for decarbonisation in the AFOLU sector",
+       "path": "/results/ndc-aspects/afolu-transformation/policy_questions",
+       "meta": [
+        "NDC ASPECTS",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which models did it use?",
+     "text": "Which models are in the study “AFOLU transformation”?"
+    },
+    {
+     "label": "What scenarios does it compare?",
+     "text": "Which scenarios are in the study “AFOLU transformation”?"
+    },
+    {
+     "label": "Find similar studies",
+     "text": "Studies about Land use & forests"
+    }
+   ],
+   "title": "The AFOLU study shows that forests can remove or save 0.7 to 1.4 billion tonnes of CO2 a year by 2050.",
+   "ms": 14858
+  }
+ },
+ {
+  "id": "g.20.1",
+  "text": "What does the Danish solar study say?",
+  "ms": 14407,
+  "reply": {
+   "kind": "answer",
+   "headline": "The Danish study shows that in a dystopian scenario, citizens are less motivated to invest in small-scale solar due to low climate sensitivity, limited awareness, and a government focus on large-scale renewables.",
+   "text": "It also explores PV capacity additions by 2030 under three policy frameworks in Denmark [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Power to the People transitions in EU cities: How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems by 2030 in different cities across the EU? What is the associated decarbonization potential?",
+     "kind": "study",
+     "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Power to the People transitions in EU cities",
+       "summary": "Empowering prosumerism and citizen investments in photovoltaic and storage systems",
+       "path": "/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "2 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Decarbonization potentials of energy citizens",
+       "summary": "Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens",
+       "path": "/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions",
+       "meta": [
+        "ENCLUDE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about Danish solar study",
+     "text": "Studies about Danish solar study"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "The Danish study shows that in a dystopian scenario, citizens are less motivated to invest in small-scale solar due to low climate sensitivity, limited awareness, and a government focus on large-scale renewables.",
+   "ms": 14404
+  }
+ },
+ {
+  "id": "g.21.1",
+  "text": "I cannot get into my account",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "Create one on the registration page, then confirm your address with the link sent by email.",
+   "text": "After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "Create an account",
+     "path": "/register"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "Sign in",
+     "path": "/login"
+    },
+    {
+     "n": 3,
+     "kind": "page",
+     "title": "Contact",
+     "path": "/contact"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What can I do with an account?",
+     "text": "Why should I create an account?"
+    },
+    {
+     "label": "How do I contact you?",
+     "text": "How do I contact you?"
+    }
+   ],
+   "blocks": [],
+   "title": "Create one on the registration page, then confirm your address with the link sent by email.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "g.22.1",
+  "text": "Is there a mobile version?",
+  "ms": 10877,
+  "reply": {
+   "kind": "answer",
+   "headline": "Yes, IAM PARIS runs in a web browser, so you can open it on a phone.",
+   "text": "Source: IAM PARIS [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "IAM PARIS",
+     "kind": "page",
+     "path": "/"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What is IAM PARIS?",
+     "text": "What is IAM PARIS?"
+    },
+    {
+     "label": "How do I download the data?",
+     "text": "How do I download the data?"
+    },
+    {
+     "label": "How do I contact the team?",
+     "text": "How do I contact the team?"
+    }
+   ],
+   "title": "Yes, IAM PARIS runs in a web browser, so you can open it on a phone.",
+   "ms": 10873
+  }
+ },
+ {
+  "id": "g.23.1",
+  "text": "May my students use these graphs in their theses?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "It is for anyone who needs evidence on climate and energy policy: researchers, policymakers, students and journalists alike.",
+   "text": "The site describes its purpose as supporting research and policy analysis. You need no modelling background to read the studies, and no account to read, chart or download.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "Results",
+     "path": "/results"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "Privacy and cookies",
+     "path": "/privacy"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Where do I start?",
+     "text": "Where do I start?"
+    },
+    {
+     "label": "What is an integrated assessment model?",
+     "text": "What is an integrated assessment model?"
+    }
+   ],
+   "blocks": [],
+   "title": "It is for anyone who needs evidence on climate and energy policy: researchers, policymakers, students and journalists alike.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "g.24.1",
+  "text": "Can you send me updates by email?",
+  "ms": 7054,
+  "reply": {
+   "kind": "answer",
+   "headline": "I could not find an answer to that on IAM PARIS.",
+   "text": "These pages are the closest. The team can answer the rest through the contact page.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "page",
+       "title": "Contact",
+       "summary": "Write to iamparis-contact@holisticsa.gr or use the form on the contact page. The team replies by email.",
+       "path": "/contact"
+      },
+      {
+       "kind": "page",
+       "title": "Create an account",
+       "summary": "Create one on the registration page, then confirm your address with the link sent by email.",
+       "path": "/register"
+      },
+      {
+       "kind": "page",
+       "title": "Studio",
+       "summary": "Make its folder public in the Studio, then send the link: anyone can open it without an account.",
+       "path": "/analysis"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Contact the team",
+     "path": "/contact"
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "I could not find an answer to that on IAM PARIS.",
+   "ms": 7050
+  }
+ },
+ {
+  "id": "g.25.1",
+  "text": "Who sees the messages I send you?",
+  "ms": 23016,
+  "reply": {
+   "kind": "answer",
+   "headline": "The assistant keeps your messages on its server so it can continue the conversation.",
+   "text": "You can choose to send messages via email or a form [2]. If you send a message via form, the assistant keeps it on its server [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Privacy and cookies",
+     "kind": "page",
+     "path": "/privacy"
+    },
+    {
+     "n": 2,
+     "title": "Contact",
+     "kind": "page",
+     "path": "/contact"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What is IAM PARIS?",
+     "text": "What is IAM PARIS?"
+    },
+    {
+     "label": "How do I download the data?",
+     "text": "How do I download the data?"
+    },
+    {
+     "label": "How do I contact the team?",
+     "text": "How do I contact the team?"
+    }
+   ],
+   "title": "The assistant keeps your messages on its server so it can continue the conversation.",
+   "ms": 23012
+  }
+ },
+ {
+  "id": "g.26.1",
+  "text": "How do I know a number here is right?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+   "text": "Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "Results",
+     "path": "/results"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "IPCC AR6 Working Group III, chapter 3",
+     "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-3/"
+    },
+    {
+     "n": 3,
+     "kind": "page",
+     "title": "Privacy and cookies",
+     "path": "/privacy"
+    }
+   ],
+   "followups": [
+    {
+     "label": "Why do models disagree?",
+     "text": "Why do models disagree?"
+    },
+    {
+     "label": "Which studies are peer-reviewed?",
+     "text": "Which studies are peer-reviewed?"
+    },
+    {
+     "label": "Are these forecasts?",
+     "text": "Are these forecasts?"
+    }
+   ],
+   "blocks": [],
+   "actions": [
+    {
+     "type": "navigate",
+     "label": "Go to page",
+     "path": "/results"
+    }
+   ],
+   "title": "Trust them as careful “what if” calculations, not as measurements or forecasts.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "g.27.1",
+  "text": "Where do I send a complaint?",
+  "ms": 11870,
+  "reply": {
+   "kind": "answer",
+   "headline": "Request access to your personal data.",
+   "text": "Request correction of inaccurate or incomplete personal data. Request erasure of your personal data, where applicable. Request restriction of processing under certain circumstances. Object to processing based on legitimate interests. Withdraw consent at any time where processing is based on consent. Request data portability, where applicable. Lodge a complaint with a competent data protection supervisory authority. HOLISTIC S.A. 507 Mesogion Avenue. [1]",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Privacy and cookie policy: Your Rights Under the GDPR",
+     "kind": "page",
+     "path": "/privacy"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What is IAM PARIS?",
+     "text": "What is IAM PARIS?"
+    },
+    {
+     "label": "How do I download the data?",
+     "text": "How do I download the data?"
+    },
+    {
+     "label": "How do I contact the team?",
+     "text": "How do I contact the team?"
+    }
+   ],
+   "title": "Request access to your personal data.",
+   "ms": 11866
+  }
+ },
+ {
+  "id": "g.28.1",
+  "text": "Can we host our own model results with you?",
+  "ms": 19593,
+  "reply": {
+   "kind": "answer",
+   "headline": "Yes, you can host your own model results with us.",
+   "text": "Upload them as Excel or CSV files up to 50 MB, with one sheet in the IAMC layout [1]. You need an editor account to do this, which you can get by contacting the team [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Uploading results",
+     "kind": "page",
+     "path": "/docs/uploading-results"
+    }
+   ],
+   "blocks": [],
+   "followups": [
+    {
+     "label": "What is IAM PARIS?",
+     "text": "What is IAM PARIS?"
+    },
+    {
+     "label": "How do I download the data?",
+     "text": "How do I download the data?"
+    },
+    {
+     "label": "How do I contact the team?",
+     "text": "How do I contact the team?"
+    }
+   ],
+   "title": "Yes, you can host your own model results with us.",
+   "ms": 19589
+  }
+ },
+ {
+  "id": "g.29.1",
+  "text": "What does Gt stand for?",
+  "ms": 11274,
+  "reply": {
+   "kind": "answer",
+   "headline": "Gt stands for gigatonnes of CO2.",
+   "text": "Source: Post-Glasgow targets: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow? [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Post-Glasgow targets: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Post-Glasgow targets",
+       "summary": "A global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities",
+       "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "IAM COMPACT",
+        "4 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Where is the EU headed?",
+       "summary": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+       "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "11 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "Gt stands for gigatonnes of CO2.",
+   "ms": 11270
+  }
+ },
+ {
+  "id": "g.30.1",
+  "text": "How much coal does Germany burn in 2030?",
+  "ms": 4287,
+  "reply": {
+   "kind": "result",
+   "headline": "Primary energy from coal in Germany is between 0.91 and 1.2 EJ in 2030 under current policies.",
+   "text": "E3ME gives the higher figure and ICES the lower [1].\n\nUnder NDC pledges the two give 0.89 to 1.1 EJ.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Primary energy from coal in Germany",
+     "unit": "exajoules a year",
+     "unitShort": "EJ/yr",
+     "years": [
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_CurPol_CP|e3me",
+       "label": "E3ME, current policies",
+       "group": "Current policies",
+       "values": [
+        3.005,
+        3.019,
+        1.884,
+        1.448,
+        1.233,
+        1.088,
+        0.992,
+        0.926,
+        0.9
+       ],
+       "emphasis": true
+      },
+      {
+       "id": "PR_CurPol_CP|ices",
+       "label": "ICES, current policies",
+       "group": "Current policies",
+       "values": [
+        null,
+        2.2587,
+        1.5469,
+        1.2242,
+        0.90722,
+        0.90276,
+        0.88841,
+        0.86103,
+        0.81592
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|e3me",
+       "label": "E3ME, NDC pledges",
+       "group": "NDC pledges",
+       "values": [
+        3.005,
+        3.019,
+        1.887,
+        1.39,
+        1.131,
+        0.955,
+        0.836,
+        0.754,
+        0.708
+       ]
+      },
+      {
+       "id": "PR_NDC_CP|ices",
+       "label": "ICES, NDC pledges",
+       "group": "NDC pledges",
+       "values": [
+        null,
+        2.2587,
+        1.5448,
+        1.2141,
+        0.89155,
+        0.95683,
+        1.0317,
+        1.1231,
+        1.2203
+       ]
+      }
+     ],
+     "caption": "One line per scenario and model. The answer is about 2030."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "Primary energy from coal",
+     "exact": [
+      "Primary Energy|Coal"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "Germany",
+     "exact": [
+      "DEU"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "World",
+       "text": "Same for the world"
+      },
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "E3ME, ICES",
+     "exact": [
+      "e3me",
+      "ices"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only ICES",
+       "text": "Only ICES"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenarios",
+     "value": "Current policies, NDC pledges",
+     "exact": [
+      "PR_CurPol_CP",
+      "PR_NDC_CP"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      },
+      {
+       "label": "NDC pledges, carbon price only",
+       "text": "Same under NDC pledges, carbon price only"
+      },
+      {
+       "label": "NDC pledges, energy intensity",
+       "text": "Same under NDC pledges, energy intensity"
+      },
+      {
+       "label": "Baseline, not harmonised",
+       "text": "Same in the “Baseline, not harmonised” scenario"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2030",
+     "exact": [
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Compare current policies and NDC pledges",
+     "text": "Compare current policies and NDC pledges for primary energy from coal in Germany"
+    },
+    {
+     "label": "How does it change over time?",
+     "text": "How does primary energy from coal in Germany change over time?"
+    },
+    {
+     "label": "And worldwide?",
+     "text": "Show global primary energy from coal"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Primary Energy|Coal"
+    ],
+    "region": [
+     "DEU"
+    ],
+    "modelName": [
+     "e3me",
+     "ices"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "years": [
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Primary Energy|Coal · DEU",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Primary Energy|Coal"
+       ],
+       "region": [
+        "DEU"
+       ],
+       "modelName": [
+        "e3me",
+        "ices"
+       ],
+       "scenario": [
+        "PR_CurPol_CP",
+        "PR_NDC_CP"
+       ],
+       "years": [
+        2010,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Primary energy from coal in Germany is between 0.91 and 1.2 EJ in 2030 under current policies.",
+   "ms": 4282,
+   "rows": 4
+  }
+ }
+]

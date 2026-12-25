@@ -1,0 +1,10 @@
+# Questions a ready answer must not take over, or must answer honestly. The last one: a study fact that a stricter match had lost.
+u.01 | How much garbage does the EU burn?
+u.02 | What is the difference between a weather model and a climate model?
+u.03 | Is there something about weather versus climate models I can use in my classroom?
+u.04 | GDP loss
+u.05 | What are EU emissions in 2050? | what if they do nothing
+u.06 | what if countries do nothing
+u.07 | EU 2040 target
+u.08 | What is the EU 2040 target?
+s.study-3.policy | What if Europe cannot get enough solar panels and batteries from abroad?

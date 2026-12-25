@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "u.01.1",
+  "text": "How much garbage does the EU burn?",
+  "ms": 1676,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS has no published results on waste burning.",
+   "text": "These come closest.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Decarbonising the Polish cement sector",
+       "summary": "Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure.",
+       "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "1 model"
+       ]
+      },
+      {
+       "kind": "model",
+       "title": "FORECAST",
+       "summary": "The FORECAST model is designed as a tool that can be used to support strategic decisions.",
+       "path": "/models/27",
+       "meta": [
+        "Sectoral Focus",
+        "Fraunhofer ISI"
+       ]
+      },
+      {
+       "kind": "tool",
+       "title": "CLEWs-EU results visualiser",
+       "summary": "This application visualises how Europe’s energy, land and water systems could develop under different policy scenarios, as simulated through the CLEWs-EU model.",
+       "path": "/application_library/633",
+       "url": "https://clews-eu-platform.netlify.app/",
+       "meta": [
+        "2026"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "What data does IAM PARIS have?",
+     "text": "What data does IAM PARIS have?"
+    },
+    {
+     "label": "Which studies are there?",
+     "text": "Which studies are on IAM PARIS?"
+    }
+   ],
+   "title": "IAM PARIS has no published results on waste burning.",
+   "ms": 1642
+  }
+ },
+ {
+  "id": "u.02.1",
+  "text": "What is the difference between a weather model and a climate model?",
+  "ms": 21,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS has no page that compares weather models with climate models.",
+   "text": "The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "En-ROADS",
+     "path": "/application_library/520"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "Models",
+     "path": "/models"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What is an integrated assessment model?",
+     "text": "What is an integrated assessment model?"
+    },
+    {
+     "label": "What is En-ROADS?",
+     "text": "What is En-ROADS?"
+    }
+   ],
+   "blocks": [],
+   "title": "IAM PARIS has no page that compares weather models with climate models.",
+   "ms": 12
+  }
+ },
+ {
+  "id": "u.03.1",
+  "text": "Is there something about weather versus climate models I can use in my classroom?",
+  "ms": 27,
+  "reply": {
+   "kind": "answer",
+   "headline": "IAM PARIS has no page that compares weather models with climate models.",
+   "text": "The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "En-ROADS",
+     "path": "/application_library/520"
+    },
+    {
+     "n": 2,
+     "kind": "page",
+     "title": "Models",
+     "path": "/models"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What is an integrated assessment model?",
+     "text": "What is an integrated assessment model?"
+    },
+    {
+     "label": "What is En-ROADS?",
+     "text": "What is En-ROADS?"
+    }
+   ],
+   "blocks": [],
+   "title": "IAM PARIS has no page that compares weather models with climate models.",
+   "ms": 4
+  }
+ },
+ {
+  "id": "u.04.1",
+  "text": "GDP loss",
+  "ms": 974,
+  "reply": {
+   "kind": "answer",
+   "headline": "The two models (GEMINI-E3 and ICES) report a loss of GDP compared with no policy.",
+   "text": "NEMESIS shows almost no effect on GDP, and E3ME shows a gain [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?: Main findings",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Where is the EU headed?",
+       "summary": "A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy",
+       "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+       "meta": [
+        "PARIS REINFORCE",
+        "11 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Behavioural changes for climate policy",
+       "summary": "Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition",
+       "path": "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "1 model"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about economic impacts of climate change",
+     "text": "Studies about economic impacts of climate change"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "The two models (GEMINI-E3 and ICES) report a loss of GDP compared with no policy.",
+   "ms": 939
+  }
+ },
+ {
+  "id": "u.05.1",
+  "text": "What are EU emissions in 2050?",
+  "ms": 1615,
+  "reply": {
+   "kind": "result",
+   "headline": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+   "text": "That is the median of six models, which run from 0.94 (GCAM) to 2.4 billion tonnes (EU-TIMES) [1]. The median is 31% lower than in 2020.",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Median in 2050",
+       "value": "2.3",
+       "detail": "billion tonnes of CO2 a year"
+      },
+      {
+       "label": "Range of six models",
+       "value": "0.94 to 2.4",
+       "detail": "GCAM to EU-TIMES"
+      },
+      {
+       "label": "Change from 2020",
+       "value": "−31%",
+       "detail": "from 3.3"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "CO2 emissions in the EU",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_WWH_CP|E3ME 6.1",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        4.3044,
+        3.9988,
+        3.4445,
+        3.1882,
+        3.0326,
+        2.8693,
+        2.7054,
+        2.5393,
+        2.3585
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES",
+       "group": "EU-TIMES",
+       "values": [
+        null,
+        3.7832,
+        null,
+        3.4716,
+        3.1924,
+        2.737,
+        null,
+        2.5316,
+        null,
+        2.448
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GCAM-PR 5.3",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        4.19,
+        3.7899,
+        3.4904,
+        3.1186,
+        2.6862,
+        2.2564,
+        1.9903,
+        1.6943,
+        1.3285,
+        0.94067
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GEMINI-E3 7.0",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        3.4108,
+        3.1966,
+        3.0057,
+        2.7328,
+        2.6296,
+        2.5452,
+        2.4408,
+        2.3418
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|MUSE",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        3.1877,
+        3.0947,
+        3.1235,
+        2.6524,
+        2.3104,
+        1.953,
+        1.5734,
+        1.0689
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|NEMESIS 5.0",
+       "label": "NEMESIS",
+       "group": "NEMESIS",
+       "values": [
+        null,
+        3.9429,
+        3.5137,
+        3.4503,
+        3.0309,
+        2.6137,
+        2.4609,
+        2.3627,
+        2.277,
+        2.2359
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        null,
+        3.3206,
+        3.0772,
+        2.6926,
+        null,
+        2.4471,
+        null,
+        2.2888
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the EU headed?",
+     "exact": [
+      "eu-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "EU",
+     "exact": [
+      "EU"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "6 models",
+     "exact": [
+      "E3ME 6.1",
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "GEMINI-E3 7.0",
+      "MUSE",
+      "NEMESIS 5.0"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      },
+      {
+       "label": "Only NEMESIS",
+       "text": "Only NEMESIS"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_WWH_CP"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2050",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest CO2 emissions in the EU in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on CO2 emissions in the EU?"
+    },
+    {
+     "label": "How does it change over time?",
+     "text": "How do CO2 emissions in the EU change over time?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "MUSE",
+     "NEMESIS 5.0"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · EU",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "eu-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "EU"
+       ],
+       "modelName": [
+        "E3ME 6.1",
+        "E4SMA-EU-TIMES 1.0",
+        "GCAM-PR 5.3",
+        "GEMINI-E3 7.0",
+        "MUSE",
+        "NEMESIS 5.0"
+       ],
+       "scenario": [
+        "PR_WWH_CP"
+       ],
+       "years": [
+        2005,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+   "ms": 1608,
+   "rows": 6
+  }
+ },
+ {
+  "id": "u.05.2",
+  "text": "what if they do nothing",
+  "ms": 401,
+  "reply": {
+   "kind": "result",
+   "headline": "Current policies come closest to “doing nothing more”: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+   "text": "Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "CO2 emissions in the EU",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_WWH_CP|E3ME 6.1",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        4.3044,
+        3.9988,
+        3.4445,
+        3.1882,
+        3.0326,
+        2.8693,
+        2.7054,
+        2.5393,
+        2.3585
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|E4SMA-EU-TIMES 1.0",
+       "label": "EU-TIMES",
+       "group": "EU-TIMES",
+       "values": [
+        null,
+        3.7832,
+        null,
+        3.4716,
+        3.1924,
+        2.737,
+        null,
+        2.5316,
+        null,
+        2.448
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GCAM-PR 5.3",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        4.19,
+        3.7899,
+        3.4904,
+        3.1186,
+        2.6862,
+        2.2564,
+        1.9903,
+        1.6943,
+        1.3285,
+        0.94067
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|GEMINI-E3 7.0",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        3.4108,
+        3.1966,
+        3.0057,
+        2.7328,
+        2.6296,
+        2.5452,
+        2.4408,
+        2.3418
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|MUSE",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        3.1877,
+        3.0947,
+        3.1235,
+        2.6524,
+        2.3104,
+        1.953,
+        1.5734,
+        1.0689
+       ]
+      },
+      {
+       "id": "PR_WWH_CP|NEMESIS 5.0",
+       "label": "NEMESIS",
+       "group": "NEMESIS",
+       "values": [
+        null,
+        3.9429,
+        3.5137,
+        3.4503,
+        3.0309,
+        2.6137,
+        2.4609,
+        2.3627,
+        2.277,
+        2.2359
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        null,
+        3.3206,
+        3.0772,
+        2.6926,
+        null,
+        2.4471,
+        null,
+        2.2888
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the EU headed?",
+     "exact": [
+      "eu-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "EU",
+     "exact": [
+      "EU"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "6 models",
+     "exact": [
+      "E3ME 6.1",
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "GEMINI-E3 7.0",
+      "MUSE",
+      "NEMESIS 5.0"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only EU-TIMES",
+       "text": "Only EU-TIMES"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      },
+      {
+       "label": "Only NEMESIS",
+       "text": "Only NEMESIS"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_WWH_CP"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2050",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "When do models reach net zero?",
+     "text": "When do models reach net zero for CO2 emissions in the EU?"
+    },
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest CO2 emissions in the EU in 2050?"
+    },
+    {
+     "label": "How far do the models agree?",
+     "text": "How far do the models agree on CO2 emissions in the EU?"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the EU headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-eu-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "MUSE",
+     "NEMESIS 5.0"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · EU",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "eu-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "EU"
+       ],
+       "modelName": [
+        "E3ME 6.1",
+        "E4SMA-EU-TIMES 1.0",
+        "GCAM-PR 5.3",
+        "GEMINI-E3 7.0",
+        "MUSE",
+        "NEMESIS 5.0"
+       ],
+       "scenario": [
+        "PR_WWH_CP"
+       ],
+       "years": [
+        2005,
+        2050
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Current policies come closest to “doing nothing more”: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.",
+   "ms": 391,
+   "rows": 6
+  }
+ },
+ {
+  "id": "u.06.1",
+  "text": "what if countries do nothing",
+  "ms": 1636,
+  "reply": {
+   "kind": "result",
+   "headline": "Current policies come closest to “doing nothing more”: global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
+   "text": "Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3).",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "line",
+     "title": "Global CO2 emissions",
+     "unit": "billion tonnes of CO2 a year",
+     "unitShort": "Gt CO2/yr",
+     "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025,
+      2030,
+      2035,
+      2040,
+      2045,
+      2050
+     ],
+     "series": [
+      {
+       "id": "PR_CurPol_CP|e3me",
+       "label": "E3ME",
+       "group": "E3ME",
+       "values": [
+        null,
+        31.521,
+        34.433,
+        34.416,
+        35.385,
+        36.935,
+        38.006,
+        38.479,
+        38.772,
+        40.054
+       ]
+      },
+      {
+       "id": "PR_CurPol_CP|gcam",
+       "label": "GCAM",
+       "group": "GCAM",
+       "values": [
+        31.426,
+        36.147,
+        39.196,
+        36.891,
+        37.709,
+        38.074,
+        38.798,
+        39.485,
+        39.081,
+        38.385
+       ]
+      },
+      {
+       "id": "PR_CurPol_CP|gemini_e3",
+       "label": "GEMINI-E3",
+       "group": "GEMINI-E3",
+       "values": [
+        null,
+        null,
+        34.859,
+        36.653,
+        37.47,
+        38.694,
+        40.093,
+        41.81,
+        43.096,
+        44.164
+       ]
+      },
+      {
+       "id": "PR_CurPol_CP|muse",
+       "label": "MUSE",
+       "group": "MUSE",
+       "values": [
+        null,
+        null,
+        36.332,
+        37.777,
+        38.16,
+        38.534,
+        37.073,
+        34.835,
+        32.145,
+        28.295
+       ]
+      },
+      {
+       "id": "median",
+       "label": "Median",
+       "group": "Median",
+       "values": [
+        null,
+        null,
+        35.595,
+        36.772,
+        37.59,
+        38.304,
+        38.402,
+        38.982,
+        38.927,
+        39.22
+       ],
+       "emphasis": true
+      }
+     ],
+     "caption": "Current policies, one line per model."
+    }
+   ],
+   "scope": [
+    {
+     "key": "workspace_code",
+     "label": "Study",
+     "value": "Where is the world headed?",
+     "exact": [
+      "world-headed"
+     ],
+     "assumed": true
+    },
+    {
+     "key": "variable",
+     "label": "Variable",
+     "value": "CO2 emissions",
+     "exact": [
+      "Emissions|CO2"
+     ],
+     "assumed": false
+    },
+    {
+     "key": "region",
+     "label": "Region",
+     "value": "World",
+     "exact": [
+      "World"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "EU",
+       "text": "Same for the EU"
+      },
+      {
+       "label": "China",
+       "text": "Same for China"
+      },
+      {
+       "label": "India",
+       "text": "Same for India"
+      },
+      {
+       "label": "United States",
+       "text": "Same for the United States"
+      },
+      {
+       "label": "Germany",
+       "text": "Same for Germany"
+      },
+      {
+       "label": "France",
+       "text": "Same for France"
+      }
+     ]
+    },
+    {
+     "key": "modelName",
+     "label": "Models",
+     "value": "4 models",
+     "exact": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "muse"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "Only E3ME",
+       "text": "Only E3ME"
+      },
+      {
+       "label": "Only GCAM",
+       "text": "Only GCAM"
+      },
+      {
+       "label": "Only GEMINI-E3",
+       "text": "Only GEMINI-E3"
+      },
+      {
+       "label": "Only MUSE",
+       "text": "Only MUSE"
+      }
+     ]
+    },
+    {
+     "key": "scenario",
+     "label": "Scenario",
+     "value": "Current policies",
+     "exact": [
+      "PR_CurPol_CP"
+     ],
+     "assumed": false,
+     "choices": [
+      {
+       "label": "NDC pledges",
+       "text": "Same under NDC pledges"
+      },
+      {
+       "label": "NDC pledges with long-term targets",
+       "text": "Same under NDC pledges with long-term targets"
+      },
+      {
+       "label": "Baseline",
+       "text": "Same in the baseline scenario"
+      },
+      {
+       "label": "Current policies, carbon price only",
+       "text": "Same under current policies, carbon price only"
+      },
+      {
+       "label": "Current policies, energy intensity",
+       "text": "Same under current policies, energy intensity"
+      }
+     ]
+    },
+    {
+     "key": "years",
+     "label": "Years",
+     "value": "2005 to 2100",
+     "exact": [
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025",
+      "2030",
+      "2035",
+      "2040",
+      "2045",
+      "2050",
+      "2055",
+      "2060",
+      "2065",
+      "2070",
+      "2075",
+      "2080",
+      "2085",
+      "2090",
+      "2095",
+      "2100"
+     ],
+     "assumed": true,
+     "choices": [
+      {
+       "label": "2020 to 2030",
+       "text": "Show 2020 to 2030"
+      },
+      {
+       "label": "2030 to 2050",
+       "text": "Show 2030 to 2050"
+      },
+      {
+       "label": "2020 to 2050",
+       "text": "Show 2020 to 2050"
+      },
+      {
+       "label": "2020 to 2100",
+       "text": "Show 2020 to 2100"
+      },
+      {
+       "label": "2050 to 2100",
+       "text": "Show 2050 to 2100"
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "When do models reach net zero?",
+     "text": "When do models reach net zero for global CO2 emissions?"
+    },
+    {
+     "label": "Which model is highest in 2050?",
+     "text": "Which model gives the highest global CO2 emissions in 2050?"
+    },
+    {
+     "label": "Compare current policies and NDC pledges",
+     "text": "Compare current policies and NDC pledges for global CO2 emissions"
+    }
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Where is the world headed?",
+     "kind": "study",
+     "path": "/results/paris-reinforce/where-is-the-world-headed/policy_questions",
+     "url": "https://iamparis.eu/results/paris-reinforce/where-is-the-world-headed/policy_questions"
+    }
+   ],
+   "notes": [],
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "years": [
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050",
+    "2055",
+    "2060",
+    "2065",
+    "2070",
+    "2075",
+    "2080",
+    "2085",
+    "2090",
+    "2095",
+    "2100"
+   ],
+   "url": "https://iamparis.eu/analysis",
+   "actions": [
+    {
+     "type": "chart.apply",
+     "label": "Open in the Studio",
+     "patch": {
+      "title": "Emissions|CO2 · World",
+      "selectedStudy": "paris-reinforce",
+      "selectedWorkspace": "world-headed",
+      "queryFilters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World"
+       ],
+       "modelName": [
+        "e3me",
+        "gcam",
+        "gemini_e3",
+        "muse"
+       ],
+       "scenario": [
+        "PR_CurPol_CP"
+       ],
+       "years": [
+        2005,
+        2100
+       ]
+      },
+      "visualizationType": "line",
+      "groupByField": "scenario",
+      "stackField": "modelName"
+     }
+    }
+   ],
+   "title": "Current policies come closest to “doing nothing more”: global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.",
+   "ms": 1630,
+   "rows": 4
+  }
+ },
+ {
+  "id": "u.07.1",
+  "text": "EU 2040 target",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study pages here do not describe an EU climate target for 2040.",
+   "text": "The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "EU path to net zero",
+     "path": "/results/paris-reinforce/eu-path-to-net-zero"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What did EU path to net zero find?",
+     "text": "What did EU path to net zero find?"
+    },
+    {
+     "label": "CO2 emissions in the EU in 2040",
+     "text": "CO2 emissions in the EU in 2040"
+    }
+   ],
+   "blocks": [],
+   "title": "The study pages here do not describe an EU climate target for 2040.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "u.08.1",
+  "text": "What is the EU 2040 target?",
+  "ms": 4,
+  "reply": {
+   "kind": "answer",
+   "headline": "The study pages here do not describe an EU climate target for 2040.",
+   "text": "The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+   "sources": [
+    {
+     "n": 1,
+     "kind": "page",
+     "title": "EU path to net zero",
+     "path": "/results/paris-reinforce/eu-path-to-net-zero"
+    }
+   ],
+   "followups": [
+    {
+     "label": "What did EU path to net zero find?",
+     "text": "What did EU path to net zero find?"
+    },
+    {
+     "label": "CO2 emissions in the EU in 2040",
+     "text": "CO2 emissions in the EU in 2040"
+    }
+   ],
+   "blocks": [],
+   "title": "The study pages here do not describe an EU climate target for 2040.",
+   "ms": 1
+  }
+ },
+ {
+  "id": "s.study-3.policy.1",
+  "text": "What if Europe cannot get enough solar panels and batteries from abroad?",
+  "ms": 689,
+  "reply": {
+   "kind": "answer",
+   "headline": "If Europe cannot get enough solar panels and batteries from abroad, the study suggests investing early in other technologies, saving energy, and using more electricity.",
+   "text": "Source: Tech-constrained EU pathways to net zero: Main findings [1].",
+   "sources": [
+    {
+     "n": 1,
+     "title": "Tech-constrained EU pathways to net zero: Main findings",
+     "kind": "study",
+     "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Related",
+     "items": [
+      {
+       "kind": "study",
+       "title": "Tech-constrained EU pathways to net zero",
+       "summary": "The study assesses EU's low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations. Study uses the well-established IAMs GCAM, PROMETHEUS and TIAM.",
+       "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+       "meta": [
+        "IAM COMPACT",
+        "3 models"
+       ]
+      },
+      {
+       "kind": "study",
+       "title": "Circularity in EU plastic packaging",
+       "summary": "Circular economy measures in PET packaging and their effects on EU polymer demand, trade flows, and import dependence.",
+       "path": "/results/transience/circularity-in-eu-plastic-packaging/policy_questions",
+       "meta": [
+        "TRANSIENCE",
+        "2 models"
+       ]
+      }
+     ]
+    }
+   ],
+   "followups": [
+    {
+     "label": "Studies about solar panels and batteries",
+     "text": "Studies about solar panels and batteries"
+    },
+    {
+     "label": "How do emissions change worldwide?",
+     "text": "How do CO2 emissions change in the world under current policies?"
+    },
+    {
+     "label": "Why do models give different results?",
+     "text": "Why do models give different results?"
+    }
+   ],
+   "title": "If Europe cannot get enough solar panels and batteries from abroad, the study suggests investing early in other technologies, saving energy, and using more electricity.",
+   "ms": 686
+  }
+ }
+]
