@@ -30,6 +30,8 @@ Web: http://127.0.0.1:5174. API: http://127.0.0.1:8788. The IAMPARIS frontend (i
 | `IAM_CLASSIFIER_PROVIDER` | `ollama`, or `manual` for no model. The version 1 values `auto`, `typesafe` and `local` now mean `ollama` | `ollama` |
 | `OLLAMA_MODEL`, `OLLAMA_BASE_URL` | The model and where Ollama listens | `qwen3:4b`, `http://127.0.0.1:11434` |
 | `OLLAMA_TIMEOUT` | Seconds one request to the model may take | `60` |
+| `ASSISTANT_DEBUG` | `1` sends the trace and the session with each reply, which the panel "Behind this answer" and the evaluation read; for development only | off |
+| `ASSISTANT_TURNS_PER_SESSION` | Questions one session may have answered at the same time | `3` |
 | `IAM_RESULTS_URL` | The results API | `https://api.iamparis.eu` |
 | `PORT`, `DATABASE_PATH` | Where the server listens and keeps conversations | `8788`, `../../data/conversations.db` |
 | `ALLOWED_ORIGINS`, `ALLOWED_HOSTS` | Browser origins and host names that may call the API | local ones |

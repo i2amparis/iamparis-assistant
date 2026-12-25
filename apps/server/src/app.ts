@@ -46,10 +46,43 @@ const turnSchema = z.union([
 ]);
 const sessionSchema = z.uuid();
 export const sessionHeader = "x-iamparis-session";
+const failed = "The request could not be completed. Please retry.";
+/** Turns answered at the same time, in all and for one session. */
+const maxBusy = 8;
+const maxBusyPerSession = Number(process.env.ASSISTANT_TURNS_PER_SESSION) || 3;
+/** The reader closed the page or pressed stop. */
+class Left extends Error {
+  constructor() {
+    super("The reader left.");
+  }
+}
+
+/** What a browser gets: how a reply came about and whose chat it is stay here, unless ASSISTANT_DEBUG=1. */
+function outward(conversation: Conversation) {
+  if (process.env.ASSISTANT_DEBUG === "1") return conversation;
+  const { session: _session, ...rest } = conversation;
+  return {
+    ...rest,
+    messages: rest.messages.map((m) => {
+      if (!m.reply) return m;
+      const { trace: _trace, ...reply } = m.reply;
+      return { ...m, reply };
+    }),
+  };
+}
+
+/** The same function, until the reader leaves: from then on it fails instead of starting more work. */
+const until =
+  <A extends unknown[], R>(signal: AbortSignal, f: (...args: A) => Promise<R>) =>
+  async (...args: A): Promise<R> => {
+    if (signal.aborted) throw new Left();
+    return f(...args);
+  };
 
 /**
  * Create the API. Browsers may call it only from configured origins; every conversation belongs to
  * the opaque session id the calling web app sends, and turns on one chat never run concurrently.
+ * A turn whose reader leaves is stopped, so that it does not keep the model from others.
  */
 export function createApp(
   store: ReturnType<typeof openStore>,
@@ -58,7 +91,8 @@ export function createApp(
   model: Complete | null = complete,
 ) {
   const app = new Hono<{ Variables: { session: string } }>();
-  const busy = new Set<string>();
+  /** Conversations being answered, and the session each belongs to. */
+  const busy = new Map<string, string>();
   const originAllowed = (origin: string, self: string) =>
     origin === self || config.origins.has(origin);
   app.use("*", async (c, next) => {
@@ -110,11 +144,13 @@ export function createApp(
       messages: [],
     };
     store.save(conversation);
-    return c.json(conversation, 201);
+    return c.json(outward(conversation), 201);
   });
   app.get("/api/conversations/:id", (c) => {
     const conversation = owned(c.req.param("id"), c.get("session"));
-    return conversation ? c.json(conversation) : c.json({ error: "Conversation not found." }, 404);
+    return conversation
+      ? c.json(outward(conversation))
+      : c.json({ error: "Conversation not found." }, 404);
   });
   app.post("/api/conversations/:id/turn", async (c) => {
     if (!c.req.header("content-type")?.startsWith("application/json"))
@@ -126,11 +162,16 @@ export function createApp(
         400,
       );
     const id = c.req.param("id");
+    const session = c.get("session");
+    const conversation = owned(id, session);
+    if (!conversation) return c.json({ error: "Conversation not found." }, 404);
     if (busy.has(id))
       return c.json({ error: "This conversation is already processing a turn." }, 409);
-    if (busy.size >= 8) return c.json({ error: "The assistant is busy. Try again shortly." }, 429);
-    const conversation = owned(id, c.get("session"));
-    if (!conversation) return c.json({ error: "Conversation not found." }, 404);
+    // One person with many open chats must not keep everyone else out.
+    if ([...busy.values()].filter((s) => s === session).length >= maxBusyPerSession)
+      return c.json({ error: "Your other questions are still being answered. Try again shortly." }, 429);
+    if (busy.size >= maxBusy)
+      return c.json({ error: "The assistant is busy. Try again shortly." }, 429);
     if (conversation.messages.length >= 200)
       return c.json({ error: "Start a new conversation to continue." }, 400);
     const input = parsed.data;
@@ -139,55 +180,106 @@ export function createApp(
         ? input.text
         : (conversation.pending?.options.find((o) => o.id === input.option)?.label ??
           "Expired choice");
-    const run = async (show: Pick<TurnTools, "status" | "delta"> = {}) => {
-      if (!conversation.messages.length) conversation.title = text.slice(0, 70);
-      const reply = await answerTurn(conversation, input, {
-        api: results,
-        write: model && modelConfigured() ? model : undefined,
-        ...show,
-      });
-      conversation.messages.push(
-        { id: randomUUID(), role: "user", text },
-        {
-          id: randomUUID(),
-          role: "assistant",
-          text: [reply.headline, reply.text].filter(Boolean).join("\n\n"),
-          reply,
-        },
-      );
-      store.save(conversation);
-      return conversation;
+    const left = new AbortController();
+    const leave = () => left.abort(new Left());
+    const { signal } = left;
+    const gone = new Promise<never>((_, fail) =>
+      signal.addEventListener("abort", () => fail(signal.reason), { once: true }),
+    );
+    gone.catch(() => undefined);
+    const request = c.req.raw.signal;
+    if (request.aborted) leave();
+    else request.addEventListener("abort", leave, { once: true });
+
+    const question = { id: randomUUID(), role: "user" as const, text };
+    /** Add the question; one that was left unanswered and is asked again takes the place of the first. */
+    const asked = (to: Conversation) => {
+      if (!to.messages.length) to.title = text.slice(0, 70);
+      const last = to.messages.at(-1);
+      if (last?.role === "user" && last.text === text) to.messages.pop();
+      to.messages.push(question);
     };
-    busy.add(id);
+    const run = async (show: Pick<TurnTools, "status" | "delta"> = {}) => {
+      const reply = await Promise.race([
+        gone,
+        answerTurn(conversation, input, {
+          api: {
+            distinct: until(signal, results.distinct.bind(results)),
+            rows: until(signal, results.rows.bind(results)),
+            models: results.models && until(signal, results.models.bind(results)),
+          },
+          write:
+            model && modelConfigured()
+              ? until(signal, (o) =>
+                  model({ ...o, signal: o.signal ? AbortSignal.any([signal, o.signal]) : signal }),
+                )
+              : undefined,
+          ...show,
+        }),
+      ]);
+      if (signal.aborted) throw signal.reason;
+      asked(conversation);
+      conversation.messages.push({
+        id: randomUUID(),
+        role: "assistant",
+        text: [reply.headline, reply.text].filter(Boolean).join("\n\n"),
+        reply,
+      });
+      store.save(conversation);
+      return outward(conversation);
+    };
+    /** The answer is dropped, the question kept. What the half-made answer noted down is not: the chat is read again. */
+    const keepQuestion = () => {
+      const before = store.get(id);
+      if (!before || !("text" in input)) return;
+      asked(before);
+      store.save(before);
+    };
+    const free = () => {
+      request.removeEventListener("abort", leave);
+      busy.delete(id);
+    };
+    busy.set(id, session);
     if (!c.req.header("accept")?.includes("text/event-stream"))
       try {
         return c.json(await run());
+      } catch (error) {
+        if (!(error instanceof Left)) throw error;
+        keepQuestion();
+        return c.body(null, 499 as 400);
       } finally {
-        busy.delete(id);
+        free();
       }
     // Proxies must pass each event on as it comes.
     c.header("X-Accel-Buffering", "no");
     return streamSSE(c, async (stream) => {
-      const send = (event: string, data: unknown) =>
-        void stream.writeSSE({ event, data: JSON.stringify(data) }).catch(() => undefined);
+      stream.onAbort(leave);
+      const send = (event: string, data: unknown) => {
+        if (!signal.aborted)
+          void stream.writeSSE({ event, data: JSON.stringify(data) }).catch(() => undefined);
+      };
       try {
         const done = await run({
           status: (words) => send("status", { text: words }),
-          delta: (words, headline) => send(headline ? "headline" : "delta", { text: headline ? words : `${words} ` }),
+          delta: (words, headline) =>
+            send(headline ? "headline" : "delta", { text: headline ? words : `${words} ` }),
         });
         await stream.writeSSE({ event: "done", data: JSON.stringify(done) });
-      } catch {
+      } catch (error) {
+        if (error instanceof Left) return keepQuestion();
+        console.error("A turn failed:", error);
         await stream.writeSSE({
           event: "error",
-          data: JSON.stringify({ error: "The request could not be completed. Please retry.", status: 500 }),
+          data: JSON.stringify({ error: failed, status: 500 }),
         });
       } finally {
-        busy.delete(id);
+        free();
       }
     });
   });
-  app.onError((_error, c) =>
-    c.json({ error: "The request could not be completed. Please retry." }, 500),
-  );
+  app.onError((error, c) => {
+    console.error("A request failed:", error);
+    return c.json({ error: failed }, 500);
+  });
   return app;
 }

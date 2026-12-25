@@ -1,15 +1,18 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "./app.ts";
 import { openStore } from "./db/store.ts";
 import type { Conversation } from "./shared/types.ts";
+import type { Complete } from "./brain/llm.ts";
+import type { Results } from "./tools/results.ts";
 const stores: ReturnType<typeof openStore>[] = [];
 const session = "6f0c1d8e-2a41-4c1b-9a51-0d6c3f6e2b10";
 const json = { "Content-Type": "application/json", "X-IAMPARIS-Session": session };
-function setup() {
+const nothing: Results = { distinct: async () => [], rows: async () => [] };
+function setup(results = nothing, model: Complete | null = null) {
   const store = openStore(":memory:");
   stores.push(store);
   // No model: the wording rules answer.
-  return createApp(store, { distinct: async () => [], rows: async () => [] }, null);
+  return createApp(store, results, model);
 }
 async function create(app: ReturnType<typeof setup>, id = session) {
   const response = await app.request("http://localhost/api/conversations", {
@@ -18,7 +21,31 @@ async function create(app: ReturnType<typeof setup>, id = session) {
   });
   return (await response.json()) as Conversation;
 }
-afterEach(() => stores.splice(0).forEach((s) => s.close()));
+afterEach(() => {
+  stores.splice(0).forEach((s) => s.close());
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+const question = "How do heat pumps change the energy use of households in rural areas?";
+const post = (app: ReturnType<typeof setup>, id: string, text: string, more: { signal?: AbortSignal; stream?: boolean; session?: string } = {}) =>
+  app.request(`http://localhost/api/conversations/${id}/turn`, {
+    method: "POST",
+    headers: { ...json, "X-IAMPARIS-Session": more.session ?? session, ...(more.stream ? { Accept: "text/event-stream" } : {}) },
+    body: JSON.stringify({ text }),
+    signal: more.signal,
+  });
+const read = async (app: ReturnType<typeof setup>, id: string) =>
+  (await (await app.request(`http://localhost/api/conversations/${id}`, { headers: json })).json()) as Conversation;
+/** A model that never answers, and notes when it is asked and when it is told to stop. */
+function hanging() {
+  const seen = { asked: 0, stopped: 0 };
+  const model: Complete = ({ signal }) =>
+    new Promise((_, fail) => {
+      seen.asked++;
+      signal!.addEventListener("abort", () => (seen.stopped++, fail(signal!.reason)));
+    });
+  return { seen, model };
+}
 describe("API boundary", () => {
   it("blocks external hosts and origins", async () => {
     const app = setup();
@@ -114,5 +141,94 @@ describe("API boundary", () => {
       body: JSON.stringify({ text: "a".repeat(33000) }),
     });
     expect(response.status).toBe(413);
+  });
+});
+describe("a reader who leaves", () => {
+  it.each([true, false])("stops the model, frees the chat and keeps only the question (stream: %s)", async (stream) => {
+    const { seen, model } = hanging();
+    const app = setup(nothing, model);
+    const c = await create(app);
+    const reader = new AbortController();
+    const turn = Promise.resolve(post(app, c.id, question, { signal: reader.signal, stream })).then((r) => r.text(), () => "");
+    await vi.waitFor(() => expect(seen.asked).toBe(1));
+    expect((await post(app, c.id, "hello")).status).toBe(409);
+    reader.abort();
+    await turn;
+    await vi.waitFor(async () => expect((await read(app, c.id)).messages).toHaveLength(1));
+    expect(seen).toEqual({ asked: 1, stopped: 1 });
+    const left = await read(app, c.id);
+    expect(left.messages[0]).toMatchObject({ role: "user", text: question });
+    expect(left.title).toBe(question.slice(0, 70));
+    expect(left.last).toBeUndefined();
+    expect((await post(app, c.id, "hello")).status).toBe(200);
+    expect((await read(app, c.id)).messages.map((m) => m.role)).toEqual(["user", "user", "assistant"]);
+  });
+  it("starts no more lookups, and does not repeat a question that is asked again", async () => {
+    let lookups = 0;
+    let answer: (v: string[]) => void = () => undefined;
+    let slow = true;
+    const app = setup({ ...nothing, distinct: () => (lookups++, slow ? new Promise((ok) => (answer = ok)) : Promise.resolve([])) });
+    const c = await create(app);
+    const reader = new AbortController();
+    const turn = post(app, c.id, "coal in India", { signal: reader.signal });
+    await vi.waitFor(() => expect(lookups).toBeGreaterThan(0));
+    reader.abort();
+    await turn;
+    const before = lookups;
+    answer([]);
+    await new Promise((ok) => setTimeout(ok, 20));
+    expect(lookups).toBe(before);
+    slow = false;
+    await post(app, c.id, "coal in India");
+    expect((await read(app, c.id)).messages.map((m) => m.role)).toEqual(["user", "assistant"]);
+  });
+  it("lets one session answer three questions at a time and others in", async () => {
+    const { seen, model } = hanging();
+    const app = setup(nothing, model);
+    const reader = new AbortController();
+    const chats = await Promise.all([1, 2, 3, 4].map(() => create(app)));
+    const running = chats.slice(0, 3).map((c) => post(app, c.id, question, { signal: reader.signal }));
+    await vi.waitFor(() => expect(seen.asked).toBe(3));
+    const fourth = await post(app, chats[3].id, "hello");
+    expect(fourth.status).toBe(429);
+    expect(((await fourth.json()) as { error: string }).error).toMatch(/Your other questions/);
+    const other = "0b8f8f1e-79d4-4d6f-8c1f-4f0f5d2f9c11";
+    const theirs = await create(app, other);
+    expect((await post(app, theirs.id, "hello", { session: other })).status).toBe(200);
+    // Whether a chat is busy is its owner's to know.
+    expect((await post(app, chats[0].id, "hello", { session: other })).status).toBe(404);
+    reader.abort();
+    await Promise.all(running);
+    expect((await post(app, chats[3].id, "hello")).status).toBe(200);
+  });
+});
+describe("what stays on the server", () => {
+  it("sends neither the trace nor the session, unless it is asked to", async () => {
+    const app = setup();
+    const c = await create(app);
+    expect(c).not.toHaveProperty("session");
+    const events = await (await post(app, c.id, "coal in India", { stream: true })).text();
+    expect(events).not.toMatch(/"trace"|"session"/);
+    expect(JSON.stringify(await read(app, c.id))).not.toMatch(/"trace"|"session"/);
+    vi.stubEnv("ASSISTANT_DEBUG", "1");
+    const all = await read(app, c.id);
+    expect(all.session).toBe(session);
+    expect(all.messages[1].reply!.trace.length).toBeGreaterThan(0);
+  });
+  it.each([true, false])("logs why a turn failed and says only that it did (stream: %s)", async (stream) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const store = openStore(":memory:");
+    stores.push(store);
+    const cause = new Error("disk is full at C:/data");
+    let broken = false;
+    const app = createApp({ ...store, save: (c) => { if (broken) throw cause; store.save(c); } }, nothing, null);
+    const c = await create(app);
+    broken = true;
+    const said = await (await post(app, c.id, "hello", { stream })).text();
+    expect(said).toContain("could not be completed");
+    expect(said).not.toContain("disk");
+    expect(log).toHaveBeenCalledWith(expect.any(String), cause);
+    broken = false;
+    expect((await post(app, c.id, "hello")).status).toBe(200);
   });
 });

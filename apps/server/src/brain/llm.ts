@@ -38,60 +38,84 @@ export const complete: Complete = async (options) => {
   const settings = providerSettings();
   if (settings.provider !== "ollama") throw new Error("No local model is configured.");
   const started = performance.now();
-  const timeout = AbortSignal.timeout(settings.timeout);
-  const response = await fetch(`${settings.baseURL.replace(/\/$/, "")}/api/generate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    redirect: "error",
-    signal: options.signal ? AbortSignal.any([timeout, options.signal]) : timeout,
-    body: JSON.stringify({
-      model: settings.model,
-      raw: true,
-      stream: true,
-      keep_alive: -1,
-      logprobs: true,
-      prompt: `${options.system}\n${inert(options.user)}\n${options.prefill ?? ""}`,
-      options: {
-        temperature: options.temperature ?? 0,
-        num_predict: options.maxTokens ?? 60,
-        num_ctx: 4096,
-        stop: ["<|im_end|>", ...(options.stop ?? [])],
-      },
-    }),
-  });
-  if (!response.ok || !response.body) throw new Error("The local model did not answer.");
-  let text = "";
-  let confidence = 0;
-  let last: { model?: string; prompt_eval_count?: number; eval_count?: number } = {};
-  let buffer = "";
-  const decoder = new TextDecoder();
-  const read = (line: string) => {
-    if (!line.trim()) return;
-    const part = JSON.parse(line) as typeof last & {
-      response?: string;
-      error?: string;
-      logprobs?: { logprob: number }[];
+  // One controller for the time limit and for a reader who leaves. A fetch can lose its own link to
+  // a signal once the reply has begun, so every read is raced against it as well.
+  const limit = new AbortController();
+  const stop = () => limit.abort(options.signal?.aborted ? options.signal.reason : new DOMException("The local model is too slow.", "TimeoutError"));
+  const stopped = new Promise<never>((_, fail) =>
+    limit.signal.addEventListener("abort", () => fail(limit.signal.reason), { once: true }),
+  );
+  stopped.catch(() => undefined);
+  const timer = setTimeout(stop, settings.timeout);
+  options.signal?.addEventListener("abort", stop, { once: true });
+  if (options.signal?.aborted) stop();
+  try {
+    limit.signal.throwIfAborted();
+    const response = await fetch(`${settings.baseURL.replace(/\/$/, "")}/api/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      redirect: "error",
+      signal: limit.signal,
+      body: JSON.stringify({
+        model: settings.model,
+        raw: true,
+        stream: true,
+        keep_alive: -1,
+        logprobs: true,
+        prompt: `${options.system}\n${inert(options.user)}\n${options.prefill ?? ""}`,
+        options: {
+          temperature: options.temperature ?? 0,
+          num_predict: options.maxTokens ?? 60,
+          num_ctx: 4096,
+          stop: ["<|im_end|>", ...(options.stop ?? [])],
+        },
+      }),
+    });
+    if (!response.ok || !response.body) throw new Error("The local model did not answer.");
+    let text = "";
+    let confidence = 0;
+    let last: { model?: string; prompt_eval_count?: number; eval_count?: number } = {};
+    let buffer = "";
+    const decoder = new TextDecoder();
+    const read = (line: string) => {
+      if (!line.trim()) return;
+      const part = JSON.parse(line) as typeof last & {
+        response?: string;
+        error?: string;
+        logprobs?: { logprob: number }[];
+      };
+      if (part.error) throw new Error("The local model did not answer.");
+      if (!text && part.logprobs?.[0]) confidence = Math.exp(part.logprobs[0].logprob);
+      if (part.response) {
+        text += part.response;
+        options.onText?.(part.response);
+      }
+      last = part;
     };
-    if (part.error) throw new Error("The local model did not answer.");
-    if (!text && part.logprobs?.[0]) confidence = Math.exp(part.logprobs[0].logprob);
-    if (part.response) {
-      text += part.response;
-      options.onText?.(part.response);
+    const reader = response.body.getReader();
+    // Closing the connection is what makes Ollama stop writing.
+    const close = () => void reader.cancel().catch(() => undefined);
+    limit.signal.addEventListener("abort", close, { once: true });
+    if (limit.signal.aborted) close();
+    for (;;) {
+      const { done, value } = await Promise.race([reader.read(), stopped]);
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop()!;
+      lines.forEach(read);
     }
-    last = part;
-  };
-  for await (const chunk of response.body) {
-    buffer += decoder.decode(chunk as Uint8Array, { stream: true });
-    const lines = buffer.split("\n");
-    buffer = lines.pop()!;
-    lines.forEach(read);
+    limit.signal.throwIfAborted();
+    read(buffer);
+    return {
+      text: text.trim(),
+      confidence,
+      ms: Math.round(performance.now() - started),
+      tokens: { input: last.prompt_eval_count ?? 0, output: last.eval_count ?? 0 },
+      model: last.model ?? settings.model,
+    };
+  } finally {
+    clearTimeout(timer);
+    options.signal?.removeEventListener("abort", stop);
   }
-  read(buffer);
-  return {
-    text: text.trim(),
-    confidence,
-    ms: Math.round(performance.now() - started),
-    tokens: { input: last.prompt_eval_count ?? 0, output: last.eval_count ?? 0 },
-    model: last.model ?? settings.model,
-  };
 };

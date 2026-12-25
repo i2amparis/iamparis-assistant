@@ -3,7 +3,7 @@
 #   evals/try.sh NAME [dev|heldout]      with IAM_CLASSIFIER_PROVIDER=manual: without the model
 cd "$(dirname "$0")/.." || exit 1
 name=$1; set=${2:-dev}; port=${PORT:-8797}
-export PORT=$port IAM_CLASSIFIER_PROVIDER=${IAM_CLASSIFIER_PROVIDER:-ollama} OLLAMA_MODEL=qwen3:4b
+export PORT=$port IAM_CLASSIFIER_PROVIDER=${IAM_CLASSIFIER_PROVIDER:-ollama} OLLAMA_MODEL=qwen3:4b ASSISTANT_DEBUG=1 ASSISTANT_TURNS_PER_SESSION=8
 export DATABASE_PATH="$(mktemp -d)/try.db"; command -v cygpath >/dev/null && DATABASE_PATH=$(cygpath -m "$DATABASE_PATH")
 (cd apps/server && exec node --import tsx src/index.ts) > evals/.cache/server-$port.log 2>&1 & server=$!
 trap 'kill $server' EXIT
