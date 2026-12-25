@@ -28,7 +28,7 @@ export async function serve(root, port, env = {}) {
   const child = run(process.execPath, ["--import", "tsx", "src/index.ts"], {
     cwd: `${root}/apps/server`,
     stdio: ["ignore", out, out],
-    env: { ...process.env, PORT: String(port), DATABASE_PATH: db, IAM_CLASSIFIER_PROVIDER: "ollama", OLLAMA_MODEL: "qwen3:4b", ...env },
+    env: { ...process.env, PORT: String(port), DATABASE_PATH: db, ASSISTANT_DEBUG: "1", IAM_CLASSIFIER_PROVIDER: "ollama", OLLAMA_MODEL: "qwen3:4b", ...env },
   });
   const api = `http://127.0.0.1:${port}/api`;
   for (let i = 0; i < 120; i++) {

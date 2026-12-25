@@ -1,7 +1,7 @@
 // What happens when the person leaves in the middle of an answer.   node evals/modes/disconnect.mjs SNAPSHOT
 import { readFileSync, writeFileSync } from "node:fs";
 import { ask, fake, here, open, serve, sleep, stored } from "./lib.mjs";
-const root = process.argv[2];
+const [root, tag = ""] = process.argv.slice(2);
 const out = [];
 const say = (o) => (out.push(o), console.log(JSON.stringify(o)));
 const lines = (log, since) => readFileSync(log, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((l) => l.at >= since);
@@ -36,7 +36,7 @@ async function leave(name, api, log, text, when, watch) {
     storedLater: later.messages.map((m) => `${m.role}: ${m.text.slice(0, 110)}`),
   });
 }
-const log = (n) => { const f = here(`./results/log-disconnect-${n}.jsonl`); writeFileSync(f, ""); return f; };
+const log = (n) => { const f = here(`./results/${tag}log-disconnect-${n}.jsonl`); writeFileSync(f, ""); return f; };
 {
   const l = log("real");
   const model = await fake("ollama", 8741, "real", l);
@@ -70,5 +70,5 @@ const log = (n) => { const f = here(`./results/log-disconnect-${n}.jsonl`); writ
   say({ name: "eight people leave while the model hangs", ninthPerson: ninth.status, words: ninth.error ?? ninth.reply?.headline, othersGetInAfterMs: ninth.status === 200 ? 0 : (free ?? "not within 200 s") });
   s.stop(); model.kill();
 }
-writeFileSync(here("./results/disconnect.json"), JSON.stringify(out, null, 1));
+writeFileSync(here(`./results/${tag}disconnect.json`), JSON.stringify(out, null, 1));
 process.exit(0);
