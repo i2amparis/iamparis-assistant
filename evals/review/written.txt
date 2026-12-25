@@ -1,0 +1,14 @@
+
+what's in the 'Where is the EU headed?' study
+  before: The 'Where is the EU headed?' study is part of the PARIS REINFORCE project, which assesses where the EU is headed given its current climate policy. | It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector?
+  now:    The 'Where is the EU headed?' study is part of the PARIS REINFORCE project, which assesses where the EU is headed given its current climate policy. | It asks: What is the role of import dependency in Europe [1]? What is the role of Carbon Capture and Storage (CCS) [1]? What will the role of electrification be in the transport sector [1]?
+
+how do i cite the EU path to net zero study
+  before: Cite EU path to net zero as: Baptiste Boitier et al. (2023). | A multi-model analysis of the EU’s path to net zero. Joule. https://doi.org/10.1016/j.joule.2023.11.002 [1]. The study is peer-reviewed and has no licence [1].
+  now:    Cite EU path to net zero as: Baptiste Boitier et al. (2023). | A multi-model analysis of the EU’s path to net zero [1]. Joule. https://doi.org/10.1016/j.joule.2023.11.002 [1]. The study is peer-reviewed and has no licence [1].
+
+How do I upload our model results?
+  before: In Results, press Upload results. | Drop an IAMC file on the page: Excel or CSV, one sheet, up to 50 MB. Choose a study if you have one, and press Upload and assign [1].
+  now:    In Results, press Upload results. | Drop an IAMC file on the page: Excel or CSV, one sheet, up to 50 MB [1]. Choose a study if you have one, and press Upload and assign [1].
+
+55 written answers: 33 shown before, 33 shown now
