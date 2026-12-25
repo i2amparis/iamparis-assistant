@@ -1,0 +1,41 @@
+# 40 more questions (18 studies, 10 models, 7 tools, 5 general), written before write.ts was opened for the test of picked sentences. Judged on the first run, nothing fixed after.
+n.s01 | Do electric cars alone get transport to net zero?
+n.s02 | Why do land limits matter for forests as a climate solution?
+n.s03 | What did the plastic packaging study say about collection rates?
+n.s04 | Who pays for household solar in the Dutch case? | Which tariff works best there?
+n.s05 | Can recovery spending create jobs and cut emissions at the same time?
+n.s06 | What happens to European steelmaking if there is no border tax?
+n.s07 | Does the Rotterdam study look at hydrogen imports?
+n.s08 | What makes glass factories hard to clean up?
+n.s09 | Which is cheaper for Greece, a people-led or a central energy system?
+n.s10 | Is nuclear needed for a climate neutral Europe?
+n.s11 | How much land would carbon-free fuels from biomass take?
+n.s12 | What did stakeholders ask for in the EU workshop?
+n.s13 | Does recycling chemicals protect Germany from oil prices?
+n.s14 | How sure are the studies that coal has to go by 2040?
+n.s15 | What happens to European emissions without new policies, according to the EU headed study?
+n.s16 | Why does the Polish cement study talk about pipelines?
+n.s17 | What does cheaper finance do for solar power in Africa?
+n.s18 | Which cities could avoid the most CO2 with rooftop solar?
+n.m01 | What is the MESSAGE model?
+n.m02 | Can GCAM model water use?
+n.m03 | What is REMIND used for? | What does it leave out?
+n.m04 | How does EnergyPLAN work?
+n.m05 | Which model is good for studying jobs?
+n.m06 | What is WITCH?
+n.m07 | Does FORECAST assume that people behave rationally?
+n.m08 | How detailed is PROMETHEUS in time?
+n.m09 | What does DIVA say about sea level?
+n.m10 | Who built IMACLIM-China? | Which sectors does it have?
+n.t01 | What can I do with Climate Trace?
+n.t02 | Is there something that shows live CO2 of electricity? | How often is it updated?
+n.t03 | What is the Net Zero Tracker?
+n.t04 | A tool for teachers about climate policy
+n.t05 | Which app has data on renewables from IRENA?
+n.t06 | Does En-ROADS cost anything?
+n.t07 | What is the difference between Climate Watch and Climate Action Tracker?
+n.g01 | What does carbon neutral mean?
+n.g02 | Why do scenarios assume negative emissions?
+n.g03 | What is a soft link between models?
+n.g04 | How do researchers check that models agree?
+n.g05 | What is the difference between current policies and pledges?
