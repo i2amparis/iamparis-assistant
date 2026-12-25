@@ -1,22 +1,15 @@
 import type { Decision, Source } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
 import type { Passage } from "./knowledge.ts";
+import { headlineOf, pick, theirVoice } from "./pick.ts";
 import { verifyPrompt, writePrompt } from "./prompts.ts";
+import { sentencesOf, splitHeadline } from "./sentences.ts";
+export { sentencesOf, splitHeadline };
 
 export type Written = { headline: string; text: string; sources: Source[] };
 
 const numbersIn = (text: string) =>
   (text.replace(/\[\d+\]/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,(?=\d{3}\b)/g, ""));
-/**
- * The first sentence, and the rest. Abbreviations and decimals do not end a sentence. A source does,
- * whatever letter comes next, so that nothing can hide behind a sentence that is well supported.
- */
-export function splitHeadline(text: string): [string, string] {
-  const end = /(?:\[\d+\][.!?](?:\s*\[\d+\])*|[.!?](?:\s*\[\d+\])+)(?=\s+[^\s[])|[.!?](?=\s+[A-Z“"])/.exec(text.replace(/\b(e\.g|i\.e|etc|vs|approx|No|Fig|et al)\./g, (m) => m.replace(/\./g, "\u2024")));
-  if (!end) return [text.trim(), ""];
-  const at = end.index + end[0].length;
-  return [text.slice(0, at).trim(), text.slice(at).trim()];
-}
 /** About `words` words of a passage, cut at a sentence end. */
 export function excerpt(text: string, words: number): string {
   const sentences = text.replace(/\s+/g, " ").match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*\s*/g) ?? [text];
@@ -46,17 +39,6 @@ const addressesIn = (text: string): string[] =>
 const denies = /\b(no|not|none|never|neither|nothing|cannot|without)\b|n[’']t\b/i;
 
 const content = (text: string) => text.toLowerCase().match(/\p{L}{5,}/gu) ?? [];
-/** The sentences of an answer, each with the citations that follow it. */
-export const sentencesOf = (text: string) => {
-  const out: string[] = [];
-  for (let rest = text.trim(); rest; ) {
-    const [one, more] = splitHeadline(rest);
-    out.push(one);
-    rest = more;
-  }
-  return out;
-};
-
 /**
  * What is wrong with one written sentence; undefined when it can be shown. Every sentence is held
  * against the passages it cites, not against all of them: its numbers must be there, and most of
@@ -114,6 +96,65 @@ function renumber(text: string, passages: Passage[]): { text: string; sources: S
   return { text: out, sources: order.map((n, i) => sourceOf(passages[n - 1], i + 1)) };
 }
 
+/** How a study was done is told better in a few written sentences than by any one of the page's. */
+const asksMethod = /^(and |so )*(how (was|were|is|did|does|do)\b.*\b(done|modell?ed|made|works?|carried out|studied|study|group\w*|choose|chosen|calculat\w*|get|got)\b|explain\b|describe\b)|\blook at\W*$/i;
+const asksWhether = /^(and |so |but )*(is|are|was|were|do|does|did|can|could|will|would|should|has|have)\b/i;
+/** Facts from studies and data stories are shown in their own words; the rest is written. */
+const picksFrom = (question: string, [first]: Passage[]) => (first.kind === "study" || first.kind === "story") && first.id.includes(":") && !asksMethod.test(question.trim());
+
+/**
+ * The sentences that answer, in the words of the site. `none`: nothing on these pages answers, and
+ * nothing may be written instead. Undefined: not sure enough, so an answer is written.
+ */
+async function pickAnswer(
+  question: string,
+  passages: Passage[],
+  write: Complete,
+  trace: Decision[],
+  onText?: (sentence: string, headline: boolean) => void,
+  fits: (line: string) => boolean = () => true,
+): Promise<Written | "none" | undefined> {
+  // A model's page says what the model can do, not what was found.
+  passages = passages.filter((p) => p.kind === "study" || p.kind === "story");
+  const picked = await pick(question, passages, write);
+  const { lines } = picked;
+  const sure = picked.sure >= (lines.length ? 0.75 : 0.9) && (!lines.length || fits(lines[0].text));
+  // A written yes or no was false in one of three cases, a picked sentence in none.
+  const none = sure ? !lines.length : asksWhether.test(question.trim());
+  trace.push({
+    subject: "answer",
+    question: "Which sentences on these pages answer the question?",
+    options: passages.slice(0, 6).map((p) => ({ id: p.id, label: p.title, detail: p.text })),
+    choice: lines.length ? passages[lines[0].passage].id : undefined,
+    probabilities: {},
+    ms: picked.ms,
+    source: "ollama",
+    model: picked.model,
+    tokens: picked.tokens,
+    outcome: sure && lines.length ? "accepted" : "overruled",
+    reason: `The model picked ${picked.reply.trim() || "nothing"} (${Math.round(picked.sure * 100)}% sure). ${lines.map((l) => `“${l.text}”`).join(" ")}`,
+    state: question,
+  });
+  if (none) return "none";
+  if (!sure || !lines.length) return undefined;
+  const { headline, rest } = headlineOf(lines[0].text);
+  const cited = [...(rest ? [{ text: rest, passage: lines[0].passage }] : []), ...lines.slice(1)].map((l) => ({ ...l, text: theirVoice(l.text) }))
+    // An answer is read in a chat: what follows the headline stays under about 80 words.
+    .filter((l, i, all) => i === 0 || all.slice(0, i + 1).reduce((n, x) => n + x.text.split(/\s+/).length, 0) <= 80);
+  const order = [...new Set([lines[0].passage, ...cited.map((l) => l.passage)])];
+  const sources = order.map((n, i) => sourceOf(passages[n], i + 1));
+  onText?.(headline, true);
+  for (const l of cited) onText?.(l.text, false);
+  return { headline, text: cited.map((l) => `${l.text} [${order.indexOf(l.passage) + 1}]`).join(" ") || `Source: ${sources[0].title} [1].`, sources };
+}
+
+/** Only a sentence of the site that `fits`, or nothing: used where a chart is the other answer. */
+export async function quoteAnswer(question: string, passages: Passage[], write: Complete | undefined, trace: Decision[], fits: (line: string) => boolean): Promise<Written | undefined> {
+  if (!write || !passages.length) return undefined;
+  const picked = await pickAnswer(question, passages, write, trace, undefined, fits).catch(() => undefined);
+  return picked === "none" ? undefined : picked;
+}
+
 /**
  * An answer to an open question from at most three passages: written by the local model and checked,
  * or, when there is no model or the check fails, the best passage in its own words.
@@ -130,6 +171,14 @@ export async function writeAnswer(
 ): Promise<Written | undefined> {
   const used = passages.slice(0, 3).map((p) => ({ ...p, text: excerpt(p.text, 95) }));
   if (!used.length) return undefined;
+  if (write && picksFrom(question, passages))
+    try {
+      const picked = await pickAnswer(question, passages, write, trace, onText);
+      if (picked) return picked === "none" ? undefined : picked;
+    } catch {
+      // Without the model the best passage is quoted below, by the same rules as for writing.
+      write = undefined;
+    }
   let refused = "No local model is available.";
   let offline = true;
   if (write)

@@ -125,3 +125,23 @@ Before, wrong: p.04, p.08, p.26, p.28, p.30, p.33, p.34, p.39, p.40, p.41, p.42,
 - A tool is not found by a short form of its name (k.t09) or by everyday words for its subject (k.t10, k.t12); a model neither (k.m04, "farming").
 - A subject that the study does not treat gets its general findings (k.s12, jobs); a study described loosely gives a list or the wrong study (k.s13, k.s15).
 - buildings-transf, transp-transf and eu_china have no findings in words, and the answer to "main result" does not say so clearly.
+
+## fresh5, after picked sentences
+
+40 new questions (44 replies), written before the change, run once, judged once, nothing changed afterwards. The run was on commit d1d6b5b with this change, before the rewriting of follow-ups was added.
+
+| fresh5 | Replies | Good | Weak | Wrong |
+|---|---|---|---|---|
+| Studies | 19 | 6 | 4 | 9 |
+| Models | 12 | 8 | 0 | 4 |
+| Tools | 8 | 3 | 2 | 3 |
+| Platform and terms | 5 | 1 | 2 | 2 |
+| All | 44 | 18 | 8 | 18 |
+
+Weak: n.s01, n.s03, n.s07, n.s15, n.t04, n.t05, n.g03, n.g04. Wrong: n.s04.1, n.s04.2, n.s08, n.s10, n.s11, n.s12, n.s14, n.s17, n.s18, n.m03.2, n.m05, n.m07, n.m08, n.t02.1, n.t02.2, n.t07, n.g01, n.g02.
+
+This is no better than `fresh4` (27 good of 51); the questions differ, so the two do not measure the change. Three of the eight good model answers (MESSAGE, REMIND, WITCH) come from the rule for models that are not here, which was asked for before the run.
+
+- Study questions still get a chart, a list or a neighbouring sentence instead of an answer. The rule that a study's sentence beats a chart changed none of the 44.
+- n.m07 and n.m08 say "the model page does not say" although it does.
+- n.g02 is a false claim by free writing: one cement study is given as the reason for all scenarios.

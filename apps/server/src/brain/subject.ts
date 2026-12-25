@@ -256,3 +256,64 @@ export function fullModels(text: string): { models: { id: string; name: string }
 /** The project a text names, as the model pages spell it: "ENTICE" has models but no study yet. */
 export const projectNamed = (text: string): string | undefined =>
   [...new Set(modelIndex().flatMap((m) => m.projects))].find((p) => flat(text).includes(flat(p)));
+
+/** Well-known models that visitors ask for. Whether the site has one is looked up, not assumed. */
+const WELL_KNOWN =
+  /(?<!\b(?:error|this|an) )\b(MESSAGE(?:ix)?(?:-GLOBIOM)?|IMAGE|WITCH|REMIND(?:-MAgPIE)?|PRIMES|GLOBIOM|MAgPIE|COFFEE|EPPA|POLES|IMACLIM|FaIR|MAGICC|LEAP|DNE21\+?|PyPSA(?:-Eur)?|GAINS|CAPRI|GTAP|LUT-ESTM)(?![\w-])/;
+const inText = (name: string, text: string) =>
+  new RegExp(`(?<![\\w-])${name.replace(/[^\w]/g, "\\$&")}(?![\\w])`).test(text);
+/** Everyday words are model names only in capitals, or right before the word "model". */
+function wellKnown(text: string): string | undefined {
+  const exact = text === text.toUpperCase() && /\s/.test(text.trim()) ? undefined : WELL_KNOWN.exec(text)?.[1];
+  if (exact) return exact;
+  const before = /\b([\w-]+) model\b/i.exec(text)?.[1].toUpperCase();
+  return before && WELL_KNOWN.test(before) ? before : undefined;
+}
+/**
+ * A model, study or project named that the site does not have, with the site's models that speak of
+ * it or are spelled like it.
+ */
+export function missingName(text: string): { name: string; what: string; near: { id: string; name: string; why: "mentions" | "spelling" }[] } | undefined {
+  const known = wellKnown(text);
+  const other = /\b([A-Z][\w-]*[A-Z\d][\w-]*) (model|study|project)\b/.exec(text);
+  const name = known ?? other?.[1];
+  if (!name) return undefined;
+  const models = modelIndex();
+  // "REMIND" is not REMIND-MFA, but NEMESIS is NEMESIS 5.0 and AIM is AIM/Enduse.
+  const first = (m: { name: string }) => m.name.split(/[\s_/]/)[0].toLowerCase();
+  const low = name.toLowerCase();
+  if (models.some((m) => first(m) === low || flat(text).includes(flat(m.name)))) return undefined;
+  if (low !== "remind" && models.some((m) => first(m).split("-")[0] === low)) return undefined;
+  const speaking = searchKnowledge(name, { limit: 40 }).filter((h) => inText(name, `${h.passage.title} ${h.passage.text}`));
+  // A name that is not a known model's is only missing when no page has it at all.
+  if (!known && (speaking.length || projectNamed(name) || modelsNamed(name).length)) return undefined;
+  const mentions = speaking
+    .filter((h) => h.passage.model && !/references/.test(h.passage.id))
+    .map((h) => h.passage.model!);
+  const spelled = models.filter((m) => low.length >= 6 && first(m).slice(0, 6) === low.slice(0, 6)).map((m) => m.id);
+  const near = [...new Set([...mentions, ...spelled])].flatMap((id) => {
+    const m = models.find((x) => x.id === id);
+    return m ? [{ id, name: m.name, why: mentions.includes(id) ? ("mentions" as const) : ("spelling" as const) }] : [];
+  });
+  return { name, what: known ? "model" : other![2], near: near.slice(0, 3) };
+}
+
+/** What a question asks about, beyond places, years, amounts and the words of asking. */
+const ASKING =
+  /^(how|much|many|what|which|will|would|does|do|did|is|are|was|were|can|could|should|the|and|for|from|with|when|where|than|that|this|there|their|have|has|been|being|by|to|in|on|of|at|if|all|its|it|we|our|need|needs|going|get|reach|be|year|years|share|total|level|levels|amount|number|numbers|results?|future|expected|projected|change|changes?|increase|decrease|grow|growth|fall|falls|rise|high|higher|low|lower|more|less|most|use|uses|used|using|show|tell|give|about|until|over|per|emit|emits|produce|produces|come|comes|countries|country|world|global\w*|europe\w*|protect|make|makes|say|says|happens?|under|today|already|fast|far|big|mean|\d+)$/;
+export const askedWords = (text: string): string[] => [
+  ...new Set((text.toLowerCase().match(/[\p{L}\d]+/gu) ?? []).filter((w) => w.length > 2 && !ASKING.test(w))),
+];
+/** "green" is not "greenhouse", but "pledges" is "pledged". */
+const has = (word: string, text: string) =>
+  wordsOf(text.replace(/[|_]/g, " ")).some((w) => (word.length > 5 ? w.startsWith(word.slice(0, 5)) : w.replace(/s$/, "") === word.replace(/s$/, "")));
+/** The words of the question that a chart's variable, place, scenarios and study do not have. */
+export const uncovered = (text: string, shown: string): string[] => askedWords(text).filter((w) => !has(w, shown));
+/**
+ * A sentence speaks of what the chart lacks: one such word when its page is a clear match for the
+ * question, otherwise at least half of them.
+ */
+export const speaksOf = (sentence: string, lacking: string[], clear: boolean): boolean => {
+  const told = lacking.filter((w) => has(w, sentence)).length;
+  return told > 0 && (clear || told * 2 >= lacking.length);
+};

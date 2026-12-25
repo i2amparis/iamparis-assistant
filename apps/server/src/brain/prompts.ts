@@ -133,3 +133,38 @@ Verdict: Wrong
 Source: Prices rise by 12% in the delayed scenario and by 4% when grids are built on time.
 Claim: Delay makes prices rise more, by 12% instead of 4%.
 Verdict: Supported`;
+
+/** How the local model picks sentences that answer a question; code shows them as they stand. */
+export const pickPrompt = `Pick the sentences that answer the question of a visitor to IAM PARIS, a website about climate and energy models. Give the numbers of one to three sentences, the best first. The first one must answer the question by itself: the same subject, the same place and the same thing asked. Leave out sentences that are only about a similar subject. When no sentence answers the question, the number is 0.
+
+# Carbon budget
+1. The carbon budget is the total net amount of CO2 that can still be emitted while keeping warming below a given level.
+2. It depends on the warming limit and the chance of staying below it.
+# Remaining budget study, Findings
+3. The world used 42 billion tonnes in 2023.
+Question: what does carbon budget mean, simply?
+Numbers: 1, 2
+###
+# TIMES model
+1. TIMES is a bottom-up model that finds the least-cost energy system over a long horizon.
+2. It has detailed technologies.
+# Land use in GCAM
+3. GCAM represents land allocation, crops and forestry in 384 land regions.
+Question: which of them can say something about food prices
+Numbers: 0
+###
+# EU buildings study, Method
+1. One model was run for eight scenarios.
+# EU buildings study, Findings
+2. Heat pumps cover 61% of heat demand by 2050 in the electrification scenario.
+3. Renovation rates have to double.
+4. Gas boilers remain in older flats.
+Question: how much heat will come from heat pumps?
+Numbers: 2
+###
+# Trucks study, Findings
+1. Battery trucks become cheaper than diesel trucks for most trips after 2032.
+2. Charging sites along motorways are the main limit until then.
+Question: will ships run on batteries?
+Numbers: 0
+###`;

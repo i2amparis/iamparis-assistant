@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  missingName,
   modelStep,
   scopeWords,
+  speaksOf,
   subjectWords,
   toolInstead,
   toolNamed,
   toolStep,
   toolWanted,
+  uncovered,
   unstated,
   yesHolds,
 } from "./subject.ts";
@@ -114,4 +117,35 @@ it("takes only words a coverage list knows for the subject of a list of models",
   ])
     expect(subjectWords(filler.split(" "), lists), filler).toEqual([]);
   expect(subjectWords(["transport"], lists)).toEqual(["transport"]);
+});
+
+describe("names the site does not have", () => {
+  it("says which models are missing, with the nearest here", () => {
+    const near = (q: string) => missingName(q)?.near.map((m) => m.name);
+    expect(near("What is the IMAGE model?")).toEqual(["GLOBIO"]);
+    expect(near("Tell me about GLOBIOM")).toEqual(["GLOBIO"]);
+    expect(near("What is REMIND used for?")).toEqual(["REMIND-MFA"]);
+    expect(missingName("what is the witch model")).toMatchObject({ name: "WITCH", near: [] });
+    expect(missingName("Tell me about the ZORBA project")).toMatchObject({ what: "project" });
+  });
+  it.each([
+    "What is NEMESIS?",
+    "What is REMIND-MFA?",
+    "What is the TIMES model?",
+    "What does the ENTICE project do?",
+    "Tell me about the EU project",
+    "Show me the image of the chart",
+    "I got an error MESSAGE",
+    "remind me what NDC means",
+  ])("leaves alone: %s", (q) => expect(missingName(q)).toBeUndefined());
+});
+
+it("knows when a chart lacks what was asked and a sentence has it", () => {
+  const q = "Will heat pumps lower the energy use of homes in Greece?";
+  const lacking = uncovered(q, "Final Energy|Residential Energy use of homes Greece");
+  expect(lacking).toEqual(["heat", "pumps"]);
+  expect(speaksOf("Heat pumps lower the energy use of homes.", lacking, false)).toBe(true);
+  expect(speaksOf("Homes use a third of all energy.", lacking, true)).toBe(false);
+  expect(uncovered("Will hydrogen be green?", "Hydrogen greenhouse")).toEqual(["green"]);
+  expect(uncovered("CO2 emissions in the EU in 2050", "Emissions|CO2 EU")).toEqual([]);
 });
