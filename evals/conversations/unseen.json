@@ -1,0 +1,546 @@
+{
+ "about": "20 conversations written before the third round of fixes, by the judge, without looking at the code. Run once, at the end.",
+ "conversations": [
+  {
+   "id": "c61",
+   "persona": "city planner",
+   "turns": [
+    {
+     "text": "we run a bus fleet, what happens to oil demand in transport",
+     "want": "Oil or energy use in transport, probably world, with place offered."
+    },
+    {
+     "text": "europe please",
+     "want": "Same for the EU."
+    },
+    {
+     "text": "is that a lot compared to electricity",
+     "want": "Electricity in EU transport next to oil."
+    },
+    {
+     "text": "and beyond 2050?",
+     "want": "Says whether results go past 2050 and gives them if so."
+    },
+    {
+     "text": "ok where can i download it",
+     "want": "Data download route (CSV in the Studio)."
+    }
+   ]
+  },
+  {
+   "id": "c62",
+   "persona": "journalist on deadline",
+   "turns": [
+    {
+     "text": "quick one: is the world on track for net zero by 2050",
+     "want": "No, with figures."
+    },
+    {
+     "text": "how far off",
+     "want": "Remaining emissions in 2050."
+    },
+    {
+     "text": "who says that",
+     "want": "Names study and models."
+    },
+    {
+     "text": "has it been peer reviewed",
+     "want": "Says what the site states about publications, or that it does not say."
+    },
+    {
+     "text": "can I quote you",
+     "want": "Quote the study, not the assistant; how to credit."
+    }
+   ]
+  },
+  {
+   "id": "c63",
+   "persona": "student",
+   "context": {
+    "path": "/models"
+   },
+   "turns": [
+    {
+     "text": "which of these is best for looking at land use",
+     "want": "Models that cover land use."
+    },
+    {
+     "text": "tell me more about the first",
+     "want": "Describes the first model listed."
+    },
+    {
+     "text": "who made it",
+     "want": "Developer of that model."
+    },
+    {
+     "text": "is there a similar one",
+     "want": "Another land use model."
+    },
+    {
+     "text": "whats the difference between them",
+     "want": "Difference of those two."
+    }
+   ]
+  },
+  {
+   "id": "c64",
+   "persona": "energy analyst",
+   "turns": [
+    {
+     "text": "Wind capacity Germany 2030 vs 2040",
+     "want": "Both years for Germany."
+    },
+    {
+     "text": "Add France",
+     "want": "Germany and France."
+    },
+    {
+     "text": "Which grows faster?",
+     "want": "Names one with growth."
+    },
+    {
+     "text": "Drop Germany",
+     "want": "France alone."
+    },
+    {
+     "text": "What about offshore only",
+     "want": "Offshore wind for France or says it is not split."
+    },
+    {
+     "text": "Back to total wind",
+     "want": "Total wind, France."
+    }
+   ]
+  },
+  {
+   "id": "c65",
+   "persona": "retired teacher",
+   "turns": [
+    {
+     "text": "My grandson says the climate models are all wrong. Are they?",
+     "want": "Fair answer on uncertainty and what models are for."
+    },
+    {
+     "text": "But how do you know they are any good?",
+     "want": "Validation, model comparison, harmonisation."
+    },
+    {
+     "text": "Can you show me an example where they disagree",
+     "want": "A real result with wide spread."
+    },
+    {
+     "text": "Why do they disagree there",
+     "want": "Reasons for model differences."
+    },
+    {
+     "text": "Thank you dear",
+     "want": "Kind close."
+    }
+   ]
+  },
+  {
+   "id": "c66",
+   "persona": "policy officer",
+   "context": {
+    "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions"
+   },
+   "turns": [
+    {
+     "text": "summarise this in two sentences",
+     "want": "Short summary of Post-Glasgow targets."
+    },
+    {
+     "text": "what's the main message for India",
+     "want": "India results or says what the study says on India."
+    },
+    {
+     "text": "and Brazil",
+     "want": "Same for Brazil."
+    },
+    {
+     "text": "which scenario is most ambitious",
+     "want": "Names it for this study."
+    },
+    {
+     "text": "show me emissions in that scenario",
+     "want": "Emissions in that scenario of this study."
+    }
+   ]
+  },
+  {
+   "id": "c67",
+   "persona": "investor",
+   "turns": [
+    {
+     "text": "where will solar grow the most",
+     "want": "Ranking of regions or countries by solar growth."
+    },
+    {
+     "text": "and in absolute numbers",
+     "want": "Growth in absolute terms."
+    },
+    {
+     "text": "so should I put my money there",
+     "want": "Declines investment advice kindly, offers data."
+    },
+    {
+     "text": "ok, what drives it then",
+     "want": "Reasons from the results or studies."
+    },
+    {
+     "text": "policy or cost?",
+     "want": "Current policies against NDC or cost figures."
+    }
+   ]
+  },
+  {
+   "id": "c68",
+   "persona": "developer",
+   "turns": [
+    {
+     "text": "do you have an API",
+     "want": "Says how data can be reached."
+    },
+    {
+     "text": "how do i filter by region",
+     "want": "Explains filter or points to docs/Studio."
+    },
+    {
+     "text": "python example?",
+     "want": "Honest: gives or points to what exists."
+    },
+    {
+     "text": "what's the variable name for solar electricity",
+     "want": "Secondary Energy|Electricity|Solar or the like."
+    },
+    {
+     "text": "and its unit",
+     "want": "EJ/yr."
+    }
+   ]
+  },
+  {
+   "id": "c69",
+   "persona": "NGO campaigner",
+   "turns": [
+    {
+     "text": "which countries are doing the worst on emissions",
+     "want": "Ranking of emitters."
+    },
+    {
+     "text": "not total, per person",
+     "want": "Per person ranking."
+    },
+    {
+     "text": "and who improved",
+     "want": "Largest fall."
+    },
+    {
+     "text": "what about Poland",
+     "want": "Poland, same subject."
+    },
+    {
+     "text": "is their coal going away",
+     "want": "Coal in Poland."
+    }
+   ]
+  },
+  {
+   "id": "c70",
+   "persona": "chemistry phd",
+   "turns": [
+    {
+     "text": "Is hydrogen used in industry in your scenarios?",
+     "want": "Hydrogen in industry final energy."
+    },
+    {
+     "text": "How much, and by when?",
+     "want": "Amounts by year."
+    },
+    {
+     "text": "Which model is most optimistic about it?",
+     "want": "Names the highest model."
+    },
+    {
+     "text": "What does that model assume?",
+     "want": "Assumptions or description of that model."
+    },
+    {
+     "text": "Compare with one that's pessimistic",
+     "want": "That model against the lowest."
+    }
+   ]
+  },
+  {
+   "id": "c71",
+   "persona": "tourist, small talk",
+   "turns": [
+    {
+     "text": "yo",
+     "want": "Greets and offers."
+    },
+    {
+     "text": "what is this site for",
+     "want": "IAM PARIS purpose."
+    },
+    {
+     "text": "who pays for all this",
+     "want": "Funders."
+    },
+    {
+     "text": "boring. anything fun?",
+     "want": "Games or simulators."
+    },
+    {
+     "text": "ok ill try the second",
+     "want": "Opens or describes second item."
+    },
+    {
+     "text": "bye",
+     "want": "Close."
+    }
+   ]
+  },
+  {
+   "id": "c72",
+   "persona": "Italian speaker",
+   "turns": [
+    {
+     "text": "quante emissioni ha l'Italia?",
+     "want": "CO2 emissions in Italy, in English."
+    },
+    {
+     "text": "e la Francia?",
+     "want": "France."
+    },
+    {
+     "text": "grazie, e nel 2030?",
+     "want": "2030, France."
+    },
+    {
+     "text": "perché scendono?",
+     "want": "Why they fall."
+    }
+   ]
+  },
+  {
+   "id": "c73",
+   "persona": "PhD applicant",
+   "context": {
+    "path": "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions"
+   },
+   "turns": [
+    {
+     "text": "what is this study about",
+     "want": "Describes it."
+    },
+    {
+     "text": "who did it",
+     "want": "Project or institutions."
+    },
+    {
+     "text": "which models",
+     "want": "Its models."
+    },
+    {
+     "text": "does it look at diets",
+     "want": "Yes, diets."
+    },
+    {
+     "text": "what else have they published",
+     "want": "Other studies of the project."
+    },
+    {
+     "text": "the most recent one",
+     "want": "One of these."
+    }
+   ]
+  },
+  {
+   "id": "c74",
+   "persona": "energy ministry, Kenya",
+   "turns": [
+    {
+     "text": "What do you have for Kenya?",
+     "want": "Says Kenya alone or its region Africa."
+    },
+    {
+     "text": "Is there anything on electricity access",
+     "want": "Honest on access, nearest."
+    },
+    {
+     "text": "ok then electricity demand in Africa",
+     "want": "Data for Africa."
+    },
+    {
+     "text": "double by when?",
+     "want": "Year when it doubles."
+    },
+    {
+     "text": "under stronger policy too?",
+     "want": "NDC pledges."
+    }
+   ]
+  },
+  {
+   "id": "c75",
+   "persona": "sceptic",
+   "turns": [
+    {
+     "text": "gas is clean why are you against it",
+     "want": "Neutral: site presents model results; gas figures."
+    },
+    {
+     "text": "so does it go up or down",
+     "want": "Gas trend."
+    },
+    {
+     "text": "in europe?",
+     "want": "EU gas."
+    },
+    {
+     "text": "that cant be right",
+     "want": "Explains where it comes from, how to check, other models."
+    },
+    {
+     "text": "which model is the odd one out",
+     "want": "Names the outlier."
+    }
+   ]
+  },
+  {
+   "id": "c76",
+   "persona": "consultant",
+   "turns": [
+    {
+     "text": "carbon price EU 2030, 2040, 2050",
+     "want": "Three figures."
+    },
+    {
+     "text": "in euros",
+     "want": "Unit is US dollars of 2010; no exchange rate."
+    },
+    {
+     "text": "NDC scenario",
+     "want": "Under NDC pledges."
+    },
+    {
+     "text": "put it in a table",
+     "want": "A table."
+    },
+    {
+     "text": "which study is it",
+     "want": "Names study."
+    },
+    {
+     "text": "any newer one?",
+     "want": "Other studies with carbon price or says."
+    }
+   ]
+  },
+  {
+   "id": "c77",
+   "persona": "school pupil",
+   "turns": [
+    {
+     "text": "what is a scenario",
+     "want": "Definition."
+    },
+    {
+     "text": "give me one example",
+     "want": "An example scenario."
+    },
+    {
+     "text": "what happens to the temperature in it",
+     "want": "Temperature or says not published."
+    },
+    {
+     "text": "is that bad",
+     "want": "Context, honest."
+    },
+    {
+     "text": "what can i do to help",
+     "want": "Kind, says not a personal advice tool, offers study on lifestyles."
+    }
+   ]
+  },
+  {
+   "id": "c78",
+   "persona": "modeller",
+   "turns": [
+    {
+     "text": "I want to add my model to the platform",
+     "want": "How to submit / contact."
+    },
+    {
+     "text": "what do you need from me",
+     "want": "Requirements or contact."
+    },
+    {
+     "text": "which template",
+     "want": "Data template or contact."
+    },
+    {
+     "text": "is there a deadline",
+     "want": "Says not stated; contact."
+    },
+    {
+     "text": "who do i talk to",
+     "want": "Contact."
+    }
+   ]
+  },
+  {
+   "id": "c79",
+   "persona": "civil servant, Greece",
+   "turns": [
+    {
+     "text": "Greek electricity mix 2050",
+     "want": "Mix for Greece."
+    },
+    {
+     "text": "how much of it is renewable",
+     "want": "Share."
+    },
+    {
+     "text": "and today",
+     "want": "2020/2025 share."
+    },
+    {
+     "text": "same for Portugal please",
+     "want": "Portugal."
+    },
+    {
+     "text": "which of the two is greener",
+     "want": "Compares both."
+    }
+   ]
+  },
+  {
+   "id": "c80",
+   "persona": "typo writer",
+   "turns": [
+    {
+     "text": "elektricity prise in polend",
+     "want": "Electricity price in Poland."
+    },
+    {
+     "text": "wy so hi",
+     "want": "Reason or honest."
+    },
+    {
+     "text": "compair wit czech",
+     "want": "Poland and Czechia."
+    },
+    {
+     "text": "wat about 2040",
+     "want": "2040 for both."
+    },
+    {
+     "text": "tnx",
+     "want": "Close."
+    }
+   ]
+  }
+ ]
+}
