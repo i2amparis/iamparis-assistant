@@ -2,7 +2,7 @@ c37 ngo
 
 1> are current pledges enough
   want: Says pledges fall short or not of the goals, with evidence.
-[result 803ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+[result 1798ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -15,14 +15,20 @@ Models differ from each other by more than that, so read the difference with car
 
 2> what's missing
   want: Says how large the gap is or which action is missing.
-[answer 4ms] **Write to the team: the site has no public form for adding a model or a tool.** Send a feature request on the contact page with the model or tool's name, a link and who maintains it. The same goes for corrections to a model's documentation.
-  sources: Contact | Models | Apps
-  next: How do I contact you? | How many models are there?
-  read as: (fixed route) answer:add-model
+[result 1898ms] **I cannot work out “what's missing” from these results; this is what they do show.** Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies. Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 36.8 , 39.2 , +7% , 28.3 to 44.2 // NDC pledges , 36.7 , 33.1 , −10% , 25 to 41.7
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare CO2 emissions in World with the world}
+  read as: data | compare | CO2 emissions | World | - | current policies, NDC pledges | -   [The model wrote: data | compare | CO2 emissions | World | - | current policies, NDC pledges | -]
 
 3> which countries are behind
   want: Names countries or says it is not ranked, with nearest tool or data.
-[result 1071ms] **India is the highest of the six on CO2 emissions in 2050, at 7.5 billion tonnes, against 1 for Saudi Arabia under current policies.** In between: China at 7.4, the United States at 3.9 and Russia at 2.1 billion tonnes [1].
+[result 2587ms] **India is the highest of the six on CO2 emissions in 2050, at 7.5 billion tonnes, against 1 for Saudi Arabia under current policies.** In between: China at 7.4, the United States at 3.9 and Russia at 2.1 billion tonnes [1].
   chart: CO2 emissions: China, India, the United States, Russia, Indonesia and Saudi Arabia billion tonnes of CO2 a year 6 lines: China; India; The United States; Russia; Indonesia; Saudi Arabia
   table: Region , 2020 , 2050 , Change // India , 2.74 , 7.5 , +174% // China , 10.3 , 7.42 , −28% // The United States , 4.7 , 3.9 , −17% // Russia , 1.87 , 2.05 , +10% // Indonesia , 0.496 , 1.1 , +121% // Saudi Arabia , 0.585 , 0.998 , +71%
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=6 regions · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
@@ -34,7 +40,7 @@ Models differ from each other by more than that, so read the difference with car
 
 4> show me the gap
   want: Shows pledges against a 1.5 or 2 °C path or against current policies.
-[result 619ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+[result 1630ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -47,7 +53,7 @@ Models differ from each other by more than that, so read the difference with car
 
 5> in 2035
   want: Same difference in 2035.
-[result 513ms] **Global CO2 emissions in 2035 are about 8% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 38 billion tonnes (range 37 to 40) under current policies and 35 (34 to 38) under NDC pledges [1]. All four models give the higher figure under current policies.
+[result 2092ms] **Global CO2 emissions in 2035 are about 8% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 38 billion tonnes (range 37 to 40) under current policies and 35 (34 to 38) under NDC pledges [1]. All four models give the higher figure under current policies.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges

@@ -2,7 +2,7 @@ c01 policy
 
 1> CO2 emissions in Italy in 2030
   want: Gives the 2030 level or model range for Italy with scenario and unit.
-[result 2005ms] **CO2 emissions in Italy fall to about 340 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 6% lower than in 2020.
+[result 1813ms] **CO2 emissions in Italy fall to about 340 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 6% lower than in 2020.
 
 Under NDC pledges the 2030 figure is lower, at 325 million tonnes.
   chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -14,7 +14,7 @@ Under NDC pledges the 2030 figure is lower, at 325 million tonnes.
 
 2> and for Poland?
   want: Same quantity and year for Poland.
-[result 886ms] **CO2 emissions in Poland fall to about 246 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 13% lower than in 2020.
+[result 1298ms] **CO2 emissions in Poland fall to about 246 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 13% lower than in 2020.
 
 Under NDC pledges the 2030 figure is lower, at 233 million tonnes.
   chart: CO2 emissions in Poland million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -26,7 +26,7 @@ Under NDC pledges the 2030 figure is lower, at 233 million tonnes.
 
 3> and Romania
   want: Same quantity and year for Romania, or says it is missing and offers the nearest.
-[result 588ms] **CO2 emissions in Romania fall to about 70 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 11% lower than in 2020.
+[result 1069ms] **CO2 emissions in Romania fall to about 70 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 11% lower than in 2020.
 
 Under NDC pledges the 2030 figure is lower, at 67 million tonnes.
   chart: CO2 emissions in Romania million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -38,7 +38,7 @@ Under NDC pledges the 2030 figure is lower, at 67 million tonnes.
 
 4> in percent since 2020
   want: States the percentage change 2020 to 2030 for Romania.
-[result 299ms] **CO2 emissions in Romania change by −18% between 2020 and 2050 under current policies.** It comes from E3ME, the one model with both years [1].
+[result 186ms] **CO2 emissions in Romania change by −18% between 2020 and 2050 under current policies.** It comes from E3ME, the one model with both years [1].
   chart: CO2 emissions in Romania million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
   sources: Where is the world headed?
@@ -48,7 +48,7 @@ Under NDC pledges the 2030 figure is lower, at 67 million tonnes.
 
 5> compare the three
   want: Puts Italy, Poland and Romania side by side in 2030.
-[result 224ms] **Italy is the highest of the three on CO2 emissions in 2050, at 282 million tonnes, against 64 for Romania under current policies.** In between: Poland at 163 million tonnes [1].
+[result 182ms] **Italy is the highest of the three on CO2 emissions in 2050, at 282 million tonnes, against 64 for Romania under current policies.** In between: Poland at 163 million tonnes [1].
   chart: CO2 emissions: Romania, Poland and Italy million tonnes of CO2 a year 3 lines: Romania; Poland; Italy
   table: Region , 2020 , 2050 , Change // Italy , 362 , 282 , −22% // Poland , 282 , 163 , −42% // Romania , 78.2 , 64.4 , −18%
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania, Poland, Italy · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050
@@ -59,7 +59,7 @@ Under NDC pledges the 2030 figure is lower, at 67 million tonnes.
 
 6> which one cuts the most?
   want: Names the country with the largest cut among the three.
-[result 321ms] **CO2 emissions in Poland fall by 42% between 2020 and 2050 under current policies, the largest cut of the three.** Italy falls by 22% and Romania falls by 18% [1].
+[result 194ms] **CO2 emissions in Poland fall by 42% between 2020 and 2050 under current policies, the largest cut of the three.** Italy falls by 22% and Romania falls by 18% [1].
   chart: CO2 emissions: Romania, Poland and Italy million tonnes of CO2 a year 3 lines: Romania; Poland; Italy
   table: Region , 2020 , 2050 , Change // Italy , 362 , 282 , −22% // Poland , 282 , 163 , −42% // Romania , 78.2 , 64.4 , −18%
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Romania, Poland, Italy · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050

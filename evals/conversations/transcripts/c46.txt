@@ -2,7 +2,7 @@ c46 investor
 
 1> investment in renewables EU
   want: Investment in renewables or power supply in the EU.
-[result 2208ms] **Investment in renewables other than biomass power in the EU falls by about 10% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $115 to $103 billion [1]. The low point comes earlier, around 2025.
+[result 2009ms] **Investment in renewables other than biomass power in the EU falls by about 10% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $115 to $103 billion [1]. The low point comes earlier, around 2025.
   chart: Investment in renewables other than biomass power in the EU billion US dollars a year 1 lines: E3ME
   scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050
   notes: Money is in 2010 US dollars. / GCAM reports this in another unit and is left out.
@@ -13,46 +13,44 @@ c46 investor
 
 2> per year or total?
   want: States the unit: per year.
-[result 3719ms] **Investment in renewables other than biomass power in the EU falls by about 10% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $115 to $103 billion [1]. The low point comes earlier, around 2025.
+[result 1793ms] **I cannot work out “per year or total?” from these results; this is what they do show.** Investment in renewables other than biomass power in the EU falls by about 10% between 2020 and 2050 under current policies, according to E3ME. It is the only model that covers this, going from $115 to $103 billion [1]. The low point comes earlier, around 2025.
   chart: Investment in renewables other than biomass power in the EU billion US dollars a year 1 lines: E3ME
   scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME · ~scenario=Current policies · ~years=2010 to 2050
   notes: Money is in 2010 US dollars. / GCAM reports this in another unit and is left out.
   sources: Where is the EU headed?
   actions: Open in the Studio
-  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare renewable energy investment in EU with the world}
   read as: data | trend | renewable energy investment | EU | - | - | -   [The model wrote: data | trend | renewable energy investment | EU | - | - | -]
 
 3> after 2040
   want: Same after 2040.
-[result 2983ms] **Investment in renewables other than biomass power in the EU grows by about 21% between 2040 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $85 to $103 billion [1].
+[result 1505ms] **Investment in renewables other than biomass power in the EU grows by about 21% between 2040 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $85 to $103 billion [1].
   chart: Investment in renewables other than biomass power in the EU billion US dollars a year 1 lines: E3ME
   scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME · ~scenario=Current policies · years=2040 to 2050
   notes: Money is in 2010 US dollars. / GCAM reports this in another unit and is left out.
   sources: Where is the EU headed?
   actions: Open in the Studio
   next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
-  read as: data | trend | renewable energy investment | EU | - | - | 2040-2050   [The model wrote: data | trend | renewable energy investment | EU | - | - | 2040-2050]
+  read as: data | trend | renewable energy investment | EU | - | - | 2040-2100   [The model wrote: data | trend | renewable energy investment | EU | - | - | 2040-2050]
 
 4> and in grids
   want: Investment in networks for the EU.
-[result 2970ms] **Investment in renewables other than biomass power in the EU grows by about 21% between 2040 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from $85 to $103 billion [1].
+[result 1917ms] **I cannot work out “and in grids” from these results; this is what they do show.** Investment in renewables other than biomass power in the EU grows by about 21% between 2040 and 2050 under current policies, according to E3ME. It is the only model that covers this, going from $85 to $103 billion [1].
   chart: Investment in renewables other than biomass power in the EU billion US dollars a year 1 lines: E3ME
   scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME · ~scenario=Current policies · years=2040 to 2050
   notes: Money is in 2010 US dollars. / GCAM reports this in another unit and is left out.
   sources: Where is the EU headed?
   actions: Open in the Studio
-  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
-  read as: data | trend | renewable energy investment in grids | EU | - | - | 2040-2050   [The model wrote: data | trend | renewable energy investment in grids | EU | - | - | 2040-2050]
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare renewable energy investment in EU with the world}
+  read as: data | trend | renewable energy investment in grids | EU | - | - | 2040-2100   [The model wrote: data | trend | renewable energy investment in grids | EU | - | - | 2040-2100]
 
 5> is that enough for net zero
   want: Links to net zero scenarios or says what the models show.
-[result 2098ms] **None of the six models reaches net zero CO2 emissions in the EU by 2050 under current policies.** This study has no “renewable energy investment in grids” scenario for this, so its main ones are shown.
-
-The closest, GCAM, still emits 0.94 billion tonnes in 2050 [1]. EU-TIMES is furthest away, at 2.4 billion tonnes.
-  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
-  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2050 , 0.94 in 2050 // MUSE , Not by 2050 , 1.1 in 2050 // NEMESIS , Not by 2050 , 2.2 in 2050 // GEMINI-E3 , Not by 2050 , 2.3 in 2050 // E3ME , Not by 2050 , 2.4 in 2050 // EU-TIMES , Not by 2050 , 2.4 in 2050
-  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040 to 2050
+[result 94ms] **The results give numbers; whether that is enough is a judgement they do not make.** Figures per person, the change since 2020 and the scenarios with stronger policy are the usual ways to weigh it [1].
+  chart: Investment in renewables other than biomass power in the EU billion US dollars a year 1 lines: E3ME
+  scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME · ~scenario=Current policies · years=2040 to 2050
+  notes: Money is in 2010 US dollars. / GCAM reports this in another unit and is left out.
   sources: Where is the EU headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
-  read as: data | when | net zero | EU | - | renewable energy investment in grids | 2040-2050   [The model wrote: data | when | net zero | EU | - | renewable energy investment in grids | 2040-2050]
+  next: Per person | Which falls fastest? {in percent since 2020} | Is there a tool about fair shares? {Is there a tool about equity and fair shares?}
+  read as: (fixed route) study:eu-headed, variable:Investment|Energy Supply|Electricity|Non-Biomass Renewables

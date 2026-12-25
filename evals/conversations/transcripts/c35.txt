@@ -2,14 +2,14 @@ c35 modeller
 
 1> Which studies use GCAM?
   want: Lists studies that use GCAM.
-[answer 5ms] **GCAM is used in 13 studies on IAM PARIS.** 
+[answer 4ms] **GCAM is used in 13 studies on IAM PARIS.** 
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); EU path to net zero (/results/paris-reinforce/e
   next: What is GCAM? | What does GCAM cover? | CO2 emissions in the EU from GCAM
   read as: (fixed route) 
 
 2> the last one
   want: Tells about the last study listed.
-[result 772ms] **CO2 emissions in the EU27 fall by 27 to 34% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** EU-TIMES goes from 2.7 to 2 billion tonnes; NEMESIS goes from 2.7 to 1.8 billion tonnes [1].
+[result 1569ms] **CO2 emissions in the EU27 fall by 27 to 34% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** EU-TIMES goes from 2.7 to 2 billion tonnes; NEMESIS goes from 2.7 to 1.8 billion tonnes [1].
 
 In the “Net zero with EU policies” scenario the two give −0.028 to 0.032 billion tonnes.
   chart: CO2 emissions in the EU27 billion tonnes of CO2 a year 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
@@ -21,21 +21,21 @@ In the “Net zero with EU policies” scenario the two give −0.028 to 0.032 b
 
 3> what variables does it have
   want: Lists the variables of that study.
-[answer 4ms] **Mostly emissions, energy use and supply, electricity, prices, investment and economic output, by model, scenario, region and year.** Each study reports its own set, and its Data page shows all of them as a tree. Ask here in ordinary words, for example for solar electricity in the EU in 2050.
+[answer 2060ms] **Mostly emissions, energy use and supply, electricity, prices, investment and economic output, by model, scenario, region and year.** Each study reports its own set, and its Data page shows all of them as a tree. Ask here in ordinary words, for example for solar electricity in the EU in 2050.
   sources: Results | Studio
   next: Electricity from solar in the EU in 2050 | How do I download the data? | Which countries are covered?
-  read as: (fixed route) answer:variables
+  read as: explain | - | variables | - | - | - | -   [The model wrote: model | - | variables | - | EU path to net zero | - | -]
 
 4> the scenarios?
   want: Lists the scenarios of that study.
-[answer 3ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+[answer 4ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
   sources: IPCC AR6 Working Group III, chapter 3 | Results
   next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
   read as: (fixed route) answer:scenario
 
 5> show me CO2 from it
   want: CO2 emissions from that study.
-[result 101ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+[result 93ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
   chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
   scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
   sources: Where is the EU headed?
@@ -45,7 +45,7 @@ In the “Net zero with EU policies” scenario the two give −0.028 to 0.032 b
 
 6> only for the EU
   want: Same for the EU, same study if it has it.
-[result 95ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+[result 92ms] **That does not change the picture: CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
   chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
   scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
   sources: Where is the EU headed?

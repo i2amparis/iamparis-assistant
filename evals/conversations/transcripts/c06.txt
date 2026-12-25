@@ -2,7 +2,7 @@ c06 ngo
 
 1> who emits more, India or the US?
   want: Compares India and the United States and names the higher one.
-[result 957ms] **India has 1.7 times the CO2 emissions of the United States in 2050: 6.4 against 3.9 billion tonnes under current policies.** Across the four models that cover both, the median is 6.4 billion tonnes (range 2.3 to 7.5) for India and 3.9 (3.1 to 4.3) for the United States [1]. Three of the four models give the higher figure for India.
+[result 1609ms] **India has 1.7 times the CO2 emissions of the United States in 2050: 6.4 against 3.9 billion tonnes under current policies.** Across the four models that cover both, the median is 6.4 billion tonnes (range 2.3 to 7.5) for India and 3.9 (3.1 to 4.3) for the United States [1]. Three of the four models give the higher figure for India.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: CO2 emissions: India and the United States billion tonnes of CO2 a year 2 lines: India; The United States
@@ -15,7 +15,7 @@ Models differ from each other by more than that, so read the difference with car
 
 2> per person?
   want: Gives emissions per head, or says it is not published and offers emissions and population.
-[result 509ms] **Per person, the United States has the most CO2 emissions in 2050: 9.6 tonnes, against 3.8 in India under current policies.** I divide the published total by the published population, model by model, and take the median of four models [1].
+[result 383ms] **Per person, the United States has the most CO2 emissions in 2050: 9.6 tonnes, against 3.8 in India under current policies.** I divide the published total by the published population, model by model, and take the median of four models [1].
   chart: CO2 emissions: the United States and India billion tonnes of CO2 a year 2 lines: The United States; India
   table: Region , 2020 , 2050 , Change , Range in 2050 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5 // The United States , 4.82 , 3.85 , −20% , 3.07 to 4.26
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=United States, India · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100
@@ -26,7 +26,7 @@ Models differ from each other by more than that, so read the difference with car
 
 3> and in 2050
   want: Same comparison for 2050.
-[result 1147ms] **I cannot work out “and in 2050” from these results; this is what they do show.** India has 1.7 times the CO2 emissions of the United States in 2050: 6.4 against 3.9 billion tonnes under current policies. Across the four models that cover both, the median is 3.9 billion tonnes (range 3.1 to 4.3) for the United States and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for India.
+[result 982ms] **That was already for 2050: india has 1.7 times the CO2 emissions of the United States in 2050: 6.4 against 3.9 billion tonnes under current policies.** Across the four models that cover both, the median is 3.9 billion tonnes (range 3.1 to 4.3) for the United States and 6.4 (2.3 to 7.5) for India [1]. Three of the four models give the higher figure for India.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: CO2 emissions: the United States and India billion tonnes of CO2 a year 2 lines: The United States; India
@@ -39,7 +39,7 @@ Models differ from each other by more than that, so read the difference with car
 
 4> which is falling faster
   want: Names the one falling faster for the same two countries.
-[result 220ms] **CO2 emissions in the United States fall by 20% between 2020 and 2050 under current policies, the largest cut of the two.** India grows by 129% [1].
+[result 192ms] **CO2 emissions in the United States fall by 20% between 2020 and 2050 under current policies, the largest cut of the two.** India grows by 129% [1].
   chart: CO2 emissions: the United States and India billion tonnes of CO2 a year 2 lines: The United States; India
   table: Region , 2020 , 2050 , Change , Range in 2050 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5 // The United States , 4.82 , 3.85 , −20% , 3.07 to 4.26
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=United States, India · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100
@@ -50,7 +50,7 @@ Models differ from each other by more than that, so read the difference with car
 
 5> is that fair
   want: Says something useful on fairness or equity, tied to the comparison, with a source or tool.
-[result 104ms] **The results give numbers; whether that is fair is a judgement they do not make.** Figures per person, the change since 2020 and the scenarios with stronger policy are the usual ways to weigh it [1].
+[result 106ms] **The results give numbers; whether that is fair is a judgement they do not make.** Figures per person, the change since 2020 and the scenarios with stronger policy are the usual ways to weigh it [1].
   chart: CO2 emissions: the United States and India billion tonnes of CO2 a year 2 lines: The United States; India
   table: Region , 2020 , 2050 , Change , Range in 2050 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5 // The United States , 4.82 , 3.85 , −20% , 3.07 to 4.26
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=United States, India · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100

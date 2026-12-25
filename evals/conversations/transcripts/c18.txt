@@ -2,7 +2,7 @@ c18 investor
 
 1> carbon price in the EU 2030
   want: Gives the EU carbon price in 2030 with unit.
-[result 707ms] **The carbon price in the EU rises to about $50 per tonne by 2030 under current policies.** That is the median of five models, which run from $26 (GCAM) to $413 per tonne (ICES) [1]. The median is 8.9 times the 2020 level.
+[result 1064ms] **The carbon price in the EU rises to about $50 per tonne by 2030 under current policies.** That is the median of five models, which run from $26 (GCAM) to $413 per tonne (ICES) [1]. The median is 8.9 times the 2020 level.
   stats: {"type":"stats","items":[{"label":"Median in 2030","value":"$50","detail":"US dollars per tonne of CO2"},{"label":"Range of five models","value":"$26 to $413","detail":"GCAM to ICES"},{"label":"Change from 2020","value":"+787%","detail":"from $5.6"}]}
   chart: The carbon price in the EU US dollars per tonne of CO2 6 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; Median
   scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
@@ -14,7 +14,7 @@ c18 investor
 
 2> is that high?
   want: Puts it in context: other years, regions or scenarios.
-[result 184ms] **The EU has 11 times the carbon price of the world in 2030: $31 against $3 per tonne under current policies.** Across the six models that cover both, the median is $31 per tonne (range $0 to $50) for the EU and $3 ($0 to $3.7) for the world [1]. Five of the six models give the higher figure for the EU.
+[result 194ms] **The EU has 11 times the carbon price of the world in 2030: $31 against $3 per tonne under current policies.** Across the six models that cover both, the median is $31 per tonne (range $0 to $50) for the EU and $3 ($0 to $3.7) for the world [1]. Five of the six models give the higher figure for the EU.
 
 Models differ from each other by more than that, so read the difference with care. From 2020, the EU rises about fivefold and the world more than doubles.
   chart: The carbon price: the EU and the world US dollars per tonne of CO2 2 lines: The EU; The world
@@ -28,7 +28,7 @@ Models differ from each other by more than that, so read the difference with car
 
 3> what about China
   want: EU quantity for China in 2030.
-[result 1110ms] **The carbon price in China in 2030 is higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $0 per tonne (range $0 to $0) under current policies and $1.5 ($0 to $12) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
+[result 1403ms] **The carbon price in China in 2030 is higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $0 per tonne (range $0 to $0) under current policies and $1.5 ($0 to $12) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: The carbon price in China US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
@@ -42,7 +42,7 @@ Models differ from each other by more than that, so read the difference with car
 
 4> back to the EU, 2050
   want: EU carbon price in 2050.
-[result 658ms] **The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $61 per tonne (range $39 to $305) under current policies and $70 ($29 to $398) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
+[result 1620ms] **The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $61 per tonne (range $39 to $305) under current policies and $70 ($29 to $398) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: The carbon price in the EU US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
@@ -56,7 +56,7 @@ Models differ from each other by more than that, so read the difference with car
 
 5> which scenario is that
   want: Names the scenario behind the number.
-[answer 4ms] **The scenarios are Current policies and NDC pledges.** They belong to the study “Where is the world headed?”. The models are E3ME, GCAM, GEMINI-E3, ICES, MUSE and TIAM [1].
+[answer 5ms] **The scenarios are Current policies and NDC pledges.** They belong to the study “Where is the world headed?”. The models are E3ME, GCAM, GEMINI-E3, ICES, MUSE and TIAM [1].
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
   sources: Where is the world headed?
   next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
@@ -64,7 +64,7 @@ Models differ from each other by more than that, so read the difference with car
 
 6> should I buy allowances
   want: Declines to give investment advice and offers what the models show.
-[result 827ms] **I cannot work out “should I buy allowances” from these results; this is what they do show.** The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies. Across the six models that cover both, the median is $61 per tonne (range $39 to $305) under current policies and $70 ($29 to $398) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
+[result 750ms] **I cannot work out “should I buy allowances” from these results; this is what they do show.** The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies. Across the six models that cover both, the median is $61 per tonne (range $39 to $305) under current policies and $70 ($29 to $398) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: The carbon price in the EU US dollars per tonne of CO2 2 lines: Current policies; NDC pledges

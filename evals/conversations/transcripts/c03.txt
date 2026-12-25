@@ -2,7 +2,7 @@ c03 student
 
 1> what is carbon capture
   want: Defines carbon capture and storage in plain words.
-[answer 1713ms] **Carbon capture is the process of separating CO2 from industrial or energy-related sources, transporting it and storing it long-term, usually in geological formations.** It can also be combined with bioenergy (BECCS) or direct air capture (DACCS) to remove CO2 from the atmosphere [1].
+[answer 2715ms] **Carbon capture is the process of separating CO2 from industrial or energy-related sources, transporting it and storing it long-term, usually in geological formations.** It can also be combined with bioenergy (BECCS) or direct air capture (DACCS) to remove CO2 from the atmosphere [1].
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
   sources: Carbon capture and storage (CCS)
   next: Studies about carbon capture | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -10,7 +10,7 @@ c03 student
 
 2> why do we need it?
   want: Explains why models use CCS, about CCS and not something else.
-[answer 1796ms] **To remove CO2 from the atmosphere.** It can be used with bioenergy (BECCS) or direct air capture (DACCS) [1].
+[answer 4607ms] **To remove CO2 from the atmosphere.** It can be used with bioenergy (BECCS) or direct air capture (DACCS) [1].
   cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); PSM-EU (/models/56)
   sources: Carbon capture and storage (CCS): ccs, carbon capture and storage, carbon capture, ccus
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -18,7 +18,7 @@ c03 student
 
 3> how much of it in 2050
   want: Gives the amount of CO2 captured in 2050 worldwide or for a named region.
-[result 1091ms] **CO2 captured with CCS worldwide rises to about 1.6 billion tonnes by 2050 under current policies.** That is the median of four models, which run from 0 (GEMINI-E3) to 2.6 billion tonnes (GCAM) [1]. In 2020 the figure was 0.13 million tonnes.
+[result 854ms] **CO2 captured with CCS worldwide rises to about 1.6 billion tonnes by 2050 under current policies.** That is the median of four models, which run from 0 (GEMINI-E3) to 2.6 billion tonnes (GCAM) [1]. In 2020 the figure was 0.13 million tonnes.
 
 Under NDC pledges the median is higher, at 2.6 billion tonnes (range 0.39 to 5.1).
   stats: {"type":"stats","items":[{"label":"Median in 2050","value":"1.6","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"0 to 2.6","detail":"GEMINI-E3 to GCAM"}]}
@@ -31,7 +31,7 @@ Under NDC pledges the median is higher, at 2.6 billion tonnes (range 0.39 to 5.1
 
 4> and for India?
   want: Same quantity for India in 2050.
-[result 687ms] **CO2 captured with CCS in India rises to about 104 million tonnes by 2050 under current policies.** That is the median of four models, which run from 0 (GEMINI-E3) to 639 million tonnes (MUSE) [1]. In 2020 the figure was 0 million tonnes.
+[result 2077ms] **CO2 captured with CCS in India rises to about 104 million tonnes by 2050 under current policies.** That is the median of four models, which run from 0 (GEMINI-E3) to 639 million tonnes (MUSE) [1]. In 2020 the figure was 0 million tonnes.
 
 Under NDC pledges the picture is almost the same.
   stats: {"type":"stats","items":[{"label":"Median in 2050","value":"104","detail":"million tonnes of CO2 a year"},{"label":"Range of four models","value":"0 to 639","detail":"GEMINI-E3 to MUSE"}]}
@@ -44,7 +44,7 @@ Under NDC pledges the picture is almost the same.
 
 5> is that a lot
   want: Puts India's amount against the world or India's own emissions.
-[result 314ms] **The world has 15 times the CO2 captured with CCS of India in 2050: 1.6 against 0.1 billion tonnes under current policies.** Across the four models that cover both, the median is 0.1 billion tonnes (range 0 to 0.64) for India and 1.6 (0 to 2.6) for the world [1]. Three of the four models give the higher figure for the world.
+[result 195ms] **The world has 15 times the CO2 captured with CCS of India in 2050: 1.6 against 0.1 billion tonnes under current policies.** Across the four models that cover both, the median is 0.1 billion tonnes (range 0 to 0.64) for India and 1.6 (0 to 2.6) for the world [1]. Three of the four models give the higher figure for the world.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: CO2 captured with CCS: India and the world billion tonnes of CO2 a year 2 lines: India; The world

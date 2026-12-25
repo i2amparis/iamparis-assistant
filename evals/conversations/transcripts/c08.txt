@@ -2,7 +2,7 @@ c08 policy
 
 1> What did the EU path to net zero study find?
   want: States a finding of that study.
-[answer 3224ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
+[answer 4233ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
   list: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   sources: EU path to net zero: Findings | EU path to net zero: Findings | EU path to net zero: Findings
@@ -11,7 +11,7 @@ c08 policy
 
 2> which countries does it cover
   want: Lists or summarises the regions in that study.
-[answer 166ms] **“EU path to net zero” has results for 39 regions.** The first 30 are listed; the study's data page has all of them [1].
+[answer 150ms] **“EU path to net zero” has results for 39 regions.** The first 30 are listed; the study's data page has all of them [1].
   list: Austria; Belgium; BE LU NL; Bulgaria; Switzerland; Cyprus; Czechia; Germany; Denmark; Estonia; Spain; EU27; EU27+UK; EU28; Finland; France; Greece; Croatia; Hungary; Ireland; Iceland; Italy; Lithuania; Luxembourg; Latvia; Malta; Netherlands; Norway; Poland; Portugal
   sources: EU path to net zero
   next: What did the study find? {What did the study “EU path to net zero” find?} | What does it measure? {Which variables are in the study “EU path to net zero”?} | Which scenarios? {Which scenarios are in the study “EU path to net zero”?}
@@ -19,7 +19,7 @@ c08 policy
 
 3> and the models?
   want: Lists the models in that same study.
-[answer 3158ms] **The study uses five climate-economy models from different theories and approaches, including partial equilibrium models (GCAM, EU-TIMES), CGE models (GEMINI-E3, ICES-XPS), and a macroeconometric model (NEMESIS).** It also uses two sectoral models for transport and buildings/industry [1].
+[answer 4219ms] **The study uses five climate-economy models from different theories and approaches, including partial equilibrium models (GCAM, EU-TIMES), CGE models (GEMINI-E3, ICES-XPS), and a macroeconometric model (NEMESIS).** It also uses two sectoral models for transport and buildings/industry [1].
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   sources: EU path to net zero: Introduction
   next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
@@ -27,7 +27,7 @@ c08 policy
 
 4> the first one, what is it
   want: Describes the first model listed.
-[answer 3962ms] **The EU path to net zero is a multi-model analysis of the EU's transition from "Fit for 55" in 2030 to net zero by 2050.** It asks what the reduction in CO2 emissions from energy and industrial processes would be in different EU pathways to net zero [1]. The study uses five climate-economy models from different modelling paradigms, including GCAM, EU-TIMES, GEMINI-E3, ICES-XPS, and NEMESIS [2]. It also uses two sectoral models for transport, buildings, and industry [2].
+[answer 4396ms] **The EU path to net zero is a multi-model analysis of the EU's transition from "Fit for 55" in 2030 to net zero by 2050.** It asks what the reduction in CO2 emissions from energy and industrial processes would be in different EU pathways to net zero [1]. The study uses five climate-economy models from different modelling paradigms and theories [2]. It also uses two sectoral models to explore impacts on transport, buildings and industry [2].
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   sources: EU path to net zero: About this study | EU path to net zero: Introduction
   next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
@@ -35,7 +35,7 @@ c08 policy
 
 5> ok back to the study, what about hydrogen
   want: Answers on hydrogen in the EU net zero study.
-[answer 502ms] **No page answers that directly; the closest is from “EU path to net zero”.** For instance, some models emphasised ramping up the deployment of renewable sources while others suggested to retain and even grow nuclear power in Europe. More details about the study and the modelling process can be found in the open-access publication from Boitier et al. (2023). [1]
+[answer 302ms] **No page answers that directly; the closest is from “EU path to net zero”.** For instance, some models emphasised ramping up the deployment of renewable sources while others suggested to retain and even grow nuclear power in Europe. More details about the study and the modelling process can be found in the open-access publication from Boitier et al. (2023). [1]
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   sources: EU path to net zero
@@ -44,7 +44,7 @@ c08 policy
 
 6> show me
   want: Shows hydrogen numbers or a chart for the EU.
-[answer 3491ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
+[answer 5193ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
   list: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?
   cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   sources: EU path to net zero: Findings | EU path to net zero: Findings | EU path to net zero: Findings

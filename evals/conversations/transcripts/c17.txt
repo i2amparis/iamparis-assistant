@@ -2,7 +2,7 @@ c17 utility
 
 1> offshore wind capacity EU 2030
   want: Gives GW in 2030 for offshore wind, or wind with a clear note.
-[result 997ms] **Offshore wind capacity in the EU is between 13 and 57 GW in 2030 under current policies.** EU-TIMES gives the higher figure and GCAM the lower [1].
+[result 1291ms] **Offshore wind capacity in the EU is between 13 and 57 GW in 2030 under current policies.** EU-TIMES gives the higher figure and GCAM the lower [1].
   chart: Offshore wind capacity in the EU gigawatts 2 lines: EU-TIMES; GCAM
   scope: ~workspace_code=Where is the EU headed? · variable=Offshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM · ~scenario=Current policies · years=2030
   sources: Where is the EU headed?
@@ -12,7 +12,7 @@ c17 utility
 
 2> onshore too
   want: Adds onshore wind.
-[result 331ms] **Onshore is 13 times as large as offshore in wind capacity in the EU in 2030: 457 against 35 GW under current policies.** Across the two models that cover both, the midpoint is 35 GW (range 13 to 57) for offshore and 457 (256 to 659) for onshore [1]. Both models give the higher figure for onshore.
+[result 297ms] **Onshore is 13 times as large as offshore in wind capacity in the EU in 2030: 457 against 35 GW under current policies.** Across the two models that cover both, the midpoint is 35 GW (range 13 to 57) for offshore and 457 (256 to 659) for onshore [1]. Both models give the higher figure for onshore.
 
 From 2020, onshore roughly doubles and offshore more than doubles.
   chart: Offshore and onshore in wind capacity in the EU gigawatts 4 lines: EU-TIMES, offshore; GCAM, offshore; EU-TIMES, onshore; GCAM, onshore
@@ -26,7 +26,7 @@ From 2020, onshore roughly doubles and offshore more than doubles.
 
 3> in 2040
   want: Both for 2040.
-[result 710ms] **Onshore is 11 times as large as offshore in wind capacity in the EU in 2040: 507 against 45 GW under current policies.** Across the two models that cover both, the midpoint is 45 GW (range 33 to 57) for offshore and 507 (259 to 754) for onshore [1]. Both models give the higher figure for onshore.
+[result 1454ms] **Onshore is 11 times as large as offshore in wind capacity in the EU in 2040: 507 against 45 GW under current policies.** Across the two models that cover both, the midpoint is 45 GW (range 33 to 57) for offshore and 507 (259 to 754) for onshore [1]. Both models give the higher figure for onshore.
 
 From 2020, onshore more than doubles and offshore more than triples.
   chart: Offshore and onshore in wind capacity in the EU gigawatts 4 lines: EU-TIMES, offshore; GCAM, offshore; EU-TIMES, onshore; GCAM, onshore
@@ -40,7 +40,7 @@ From 2020, onshore more than doubles and offshore more than triples.
 
 4> what does that cost
   want: Gives investment or capital cost for wind, or says plainly what exists.
-[result 1264ms] **Onshore wind capacity in the EU more than doubles between 2020 and 2040 under current policies.** EU-TIMES goes from 161 to 259 GW; GCAM goes from 278 to 754 GW [1].
+[result 1839ms] **Onshore wind capacity in the EU more than doubles between 2020 and 2040 under current policies.** EU-TIMES goes from 161 to 259 GW; GCAM goes from 278 to 754 GW [1].
   chart: Onshore wind capacity in the EU gigawatts 2 lines: EU-TIMES; GCAM
   scope: ~workspace_code=Where is the EU headed? · variable=Onshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM · ~scenario=Current policies · years=2040
   notes: NEMESIS, TIAM report this in another unit and are left out.
@@ -51,7 +51,7 @@ From 2020, onshore more than doubles and offshore more than triples.
 
 5> compare with nuclear
   want: Compares wind with nuclear for the EU.
-[result 330ms] **I cannot work out “compare with nuclear” from these results; this is what they do show.** Onshore wind capacity in the EU more than doubles between 2020 and 2040 under current policies. Only the current policies scenario has results here, so there is nothing to set it against. EU-TIMES goes from 161 to 259 GW; GCAM goes from 278 to 754 GW [1].
+[result 312ms] **I cannot work out “compare with nuclear” from these results; this is what they do show.** Onshore wind capacity in the EU more than doubles between 2020 and 2040 under current policies. Only the current policies scenario has results here, so there is nothing to set it against. EU-TIMES goes from 161 to 259 GW; GCAM goes from 278 to 754 GW [1].
   chart: Onshore wind capacity in the EU gigawatts 2 lines: EU-TIMES; GCAM
   scope: ~workspace_code=Where is the EU headed? · variable=Onshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM · ~scenario=Current policies · years=2040
   notes: NEMESIS, TIAM report this in another unit and are left out.

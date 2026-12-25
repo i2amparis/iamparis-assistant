@@ -2,7 +2,7 @@ c40 analyst
 
 1> primary energy China by source
   want: China's energy mix by source.
-[result 829ms] **Coal is the largest of the eight in primary energy supply in China in 2050, at 59 EJ, against 1.7 for wind under current policies.** In between: oil at 27, gas at 22 and biomass at 13 EJ [1]. Each figure is the median of the same three models; the table gives their range.
+[result 2499ms] **Coal is the largest of the eight in primary energy supply in China in 2050, at 59 EJ, against 1.7 for wind under current policies.** In between: oil at 27, gas at 22 and biomass at 13 EJ [1]. Each figure is the median of the same three models; the table gives their range.
   chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in primary energy supply in China exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
   table: Variable , 2020 , 2050 , Change , Range in 2050 // Coal , 81.9 , 59.4 , −27% , 46.2 to 61.7 // Oil , 28 , 27.4 , −2% , 17.2 to 31.5 // Gas , 12 , 22.1 , +84% , 14.8 to 23.4 // Biomass , 7.47 , 12.7 , +70% , 11.8 to 15.3 // Nuclear , 3.08 , 12.2 , +295% , 6.52 to 12.6 // Solar , 1.75 , 10.2 , +481% , 6.57 to 26.4
   scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=China · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
@@ -13,7 +13,7 @@ c40 analyst
 
 2> only fossil
   want: Coal, oil and gas in China.
-[result 664ms] **Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
+[result 2932ms] **Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
 
 Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
   chart: Primary energy from fossil fuels in China exajoules a year 2 lines: Current policies; NDC pledges
@@ -25,19 +25,19 @@ Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
 
 3> as shares
   want: Shares of each in the total.
-[result 1589ms] **Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
+[result 1552ms] **I cannot work out “as shares” from these results; this is what they do show.** Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies. Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
 
 Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
   chart: Primary energy from fossil fuels in China exajoules a year 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=Primary energy from fossil fuels · region=China · ~modelName=E3ME, GEMINI-E3, MUSE · ~scenario=Current policies, NDC pledges · ~years=2010 to 2100
   sources: Where is the world headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest primary energy from fossil fuels in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from fossil fuels in China} | How far do the models agree? {How far do the models agree on primary energy from fossil fuels in China?}
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare fossil fuels in China with the world}
   read as: data | trend | fossil fuels share | China | - | - | -   [The model wrote: data | trend | fossil fuels share | China | - | - | -]
 
 4> in 2050
   want: Shares in 2050.
-[result 2139ms] **Primary energy from fossil fuels in China falls to about 102 EJ by 2050 under current policies.** That is the median of three models, which run from 85 (MUSE) to 110 EJ (GEMINI-E3) [1]. The median is 19% lower than in 2020.
+[result 1836ms] **Primary energy from fossil fuels in China falls to about 102 EJ by 2050 under current policies.** That is the median of three models, which run from 85 (MUSE) to 110 EJ (GEMINI-E3) [1]. The median is 19% lower than in 2020.
 
 Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
   stats: {"type":"stats","items":[{"label":"Median in 2050","value":"102","detail":"exajoules a year"},{"label":"Range of three models","value":"85 to 110","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"−19%","detail":"from 125"}]}
@@ -50,19 +50,19 @@ Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
 
 5> vs 2020
   want: Compares 2050 with 2020 for the same.
-[result 2194ms] **Primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
+[result 2767ms] **That was already for 2020: primary energy from fossil fuels in China falls by about 19% between 2020 and 2050 under current policies.** Across three models, the median goes from 125 to 102 EJ a year [1]. MUSE falls most, by 32%, and E3ME least, by 12%.
 
 Under NDC pledges the median is lower, at 96 EJ (range 89 to 111).
   chart: Primary energy from fossil fuels in China exajoules a year 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=Primary energy from fossil fuels · region=China · ~modelName=E3ME, GEMINI-E3, MUSE · ~scenario=Current policies, NDC pledges · years=2020 to 2050
   sources: Where is the world headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest primary energy from fossil fuels in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from fossil fuels in China} | How far do the models agree? {How far do the models agree on primary energy from fossil fuels in China?}
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare fossil fuels share in China with the world}
   read as: data | trend | fossil fuels share | China | - | - | 2020-2050   [The model wrote: data | value | fossil fuels share | China | - | - | 2020-2050]
 
 6> and the same for India
   want: Same comparison for India.
-[result 2045ms] **Primary energy from fossil fuels in India more than doubles between 2020 and 2050 under current policies.** Across three models, the median goes from 33 to 76 EJ a year [1]. Results for 2050 run from 39 (MUSE) to 92 EJ (E3ME).
+[result 2355ms] **Primary energy from fossil fuels in India more than doubles between 2020 and 2050 under current policies.** Across three models, the median goes from 33 to 76 EJ a year [1]. Results for 2050 run from 39 (MUSE) to 92 EJ (E3ME).
 
 Under NDC pledges the median is lower, at 60 EJ (range 38 to 75).
   chart: Primary energy from fossil fuels in India exajoules a year 2 lines: Current policies; NDC pledges

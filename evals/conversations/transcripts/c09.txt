@@ -2,7 +2,7 @@ c09 modeller on /models/6
 
 1> what is this model good for
   want: Says what ALADIN covers or is used for.
-[answer 4ms] **ALADIN is a Sectoral Focus model developed by Fraunhofer ISI.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
+[answer 6ms] **ALADIN is a Sectoral Focus model developed by Fraunhofer ISI.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
   table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
   sources: ALADIN
   actions: Open model page /models/6
@@ -11,14 +11,14 @@ c09 modeller on /models/6
 
 2> who made it
   want: Names the institute behind ALADIN.
-[answer 3ms] **ALADIN is developed by Fraunhofer ISI.** From its page in the model registry [1].
+[answer 6ms] **ALADIN is developed by Fraunhofer ISI.** From its page in the model registry [1].
   sources: ALADIN
   next: What is ALADIN? | What does ALADIN cover? | Which studies use ALADIN?
   read as: (fixed route) 
 
 3> does it cover aviation?
   want: Says whether ALADIN covers aviation.
-[result 457ms] **Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.** There are no separate numbers for aviation, so this covers the whole sector. ALADIN has no results for this, so these are the models that do.
+[result 374ms] **Energy use in transport worldwide grows by about 18% between 2020 and 2050 under current policies.** There are no separate numbers for aviation, so this covers the whole sector. ALADIN has no results for this, so these are the models that do.
 
 Across six models, the median goes from 111 to 131 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 90 to 150 EJ.
 
@@ -32,7 +32,7 @@ Under NDC pledges the median is lower, at 124 EJ (range 88 to 148).
 
 4> compare it with PRIMES
   want: Compares ALADIN with PRIMES, or says PRIMES is not documented.
-[answer 630ms] **The model page of ALADIN does not say.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
+[answer 946ms] **The model page of ALADIN does not say.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
   table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
   sources: ALADIN
   actions: Open model page /models/6
@@ -41,7 +41,7 @@ Under NDC pledges the median is lower, at 124 EJ (range 88 to 148).
 
 5> which studies use it
   want: Lists studies using ALADIN or says none does.
-[answer 4ms] **ALADIN is used in 4 studies on IAM PARIS.** 
+[answer 5ms] **ALADIN is used in 4 studies on IAM PARIS.** 
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   next: What is ALADIN? | What does ALADIN cover? | CO2 emissions in the EU from ALADIN
   read as: (fixed route) 

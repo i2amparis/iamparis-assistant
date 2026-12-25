@@ -2,7 +2,7 @@ c02 journalist
 
 1> How much of the EU's power comes from renewables in 2030?
   want: Gives a share or the TWh of renewables against the total in 2030.
-[result 1800ms] **Electricity generation from renewables other than biomass in the EU grows to about 5.5 EJ (1,500 TWh) by 2030 under current policies.** That is the median of five models, which run from 4.2 (NEMESIS) to 9.4 EJ (TIAM) [1]. The median is 51% higher than in 2020.
+[result 895ms] **Electricity generation from renewables other than biomass in the EU grows to about 5.5 EJ (1,500 TWh) by 2030 under current policies.** That is the median of five models, which run from 4.2 (NEMESIS) to 9.4 EJ (TIAM) [1]. The median is 51% higher than in 2020.
   stats: {"type":"stats","items":[{"label":"Median in 2030","value":"5.5","detail":"exajoules a year"},{"label":"Range of five models","value":"4.2 to 9.4","detail":"NEMESIS to TIAM"},{"label":"Change from 2020","value":"+51%","detail":"from 3.7"}]}
   chart: Electricity generation from renewables other than biomass in the EU exajoules a year 6 lines: E3ME; EU-TIMES; GCAM; NEMESIS; TIAM; Median
   scope: ~workspace_code=Where is the EU headed? · variable=Electricity generation from renewables other than biomass · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
@@ -13,7 +13,7 @@ c02 journalist
 
 2> source?
   want: Names the study the number comes from, with a link.
-[answer 4ms] **The numbers come from the study “Where is the EU headed?”.** They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, NEMESIS and TIAM [1].
+[answer 5ms] **The numbers come from the study “Where is the EU headed?”.** They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, NEMESIS and TIAM [1].
   cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
   sources: Where is the EU headed?
   next: How do I cite it? {How do I cite the study “Where is the EU headed?”?} | What did the study find? {What did the study “Where is the EU headed?” find?} | Can I trust these numbers?
@@ -21,7 +21,7 @@ c02 journalist
 
 3> which model says that
   want: Names the models and what each gives for the same quantity.
-[result 211ms] **All five models show electricity generation from renewables other than biomass in the EU rising by 2030, but they are far apart on how much.** In 2030, NEMESIS is lowest at 4.2 EJ and TIAM highest at 9.4 EJ, 2.2 times as much [1]. The median of the five is 5.5 EJ.
+[result 109ms] **All five models show electricity generation from renewables other than biomass in the EU rising by 2030, but they are far apart on how much.** In 2030, NEMESIS is lowest at 4.2 EJ and TIAM highest at 9.4 EJ, 2.2 times as much [1]. The median of the five is 5.5 EJ.
 
 Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
   chart: Electricity generation from renewables other than biomass in the EU exajoules a year 6 lines: E3ME; EU-TIMES; GCAM; NEMESIS; TIAM; Median
@@ -33,7 +33,7 @@ Models differ because each has its own assumptions about technology costs, behav
 
 4> the highest one
   want: Names the highest model for the same quantity in 2030.
-[result 821ms] **TIAM gives the highest electricity generation from renewables other than biomass in the EU in 2030: 9.4 EJ (2,600 TWh) under current policies.** Next is GCAM with 8.3 EJ; TIAM is 12% higher [1]. The other three are between 4.2 and 5.5 EJ.
+[result 742ms] **TIAM gives the highest electricity generation from renewables other than biomass in the EU in 2030: 9.4 EJ (2,600 TWh) under current policies.** Next is GCAM with 8.3 EJ; TIAM is 12% higher [1]. The other three are between 4.2 and 5.5 EJ.
   chart: Electricity generation from renewables other than biomass in the EU, 2030 exajoules a year 5 lines: TIAM; GCAM; EU-TIMES; E3ME; NEMESIS
   table: Model , 2020 , 2030 , Change // TIAM , 6.35 , 9.37 , +47% // GCAM , 4.6 , 8.35 , +81% // EU-TIMES , 3.06 , 5.54 , +81% // E3ME , 3.67 , 5.08 , +38% // NEMESIS , 3.67 , 4.19 , +14%
   scope: ~workspace_code=Where is the EU headed? · variable=Electricity generation from renewables other than biomass · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
@@ -44,7 +44,7 @@ Models differ because each has its own assumptions about technology costs, behav
 
 5> can i print this number
   want: Says yes with the caveat that it is a model result, and how to credit it.
-[answer 1468ms] **Yes, you can print the number from the Data as CSV option in the Studio chart guide.** Source: Studio chart guide: Data [1].
+[answer 3719ms] **Yes, you can print the number from the Data as CSV option in the Studio chart guide.** Source: Studio chart guide: Data [1].
   sources: Studio chart guide: Data
   next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
   read as: platform | - | printing data | - | - | - | -   [The model wrote: platform | - | printing data | - | - | - | -]

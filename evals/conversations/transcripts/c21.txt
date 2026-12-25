@@ -2,7 +2,7 @@ c21 policy
 
 1> I'm preparing a briefing on Spain
   want: Offers what exists on Spain: studies and numbers.
-[studies 884ms] **16 studies fit Spain; start with “Industrial decarbonisation in the Basque Country”.** The first is about Spain; the others are EU-wide. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.
+[studies 1391ms] **16 studies fit Spain; start with “Industrial decarbonisation in the Basque Country”.** The first is about Spain; the others are EU-wide. Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass.
   cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
   actions: Open in Results /results?region=spain
   next: What did the first one find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?}
@@ -10,7 +10,7 @@ c21 policy
 
 2> start with emissions
   want: Emissions for Spain.
-[result 1206ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
+[result 1024ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -22,7 +22,7 @@ Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
 
 3> renewables
   want: Renewables in Spain.
-[result 744ms] **Electricity generation from renewables other than biomass in Spain more than doubles between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 0.41 to 0.94 EJ a year [1].
+[result 1560ms] **Electricity generation from renewables other than biomass in Spain more than doubles between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 0.41 to 0.94 EJ a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 0.83 EJ.
   chart: Electricity generation from renewables other than biomass in Spain exajoules a year 2 lines: Current policies; NDC pledges
@@ -34,7 +34,7 @@ Under NDC pledges the 2050 figure is lower, at 0.83 EJ.
 
 4> and how does it compare to Italy
   want: Compares renewables in Spain and Italy.
-[result 203ms] **Spain has higher electricity generation from renewables other than biomass than Italy in 2050: 0.94 against 0.79 EJ under current policies.** Both figures come from E3ME, 0.94 EJ and 0.79 [1].
+[result 176ms] **Spain has higher electricity generation from renewables other than biomass than Italy in 2050: 0.94 against 0.79 EJ under current policies.** Both figures come from E3ME, 0.94 EJ and 0.79 [1].
 
 In 2020 it was the other way round: 0.45 for Italy and 0.41 for Spain.
   chart: Electricity generation from renewables other than biomass: Spain and Italy exajoules a year 2 lines: Spain; Italy
@@ -47,7 +47,7 @@ In 2020 it was the other way round: 0.45 for Italy and 0.41 for Spain.
 
 5> sorry, France not Italy
   want: Compares Spain and France.
-[result 2038ms] **Electricity generation from renewables other than biomass in France in 2050 is about 6% lower under NDC pledges than under current policies.** Both figures come from E3ME, 0.79 EJ and 0.74 [1].
+[result 1968ms] **Electricity generation from renewables other than biomass in France in 2050 is about 6% lower under NDC pledges than under current policies.** Both figures come from E3ME, 0.79 EJ and 0.74 [1].
   chart: Electricity generation from renewables other than biomass in France exajoules a year 2 lines: Current policies; NDC pledges
   table: Scenario , 2020 , 2050 , Change // Current policies , 0.33 , 0.792 , +140% // NDC pledges , 0.331 , 0.741 , +124%
   scope: ~workspace_code=Where is the world headed? · variable=Electricity generation from renewables other than biomass · region=France · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
@@ -58,7 +58,7 @@ In 2020 it was the other way round: 0.45 for Italy and 0.41 for Spain.
 
 6> back to emissions
   want: Emissions for Spain (and France), not another country.
-[result 427ms] **CO2 emissions in France in 2050 are about 15% lower under NDC pledges than under current policies.** Both figures come from E3ME, 218 million tonnes and 186 [1].
+[result 2232ms] **CO2 emissions in France in 2050 are about 15% lower under NDC pledges than under current policies.** Both figures come from E3ME, 218 million tonnes and 186 [1].
   chart: CO2 emissions in France million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
   table: Scenario , 2020 , 2050 , Change // Current policies , 336 , 218 , −35% // NDC pledges , 336 , 186 , −45%
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=France · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
@@ -69,7 +69,7 @@ In 2020 it was the other way round: 0.45 for Italy and 0.41 for Spain.
 
 7> summarise what we have
   want: A short summary of the Spanish numbers.
-[result 141ms] **CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 336 to 218 million tonnes a year [1].
+[result 91ms] **CO2 emissions in France fall by about 35% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 336 to 218 million tonnes a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 186 million tonnes. “Current policies” means that climate policies already in place continue.
   chart: CO2 emissions in France million tonnes of CO2 a year 2 lines: Current policies; NDC pledges

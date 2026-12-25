@@ -2,7 +2,7 @@ c15 ngo
 
 1> methane emissions worldwide
   want: Gives the trend in world methane.
-[result 1797ms] **Global methane emissions rise by about 14% between 2020 and 2050 under current policies.** GCAM goes from 373 to 412 million tonnes; GEMINI-E3 goes from 382 to 447 million tonnes [1].
+[result 1620ms] **Global methane emissions rise by about 14% between 2020 and 2050 under current policies.** GCAM goes from 373 to 412 million tonnes; GEMINI-E3 goes from 382 to 447 million tonnes [1].
 
 Under NDC pledges the two give 380 to 417 million tonnes.
   chart: Global methane emissions million tonnes of methane a year 4 lines: GCAM, current policies; GEMINI-E3, current policies; GCAM, NDC pledges; GEMINI-E3, NDC pledges
@@ -14,7 +14,7 @@ Under NDC pledges the two give 380 to 417 million tonnes.
 
 2> where does it come from
   want: Names the sources of methane (farming, energy, waste) with numbers if there are any.
-[answer 4ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies and NDC pledges. The models are GCAM and GEMINI-E3 [1].
+[answer 5ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies and NDC pledges. The models are GCAM and GEMINI-E3 [1].
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
   sources: Where is the world headed?
   next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
@@ -22,7 +22,7 @@ Under NDC pledges the two give 380 to 417 million tonnes.
 
 3> which country is worst
   want: Names the country with the highest methane emissions.
-[result 1012ms] **India has the highest methane emissions in 2050: 48 million tonnes under current policies.** Next is China with 37 million tonnes; India is 30% higher [1]. The other four are between 11 and 32 million tonnes.
+[result 1521ms] **India has the highest methane emissions in 2050: 48 million tonnes under current policies.** Next is China with 37 million tonnes; India is 30% higher [1]. The other four are between 11 and 32 million tonnes.
 
 All figures come from GCAM.
   chart: Methane emissions, 2050 million tonnes of methane a year 6 lines: India; China; The United States; Russia; Brazil; Indonesia
@@ -36,7 +36,7 @@ All figures come from GCAM.
 
 4> and per scenario
   want: Shows methane by scenario.
-[result 597ms] **Global methane emissions in 2050 are highest under current policies, at 430 million tonnes.** Next is NDC pledges with 399 million tonnes, 7% lower [1].
+[result 1508ms] **Global methane emissions in 2050 are highest under current policies, at 430 million tonnes.** Next is NDC pledges with 399 million tonnes, 7% lower [1].
 
 Each figure is the midpoint of the two models that cover all of them; the table gives their range.
   chart: Global methane emissions, 2050 million tonnes of methane a year 2 lines: Current policies; NDC pledges
@@ -49,7 +49,7 @@ Each figure is the midpoint of the two models that cover all of them; the table 
 
 5> what can be done about it
   want: Answers from studies on methane or AFOLU measures.
-[result 321ms] **What the results can show is the effect of policy: global methane emissions in 2050 are about 7% lower under NDC pledges than under current policies.** Across the two models that cover both, the midpoint is 430 million tonnes (range 412 to 447) under current policies and 399 (380 to 417) under NDC pledges [1]. Both models give the higher figure under current policies.
+[result 374ms] **What the results can show is the effect of policy: global methane emissions in 2050 are about 7% lower under NDC pledges than under current policies.** Across the two models that cover both, the midpoint is 430 million tonnes (range 412 to 447) under current policies and 399 (380 to 417) under NDC pledges [1]. Both models give the higher figure under current policies.
 
 They do not list single measures for this.
   chart: Global methane emissions million tonnes of methane a year 4 lines: GCAM, current policies; GEMINI-E3, current policies; GCAM, NDC pledges; GEMINI-E3, NDC pledges

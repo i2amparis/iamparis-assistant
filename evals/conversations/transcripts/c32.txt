@@ -2,7 +2,7 @@ c32 investor
 
 1> hydrogen production in the EU by 2050
   want: Hydrogen in the EU to 2050 with numbers.
-[result 917ms] **Hydrogen production in the EU grows from almost nothing to 1.3 EJ by 2050 under current policies.** That is the median of three models [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
+[result 2194ms] **Hydrogen production in the EU grows from almost nothing to 1.3 EJ by 2050 under current policies.** That is the median of three models [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
   chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
   scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
   sources: Where is the EU headed?
@@ -12,17 +12,17 @@ c32 investor
 
 2> green or blue?
   want: Splits hydrogen by source or says what is reported.
-[result 1565ms] **Hydrogen production in the EU grows from almost nothing to 1.3 EJ by 2050 under current policies.** That is the median of three models [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
+[result 1337ms] **I cannot work out “green or blue?” from these results; this is what they do show.** Hydrogen production in the EU grows from almost nothing to 1.3 EJ by 2050 under current policies. That is the median of three models [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
   chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
   scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
   sources: Where is the EU headed?
   actions: Open in the Studio
-  next: Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare hydrogen production in EU with the world}
   read as: data | trend | hydrogen production | EU | - | - | 2050   [The model wrote: data | trend | hydrogen production | EU | - | - | 2050]
 
 3> which country leads
   want: Names the leading country or says results are EU-wide.
-[result 964ms] **Germany and Spain share the highest hydrogen production in 2050: 0.457 EJ in the baseline scenario.** Their results for 2050 are practically the same [1]. The other four are between 0.068 and 0.17 EJ.
+[result 1948ms] **Germany and Spain share the highest hydrogen production in 2050: 0.457 EJ in the baseline scenario.** Their results for 2050 are practically the same [1]. The other four are between 0.068 and 0.17 EJ.
 
 All figures come from OPEN-PROM.
   chart: Hydrogen production, 2050 exajoules a year 6 lines: Germany; Spain; France; The Netherlands; Greece; Poland
@@ -36,7 +36,7 @@ All figures come from OPEN-PROM.
 
 4> no I meant worldwide
   want: Hydrogen for the world or by world region.
-[result 963ms] **Global hydrogen production does not peak by 2050: it is still rising in the baseline scenario.** This is what OPEN-PROM gives [1]. In 2050 it gives 20 EJ. Results are published for set years, so the exact year can lie in between.
+[result 2653ms] **Global hydrogen production does not peak by 2050: it is still rising in the baseline scenario.** This is what OPEN-PROM gives [1]. In 2050 it gives 20 EJ. Results are published for set years, so the exact year can lie in between.
   chart: Global hydrogen production exajoules a year 1 lines: OPEN-PROM
   scope: ~workspace_code=Baseline · variable=Hydrogen production · region=World · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2050
   sources: Baseline
@@ -46,7 +46,7 @@ All figures come from OPEN-PROM.
 
 5> in 2030
   want: World hydrogen in 2030.
-[result 1055ms] **Global hydrogen production does not peak by 2030: it is still rising in the baseline scenario.** This is what OPEN-PROM gives [1]. In 2030 it gives 8.8 EJ. Results are published for set years, so the exact year can lie in between.
+[result 3366ms] **Global hydrogen production does not peak by 2030: it is still rising in the baseline scenario.** This is what OPEN-PROM gives [1]. In 2030 it gives 8.8 EJ. Results are published for set years, so the exact year can lie in between.
   chart: Global hydrogen production exajoules a year 1 lines: OPEN-PROM
   scope: ~workspace_code=Baseline · variable=Hydrogen production · region=World · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2030
   sources: Baseline

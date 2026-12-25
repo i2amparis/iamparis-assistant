@@ -25,7 +25,7 @@ c38 partner
 
 4> what if a variable is not in the list
   want: Explains how unknown variables are handled.
-[answer 2108ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 5826ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: ICES-XPS 1.0 (/models/35); IAM PARIS (/); GEMINI-E3 (/models/32)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -33,7 +33,7 @@ c38 partner
 
 5> can someone help me
   want: Points to contact.
-[answer 427ms] **I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.** Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.
+[answer 1417ms] **I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.** Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.
   sources: Results | Models
   next: How much CO2 does the EU emit in 2050? | What did the EU path to net zero study find? | Compare GCAM and TIAM
   read as: platform | - | help | - | - | - | -   [The model wrote: platform | - | help | - | - | - | -]

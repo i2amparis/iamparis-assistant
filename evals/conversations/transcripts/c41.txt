@@ -2,7 +2,7 @@ c41 journalist
 
 1> What happened to emissions during covid?
   want: Speaks to the COVID period from study or data.
-[result 432ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+[result 1581ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
 
 Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -14,7 +14,7 @@ Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
 
 2> in italy?
   want: Same subject for Italy.
-[result 242ms] **CO2 emissions in Italy fall by about 22% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 362 to 282 million tonnes a year [1].
+[result 2497ms] **CO2 emissions in Italy fall by about 22% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 362 to 282 million tonnes a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 247 million tonnes.
   chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -26,7 +26,7 @@ Under NDC pledges the 2050 figure is lower, at 247 million tonnes.
 
 3> no, I meant Spain
   want: Same subject for Spain.
-[result 495ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
+[result 1370ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -38,20 +38,20 @@ Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
 
 4> and after that
   want: What happens in Spain after covid.
-[result 1799ms] **CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
+[result 2294ms] **I cannot work out “and after that” from these results; this is what they do show.** CO2 emissions in Spain fall by about 34% between 2020 and 2050 under current policies, according to E3ME. It is the only model that covers this, going from 297 to 197 million tonnes a year [1].
 
 Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
   sources: Where is the world headed?
   actions: Open in the Studio
-  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Spain?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | And worldwide? {Show global CO2 emissions}
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare CO2 emissions in Spain with the world}
   read as: data | trend | CO2 emissions | Spain | - | - | -   [The model wrote: data | trend | CO2 emissions | Spain | - | - | -]
 
 5> which study is it
   want: Names the study used.
-[answer 5993ms] **The study is called Where is the world headed? and it is part of the PARIS REINFORCE project.** Source: Where is the world headed?: About this study [1].
+[answer 4ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies and NDC pledges. The model is E3ME [1].
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
-  sources: Where is the world headed?: About this study
-  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
-  read as: study | - | - | - | - | - | -   [The model wrote: study | - | - | - | - | - | -]
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 

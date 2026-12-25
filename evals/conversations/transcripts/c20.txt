@@ -2,7 +2,7 @@ c20 officer
 
 1> what did iam compact deliver
   want: Says what the project produced: studies, models or tools.
-[studies 137ms] **7 studies fit IAM COMPACT; start with “Post-Glasgow targets”.** A global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities
+[studies 902ms] **7 studies fit IAM COMPACT; start with “Post-Glasgow targets”.** A global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities
   cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_question
   actions: Open in Results /results?project=iam-compact
   next: What did the first one find? {What did the study “Post-Glasgow targets” find?} | Studies about NDCs | Which models did it use? {Which models are in the study “Post-Glasgow targets”?}
@@ -10,7 +10,7 @@ c20 officer
 
 2> the steel one
   want: Turns to the EU steel relocation study.
-[answer 2719ms] **The study is part of the IAM COMPACT project, which uses three IAMs, one sectoral bottom-up model, and one Input, Output (I/O) model to assess the impacts of potential EU steel industry relocation to other regions due to high energy and CO2 prices in the EU.** It focuses on trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand, and labor [1].
+[answer 6676ms] **The study is part of the IAM COMPACT project, which uses three IAMs, one sectoral bottom-up model, and one Input, Output (I/O) model to assess the impacts of potential EU steel industry relocation to other regions due to high energy and CO2 prices in the EU.** It focuses on trade restrictions on steel for EU decarbonisation, costs, CO2 emissions, energy demand, and labor [1].
   cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
   sources: Implications of EU steel industry relocation: About this study
   next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
@@ -26,7 +26,7 @@ c20 officer
 
 4> how sure are they
   want: Speaks to uncertainty or limits of that study.
-[answer 5ms] **“Implications of EU steel industry relocation” has no written findings on its page yet.** It asks: What are the impacts of trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand and labour in the transition to a carbon-neutral EU? Its published results can be read as numbers and charts [1].
+[answer 4ms] **“Implications of EU steel industry relocation” has no written findings on its page yet.** It asks: What are the impacts of trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand and labour in the transition to a carbon-neutral EU? Its published results can be read as numbers and charts [1].
   cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
   sources: Implications of EU steel industry relocation
   next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
@@ -34,7 +34,7 @@ c20 officer
 
 5> other studies like it
   want: Lists similar studies on industry.
-[studies 7ms] **These studies are also about steel.** An analysis of opportunities and constraints for decarbonisation in the Industry sector
+[studies 5ms] **These studies are also about steel.** An analysis of opportunities and constraints for decarbonisation in the Industry sector
   cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
   actions: Open in Results /results?sector=industry&tag=steel
   next: What did the first one find? {What did the study “Industrial transformation” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial transformation”?}
@@ -42,7 +42,7 @@ c20 officer
 
 6> (click 1) What did the study “Industrial transformation” find?
   want: Gives a real answer to the offered step.
-[answer 2448ms] **In trade scenarios, 12-21% of global crude steel is produced from traded green iron by 2050.** Hydrogen consumption is relocated to global “sweet spots”, saving 2.2-3.9% of global annual steel production costs [2]. All three scenarios achieve near-zero emissions by 2050 and imply cumulative CO2 emissions of 51 Gt from 2020 to 2050 [3].
+[answer 5402ms] **In trade scenarios, 12-21% of global crude steel is produced from traded green iron by 2050.** Hydrogen consumption is relocated to global “sweet spots”, saving 2.2-3.9% of global annual steel production costs [2]. All three scenarios achieve near-zero emissions by 2050 and imply cumulative CO2 emissions of 51 Gt from 2020 to 2050 [3].
   list: What are the impacts of an increased global trade of green iron on global steel production?; What are the impacts on the CO2 emissions of the steel sector?
   cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
   sources: Industrial transformation: Findings | Industrial transformation: Findings | Industrial transformation: Findings

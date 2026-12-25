@@ -2,7 +2,7 @@ c50 ngo
 
 1> Do poor countries pay more?
   want: Speaks to cost or equity from the studies.
-[answer 7174ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 2823ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: DREEM (/models/16); OSeMOSYS (/models/52); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
   actions: Contact the team /contact
   next: Studies about poverty and carbon price | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -10,7 +10,7 @@ c50 ngo
 
 2> of what
   want: Handles the unclear turn without a dead end.
-[answer 5908ms] **No page answers that directly; the closest is from “Carbon price”.** carbon price, carbon pricing, carbon tax, price on carbon: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system. In IAMs the carbon price is often the policy signal that drives mitigation; in many models it is the shadow price needed to reach a given emission target. [1]
+[answer 4987ms] **No page answers that directly; the closest is from “Carbon price”.** carbon price, carbon pricing, carbon tax, price on carbon: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system. In IAMs the carbon price is often the policy signal that drives mitigation; in many models it is the shadow price needed to reach a given emission target. [1]
   cards: DICE (/models/15); CONTO (/models/14)
   sources: Carbon price
   next: Studies about poverty and carbon price | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -18,7 +18,7 @@ c50 ngo
 
 3> climate policy costs, gdp loss
   want: GDP effect of climate policy.
-[answer 7312ms] **No page answers that directly; the closest is from “Carbon price”.** carbon price, carbon pricing, carbon tax, price on carbon: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system. In IAMs the carbon price is often the policy signal that drives mitigation; in many models it is the shadow price needed to reach a given emission target. [1]
+[answer 5637ms] **No page answers that directly; the closest is from “Carbon price”.** carbon price, carbon pricing, carbon tax, price on carbon: A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system. In IAMs the carbon price is often the policy signal that drives mitigation; in many models it is the shadow price needed to reach a given emission target. [1]
   cards: GEMINI-E3 (/models/32); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
   sources: Carbon price
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -26,7 +26,7 @@ c50 ngo
 
 4> in India
   want: GDP effect for India.
-[answer 6950ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 5177ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: GEMINI-E3 (/models/32); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); E4SMA-EU-TIMES 1.0 (/models/20)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -34,7 +34,7 @@ c50 ngo
 
 5> compare with the EU
   want: India and EU side by side.
-[answer 9800ms] **The EU-TIMES model can assess the impact of climate policies on GDP, GHG emissions, investments, and employment.** Source: Behavioural changes for climate policy: Introduction [1].
+[answer 7111ms] **The EU-TIMES model can assess the impact of climate policies on GDP, GHG emissions, investments, and employment.** Source: Behavioural changes for climate policy: Introduction [1].
   cards: E4SMA-EU-TIMES 1.0 (/models/20); Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
   sources: Behavioural changes for climate policy: Introduction
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?

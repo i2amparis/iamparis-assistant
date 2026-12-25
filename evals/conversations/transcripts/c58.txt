@@ -2,7 +2,7 @@ c58 policy
 
 1> ¿Cuánto CO2 emite España en 2030?
   want: Gives Spain's CO2 in 2030.
-[result 3796ms] **CO2 emissions in Spain fall to about 255 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 14% lower than in 2020.
+[result 1788ms] **CO2 emissions in Spain fall to about 255 million tonnes by 2030 under current policies, according to E3ME.** No other model covers this [1]. That is 14% lower than in 2020.
 
 Under NDC pledges the 2030 figure is lower, at 247 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -14,7 +14,7 @@ Under NDC pledges the 2030 figure is lower, at 247 million tonnes.
 
 2> ¿y en 2050?
   want: Spain in 2050.
-[result 3016ms] **CO2 emissions in Spain fall to about 197 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
+[result 2275ms] **CO2 emissions in Spain fall to about 197 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 34% lower than in 2020.
 
 Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
   chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -26,7 +26,7 @@ Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
 
 3> ¿por qué?
   want: Reasons, in relation to Spain's decline.
-[help 4006ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+[help 2276ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
   next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
   read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
 
@@ -44,7 +44,7 @@ Under NDC pledges the 2050 figure is lower, at 176 million tonnes. “Current po
 
 5> what about Portugal
   want: Portugal, same quantity.
-[result 2848ms] **CO2 emissions in Portugal fall to about 42 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 29% lower than in 2020.
+[result 2404ms] **CO2 emissions in Portugal fall to about 42 million tonnes by 2050 under current policies, according to E3ME.** No other model covers this [1]. That is 29% lower than in 2020.
 
 Under NDC pledges the 2050 figure is lower, at 38 million tonnes.
   chart: CO2 emissions in Portugal million tonnes of CO2 a year 2 lines: Current policies; NDC pledges

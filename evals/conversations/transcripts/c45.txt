@@ -2,7 +2,7 @@ c45 teacher
 
 1> What's the difference between weather and climate models
   want: Explains climate models versus these energy-economy models.
-[answer 4965ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 4104ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: PSM-EU (/models/56); NATEM (/models/46); EPMM (/models/23)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -10,7 +10,7 @@ c45 teacher
 
 2> and these models here?
   want: Explains what integrated assessment models do.
-[answer 13926ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 8381ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: PSM-EU (/models/56); NATEM (/models/46); EPMM (/models/23)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -18,7 +18,7 @@ c45 teacher
 
 3> can a pupil run one?
   want: Points to runnable simulators such as En-ROADS or C-ROADS.
-[answer 5344ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 3258ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); EPMM (/models/23); WISEE-ESM (/models/64)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -26,15 +26,15 @@ c45 teacher
 
 4> show me that
   want: Opens or shows that simulator.
-[answer 18707ms] **The study shows that CCS is used significantly more in scenarios with economy-wide carbon prices than in those with explicit policy representation.** By 2100, CCS levels in some scenarios rival deep mitigation scenarios [1]. In global models, TIAM, GCAM and MUSE have high capture rates [2]. Energy supply cuts emissions by 47% on average between 2020 and 2050 [2].
+[answer 12486ms] **“Where is the world headed?: What is the role of CCS in global emissions reduction?” shows that CCS is used significantly more in scenarios with economy-wide carbon prices than in those with explicit policy representation.** By 2100, CCS levels in some scenarios rival deep mitigation scenarios [1]. In global models, TIAM, GCAM and MUSE have high capture rates [2]. Energy supply cuts emissions by 47% on average between 2020 and 2050 [2].
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
   sources: Where is the world headed?: What is the role of CCS in global emissions reduction? | Where is the EU headed?: What is the role of Carbon Capture and Storage (CCS)?
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
-  read as: explain | - | can a pupil run it | - | - | - | -   [The model wrote: explain | - | can a pupil run it | - | - | - | -]
+  read as: explain | - | can a pupil run it | - | - | - | -   [The model wrote: model | - | can a pupil run it | - | - | - | -]
 
 5> what else is like it
   want: Lists similar simulators.
-[answer 7752ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 3684ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?

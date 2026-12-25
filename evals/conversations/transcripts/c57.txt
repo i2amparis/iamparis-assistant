@@ -2,15 +2,15 @@ c57 modeller
 
 1> do you have Trade variables for steel
   want: Steel trade variable or nearest.
-[answer 8020ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
+[answer 3875ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
   cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
   sources: Implications of EU steel industry relocation
   next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
-  read as: study | - | steel trade | - | - | - | -   [The model wrote: tool | - | steel trade | - | - | - | -]
+  read as: study | - | steel trade variables | - | - | - | -   [The model wrote: tool | - | steel trade variables | - | - | - | -]
 
 2> steel production then
   want: Steel production for the world or EU.
-[answer 6464ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
+[answer 4764ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
   cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
   sources: Implications of EU steel industry relocation
   next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
@@ -18,39 +18,65 @@ c57 modeller
 
 3> India
   want: Steel production in India.
-[studies 3548ms] **One study fits India: “Transportation Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Transportation sector
-  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
-  actions: Open in Results /results?region=india
-  next: What did the first one find? {What did the study “Transportation Transformation” find?} | Studies about electric vehicles | Which models did it use? {Which models are in the study “Transportation Transformation”?}
-  read as: studies | - | energy policy | India | - | - | -   [The model wrote: studies | - | energy policy | India | - | - | -]
+[result 371ms] **Steel production in India rises about fourfold between 2020 and 2050 under current policies, according to GCAM.** It is the only model that covers this, going from 97 to 415 million tonnes a year [1].
+
+Under NDC pledges the picture is almost the same.
+
+These numbers come from another study than “Implications of EU steel industry relocation”.
+  chart: Steel production in India million tonnes a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for steel production in India} | And worldwide? {Show global steel production} | What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?}
+  read as: (fixed route) study:study-1, variable:Production|Steel
 
 4> China
   want: Steel production in China.
-[studies 3968ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
-  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
-  actions: Open in Results /results?region=china
-  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
-  read as: studies | - | energy policy | China | - | - | -   [The model wrote: studies | - | energy policy | China | - | - | -]
+[result 1789ms] **Steel production in China rises by about 11% between 2020 and 2050 under current policies, according to GCAM.** It is the only model that covers this, going from 0.99 to 1.1 billion tonnes a year [1]. The high point comes earlier, around 2035.
+
+Under NDC pledges the picture is almost the same.
+  chart: Steel production in China billion tonnes a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=China · ~modelName=GCAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for steel production in China} | And worldwide? {Show global steel production} | What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?}
+  read as: data | trend | steel production | China | - | - | -   [The model wrote: data | trend | steel production | China | - | - | -]
 
 5> both
   want: India and China together.
-[studies 2257ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
-  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
-  actions: Open in Results /results?region=china
-  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
-  read as: studies | - | energy policy | China | - | - | -   [The model wrote: studies | - | energy policy | China | - | - | -]
+[result 191ms] **China has 2.6 times the steel production of India in 2050: 1.1 against 0.41 billion tonnes under current policies.** Both figures come from GCAM, 1.1 billion tonnes and 0.41 [1].
+
+From 2020, China rises by 11% and India rises about fourfold.
+  chart: Steel production: China and India billion tonnes a year 2 lines: China; India
+  table: Region , 2020 , 2050 , Change // China , 0.988 , 1.09 , +11% // India , 0.0972 , 0.415 , +327%
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=China, India · ~modelName=GCAM · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?} | Only China {Show steel production in China}
+  read as: (fixed route) study:study-1, variable:Production|Steel
 
 6> until 2070
   want: Extends to 2070 or says where results end.
-[studies 3786ms] **One study fits China: “Baseline”.** Baseline for the EU-CHINA BRIDGE studies
-  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
-  actions: Open in Results /results?region=china
-  next: What did the first one find? {What did the study “Baseline” find?} | Studies about multi-model | Which models did it use? {Which models are in the study “Baseline”?}
-  read as: studies | - | energy policy | China | - | - | 2000-2070   [The model wrote: studies | - | energy policy | China | - | - | 2070]
+[result 1974ms] **China has 1.7 times the steel production of India in 2070: 0.76 against 0.45 billion tonnes under current policies.** Both figures come from GCAM, 0.76 billion tonnes and 0.45 [1].
+
+From 2005, China more than doubles and India rises about tenfold.
+  chart: Steel production: China and India billion tonnes a year 2 lines: China; India
+  table: Region , 2005 , 2070 , Change // China , 0.353 , 0.759 , +115% // India , 0.0458 , 0.454 , +891%
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=China, India · ~modelName=GCAM · ~scenario=Current policies · years=2005 to 2070
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?} | Only China {Show steel production in China}
+  read as: data | compare | steel production | China, India | - | - | 2000-2070   [The model wrote: data | compare | steel production | China, India | - | - | 2070]
 
 7> which model is this
   want: Names the models.
-[answer 4ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
-  sources: Models
-  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
-  read as: (fixed route) answer:how-many-models
+[result 96ms] **I cannot work out “which model is this” from these results; this is what they do show.** China has 1.7 times the steel production of India in 2070: 0.76 against 0.45 billion tonnes under current policies. Both figures come from GCAM, 0.76 billion tonnes and 0.45 [1].
+
+From 2005, China more than doubles and India rises about tenfold.
+  chart: Steel production: China and India billion tonnes a year 2 lines: China; India
+  table: Region , 2005 , 2070 , Change // China , 0.353 , 0.759 , +115% // India , 0.0458 , 0.454 , +891%
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=China, India · ~modelName=GCAM · ~scenario=Current policies · years=2005 to 2070
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare steel production in China with the world}
+  read as: (fixed route) 

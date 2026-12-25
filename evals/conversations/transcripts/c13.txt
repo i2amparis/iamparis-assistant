@@ -2,7 +2,7 @@ c13 modeller
 
 1> Emissions|CO2|Energy, World, NDC_LTT, GCAM
   want: Gives energy CO2 for the world for that scenario and model.
-[result 2179ms] **Global CO2 emissions from energy fall by about 74% between 2020 and 2050 under NDC pledges with long-term targets, according to GCAM.** It goes from 32 to 8.4 billion tonnes a year [1].
+[result 1623ms] **Global CO2 emissions from energy fall by about 74% between 2020 and 2050 under NDC pledges with long-term targets, according to GCAM.** It goes from 32 to 8.4 billion tonnes a year [1].
   chart: Global CO2 emissions from energy billion tonnes of CO2 a year 1 lines: GCAM
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=World · modelName=GCAM · scenario=NDC pledges with long-term targets · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -12,7 +12,7 @@ c13 modeller
 
 2> same for TIAM
   want: Same with TIAM instead of GCAM.
-[result 581ms] **Global CO2 emissions from energy fall by about 73% between 2020 and 2050 under NDC pledges with long-term targets, according to TIAM.** It goes from 32 to 8.8 billion tonnes a year [1].
+[result 1535ms] **Global CO2 emissions from energy fall by about 73% between 2020 and 2050 under NDC pledges with long-term targets, according to TIAM.** It goes from 32 to 8.8 billion tonnes a year [1].
   chart: Global CO2 emissions from energy billion tonnes of CO2 a year 1 lines: TIAM
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=World · modelName=TIAM · scenario=NDC pledges with long-term targets · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -22,7 +22,7 @@ c13 modeller
 
 3> same but EU
   want: TIAM, NDC_LTT, EU.
-[result 617ms] **CO2 emissions from energy in the EU fall by about 76% between 2020 and 2050 under NDC pledges, according to TIAM.** It goes from 3.6 to 0.85 billion tonnes a year [1].
+[result 883ms] **CO2 emissions from energy in the EU fall by about 76% between 2020 and 2050 under NDC pledges, according to TIAM.** It goes from 3.6 to 0.85 billion tonnes a year [1].
   chart: CO2 emissions from energy in the EU billion tonnes of CO2 a year 1 lines: TIAM
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=EU · modelName=TIAM · scenario=NDC pledges · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -32,7 +32,7 @@ c13 modeller
 
 4> now current policies
   want: TIAM, EU, current policies.
-[result 793ms] **Final energy use in the EU falls by about 9% between 2020 and 2050 under current policies, according to TIAM.** It goes from 52 to 48 EJ a year [1]. The low point comes earlier, around 2025.
+[result 922ms] **Final energy use in the EU falls by about 9% between 2020 and 2050 under current policies, according to TIAM.** It goes from 52 to 48 EJ a year [1]. The low point comes earlier, around 2025.
   chart: Final energy use in the EU exajoules a year 1 lines: TIAM
   scope: ~workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=TIAM · scenario=Current policies · ~years=2005 to 2050
   sources: Where is the EU headed?
@@ -42,7 +42,7 @@ c13 modeller
 
 5> difference in 2050?
   want: Gives the difference between the two scenarios in 2050 for the EU.
-[result 1701ms] **I cannot work out “difference in 2050?” from these results; this is what they do show.** Final energy use in the EU falls by about 9% between 2020 and 2050 under current policies, according to TIAM. Only the current policies scenario has results here, so there is nothing to set it against. It goes from 52 to 48 EJ a year [1]. The low point comes earlier, around 2025.
+[result 906ms] **That was already for 2050: final energy use in the EU falls by about 9% between 2020 and 2050 under current policies, according to TIAM.** Only the current policies scenario has results here, so there is nothing to set it against. It goes from 52 to 48 EJ a year [1]. The low point comes earlier, around 2025.
   chart: Final energy use in the EU exajoules a year 1 lines: TIAM
   scope: ~workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=TIAM · scenario=Current policies · years=2050
   sources: Where is the EU headed?

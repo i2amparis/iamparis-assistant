@@ -2,7 +2,7 @@ c27 ngo
 
 1> deforestation in Brazil
   want: Forest or land use results for Brazil.
-[result 1236ms] **CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
+[result 1583ms] **CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
 
 It is the only model that covers this, going from 45 to −227 million tonnes a year [1]. The low point comes earlier, around 2040.
 
@@ -16,7 +16,7 @@ Under NDC pledges the 2050 figure is higher, at −191 million tonnes.
 
 2> in hectares
   want: Same in hectares, or the unit used and its conversion.
-[result 1290ms] **I cannot work out “in hectares” from these results; this is what they do show.** CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM. There are no separate numbers for deforestation, so this covers the whole sector.
+[result 1079ms] **I cannot work out “in hectares” from these results; this is what they do show.** CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM. There are no separate numbers for deforestation, so this covers the whole sector.
 
 It is the only model that covers this, going from 45 to −227 million tonnes a year [1]. The low point comes earlier, around 2040.
 
@@ -30,7 +30,7 @@ Under NDC pledges the 2050 figure is higher, at −191 million tonnes.
 
 3> no, Indonesia
   want: Same quantity for Indonesia.
-[result 711ms] **CO2 emissions from agriculture and land use in Indonesia fall by about 89% between 2020 and 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
+[result 1752ms] **CO2 emissions from agriculture and land use in Indonesia fall by about 89% between 2020 and 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
 
 It is the only model that covers this, going from 174 to 19 million tonnes a year [1].
 
@@ -44,7 +44,7 @@ Under NDC pledges the 2050 figure is higher, at 30 million tonnes.
 
 4> is it getting better or worse
   want: Direction for Indonesia.
-[result 231ms] **By this measure better: CO2 emissions from agriculture and land use in Indonesia fall between 2020 and 2050 under current policies.** The median goes from 174 to 19 Mt CO2/yr [1]. Whether that is enough is a judgement the results do not make.
+[result 183ms] **By this measure better: CO2 emissions from agriculture and land use in Indonesia fall between 2020 and 2050 under current policies.** The median goes from 174 to 19 Mt CO2/yr [1]. Whether that is enough is a judgement the results do not make.
   chart: CO2 emissions from agriculture and land use in Indonesia million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Indonesia · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -54,7 +54,7 @@ Under NDC pledges the 2050 figure is higher, at 30 million tonnes.
 
 5> compare them
   want: Compares Brazil and Indonesia.
-[result 220ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2050: 19 against −227 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
+[result 186ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2050: 19 against −227 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
 
 Both figures come from GCAM, −227 million tonnes and 19 [1].
 
@@ -69,7 +69,7 @@ From 2020, Indonesia falls by 89% and Brazil falls below zero, to −227 million
 
 6> what about 2100
   want: Same comparison for 2100 or says where results end.
-[result 946ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2100: −0.63 against −114 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
+[result 1359ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2100: −0.63 against −114 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
 
 Both figures come from GCAM, −114 million tonnes and −0.63 [1].
 

@@ -10,14 +10,14 @@ c30 teacher
 
 2> is it free
   want: Says what the listing says on cost, about that game.
-[answer 4ms] **The app library does not record prices.** Most tools listed are published by research groups and open on their own sites; each tool's page links there, where you can see its terms.
+[answer 3ms] **The app library does not record prices.** Most tools listed are published by research groups and open on their own sites; each tool's page links there, where you can see its terms.
   sources: Application library
   next: Tools with interactive maps | Datasets about emissions
   read as: (fixed route) 
 
 3> another one
   want: Offers a different game or simulation.
-[apps 4ms] **More to try: Atlas of Climate Policy Barriers, Circularity & Climate Action for EU Industries and Climate Action Tracker.** This atlas presents the barriers and the challenges of climate policies which have been identified in the CD-LINKS project.
+[apps 8ms] **More to try: Atlas of Climate Policy Barriers, Circularity & Climate Action for EU Industries and Climate Action Tracker.** This atlas presents the barriers and the challenges of climate policies which have been identified in the CD-LINKS project.
   cards: Atlas of Climate Policy Barriers (/application_library/477); Circularity & Climate Action for EU Industries (/application_library/487); Climate Action Tracker (/application_library/488); Climate Central Data Tools (/application_library/489)
   actions: Open the app library /application_library
   next: Tools with interactive maps | Datasets about emissions
@@ -25,13 +25,14 @@ c30 teacher
 
 4> for younger kids
   want: Offers something simpler or says ages are not listed.
-[apps 4ms] **Those are all the library has of that kind.** It lists 152 climate and energy tools in all.
+[apps 5ms] **Those are all the library has of that kind.** It lists 152 climate and energy tools in all.
   actions: Open the app library /application_library
   next: Tools with interactive maps | Datasets about emissions
   read as: (fixed route) 
 
 5> thanks! what about the results, is there anything pupils can read
   want: Points to readable findings or insight pages.
-[help 413ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
-  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
-  read as: chat | - | - | - | - | - | -   [The model wrote: chat | thanks | - | - | - | - | -]
+[answer 8724ms] **The Results page lists the policy questions answered with models, and you can open a study to read it, explore its data or cite it.** Studies can be filtered by sector, region, topic and project [1]. The full results dataset is on Zenodo, under a CC BY 4.0 licence [1].
+  sources: Results: Finding a study and its data
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | results for pupils | - | - | - | -   [The model wrote: platform | - | results for pupils | - | - | - | -]

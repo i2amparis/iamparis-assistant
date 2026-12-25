@@ -2,14 +2,14 @@ c44 badtyper
 
 1> wat can u do
   want: Says what it can do with examples.
-[answer 1785ms] **I could not find an answer to that on IAM PARIS.** You can ask the team through the contact page, or ask me about results, studies, models and tools.
+[answer 2212ms] **I could not find an answer to that on IAM PARIS.** You can ask the team through the contact page, or ask me about results, studies, models and tools.
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
   read as: platform | - | what the assistant can do | - | - | - | -   [The model wrote: platform | - | what the assistant can do | - | - | - | -]
 
 2> co2 wrld
   want: World CO2 emissions.
-[result 2345ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+[result 2037ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
 
 Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -21,7 +21,7 @@ Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
 
 3> y does it go down
   want: Explains why, or corrects if it does not go down.
-[answer 3265ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+[answer 3372ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
   cards: Where did the world’s recovery money go? (/datastories/insights/recovery-spending); Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
   actions: Contact the team /contact
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -29,7 +29,7 @@ Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
 
 4> but in china its going up rite
   want: Checks the claim against China's results.
-[result 3623ms] **CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies.** Across four models, the median goes from 12 to 8.1 billion tonnes a year [1]. MUSE falls most, by 47%, and GEMINI-E3 least, by 17%.
+[result 1855ms] **CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies.** Across four models, the median goes from 12 to 8.1 billion tonnes a year [1]. MUSE falls most, by 47%, and GEMINI-E3 least, by 17%.
 
 Under NDC pledges the median is lower, at 7.8 billion tonnes (range 6.3 to 9.9).
   chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -41,7 +41,7 @@ Under NDC pledges the median is lower, at 7.8 billion tonnes (range 6.3 to 9.9).
 
 5> ok n usa
   want: United States CO2.
-[result 3275ms] **CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies.** Across four models, the median goes from 4.8 to 3.9 billion tonnes a year [1]. MUSE falls most, by 38%, and GCAM least, by 10%.
+[result 1726ms] **CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies.** Across four models, the median goes from 4.8 to 3.9 billion tonnes a year [1]. MUSE falls most, by 38%, and GCAM least, by 10%.
 
 Under NDC pledges the median is lower, at 2.5 billion tonnes (range 2 to 3.4).
   chart: CO2 emissions in the United States billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
@@ -53,7 +53,7 @@ Under NDC pledges the median is lower, at 2.5 billion tonnes (range 2 to 3.4).
 
 6> bk to china
   want: China CO2 again.
-[result 2854ms] **CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies.** Across four models, the median goes from 12 to 8.1 billion tonnes a year [1]. MUSE falls most, by 47%, and GEMINI-E3 least, by 17%.
+[result 1851ms] **CO2 emissions in China fall by about 31% between 2020 and 2050 under current policies.** Across four models, the median goes from 12 to 8.1 billion tonnes a year [1]. MUSE falls most, by 47%, and GEMINI-E3 least, by 17%.
 
 Under NDC pledges the median is lower, at 7.8 billion tonnes (range 6.3 to 9.9).
   chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges

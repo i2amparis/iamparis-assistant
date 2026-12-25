@@ -9,21 +9,21 @@ c26 firsttime
 
 2> like what?
   want: Gives examples of scenarios used here.
-[answer 3ms] **Current policies keeps only the climate policies already in place, NDC adds countries' pledges, and net zero reaches a set end point.** A baseline is the reference to compare with, and studies differ on whether it includes policies already in force. NDC scenarios follow the pledges made under the Paris Agreement, mostly for 2030. Those with LTT or LTS in the name add countries' long-term targets, often net zero around mid-century. Each study defines its own versions, so check its page before comparing two studies.
+[answer 4ms] **Current policies keeps only the climate policies already in place, NDC adds countries' pledges, and net zero reaches a set end point.** A baseline is the reference to compare with, and studies differ on whether it includes policies already in force. NDC scenarios follow the pledges made under the Paris Agreement, mostly for 2030. Those with LTT or LTS in the name add countries' long-term targets, often net zero around mid-century. Each study defines its own versions, so check its page before comparing two studies.
   sources: Results | IPCC AR6 Working Group III, chapter 3
   next: Compare current policies and net zero for the EU | What is an NDC? | What is harmonisation?
   read as: (fixed route) answer:common-scenarios
 
 3> which is the most realistic
   want: Says scenarios have no probabilities, and what current policies means.
-[answer 3ms] **None of them: the scenarios carry no probability.** Each one shows what follows if its assumptions hold. Current policies is the usual starting point, because it adds nothing to what is already in force.
+[answer 4ms] **None of them: the scenarios carry no probability.** Each one shows what follows if its assumptions hold. Current policies is the usual starting point, because it adds nothing to what is already in force.
   cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
   next: Show current policies for the world {Global CO2 emissions under current policies} | Which scenarios are common here? | Are these forecasts?
   read as: (fixed route) 
 
 4> show me that one for the world
   want: Shows world emissions under current policies.
-[result 376ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
+[result 390ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 to 44 billion tonnes.
   chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
   scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
   sources: Where is the world headed?
@@ -33,7 +33,7 @@ c26 firsttime
 
 5> and the best case
   want: World emissions under the most ambitious scenario.
-[result 137ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+[result 99ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
 
 Models differ from each other by more than that, so read the difference with care.
   chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges

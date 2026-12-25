@@ -2,14 +2,14 @@ c07 teacher
 
 1> I teach geography to 14 year olds, what can I use here?
   want: Offers suitable tools, games or simple charts for a class.
-[studies 308ms] **IAM PARIS publishes 28 studies; these four are the usual place to start.** Tell me your country, sector or topic and I will narrow them down.
+[studies 644ms] **IAM PARIS publishes 28 studies; these four are the usual place to start.** Tell me your country, sector or topic and I will narrow them down.
   cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
   next: Studies about transport | Studies about industry | Studies about Greece
   read as: studies | - | education for geography | - | - | - | -   [The model wrote: studies | - | education for geography | - | - | - | -]
 
 2> the second one
   want: Tells about the second item listed in the last reply.
-[studies 213ms] **14 studies fit EU; start with “Where is the EU headed?”.** A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
+[studies 413ms] **14 studies fit EU; start with “Where is the EU headed?”.** A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
   cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
   actions: Open in Results /results?region=eu
   next: What did the first one find? {What did the study “Where is the EU headed?” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Where is the EU headed?”?}
@@ -17,7 +17,7 @@ c07 teacher
 
 3> is it in english
   want: Answers about that tool or says the listing does not say.
-[answer 3255ms] **OSeMOSYS is available in three modelling languages: Python, GAMS and GNU MathProg.** These languages are not English, but the model is used by many English-speaking countries [1].
+[answer 4539ms] **OSeMOSYS is available in three modelling languages: Python, GAMS and GNU MathProg.** These languages are not English, but the model is used by many English-speaking countries [1].
   cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); OSeMOSYS (/models/52)
   sources: OSeMOSYS: Overview
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -25,7 +25,7 @@ c07 teacher
 
 4> something easier
   want: Offers an easier alternative tool.
-[answer 3322ms] **Harmonisation adjusts model results to match common historical data in a base year.** This makes results from different models easier to compare [1].
+[answer 4073ms] **Harmonisation adjusts model results to match common historical data in a base year.** This makes results from different models easier to compare [1].
   cards: IMACLIM-China (/models/37); OSeMOSYS (/models/52)
   sources: Harmonisation: harmonized, harmonised, harmonization, harmonisation
   next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
@@ -33,7 +33,7 @@ c07 teacher
 
 5> show me a simple chart of world temperature
   want: Shows a chart of global temperature.
-[result 666ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+[result 834ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
 
 Under NDC pledges the picture is almost the same.
   chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
@@ -45,7 +45,7 @@ Under NDC pledges the picture is almost the same.
 
 6> what does it mean
   want: Explains the temperature chart in plain words.
-[result 96ms] **I cannot work out “what does it mean” from these results; this is what they do show.** Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies. Across five models, the middle result goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+[result 95ms] **In short: global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the middle result goes from 1.2 to 1.8 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
 
 Under NDC pledges the picture is almost the same. “Current policies” means that climate policies already in place continue.
   chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
