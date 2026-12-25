@@ -1297,14 +1297,19 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       const total = f.variable[0].split("|").slice(0, -1).join("|");
       const parts = (f.variable.length > 1 ? f.variable : variables.length > 1 ? variables : f.variable).filter((v) => v.startsWith(`${total}|`));
       const rows = total ? await on({ variable: [...parts, total], region: f.region.slice(0, 1), scenario }) : [];
-      const list = shares(rows, parts, total, year).sort((a, b) => b.value - a.value);
+      // Shares of one whole come from the models that report every part of it.
+      const complete = parts.length > 1 ? rows.filter((x) => [...parts, total].every((v) => rows.some((y) => y.modelName === x.modelName && y.variable === v && typeof y.years[year] === "number"))) : rows;
+      const list = shares(complete.length ? complete : rows, parts, total, year).sort((a, b) => b.value - a.value);
       if (list.length) {
         const whole = lowerFirst(variableName(total));
-        return over(
+        const reply = await over(
           `${upper(joined(list.map((x, i) => `${nameOf("variable", x.of)} ${i ? "" : "is "}${round(x.value)}%`)))} of ${whole} in ${placeName(f.region[0])} in ${year}${under}.`,
           `Each share is worked out inside one model and then I take ${model(list[0].models)} [1].`,
           parts.length > 1 ? { ask: "compare", topic: parts.map(variableName).join(" and ") } : {},
         );
+        // The next step is about the same parts, however many of them a new search would find.
+        if (parts.length > 1 && conversation.draft) conversation.draft = { ...conversation.draft, years: [year], filters: { ...f, variable: parts, scenario, modelName: complete.length ? [...new Set(complete.map((x) => x.modelName))] : f.modelName } };
+        return reply;
       }
     }
     if (/\b(in|as( a)?) (%|percent\w*)|\bpercent\w* (change|since)|\bchange in percent/i.test(t)) {
