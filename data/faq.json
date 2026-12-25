@@ -15,7 +15,9 @@
         "what is this",
         "what is the purpose of this platform"
       ],
-      "patterns": ["^(so )?what( is|'s) (this|iam ?paris)( all)?( about)?\\W*$"],
+      "patterns": [
+        "^(so )?what( is|'s) (this|iam ?paris)( all)?( about)?\\W*$"
+      ],
       "headline": "IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them.",
       "text": "It holds {{studies}} studies from {{projects}} research projects, documentation of {{models}} models, and {{tools}} climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio.",
       "sources": [
@@ -2623,7 +2625,11 @@
         "give me example questions",
         "how do I use this assistant"
       ],
-      "patterns": ["^(tell me )?what (do|can) you do\\W*$", "^help( me)?( please)?\\W*$", "^\\?+$"],
+      "patterns": [
+        "^(tell me )?what (do|can) you do\\W*$",
+        "^help( me)?( please)?\\W*$",
+        "^\\?+$"
+      ],
       "headline": "I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool.",
       "text": "Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
       "sources": [
@@ -2914,6 +2920,82 @@
         {
           "file": "src/lib/components/auth/contact.js",
           "quote": "iamparis-contact@holisticsa.gr"
+        }
+      ]
+    },
+    {
+      "id": "file-size",
+      "ask": [
+        "what is the max file size",
+        "how big can my file be",
+        "how many MB can a file be",
+        "is there a size limit for files",
+        "max file size"
+      ],
+      "patterns": [
+        "\\bmax(imum)? (file|upload) size\\b"
+      ],
+      "headline": "An uploaded file can be up to 50 MB.",
+      "text": "Excel (.xlsx, .xls) and CSV files work, with one sheet in the IAMC layout: a row per series and a column per year.",
+      "sources": [
+        {
+          "title": "Upload results",
+          "path": "/docs",
+          "kind": "docs"
+        }
+      ],
+      "followups": [
+        {
+          "label": "What format do results need?",
+          "text": "What format do results need?"
+        },
+        {
+          "label": "How do I upload results?",
+          "text": "How do I upload results?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/knowledge.json",
+          "quote": "up to 50 MB"
+        }
+      ]
+    },
+    {
+      "id": "chart-lines",
+      "ask": [
+        "why are there so many lines on the graph",
+        "what do the lines in the chart mean",
+        "what is each line",
+        "what do the coloured lines mean",
+        "why does the graph have several lines"
+      ],
+      "patterns": [
+        "\\b(many|all these|each|the) lines?\\b.*\\b(chart|graph|plot|figure|mean)\\b",
+        "\\bwhy\\b.*\\blines\\b"
+      ],
+      "headline": "Each line is one model in one scenario.",
+      "text": "Several models answer the same question, so the chart shows one line for each. Lines close together mean the models agree; lines far apart mean the result depends on the model.",
+      "sources": [
+        {
+          "title": "Results",
+          "path": "/results"
+        }
+      ],
+      "followups": [
+        {
+          "label": "Why do models give different results?",
+          "text": "Why do models give different results?"
+        },
+        {
+          "label": "How do I read the band in a chart?",
+          "text": "How do I read the band in a chart?"
+        }
+      ],
+      "evidence": [
+        {
+          "repo": "data/faq.json",
+          "quote": "different numbers"
         }
       ]
     }

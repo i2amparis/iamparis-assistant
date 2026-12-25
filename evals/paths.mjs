@@ -67,7 +67,7 @@ for (const [path, chart] of [["/"], ["/results"], ["/models"], ["/models/compari
 for (const role of ["a student", "a journalist", "a policy maker in Greece", "a modeller", "working at a utility", "an investor", "a teacher", "from an NGO", "a city planner in Spain"]) add("who I am", `I'm ${role}, what is here for me?`, { path: /./ });
 for (const q of ["asdfgh", "?", "ok", "no", "yes", "more", "why?", "and then?", "what else", "tell me something interesting", "what's new", "give me data", "show me a chart", "climate", "energy", "Europe", "2050", "GCAM", "is climate change real", "will we be ok?", "what should governments do?", "who will win the election", "what is the weather in Athens", "translate this page", "write my essay about climate change", "how much CO2 does my car emit", "should I buy an electric car?", "stock price of Shell", "Βοήθεια", "¿Qué es esto?"]) add("vague or outside", q);
 
-const routes = new Set(["/", "/results", "/models", "/models/comparison", "/models/sdg", "/application_library", "/datastories", "/contact", "/docs", "/analysis", "/privacy", "/projects", "/scientific_module", "/login", "/register", "/visualiser"]);
+const routes = new Set(["/", "/results", "/models", "/models/comparison", "/models/sdg", "/application_library", "/datastories", "/contact", "/docs", "/analysis", "/privacy", "/projects", "/scientific_module", "/login", "/register", "/visualiser", "/iam-compact", "/diamond", "/enclude", "/paris-reinforce", "/transience", "/entice", "/decipher", "/ndc-aspects", "/eu-china-bridge"]);
 const known = (path) => {
   const p = path.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
   if (routes.has(p) || /^\/(docs|datastories|projects|visualiser)\//.test(p)) return true;
