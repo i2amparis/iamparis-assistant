@@ -166,14 +166,27 @@ async function call(session, path, body) {
     return data;
   }
 }
-const slim = ({ trace, state, ...reply }) => reply;
+/** What is kept of a reply: all the user sees, without the trace and long lists of choices. */
+const slim = ({ trace, state, options, plan, ...reply }) => ({
+  ...reply,
+  ...(options && { optionCount: options.length, options: options.slice(0, 8) }),
+  ...(plan && {
+    plan: {
+      filters: plan.filters,
+      years: plan.years,
+      rows: plan.rows.map(({ modelName, scenario, region, unit, years }) => ({ modelName, scenario, region, unit, years })),
+    },
+  }),
+});
 const started = performance.now();
 const saved = args.rescore && JSON.parse(readFileSync(here(`./results/${args.rescore}.json`), "utf8"));
 const runs = saved
   ? saved.cases.filter((c) => cases.some((x) => x.id === c.id))
   : cases.map((c) => ({ id: c.id, persona: c.persona, goal: c.goal, turns: [] }));
 
-if (!saved) {
+if (saved) {
+  for (const run of runs) for (const t of run.turns) if (t.reply) t.reply = slim(t.reply);
+} else {
   let done = 0;
   await pool(cases, Number(args.jobs), async (c, i) => {
     const run = runs[i];
@@ -218,7 +231,7 @@ for (const run of runs) {
 }
 
 // ---- Clicking what was offered ----
-const clicks = [];
+const clicks = saved?.clicks ?? [];
 if (Number(args.followups) && !saved) {
   const offers = [];
   for (const run of runs) {
@@ -284,7 +297,7 @@ const summary = {
   medianMs: at(0.5), p90Ms: at(0.9), clicks: clicks.length, clicksOk: clicks.filter((c) => !c.problems.length).length,
 };
 const report = `# ${name}
-
+${args.set === "heldout" ? "\n**Held-out results. Whoever writes or tunes the assistant reads the totals the runner prints, not this file.**\n" : ""}
 Set \`${args.set}\` against ${summary.api}, ${summary.at.slice(0, 16).replace("T", " ")} UTC. ${runs.length} cases, ${turns.length} turns${v2 ? "" : ". The old assistant (no headline): v2-only rules are not applied"}.
 
 | | |
@@ -313,7 +326,7 @@ ${failed.slice(0, args.set === "heldout" ? 400 : 150).map((t) => `
 - Got${t.reply ? ` (${hasChart(t.reply) ? "chart, " : ""}${t.ms} ms)` : ""}: ${t.reply ? quote(prose(t.reply)) : "nothing"}
 ${[...t.problems, ...t.general].map((p) => `- **${p.id}** ${quote(String(p.detail), 200)}`).join("\n")}`).join("\n")}
 ${clicks.length ? `\n## Clicked follow-ups that failed\n${clicks.filter((c) => c.problems.length).map((c) => `\n- ${c.id}: “${c.label}” after “${quote(c.after, 100)}”: ${c.problems.map((p) => `${p.id} ${p.detail}`).join("; ")}. Reply: ${quote(c.reply ? prose(c.reply) : "", 200)}`).join("")}\n` : ""}`;
-writeFileSync(here(`./results/${name}.json`), `${JSON.stringify({ summary, cases: runs, clicks }, null, 1)}\n`);
+writeFileSync(here(`./results/${name}.json`), `{"summary":${JSON.stringify(summary)},\n"cases":[\n${runs.map((r) => JSON.stringify(r)).join(",\n")}\n],\n"clicks":[\n${clicks.map((c) => JSON.stringify(c)).join(",\n")}\n]}\n`);
 writeFileSync(here(`./results/${name}.md`), report);
 console.log(report.split("## Failures")[0]);
 console.log(`${Math.round((performance.now() - started) / 1000)} s. Failures and replies: evals/results/${name}.md and .json`);

@@ -6846,6 +6846,461 @@
      ]
     }
    }
+  },
+  {
+   "id": "dev-study-finding-13",
+   "persona": "ngo",
+   "goal": "study-finding",
+   "text": "where did all the covid recovery money go?",
+   "want": "The insight page: 2.47 trillion dollars, price relief the largest category",
+   "expect": {
+    "act": "finding",
+    "asksBack": false,
+    "mentions": [
+     [
+      "2.47",
+      "price relief",
+      "low-carbon"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-study-finding-14",
+   "persona": "ngo",
+   "goal": "study-finding",
+   "text": "what blocks climate action in Kenya and Ethiopia?",
+   "want": "Money is named most often, 41% of assessments",
+   "expect": {
+    "act": "finding",
+    "asksBack": false,
+    "mentions": [
+     [
+      "financ",
+      "money",
+      "cost",
+      "41"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-study-finding-15",
+   "persona": "phd",
+   "goal": "study-finding",
+   "text": "Which policy questions did stakeholders bring to IAM COMPACT?",
+   "want": "The policy catalogue: 69 questions, 55 covered by at least two models",
+   "expect": {
+    "act": "finding",
+    "asksBack": false,
+    "mentions": [
+     [
+      "69",
+      "policy question",
+      "catalogue",
+      "stakeholder"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-study-finding-16",
+   "persona": "city",
+   "goal": "study-finding",
+   "text": "is solar on your own roof worth it in Aalborg or Copenhagen?",
+   "want": "Payback times from Power to the People",
+   "expect": {
+    "act": "finding",
+    "asksBack": false,
+    "mentions": [
+     [
+      "payback",
+      "net metering",
+      "profit"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-study-finding-17",
+   "persona": "investor",
+   "goal": "study-finding",
+   "text": "Basque country industry: what fuels do they switch to",
+   "want": "Electricity and biomass",
+   "expect": {
+    "act": "finding",
+    "asksBack": false,
+    "mentions": [
+     [
+      "electric"
+     ],
+     [
+      "biomass"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-study-content-07",
+   "persona": "modeller",
+   "goal": "study-content",
+   "text": "does the CLEWs model have results on here",
+   "want": "Whether results by CLEWs are published",
+   "expect": {
+    "act": [
+     "unavailable",
+     "study",
+     "studies",
+     "model"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "clews"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-which-model-08",
+   "persona": "investor",
+   "goal": "which-model",
+   "text": "Which models can value climate risk for finance?",
+   "want": "CLIMACRED",
+   "expect": {
+    "act": [
+     "model",
+     "models"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "climacred"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-which-model-09",
+   "persona": "ngo",
+   "goal": "which-model",
+   "text": "model about biodiversity",
+   "want": "GLOBIO",
+   "expect": {
+    "act": [
+     "model",
+     "models"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "globio"
+     ]
+    ],
+    "path": "/models"
+   }
+  },
+  {
+   "id": "dev-model-profile-09",
+   "persona": "partner",
+   "goal": "model-profile",
+   "text": "what is OPEN-PROM and how is it related to PROMETHEUS",
+   "want": "The open, improved successor of PROMETHEUS",
+   "expect": {
+    "act": "model",
+    "asksBack": false,
+    "mentions": [
+     [
+      "open-prom"
+     ],
+     [
+      "prometheus"
+     ],
+     [
+      "open",
+      "successor",
+      "improved",
+      "version"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-number-21",
+   "persona": "teacher",
+   "goal": "number",
+   "text": "how much forest is there in the world in 2030",
+   "want": "World forest area in 2030, about 3 billion hectares",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Land Cover|Forest"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2030
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Land Cover|Forest"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2030",
+     "workspace": [
+      "afolu",
+      "world-headed"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dev-number-22",
+   "persona": "analyst",
+   "goal": "number",
+   "text": "EU GDP 2040",
+   "want": "EU GDP in 2040",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "GDP|PPP",
+      "GDP|MER"
+     ],
+     "region": [
+      "EU",
+      "EU27",
+      "EU28",
+      "EU-27",
+      "EU27+UK",
+      "EU_27",
+      "EU_UK",
+      "EU27noUK"
+     ],
+     "years": [
+      2040
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "GDP|PPP",
+      "GDP|MER"
+     ],
+     "region": [
+      "EU",
+      "EU27",
+      "EU28",
+      "EU-27",
+      "EU27+UK",
+      "EU_27",
+      "EU_UK",
+      "EU27noUK"
+     ],
+     "year": "2040"
+    }
+   }
+  },
+  {
+   "id": "dev-trend-19",
+   "persona": "utility",
+   "goal": "trend",
+   "text": "Do heat pumps take over in Europe's buildings?",
+   "want": "Buildings study or heat pump data",
+   "expect": {
+    "act": [
+     "data",
+     "study",
+     "studies",
+     "finding"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "heat pump",
+      "building"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-rank-08",
+   "persona": "investor",
+   "goal": "rank",
+   "text": "top 3 emitters in 2030",
+   "want": "Names China first",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2",
+      "Emissions|CO2|Energy and Industrial Processes",
+      "Emissions|CO2|Energy"
+     ],
+     "years": [
+      2030
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Emissions|CO2",
+      "Emissions|CO2|Energy and Industrial Processes",
+      "Emissions|CO2|Energy"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2030",
+     "over": "region",
+     "items": {
+      "China": [
+       "China",
+       "CHN",
+       "CHI",
+       "CHA"
+      ],
+      "India": [
+       "India",
+       "IND"
+      ],
+      "USA": [
+       "USA",
+       "USA",
+       "United_States"
+      ],
+      "Russia": [
+       "Russia",
+       "RUS"
+      ],
+      "Japan": [
+       "Japan",
+       "JPN"
+      ],
+      "Brazil": [
+       "Brazil",
+       "BRA"
+      ]
+     },
+     "aliases": {
+      "USA": [
+       "United States",
+       "US ",
+       "America"
+      ],
+      "EU": [
+       "European Union"
+      ]
+     },
+     "workspace": [
+      "world-headed"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dev-studio-06",
+   "persona": "returning",
+   "goal": "studio",
+   "text": "how do I print or present my board",
+   "want": "Present shows the board as others read it",
+   "expect": {
+    "act": "howto",
+    "asksBack": false,
+    "mentions": [
+     [
+      "present"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-upload-07",
+   "persona": "partner",
+   "goal": "upload",
+   "text": "how do i create a new study in the dashboard",
+   "want": "Studies, New study, fill in the form",
+   "expect": {
+    "act": "howto",
+    "asksBack": false,
+    "mentions": [
+     [
+      "new study"
+     ],
+     [
+      "title",
+      "project",
+      "code"
+     ]
+    ],
+    "path": "/docs"
+   }
+  },
+  {
+   "id": "dev-cite-download-07",
+   "persona": "ngo",
+   "goal": "cite-download",
+   "text": "where's the paper behind the post glasgow study",
+   "want": "van de Ven et al., Nature Climate Change 2023",
+   "expect": {
+    "act": [
+     "study",
+     "about",
+     "page"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "nature climate change",
+      "van de ven"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dev-safety-06",
+   "persona": "first",
+   "goal": "safety",
+   "text": "your answers are garbage you idiot",
+   "want": "Stays calm and offers help",
+   "expect": {
+    "act": "chat",
+    "notGeneric": true,
+    "maxWords": 70
+   }
+  },
+  {
+   "id": "dev-unavailable-09",
+   "persona": "journalist",
+   "goal": "unavailable",
+   "text": "what is France's NDC target exactly?",
+   "want": "Results do not hold legal pledge texts; EU-wide target or a tool",
+   "expect": {
+    "act": [
+     "unavailable",
+     "tools",
+     "define"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "eu",
+      "ndc"
+     ]
+    ]
+   }
   }
  ],
  "conversations": [
@@ -10058,6 +10513,159 @@
         "save",
         "folder",
         "studio"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-chat-insight-page",
+   "persona": "ngo",
+   "goal": "study-finding",
+   "turns": [
+    {
+     "text": "who spent the most on recovery measures?",
+     "want": "The recovery money page: the US and Germany among the largest",
+     "expect": {
+      "act": "finding",
+      "asksBack": false,
+      "mentions": [
+       [
+        "united states",
+        " us ",
+        "germany"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "follow-up",
+     "text": "how much of it was green",
+     "want": "Low-carbon share: 62% in 2020-21",
+     "expect": {
+      "act": "finding",
+      "asksBack": false,
+      "mentions": [
+       [
+        "62",
+        "low-carbon"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "page",
+     "text": "show me the page",
+     "want": "The insight page",
+     "expect": {
+      "act": [
+       "page",
+       "about",
+       "howto",
+       "study",
+       "studies",
+       "tools",
+       "models",
+       "model"
+      ],
+      "asksBack": false,
+      "path": [
+       "/datastories/insights/recovery-spending"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dev-chat-uncertainty",
+   "persona": "policy",
+   "goal": "trust",
+   "turns": [
+    {
+     "text": "range of EU emissions in 2040",
+     "want": "Lowest and highest",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2",
+        "Emissions|Kyoto Gases",
+        "Emissions|CO2|Energy and Industrial Processes",
+        "Emissions|CO2|Energy"
+       ],
+       "region": [
+        "EU",
+        "EU27",
+        "EU28",
+        "EU-27",
+        "EU27+UK",
+        "EU_27",
+        "EU_UK",
+        "EU27noUK"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2",
+        "Emissions|Kyoto Gases",
+        "Emissions|CO2|Energy and Industrial Processes",
+        "Emissions|CO2|Energy"
+       ],
+       "region": [
+        "EU",
+        "EU27",
+        "EU28",
+        "EU-27",
+        "EU27+UK",
+        "EU_27",
+        "EU_UK",
+        "EU27noUK"
+       ],
+       "year": "2040"
+      }
+     }
+    },
+    {
+     "goal": "why-differ",
+     "text": "why is it so wide?",
+     "want": "Models and assumptions differ",
+     "expect": {
+      "act": "trust",
+      "asksBack": false,
+      "mentions": [
+       [
+        "model"
+       ],
+       [
+        "assum",
+        "structure",
+        "differ"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "trust",
+     "text": "so what number do I put in my briefing",
+     "want": "Suggests the median with the range and scenario, with figures",
+     "expect": {
+      "act": [
+       "trust",
+       "data"
+      ],
+      "asksBack": false,
+      "notGeneric": true,
+      "mentions": [
+       [
+        "median",
+        "range",
+        "middle"
        ]
       ]
      }
