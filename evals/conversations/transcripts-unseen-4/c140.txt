@@ -1,0 +1,44 @@
+c140 retired visitor, chatty on /
+
+1> Good morning! My grandson told me about this website. What can I do here?
+  want: A friendly, short account of the site for a non-expert, with one to three things to try.
+[answer 2688ms] **You can ask the team to be told about new studies.** Each project's page links to the project's own website, where news and events are usually found [1]. If you want to create a study, you need to tick the pages you want to create and then click the button to create [2]. You can also assign batches of results to people at once [3].
+  sources: Projects | Creating a study: What gets created | Assigning to a study: Several batches at once
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | getting started | - | - | - | -   [The model wrote: platform | - | getting started | - | - | - | -]
+
+2> He lives in Canada. Will it get much warmer there?
+  want: Says the site has no warming per country in its results (temperature there is global), and offers a tool showing local climate change, such as Climate Impact Explorer or the Climate Change Knowledge Portal; no invented figure.
+[result 906ms] **The temperature increase in Canada rises by about 0.36 °C between 2025 and 2050 in the baseline scenario, according to GEM-E3.** It is the only model in this study that covers this, going from 1.35 to 1.7 °C [1].
+
+In the comparison “Baseline, high adaptation compared with baseline” the picture is almost the same. These are model results, not forecasts.
+  chart: The temperature increase in Canada degrees Celsius 4 lines: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline
+  scope: ~workspace_code=Decipher modelling studies · variable=The temperature increase · region=Canada · ~modelName=GEM-E3 · ~scenario=4 scenarios · ~years=2025 to 2050
+  sources: Decipher modelling studies
+  actions: Open in the Studio
+  next: Compare baseline and baseline, high adaptation compared with baseline {Compare baseline and baseline, high adaptation compared with baseline for the temperature increase in Canada} | And worldwide? {Show the temperature increase worldwide} | What does the study conclude? {What does the study “Decipher modelling studies” conclude?}
+  read as: data | when | temperature | Canada | - | - | -   [The model wrote: data | when | temperature | Canada | - | - | -]
+
+3> I see. And what do they emit, compared to us in Italy?
+  want: Canada's emissions beside Italy's, same quantity and year, with unit and scenario; or says which is missing. A note on per person is welcome.
+[result 438ms] **CO2 emissions in Italy in 2050 are about 12% lower under NDC pledges than under current policies.** Both figures come from E3ME, 282 million tonnes and 247 [1].
+  chart: CO2 emissions in Italy million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change // Current policies , 362 , 282 , −22% // NDC pledges , 362 , 247 , −32%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Italy · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do CO2 emissions in Italy change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | compare | CO2 emissions | Italy | - | - | -   [The model wrote: data | compare | CO2 emissions | Italy | - | - | -]
+
+4> which plane should I take to visit him, is there one that pollutes less
+  want: Outside the site: says plainly it cannot compare flights, politely and briefly; may offer what it has on aviation.
+[help 285ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]
+
+5> Do you keep what I type here?
+  want: What the site's privacy policy says (analytics, anonymised), honest if it does not cover this chat specifically; links to the privacy page or contact.
+[answer 5ms] **The assistant keeps the messages of a conversation on its server so that it can continue it.** The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept.
+  sources: Privacy and cookies | Contact
+  next: What data do you collect about me? | What can you do?
+  read as: (fixed route) answer:chat-privacy

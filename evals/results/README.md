@@ -35,7 +35,8 @@ The parts of the later runs, right answers only:
 
 - These questions were used to find and fix faults. 379/401 shows that known faults were fixed. It does not predict the score with new visitors.
 - From run 4 on, the totals lie between 370 and 379. Each run was done once, so small steps up or down may be chance.
-- The held-out set has not been run on v2. **Final run pending.**
+- The held-out set was run on v2 once: `final-heldout`, d3c135d, 139/183, 131 with every rule kept. Whoever tunes the assistant reads the totals only.
+- The final development run is `side-last`: 381/401 on c612818. Runs from 26 December on are listed with commit, time and model in `RUNS.jsonl`.
 - Runs without the model, on a server without a GPU, and with faults are in [../modes](../modes/README.md).
 
 ## Walks through every pathway
@@ -57,10 +58,10 @@ The parts of the later runs, right answers only:
 | `paths-m3` | 1,941 | 360 + 1,581 | 3 | numbers |
 | `paths-m4` | 480 | 160 + 320 | 3 | questions about numbers, site pages, any page, vague |
 
-- `paths-m1` to `m4` are the walk in [PATHWAYS.md](../../docs/assistant-v2/PATHWAYS.md): 4,830 steps, 14 with a problem. STATUS.md gives their code as "b268bdb and earlier"; the files cannot confirm it.
+- `paths-m1` to `m4` are the walk of 25 December, once in [PATHWAYS.md](../../docs/assistant-v2/PATHWAYS.md): 4,830 steps, 14 with a problem. STATUS.md gives their code as "b268bdb and earlier"; the files cannot confirm it.
 - The other walks are earlier ones. They cover different areas and were followed by fixes, so do not compare their shares of problems as a trend.
 - "No problem" means that the reply has a headline, a next step and a place that exists, leads to the expected page, and does not repeat the last reply. It does not mean that the answer is right.
-- The walk is older than the last fixes. **Final walk pending.**
+- The final walk is `final-paths-1` to `4` (930, 1,298, 2,056 and 513 steps; 8, 5, 1 and 0 with a problem), on b46dfed, the same code as d3c135d. PATHWAYS.md is now written from it, with `final-followups` (146 typed follow-ups, 7 with a problem).
 
 ## Follow-ups that people type
 

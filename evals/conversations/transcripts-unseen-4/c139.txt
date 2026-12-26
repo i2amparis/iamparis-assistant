@@ -1,0 +1,44 @@
+c139 PhD student in economics on /
+
+1> What discount rate do your models use?
+  want: Honest about there being no one rate: differs by model; points to model pages, or to the studies on cost of capital and on discount rates across consumers.
+[answer 739ms] **E4SMA-EU-TIMES 1.0 comes closest to discount rate.** Besides technical outputs, the associated operation and maintenance costs, the investment costs for new technologies, all energy and materials commodities prices (including for emissions if an emission cap is considered), are obtained for every time step. [1]
+  cards: E4SMA-EU-TIMES 1.0 (/models/20); DICE (/models/15); MENA-EDS model (/models/43); TIMES-CAC (/models/61)
+  sources: E4SMA-EU-TIMES 1.0
+  next: Studies about discount rate | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | discount rate | - | - | - | -   [The model wrote: model | - | discount rate | - | - | - | -]
+
+2> does DICE include damages from climate change
+  want: About DICE: a globally aggregated cost-benefit style model weighing the costs of cutting emissions against climate damages; from its page, with a link.
+[answer 470ms] **No, DICE is not documented as covering Emissions mitigation policies (Regulations (emissions standards, etc.), Financial supports (negative emissions, CDMs, Green Climate Fund)).** This is what the model's team documented [1].
+  table: DICE ,  // Type , General Equilibrium // Developed by , BC3 // Sectors , 0 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 2 of 10 topics covered // Policy , 2 of 4 topics covered
+  sources: DICE
+  actions: Open model page /models/15
+  next: What does DICE cover? | How does it differ from GCAM? {Compare DICE and GCAM}
+  read as: model | - | does DICE include climate damages | - | DICE | - | -   [The model wrote: model | - | does DICE include climate damages | - | DICE | - | -]
+
+3> and GEM-E3?
+  want: Whether GEM-E3 includes climate damages as far as its page says, or says the page does not say; describes it as a computable general equilibrium model.
+[answer 1560ms] **GEM-E3 covers Energy sources, Energy transformation, Industry and Transportation and more.** Not covered: Energy storage, Agriculture, forestry and land use, Adaptation measures, Land use change and forestry measures and Synthetic fuel production. This is what the model's team documented [1].
+  table: GEM-E3 ,  // Type , Recursive Dynamic Computable General Equilibrium // Developed by , E3Modelling - RICARDO // Projects , EU-CHINA BRIDGE, ENTICE // Sectors , 6 of 8 topics covered // Mitigation and adaptation , 10 of 15 topics covered // Emissions , 6 of 11 topics covered
+  sources: GEM-E3
+  actions: Open model page /models/75
+  next: What does GEM-E3 cover? | Which studies use GEM-E3? | How does it differ from GCAM? {Compare GEM-E3 and GCAM}
+  read as: model | - | does DICE include climate damages | - | DICE, GEM-E3 | - | -   [The model wrote: model | - | does DICE include climate damages | - | DICE, GEM-E3 | - | -]
+
+4> what is the difference between a CGE model and a partial equilibrium one
+  want: CGE covers all markets of the economy with feedback; partial equilibrium covers one part such as energy in detail, taking the rest as given. An example of each is welcome.
+[answer 351ms] **GEM-E3 is a recursive dynamic computable general equilibrium model developed by E3Modelling - RICARDO.** The GEM-E3 model is a multi-regional, multi-sectoral, recursive dynamic computable general equilibrium (CGE) model which provides details on the macro-economy and its interaction with the environment and the energy system. It is an empirical, large scale model, written entirely in structural form. [1]
+  table: GEM-E3 ,  // Type , Recursive Dynamic Computable General Equilibrium // Developed by , E3Modelling - RICARDO // Projects , EU-CHINA BRIDGE, ENTICE // Sectors , 6 of 8 topics covered // Mitigation and adaptation , 10 of 15 topics covered // Emissions , 6 of 11 topics covered
+  sources: GEM-E3
+  actions: Open model page /models/75
+  next: What does GEM-E3 cover? | Which studies use GEM-E3? | How does it differ from GCAM? {Compare GEM-E3 and GCAM}
+  read as: model | - | differences between CGE models and partial equilibrium models | - | - | - | -   [The model wrote: model | - | differences between CGE models and partial equilibrium models | - | - | - | -]
+
+5> is there a study here that uses both types so I can compare the results
+  want: A study with both, for example Post-Glasgow targets (GEMINI-E3 is CGE, GCAM/TIAM/MUSE partial or energy system) or EU path to net zero, with a link.
+[answer 648ms] **“Post-Glasgow targets: Introduction”’s modelling ensemble comprises four models using diverse modelling paradigms, including GCAM (partial equilibrium model), GEMINI-E3 (general equilibrium model), MUSE (agent-based energy system model), and TIAM-Grantham (partial equilibrium model).** Source: Post-Glasgow targets: Introduction [1].
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Post-Glasgow targets: Introduction
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | CGE models and partial equilibrium models | - | - | - | -   [The model wrote: study | - | CGE models and partial equilibrium models | - | - | - | -]

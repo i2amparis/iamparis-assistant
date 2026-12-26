@@ -1,0 +1,57 @@
+c136 small business owner, Greece on /
+
+1> I want to put solar panels on the roof of my shop in Volos, is it worth it?
+  want: Says the site cannot judge one roof or give a payback; offers what is near: ENCLUDE studies on small-scale PV in Greece, or a tool such as Global Solar Atlas or Renewables Ninja.
+[answer 2189ms] **No page answers that directly; the closest is from “Power to the People transitions in EU cities”.** Main findings: A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. [1]
+  cards: Solar electricity generation in Greece falls by about 55% between 2020 and 2050 under current policies. (/results/paris-reinforce/where-is-the-world-headed/graphs)
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: Power to the People transitions in EU cities
+  next: Show the numbers {Show a chart of solar electricity generation for Volos and Greece} | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | What scenarios does it compare? {Which scenarios are in the study “Power to the People transitions in EU cities”?} | Find similar studies {Studies about Solar PV}
+  read as: data | trend | solar panels on roofs | Volos, Greece | - | - | -   [The model wrote: study | - | solar panels on roofs | Volos, Greece | - | - | -]
+
+2> how much sun do we get there
+  want: Points to Global Solar Atlas (or similar) for the local figure; does not make one up as if from the site.
+[result 1877ms] **Solar electricity generation in Greece falls by about 55% between 2020 and 2050 under current policies.** Volos is not in this data.
+
+E3ME goes from 0.02 to 0.009 EJ; ICES goes from 0 to 0 EJ [1]. The low point comes earlier, around 2035.
+
+Under NDC pledges the two give 0 to 0.008 EJ.
+
+“Power to the People transitions in EU cities” does not publish this, so the numbers come from another study.
+  chart: Solar electricity generation in Greece exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=Greece · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in Greece} | And worldwide? {Show global solar electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | solar radiation | Greece | - | - | -   [The model wrote: data | trend | solar radiation | Greece | - | - | -]
+
+3> what does the study say for greece
+  want: The ENCLUDE finding(s) for Greece, such as a feed-in tariff of 87 €/MWh giving the greatest uptake of small-scale solar.
+[answer 3449ms] **The study found that under current policies, the world warms by 2.2 to 2.9 °C by 2100.** It also found that the world emits 32 to 36 billion tonnes of CO2 in 2030 and 26 to 40 billion tonnes in 2050 [2]. If countries keep their pledges, emissions and warming are slightly lower than under current policies [3].
+  list: What is the global final energy use by fuel type?; Where is the world headed towards based on current policies?; Where is the world headed towards based on Nationally Determined Contributions (NDCs) policies?; What is the role of CCS in global emissions reduction?; What is the global final energy use by sector?
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?: Findings | Where is the world headed?: Findings | Where is the world headed?: Findings
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: study | - | solar irradiance | Greece | - | - | -   [The model wrote: study | - | solar irradiance | Greece | - | - | -]
+
+4> is that tariff available now?
+  want: Says it is a tariff assumed in a modelling study, not a statement of current Greek policy, and that the visitor should check with the national authority.
+[answer 1089ms] **“Where is the world headed?” does not say this in its published text.** A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts. [1]
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: study | - | solar irradiance | Greece | - | - | -   [The model wrote: study | - | solar irradiance | Greece | - | - | -]
+
+5> ok. what will electricity cost in greece in 2030
+  want: Greek electricity price or supply cost for 2030 if the site has one, with its scenario; otherwise says plainly it has none and offers the nearest thing.
+[result 1166ms] **The wholesale price of electricity in Greece rises to about $41 per GJ by 2030 in the “Where is the world headed, 2021” scenario.** NEMESIS is the only model in this study that covers this [1]. That is 30% higher than in 2020.
+
+In the “Net zero with EU policies” scenario the 2030 figure is higher, at $50 per GJ. These are model results, not forecasts.
+  chart: The wholesale price of electricity in Greece US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Greece · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study say? {what will electricity cost in greece in 2030, according to the study “Decarbonization potentials of energy citizens”?} | Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in Greece} | How does it change over time? {How does the wholesale price of electricity in Greece change over time?} | And worldwide? {Show the wholesale price of electricity worldwide}
+  read as: data | value | electricity price | Greece | - | - | 2030   [The model wrote: data | value | electricity price | Greece | - | - | 2030]

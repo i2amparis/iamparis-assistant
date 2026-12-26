@@ -1,0 +1,41 @@
+c124 PhD student on /models
+
+1> which models on here are open source?
+  want: A list of models with public code (such as GCAM, OSeMOSYS, MUSE, CLEWs, MARIO, WILIAM), or a clear way to find them; no closed model claimed as open.
+[answer 42ms] **21 models link to public source code: ATOM, CLEWs, CLEWs - Ethiopia, CLEWs - Kenya, CLEWs - Sri Lanka, CLEWs-EU and more.** The link is on the page of each model. The terms of use are stated with the code, not here.
+  cards: ATOM (/models/7); CLEWs (/models/13); CLEWs - Ethiopia (/models/10); CLEWs - Kenya (/models/11); CLEWs - Sri Lanka (/models/12); CLEWs-EU (/models/81)
+  next: What is ATOM? | Compare the first two {Compare ATOM and CLEWs} | Which models cover transport?
+  read as: (fixed route) 
+
+2> which of those cover land use as well
+  want: Narrows the list just given to those covering agriculture, forestry and land use (GCAM and MUSE at least are recorded so).
+[answer 2927ms] **OPEN-PROM covers land use when coupled with a land-use model.** It is a modular open-source simulation-based integrated assessment model (IAM) that projects energy system developments (and land-use developments when coupled with a land-use model) [1].
+  sources: OPEN-PROM: Overview
+  next: What does OPEN-PROM cover? | Which studies use OPEN-PROM? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: model | - | land use | - | open source models | - | -   [The model wrote: model | - | land use | - | open source models | - | -]
+
+3> what's the difference between GCAM and MUSE
+  want: A real comparison: both partial equilibrium and global; GCAM dynamic-recursive with land, water and climate, MUSE agent-based energy system. Not two unrelated descriptions only.
+[answer 1018ms] **GCAM and MUSE are different kinds of model: Partial equilibrium and Energy System.** Both cover Energy sources, Energy transformation, Energy storage and Industry. Only GCAM is documented as covering Behavioural changes, Modal shifts and F-gases [1].
+  table:  , GCAM , MUSE // Type , Partial equilibrium , Energy System // Developed by , Joint Global Change Research Institute , Grantham // Projects , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT , PARIS REINFORCE, IAM COMPACT // Geography , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. , The MUSE-Global model covers the entire world, via twenty-eight regions, as shown in the following table: // Sectors , 7 of 7 topics covered , 7 of 7
+  sources: GCAM | MUSE
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from GCAM and MUSE} | What is GCAM? | Why do models give different results?
+  read as: model | - | differences between models | - | GCAM, MUSE | - | -   [The model wrote: model | - | differences between models | - | GCAM, MUSE | - | -]
+
+4> has MUSE been used in any study I can look at
+  want: Names a study with MUSE, for example Post-Glasgow targets, with a link.
+[studies 2201ms] **3 studies are about MUSE; start with “Where is the EU headed?”.** Picked by what they write about. A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Where is the EU headed?” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Where is the EU headed?”?}
+  read as: studies | - | MUSE | - | - | - | -   [The model wrote: studies | - | MUSE | - | - | - | -]
+
+5> And where do I get the code?
+  want: The MUSE repository link (github.com/EnergySystemsModellingLab/MUSE_OS), not GCAM's.
+[answer 539ms] **MUSE is an energy system model developed by Grantham.** MUSE is a partial equilibrium global integrated assessment model. It uses an agent-based modelling approach to model each sector of the energy system. [1]
+  table: MUSE ,  // Type , Energy System // Developed by , Grantham // Projects , PARIS REINFORCE, IAM COMPACT // Sectors , 7 of 7 topics covered // Mitigation and adaptation , 12 of 15 topics covered // Emissions , 7 of 10 topics covered
+  sources: MUSE
+  actions: Open model page /models/45
+  next: What does MUSE cover? | Which studies use MUSE? | How does it differ from GCAM? {Compare MUSE and GCAM}
+  read as: (fixed route) rewrite:full

@@ -1,0 +1,56 @@
+c138 consultant in a hurry on /results/paris-reinforce/where-is-the-eu-headed/graphs
+
+1> hydrogen
+  want: Something useful on hydrogen in this EU study (its findings or data), or a short choice of what is meant.
+[result 594ms] **Hydrogen production in the EU grows about fivefold between 2030 and 2050 under current policies.** Across three models, the median goes from 0.23 to 1.3 EJ a year [1]. Results for 2050 run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES).
+  chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | hydrogen | - | - | - | -   [The model wrote: data | trend | hydrogen | - | - | - | -]
+
+2> numbers for 2050
+  want: EU hydrogen amounts in 2050 with unit, scenario and models.
+[result 430ms] **Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.** That is the median of three models, which run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES) [1]. The median is 5.4 times the 2030 level.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"1.3","detail":"exajoules a year"},{"label":"Range of three models","value":"0.81 to 1.4","detail":"TIAM to EU-TIMES"},{"label":"Change from 2030","value":"+443%","detail":"from 0.23"}]}
+  chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?} | How does it change over time? {How does hydrogen production in the EU change over time?}
+  read as: data | value | hydrogen | EU | - | - | 2050   [The model wrote: data | trend | hydrogen | EU | - | - | 2050]
+
+3> by sector
+  want: Hydrogen use split by sector (industry, transport, buildings), or says which split is available.
+[result 815ms] **Transport is the largest of the four in CO2 emissions from energy in the EU in 2050, at 0.78 billion tonnes, against 0.26 for industry.** In between: electricity (supply) at 0.43 and buildings at 0.42 billion tonnes [1]. Each figure is the median of the same seven models; the table gives their range.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in the EU billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 1.14 , 0.779 , −32% , 0.388 to 0.912 // Electricity (supply) , 0.968 , 0.433 , −55% , −0.241 to 0.813 // Buildings , 0.515 , 0.418 , −19% , 0.254 to 0.624 // Industry , 0.433 , 0.26 , −40% , −0.0192 to 0.451
+  scope: ~workspace_code=Where is the EU headed? · variable=4 variables · region=EU · ~modelName=10 models · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare CO2 emissions from electricity generation, CO2 emissions from transport and CO2 emissions from industry in the EU} | Only electricity (supply) {Show CO2 emissions from electricity generation in the EU}
+  read as: data | value | hydrogen | EU | - | - | 2050   [The model wrote: data | value | hydrogen | EU | - | - | 2050]
+
+4> no, compare the models instead
+  want: The hydrogen figure for each model side by side, no longer by sector.
+[result 451ms] **EU-TIMES is the highest of the three on hydrogen production in 2050, at 1.4 EJ, against 0.81 for TIAM under current policies.** In between: GCAM at 1.3 EJ [1].
+  chart: Hydrogen production in the EU exajoules a year 3 lines: EU-TIMES; GCAM; TIAM
+  table: Model , 2030 , 2050 , Change // EU-TIMES , 0.232 , 1.45 , +524% // GCAM , 0.452 , 1.26 , +179% // TIAM , 0.176 , 0.813 , +362%
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?}
+  read as: data | compare | hydrogen | EU | - | - | 2050   [The model wrote: data | compare | hydrogen | EU | - | - | 2050]
+
+5> which is the highest and why
+  want: Names the model with the highest value in what was just shown; gives a reason only if grounded, or says the site does not state why.
+[result 536ms] **CO2 emissions from transport is the highest of the four in 2050, at 741 Mt CO2 a year under current policies.** CO2 emissions from electricity generation: 433, CO2 emissions from buildings: 364 and CO2 emissions from industry: 260 [1]. Each figure is the median of the models that cover it.
+  chart: Hydrogen production in the EU exajoules a year 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen production · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest hydrogen production in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen production in the EU?}
+  read as: (fixed route) study:eu-headed, variable:Secondary Energy|Hydrogen, Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|D

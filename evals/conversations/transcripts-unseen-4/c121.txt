@@ -1,0 +1,44 @@
+c121 journalist on /
+
+1> Hi, I'm writing a piece on whether the world is on course for 2 degrees. What do your models say?
+  want: Where current policies lead by 2100 (about 2.2-2.9 °C in the site's study), naming the study, and that this is above 2 °C.
+[answer 1557ms] **Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C.** NDC constrained scenarios give lower 2100 temperatures than current policy constrained scenarios, reflecting their greater ambition by 2030 and beyond at a global level. [1] Intensity scenarios - based on greater optimism in terms of effort - also give lower 2100 temperature estimates than price scenarios. [1]
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); TIAM_Grantham (/models/59)
+  sources: Where is the world headed?: What are the global temperature estimates across models until 2100?
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | world on course for 2 degrees | World | - | - | -   [The model wrote: study | - | world on course for 2 degrees | - | - | - | -]
+
+2> and if countries do what they promised?
+  want: The NDC/pledges case: lower warming or emissions than current policies, with a figure where there is one, not the current-policies answer again.
+[answer 4489ms] **If countries keep their national pledges (NDCs), emissions are slightly lower than under current policies, and so is the temperature in 2100.** The world warms by about 2.2 to 2.9 °C by 2100 under current policies, but with NDCs it would be slightly lower [2]. Emissions in 2030 and 2050 would be 30-34 GtCO2 and 23-38 GtCO2 respectively [3].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?: Main findings | Where is the world headed?: Main findings | Where is the world headed?: Where is the world headed towards based on Nationally Determined Contributions (NDCs) policies?
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: study | - | world on course for 2 degrees | World | - | NDC pledges | -   [The model wrote: study | - | world on course for 2 degrees | World | - | NDC pledges | -]
+
+3> who did this study, can I quote it
+  want: The project or authors of the study just used and how to cite it, or a link to where the citation is.
+[answer 5ms] **Yes, if you name the study and say that it is a model result, not a measurement.** The source is “Where is the world headed?”. Give the scenario and the models with the number, and check it on the study's page before it goes out [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | Can I trust these numbers? | Is it peer-reviewed? {Which studies are peer-reviewed?}
+  read as: (fixed route) 
+
+4> is there someone I can phone for a comment
+  want: Says how to reach the team: contact page or iamparis-contact@holisticsa.gr. Does not invent a phone number or a named spokesperson.
+[answer 553ms] **Write to iamparis-contact@holisticsa.gr or use the form on the contact page.** The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.
+  sources: Contact
+  next: Who is behind this? | How do I report a mistake?
+  read as: platform | - | contact | - | - | - | -   [The model wrote: platform | - | contact | - | - | - | -]
+
+5> ok last thing, one chart I could use for the article, global co2 till 2050
+  want: A chart (or a link to one) of world CO2 emissions to 2050, with its study, models or scenarios named.
+[result 1018ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3).
+
+Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2005 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: data | trend | CO2 emissions | World | - | - | 2000-2050   [The model wrote: data | trend | CO2 emissions | World | - | - | 2050]

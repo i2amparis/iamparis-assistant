@@ -7,7 +7,8 @@ Whole conversations with spelling mistakes, half sentences and changes of mind. 
 | `conversations.json` | c01 to c60, 330 turns. **Tuned on**: faults found here were fixed |
 | `unseen.json` | c61 to c80, 103 turns. Written before the third round of fixes, without looking at the code (by its own note) |
 | `unseen-2.json` | c81 to c100, 100 turns. Written before the rewriting of follow-ups was built. Run once |
-| `unseen-3.json` | c101 to c112, 60 turns. Written on 26 December after c81 to c100 were read, before anything was changed for them. **Final run pending** |
+| `unseen-3.json` | c101 to c112, 60 turns. Written on 26 December after c81 to c100 were read, before anything was changed for them. Run once |
+| `unseen-4.json` | c121 to c140, 100 turns. Written by an agent that had not seen the code or earlier results. Run once on the frozen code, judged by its writer |
 | `run.mjs` | Holds the conversations and saves them |
 | `brief.py` | Prints each turn with its headline |
 | `judgements*.json` | One verdict per turn, in order |
@@ -23,6 +24,10 @@ Whole conversations with spelling mistakes, half sentences and changes of mind. 
 | Unseen, c61 to c80 | `transcripts-unseen/` | `judgements-unseen.json` | df48b1b | 51 / 12 / 40 of 103 |
 | Unseen, c81 to c100, as shipped | `transcripts-unseen-2/on/` | `judgements-unseen-2.json`, `on` | bc31806 | 42 / 23 / 35 of 100 |
 | The same, `REWRITE=off` | `transcripts-unseen-2/off/` | `judgements-unseen-2.json`, `off` | bc31806 | 41 / 27 / 32 of 100 |
+| Unseen, c101 to c112, as shipped | `transcripts-unseen-3/` | `judgements-unseen-3.json` | bc6fcfc | 26 / 11 / 23 of 60 |
+| The same, `REWRITE=off` | `transcripts-unseen-3/` | `judgements-unseen-3.json` | bc6fcfc | 23 / 13 / 24 of 60 |
+| Replay of c01 to c60, compared but not judged | `transcripts-4/` | | c612818 | |
+| **Final, c121 to c140** | `transcripts-unseen-4/` | `judgements-unseen-4.json` | d3c135d | **43 / 17 / 40 of 100** |
 
 With and without the rewriting of follow-ups the result is nearly the same: no measurable gain.
 

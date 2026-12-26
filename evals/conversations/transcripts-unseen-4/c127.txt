@@ -1,0 +1,36 @@
+c127 modeller from another institute on /
+
+1> We have a new model and would like our scenario results on IAM PARIS. How does that work?
+  want: The route: an account/contact with the team, then uploading results as a file and creating a study. Links to the docs or contact.
+[answer 1385ms] **Editors and administrators create studies in the dashboard; if you are not one yet, contact the team.** A new study starts as a draft. You write its findings, upload its results, and publish it when it is ready. The site describes no open submission for new projects, so agree that with the team first. [1]
+  sources: Creating a study
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | uploading scenarios | - | - | - | -   [The model wrote: platform | - | uploading scenarios | - | - | - | -]
+
+2> what format
+  want: Excel (.xlsx, .xls) or CSV up to 50 MB in the described layout (model, scenario, region, variable, unit, years), with the file format page.
+[answer 5ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) answer:iamc-format
+
+3> it keeps failing validation, says something about the unit
+  want: Points to the file format rules and error list, says what to check about units; admits it cannot see the file or the error.
+[answer 1752ms] **Nothing is written until the whole file passes.** When it doesn’t, the page says what is wrong, where (file and sheet), which columns or years are involved, and how to fix it. The file format page lists every check. Server errors are not your file. An error marked as a server problem (a configuration or parsing failure) means the pipeline itself failed. Your file may be fine. [1]
+  sources: Uploading results: Validation
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: model | - | units | - | - | - | -   [The model wrote: model | - | units | - | GCAM | - | -]
+
+4> can I check my file somewhere before uploading
+  want: The library's 'IAM results online validation' tool, or that the upload validates everything before it writes anything.
+[answer 431ms] **Sign in with an editor account, open Results in the dashboard and choose Upload results.** The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.
+  sources: Uploading results | File format | Contact
+  next: What is the IAMC format? | How do I add a study? | Why is my data not showing?
+  read as: platform | - | uploading files | - | - | - | -   [The model wrote: platform | - | uploading files | - | - | - | -]
+
+5> And who can see the results once they're in?
+  want: What decides visibility: a batch not in a study is not on the study pages, public versus private folders, or roles; or says it is unsure and gives the docs/contact. No made-up guarantee of privacy.
+[answer 1896ms] **Administrators can tick batches in the Results table and assign, take out, or delete them together.** Each batch is updated in turn; if some fail, you’re told how many went through. [1]
+  sources: Assigning to a study: Several batches at once
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | who can see results | - | - | - | -   [The model wrote: platform | - | who can see results | - | - | - | -]

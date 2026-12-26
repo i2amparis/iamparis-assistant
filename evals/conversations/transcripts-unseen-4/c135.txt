@@ -1,0 +1,37 @@
+c135 student asking about projects on /iam-compact
+
+1> who is in this project
+  want: The partners of IAM COMPACT if known, or says plainly it has no list to hand and links to the project page or iam-compact.eu.
+[answer 4ms] **9 research projects share IAM PARIS.** They include PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER. Each has a page with its aims, models and studies.
+  sources: Projects
+  next: What is IAM COMPACT about? | Which studies come from TRANSIENCE? | Who funds IAM PARIS?
+  read as: (fixed route) answer:projects
+
+2> is it still running
+  want: The project's dates or status if known, otherwise says it does not know and gives the project site. No invented end date.
+[answer 3077ms] **Yes, IAM PARIS is still running.** It runs in a web browser, so you can open it on a phone or computer [1].
+  sources: IAM PARIS
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | is IAM PARIS still running | - | - | - | -   [The model wrote: platform | - | is IAM PARIS still running | - | - | - | -]
+
+3> what did it study?
+  want: IAM COMPACT's studies on the site, several named (Fit-for-55 comparison, steel relocation, cost of capital, behavioural change, tech-constrained pathways and so on).
+[answer 2892ms] **IAM PARIS studies climate and energy models and publishes their results.** It holds 28 studies from 9 research projects, documentation of 70 models, and 152 climate policy tools [2]. The platform allows users to ask for model descriptions, study results, and links to pages [1].
+  sources: IAM PARIS: iam paris, iamparis, i2am paris, iamparis.eu | IAM PARIS
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | IAM PARIS studies | - | - | - | -   [The model wrote: study | - | IAM PARIS studies | - | - | - | -]
+
+4> behaviour one sounds interesting. is meat in there?
+  want: Yes: the behavioural changes study has a lifestyle scenario with less meat and more plant-based diets (in GCAM), with a link.
+[answer 1434ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); Results (/results); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  actions: Contact the team /contact
+  next: Studies about behaviour | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | food | - | IAM PARIS | - | -   [The model wrote: model | - | food | - | IAM PARIS | - | -]
+
+5> and how is that different from ENCLUDE
+  want: ENCLUDE is a project on energy citizenship and citizens' part in the energy transition, whereas the behaviour study/IAM COMPACT is on economy-wide modelling of changed behaviour.
+[answer 3929ms] **IAM PARIS is a collection of 9 research projects that share models.** ENCLUDE is one of those projects, with 3 models: ATOM, DREEM, and OSeMOSYS [2]. The models are different, but both aim to help with climate action [2].
+  sources: Projects | ENCLUDE: Studies, models and funding
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | ENCLUDE project | - | - | - | -   [The model wrote: model | - | differences between models | - | IAM PARIS, ENCLUDE | - | -]

@@ -1,0 +1,41 @@
+c133 teacher on /application_library
+
+1> I teach geography to 16 year olds. Which of these tools would work in a classroom?
+  want: A short choice of suitable tools (such as En-ROADS, C-ROADS, Climate Action Tracker, Shortfall, Global Forest Watch) with a reason each and links; not a dump of the whole library.
+[apps 489ms] **One tool fits: CoCO2 Hot spot emission detection.** CoCO2 project web-based interface aims to a collection of published studies on satellite identification of hot-spot emissions.
+  cards: CoCO2 Hot spot emission detection (/application_library/508)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about classroom} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: tool | - | classroom tools | - | - | - | -   [The model wrote: tool | - | classroom tools | - | - | - | -]
+
+2> something about sea level
+  want: A sea-level tool, for example Local Sea-Level Rise Projections or Climate Central, with a link.
+[apps 368ms] **One tool fits: Local Sea-Level Rise Projections.** This website allows you to browse through local sea-level projections for different global warming trajectories.
+  cards: Local Sea-Level Rise Projections (/application_library/570)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about sea level rise works in classroom} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) rewrite:full
+
+3> is it free?
+  want: Honest: what is known about that tool's cost, or that it is an outside site and the visitor should check there. Not a confident invention.
+[answer 6ms] **The library does not record what Local Sea-Level Rise Projections costs.** It opens on its own site, run by Climate Analytics, where you can see its terms [1].
+  sources: Local Sea-Level Rise Projections
+  actions: Open its page /application_library/570
+  next: How do I use it? | Find similar tools {Is there a tool about adaptation?} | Studies about adaptation
+  read as: (fixed route) 
+
+4> and deforestation
+  want: A tool on forests: Global Forest Watch, with a link.
+[apps 721ms] **22 tools fit; Global Forest Watch (GFW) is the closest match.** Global Forest Watch (GFW) is an online platform that allows anyone to access near real-time information about where and how forests are changing around the world.
+  cards: Global Forest Watch (GFW) (/application_library/541); CEOS Global Stocktake Portal (/application_library/485); Climate Data Store - Copernicus (/application_library/533); EarthTime (/application_library/516); En-ROADS (/application_library/520)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about deforestation} | What do models say about deforestation?
+  read as: tool | - | deforestation | - | - | - | -   [The model wrote: tool | - | deforestation | - | - | - | -]
+
+5> Could you make me a lesson plan with those two?
+  want: Either a brief outline using the sea-level and forest tools named, or says plainly it cannot write lesson plans and repeats the two links. Not a search result on 'lesson plan'.
+[apps 753ms] **One tool fits: Circular Carbon Economy Index 2022.** There is an urgent need to align global carbon dioxide and other greenhouse gas emissions with climate-safe trajectories. A broad range of technologies and approaches are needed to achieve this cost-effectively and equitably.
+  cards: Circular Carbon Economy Index 2022 (/application_library/486)
+  actions: Open the app library /application_library
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: tool | - | lesson plan | - | - | - | -   [The model wrote: tool | - | lesson plan | - | - | - | -]

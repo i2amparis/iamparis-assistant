@@ -1,0 +1,44 @@
+c125 NGO worker on /
+
+1> we work with communities in Kenya and Ethiopia on energy access, anything useful here?
+  want: Relevant items for these countries: the barriers and enablers data story/tool, CLEWs Kenya and Ethiopia models, or energy access tools. Links.
+[studies 393ms] **3 studies are about citizens & prosumers; start with “People-centered national energy systems”.** A study on people-centered and 100% renewable-based national energy systems in Greece
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  actions: Open in Results /results?tag=citizens
+  next: What did the first one find? {What did the study “People-centered national energy systems” find?} | Studies about investment & finance | Which models did it use? {Which models are in the study “People-centered national energy systems”?}
+  read as: studies | - | energy access | Kenya, Ethiopia | - | - | -   [The model wrote: studies | - | energy access | Kenya, Ethiopia | - | - | -]
+
+2> what are the main barriers in Kenya
+  want: What the barriers story/database says, finance or cost named most often overall, and points to the Kenya entries; does not pass the four-country figure off as Kenya's own.
+[studies 685ms] **6 studies are about energy access barriers; start with “Where is the EU headed?”.** Picked by what they write about. A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_que
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Where is the EU headed?” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Where is the EU headed?”?}
+  read as: studies | - | energy access barriers | Kenya | - | - | -   [The model wrote: studies | - | energy access barriers | Kenya | - | - | -]
+
+3> and Ethiopia?
+  want: The same question for Ethiopia, with the same honesty about what is per country.
+[studies 471ms] **6 studies are about energy access barriers; start with “Where is the EU headed?”.** Picked by what they write about. A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_que
+  actions: Open in Results /results
+  next: What did the first one find? {What did the study “Where is the EU headed?” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Where is the EU headed?”?}
+  read as: studies | - | energy access barriers | Ethiopia | - | - | -   [The model wrote: studies | - | energy access barriers | Ethiopia | - | - | -]
+
+4> do you give funding
+  want: Says plainly no, the site is a platform for modelling results. May offer climate finance trackers in the library.
+[answer 5ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: (fixed route) answer:funding
+
+5> ok is there a map that shows who has no electricity
+  want: A fitting tool, such as Energy Access Explorer (or the Energy Progress Report), with a link.
+[result 463ms] **Electricity generation in Ethiopia grows about tenfold between 2020 and 2050 under current policies, according to ICES.** It is the only model in this study that covers this, going from 0.036 to 0.36 EJ a year [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation in Ethiopia exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation · region=Ethiopia · ~modelName=ICES · ~scenario=Current policies, NDC pledges · ~years=2015 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation in Ethiopia} | And worldwide? {Show global electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity

@@ -1,0 +1,41 @@
+c132 master's student, steel and cement on /results/transience/decarbonising-the-polish-cement-sector/policy_questions
+
+1> why does poland spend more without the pipelines?? seems backwards
+  want: The study's reason: without CO2 pipelines and storage it cannot rely on cheaper imports or cheap transport, so it puts money early into retrofitting kilns with capture; 2040 investment about €820m against €510m.
+[answer 4816ms] **Without pipelines, Poland spends more and produces less.** Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035, as the carbon price penalises unabated emissions faster than capture can be installed [1]. Polish output holds near 9 Mt through 2035 against stable cement demand of 13 Mt [2]. Under the baseline it then drops to 4.8 Mt in 2040 while domestic clinker use stays at 7.3 Mt, the model prefers importing from other European regions to continuing carbon-exposed domestic production while local capture infrastructure is still being built [2].
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector: Without pipelines, Poland spends more and produces less | Decarbonising the Polish cement sector: Without pipelines, Poland spends more and produces less
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | why Poland speeds more without pipelines | - | - | - | -   [The model wrote: explain | - | why Poland speeds more without pipelines | - | - | - | -]
+
+2> what do they mean by clinker
+  want: Clinker explained: the kilned intermediate ground into cement, whose making releases process CO2.
+[answer 2511ms] **No page answers that directly; the closest is from “Decarbonising the Polish cement sector”.** Main findings: Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million. Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck. [1]
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector
+  next: Which models did it use? {Which models are in the study “Decarbonising the Polish cement sector”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Polish cement sector”?} | Find similar studies {Studies about Cement}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:Write an answer from these passages only., answer:Write an answer from these passages only.
+
+3> is there the same thing for steel
+  want: Steel studies on the site: Industrial transformation, EU steel industry relocation, or steel in passenger cars; says they are not the same kind of Polish study.
+[answer 623ms] **“Implications of EU steel industry relocation” looks at this, but its text does not state the result.** The study's page does not state its results in words. It says that preliminary results were presented in December 2023; the figures are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel industry | - | - | - | -   [The model wrote: study | - | steel industry | - | - | - | -]
+
+4> the second one, what did it conclude
+  want: About the second item of the list it just gave: its findings, or says plainly that the site has no written findings for it and links it. If only one was listed, says so or asks.
+[answer 5ms] **“Implications of EU steel industry relocation” has no written findings on its page yet.** It asks: What are the impacts of trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand and labour in the transition to a carbon-neutral EU? Its published results can be read as numbers and charts [1].
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: (fixed route) 
+
+5> thx. how do i cite the poland one
+  want: How to cite the Polish cement study, or where its citation is, plus that it rests on a project deliverable; no invented journal or DOI.
+[answer 857ms] **IAM PARIS. https://iamparis.eu/results/transience/decarbonising-the-polish-cement-sector/policy_questions Status: Preliminary.** Source: Decarbonising the Polish cement sector: How to cite this study [1].
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector: How to cite this study
+  next: Which models did it use? {Which models are in the study “Decarbonising the Polish cement sector”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Polish cement sector”?} | Find similar studies {Studies about Cement}
+  read as: study | - | citing the Poland study | Poland | - | - | -   [The model wrote: study | - | citing the Poland study | - | - | - | -]

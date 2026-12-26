@@ -1,0 +1,40 @@
+c122 pupil, 14 on /
+
+1> what is a climate model for school
+  want: A short definition in plain words, about the sort of model on this site (energy, economy and climate together), without jargon left unexplained.
+[answer 786ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: IAM COMPACT (/iam-compact); OSeMOSYS-Ukraine (/models/51)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | climate model for school | - | - | - | -   [The model wrote: explain | - | climate model for school | - | - | - | -]
+
+2> can you say it easier
+  want: The same idea, shorter and simpler, perhaps with an example; not the same text again.
+[answer 1698ms] **An integrated assessment model combines knowledge from several domains, typically the economy, energy system, land use, emissions and climate, in one consistent framework.** IAMs produce scenarios that are conditional on their assumptions, not predictions. [1]
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  sources: Integrated assessment model (IAM)
+  next: Studies about IAM COMPACT | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | IAM COMPACT | - | - | - | -   [The model wrote: explain | - | IAM COMPACT | - | - | - | -]
+
+3> who makes them
+  want: Universities, research institutes and similar, with one or two true examples from the site.
+[answer 4365ms] **No page answers that directly; the closest is from “IAM COMPACT”.** What it is: IAM COMPACT is an EU-funded research project aimed at effectively supporting the assessment of global climate goals, progress, and feasibility space, as well as the design of the next round of NDCs and policy planning beyond 2030 for major emitters and non-high-income countries. [1]
+  cards: IAM COMPACT (/iam-compact); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  sources: IAM COMPACT
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | what integrated assessment models are | - | - | - | -   [The model wrote: model | - | what integrated assessment models are | - | - | - | -]
+
+4> do they know the future
+  want: No: they explore 'what if' scenarios under assumptions, not forecasts.
+[answer 5ms] **The results are projections, not forecasts: they show what would happen if a scenario's assumptions held.** No scenario here comes with a probability, so nobody can tell you from this site how likely one is. The useful reading is the difference between two scenarios, which shows what a policy choice changes.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is a scenario? | Can I trust these numbers? | Compare current policies and net zero for the EU
+  read as: (fixed route) answer:forecast
+
+5> is there a game or something about this
+  want: Names a game or playable tool from the library: Shortfall (power grid game), or C-ROADS/En-ROADS as simulators, with a link.
+[apps 1332ms] **One tool fits: Shortfall - Power Grid Optimisation Game.** You are an energy planner. Build a portfolio of power plants across 3 years that meets rising electricity demand at the lowest possible total cost. Cost includes capital, operating, shortfall penalties, and carbon tax (or bonus).
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  actions: Open the app library /application_library
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: tool | - | game | - | - | - | -   [The model wrote: tool | - | game | - | - | - | -]

@@ -1,0 +1,41 @@
+c128 sceptic on /
+
+1> these models have been wrong for 30 years why should anyone believe them
+  want: Takes it seriously: models are not forecasts, limits are real, why comparing several helps. Not defensive, no invented track-record statistics.
+[answer 4ms] **Trust them as careful “what if” calculations, not as measurements or forecasts.** Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.
+
+The platform gives its content for information only and accepts no responsibility for how it is used.
+  sources: Results | IPCC AR6 Working Group III, chapter 3 | Privacy and cookies
+  next: Why do models disagree? | Which studies are peer-reviewed? | Are these forecasts?
+  read as: (fixed route) answer:trust
+
+2> that's a non answer. show me one that was checked against what really happened
+  want: Says honestly whether the site has any comparison of past projections with outcomes; if not says so plainly and offers something near (model documentation, comparison between models).
+[answer 2323ms] **9 models have published results for the world: GCAM, GEMINI-E3, MUSE, E3ME, OPEN-PROM, PROMETHEUS and more.** This counts results in the published studies; a model may cover the place without results here.
+  cards: GCAM (/models/30); GEMINI-E3 (/models/32); MUSE (/models/45); E3ME 6.1 (/models/18); OPEN-PROM (/models/82)
+  actions: Open the Models page /models
+  next: Do they agree on World? {Do models agree on CO2 emissions in World?} | Studies about World | Compare GCAM and TIAM
+  read as: explain | - | models checked against reality | - | - | - | -   [The model wrote: model | - | models checked against reality | - | - | - | -]
+
+3> who pays for all this
+  want: EU research funding (Horizon 2020 and similar) through projects such as PARIS REINFORCE and IAM COMPACT.
+[answer 4ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: (fixed route) answer:funding
+
+4> so the EU pays and the models say what the EU wants
+  want: Answers fairly: funding is as stated, results can be inspected and are peer reviewed in part; can point to a finding uncomfortable for the EU (current policies missing the 55% target). Does not accept or mock the claim.
+[answer 2426ms] **The EU funds the PARIS REINFORCE project, which includes 16 models for studying the EU.** These models are used to explore the EU's path to net zero [1]. The project received EU funding under grant agreement No. 820846 (Horizon 2020) [1].
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: PARIS REINFORCE: Studies, models and funding
+  next: Studies about EU funding for models | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | models for World | World | - | - | -   [The model wrote: model | - | models for World | World | - | - | -]
+
+5> where can I see the raw numbers myself
+  want: Where the data can be opened and downloaded: Data page of a study, Studio, or the Zenodo dataset, with a link.
+[answer 1097ms] **Open a study and choose Download data for its results as a CSV file; no account is needed.** For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.
+  sources: Results | IAM PARIS Scenario Database on Zenodo
+  actions: Go to page /results
+  next: How do I cite the data? | Is there an API? | Under what licence is the data?
+  read as: platform | - | raw data | - | - | - | -   [The model wrote: platform | - | raw data | - | - | - | -]

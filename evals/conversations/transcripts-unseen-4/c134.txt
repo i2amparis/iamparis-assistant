@@ -1,0 +1,55 @@
+c134 policy officer, DG ENER on /
+
+1> Is the EU going to meet its 2030 target with the policies it has?
+  want: No, by the site's study: cuts of about 39-51% in greenhouse gases against the 55% target, with pre-Fit-for-55 policies as the basis; study named.
+[result 1077ms] **None of the six models reaches net zero CO2 emissions in the EU by 2030 under current policies.** The closest, GCAM, still emits 2.3 billion tonnes in 2030 [1]. E3ME is furthest away, at 3 billion tonnes.
+
+These are model results, not forecasts.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  table: Model , Net zero , Last result, Gt CO2/yr // GCAM , Not by 2030 , 2.3 in 2030 // NEMESIS , Not by 2030 , 2.6 in 2030 // MUSE , Not by 2030 , 2.7 in 2030 // GEMINI-E3 , Not by 2030 , 2.7 in 2030 // EU-TIMES , Not by 2030 , 2.7 in 2030 // E3ME , Not by 2030 , 3 in 2030
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {Is the EU going to meet its 2030 target with the policies it has, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | Which model is highest in 2030? {Which model gives the highest CO2 emissions in the EU in 2030?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | when | CO2 emissions | EU | - | current policies | 2030   [The model wrote: data | when | CO2 emissions | EU | - | current policies | 2030]
+
+2> That is before Fit for 55 no? What about with it
+  want: Recognises the point; uses the Fit-for-55 material (EU path to net zero, or the Fit-for-55 versus cost optimal comparison) and says what it does or does not show.
+[answer 4790ms] **“Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” does not say this in its published text.** Τhree models were included to compare Fit-for-55 to cost optimal scenarios: two global IAMs, GCAM and TIAM-Grantham, and one global energy model PROMETHEUS. [1]
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  next: Which models did it use? {Which models are in the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | What scenarios does it compare? {Which scenarios are in the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | Find similar studies {Studies about Fit for 55}
+  read as: data | when | CO2 emissions | EU | - | current policies, Fit for 55 | 2030   [The model wrote: data | when | CO2 emissions | EU | - | current policies, Fit for 55 | 2030]
+
+3> how dependent is Europe on gas imports in 2050
+  want: What the site has on EU energy/gas import dependency toward 2050 (study question or data), or says plainly it has no such figure for gas and offers the import dependency page.
+[result 1030ms] **Imports of energy in the EU are between $0.46 and $150 trillion in 2050 under current policies.** ICES gives the higher figure and GEMINI-E3 the lower [1].
+  chart: Imports of energy in the EU trillion US dollars a year 2 lines: GEMINI-E3; ICES
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Imports of energy · region=EU · ~modelName=GEMINI-E3, ICES · ~scenario=Current policies · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {how independent is Europe on gas imports in 2050, according to the study “Circularity in EU passenger cars”?} | How does it change over time? {How do imports of energy in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | value | gas imports | EU | - | - | 2050   [The model wrote: data | trend | gas imports | EU | - | - | 2050]
+
+4> What would you recommend we do?
+  want: Does not play adviser with its own opinion; gives what studies conclude (for example phasing out unabated coal power, power sector decarbonised by 2040), attributed.
+[answer 6ms] **The studies compare what policies lead to; they do not decide which one is right.** Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.
+  sources: Results
+  next: What did the EU path to net zero study find? | Compare current policies and net zero for the EU
+  read as: (fixed route) answer:advice
+
+5> send me a summary by email
+  want: Says it cannot send email; offers a way to keep it (copy, link, or a short summary here).
+[result 91ms] **Models disagree on whether imports of energy in the EU rise or fall by 2050 under current policies.** GEMINI-E3 goes from $0.52 to $0.46 trillion; ICES goes from $86 to $150 trillion [1].
+
+“Current policies” means that climate policies already in place continue.
+  chart: Imports of energy in the EU trillion US dollars a year 2 lines: GEMINI-E3; ICES
+  scope: ~workspace_code=Where is the EU headed? · variable=Imports of energy · region=EU · ~modelName=GEMINI-E3, ICES · ~scenario=Current policies · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) 

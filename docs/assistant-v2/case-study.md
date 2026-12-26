@@ -182,7 +182,9 @@ Thresholds marked * are our proposals, not published standards.
 
 ## What we built and how it scored
 
-Added on 26 December 2026. The code is on the branch `assistant-v2`. It has not been released. Rows marked "final run pending" are not measured yet.
+Added on 26 December 2026. The code is on the branch `assistant-v2`. It has not been released. The final runs were made on 26 December on frozen code (d3c135d), once each.
+
+**In one line:** single questions nobody prepared for are right 76% of the time by automatic checks (the old assistant: 14%), but in new conversations only 43% of the replies are good. More fixing of single faults did not raise that second number.
 
 **Two kinds of score.** *Tuned* questions were read while fixing, some many times. They show that known faults were repaired. *Unseen* questions were written before the code they test, or without looking at it, and judged on their first run. They are the better guide to a new visitor, and they are much lower.
 
@@ -197,7 +199,7 @@ Added on 26 December 2026. The code is on the branch `assistant-v2`. It has not 
 | F5 Assume visibly | Assumed study, model, scenario and years are chips | In part. Many chips have no ready choice, and a changed chip is not marked |
 | F6 Scenarios as scenarios | Scenario chip, model count, range, no "will" or "likely" | Mostly. A range is not given in every reply with a median |
 | F7 Reading is slow | Rules answer plain questions without the model; at most three passages for writing | Yes. Without the model the tuned score is still 344/401. Speed on the server was measured only on a small, easy sample |
-| F8 Measure the parts | Separate checks for numbers, content, conversations, pathways and faults | In part. The held-out set has not been run on v2, and no person has judged replies |
+| F8 Measure the parts | Separate checks for numbers, content, conversations, pathways and faults | In part. The held-out set was run once at the end. No person has judged replies |
 | F9 Start, continue, recover | Next steps on every reply, a stop button, thumbs up or down, use of the open page | In part. Thumbs stay on the visitor's device, so unanswered questions are not collected |
 
 ### Before and after
@@ -212,21 +214,39 @@ Tuned questions:
 | 60 conversations, good / weak / wrong of 330 | 113 / 61 / 156, first v2 round | 249 / 57 / 24, df48b1b | `evals/conversations` |
 | 254 number questions with a wrong stated fact | 28, f0a829c | 0, 8334ecf | `evals/truth`, `run3` and `run6` |
 | Pathway steps with a problem | no comparable walk | 14 of 4,830 | `PATHWAYS.md`, `paths-m1` to `m4` |
-| Final development run | | **final run pending** | |
-| Final walk of the pathways | | **final run pending** | |
+| Final development run | 90/401, old assistant | 381/401 (95%), c612818 | `side-last` |
+| Final walk of the pathways | 14 of 4,830, earlier v2 | 14 of 4,797, b46dfed (same code as d3c135d) | `PATHWAYS.md`, `final-paths-1` to `4` |
+| Typed follow-ups with a problem | no comparable run | 7 of 146 | `final-followups` |
 
 Unseen questions, first run:
 
 | Measure | Result | Evidence |
 |---|---|---|
 | Held-out set, old assistant | 26/183 (14%) | `evals/README.md` |
-| Held-out set, v2 | **final run pending** | |
+| Held-out set, v2, run once, d3c135d | **139/183 (76%)**; 131/183 keep every rule | `final-heldout`: read the totals only |
+| Held-out conversations right in every turn | 9/20, old assistant 0/20 | same |
 | 20 conversations (c61 to c80), good / weak / wrong | 51 / 12 / 40 of 103 | `judgements-unseen.json` |
 | 40 questions on studies, models and tools (`fresh4`) | 27 / 9 / 15 of 51 replies | `evals/content/verdicts.md` |
 | 40 more, after sentences were picked (`fresh5`) | 18 / 8 / 18 of 44 replies | same |
 | 81 new number questions, wrong stated fact | 1 of 81 | `evals/truth`, `run5` |
 | 20 more conversations (c81 to c100), good / weak / wrong | 42 / 23 / 35 of 100, bc31806 | `judgements-unseen-2.json` |
-| 30 new content questions (`fresh6`) | **final run pending** | `fresh6.txt` |
+| 12 more conversations (c101 to c112), written before the last fixes | 26 / 11 / 23 of 60, bc6fcfc | `judgements-unseen-3.json` |
+| 30 new content questions (`fresh6`) | 20 / 5 / 5 of 30, dcacc9a | `evals/content/verdicts.md` |
+| **Final 20 conversations (c121 to c140), written and judged by an agent that made no fixes** | **43 / 17 / 40 of 100, d3c135d** | `judgements-unseen-4.json` |
+
+The held-out set is mostly single questions scored by automatic checks. The final conversations are five turns long and judged by a reader who expects a full and useful answer. That is why the two numbers differ so much. The writer of the final set had seen the first lines of two data files of the assistant, so it was not fully blind.
+
+The final conversations by kind of question:
+
+| Kind | Good | Weak | Wrong |
+|---|---|---|---|
+| Practical use of the site | 9 | 2 | 3 |
+| Numbers | 17 | 6 | 9 |
+| Off the site's subject | 3 | 0 | 3 |
+| Studies, models, tools, projects | 11 | 7 | 16 |
+| Methods and trust in models | 3 | 2 | 9 |
+
+First turns were good in 9 of 20, later turns in 34 of 80, so the fault is not only in follow-ups. The most harmful faults: it loses the subject ("this project" became the platform for five turns), it answers a nearby question without saying so, it misses content the site has, it cannot explain ideas such as discount rates, and it repeats itself.
 
 `fresh4` and `fresh5` are different questions, so they do not show that the assistant got worse. They do show no gain. The old assistant was not asked the conversations or the content questions; "before" there is an early v2.
 
@@ -245,16 +265,16 @@ Over both, 129 of 140 verdicts agree (92%, kappa 0.85). The first reader was sli
 
 ### What did not work
 
-- **Rules fitted to reported sentences did not carry over.** The share of good replies is about 69% on the conversations we fixed, about 51% on the first 20 new ones and 42% on the next 20. Each fix handled the wording that was reported. The next person used other words.
+- **Rules fitted to reported sentences did not carry over.** The share of good replies is about 69% on the conversations we fixed, about 51% on the first 20 new ones, 42% on the next 20, and 43% on the last 20 after all fixes. Each fix handled the wording that was reported. The next person used other words.
 - **Free writing by a 4B model invents claims.** Of 170 written answers, 11 made a false claim. Letting the model pick sentences by number cut this to 1, but 21 picked answers were true and beside the question, against 1 when written. We now pick for facts and yes or no questions, and write the rest. On the same 170 pairs nearly the same rule gives 5 false claims. Its limits were chosen on those pairs, so expect more.
-- **Numbers or text.** A question about a study's finding can get a chart, and a question about a quantity can get a text. A rule that lets a study's sentence replace a chart changed none of the 44 `fresh5` replies. Work on one place for this choice was unfinished when this was written.
-- **Rewriting follow-ups.** The model writes out a short follow-up as a full question when no rule can read it. On c81 to c100, on the same commit, 42 of 100 replies were good with it and 41 without; 35 were wrong with it and 32 without. That is no measurable gain. It was still switched on in that commit.
+- **Numbers or text.** A question about a study's finding can get a chart, and a question about a quantity can get a text. A rule that lets a study's sentence replace a chart changed none of the 44 `fresh5` replies. The choice now sits in one place (`side.ts`). On labelled questions it picks text rightly in 122 of 130 (101 before) and numbers in 88 of 91 (89 before). It first broke good answers in the 60 conversations, which were then repaired.
+- **Rewriting follow-ups.** The model writes out a short follow-up as a full question when no rule can read it. On c81 to c100, on the same commit, 42 of 100 replies were good with it and 41 without; 35 were wrong with it and 32 without. That is no measurable gain. With stricter limits on when it runs, c101 to c112 gave 26 good of 60 with it and 23 without: a small sample.
 - **A better reading prompt.** We tried 22 variants of the prompt that reads a question, on 211 labelled sentences. On the half used for tuning, the variant chosen in the end read 95 to 96 of 106 right, against 90 to 91 for today's prompt. On the other half it read 88 of 105, against 90. On the 260 single development questions it read 244, against 246. The gain did not carry over, so nothing was adopted. The other half was not fully unseen: the 211 sentences had been used in earlier checks of the wording rules. Evidence: `evals/review/reading.txt`, commit dbaaba0.
 - **Losing the thread.** The second reader's worst cases are confident answers about something else: "who made it" led to the makers of the website, and "the highest one" changed the quantity.
 
 ### Limits
 
-- The same agents fixed the answers and judged them. The second reading reduces this problem but does not remove it, and it does not cover c81 to c100.
+- The same agents fixed the answers and judged them. The second reading reduces this problem but does not remove it, and it does not cover c81 to c112. The final set was judged by an agent that made no fixes.
 - Each round was run once. Between runs 4 and 9 the development score went up and down between 370 and 379, so differences of a few answers mean little.
 - Several runs used code that was still being edited. For many, the commit is unknown (`evals/results/README.md`).
 - Other programs shared the GPU, so times are rough. The server sample has 39 easy turns on an early version.
@@ -288,12 +308,16 @@ Over both, 129 of 140 verdicts agree (92%, kappa 0.85). The first reader was sli
 | 19 | Not measured | Only whole turns were timed: on 39 easy turns, median 1.4 s, 95% within 14.1 s, slowest 14.4 s (`evals/modes/results/vm.json`) |
 | 20 | Partly | Writing gets at most three passages and token counts are in the trace. Picking sentences reads up to six passages (`pick.ts`) |
 | 21 | Met, tuned | Without the model, 124 of 138 questions on numbers, trends, targets, rankings and comparisons are right (`evals/modes/results/fixed-nomodel-*`) |
-| 22 | Not met | The held-out set has not been run on v2. Results are split by goal, not into the five parts of F8 |
+| 22 | Partly | The held-out set was run once (139/183). Results are split by goal, not into the five parts of F8 |
 | 23 | Partly | 12 of 12 "unavailable" turns right in `v2-dev-9-*`, tuned. False answers and false refusals are not counted apart; `independent.md` lists ordinary questions that were turned away |
 | 24 | Met | Both get a real reply in `v2-dev-9-*` |
-| 25 | Partly | 14 of 4,830 steps had a problem: 13 repeat the reply before, 1 next step gives up. None of the 834 replies offers a question already asked. The walk is older than the last fixes |
+| 25 | Partly | Final walk: 14 of 4,797 steps had a problem: 12 repeat the reply before, 2 lead to the wrong place, none gives up. None of the 834 replies offers a question already asked |
 
-Totals: 10 met (some in form or in tests only), 13 partly, 1 not met, 1 not measured.
+Totals: 10 met (some in form or in tests only), 14 partly, none not met, 1 not measured. Apart from rows 22 and 25 the table was made on df48b1b.
+
+### What we would do next
+
+Each round repaired the cases it saw, and new conversations stayed between 42% and 50% good. We think the limit is a 4B model that picks one of many fixed routes. That is a judgement, not a result. The test for it: give a stronger model the whole conversation and tools for looking things up, keep the numbers worded by code, and run it on the same conversations. c121 to c140 have been read now, so a new set is needed for the honest score.
 
 ## Limits of the research
 

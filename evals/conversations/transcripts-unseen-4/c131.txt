@@ -1,0 +1,44 @@
+c131 reader of the post-Glasgow study on /results/paris-reinforce/post-glasgow-targets/policy_questions
+
+1> what is this study about in two sentences
+  want: A two- or three-sentence summary of Post-Glasgow targets, not of another study.
+[answer 2479ms] **The study found that emissions stabilise or start declining in the current decade, reaching 33-38 Gt by 2030.** If this trend continues, emissions drop to 24-30 Gt by 2050 [2]. Following NDC targets leads to stronger reductions, reaching 19-23 Gt by 2050 [3].
+  list: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Findings | Post-Glasgow targets: Findings | Post-Glasgow targets: Findings
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: (fixed route) answer:finding0
+
+2> what were the models used
+  want: GCAM, GEMINI-E3, MUSE and TIAM (Grantham).
+[answer 1631ms] **The data of Post-Glasgow targets comes from 4 models (GCAM, GEMINI-E3, MUSE, TIAM_Grantham).** Source: Post-Glasgow targets: What the data covers [1].
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: What the data covers
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: study | - | models used | - | - | - | -   [The model wrote: study | - | models used | - | - | - | -]
+
+3> did they find it feasible?
+  want: What the study says on feasibility: pledges cut emissions a lot but raise regional feasibility concerns; or points to that part of the study honestly if it cannot summarise it.
+[answer 1811ms] **The study found that emissions stabilise or start declining in the current decade, reaching 33-38 Gt by 2030.** If this trend continues, emissions drop to 24-30 Gt by 2050 [2]. Following national climate targets (NDCs) leads to stronger reductions, reaching 19-23 Gt by 2050 [3].
+  list: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Findings | Post-Glasgow targets: Findings | Post-Glasgow targets: Findings
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: (fixed route) answer:finding0
+
+4> where is it published
+  want: Nature Climate Change, 2023, van de Ven et al., with the DOI or citation link.
+[answer 406ms] **More details about the study and the modelling process can be found in the open-access publication from van de Ven et al. (2023).** Source: Post-Glasgow targets: Introduction [1].
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Introduction
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: (fixed route) answer:study:post-glasgow:introduction-3
+
+5> show me India in that study
+  want: India's emissions (or another stated main quantity) from the Post-Glasgow study, or says it lacks India and offers another. Stays in this study.
+[answer 3008ms] **The study found that emissions stabilise or start declining in the current decade, reaching 33-38 Gt by 2030.** If this trend continues, emissions drop to 24-30 Gt by 2050 [2]. Following national climate targets (NDCs) leads to stronger reductions, reaching 19-23 Gt by 2050 [3].
+  list: What is the trajectory of global fossil CO2 emissions based on pre-Glasgow current policies, NDCs, and pledges announced in Glasgow?
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Findings | Post-Glasgow targets: Findings | Post-Glasgow targets: Findings
+  next: Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | What scenarios does it compare? {Which scenarios are in the study “Post-Glasgow targets”?} | Find similar studies {Studies about NDCs}
+  read as: study | - | India | India | - | - | -   [The model wrote: study | - | India | - | - | - | -]

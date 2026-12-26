@@ -1,0 +1,56 @@
+c129 poor English, engineer from Georgia on /
+
+1> hello i want know how much electricity from sun in future world
+  want: Solar electricity (or solar capacity, said so) for the world over coming decades, with unit and scenario.
+[result 1467ms] **Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3 to 27 EJ a year [1]. Results for 2050 run from 17 (MUSE) to 52 EJ (GCAM).
+
+Under NDC pledges the median is higher, at 28 EJ (range 16 to 55). These are model results, not forecasts.
+  chart: Global solar electricity generation exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {i want know how much electricity from sun in future world, according to the study “Power to the People transitions in EU cities”?} | Which model is highest in 2050? {Which model gives the highest global solar electricity generation in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How far do the models agree? {How far do the models agree on global solar electricity generation?}
+  read as: data | trend | solar electricity generation | World | - | - | -   [The model wrote: data | trend | solar electricity generation | World | - | - | -]
+
+2> and wind is more or solar is more
+  want: Compares wind and solar for the world and says which is larger, by year or scenario if it changes.
+[result 1386ms] **Solar is 1.6 times as large as wind in global electricity generation in 2050: 27 against 17 EJ under current policies.** Across the six models that cover both, the median is 27 EJ (range 17 to 52) for solar and 17 (3 to 38) for wind [1]. Four of the six models give the higher figure for solar.
+
+Models differ from each other by more than that, so read the difference with care. In 2020 it was the other way round: 5.8 for wind and 3 for solar.
+  chart: Solar and wind in global electricity generation exajoules a year 2 lines: Solar; Wind
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Solar , 2.98 , 26.9 , +804% , 16.8 to 51.9 // Wind , 5.84 , 17.3 , +196% , 2.98 to 38.4
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation, wind electricity generation · region=World · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {and wind is more or solar is more, according to the study “People-centered national energy systems”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only solar {Show global solar electricity generation}
+  read as: data | compare | solar electricity generation, wind electricity generation | World | - | - | -   [The model wrote: data | compare | solar electricity generation, wind electricity generation | World | - | - | -]
+
+3> my country is Georgia, have you it?
+  want: Says plainly there are no results for Georgia the country, and offers a wider region or a neighbouring source. Must not give the US state or another country's figures as Georgia's.
+[answer 1523ms] **No study here publishes solar electricity generation, wind electricity generation for Georgia.** It is published for 91 other regions, such as the world, the EU, Angola and the United Arab Emirates.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); GEMINI-E3 (/models/32)
+  next: Solar electricity generation, wind electricity generation for World | Solar electricity generation, wind electricity generation for EU | Solar electricity generation, wind electricity generation for Angola
+  read as: data | compare | solar electricity generation, wind electricity generation | Georgia | - | - | -   [The model wrote: data | compare | solar electricity generation, wind electricity generation | Georgia | - | - | -]
+
+4> ok give Turkey
+  want: Solar and/or wind electricity for Turkey, or says plainly it has none and offers what is nearest.
+[result 1110ms] **Solar is 8.1 times as large as wind in electricity generation in Türkiye in 2050: 0.39 against 0.048 EJ under current policies.** Across the two models that cover both, the midpoint is 0.39 EJ (range 0 to 0.79) for solar and 0.048 (0.037 to 0.059) for wind [1]. One of the two models gives the higher figure for solar.
+
+In 2020 it was the other way round: 0.048 for wind and 0.03 for solar.
+  chart: Solar and wind in electricity generation in Türkiye exajoules a year 4 lines: E3ME, solar; ICES, solar; E3ME, wind; ICES, wind
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Solar , 0.03 , 0.393 , – , 0 to 0.786 // Wind , 0.0477 , 0.0482 , +1% , 0.0375 to 0.059
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation, wind electricity generation · region=Türkiye · ~modelName=E3ME, ICES · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only solar {Show solar electricity generation in Türkiye}
+  read as: data | compare | solar electricity generation, wind electricity generation | Turkey | - | - | -   [The model wrote: data | compare | solar electricity generation, wind electricity generation | Turkey | - | - | -]
+
+5> what mean EJ
+  want: Exajoule explained simply, ideally with a conversion (1 EJ is about 278 TWh).
+[answer 2880ms] **EJ stands for exajoules, a unit of energy.** Source: People-centered national energy systems: How does citizen participation in the power sector’s planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future? [1].
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: People-centered national energy systems: How does citizen participation in the power sector’s planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future?
+  next: Studies about EJ | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | EJ | - | - | - | -   [The model wrote: explain | - | EJ | - | - | - | -]

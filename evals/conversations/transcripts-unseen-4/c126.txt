@@ -1,0 +1,54 @@
+c126 energy company analyst on /
+
+1> What carbon price do the models assume for the EU in 2030 and 2050?
+  want: EU carbon prices for 2030 and 2050 with unit, scenario and spread across models; or says plainly which year or region is lacking.
+[result 1378ms] **ICES is the highest of the six on the carbon price in 2050, at $669 per tonne, against $56 for GEMINI-E3 under current policies.** In between: TIAM at $656, MUSE at $132 and NEMESIS at $120 per tonne [1].
+  chart: The carbon price in the EU US dollars per tonne of CO2 6 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; TIAM
+  table: Model , 2030 , 2050 , Change // ICES , $413 , $669 , +62% // TIAM , $0 , $656 , – // MUSE , $50 , $132 , +164% // NEMESIS , $78.9 , $120 , +52% // GCAM , $26.4 , $80 , +203% // GEMINI-E3 , $45.1 , $56.1 , +24%
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {What carbon price do the models assume for the EU in 2030 and 2050, according to the study “Tech-constrained EU pathways to net zero”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest carbon price in the EU in 2050?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?}
+  read as: data | compare | carbon price | EU | - | - | 2030-2050   [The model wrote: data | compare | carbon price | EU | - | - | 2030-2050]
+
+2> why is the range so wide
+  want: Gives reasons models differ (structure, technology costs, how policy is represented, foresight), tied to the prices just shown.
+[answer 4ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: (fixed route) answer:disagree
+
+3> Which one is closest to the current ETS price?
+  want: Says it has no live ETS market price, so cannot settle it alone; offers the modelled values, or a tool such as the ICAP map. No invented market price presented as the site's.
+[result 1159ms] **The carbon price in the EU more than doubles between 2030 and 2050 under current policies, but models differ widely.** Across six models, the median goes from $48 to $126 per tonne [1]. Results for 2050 run from $56 (GEMINI-E3) to $669 per tonne (ICES).
+  chart: The carbon price in the EU US dollars per tonne of CO2 7 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; TIAM
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=6 models · scenario=Current policies · years=2030 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {Which one is closest to the current ETS price, according to the study “Where is the world headed?”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest carbon price in the EU in 2050?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?}
+  read as: data | compare | carbon price | EU | - | current ETS price | 2030-2050   [The model wrote: data | compare | carbon price | EU | - | current ETS price | 2030-2050]
+
+4> fine. wind capacity in the EU over the same period
+  want: EU wind power capacity (GW) for 2030-2050, with study and scenario; not carbon price, not generation passed off as capacity.
+[result 1328ms] **Wind capacity in the EU grows by about 50% between 2030 and 2050 under current policies, but models differ widely.** Across three models, the median goes from 560 to 838 GW [1]. Results for 2050 run from 344 (EU-TIMES) to 1,400 GW (TIAM).
+  chart: Wind capacity in the EU gigawatts 4 lines: EU-TIMES; GCAM; TIAM; Median
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Wind capacity · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · scenario=Current policies · years=2030 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {fine. wind capacity in the EU over the same period, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest wind capacity in the EU in 2050?} | How far do the models agree? {How far do the models agree on wind capacity in the EU?}
+  read as: data | compare | wind capacity | EU | - | current policies | 2030-2050   [The model wrote: data | compare | wind capacity | EU | - | current policies | 2030-2050]
+
+5> can I download that as csv
+  want: How to download the data of that chart as CSV, no account needed, with a button or link.
+[result 109ms] **The Download button under this answer saves these numbers as a CSV file.** To change the selection first, open it in the Studio. Every study also has its own data page with a download.
+  chart: Wind capacity in the EU gigawatts 4 lines: EU-TIMES; GCAM; TIAM; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Wind capacity · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · scenario=Current policies · years=2030 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest wind capacity in the EU in 2050?} | How far do the models agree? {How far do the models agree on wind capacity in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) 

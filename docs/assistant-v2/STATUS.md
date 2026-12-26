@@ -1,13 +1,8 @@
-# Where assistant v2 stands (25 December 2026, 18:25)
+# Where assistant v2 stands (26 December 2026)
 
-Stopped at the owner's request in the middle of the last round. The branches were pushed on
-26 December; nothing is merged or deployed. A push or merge to `main` deploys to the server by itself: do not use `main` before the owner agrees.
-
-| Where | What |
-| --- | --- |
-| `assistant-v2` at bc31806 (this branch) | The last finished state: typecheck clean, 583 tests pass |
-| `assistant-v2-wip` | Unfinished: numbers or text chosen in one place (`brain/side.ts`), labels for the reading prompt. One test fails |
-| `i2amparis-frontend`, branch `assistant/v2` at bb1c33b | The new panel, finished; must ship together with this branch |
+The code is frozen at d3c135d on `assistant-v2`: typecheck clean, 608 tests pass. Nothing is merged or deployed. A push or merge to
+`main` deploys to the server by itself: do not use `main` before the owner agrees. The panel is `i2amparis-frontend`, branch
+`assistant/v2` at f8ee5e5; both must ship together. `assistant-v2-wip` is finished and part of this branch.
 
 ## Continue on another computer
 
@@ -27,30 +22,28 @@ The panel: clone `i2amparis/i2amparis-frontend`, `git switch assistant/v2`, with
 
 ## Scores
 
-| Measure | Old assistant | v2 | Taken at |
-| --- | --- | --- | --- |
-| Development questions right (tuned on) | 90/401 | 379/401 | df48b1b |
-| The same, without a model | | 344/401 | 14b37b4 |
-| Held-out questions right | 26/183 | **not run yet** | |
-| 60 conversations, replies good / weak / wrong (tuned on) | | 249 / 57 / 24 of 330 (first round 113 / 61 / 156) | df48b1b |
-| 20 unseen conversations | | 51 / 12 / 40 of 103 | df48b1b |
-| New questions on studies, models, tools (fresh5) | | 18 / 8 / 18 of 44 | d1d6b5b + 93c8476 |
-| Replies with a wrong fact, 254 number questions (tuned on) | | 0 (28 before the fixes) | evals/truth |
-| Pathways walked: steps with a problem | | 14 of 4,830 | b268bdb and earlier, see PATHWAYS.md |
+| Measure | Old assistant | v2, final |
+| --- | --- | --- |
+| Held-out questions right (never tuned on, automatic checks) | 26/183 (14%) | **139/183 (76%)** |
+| Final 20 new conversations, good / weak / wrong, judged by an agent that made no fixes | | **43 / 17 / 40 of 100** |
+| Development questions right (tuned on) | 90/401 | 381/401 |
+| Pathway steps with a problem | | 14 of 4,797 |
 
-The scores on unseen questions are what a new visitor meets. The verdicts come from the agents that also made the fixes; someone else should read a sample.
+Good for numbers, places, years and sources. Not good enough yet as a free conversation partner. All measures: case-study.md.
 
 ## Known weak spots
 
-1. Numbers or text: a question about a study's finding can get a chart, and the other way round.
-2. Short follow-ups in unusual words. The rewriting step (`brain/rewrite.ts`, 7bd0517) is in, but its test on 20 new conversations (c81 to c100) has not run.
-3. Written answers still make an unsupported claim now and then: 5 of 170 by estimate.
-4. PATHWAYS.md is older than the last fixes.
+1. It loses what the conversation is about, or answers a nearby question without saying so.
+2. Explaining ideas and methods (discount rates, kinds of models): 3 of 14 good.
+3. Content the site has is missed: barriers in Kenya and Ethiopia, the MUSE code link, file validation.
+4. Citing, downloading and uploading in held-out questions: 1 of 5 and 2 of 5.
+5. Written answers still make an unsupported claim now and then.
+6. Not measured: speed on the server with the new rewriting prompt; Firefox and Safari for the panel.
+7. To check in the results data: EU energy imports in ICES are about 300 times those in GEMINI-E3, perhaps a unit error.
 
-## To finish
+## Next
 
-1. Decide on the work in `assistant-v2-wip`.
-2. Run c81 to c100 once, `evals/try.sh NAME dev`, then `evals/try.sh NAME heldout` (read the totals only).
-3. Walk all pathways again and write PATHWAYS.md with `node evals/paths.mjs --map … --typed …`.
-4. Put the numbers before and after into case-study.md; add a README for `evals/results`.
-5. With the owner's OK: push, merge and deploy both parts together (docs/deployment.md is up to date).
+1. Try a stronger model that reads the whole conversation and looks things up with tools, numbers still worded by code, on the same
+   conversations, before building anything. More fixes of single faults did not raise the score on new conversations.
+2. A person should read some of the verdicts: all readers so far are AI.
+3. Merge and deploy only with the owner's OK (docs/deployment.md).
