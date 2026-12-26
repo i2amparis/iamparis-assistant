@@ -32,7 +32,7 @@ import { asksShare, candidatePaths } from "./variables.ts";
 import { bestLine } from "./pick.ts";
 import { knownScenario, leftOver, sideOf } from "./side.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
-import { audienceName, fullModels, libraryWords, missingName, modelStep, factAsked, modelSubject, pageWords, sharesSubject, subjectOf, timeFact, projectNamed, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, unstatedResult, yesHolds } from "./subject.ts";
+import { audienceName, fullModels, libraryWords, missingName, modelStep, modelSubject, pageWords, projectNamed, scopeWords, subjectWords, toolInstead, toolNamed, toolStep, toolWanted, unstated, unstatedResult, yesHolds } from "./subject.ts";
 
 export type TurnTools = {
   api: Results;
@@ -472,7 +472,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       if (rows) found.alternatives[d] = [...shown, ...others.filter((s) => rows.some((r) => r[d] === s && Object.values(r.years).some((v) => v !== null)))];
     }));
   }
-  const deadEnd = /^(I could not find an(?:ything| answer)|No page answers that|“.+” does not say this)/;
+  const deadEnd = /^(I could not find an answer|No page answers that|“.+” does not say this)/;
   /** Numbers asked on a study's page or about a study, which that study does not have: its text first. */
   async function dataAbout(request: Request): Promise<Draftless> {
     const code = here.study ?? (before?.act === "study" ? last?.study : undefined);
@@ -490,20 +490,18 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return { ...reply, text: `${reply.text}\n\n“${study.title}” does not publish this, so the numbers come from another study.` };
   }
 
-  /** Whether a page has a subject word of the question: one that has none is never shown as close to it. */
-  const onSubject = (p: Passage) => sharesSubject(text, `${p.title} ${p.heading ?? ""} ${p.text}`, placesIn(text));
   /** What the other side has, as one block and one next step; the answer itself stays as it is. */
   function withText(reply: Draftless): Draftless {
     if (reply.kind !== "result" || chart || (before && text.split(/\s+/).length <= 5)) return reply;
     const own = reply.filters?.workspace_code?.[0];
     const places = placesIn(text);
-    const hit = searchKnowledge(text, { limit: 6, kinds: ["study"] }).find((h) => h.score >= 8 && onSubject(h.passage) && places.every((x) => placesIn(`${h.passage.title} ${h.passage.heading ?? ""} ${h.passage.text}`).includes(x)));
+    const hit = searchKnowledge(text, { limit: 6, kinds: ["study"] }).find((h) => h.score >= 8 && places.every((x) => placesIn(`${h.passage.title} ${h.passage.heading ?? ""} ${h.passage.text}`).includes(x)));
     const study = studyByCode(hit?.passage.study ?? own);
     const line = hit && bestLine(text, hit.passage);
     if (!study || !line) return reply;
     return {
       ...reply,
-      blocks: [...(reply.blocks ?? []), { type: "cards", title: "What a study says about this", items: [{ ...studyToCard(study), summary: line }] }],
+      blocks: [...(reply.blocks ?? []), { type: "cards", title: `What the study “${study.title}” says about this`, items: [{ ...studyToCard(study), summary: line }] }],
       followups: [say("What does the study say?", `${text.replace(/[?!.\s]+$/, "")}, according to the study “${study.title}”?`), ...(reply.followups ?? [])],
     };
   }
@@ -513,12 +511,11 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const numbers = await data({ ...request, act: "data", ask: request.ask ?? "trend" }).catch(() => undefined);
     Object.assign(conversation, state);
     const study = numbers?.kind === "result" ? studyByCode(numbers.filters?.workspace_code?.[0]) : undefined;
-    const measured = (numbers?.filters?.variable ?? []).map((v) => `${v.replace(/\|/g, " ")} ${variableName(v)}`).join(" ");
-    if (!study || !numbers?.headline || !sharesSubject(text, measured, placesIn(text))) return reply;
+    if (!study || !numbers?.headline) return reply;
     const path = study.path.replace(/\/policy_questions$/, "/graphs");
     return {
       ...reply,
-      blocks: [{ type: "cards", title: "The numbers", items: [{ ...studyToCard(study), title: numbers.headline, summary: `From “${study.title}”.`, path }] }, ...(reply.blocks ?? [])],
+      blocks: [...(reply.blocks ?? []), { type: "cards", title: "The numbers", items: [{ ...studyToCard(study), title: numbers.headline, summary: `From “${study.title}”.`, path }] }],
       followups: [say("Show the numbers", `Show a chart of ${numbers.filters?.variable?.length === 1 ? variableName(numbers.filters.variable[0]) : request.topic}${request.places.length ? ` for ${joined(request.places)}` : ""}`), ...(reply.followups ?? [])],
     };
   }
@@ -605,21 +602,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       followups: nextFor(request, scope),
     };
   }
-  function nothingSaid(request: Request, given: Passage[], near = false): Draftless {
-    let passages = given.filter(onSubject);
-    // Nothing found is about it: the pages that are, by its subject words alone.
-    if (!passages.length && given.length) passages = searchKnowledge(subjectOf(text).join(" "), { limit: 12, kinds: ["study", "story", "model"] }).map((h) => h.passage).filter(onSubject).slice(0, 3);
-    if (!passages.length && given.length) {
-      const topic = request.topic.split(/\s+/).length <= 5 ? request.topic : "";
-      return {
-        kind: "answer",
-        headline: `I could not find anything on ${topic ? `“${topic}”` : "that"} on IAM PARIS.`,
-        text: "The site has results on emissions, energy, industry, buildings, transport and land use. The team can say more through the contact page.",
-        blocks: [],
-        actions: [{ type: "navigate", label: "Contact the team", path: "/contact" }],
-        followups: [say("Which studies are there?"), ...nextFor({ ...request, topic: "" })].slice(0, 3),
-      };
-    }
+  function nothingSaid(request: Request, passages: Passage[], near = false): Draftless {
     const cards = unique(passageCards(passages)).slice(0, 3);
     // What a study found is closer to an answer than what it is about.
     const told = passages.filter((x) => !/ is a study of the .+ project: /.test(x.text));
@@ -926,9 +909,6 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
             text: `${!yes.length && !no.length && sheet.lacks.length ? `Not covered: ${joined(sheet.lacks.slice(0, 5))}. ` : ""}This is what the model's team documented [1].`,
           };
         }
-        const fact = factAsked(text);
-        const told = fact === "regions" ? await modelScope(id, "regions", true) : fact ? timeOf(id, fact) : undefined;
-        if (told) return told;
         const reply = await explain(request, { model: id });
         remember({ ...request, act: "model", models: [sheet.name] }, { model: id });
         return /could not find/.test(reply.headline ?? "") ? { ...profile, headline: `The model page of ${sheet.name} does not say.`, text: `${excerpt(sheet.summary ?? "", 40)} [1]`.trim() } : reply;
@@ -1192,16 +1172,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (/\b(python|code|coding|program\w*)\b/i.test(text) && /\bpython package\b/i.test(tool.description)) return { ...base, headline: `Yes: ${tool.title} is a Python package, so you use it from Python code.`, text: `${excerpt(tool.description, 45)} [1]` };
     return aboutTool(tool);
   }
-  /** The time steps or the horizon of a model, in the words of its page. */
-  function timeOf(id: string, fact: "steps" | "horizon"): Draftless | undefined {
-    const sheet = modelSheet(id);
-    const told = timeFact(id, fact);
-    if (!sheet || !told) return undefined;
-    const [first, rest] = splitHeadline(told.text);
-    return { ...profileOf(id), blocks: [], headline: first, text: `${(rest || `This is from the model page of ${sheet.name}`).replace(/\.$/, "")} [1].`, sources: [{ n: 1, title: `${sheet.name}${told.passage.heading ? `: ${told.passage.heading}` : ""}`, kind: "model", path: sheet.path }] };
-  }
   /** What the model just described covers, leaves out or is made for, in its team's own words. */
-  async function modelScope(id: string, step: NonNullable<ReturnType<typeof modelStep>>, only = false): Promise<Draftless | undefined> {
+  async function modelScope(id: string, step: NonNullable<ReturnType<typeof modelStep>>): Promise<Draftless | undefined> {
     const sheet = modelSheet(id);
     if (!sheet) return undefined;
     const keep = () => remember(asked("model", "", { models: [sheet.name] }), { model: id });
@@ -1219,7 +1191,6 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
         return { ...base, headline: first.replace(/,? as shown in the following table:?$/i, "."), text: `${rest || "This is from its model page"} [1].`.replace(/\. \[1\]\.$/, " [1].") };
       }
     }
-    if (only) return undefined;
     if (step === "users") {
       keep();
       const projects = sheet.facts.find((f) => f.label === "Projects")?.value;
@@ -2653,7 +2624,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     };
   }
   // Nothing on the site says it, but the last answer may.
-  if (/^(I could not find an(ything| answer)|No page answers that|The model page of .+ does not say|“.+” does not say this)/.test(answer.headline ?? "")) {
+  if (/^(I could not find an answer|No page answers that|The model page of .+ does not say|“.+” does not say this)/.test(answer.headline ?? "")) {
     const read = await fromScreen().catch(() => undefined);
     // Read as a follow-up it led nowhere: read it once more as the full question it stands for.
     const whole = read ? undefined : await inWhole().catch(() => undefined);
