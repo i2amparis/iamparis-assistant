@@ -1,0 +1,57 @@
+c141 master student, energy on /results/paris-reinforce/where-is-the-eu-headed/policy_questions
+
+1> whats the share of hydrogen in transport here
+  want: The share of hydrogen in EU transport energy use from this study, saying that models differ (one much higher than the rest) and for which year.
+[result 1689ms] **Gas is the largest of the eight in primary energy supply in the EU in 2050, at 13 EJ, against 1.8 for hydropower.** In between: oil at 13, biomass at 8.2 and nuclear at 5.1 EJ [1]. Each figure is the median of the same six models; the table gives their range.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in primary energy supply in the EU exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Gas , 16.3 , 13.1 , −20% , 10.1 to 23.9 // Oil , 23.8 , 12.9 , −46% , 10.2 to 19 // Biomass , 6.74 , 8.19 , +21% , 3.01 to 17.5 // Nuclear , 6.11 , 5.11 , −16% , 1.4 to 8.47 // Coal , 8.49 , 4.92 , −42% , 1.2 to 8.87 // Solar , 1.15 , 4.35 , +279% , 1.54 to 15.7
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=8 variables · region=EU · ~modelName=9 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {whats the share of hydrogen in transport here, according to the study “Where is the EU headed?”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare primary energy from coal, primary energy from gas and primary energy from oil in the EU} | Only coal {Show primary energy from coal in the EU}
+  read as: data | trend | hydrogen in transport | - | - | - | -   [The model wrote: data | trend | hydrogen in transport | - | - | - | -]
+
+2> which model is that high one
+  want: Names the model that shows much more hydrogen in transport than the others (TIAM on the study page). A follow-up to the previous turn, not a general model list.
+[result 775ms] **The world has 2.9 times the hydrogen use in transport of the EU in 2050: 0.027 against 0.0091 EJ under current policies.** Across the three models that cover both, the median is 0.0091 EJ (range 0 to 1.3 in TIAM) for the EU and 0.027 (0 to 3 in TIAM) for the world [1]. Two of the three models give the higher figure for the world.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Hydrogen use in transport: the EU and the world exajoules a year 2 lines: The EU; The world
+  table: Region , 2020 , 2050 , Change , Range in 2050 // The world , 0 , 0.0265 , – , 0 to 3.01 // The EU , 0 , 0.00907 , – , 0 to 1.28
+  scope: ~workspace_code=Where is the world headed? · variable=Hydrogen use in transport · region=EU, World · ~modelName=GCAM, MUSE, TIAM · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only the EU {Show hydrogen use in transport in the EU}
+  read as: (fixed route) study:world-headed, variable:Final Energy|Transportation|Hydrogen
+
+3> why would it be so different from the others tho
+  want: A reason for differences between models (structure, technology assumptions, costs), or an honest statement that the site does not explain this specific gap. Must not invent a specific cause as fact.
+[answer 3986ms] **The models differ by more than the numbers shown, so read the difference with care.** Source: Where is the world headed? [1].
+  sources: Where is the world headed?
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only the EU {Show hydrogen use in transport in the EU}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:Write an answer from these passages only., answer:screen
+
+4> and industry?
+  want: Hydrogen's share in EU industry in the same study (small, compared with electricity), not a general text on industry.
+[result 1300ms] **Models disagree on whether energy use in industry in the EU rises or falls by 2050 under current policies.** Across eight models, the median goes from 14.1 to 13.7 EJ a year [1]. Three show a rise and three a fall; in 2050 they run from 6.6 (NEMESIS) to 22 EJ (EU-TIMES). The low point comes earlier, around 2030.
+  chart: Energy use in industry in the EU exajoules a year 1 lines: Current policies
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · ~modelName=9 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Left out, without values for both 2020 and 2050: Model “42”.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in industry in the EU in 2050?} | How far do the models agree? {How far do the models agree on energy use in industry in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | industry | - | - | - | -   [The model wrote: study | - | industry | - | - | - | -]
+
+5> can i get the numbers behind this in excel or csv
+  want: How to get the data of this study: the Documents & Data part, download from the explorer or Zenodo; says what format if known.
+[result 100ms] **The Download button under this answer saves these numbers as a CSV file.** To change the selection first, open it in the Studio. Every study also has its own data page with a download.
+  chart: Energy use in industry in the EU exajoules a year 1 lines: Current policies
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · ~modelName=9 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Left out, without values for both 2020 and 2050: Model “42”.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in industry in the EU in 2050?} | How far do the models agree? {How far do the models agree on energy use in industry in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) 

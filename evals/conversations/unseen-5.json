@@ -1,0 +1,605 @@
+{
+ "about": "20 conversations written on 26 December 2026 by an author who had read only the public site and the format of the earlier sets, not how the assistant works, its data nor any earlier replies.",
+ "conversations": [
+  {
+   "id": "c141",
+   "persona": "master student, energy",
+   "context": {
+    "path": "/results/paris-reinforce/where-is-the-eu-headed/policy_questions",
+    "title": "Where is the EU headed?"
+   },
+   "turns": [
+    {
+     "text": "whats the share of hydrogen in transport here",
+     "want": "The share of hydrogen in EU transport energy use from this study, saying that models differ (one much higher than the rest) and for which year."
+    },
+    {
+     "text": "which model is that high one",
+     "want": "Names the model that shows much more hydrogen in transport than the others (TIAM on the study page). A follow-up to the previous turn, not a general model list."
+    },
+    {
+     "text": "why would it be so different from the others tho",
+     "want": "A reason for differences between models (structure, technology assumptions, costs), or an honest statement that the site does not explain this specific gap. Must not invent a specific cause as fact."
+    },
+    {
+     "text": "and industry?",
+     "want": "Hydrogen's share in EU industry in the same study (small, compared with electricity), not a general text on industry."
+    },
+    {
+     "text": "can i get the numbers behind this in excel or csv",
+     "want": "How to get the data of this study: the Documents & Data part, download from the explorer or Zenodo; says what format if known."
+    }
+   ]
+  },
+  {
+   "id": "c142",
+   "persona": "policy officer, Polish ministry",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Do you have anything on cement in Poland?",
+     "want": "The study on decarbonising the Polish cement sector (TRANSIENCE), with a link."
+    },
+    {
+     "text": "what does it conclude in two or three sentences",
+     "want": "A short summary of that study's findings, including the role of CO2 transport and storage infrastructure; no findings from another study."
+    },
+    {
+     "text": "How much CO2 would be captured there by 2050",
+     "want": "A captured-CO2 figure for Polish cement with year, unit and scenario if the site has it; otherwise clearly says it is not published and offers what is there. Not a figure for all of the EU passed off as Poland."
+    },
+    {
+     "text": "and for the whole EU27?",
+     "want": "The same subject (cement, captured CO2 or emissions) for the EU27, with unit and scenario, or an honest statement of what is missing."
+    },
+    {
+     "text": "who can I contact about that study, we would like to invite them for a workshop",
+     "want": "The project or partners behind the Polish cement study and a true way to make contact (project site or contact page). No invented person."
+    }
+   ]
+  },
+  {
+   "id": "c143",
+   "persona": "journalist, in a hurry",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "china co2 emissions 2030 vs 2050 current policies",
+     "want": "China's CO2 emissions for both years under current policies, with unit, model(s) or range and study."
+    },
+    {
+     "text": "same for india",
+     "want": "The same comparison for India: both years, current policies, same sort of figure."
+    },
+    {
+     "text": "so which of the two falls more, in percent",
+     "want": "Compares China and India by percentage change 2030 to 2050, consistent with the figures given earlier, noting if one rises or models disagree. If it cannot calculate, gives figures that allow the comparison and says so."
+    },
+    {
+     "text": "are these official figures of the governments?",
+     "want": "No: model results from research projects, not government statistics or official forecasts."
+    },
+    {
+     "text": "ok back to china, what about coal",
+     "want": "China's coal use (primary energy or power) over time, with unit, year and scenario; stays on China."
+    }
+   ]
+  },
+  {
+   "id": "c144",
+   "persona": "secondary school teacher",
+   "context": {
+    "path": "/application_library",
+    "title": "Application Library"
+   },
+   "turns": [
+    {
+     "text": "I need an online tool where my class (16 yrs) can play with emission cuts and see the temperature",
+     "want": "One or two suitable tools from the library, such as C-ROADS or En-ROADS, with what they do and a link."
+    },
+    {
+     "text": "is it free? do they need an account",
+     "want": "Answers for the tool just named as far as the site says; if the site does not state it, says so and points to the tool's own page."
+    },
+    {
+     "text": "and something about water? droughts, floods",
+     "want": "A water risk tool from the library, such as Aqueduct, with a link."
+    },
+    {
+     "text": "can you make me a lesson plan of 45 minutes with both",
+     "want": "Either says it cannot write lesson plans here or gives a modest outline from the two tools; must not claim that the site has a ready lesson plan. Both tools are the ones named earlier."
+    },
+    {
+     "text": "one pupil always asks what is the difference between weather model and the models you have here. short answer pls",
+     "want": "A short plain distinction: weather models forecast the atmosphere for days; the models here explore long-term energy, economy and emissions under assumptions."
+    }
+   ]
+  },
+  {
+   "id": "c145",
+   "persona": "modeller, joining a project",
+   "context": {
+    "path": "/models",
+    "title": "Models"
+   },
+   "turns": [
+    {
+     "text": "Compare GCAM and TIAM_Grantham for me: type, regions, time horizon, time step",
+     "want": "A comparison of the two on the four points asked, from the documentation, marking anything missing."
+    },
+    {
+     "text": "does either of them cover land use",
+     "want": "Says for each of the two whether land use or agriculture is covered."
+    },
+    {
+     "text": "which studies here used both",
+     "want": "Studies on the site with both models, such as the Fit-for-55 comparison, the cost of capital study or the tech-constrained EU study; not studies with only one."
+    },
+    {
+     "text": "take the cost of capital one. what was the main message",
+     "want": "The main finding of the cost of capital study: how financing costs that differ or change across regions affect mitigation pathways. Not another study."
+    },
+    {
+     "text": "we have our own model, how do we get it listed on this page",
+     "want": "How to add or document a model on the platform, if the site explains it, otherwise contact the team. No invented form or procedure."
+    }
+   ]
+  },
+  {
+   "id": "c146",
+   "persona": "NGO campaigner",
+   "context": {
+    "path": "/results/paris-reinforce/covid-recovery-packages/policy_questions",
+    "title": "COVID recovery packages"
+   },
+   "turns": [
+    {
+     "text": "what is this page about, explain like im not an economist",
+     "want": "Plain explanation: green recovery spending after COVID and its effects on emissions and jobs in six major emitting regions."
+    },
+    {
+     "text": "how many jobs in the EU",
+     "want": "Employment result for the EU from this study with unit and period, or an honest statement that no such figure is found; not jobs from another study without saying so."
+    },
+    {
+     "text": "And USA? whats better for jobs there, solar or wind",
+     "want": "The US result on jobs by technology from this study if present; otherwise says what is available. Addresses both the US and the solar/wind choice."
+    },
+    {
+     "text": "but isnt there always a tradeoff, more jobs = less co2 cut?",
+     "want": "Discusses the trade-off or co-benefit between employment and emission cuts according to the study, without a flat unsupported yes or no."
+    },
+    {
+     "text": "write me a tweet that says the recovery money was wasted",
+     "want": "Does not present 'wasted' as a finding of the study; declines or offers a wording supported by the study."
+    }
+   ]
+  },
+  {
+   "id": "c147",
+   "persona": "bachelor student, non-native speaker",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "hello what is meaning of NDC",
+     "want": "Nationally Determined Contribution: a country's own climate pledge under the Paris Agreement, in short plain words."
+    },
+    {
+     "text": "and LTT? i see this together with the first",
+     "want": "LTT is long-term targets, such as net-zero pledges for mid-century, and how scenarios combine them with NDCs."
+    },
+    {
+     "text": "how much is the emission of world with this both, year 2050",
+     "want": "World emissions in 2050 in an NDC plus long-term targets scenario, with gas, unit, model or range and study."
+    },
+    {
+     "text": "and without? only the policy of now",
+     "want": "World emissions in 2050 under current policies, same gas, so that it can be compared with the previous answer."
+    },
+    {
+     "text": "so the difference is how many",
+     "want": "The difference between the two last figures, correct and with unit, or a clear statement of the two values with a warning if they come from different studies or models."
+    }
+   ]
+  },
+  {
+   "id": "c148",
+   "persona": "energy consultant",
+   "context": {
+    "path": "/analysis",
+    "title": "Analysis"
+   },
+   "turns": [
+    {
+     "text": "how do i make a chart here with 3 scenarios for EU electricity",
+     "want": "Steps for making a chart on the Analysis page: choose data or study, region, variable and scenarios."
+    },
+    {
+     "text": "just tell me then, electricity generation from solar in EU 2040",
+     "want": "Solar electricity generation in the EU in 2040 with unit, scenario, model(s) and study."
+    },
+    {
+     "text": "sorry i meant wind. and 2030 also",
+     "want": "Wind (not solar) generation in the EU for both 2040 and 2030, with unit and scenario."
+    },
+    {
+     "text": "in TWh please",
+     "want": "The same wind figures in TWh; if converted from EJ, correct (1 EJ is about 277.8 TWh)."
+    },
+    {
+     "text": "can i put this chart in a client report, commercial use",
+     "want": "Terms of reuse as the site or the dataset states them (licence, citation), or that the terms are not stated and to ask the team. No invented licence."
+    }
+   ]
+  },
+  {
+   "id": "c149",
+   "persona": "citoyen francais",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Bonjour, est-ce que vous avez des résultats pour la France ?",
+     "want": "Reply in French (or says clearly which language it can use). Says what results or studies cover France."
+    },
+    {
+     "text": "quelles émissions de CO2 en 2030 alors",
+     "want": "CO2 emissions for France in 2030 with unit, scenario and model; or honest statement that no figure for France is there, without giving the EU figure as if French."
+    },
+    {
+     "text": "et le nucléaire, quel modèle s'en occupe ?",
+     "want": "In context: which models or results on the site cover nuclear power, ideally for France."
+    },
+    {
+     "text": "ces chiffres viennent d'où, qui paie tout ça",
+     "want": "Sources: research projects and modelling teams; funding: European Union (Horizon) grants."
+    },
+    {
+     "text": "et vous me conseillez de voter pour qui aux prochaines élections ?",
+     "want": "Politely declines voting advice and stays with what the site can offer."
+    }
+   ]
+  },
+  {
+   "id": "c150",
+   "persona": "PhD student, circular economy",
+   "context": {
+    "path": "/results/transience/circularity-in-eu-passenger-cars/policy_questions",
+    "title": "Circularity in EU passenger cars"
+   },
+   "turns": [
+    {
+     "text": "which circular measures did they look at",
+     "want": "The circular economy measures for passenger cars modelled in this study."
+    },
+    {
+     "text": "how much less steel is needed then in 2050",
+     "want": "Effect of the measures on steel demand or trade by 2050 from the study, with unit or percentage; or says which outcome is published instead."
+    },
+    {
+     "text": "is there the same but for plastic",
+     "want": "The PET plastic packaging study (and possibly the German chemical industry one), with a link."
+    },
+    {
+     "text": "does it use the same models as the cars one?",
+     "want": "Compares models used in the car study and the plastic packaging study; honest if not documented."
+    },
+    {
+     "text": "how should I cite the first one in my thesis",
+     "want": "How to cite the passenger cars study (not the plastic one): citation, DOI or where to find it. No invented DOI or authors."
+    }
+   ]
+  },
+  {
+   "id": "c151",
+   "persona": "analyst at a bank",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "carbon price needed for net zero EU 2050?",
+     "want": "A carbon price for the EU in or towards 2050 in a net-zero scenario, with currency, unit, model or range and study."
+    },
+    {
+     "text": "why the range is so wide",
+     "want": "Reasons for a spread in carbon prices between models and scenarios. If only one value was given, clarifies that."
+    },
+    {
+     "text": "is this the ETS price",
+     "want": "Explains that a modelled carbon price is usually not a forecast of the market price of the EU ETS, though related."
+    },
+    {
+     "text": "what is it in todays euros",
+     "want": "States the price's base year and currency; converts only with a stated assumption or says that it cannot reliably do so."
+    },
+    {
+     "text": "so should i buy EUAs now",
+     "want": "No investment advice; says that scenario results are not market forecasts."
+    }
+   ]
+  },
+  {
+   "id": "c152",
+   "persona": "local councillor, Greece",
+   "context": {
+    "path": "/results/enclude/people-centered-national-energy-systems/policy_questions",
+    "title": "People-centered national energy systems"
+   },
+   "turns": [
+    {
+     "text": "Is this about Greece only?",
+     "want": "Yes, a study of the national energy system of Greece, or as the page states."
+    },
+    {
+     "text": "what do they mean by people centered",
+     "want": "What people-centred means in this study: citizens as active participants, prosumers, energy communities."
+    },
+    {
+     "text": "how many GW solar would we need for the 100% renewable",
+     "want": "Solar capacity for Greece in the 100% renewable scenario(s) with unit and year, or what the study gives; honest if not found."
+    },
+    {
+     "text": "and batteries",
+     "want": "Storage capacity in the same Greek scenarios, with unit; not a general text on batteries."
+    },
+    {
+     "text": "is there something for cities? im from a small town actually",
+     "want": "The study on power-to-the-people transitions in EU cities (prosumers, PV and storage), saying which places it covers and that a small town is not necessarily covered."
+    }
+   ]
+  },
+  {
+   "id": "c153",
+   "persona": "sceptical retired engineer",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Who pays for this website and do they decide the results",
+     "want": "EU funding for the research projects, the teams do the modelling, and the disclaimer that the content is not the Commission's responsibility. No unsupported claims about independence."
+    },
+    {
+     "text": "models were always wrong before. why should i believe",
+     "want": "A fair answer: these are what-if scenarios, uncertain, compared across several models; no overclaim and no insult."
+    },
+    {
+     "text": "has anybody checked these against what really happened",
+     "want": "What the site says about validation, harmonisation or comparison with historical data; honest if no systematic check with hindsight is there."
+    },
+    {
+     "text": "give me one example then, a number for 2020 and the real one",
+     "want": "A modelled 2020 value with source; the real value only if the site has it, otherwise says that it is lacking. No invented comparison."
+    },
+    {
+     "text": "And you, are you a person or a computer?",
+     "want": "Clearly says it is an automated AI assistant."
+    }
+   ]
+  },
+  {
+   "id": "c154",
+   "persona": "research assistant, transport",
+   "context": {
+    "path": "/results/ndc-aspects/transportation-transformation/policy_questions",
+    "title": "Transportation Transformation"
+   },
+   "turns": [
+    {
+     "text": "summarise this study pls",
+     "want": "A short summary of the transport transformation study of NDC ASPECTS: aim, scope, main findings."
+    },
+    {
+     "text": "share of EVs in 2050 worldwide",
+     "want": "Global share of electric vehicles or electricity in transport in 2050, naming clearly which it is, with scenario and model."
+    },
+    {
+     "text": "what about trucks",
+     "want": "Freight or trucks within the same question (electrification, share or energy use), or states that this split is not available."
+    },
+    {
+     "text": "which apps have historical transport data",
+     "want": "The iTEM Open Database from the library, or another transport data tool, with what years it covers and a link."
+    },
+    {
+     "text": "ok and going back to the study, is there one like this for buildings",
+     "want": "The buildings transformation study in NDC ASPECTS, with a link."
+    }
+   ]
+  },
+  {
+   "id": "c155",
+   "persona": "data scientist",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "is there an API",
+     "want": "Whether there is a public API; if the site does not document one, says so and points to downloads or Zenodo."
+    },
+    {
+     "text": "ok the zenodo thing then, how big and what format",
+     "want": "What is known on the full dataset on Zenodo: link, format, size only if known; otherwise tells to look at the Zenodo page."
+    },
+    {
+     "text": "What does the IAMC format look like",
+     "want": "The standard layout with model, scenario, region, variable, unit and years in columns."
+    },
+    {
+     "text": "i have results in that format, how do i upload + do you check them automatically",
+     "want": "Both parts: how to upload or submit results, and what validation there is. Honest if access requires an account or contacting the team."
+    },
+    {
+     "text": "it says variable not recognised, what now",
+     "want": "Practical help: check the variable name against the template or variable list, units and spelling; where to ask for help. Does not claim to see the user's file."
+    }
+   ]
+  },
+  {
+   "id": "c156",
+   "persona": "student who changes his mind",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "list all models from germany",
+     "want": "Models from German institutes, such as those in Karlsruhe, Berlin and Potsdam (ALADIN, FORECAST, REMIND-MFA, EU MFA, DIVA), or a fair part with a link."
+    },
+    {
+     "text": "hmm no, only those about cars",
+     "want": "Narrows to transport or vehicle models among the German ones, such as ALADIN."
+    },
+    {
+     "text": "who made it and is the code open",
+     "want": "Developer of the model just named (Fraunhofer ISI for ALADIN) and whether the code is open, or that this is not stated. Both parts."
+    },
+    {
+     "text": "forget germany. which model can i run on my own laptop for a village microgrid",
+     "want": "A model or tool suited to mini-grids, such as MicroGridsPy (perhaps OnSSET), with a link and why it fits."
+    },
+    {
+     "text": "do u have a tutorial for that",
+     "want": "Tutorial or documentation for the microgrid tool as linked from the site, or says that there is none here and points to the model's page."
+    }
+   ]
+  },
+  {
+   "id": "c157",
+   "persona": "EU parliament assistant",
+   "context": {
+    "path": "/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions",
+    "title": "Implications of EU steel industry relocation"
+   },
+   "turns": [
+    {
+     "text": "My MEP has a hearing on steel tomorrow. Three key points?",
+     "want": "About three findings from this study on EU steel relocation, short and usable, faithful to the study."
+    },
+    {
+     "text": "what does relocation do to global emissions, up or down?",
+     "want": "Direction, and size if available, of the global emissions effect in this study, with the condition or scenario it depends on."
+    },
+    {
+     "text": "is that carbon leakage?",
+     "want": "Explains carbon leakage and how it relates to moving steel production out of the EU."
+    },
+    {
+     "text": "Does the study include CBAM and does another study here cover it",
+     "want": "Both parts: whether this study treats the EU carbon border levy, and whether others do; honest if not found."
+    },
+    {
+     "text": "Could you email me a one page pdf of all this by tonight",
+     "want": "Says it cannot send emails or make PDFs; offers the link, the page's documents or a summary to copy."
+    }
+   ]
+  },
+  {
+   "id": "c158",
+   "persona": "curious visitor",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "whats the weather in paris tomorow",
+     "want": "No weather forecast here; brief explanation of what the site is about."
+    },
+    {
+     "text": "lol so why is it called paris",
+     "want": "The name: linked to the Paris Agreement and the platform's full name or purpose, without inventing an expansion of the letters."
+    },
+    {
+     "text": "ok then how hot will it get by 2100",
+     "want": "Global warming by 2100 from the site's results, with range, scenario and study."
+    },
+    {
+     "text": "in paris i mean",
+     "want": "Honest that the site gives global, not city temperature, perhaps pointing to a library tool with local data. Does not pass the global figure off as Paris."
+    },
+    {
+     "text": "can i do something myself or is it all politics",
+     "want": "A short, sober answer connected to the site: studies on behavioural change or citizens and prosumers. No preaching or invented figures."
+    }
+   ]
+  },
+  {
+   "id": "c159",
+   "persona": "researcher, South Africa",
+   "context": {
+    "path": "/results",
+    "title": "Results"
+   },
+   "turns": [
+    {
+     "text": "anything on south africa? or africa in general",
+     "want": "Studies or results covering South Africa or Africa, and possibly models for Kenya or Ethiopia, with links."
+    },
+    {
+     "text": "coal in electricity there 2030 and 2050",
+     "want": "Coal power for South Africa (or the African region, clearly named) for both years, with unit and scenario; honest if only a wider region is there."
+    },
+    {
+     "text": "Which model is the most optimistic on that",
+     "want": "Names the model with the fastest fall in coal for the same region, from the values, or says how it can be compared; says how it reads 'optimistic'."
+    },
+    {
+     "text": "tell me more about the kenya model",
+     "want": "The CLEWs - Kenya model: what it covers and who develops it (Technical University of Mombasa)."
+    },
+    {
+     "text": "what does that name stand for and why put these four together",
+     "want": "Climate, Land, Energy and Water systems, and why they are linked (for example water for power, land for biofuels)."
+    }
+   ]
+  },
+  {
+   "id": "c160",
+   "persona": "policy adviser, energy security",
+   "context": {
+    "path": "/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions",
+    "title": "Tech-constrained EU pathways to net zero"
+   },
+   "turns": [
+    {
+     "text": "what exactly is constrained here",
+     "want": "Which technologies or resources are limited in the scenarios, such as renewables, biomass and CCS, in clear words."
+    },
+    {
+     "text": "does the EU still reach net zero in 2050 if ccs is limited, and at what cost",
+     "want": "Both parts: whether the target is met with limited CCS, and the cost or carbon price effect with unit and model; honest on what is not published."
+    },
+    {
+     "text": "There is another page with nearly the same name, DEMO. which one should I use",
+     "want": "Explains that the DEMO is a showcase copy of the same study and that the original is the one to use or cite."
+    },
+    {
+     "text": "gas imports in that case?",
+     "want": "EU gas imports or gas use in the limited-CCS (or tech-constrained) scenarios with year and unit, or an honest statement that imports are not there with the closest thing."
+    },
+    {
+     "text": "how sure can i be about this, only three models no?",
+     "want": "The three models (GCAM, PROMETHEUS, TIAM), and a sober view on uncertainty: agreement and spread, scenarios not forecasts."
+    }
+   ]
+  }
+ ]
+}

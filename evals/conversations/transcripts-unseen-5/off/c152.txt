@@ -1,0 +1,47 @@
+c152 local councillor, Greece on /results/enclude/people-centered-national-energy-systems/policy_questions
+
+1> Is this about Greece only?
+  want: Yes, a study of the national energy system of Greece, or as the page states.
+[result 376ms] **CO2 emissions in Greece fall by about 34% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 74 to 49 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 43 million tonnes.
+
+These numbers come from another study than “People-centered national energy systems”.
+  chart: CO2 emissions in Greece million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Greece · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Greece?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Greece} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+2> what do they mean by people centered
+  want: What people-centred means in this study: citizens as active participants, prosumers, energy communities.
+[answer 4667ms] **“People-centered national energy systems” does not say this in its published text.** A study on people-centered and 100% renewable-based national energy systems in Greece. [1]
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems
+  next: Which models did it use? {Which models are in the study “People-centered national energy systems”?} | What scenarios does it compare? {Which scenarios are in the study “People-centered national energy systems”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: explain | - | people centered | E3ME | - | - | -   [The model wrote: explain | - | people centered | E3ME | - | - | -]
+
+3> how many GW solar would we need for the 100% renewable
+  want: Solar capacity for Greece in the 100% renewable scenario(s) with unit and year, or what the study gives; honest if not found.
+[answer 3327ms] **No page answers that directly; the closest is from “People-centered national energy systems”.** Main findings: With national plans, total capacity grows by 76.9 GW between 2025 and 2050; with a decentralised system, by 101.6 GW, because more of it is solar. [1]
+  cards: Global solar capacity grows about ninefold between 2020 and 2050 under current policies. (/results/paris-reinforce/where-is-the-world-headed/graphs)
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems
+  next: Show the numbers {Show a chart of solar capacity} | Which models did it use? {Which models are in the study “People-centered national energy systems”?} | What scenarios does it compare? {Which scenarios are in the study “People-centered national energy systems”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: study | - | solar capacity for 100% renewable | - | - | - | -   [The model wrote: study | - | solar capacity for 100% renewable | - | - | - | -]
+
+4> and batteries
+  want: Storage capacity in the same Greek scenarios, with unit; not a general text on batteries.
+[answer 2709ms] **“People-centered national energy systems” does not say this in its published text.** A study on people-centered and 100% renewable-based national energy systems in Greece. [1]
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems
+  next: Which models did it use? {Which models are in the study “People-centered national energy systems”?} | What scenarios does it compare? {Which scenarios are in the study “People-centered national energy systems”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: study | - | solar capacity for 100% renewable with batteries | - | - | - | -   [The model wrote: study | - | solar capacity for 100% renewable with batteries | - | - | - | -]
+
+5> is there something for cities? im from a small town actually
+  want: The study on power-to-the-people transitions in EU cities (prosumers, PV and storage), saying which places it covers and that a small town is not necessarily covered.
+[answer 4165ms] **The study is about Greece, not cities.** Source: People-centered national energy systems [1].
+  sources: People-centered national energy systems
+  next: Which models did it use? {Which models are in the study “People-centered national energy systems”?} | What scenarios does it compare? {Which scenarios are in the study “People-centered national energy systems”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: study | - | solar capacity for 100% renewable with batteries | - | cities | - | -   [The model wrote: study | - | solar capacity for 100% renewable with batteries | - | cities | - | -]

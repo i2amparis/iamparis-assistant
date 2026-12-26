@@ -1,0 +1,36 @@
+c156 student who changes his mind on /
+
+1> list all models from germany
+  want: Models from German institutes, such as those in Karlsruhe, Berlin and Potsdam (ALADIN, FORECAST, REMIND-MFA, EU MFA, DIVA), or a fair part with a link.
+[answer 754ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | models from Germany | - | - | - | -   [The model wrote: model | - | models from Germany | - | - | - | -]
+
+2> hmm no, only those about cars
+  want: Narrows to transport or vehicle models among the German ones, such as ALADIN.
+[answer 5052ms] **38 models on IAM PARIS cover road, GCAM, TIAM-Grantham and GEMINI-E3 among them.** These document it in most detail. The Models page shows the full coverage of each.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45); 42 (/models/4); ALADIN (/models/6)
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM?
+  read as: explain | - | cars | - | - | - | -   [The model wrote: model | - | cars | - | - | - | -]
+
+3> who made it and is the code open
+  want: Developer of the model just named (Fraunhofer ISI for ALADIN) and whether the code is open, or that this is not stated. Both parts.
+[answer 704ms] **OPEN-PROM is developed by E3Modelling (part of RICARDO).** From its page in the model registry [1].
+  sources: OPEN-PROM
+  next: What is OPEN-PROM? | What does OPEN-PROM cover? | Which studies use OPEN-PROM?
+  read as: model | - | who developed it and is the code open | - | - | - | -   [The model wrote: model | - | who developed it and is the code open | - | - | - | -]
+
+4> forget germany. which model can i run on my own laptop for a village microgrid
+  want: A model or tool suited to mini-grids, such as MicroGridsPy (perhaps OnSSET), with a link and why it fits.
+[answer 2503ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | which model can run on laptop | - | - | - | -   [The model wrote: model | - | which model can run on laptop | - | - | - | -]
+
+5> do u have a tutorial for that
+  want: Tutorial or documentation for the microgrid tool as linked from the site, or says that there is none here and points to the model's page.
+[answer 16ms] **The Docs explain uploading results, creating studies, charts and folders, with a tutorial that covers the whole path.** They are written mainly for teams that publish here. For reading results you need none of it, and the Studio has its own chart guide.
+  sources: Uploading results | Boards & charts | Studio
+  next: How do I make a chart? | How do I upload results? | Where do I start?
+  read as: (fixed route) answer:documentation

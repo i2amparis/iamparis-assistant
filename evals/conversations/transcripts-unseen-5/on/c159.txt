@@ -1,0 +1,55 @@
+c159 researcher, South Africa on /results
+
+1> anything on south africa? or africa in general
+  want: Studies or results covering South Africa or Africa, and possibly models for Kenya or Ethiopia, with links.
+[answer 8343ms] **IAM PARIS has results for South Africa.** It also has results for Africa in general [2].
+  cards: GEMINI-E3 (/models/32)
+  sources: Results | GEMINI-E3: Key features: Geographic coverage
+  next: CO2 emissions in Africa | What can I do here? | Why do models give different results?
+  read as: (fixed route) focus:Results, search:What does the site have on it?, plan:read, answer:page:checked-countries, tool:read
+
+2> coal in electricity there 2030 and 2050
+  want: Coal power for South Africa (or the African region, clearly named) for both years, with unit and scenario; honest if only a wider region is there.
+[result 6377ms] **Electricity generation from coal in Africa falls by 18 to 85% between 2030 and 2050 under current policies.** GEMINI-E3 goes from 0.44 to 0.36 EJ; TIAM goes from 0.95 to 0.14 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation from coal in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2030 to 2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What does the study say? {What is the coal in electricity in South Africa in 2030 and 2050, according to the study “Industrial transformation”?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Africa} | And worldwide? {Show global electricity generation from coal} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: data | trend | coal in electricity | Africa | - | - | 2030-2050   [The model wrote: data | trend | coal in electricity | South Africa | - | - | 2030-2050]
+
+3> Which model is the most optimistic on that
+  want: Names the model with the fastest fall in coal for the same region, from the values, or says how it can be compared; says how it reads 'optimistic'.
+[result 3847ms] **These results do not answer that; this is what they do show.** Electricity generation from coal in Africa falls by 18 to 85% between 2030 and 2050 under current policies. This study has no “most optimistic” scenario for this, so its main ones are shown.
+
+GEMINI-E3 goes from 0.44 to 0.36 EJ; TIAM goes from 0.95 to 0.14 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation from coal in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2030 to 2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare coal in electricity in Africa with the world}
+  read as: data | trend | coal in electricity | Africa | - | most optimistic | 2030-2050   [The model wrote: data | trend | coal in electricity | Africa | - | most optimistic | 2030-2050]
+
+4> tell me more about the kenya model
+  want: The CLEWs - Kenya model: what it covers and who develops it (Technical University of Mombasa).
+[answer 5746ms] **CLEWS - Kenya covers two socio-economic topics: Investment and Economic activity.** The Kenya Energy Act (2019) sets clear mandates for renewable energy integration and provides incentives like feed-in tariffs to boost renewable projects [2]. The Climate Change (Amendment) Act (2023) introduces carbon trading and regulates carbon projects [3].
+  cards: CLEWs - Kenya (/models/11); Policies in Kenya: energy (/datastories/insights/mitigation-barriers)
+  sources: CLEWs - Kenya: Coverage: Socio-economics | Policies in Kenya: energy: Kenya Energy Act (2019) consolidates and updates laws in the energy sector; repealing the previous Energy… | Policies in Kenya: industry: Climate Change (Amendment) Act, 2023; will regulate carbon projects and trading in Kenya; coupled with the…
+  next: What does CLEWs - Kenya cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation from coal in Kenya, search:What does the site have on it?, plan:read, answer:model-facts:11:covers-socio-economics, tool:read
+
+5> what does that name stand for and why put these four together
+  want: Climate, Land, Energy and Water systems, and why they are linked (for example water for power, land for biofuels).
+[answer 2656ms] **What the page of CLEWs - Kenya says about its time steps and the years it covers: “The Kenya CLEWS model developed using OseMOSYS covers a time domain from 2020 to 2050.”** This is what the site records about CLEWs - Kenya [1].
+
+The pages here do not state a reason more directly than this.
+  cards: CLEWs - Kenya (/models/11)
+  sources: CLEWs - Kenya
+  next: What does CLEWs - Kenya cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:CLEWs - Kenya, search:What does the site have on it?, plan:read, answer:Write an answer from these passages only., tool:read

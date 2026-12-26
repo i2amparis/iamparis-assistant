@@ -1,0 +1,41 @@
+c157 EU parliament assistant on /results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions
+
+1> My MEP has a hearing on steel tomorrow. Three key points?
+  want: About three findings from this study on EU steel relocation, short and usable, faithful to the study.
+[studies 903ms] **3 studies are about industry, buildings and steel; start with “Industrial transformation”.** An analysis of opportunities and constraints for decarbonisation in the Industry sector
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  actions: Open in Results /results?sector=industry,buildings&tag=steel
+  next: What did the first one find? {What did the study “Industrial transformation” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial transformation”?}
+  read as: studies | - | steel industry relocation | - | - | - | -   [The model wrote: studies | - | steel industry relocation | - | - | - | -]
+
+2> what does relocation do to global emissions, up or down?
+  want: Direction, and size if available, of the global emissions effect in this study, with the condition or scenario it depends on.
+[answer 5037ms] **Relocation of the EU steel industry to other countries could reduce global emissions by shifting production to regions with lower CO2 prices and fewer regulations, but it could also increase emissions due to carbon leakage.** This is because the relocation might move carbon-intensive steel production to regions with less stringent climate policies, which could lead to higher overall emissions [1].
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: Background
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | effects of steel industry relocation on global emissions | World | - | - | -   [The model wrote: study | - | effects of steel industry relocation on global emissions | - | - | - | -]
+
+3> is that carbon leakage?
+  want: Explains carbon leakage and how it relates to moving steel production out of the EU.
+[answer 1367ms] **This could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations, undermining EU climate goals.** Additionally, low-CO2 technologies use energy sources like electricity, hydrogen, and natural gas instead of coke and coal, which affects the location of production and future investment decisions. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: Background
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | carbon leakage | World | - | - | -   [The model wrote: study | - | carbon leakage | World | - | - | -]
+
+4> Does the study include CBAM and does another study here cover it
+  want: Both parts: whether this study treats the EU carbon border levy, and whether others do; honest if not found.
+[studies 10ms] **These studies are closest to “Implications of EU steel industry relocation”.** They are also about steel.
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  actions: Open in Results /results?sector=industry&tag=carbon-pricing,steel
+  next: What did the first one find? {What did the study “Industrial transformation” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial transformation”?}
+  read as: (fixed route) 
+
+5> Could you email me a one page pdf of all this by tonight
+  want: Says it cannot send emails or make PDFs; offers the link, the page's documents or a summary to copy.
+[answer 10ms] **“Implications of EU steel industry relocation” looks at this, but its text does not state the result.** The study's page does not state its results in words. It says that preliminary results were presented in December 2023; the figures are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: (fixed route) 

@@ -1,0 +1,48 @@
+c150 PhD student, circular economy on /results/transience/circularity-in-eu-passenger-cars/policy_questions
+
+1> which circular measures did they look at
+  want: The circular economy measures for passenger cars modelled in this study.
+[answer 1409ms] **The TRANSIENCE project has 6 published studies on IAM PARIS: “Circularity in EU passenger cars”, “Circularity in EU plastic packaging”, “Circularity in the German chemical industry”, “Industrial decarbonisation in the Basque Country”, “Decarbonising the Polish cement sector”, “Decarbonising the Port of Rotterdam”.** Open the Results page and filter by project to read them. [1]
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Decarbonising the Polish cement sect
+  sources: TRANSIENCE
+  next: Which studies has it published? {Which studies did the TRANSIENCE project publish?} | Which models does it use? {Which models does the TRANSIENCE project use?} | Who funds it? {Who funds the TRANSIENCE project?}
+  read as: (fixed route) focus:Circularity in EU passenger cars, search:What does the site have on it?, plan:study, tool:study
+
+2> how much less steel is needed then in 2050
+  want: Effect of the measures on steel demand or trade by 2050 from the study, with unit or percentage; or says which outcome is published instead.
+[result 4847ms] **Steel production in the EU27 falls to about 139 million tonnes by 2050 in the “1.5 °C DRI-trade” scenario, according to WISEE-EDM.** No other model in this study covers this [1]. That is 16% lower than in 2020.
+
+In the “1.5 °C Domestic” scenario the picture is almost the same.
+  chart: Steel production in the EU27 million tonnes a year 3 lines: 1.5 °C DRI-trade; 1.5 °C Domestic; Current Ambition
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  scope: ~workspace_code=Industrial transformation · variable=Steel production · region=EU27 · ~modelName=WISEE-EDM · ~scenario=1.5 °C DRI-trade, 1.5 °C Domestic, Current Ambition · years=2050
+  sources: Industrial transformation
+  actions: Open in the Studio
+  next: What does the study say? {how much less steel is needed then in 2050, according to the study “Circularity in EU passenger cars”?} | Compare 1.5 °C DRI-trade and 1.5 °C Domestic {Compare 1.5 °C DRI-trade and 1.5 °C Domestic for steel production in the EU27} | How does it change over time? {How does steel production in the EU27 change over time?} | And worldwide? {Show global steel production}
+  read as: data | value | steel demand | - | - | - | 2050   [The model wrote: data | trend | steel demand | - | - | - | 2050]
+
+3> is there the same but for plastic
+  want: The PET plastic packaging study (and possibly the German chemical industry one), with a link.
+[studies 1311ms] **2 studies are about industry and plastics; start with “Circularity in EU plastic packaging”.** Circular economy measures in PET packaging and their effects on EU polymer demand, trade flows, and import dependence.
+  cards: Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  actions: Open in Results /results?sector=industry&tag=plastics
+  next: What did the first one find? {What did the study “Circularity in EU plastic packaging” find?} | Studies about circular economy | Which models did it use? {Which models are in the study “Circularity in EU plastic packaging”?}
+  read as: (fixed route) focus:steel production in EU, search:What does the site have on it?, plan:list_studies, tool:list_studies
+
+4> does it use the same models as the cars one?
+  want: Compares models used in the car study and the plastic packaging study; honest if not documented.
+[answer 8046ms] **Two linked models were used.** Source: Circularity in EU passenger cars: How this was modelled [1].
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Circularity in EU passenger cars: How this was modelled
+  next: Which models did it use? {Which models are in the study “Circularity in EU passenger cars”?} | What scenarios does it compare? {Which scenarios are in the study “Circularity in EU passenger cars”?} | Find similar studies {Studies about Steel}
+  read as: study | - | plastic | - | - | - | -   [The model wrote: studies | - | plastic | - | - | - | -]
+
+5> how should I cite the first one in my thesis
+  want: How to cite the passenger cars study (not the plastic one): citation, DOI or where to find it. No invented DOI or authors.
+[answer 1777ms] **Cite “Circularity in EU plastic packaging” like this:** TRANSIENCE project (2026). Circularity in EU plastic packaging. IAM PARIS. https://iamparis.eu/results/transience/circularity-in-eu-plastic-packaging/policy_questions [1]
+
+Status: Preliminary.
+  cards: Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  sources: Circularity in EU plastic packaging
+  next: What did the study find? {What did the study “Circularity in EU plastic packaging” find?} | Which models did it use? {Which models are in the study “Circularity in EU plastic packaging”?} | Which scenarios? {Which scenarios are in the study “Circularity in EU plastic packaging”?}
+  read as: (fixed route) focus:Circularity in EU plastic packaging, search:What does the site have on it?, plan:study, tool:study

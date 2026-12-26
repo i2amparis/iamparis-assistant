@@ -1,0 +1,53 @@
+c160 policy adviser, energy security on /results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions
+
+1> what exactly is constrained here
+  want: Which technologies or resources are limited in the scenarios, such as renewables, biomass and CCS, in clear words.
+[answer 12267ms] **In the tech-constrained EU pathways to net zero scenario, renewable energy sources (RES) are constrained.** Biomass usage is also constrained [2]. Carbon capture (CCS) is constrained [2]. These constraints are due to geopolitical issues, material shortages, environmental concerns, and resource competition [2].
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero: Main findings | Tech-constrained EU pathways to net zero: Tech-constrained pathways scenario design
+  next: Which models did it use? {Which models are in the study “Tech-constrained EU pathways to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?} | Find similar studies {Studies about Resilience & security}
+  read as: data | trend | tech-constrained EU pathways to net zero | EU | - | - | -   [The model wrote: model | - | tech-constrained EU pathways to net zero | - | - | - | -]
+
+2> does the EU still reach net zero in 2050 if ccs is limited, and at what cost
+  want: Both parts: whether the target is met with limited CCS, and the cost or carbon price effect with unit and model; honest on what is not published.
+[result 5533ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** This study has no “CCS limited” scenario for this.
+
+Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {does the EU still reach net zero in 2050 if ccs is limited, and at what cost, according to the study “Tech-constrained EU pathways to net zero”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | CO2 emissions | EU | - | current policies, CCS limited | 2050   [The model wrote: data | compare | CO2 emissions | EU | - | current policies, CCS limited | -]
+
+3> There is another page with nearly the same name, DEMO. which one should I use
+  want: Explains that the DEMO is a showcase copy of the same study and that the original is the one to use or cite.
+[answer 3153ms] **“Tech-constrained EU pathways to net zero” has results for 3 models: GCAM 7.0, PROMETHEUS V1 and TIAM_Grantham.** They are read from the study's published results [1].
+  list: GCAM 7.0; PROMETHEUS V1; TIAM_Grantham
+  sources: Tech-constrained EU pathways to net zero
+  next: What did the study find? {What did the study “Tech-constrained EU pathways to net zero” find?} | What does it measure? {Which variables are in the study “Tech-constrained EU pathways to net zero”?} | Which scenarios? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?}
+  read as: page | - | DEMO | - | - | - | -   [The model wrote: page | - | DEMO | - | - | - | -]
+
+4> gas imports in that case?
+  want: EU gas imports or gas use in the limited-CCS (or tech-constrained) scenarios with year and unit, or an honest statement that imports are not there with the closest thing.
+[result 3421ms] **Models disagree on whether imports of energy in the EU rise or fall by 2050 under current policies.** This study has no “CCS limited” scenario for this.
+
+GEMINI-E3 goes from $0.52 to $0.46 trillion; ICES goes from $86 to $150 trillion [1].
+
+“Tech-constrained EU pathways to net zero” does not publish this, so the numbers come from another study.
+  chart: Imports of energy in the EU trillion US dollars a year 2 lines: GEMINI-E3; ICES
+  scope: ~workspace_code=Where is the EU headed? · variable=Imports of energy · region=EU · ~modelName=GEMINI-E3, ICES · scenario=Current policies · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | How does it change over time? {How do imports of energy in the EU change over time?}
+  read as: data | trend | gas imports | EU | - | tech-constrained, net zero | -   [The model wrote: data | trend | gas imports | EU | - | tech-constrained, net zero | -]
+
+5> how sure can i be about this, only three models no?
+  want: The three models (GCAM, PROMETHEUS, TIAM), and a sober view on uncertainty: agreement and spread, scenarios not forecasts.
+[answer 1130ms] **No page answers that directly; the closest is from “Why models give different results”.** Models are built in different ways, so the same question can have different answers. They may assume other costs, include other technologies or decide in another way. A wide range is not a mistake: it shows what we do not know for sure. [1]
+  cards: Why models give different results (/models/comparison); Results (/results); Models (/models)
+  sources: Why models give different results
+  next: What can I do here? | Why do models give different results?
+  read as: (fixed route) focus:CO2 emissions in EU, search:What does the site have on it?, plan:read, answer:Write an answer from these passages only., tool:read, answer:Nothing here an

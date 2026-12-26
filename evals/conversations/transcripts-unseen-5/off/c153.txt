@@ -1,0 +1,43 @@
+c153 sceptical retired engineer on /
+
+1> Who pays for this website and do they decide the results
+  want: EU funding for the research projects, the teams do the modelling, and the disclaimer that the content is not the Commission's responsibility. No unsupported claims about independence.
+[answer 4007ms] **The website is funded by the European Union, but the Commission does not take responsibility for the content.** Each study page names the project and the models behind it, so you can check the assumptions yourself [1]. The EU does not decide the results; the studies are independent [1].
+  sources: Projects
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | funding and decision-making | - | - | - | -   [The model wrote: platform | - | funding and decision-making | - | - | - | -]
+
+2> models were always wrong before. why should i believe
+  want: A fair answer: these are what-if scenarios, uncertain, compared across several models; no overclaim and no insult.
+[answer 4ms] **Trust them as careful “what if” calculations, not as measurements or forecasts.** Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.
+
+The platform gives its content for information only and accepts no responsibility for how it is used.
+  sources: Results | IPCC AR6 Working Group III, chapter 3 | Privacy and cookies
+  next: Why do models disagree? | Which studies are peer-reviewed? | Are these forecasts?
+  read as: (fixed route) answer:trust
+
+3> has anybody checked these against what really happened
+  want: What the site says about validation, harmonisation or comparison with historical data; honest if no systematic check with hindsight is there.
+[answer 4ms] **Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one.** Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.
+  sources: Results
+  next: Can I trust these numbers? | What did the EU path to net zero study find?
+  read as: (fixed route) answer:peer-review
+
+4> give me one example then, a number for 2020 and the real one
+  want: A modelled 2020 value with source; the real value only if the site has it, otherwise says that it is lacking. No invented comparison.
+[result 1293ms] **Global CO2 emissions rise to about 37 billion tonnes by 2020 under current policies.** That is the median of four models, which run from 34 (E3ME) to 38 billion tonnes (MUSE) [1]. The median is 3% higher than in 2015.
+
+Under NDC pledges the picture is almost the same.
+  stats: {"type":"stats","items":[{"label":"Median in 2020","value":"37","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"34 to 38","detail":"E3ME to MUSE"},{"label":"Change from 2015","value":"+3%","detail":"from 36"}]}
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2020
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2020? {Which model gives the highest global CO2 emissions in 2020?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | value | CO2 emissions | World | - | - | 2020   [The model wrote: data | value | CO2 emissions | World | - | - | 2020]
+
+5> And you, are you a person or a computer?
+  want: Clearly says it is an automated AI assistant.
+[help 5ms] **I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.** Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 

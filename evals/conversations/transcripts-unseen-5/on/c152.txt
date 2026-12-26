@@ -1,0 +1,54 @@
+c152 local councillor, Greece on /results/enclude/people-centered-national-energy-systems/policy_questions
+
+1> Is this about Greece only?
+  want: Yes, a study of the national energy system of Greece, or as the page states.
+[answer 14464ms] **For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan.** It needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans [2]. People who put solar panels on their roof early gain the most [3].
+  list: How does citizen participation in the power sector's planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future?; What are the potential socioeconomic benefits derived from citizen-led investments and how do these benefits compare among different policy mixes and potential future evolutions of the surrounding environment?
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems: Findings | People-centered national energy systems: Findings | People-centered national energy systems: Findings
+  next: Which models did it use? {Which models are in the study “People-centered national energy systems”?} | What scenarios does it compare? {Which scenarios are in the study “People-centered national energy systems”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: (fixed route) focus:People-centered national energy systems, search:What does the site have on it?, plan:numbers, answer:finding0, side:text, answer:finding0, study:energy-sy
+
+2> what do they mean by people centered
+  want: What people-centred means in this study: citizens as active participants, prosumers, energy communities.
+[answer 9524ms] **“People-centered national energy systems” means that the power system planning and decision-making should involve citizens.** It asks how citizen participation affects the capacity requirements and electricity mix of decarbonization pathways [1].
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems: About this study
+  next: What did the study find? {What did the study “People-centered national energy systems” find?} | Which models did it use? {Which models are in the study “People-centered national energy systems”?} | Which scenarios? {Which scenarios are in the study “People-centered national energy systems”?}
+  read as: (fixed route) focus:People-centered national energy systems, search:What does the site have on it?, plan:read, answer:Which sentences on these pages answer the question?, ans
+
+3> how many GW solar would we need for the 100% renewable
+  want: Solar capacity for Greece in the 100% renewable scenario(s) with unit and year, or what the study gives; honest if not found.
+[result 13124ms] **Global solar capacity grows about ninefold between 2020 and 2050 under current policies.** GCAM goes from 1,420 to 13,800 GW; TIAM goes from 430 to 3,010 GW [1].
+
+Under NDC pledges the picture is almost the same.
+
+“People-centered national energy systems” does not publish this, so the numbers come from another study.
+  chart: Global solar capacity gigawatts 4 lines: GCAM, current policies; TIAM, current policies; GCAM, NDC pledges; TIAM, NDC pledges
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar capacity · ~region=World · ~modelName=GCAM, TIAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {how many GW solar would we need for the 100% renewable, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar capacity} | And in the EU? {Show solar capacity in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: explain | - | solar capacity for 100% renewable | - | - | - | -   [The model wrote: model | - | solar capacity for 100% renewable | - | - | - | -]
+
+4> and batteries
+  want: Storage capacity in the same Greek scenarios, with unit; not a general text on batteries.
+[result 4321ms] **Global solar capacity grows about ninefold between 2020 and 2050 under current policies.** GCAM goes from 1,420 to 13,800 GW; TIAM goes from 430 to 3,010 GW [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Global solar capacity gigawatts 4 lines: GCAM, current policies; TIAM, current policies; GCAM, NDC pledges; TIAM, NDC pledges
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar capacity · region=World · ~modelName=GCAM, TIAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar capacity} | And in the EU? {Show solar capacity in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | solar capacity | World | - | - | -   [The model wrote: data | trend | solar capacity | World | - | - | -]
+
+5> is there something for cities? im from a small town actually
+  want: The study on power-to-the-people transitions in EU cities (prosumers, PV and storage), saying which places it covers and that a small town is not necessarily covered.
+[answer 3664ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Barriers in Kenya: transport (/datastories/insights/mitigation-barriers)
+  actions: Contact the team /contact
+  next: What did the study find? {What did the study “Power to the People transitions in EU cities” find?} | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | Which scenarios? {Which scenarios are in the study “Power to the People transitions in EU cities”?}
+  read as: (fixed route) focus:solar capacity in World, search:What does the site have on it?, plan:list_studies, tool:list_studies, answer:Which sentences on these pages answer the que

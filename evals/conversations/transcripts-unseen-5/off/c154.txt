@@ -1,0 +1,57 @@
+c154 research assistant, transport on /results/ndc-aspects/transportation-transformation/policy_questions
+
+1> summarise this study pls
+  want: A short summary of the transport transformation study of NDC ASPECTS: aim, scope, main findings.
+[answer 6ms] **An analysis of opportunities and constraints for decarbonisation in the Transportation sector.** That is how the page of “Transportation Transformation” puts it. [1]
+  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
+  sources: Transportation Transformation
+  actions: Open its data /results/ndc-aspects/transportation-transformation/graphs
+  next: Which models did it use? {Which models are in the study “Transportation Transformation”?} | What scenarios does it compare? {Which scenarios are in the study “Transportation Transformation”?} | Find similar studies {Studies about Electric vehicles}
+  read as: (fixed route) 
+
+2> share of EVs in 2050 worldwide
+  want: Global share of electric vehicles or electricity in transport in 2050, naming clearly which it is, with scenario and model.
+[result 1732ms] **Coal is the largest of the eight in global electricity generation in 2050, at 40 EJ (11,000 TWh), against 0.17 for oil under current policies.** There are no separate numbers for cars, so this covers the whole sector.
+
+In between: solar at 32, gas at 27 and wind at 19 EJ [1]. Each figure is the median of the same five models; the table gives their range.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in global electricity generation exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Coal , 32.8 , 40.1 , +22% , 19.6 to 47.1 // Solar , 3.03 , 31.6 , +944% , 16.8 to 51.9 // Gas , 21.6 , 27.3 , +26% , 1.81 to 50.8 // Wind , 5.99 , 18.7 , +212% , 2.98 to 38.4 // Hydropower , 15.6 , 18.4 , +18% , 8.62 to 23.7 // Nuclear , 9.9 , 14.4 , +45% , 12.5 to 26.7
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=World · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation from coal, electricity generation from gas and electricity generation from oil in the world} | Only coal {Show global electricity generation from coal}
+  read as: data | value | electric vehicle share | World | - | - | 2050   [The model wrote: data | value | electric vehicle share | World | - | - | 2050]
+
+3> what about trucks
+  want: Freight or trucks within the same question (electrification, share or energy use), or states that this split is not available.
+[result 1686ms] **Electricity use in freight transport worldwide grows to about 3.7 EJ (1,000 TWh) by 2050 under current policies, according to TIAM.** There are no separate numbers for cars, so this covers the whole sector.
+
+No other model in this study covers this [1]. In 2020 the figure was 0.15 EJ.
+
+Under NDC pledges the picture is almost the same.
+
+“Transportation Transformation” does not publish this, so the numbers come from another study.
+  chart: Electricity use in freight transport worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity use in freight transport · region=World · ~modelName=TIAM · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity use in freight transport worldwide} | How does it change over time? {How does electricity use in freight transport worldwide change over time?} | And in the EU? {Show electricity use in freight transport in the EU}
+  read as: data | value | electric vehicle share for trucks | World | - | - | 2050   [The model wrote: data | value | electric vehicle share for trucks | World | - | - | 2050]
+
+4> which apps have historical transport data
+  want: The iTEM Open Database from the library, or another transport data tool, with what years it covers and a link.
+[apps 8ms] **8 tools fit; iTEM Open Database is the closest match.** International Transport Energy Modeling , or iTEM , is an open group of people and organizations interested in the role of energy in the world’s transport system.
+  cards: iTEM Open Database (/application_library/567); Climate Change Knowledge Portal (CCKP) (/application_library/491); Climate Watch (/application_library/504); En-ROADS (/application_library/520); Jodi (/application_library/568)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about historical transport} | Studies about historical transport | What do models say about historical transport?
+  read as: (fixed route) 
+
+5> ok and going back to the study, is there one like this for buildings
+  want: The buildings transformation study in NDC ASPECTS, with a link.
+[apps 10ms] **Closest to iTEM Open Database: 1.5°C National Pathway Explorer, Aqueduct and AR5 Scenario Database.** This tool shows how a selection of 64 countries across all regions and the development spectrum can align their decarbonization trajectories with the Paris Agreement.
+  cards: 1.5°C National Pathway Explorer (/application_library/472); Aqueduct (/application_library/474); AR5 Scenario Database (/application_library/475); AR6 Scenario Explorer and Database (/application_library/476)
+  actions: Open the app library /application_library
+  next: Tell me about 1.5°C National Pathway Explorer | Tools with interactive maps
+  read as: (fixed route) 

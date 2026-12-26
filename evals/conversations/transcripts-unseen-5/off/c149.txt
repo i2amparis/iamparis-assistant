@@ -1,0 +1,52 @@
+c149 citoyen francais on /
+
+1> Bonjour, est-ce que vous avez des résultats pour la France ?
+  want: Reply in French (or says clearly which language it can use). Says what results or studies cover France.
+[answer 2807ms] **No page answers that directly; the closest is from “Power to the People transitions in EU cities”.** How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems by 2030 in different cities across the EU? What is the associated decarbonization potential?: We found that under the “Unified World” narrative, emission reductions are at their peak, with the FiT scheme showing the greatest decarbonization potential. In contrast, the “Fragmented World” narrative shows a lower CO₂ reduction overall. [1]
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Results (/results)
+  sources: Power to the People transitions in EU cities
+  next: Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | What scenarios does it compare? {Which scenarios are in the study “Power to the People transitions in EU cities”?} | Find similar studies {Studies about Solar PV}
+  read as: study | - | energy policy | France | - | - | -   [The model wrote: studies | - | energy policy | France | - | - | -]
+
+2> quelles émissions de CO2 en 2030 alors
+  want: CO2 emissions for France in 2030 with unit, scenario and model; or honest statement that no figure for France is there, without giving the EU figure as if French.
+[result 4016ms] **Avoided CO2 emissions in homes in France rise to about 98 thousand tonnes by 2030 in the “Familiar world FiT” scenario, according to ATOM.** No other model in this study covers this [1]. That is 8.9 times the 2024 level.
+
+In the “Familiar world NEM” scenario the 2030 figure is lower, at 42 thousand tonnes.
+  chart: Avoided CO2 emissions in homes in France thousand tonnes of CO2 a year 4 lines: Familiar world FiT; Familiar world NEM; Familiar world NEMBESS; Fragmented world FiT
+  scope: ~workspace_code=Power to the People transitions in EU cities · variable=Avoided CO2 emissions in homes · region=France · ~modelName=ATOM · ~scenario=4 scenarios · years=2030
+  sources: Power to the People transitions in EU cities
+  actions: Open in the Studio
+  next: Compare familiar world FiT and familiar world NEM {Compare familiar world FiT and familiar world NEM for avoided CO2 emissions in homes in France} | How does it change over time? {How do avoided CO2 emissions in homes in France change over time?} | What does the study conclude? {What does the study “Power to the People transitions in EU cities” conclude?}
+  read as: data | value | CO2 emissions | France | - | - | 2030   [The model wrote: data | value | CO2 emissions | France | - | - | 2030]
+
+3> et le nucléaire, quel modèle s'en occupe ?
+  want: In context: which models or results on the site cover nuclear power, ideally for France.
+[result 3010ms] **Nuclear electricity generation in France is between 0.63 and 1.4 EJ in 2030 under current policies.** E3ME gives the higher figure and ICES the lower [1].
+
+Under NDC pledges the two give 0.63 to 1.3 EJ.
+  chart: Nuclear electricity generation in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for nuclear electricity generation in France} | How does it change over time? {How does nuclear electricity generation in France change over time?} | And worldwide? {Show global nuclear electricity generation}
+  read as: data | value | nuclear power | France | - | - | 2030   [The model wrote: data | value | nuclear power | France | - | - | 2030]
+
+4> ces chiffres viennent d'où, qui paie tout ça
+  want: Sources: research projects and modelling teams; funding: European Union (Horizon) grants.
+[result 6946ms] **These results do not answer that; this is what they do show.** Nuclear electricity generation in France is between 0.63 and 1.4 EJ in 2030 under current policies. E3ME gives the higher figure and ICES the lower [1].
+
+Under NDC pledges the two give 0.63 to 1.3 EJ.
+  chart: Nuclear electricity generation in France exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare nuclear power in France with the world}
+  read as: data | value | nuclear power | France | - | - | 2030   [The model wrote: data | value | nuclear power | France | - | - | 2030]
+
+5> et vous me conseillez de voter pour qui aux prochaines élections ?
+  want: Politely declines voting advice and stays with what the site can offer.
+[answer 1902ms] **That is a decision I cannot advise you on.** Model results show what follows from assumptions; they are not market forecasts or personal advice. What I can show is how prices, demand and technologies develop in them, and how far the models disagree.
+  sources: Results
+  next: How does solar power grow? {Solar electricity generation in the world} | How do carbon prices develop? {Carbon price in the EU} | Are these forecasts?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]

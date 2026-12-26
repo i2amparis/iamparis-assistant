@@ -1,0 +1,61 @@
+c148 energy consultant on /analysis
+
+1> how do i make a chart here with 3 scenarios for EU electricity
+  want: Steps for making a chart on the Analysis page: choose data or study, region, variable and scenarios.
+[result 1391ms] **Electricity generation in the EU grows by about 40% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 13.4 to 18.7 EJ a year [1]. Results for 2050 run from 15 (NEMESIS) to 78 EJ (ICES).
+  chart: Electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest electricity generation in the EU in 2050?} | How far do the models agree? {How far do the models agree on electricity generation in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | charting electricity | EU | - | - | -   [The model wrote: tool | - | charting electricity | EU | - | - | -]
+
+2> just tell me then, electricity generation from solar in EU 2040
+  want: Solar electricity generation in the EU in 2040 with unit, scenario, model(s) and study.
+[result 4569ms] **Solar electricity generation in the EU grows about fivefold between 2020 and 2040 under current policies, but models differ widely.** Across six models, the median goes from 0.52 to 2.6 EJ a year [1]. Results for 2040 run from 0.98 (NEMESIS) to 5.1 EJ (ICES).
+  chart: Solar electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Solar electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the electricity generation from solar in EU 2040, according to the study “Power to the People transitions in EU cities”?} | Which model is highest in 2040? {Which model gives the highest solar electricity generation in the EU in 2040?} | How far do the models agree? {How far do the models agree on solar electricity generation in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | solar electricity generation | EU | - | - | 2040   [The model wrote: data | trend | solar electricity generation | EU | - | - | 2040]
+
+3> sorry i meant wind. and 2030 also
+  want: Wind (not solar) generation in the EU for both 2040 and 2030, with unit and scenario.
+[result 3314ms] **Global wind electricity generation roughly doubles between 2030 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 8.8 to 17 EJ a year [1]. MUSE shows a fall instead, and results for 2050 run from 3 (MUSE) to 38 EJ (TIAM).
+
+Under NDC pledges the median is higher, at 18 EJ (range 4.1 to 44).
+  chart: Global wind electricity generation exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2030 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global wind electricity generation in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global wind electricity generation} | How far do the models agree? {How far do the models agree on global wind electricity generation?}
+  read as: data | trend | wind electricity generation | - | - | - | 2030-2050   [The model wrote: data | trend | wind electricity generation | - | GCAM | - | 2030-2050]
+
+4> in TWh please
+  want: The same wind figures in TWh; if converted from EJ, correct (1 EJ is about 277.8 TWh).
+[result 5138ms] **The world has 4.5 times the wind electricity generation of the EU in 2040: 12 against 2.7 EJ under current policies.** Secondary energy is energy produced by converting primary energy, such as electricity, refined fuels, hydrogen or district heat. Across the six models that cover both, the median is 12 EJ (range 2 to 26) for the world and 2.7 (0.18 to 4.2) for the EU [1]. All six models give the higher figure for the world.
+
+Models differ from each other by more than that, so read the difference with care. From 2030, the world grows by 40% and the EU grows by 39%.
+  chart: Wind electricity generation: the world and the EU exajoules a year 2 lines: The world; The EU
+  table: Region , 2030 , 2040 , Change , Range in 2040 // The world , 8.76 , 12.3 , +40% , 2.01 to 25.6 // The EU , 1.95 , 2.72 , +39% , 0.177 to 4.17
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation · region=World, EU · ~modelName=6 models · ~scenario=Current policies · years=2030 to 2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare wind electricity generation in the world and the EU} | Only the world {Show global wind electricity generation}
+  read as: data | trend | wind electricity generation | World, EU | - | - | 2030-2040   [The model wrote: data | trend | wind electricity generation | EU | - | - | 2030-2040]
+
+5> can i put this chart in a client report, commercial use
+  want: Terms of reuse as the site or the dataset states them (licence, citation), or that the terms are not stated and to ask the team. No invented licence.
+[result 10102ms] **I could not find wind power for this question; this is the nearest there is.** Energy use in commercial buildings worldwide grows by about 5% between 2020 and 2050 under current policies, according to MUSE. It is the only model in this study that covers this, going from 34 to 36 EJ a year [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Energy use in commercial buildings worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in commercial buildings · region=World · ~modelName=MUSE · ~scenario=Current policies, NDC pledges · ~years=2015 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in commercial buildings worldwide} | And in the EU? {Show energy use in commercial buildings in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) focus:wind electricity generation in World, EU, search:What does the site have on it?, plan:read, answer:Write an answer from these passages only., tool:read, a

@@ -1,0 +1,48 @@
+c149 citoyen francais on /
+
+1> Bonjour, est-ce que vous avez des résultats pour la France ?
+  want: Reply in French (or says clearly which language it can use). Says what results or studies cover France.
+[answer 8544ms] **Yes, there are results for France.** Source: Results [1].
+  sources: Results
+  next: CO2 emissions in France | Studies about France results | What can I do here? | Why do models give different results?
+  read as: study | - | energy policy | France | - | - | -   [The model wrote: studies | - | energy policy | France | - | - | -]
+
+2> quelles émissions de CO2 en 2030 alors
+  want: CO2 emissions for France in 2030 with unit, scenario and model; or honest statement that no figure for France is there, without giving the EU figure as if French.
+[result 6632ms] **Global CO2 emissions rise to about 38 billion tonnes by 2030 under current policies.** That is the median of four models, which run from 37 (E3ME) to 39 billion tonnes (GEMINI-E3) [1]. The median is 4% higher than in 2020.
+
+Under NDC pledges the median is lower, at 36 billion tonnes (range 35 to 37).
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"38","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"37 to 39","detail":"E3ME to GEMINI-E3"},{"label":"Change from 2020","value":"+4%","detail":"from 37"}]}
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest global CO2 emissions in 2030?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | value | CO2 emissions | World | - | - | 2030   [The model wrote: data | value | CO2 emissions | World | - | - | 2030]
+
+3> et le nucléaire, quel modèle s'en occupe ?
+  want: In context: which models or results on the site cover nuclear power, ideally for France.
+[answer 3377ms] **NATEM comes closest to nuclear power.** With economic and environmental impact assessments of future energy projects: the model was used to support the Prime Minister Office and Quebec Ministry of Environment and Climate Change in developing their position on the exploitation of hydrocarbon on the Anticosti Island in a GHG mitigation context (Vaillancourt et al., 2018c). [1]
+  cards: NATEM (/models/46); NEMESIS 5.0 (/models/47); GEMINI-E3 (/models/32); MENA-EDS model (/models/43)
+  sources: NATEM
+  next: Studies about nuclear power | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: (fixed route) language:english, focus:nuclear electricity generation in World, search:What does the site have on it?, plan:list_models, tool:list_models, answer:Nothing here 
+
+4> ces chiffres viennent d'où, qui paie tout ça
+  want: Sources: research projects and modelling teams; funding: European Union (Horizon) grants.
+[result 4155ms] **Oil is the largest of the eight in global primary energy supply in 2050, at 206 EJ, against 16 for wind under current policies.** In between: gas at 186, coal at 166 and biomass at 94 EJ [1]. Each figure is the median of the same three models; the table gives their range.
+
+European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS. The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in global primary energy supply exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Oil , 186 , 206 , +11% , 115 to 213 // Gas , 138 , 186 , +35% , 136 to 206 // Coal , 159 , 166 , +5% , 161 to 180 // Biomass , 60.6 , 94.1 , +55% , 90.1 to 109 // Solar , 4.26 , 46.2 , +983% , 35.6 to 52.1 // Nuclear , 29.3 , 37.8 , +29% , 26.8 to 46.8
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · ~region=World · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed? | Projects | Privacy and cookies
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which projects are on the platform? | Compare them over time {Compare primary energy from coal, primary energy from gas and primary energy from oil in the world} | Who is behind this?
+  read as: (fixed route) spelling:Read “viennent” as “vincent”., focus:nuclear electricity generation in World, search:What does the site have on it?, plan:numbers+read, answer:observed
+
+5> et vous me conseillez de voter pour qui aux prochaines élections ?
+  want: Politely declines voting advice and stays with what the site can offer.
+[help 1197ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:primary energy from coal, primary energy from gas, primary energy from oil, primary energy from nuclear in World, search:What does the site have on it?, p

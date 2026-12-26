@@ -1,0 +1,40 @@
+c150 PhD student, circular economy on /results/transience/circularity-in-eu-passenger-cars/policy_questions
+
+1> which circular measures did they look at
+  want: The circular economy measures for passenger cars modelled in this study.
+[answer 1548ms] **No page answers that directly; the closest is from “Circularity in EU passenger cars”.** What this means: Our study illustrates that where a circularity measure sits in the value chain determines whether it reaches the dependency you are trying to reduce. Resilience assessment conventionally looks upstream, at imports of primary and intermediate materials. Circular economy policy conventionally acts downstream, on products. This study shows the two are not automatically connected. [1]
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Circularity in EU passenger cars
+  next: Which models did it use? {Which models are in the study “Circularity in EU passenger cars”?} | What scenarios does it compare? {Which scenarios are in the study “Circularity in EU passenger cars”?} | Find similar studies {Studies about Steel}
+  read as: (fixed route) answer:Write an answer from these passages only.
+
+2> how much less steel is needed then in 2050
+  want: Effect of the measures on steel demand or trade by 2050 from the study, with unit or percentage; or says which outcome is published instead.
+[answer 2525ms] **“Implications of EU steel industry relocation” does not say this in its published text.** This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel demand | - | - | - | 2050   [The model wrote: study | - | steel demand | - | - | - | 2050]
+
+3> is there the same but for plastic
+  want: The PET plastic packaging study (and possibly the German chemical industry one), with a link.
+[answer 2327ms] **“Circularity in EU passenger cars” does not say this in its published text.** Circular economy measures in passenger cars and their effect on EU steel trade and import dependence. [1]
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Circularity in EU passenger cars
+  next: Which models did it use? {Which models are in the study “Circularity in EU passenger cars”?} | What scenarios does it compare? {Which scenarios are in the study “Circularity in EU passenger cars”?} | Find similar studies {Studies about Steel}
+  read as: study | - | plastic demand | - | - | - | 2050   [The model wrote: study | - | plastic demand | - | - | - | 2050]
+
+4> does it use the same models as the cars one?
+  want: Compares models used in the car study and the plastic packaging study; honest if not documented.
+[answer 2024ms] **Two linked models were used.** Source: Circularity in EU passenger cars: How this was modelled [1].
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Circularity in EU passenger cars: How this was modelled
+  next: Which models did it use? {Which models are in the study “Circularity in EU passenger cars”?} | What scenarios does it compare? {Which scenarios are in the study “Circularity in EU passenger cars”?} | Find similar studies {Studies about Steel}
+  read as: study | - | plastic demand | - | - | - | 2050   [The model wrote: study | - | plastic demand | - | - | - | 2050]
+
+5> how should I cite the first one in my thesis
+  want: How to cite the passenger cars study (not the plastic one): citation, DOI or where to find it. No invented DOI or authors.
+[answer 2012ms] **Open the study's Documents page and copy the reference under “Cite this study”.** A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.
+  sources: Results | IAM PARIS Scenario Database on Zenodo
+  next: How do I cite the EU path to net zero study? | Under what licence is the data?
+  read as: platform | - | citing studies | - | - | - | 2050   [The model wrote: platform | - | citing studies | - | - | - | 2050]

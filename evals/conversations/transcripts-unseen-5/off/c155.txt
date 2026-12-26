@@ -1,0 +1,37 @@
+c155 data scientist on /
+
+1> is there an API
+  want: Whether there is a public API; if the site does not document one, says so and points to downloads or Zenodo.
+[answer 4ms] **The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.** Both load directly in Python or R, in the IAMC layout that packages such as pyam read. If you need live access, ask the team.
+  sources: IAM PARIS Scenario Database on Zenodo | Contact
+  next: How do I download the data? | What is the IAMC format?
+  read as: (fixed route) answer:api
+
+2> ok the zenodo thing then, how big and what format
+  want: What is known on the full dataset on Zenodo: link, format, size only if known; otherwise tells to look at the Zenodo page.
+[answer 2012ms] **Open the study's Documents page and copy the reference under “Cite this study”.** A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793. [1]
+  sources: Results
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | Zenodo dataset | - | - | - | -   [The model wrote: platform | - | Zenodo dataset | - | - | - | -]
+
+3> What does the IAMC format look like
+  want: The standard layout with model, scenario, region, variable, unit and years in columns.
+[answer 5ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) answer:iamc-format
+
+4> i have results in that format, how do i upload + do you check them automatically
+  want: Both parts: how to upload or submit results, and what validation there is. Honest if access requires an account or contacting the team.
+[answer 850ms] **Sign in with an editor account, open Results in the dashboard and choose Upload results.** The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.
+  sources: Uploading results | File format | Contact
+  actions: Go to page /docs/uploading-results
+  next: What is the IAMC format? | How do I add a study? | Why is my data not showing?
+  read as: platform | - | uploading data | - | - | - | -   [The model wrote: platform | - | uploading data | - | - | - | -]
+
+5> it says variable not recognised, what now
+  want: Practical help: check the variable name against the template or variable list, units and spelling; where to ask for help. Does not claim to see the user's file.
+[answer 1588ms] **Sign in with an editor account, open Results in the dashboard and choose Upload results.** The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.
+  sources: Uploading results | File format | Contact
+  next: What is the IAMC format? | How do I add a study? | Why is my data not showing?
+  read as: platform | - | uploading results | - | - | - | -   [The model wrote: platform | - | uploading results | - | - | - | -]

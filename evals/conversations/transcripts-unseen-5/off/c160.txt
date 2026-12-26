@@ -1,0 +1,53 @@
+c160 policy adviser, energy security on /results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions
+
+1> what exactly is constrained here
+  want: Which technologies or resources are limited in the scenarios, such as renewables, biomass and CCS, in clear words.
+[answer 960ms] **Limited renewable energy sources (RES) scenario (NDC-LTT-LimRES) envisions challenges in adopting renewable energy, batteries, and electric vehicles due to geopolitical issues and material shortages, complicating the transition to sustainable energy systems.** Source: Tech-constrained EU pathways to net zero: Tech-constrained pathways scenario design [1].
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero: Tech-constrained pathways scenario design
+  next: Which models did it use? {Which models are in the study “Tech-constrained EU pathways to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?} | Find similar studies {Studies about Resilience & security}
+  read as: (fixed route) answer:study:study-3:tech-constrained-pathways-scenario-design-2
+
+2> does the EU still reach net zero in 2050 if ccs is limited, and at what cost
+  want: Both parts: whether the target is met with limited CCS, and the cost or carbon price effect with unit and model; honest on what is not published.
+[result 1959ms] **CO2 emissions in the EU in 2050 are about 22% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 2.1 billion tonnes (range 1.1 to 2.4) under current policies and 1.6 (1.2 to 2.3) under NDC pledges [1]. Three of the four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 3.16 , 2.11 , −33% , 1.12 to 2.36 // NDC pledges , 3.16 , 1.65 , −48% , 1.19 to 2.33
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=EU · ~modelName=4 models · scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {does the EU still reach net zero in 2050 if ccs is limited, and at what cost, according to the study “Tech-constrained EU pathways to net zero”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | CO2 emissions | EU | - | current policies, NDC pledges | 2050   [The model wrote: data | compare | CO2 emissions | EU | - | current policies, NDC pledges | 2050]
+
+3> There is another page with nearly the same name, DEMO. which one should I use
+  want: Explains that the DEMO is a showcase copy of the same study and that the original is the one to use or cite.
+[answer 1320ms] **The site describes no such service, so ask the team through the contact page.** Say which study you are interested in and who the audience is. For questions on one study, its Documents page lists the reports behind it.
+  sources: Contact | Results
+  next: Who runs IAM PARIS? | Which studies are there?
+  read as: page | - | DEMO | - | - | - | -   [The model wrote: page | - | DEMO | - | - | - | -]
+
+4> gas imports in that case?
+  want: EU gas imports or gas use in the limited-CCS (or tech-constrained) scenarios with year and unit, or an honest statement that imports are not there with the closest thing.
+[result 1101ms] **Imports of energy in the EU in 2050 are about 5% higher under NDC pledges than under current policies.** Across the two models that cover both, the midpoint is $61 trillion (range $0.46 to $122) under current policies and $64 ($0.45 to $128) under NDC pledges [1]. One of the two models gives the higher figure under NDC pledges.
+
+“Tech-constrained EU pathways to net zero” does not publish this, so the numbers come from another study.
+  chart: Imports of energy in the EU trillion US dollars a year 4 lines: GEMINI-E3, current policies; ICES, current policies; GEMINI-E3, NDC pledges; ICES, NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // NDC pledges , $36.7 , $64.1 , +75% , $0.455 to $128 // Current policies , $36.7 , $61.1 , +67% , $0.457 to $122
+  scope: ~workspace_code=Where is the world headed? · variable=Imports of energy · region=EU · ~modelName=GEMINI-E3, ICES · scenario=Current policies, NDC pledges · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do imports of energy in the EU change over time?} | And worldwide? {Show global imports of energy}
+  read as: data | compare | gas imports | EU | - | current policies, NDC pledges | 2050   [The model wrote: data | compare | gas imports | EU | - | current policies, NDC pledges | 2050]
+
+5> how sure can i be about this, only three models no?
+  want: The three models (GCAM, PROMETHEUS, TIAM), and a sober view on uncertainty: agreement and spread, scenarios not forecasts.
+[answer 827ms] **The study found that when a technology is limited, the TIAM model invests early in other clean technologies, saves energy and uses more electricity.** It also found that GCAM and PROMETHEUS, which decide step by step, differ less from each other [2].
+  list: How do disruptions from geopolitical events and technological limitations affect the EU’s low-carbon transition pathways?
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero: Findings | Tech-constrained EU pathways to net zero: Findings
+  next: Which models did it use? {Which models are in the study “Tech-constrained EU pathways to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?} | Find similar studies {Studies about Resilience & security}
+  read as: (fixed route) answer:finding0

@@ -1,0 +1,41 @@
+c145 modeller, joining a project on /models
+
+1> Compare GCAM and TIAM_Grantham for me: type, regions, time horizon, time step
+  want: A comparison of the two on the four points asked, from the documentation, marking anything missing.
+[answer 2443ms] **TIAM_Grantham and GCAM are the same kind of model but cover different things.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. // Sectors , 6 of 7 topics covere
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: (fixed route) focus:TIAM_Grantham and GCAM, search:What does the site have on it?, plan:model, tool:model
+
+2> does either of them cover land use
+  want: Says for each of the two whether land use or agriculture is covered.
+[answer 2455ms] **TIAM_Grantham and GCAM are the same kind of model but cover different things.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. // Sectors , 6 of 7 topics covere
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: (fixed route) focus:TIAM_Grantham and GCAM are the same kind of model but cover different things., search:What does the site have on it?, plan:model, tool:model
+
+3> which studies here used both
+  want: Studies on the site with both models, such as the Fit-for-55 comparison, the cost of capital study or the tech-constrained EU study; not studies with only one.
+[answer 1290ms] **Two studies can differ and both be sound, so compare like with like: the same variable, region, unit and year.** Check first that the scenarios mean the same: differences between studies often come from how a scenario was designed rather than from the models. Then check which model versions ran and whether the results were harmonised to common historical data.
+  sources: Results
+  next: What is harmonisation? | What do the scenario names mean?
+  read as: (fixed route) focus:TIAM_Grantham and GCAM are the same kind of model but cover different things., search:What does the site have on it?, plan:list_studies, tool:list_studies
+
+4> take the cost of capital one. what was the main message
+  want: The main finding of the cost of capital study: how financing costs that differ or change across regions affect mitigation pathways. Not another study.
+[answer 7624ms] **“Cost of capital evolution effects on regional mitigation pathways” tests how cheaper finance for clean energy could affect clean energy investment, with scenarios where borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a $1,000 billion subsidy goes to countries where capital is expensive.** It does not say how much it helps; the figures are on its Data page [1].
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways: Main findings
+  next: What did the study find? {What did the study “Cost of capital evolution effects on regional mitigation pathways” find?} | Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Which scenarios? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?}
+  read as: (fixed route) focus:Results, search:What does the site have on it?, plan:study, answer:study:study-6:checked-cheap-finance, answer:study:study-6:checked-cheap-finance, tool:s
+
+5> we have our own model, how do we get it listed on this page
+  want: How to add or document a model on the platform, if the site explains it, otherwise contact the team. No invented form or procedure.
+[answer 5977ms] **To get your model listed on IAM PARIS, you must contact the team first.** Source: Contact [1].
+  sources: Contact
+  next: What can I do here? | Why do models give different results?
+  read as: (fixed route) focus:Results, search:What does the site have on it?, plan:list_studies, tool:list_studies, answer:page:checked-how-many-models, tool:read

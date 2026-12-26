@@ -1,0 +1,52 @@
+c147 bachelor student, non-native speaker on /
+
+1> hello what is meaning of NDC
+  want: Nationally Determined Contribution: a country's own climate pledge under the Paris Agreement, in short plain words.
+[answer 2131ms] **A Nationally Determined Contribution (NDC) is a country's climate pledge under the Paris Agreement, setting out its emission-reduction targets and actions.** In IAM studies, an NDC scenario models the emission pathway implied by these pledges, usually extended beyond the pledge year with assumptions about later effort. [1]
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed)
+  sources: Nationally Determined Contribution (NDC)
+  next: Which models are on IAM PARIS? | What data does IAM PARIS have?
+  read as: (fixed route) focus:Nationally Determined Contribution (NDC), search:What does the site have on it?, plan:read, tool:read
+
+2> and LTT? i see this together with the first
+  want: LTT is long-term targets, such as net-zero pledges for mid-century, and how scenarios combine them with NDCs.
+[answer 7873ms] **The Basque Country study uses FORECAST-Sitesv2.0 to model industrial decarbonisation from 2015 to 2050.** It covers the Basque Country region in Spain [1].
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Models and regions
+  next: What did the study find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | Which scenarios? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?}
+  read as: (fixed route) focus:Industrial decarbonisation in the Basque Country, search:What does the site have on it?, plan:study, tool:study, answer:Which sentences on these pages ans
+
+3> how much is the emission of world with this both, year 2050
+  want: World emissions in 2050 in an NDC plus long-term targets scenario, with gas, unit, model or range and study.
+[result 5949ms] **Global CO2 emissions rise to about 39 billion tonnes by 2050 under current policies.** That is the median of four models, which run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3) [1]. The median is 7% higher than in 2020.
+
+Under NDC pledges the median is lower, at 33 billion tonnes (range 25 to 42).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"39","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"28 to 44","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"+7%","detail":"from 37"}]}
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | value | CO2 emissions | World | - | - | 2050   [The model wrote: data | value | CO2 emissions | World | - | - | 2050]
+
+4> and without? only the policy of now
+  want: World emissions in 2050 under current policies, same gas, so that it can be compared with the previous answer.
+[answer 6667ms] **Current policy constrained scenarios reach levels of emissions between 32-36 GtCO2 in 2030 and 26-40 GtCO2 in 2050.** Source: Where is the world headed?: Where is the world headed towards based on current policies? [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?: Where is the world headed towards based on current policies?
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: data | value | CO2 emissions | World | - | current policies | 2050   [The model wrote: data | value | CO2 emissions | World | - | current policies | 2050]
+
+5> so the difference is how many
+  want: The difference between the two last figures, correct and with unit, or a clear statement of the two values with a warning if they come from different studies or models.
+[result 4509ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added. Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 36.8 , 39.2 , +7% , 28.3 to 44.2 // NDC pledges , 36.7 , 33.1 , −10% , 25 to 41.7
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the difference in global CO2 emissions between the current policy scenarios and the scenarios without current policies by 2050, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | compare | CO2 emissions | World | - | current policies, no current policies | 2050   [The model wrote: data | compare | CO2 emissions | World | - | current policies, no current policies | 2050]

@@ -1,0 +1,57 @@
+c148 energy consultant on /analysis
+
+1> how do i make a chart here with 3 scenarios for EU electricity
+  want: Steps for making a chart on the Analysis page: choose data or study, region, variable and scenarios.
+[result 1488ms] **Electricity generation in the EU grows by about 40% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 13.4 to 18.7 EJ a year [1]. Results for 2050 run from 15 (NEMESIS) to 78 EJ (ICES).
+  chart: Electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest electricity generation in the EU in 2050?} | How far do the models agree? {How far do the models agree on electricity generation in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | charting electricity | EU | - | - | -   [The model wrote: tool | - | charting electricity | EU | - | - | -]
+
+2> just tell me then, electricity generation from solar in EU 2040
+  want: Solar electricity generation in the EU in 2040 with unit, scenario, model(s) and study.
+[result 2685ms] **Solar electricity generation in the EU grows to about 2.6 EJ (720 TWh) by 2040 under current policies.** That is the median of six models, which run from 0.98 (NEMESIS) to 5.1 EJ (ICES) [1]. The median is 5 times the 2020 level.
+  stats: {"type":"stats","items":[{"label":"Median in 2040","value":"2.6","detail":"exajoules a year"},{"label":"Range of six models","value":"0.98 to 5.1","detail":"NEMESIS to ICES"},{"label":"Change from 2020","value":"+397%","detail":"from 0.52"}]}
+  chart: Solar electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Solar electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {just tell me then, electricity generation from solar in EU 2040, according to the study “Power to the People transitions in EU cities”?} | Which model is highest in 2040? {Which model gives the highest solar electricity generation in the EU in 2040?} | How far do the models agree? {How far do the models agree on solar electricity generation in the EU?} | How does it change over time? {How does solar electricity generation in the EU change over time?}
+  read as: data | value | solar electricity generation | EU | - | - | 2040   [The model wrote: data | value | solar electricity generation | EU | - | - | 2040]
+
+3> sorry i meant wind. and 2030 also
+  want: Wind (not solar) generation in the EU for both 2040 and 2030, with unit and scenario.
+[result 420ms] **Wind electricity generation in the EU more than doubles between 2020 and 2040 under current policies, but models differ widely.** Across six models, the median goes from 1.7 to 3.9 EJ a year [1]. Results for 2040 run from 1.9 (NEMESIS) to 8.4 EJ (TIAM).
+  chart: Wind electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Wind electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2040? {Which model gives the highest wind electricity generation in the EU in 2040?} | How far do the models agree? {How far do the models agree on wind electricity generation in the EU?}
+  read as: (fixed route) study:eu-headed, variable:Secondary Energy|Electricity|Wind
+
+4> in TWh please
+  want: The same wind figures in TWh; if converted from EJ, correct (1 EJ is about 277.8 TWh).
+[result 1256ms] **Models are split on whether wind or solar is higher in electricity generation in the EU in 2040 under current policies.** Across the six models that cover both, the median is 2.6 EJ (range 0.98 to 5.1) for solar and 3.9 (1.9 to 8.4) for wind [1]. Four of the six models give the higher figure for wind.
+
+From 2020, wind more than doubles and solar grows about fivefold.
+  chart: Solar and wind in electricity generation in the EU exajoules a year 2 lines: Solar; Wind
+  table: Variable , 2020 , 2040 , Change , Range in 2040 // Wind , 1.73 , 3.87 , +123% , 1.94 to 8.4 // Solar , 0.522 , 2.6 , +397% , 0.983 to 5.11
+  scope: ~workspace_code=Where is the EU headed? · variable=Solar electricity generation, wind electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Only solar {Show solar electricity generation in the EU}
+  read as: data | compare | solar electricity generation and wind electricity generation | EU | - | - | 2040   [The model wrote: data | compare | solar electricity generation and wind electricity generation | EU | - | - | 2040]
+
+5> can i put this chart in a client report, commercial use
+  want: Terms of reuse as the site or the dataset states them (licence, citation), or that the terms are not stated and to ask the team. No invented licence.
+[answer 762ms] **The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own.** The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.
+  sources: IAM PARIS Scenario Database on Zenodo | Contact
+  next: How do I cite the data? | How do I download the data? | How do I contact you?
+  read as: platform | - | commercial use of data | - | - | - | -   [The model wrote: platform | - | commercial use of data | - | - | - | -]

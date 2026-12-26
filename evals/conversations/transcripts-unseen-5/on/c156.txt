@@ -1,0 +1,38 @@
+c156 student who changes his mind on /
+
+1> list all models from germany
+  want: Models from German institutes, such as those in Karlsruhe, Berlin and Potsdam (ALADIN, FORECAST, REMIND-MFA, EU MFA, DIVA), or a fair part with a link.
+[answer 1933ms] **IAM PARIS documents 70 models.** The Models page shows what each one covers and lets you compare them. Not every documented model has results here: a model's Studies tab lists the studies that used it.
+  sources: Models
+  next: Which model should I use? | Which models cover land use? | Compare GCAM and TIAM
+  read as: (fixed route) focus:Germany, search:What does the site have on it?, plan:list_models, tool:list_models, tool:read, answer:Nothing here answers it.
+
+2> hmm no, only those about cars
+  want: Narrows to transport or vehicle models among the German ones, such as ALADIN.
+[answer 778ms] **I could not find this for Germany; this is the nearest there is.** 41 models on IAM PARIS cover transport, GCAM, TIAM-Grantham, GEMINI-E3, MUSE and OSeMOSYS among them. This is read from what the modelling teams recorded in the model catalogue [1]; a model can do more than its record says.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45); OSeMOSYS (/models/52); ALADIN (/models/6)
+  sources: Models
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM? | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Germany, search:What does the site have on it?, plan:list_models, tool:list_models
+
+3> who made it and is the code open
+  want: Developer of the model just named (Fraunhofer ISI for ALADIN) and whether the code is open, or that this is not stated. Both parts.
+[answer 1193ms] **The team publishes code on GitHub under i2amparis, each repository with its own licence.** Repositories there include tools for checking and displaying model results. The site does not say that every part of the platform is open source, so ask the team about a part you do not find.
+  sources: i2amparis on GitHub | Contact
+  next: Which models are open source? | How do I contact you?
+  read as: (fixed route) focus:cars, Germany, search:What does the site have on it?, plan:read, tool:read
+
+4> forget germany. which model can i run on my own laptop for a village microgrid
+  want: A model or tool suited to mini-grids, such as MicroGridsPy (perhaps OnSSET), with a link and why it fits.
+[answer 6591ms] **No page answers that directly; the closest is from “MicroGridsPy”.** MicroGridsPy is a model of the type “Bottom Up Energy System Optimization Model” by University of Liege, Universidad Mayor de San Simón, Politecnico di Milano. It is used in IAM COMPACT. MicrogGridsPy is a linear / mixed integer linear optimization model for sizing of rural hybrid microgrids for access to energy. [1]
+  cards: OSeMOSYS (/models/52); Uploading results (/docs/uploading-results); Apps (/application_library)
+  sources: MicroGridsPy
+  next: What does MicroGridsPy cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Contact, search:What does the site have on it?, plan:list_models, answer:Write an answer from these passages only., tool:list_models, answer:Write an answ
+
+5> do u have a tutorial for that
+  want: Tutorial or documentation for the microgrid tool as linked from the site, or says that there is none here and points to the model's page.
+[answer 1029ms] **The Docs explain uploading results, creating studies, charts and folders, with a tutorial that covers the whole path.** They are written mainly for teams that publish here. For reading results you need none of it, and the Studio has its own chart guide.
+  sources: Uploading results | Boards & charts | Studio
+  next: How do I make a chart? | How do I upload results? | Where do I start?
+  read as: (fixed route) focus:MicroGridsPy, search:What does the site have on it?, plan:read, tool:read

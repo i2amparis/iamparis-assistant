@@ -1,0 +1,50 @@
+c154 research assistant, transport on /results/ndc-aspects/transportation-transformation/policy_questions
+
+1> summarise this study pls
+  want: A short summary of the transport transformation study of NDC ASPECTS: aim, scope, main findings.
+[answer 1858ms] **“Transportation Transformation” is an analysis of opportunities and constraints for decarbonisation in the Transportation sector.** Its page does not state its results in words yet. [1]
+  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
+  sources: Transportation Transformation
+  next: What did the study find? {What did the study “Transportation Transformation” find?} | Which models did it use? {Which models are in the study “Transportation Transformation”?} | Which scenarios? {Which scenarios are in the study “Transportation Transformation”?}
+  read as: (fixed route) focus:Transportation Transformation, search:What does the site have on it?, plan:study, tool:study
+
+2> share of EVs in 2050 worldwide
+  want: Global share of electric vehicles or electricity in transport in 2050, naming clearly which it is, with scenario and model.
+[result 7014ms] **I could not find a share for this question; this is the nearest there is.** Coal is the largest of the eight in global electricity generation in 2050, at 40 EJ (11,000 TWh), against 0.17 for oil under current policies. There are no separate numbers for cars, so this covers the whole sector.
+
+In between: solar at 32, gas at 27 and wind at 19 EJ [1]. Each figure is the median of the same five models; the table gives their range.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in global electricity generation exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Coal , 32.8 , 40.1 , +22% , 19.6 to 47.1 // Solar , 3.03 , 31.6 , +944% , 16.8 to 51.9 // Gas , 21.6 , 27.3 , +26% , 1.81 to 50.8 // Wind , 5.99 , 18.7 , +212% , 2.98 to 38.4 // Hydropower , 15.6 , 18.4 , +18% , 8.62 to 23.7 // Nuclear , 9.9 , 14.4 , +45% , 12.5 to 26.7
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=8 variables · region=World · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the share of electric vehicles in the world in 2050, according to the study “People-centered national energy systems”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation from coal, electricity generation from gas and electricity generation from oil in the world} | Only coal {Show global electricity generation from coal}
+  read as: data | value | electric vehicle share | World | - | - | 2050   [The model wrote: data | value | electric vehicle share | World | - | - | 2050]
+
+3> what about trucks
+  want: Freight or trucks within the same question (electrification, share or energy use), or states that this split is not available.
+[answer 8560ms] **The study on trucks shows that electric trucks can reduce CO2 emissions from transport and energy even without extra renewable capacity.** In Kenya, new trucks must meet Euro-4 standards by 2023 and can be imported only if they are less than 8 years old [2]. Global targets aim to cut transport emissions by 8% to 67% by 2050 through electric vehicles, biofuels, hydrogen and e-fuels [3].
+  cards: ALADIN (/models/6); Policies in Kenya: transport (/datastories/insights/mitigation-barriers)
+  sources: ALADIN: Recent publications | Policies in Kenya: transport: Draft regulation on the prevention of air pollution from shipping (international convention on prevention of… | Global impacts of NDCs: Main findings
+  next: What does ALADIN cover? | Which studies use ALADIN? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation from coal, electricity generation from gas, electricity generation from oil, nuclear electricity generation in World, search:What d
+
+4> which apps have historical transport data
+  want: The iTEM Open Database from the library, or another transport data tool, with what years it covers and a link.
+[apps 2147ms] **4 tools fit; iTEM Open Database is the closest match.** International Transport Energy Modeling , or iTEM , is an open group of people and organizations interested in the role of energy in the world’s transport system. [1]
+  cards: iTEM Open Database (/application_library/567); Climate Watch (/application_library/504); Climate Change Knowledge Portal (CCKP) (/application_library/491); En-ROADS (/application_library/520)
+  sources: iTEM Open Database
+  actions: Open its page /application_library/567
+  next: Tell me more about iTEM Open Database | Tools with interactive maps
+  read as: (fixed route) focus:ALADIN, search:What does the site have on it?, plan:list_tools, tool:list_tools
+
+5> ok and going back to the study, is there one like this for buildings
+  want: The buildings transformation study in NDC ASPECTS, with a link.
+[answer 3350ms] **I could not find buildings for this question; this is the nearest there is.** The study “Transportation Transformation” (NDC ASPECTS) is about this: An analysis of opportunities and constraints for decarbonisation in the Transportation sector. Sectors: transport. Its page on IAM PARIS has the findings, the data and the citation. [1]
+  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
+  sources: Transportation Transformation
+  next: What did the study find? {What did the study “Transportation Transformation” find?} | Which models did it use? {Which models are in the study “Transportation Transformation”?} | Which scenarios? {Which scenarios are in the study “Transportation Transformation”?}
+  read as: (fixed route) focus:Transportation Transformation, search:What does the site have on it?, plan:study, tool:study, answer:Which sentences on these pages answer the question?, 

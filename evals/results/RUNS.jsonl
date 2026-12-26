@@ -25,3 +25,5 @@
 {"name":"final-paths-4","at":"2026-12-26T04:09:34.426Z","commit":"b46dfed","node":"v24.12.0","model":"qwen3:4b","provider":"ollama","script":"paths.mjs","only":"numbers asked,pages,any page,vague or outside","depth":"1","steps":513}
 {"name":"final-paths-2","at":"2026-12-26T04:10:48.974Z","commit":"b46dfed","node":"v24.12.0","model":"qwen3:4b","provider":"ollama","script":"paths.mjs","only":"model,platform,find models,find tools","depth":"1","steps":1298}
 {"name":"final-paths-3","at":"2026-12-26T04:17:58.072Z","commit":"b46dfed","node":"v24.12.0","model":"qwen3:4b","provider":"ollama","script":"paths.mjs","only":"numbers","depth":"1","steps":2056}
+{"name":"transcripts-unseen-5/off","at":"2026-12-26T22:56:50.115Z","commit":"d2a2df5","node":"v26.15.1","model":"qwen3:4b","provider":"ollama","script":"conversations/run.mjs","set":"unseen-5"}
+{"name":"transcripts-unseen-5/on","at":"2026-12-26T22:58:58.123Z","commit":"d2a2df5","node":"v26.15.1","model":"qwen3:4b","provider":"ollama","script":"conversations/run.mjs","set":"unseen-5"}

@@ -1,0 +1,47 @@
+c159 researcher, South Africa on /results
+
+1> anything on south africa? or africa in general
+  want: Studies or results covering South Africa or Africa, and possibly models for Kenya or Ethiopia, with links.
+[studies 861ms] **One study is about South Africa: “Transportation Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Transportation sector
+  cards: Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions)
+  actions: Open in Results /results?region=south-africa
+  next: What did the first one find? {What did the study “Transportation Transformation” find?} | Studies about electric vehicles | Which models did it use? {Which models are in the study “Transportation Transformation”?}
+  read as: studies | - | energy policy | Africa | - | - | -   [The model wrote: studies | - | energy policy | South Africa, Africa | - | - | -]
+
+2> coal in electricity there 2030 and 2050
+  want: Coal power for South Africa (or the African region, clearly named) for both years, with unit and scenario; honest if only a wider region is there.
+[result 326ms] **Electricity generation from coal in Africa falls by 51 to 85% between 2020 and 2050 under current policies.** GEMINI-E3 goes from 0.75 to 0.36 EJ; TIAM goes from 0.95 to 0.14 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation from coal in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Africa} | And worldwide? {Show global electricity generation from coal} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: (fixed route) study:post-glasgow, variable:Secondary Energy|Electricity|Coal
+
+3> Which model is the most optimistic on that
+  want: Names the model with the fastest fall in coal for the same region, from the values, or says how it can be compared; says how it reads 'optimistic'.
+[result 929ms] **GEMINI-E3 gives the highest electricity generation from coal in Africa in 2050: 0.36 EJ (100 TWh) under current policies.** Next is TIAM with 0.14 EJ; GEMINI-E3 is 2.5 times as high [1].
+  chart: Electricity generation from coal in Africa, 2050 exajoules a year 2 lines: GEMINI-E3; TIAM
+  table: Model , 2020 , 2050 , Change // GEMINI-E3 , 0.748 , 0.364 , −51% // TIAM , 0.95 , 0.144 , −85%
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What does the study say? {Which model is the most optimistic on that, according to the study “Decarbonising the Port of Rotterdam”?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Africa} | How does it change over time? {How does electricity generation from coal in Africa change over time?} | And worldwide? {Show global electricity generation from coal}
+  read as: data | highest | coal in electricity | Africa | - | - | -   [The model wrote: data | highest | coal in electricity | Africa | - | - | -]
+
+4> tell me more about the kenya model
+  want: The CLEWs - Kenya model: what it covers and who develops it (Technical University of Mombasa).
+[answer 1986ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | kenya model | - | - | - | -   [The model wrote: model | - | kenya model | - | - | - | -]
+
+5> what does that name stand for and why put these four together
+  want: Climate, Land, Energy and Water systems, and why they are linked (for example water for power, land for biofuels).
+[answer 7ms] **You are on the results page.** All published studies, with filters for project, sector, region and topic. Each one has findings, charts and its data.
+  cards: Results (/results)
+  next: Which studies are about Greece? | What did the EU path to net zero study find?
+  read as: (fixed route) 

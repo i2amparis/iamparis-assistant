@@ -1,0 +1,39 @@
+c144 secondary school teacher on /application_library
+
+1> I need an online tool where my class (16 yrs) can play with emission cuts and see the temperature
+  want: One or two suitable tools from the library, such as C-ROADS or En-ROADS, with what they do and a link.
+[apps 100ms] **9 tools fit; Climate Risk Dashboard is the closest match.** The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on different future global warming scenarios and their expected impacts on the climate, natural, and human systems.
+  cards: Climate Risk Dashboard (/application_library/501); IPCC climate-assessment Python package (/application_library/564); PBL Climate Pledge NDC tool (/application_library/588); Spine Toolbox (/application_library/607); CoCO2 Hot spot emission detection (/application_library/508)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about class (16 yrs) play with emission cuts and temperature} | Studies about class (16 yrs) play with emission cuts and temperature | What do models say about class (16 yrs) play with emission cuts and temperature?
+  read as: (fixed route) 
+
+2> is it free? do they need an account
+  want: Answers for the tool just named as far as the site says; if the site does not state it, says so and points to the tool's own page.
+[answer 18ms] **The library does not record what Climate Risk Dashboard costs.** It opens on its own site, run by The development of the PROVIDE dashboard was led by Climate Analytics, with contributions from the PROVIDE project consortium., where you can see its terms [1].
+  sources: Climate Risk Dashboard
+  actions: Open its page /application_library/501
+  next: How do I use it? | Find similar tools {Is there a tool about climate policy?}
+  read as: (fixed route) 
+
+3> and something about water? droughts, floods
+  want: A water risk tool from the library, such as Aqueduct, with a link.
+[answer 904ms] **You are in the application library.** A catalogue of climate and energy tools: maps, dashboards, datasets, models and games.
+  cards: Application library (/application_library)
+  next: Tools with interactive maps | Is there a game about climate policy?
+  read as: (fixed route) rewrite:full
+
+4> can you make me a lesson plan of 45 minutes with both
+  want: Either says it cannot write lesson plans here or gives a modest outline from the two tools; must not claim that the site has a ready lesson plan. Both tools are the ones named earlier.
+[apps 701ms] **15 tools fit; Circular Carbon Economy Index 2022 is the closest match.** There is an urgent need to align global carbon dioxide and other greenhouse gas emissions with climate-safe trajectories. A broad range of technologies and approaches are needed to achieve this cost-effectively and equitably.
+  cards: Circular Carbon Economy Index 2022 (/application_library/486); Climate Policy Radar (/application_library/499); Climate Central Data Tools (/application_library/489); HectorUI for climate model simulation (/application_library/552); Open Energy Information (OpenEI) (/application_library/585)
+  actions: Open the app library /application_library
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: tool | - | lesson plan | - | - | - | -   [The model wrote: tool | - | lesson plan | - | - | - | -]
+
+5> one pupil always asks what is the difference between weather model and the models you have here. short answer pls
+  want: A short plain distinction: weather models forecast the atmosphere for days; the models here explore long-term energy, economy and emissions under assumptions.
+[answer 2158ms] **IAM PARIS has no page that compares weather models with climate models.** The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.
+  sources: En-ROADS | Models
+  next: What is an integrated assessment model? | What is En-ROADS?
+  read as: explain | - | difference between weather models and climate models | - | - | - | -   [The model wrote: explain | - | difference between weather models and climate models | - | - | - | -]

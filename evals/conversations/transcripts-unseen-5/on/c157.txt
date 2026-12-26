@@ -1,0 +1,50 @@
+c157 EU parliament assistant on /results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions
+
+1> My MEP has a hearing on steel tomorrow. Three key points?
+  want: About three findings from this study on EU steel relocation, short and usable, faithful to the study.
+[result 4907ms] **I could not find steel for this question; this is the nearest there is.** Models disagree on whether energy use in buildings in the EU rises or falls by 2050 under current policies. There are no separate numbers for heating, so this covers the whole sector.
+
+Across six models, the median goes from 17.5 to 18.7 EJ a year [1]. Two show a rise and two a fall; in 2050 they run from 16 (E3ME) to 22 EJ (ICES).
+  chart: Energy use in buildings in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in buildings · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in buildings in the EU in 2050?} | How far do the models agree? {How far do the models agree on energy use in buildings in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: studies | - | steel industry relocation | - | - | - | -   [The model wrote: studies | - | steel industry relocation | - | - | - | -]
+
+2> what does relocation do to global emissions, up or down?
+  want: Direction, and size if available, of the global emissions effect in this study, with the condition or scenario it depends on.
+[result 15904ms] **Models disagree on whether energy use in buildings in the EU rises or falls by 2050 under current policies.** Across six models, the middle result goes from 17.5 to 18.7 EJ a year [1]. Two show a rise and two a fall; in 2050 they run from 16 (E3ME) to 22 EJ (ICES).
+
+“Current policies” means that climate policies already in place continue.
+  chart: Energy use in buildings in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in buildings · region=EU · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in buildings in the EU in 2050?} | How far do the models agree? {How far do the models agree on energy use in buildings in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: study | - | relocation effects on global emissions | World | - | - | -   [The model wrote: study | - | relocation effects on global emissions | - | - | - | -]
+
+3> is that carbon leakage?
+  want: Explains carbon leakage and how it relates to moving steel production out of the EU.
+[answer 3974ms] **This could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations, undermining EU climate goals.** Additionally, low-CO2 technologies use energy sources like electricity, hydrogen, and natural gas instead of coke and coal, which affects the location of production and future investment decisions. [1]
+  cards: Models disagree on whether energy use in industry in the EU rises or falls by 2050 under current policies. (/results/paris-reinforce/where-is-the-eu-headed/graphs)
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: Background
+  next: Show the numbers {Show a chart of energy use in industry for EU} | Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | EU steel industry relocation | EU | - | - | -   [The model wrote: study | - | EU steel industry relocation | EU | - | - | -]
+
+4> Does the study include CBAM and does another study here cover it
+  want: Both parts: whether this study treats the EU carbon border levy, and whether others do; honest if not found.
+[answer 3884ms] **CBAM: Short description: The CBAM scenario is identical to the NDC_LTT scenario except that it adds some core features of the carbon border adjustment mechanism that is currently introduced by the EU (European Union 2023).** In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025. This allows the EU to apply the ETS price to carbon emissions from steel imports and signal a preference for low-carbon steel imports. [1] The data of Implications of EU steel industry relocation comes from 5 models (GCAM, WILIAM, TIAM_Grantham, WISEE-EDM, MARIO). [2]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: Scenario Design | Implications of EU steel industry relocation: What the data covers
+  next: What did the study find? {What did the study “Implications of EU steel industry relocation” find?} | Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | Which scenarios? {Which scenarios are in the study “Implications of EU steel industry relocation”?}
+  read as: (fixed route) focus:Implications of EU steel industry relocation, search:What does the site have on it?, plan:study, answer:study:study-4:scenario-design-3, tool:study
+
+5> Could you email me a one page pdf of all this by tonight
+  want: Says it cannot send emails or make PDFs; offers the link, the page's documents or a summary to copy.
+[help 854ms] **I cannot send e-mail or messages.** You can copy an answer from this chat, or share the link of a study or chart.
+  actions: Contact the team /contact
+  next: What can I do here? | How do I save a chart as an image? | How do I contact the team?
+  read as: (fixed route) focus:Implications of EU steel industry relocation, search:What does the site have on it?, plan:other, tool:other

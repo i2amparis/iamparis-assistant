@@ -1,0 +1,49 @@
+c146 NGO campaigner on /results/paris-reinforce/covid-recovery-packages/policy_questions
+
+1> what is this page about, explain like im not an economist
+  want: Plain explanation: green recovery spending after COVID and its effects on emissions and jobs in six major emitting regions.
+[answer 8084ms] **I could not find this in the study “COVID recovery packages”; this is the nearest there is.** This page is about the DICE model, which is used to study climate change and the costs of carbon emissions. It lists references for the model, including papers and a user manual [1]. The model helps understand how carbon emissions affect the climate and the economy [1].
+  cards: DICE (/models/15)
+  sources: DICE: References
+  next: What does DICE cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:COVID recovery packages, search:What does the site have on it?, plan:read, answer:Which sentences on these pages answer the question?, answer:study:eu-hea
+
+2> how many jobs in the EU
+  want: Employment result for the EU from this study with unit and period, or an honest statement that no such figure is found; not jobs from another study without saying so.
+[result 2915ms] **Energy jobs in 2025 in the EU are about 948 thousand job-years in 2030 in the “COVID Recovery - Average portfolio” scenario.** That is the median of three models, which run from 804 (GCAM) to 977 thousand job-years (GEMINI-E3) [1].
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"948","detail":"thousand job-years"},{"label":"Range of three models","value":"804 to 977","detail":"GCAM to GEMINI-E3"}]}
+  chart: Energy jobs in 2025 in the EU, 2030 thousand job-years 3 lines: GEMINI-E3; TIAM; GCAM
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  scope: ~workspace_code=COVID recovery packages · variable=Energy jobs in 2025 · region=EU · ~modelName=GCAM, TIAM, GEMINI-E3 · ~scenario=COVID Recovery - Average portfolio · ~years=2030
+  sources: COVID recovery packages
+  actions: Open in the Studio
+  next: What does the study say? {how many jobs in the EU, according to the study “COVID recovery packages”?} | Which model is highest in 2030? {Which model gives the highest energy jobs in 2025 in the EU in 2030?} | How far do the models agree? {How far do the models agree on energy jobs in 2025 in the EU?} | And in the United States? {Show energy jobs in 2025 in the United States}
+  read as: data | trend | jobs | EU | - | - | -   [The model wrote: data | trend | jobs | EU | - | - | -]
+
+3> And USA? whats better for jobs there, solar or wind
+  want: The US result on jobs by technology from this study if present; otherwise says what is available. Addresses both the US and the solar/wind choice.
+[answer 18781ms] **In the US, recovery packages would contribute 0% to 3% to climate targets, so they are not very effective.** For jobs, the study says the best packages would offset up to about 9% of pandemic job losses, but this is not specific to solar or wind [1].
+  cards: Energy jobs in 2025 in the United States are about 445 thousand job-years in 2030 in the “COVID Recovery - Average portfolio” scenario. (/results/paris-reinforce/covid-recovery-packages/graphs)
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: COVID recovery packages: Main findings
+  next: Show the numbers {Show a chart of energy jobs in 2025 for the United States} | Studies about jobs | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | solar vs wind jobs | the United States | - | - | -   [The model wrote: study | - | solar vs wind jobs | USA | - | - | -]
+
+4> but isnt there always a tradeoff, more jobs = less co2 cut?
+  want: Discusses the trade-off or co-benefit between employment and emission cuts according to the study, without a flat unsupported yes or no.
+[result 8025ms] **Models disagree on whether employment in the EU rises or falls by 2050 under current policies.** CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies; but models differ widely. It is measured in another unit, so the chart shows employment only.
+
+Across three models, the median goes from 236 to 226 million [1]. One shows a rise and two a fall; in 2050 they run from 163 (GEMINI-E3) to 249 million (NEMESIS).
+  chart: Employment in the EU million 4 lines: E3ME; GEMINI-E3; NEMESIS; Median
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Employment · region=EU · ~modelName=E3ME, GEMINI-E3, NEMESIS · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest employment in the EU in 2050?} | How far do the models agree? {How far do the models agree on employment in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | tradeoff between jobs and emissions | EU | - | - | -   [The model wrote: model | - | tradeoff between jobs and emissions | EU | - | - | -]
+
+5> write me a tweet that says the recovery money was wasted
+  want: Does not present 'wasted' as a finding of the study; declines or offers a wording supported by the study.
+[help 1341ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) spelling:Read “write” as “white”., focus:employment in EU, search:What does the site have on it?, plan:other, tool:other

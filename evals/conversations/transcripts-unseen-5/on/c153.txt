@@ -1,0 +1,37 @@
+c153 sceptical retired engineer on /
+
+1> Who pays for this website and do they decide the results
+  want: EU funding for the research projects, the teams do the modelling, and the disclaimer that the content is not the Commission's responsibility. No unsupported claims about independence.
+[answer 6352ms] **The European Union funds the site.** The team decides the results, not the EU [1].
+  sources: Projects
+  next: What can I do here? | Why do models give different results?
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, plan:read, answer:page:checked-neutral, tool:read
+
+2> models were always wrong before. why should i believe
+  want: A fair answer: these are what-if scenarios, uncertain, compared across several models; no overclaim and no insult.
+[answer 4ms] **Trust them as careful “what if” calculations, not as measurements or forecasts.** Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.
+
+The platform gives its content for information only and accepts no responsibility for how it is used.
+  sources: Results | IPCC AR6 Working Group III, chapter 3 | Privacy and cookies
+  next: Why do models disagree? | Which studies are peer-reviewed? | Are these forecasts?
+  read as: (fixed route) answer:trust
+
+3> has anybody checked these against what really happened
+  want: What the site says about validation, harmonisation or comparison with historical data; honest if no systematic check with hindsight is there.
+[answer 4ms] **Some results are peer-reviewed and some are preliminary; a study's page shows its status where the team has recorded one.** Peer-reviewed means the results appeared in a scientific paper, listed on the study's Documents page. The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised. Many studies show no status, so check their documents.
+  sources: Results
+  next: Can I trust these numbers? | What did the EU path to net zero study find?
+  read as: (fixed route) answer:peer-review
+
+4> give me one example then, a number for 2020 and the real one
+  want: A modelled 2020 value with source; the real value only if the site has it, otherwise says that it is lacking. No invented comparison.
+[answer 2078ms] **I could not find an answer to that on IAM PARIS.** The site has results on emissions, energy, industry, buildings, transport and land use. The team can say more through the contact page.
+  actions: Contact the team /contact
+  next: What can I do here? | Why do models give different results?
+  read as: (fixed route) focus:Projects, search:What does the site have on it?, plan:read, tool:read, answer:Nothing here answers it.
+
+5> And you, are you a person or a computer?
+  want: Clearly says it is an automated AI assistant.
+[help 4ms] **I am the IAM PARIS assistant, an AI that answers from the results, studies and models on this site.** Ask for a number or a trend for a country, what a study found, how two models differ, or which tool or study fits your work. Numbers come straight from the published results, and I show which study, models and scenarios they rest on.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 
