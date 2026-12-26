@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Conversation } from "../shared/types.ts";
 import { timesReached } from "./again.ts";
-import { exchanges, faithful, noAnswer, rewrite } from "./rewrite.ts";
+import { yearsLater } from "./answer.ts";
+import { exchanges, faithful, noAnswer, rewrite, speaksTo } from "./rewrite.ts";
 
 const talk = {
   id: "1",
@@ -47,8 +48,32 @@ describe("a follow-up as a full question", () => {
   });
 });
 
+describe("numbers that answer the full question", () => {
+  it("refuses numbers that leave out what was asked", () => {
+    const energy = { headline: "Final energy use in Denmark falls by about 7%.", text: "From 0.58 to 0.54 EJ.", filters: { variable: ["Final Energy"], region: ["Denmark"] } };
+    expect(speaksTo("Did it pay off for citizens to produce their own power in Denmark?", energy, [])).toBe(false);
+    expect(speaksTo("Does final energy use in Denmark also fall under stronger policies?", energy, [])).toBe(true);
+  });
+  it("drops a name nobody said before the word platform", async () => {
+    expect(await rewrite("what do you need from me", talk, writes("What do you need from me to add a model to the IAMC platform?"), [])).toBe("What do you need from me to add a model to the platform?");
+  });
+});
+
+describe("a year some way on", () => {
+  it("counts from the year under discussion, or from now", () => {
+    expect(yearsLater("same thing twenty years later", 2030)).toBe("same thing in 2050");
+    expect(yearsLater("how about in ten years", 0, 2026)).toBe("how about in 2035");
+    expect(yearsLater("over the next ten years", 2030)).toBe("over the next ten years");
+  });
+});
+
 describe("when a level is reached", () => {
   const row = (years: Record<string, number>) => ({ modelName: "A", scenario: "s", region: "Africa", variable: "x", unit: "EJ/yr", workspace_code: "w", years }) as unknown as Parameters<typeof timesReached>[0][number];
+  it("goes model by model when they report different years", () => {
+    const rows = [row({ 2020: 2, 2025: 3, 2035: 4.1, 2050: 7 }), row({ 2020: 2, 2030: 3, 2040: 4.2, 2050: 6 })];
+    expect(timesReached(rows, 2)).toMatchObject({ year: "2040" });
+    expect(timesReached([row({ 2020: 2, 2050: 1.4 }), row({ 2020: 2, 2050: 1.6 }), row({ 2020: 2, 2050: 1.5, 2080: 0.9 })], 0.5)).toEqual({ year: undefined, last: "2050", ratio: 0.75 });
+  });
   it("finds the first year at twice the 2020 level, or says how far it gets", () => {
     expect(timesReached([row({ 2020: 2, 2030: 3, 2035: 4.1, 2050: 7 })], 2)).toMatchObject({ year: "2035" });
     expect(timesReached([row({ 2020: 2, 2050: 1.4 })], 0.5)).toEqual({ year: undefined, last: "2050", ratio: 0.7 });

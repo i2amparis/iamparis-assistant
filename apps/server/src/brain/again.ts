@@ -181,16 +181,20 @@ export function goalVerdict(text: string, rows: Row[], under: string, by?: strin
   return { headline, text: `${n === 1 ? "Its" : "Their"} highest warming${by ? ` up to ${end}` : ""} is ${least === most ? `${most} °C` : `between ${least} and ${most} °C`} [1].${open}\n\nThese are model results, not forecasts.` };
 }
 
-/** The first year in which the middle model is at so many times its 2020 level, or how far it gets. */
+/**
+ * The year by which most models (both, when there are two) are at so many times their 2020 level, or how far
+ * the middle one gets. Model by model: they report different years, and some stop before others.
+ */
 export function timesReached(rows: Row[], factor: number): { year?: string; last: string; ratio: number } | undefined {
-  const base = levels(rows, "variable", "2020")[0]?.value;
-  if (!base || base < 0) return undefined;
-  const years = [...new Set(rows.flatMap((r) => Object.keys(r.years)))].filter((y) => y > "2020").sort();
-  const path = years.flatMap((year) => {
-    const value = levels(rows, "variable", year)[0]?.value;
-    return value === undefined ? [] : [{ year, ratio: value / base }];
+  const paths = rows.flatMap((r) => {
+    const base = at(r, "2020");
+    if (!base || base < 0) return [];
+    const path = Object.keys(r.years).filter((y) => y > "2020").sort().flatMap((year) => { const value = at(r, year); return value === undefined ? [] : [{ year, ratio: value / base }]; });
+    return path.length ? [path] : [];
   });
-  if (!path.length) return undefined;
-  const hit = path.find((x) => (factor > 1 ? x.ratio >= factor : x.ratio <= factor));
-  return { year: hit?.year, last: path.at(-1)!.year, ratio: path.at(-1)!.ratio };
+  if (!paths.length) return undefined;
+  const hits = paths.flatMap((path) => path.find((x) => (factor > 1 ? x.ratio >= factor : x.ratio <= factor))?.year ?? []).sort();
+  const last = paths.map((path) => path.at(-1)!.year).sort()[0];
+  const ratio = middle(paths.map((path) => path.find((x) => x.year === last)?.ratio ?? path.filter((x) => x.year < last).at(-1)?.ratio ?? path[0].ratio));
+  return { year: hits[Math.floor(paths.length / 2)], last, ratio };
 }

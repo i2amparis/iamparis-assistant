@@ -1,5 +1,6 @@
 import type { Conversation, Decision, Reply } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
+import { uncovered } from "./subject.ts";
 import { modelsNamed, parseLine, placesIn } from "./understand.ts";
 
 /**
@@ -43,7 +44,7 @@ M: no, the energy it uses, against Germany
 Full: How does final energy use in France compare with Germany?
 `;
 
-const failed = /^(I could not find|No page answers|IAM PARIS has no published results on|That is outside|These results do not answer|The model page of .+ does not say|The library's entry .+ does not say|“.+” does not say this|That does not change the picture|IAM PARIS documents \d+ models\.|IAM PARIS publishes \d+ studies; these four|I look up numbers in)/;
+const failed = /^(I could not find|No page answers|IAM PARIS has no published results on|That is outside|These results do not answer|The model page of .+ does not say|The library's entry .+ does not say|“.+” does not say this|That does not change the picture|IAM PARIS documents \d+ models\.|IAM PARIS publishes \d+ studies; these four|I look up numbers in)|^\S.{0,40} comes closest to /;
 /** Whether a reply says, in one way or another, that it has no answer. */
 export const noAnswer = (reply: Pick<Reply, "headline">) => failed.test(reply.headline ?? "");
 
@@ -73,6 +74,17 @@ export function faithful(full: string, said: string): boolean {
   return has(numbers(full.replace(/CO2/gi, "")), numbers(said)) && has(placesIn(full).filter((p) => !/^world$/i.test(p)), placesIn(said)) && has(modelsNamed(full), modelsNamed(said));
 }
 
+/** Words of judging and asking that a reply need not repeat. */
+const FRAME = /^(eu27|absolute|also|cover\w*|example|missing|reach\w*|average|instead|exactly|really|actually|there|other|then|than|into|does|same|compare\w*|between|difference|differ\w*|predicts?|gives?|given|according|current|policy|policies|strong\w*|pass|passes|stay|limit)$/i;
+/**
+ * Whether numbers answer the full question: every subject word of it has to come back in what is
+ * shown. "Did it pay off for citizens" is not answered by the energy use of Denmark.
+ */
+export function speaksTo(full: string, reply: Pick<Reply, "headline" | "text" | "filters">, names: string[]): boolean {
+  const shown = `${reply.headline ?? ""} ${reply.text} ${names.join(" ")} ${Object.values(reply.filters ?? {}).flat().join(" ")}`;
+  return !uncovered(full, shown).some((w) => !FRAME.test(w));
+}
+
 /** The message as a full question, or undefined when it stands alone or could not be written out. */
 export async function rewrite(text: string, conversation: Conversation, write: Complete | undefined, trace: Decision[]): Promise<string | undefined> {
   const earlier = exchanges(conversation);
@@ -80,7 +92,8 @@ export async function rewrite(text: string, conversation: Conversation, write: C
   const started = performance.now();
   try {
     const done = await write({ system: rewritePrompt.trimEnd(), user: `${earlier}\nM: ${clip(text, 25)}`, prefill: "Full:", stop: ["\n"], maxTokens: 45 });
-    const full = done.text.replace(/^["“](.*)["”]$/, "$1").trim();
+    // "The IAMC platform" when nobody named it: the platform.
+    const full = done.text.replace(/^["“](.*)["”]$/, "$1").trim().replace(/\b([A-Z][\w-]*[A-Z][\w-]*) (?=(platform|website|site|database|dataset)\b)/g, (all, name) => (/^(iam|paris)$/i.test(name) || `${earlier} ${text}`.toLowerCase().includes(name.toLowerCase()) ? all : ""));
     const same = !full || /^same\b/i.test(full) || full.toLowerCase().replace(/\W+/g, " ").trim() === text.toLowerCase().replace(/\W+/g, " ").trim();
     const sound = same || faithful(full, `${earlier}\n${text}`);
     trace.push({

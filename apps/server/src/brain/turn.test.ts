@@ -311,6 +311,19 @@ describe("follow-ups keep what is under discussion", () => {
     for (const t of rest) reply = await say(c, t);
     return { c, reply };
   };
+  it("reads the last answer's cards, a doubt, a price and a goodbye for what they are", async () => {
+    expect((await talk("are the climate models all wrong?")).reply.headline).toMatch(/^Trust them as careful/);
+    expect((await talk("CO2 emissions in the EU", "who checked it")).reply.headline).toMatch(/peer-reviewed/);
+    expect((await talk("CO2 emissions in the EU", "who can I ask about it")).reply.headline).toMatch(/contact page/);
+    expect((await talk("CO2 emissions in the EU", "does it cost anything to use this")).reply.headline).toMatch(/free to read/);
+    expect((await talk("how is the data structured")).reply.headline).toMatch(/^One row for each model/);
+    expect((await talk("I have no idea where to begin")).reply.headline).toMatch(/^Start with a question/);
+    expect((await talk("CO2 emissions in the EU", "ok bye thx")).reply.headline).toBe("You're welcome.");
+  });
+  it("keeps the subject after a remark about the site", async () => {
+    const { reply } = await talk("gas is clean why are you against it");
+    expect(reply.headline).toMatch(/does not campaign/);
+  });
   it("declines personal advice and offers the results instead", async () => {
     const { reply } = await talk("CO2 emissions in the EU", "should I buy allowances");
     expect(reply.headline).toMatch(/cannot advise/);
