@@ -130,10 +130,11 @@ export function createApp(
       maxAge: 600,
     }),
   );
-  app.use(
-    "/api/*",
-    bodyLimit({ maxSize: 32000, onError: (c) => c.json({ error: "Message is too large." }, 413) }),
-  );
+  const limited = (maxSize: number) =>
+    bodyLimit({ maxSize, onError: (c) => c.json({ error: "Message is too large." }, 413) });
+  // AG-UI clients send the whole history with every question; only its last message is used.
+  const [short, long] = [limited(32_000), limited(512_000)];
+  app.use("/api/*", (c, next) => (c.req.path === "/api/agui" ? long : short)(c, next));
   app.use("/api/conversations/*", async (c, next) => {
     const session = sessionSchema.safeParse(c.req.header(sessionHeader));
     if (!session.success) return c.json({ error: "Missing assistant session." }, 401);
