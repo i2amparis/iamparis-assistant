@@ -1,0 +1,175 @@
+{
+ "about": "Read once, on bc6fcfc, by the agent that also wrote the fixes. 'on' is the shipped setting, 'off' is REWRITE=off on the same commit.",
+ "on": {
+  "c101": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c102": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c103": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c104": [
+   "weak",
+   "wrong",
+   "good",
+   "good",
+   "wrong"
+  ],
+  "c105": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c106": [
+   "good",
+   "wrong",
+   "good",
+   "weak",
+   "good"
+  ],
+  "c107": [
+   "weak",
+   "good",
+   "good",
+   "weak",
+   "weak"
+  ],
+  "c108": [
+   "good",
+   "wrong",
+   "good",
+   "good",
+   "good"
+  ],
+  "c109": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c110": [
+   "good",
+   "wrong",
+   "wrong",
+   "weak",
+   "good"
+  ],
+  "c111": [
+   "weak",
+   "wrong",
+   "good",
+   "wrong",
+   "wrong"
+  ],
+  "c112": [
+   "wrong",
+   "wrong",
+   "good",
+   "weak",
+   "wrong"
+  ]
+ },
+ "off": {
+  "c101": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c102": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c103": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c104": [
+   "weak",
+   "wrong",
+   "weak",
+   "good",
+   "wrong"
+  ],
+  "c105": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c106": [
+   "good",
+   "wrong",
+   "good",
+   "weak",
+   "good"
+  ],
+  "c107": [
+   "weak",
+   "good",
+   "good",
+   "weak",
+   "weak"
+  ],
+  "c108": [
+   "good",
+   "wrong",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c109": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c110": [
+   "good",
+   "wrong",
+   "wrong",
+   "weak",
+   "good"
+  ],
+  "c111": [
+   "weak",
+   "wrong",
+   "weak",
+   "wrong",
+   "wrong"
+  ],
+  "c112": [
+   "wrong",
+   "wrong",
+   "good",
+   "weak",
+   "wrong"
+  ]
+ }
+}
