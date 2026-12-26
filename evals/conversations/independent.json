@@ -1,0 +1,569 @@
+{
+ "about": "Independent verdicts, written before opening any judgement file. seed 20261226, random.Random(seed).sample over all turns of each folder",
+ "verdicts": {
+  "transcripts-3": {
+   "c01.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c01.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c01.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c02.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c02.4": {
+    "verdict": "wrong",
+    "why": "The list just shown was shares (ICES highest at 61%); this names TIAM for another quantity in EJ, renewables without biomass."
+   },
+   "c04.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c05.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c05.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c08.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c08.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c09.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c09.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c10.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c10.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c10.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c11.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c11.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c12.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c12.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c13.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c14.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c15.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c16.1": {
+    "verdict": "weak",
+    "why": "Thin; does not say carbon neutral is about CO2 and net zero can mean all gases, and the source shown defines only net zero."
+   },
+   "c17.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c18.2": {
+    "verdict": "weak",
+    "why": "Compares with the world, but the EU figure moves from $48 to $31 without saying the study changed."
+   },
+   "c19.1": {
+    "verdict": "weak",
+    "why": "Offers the buildings study but never says there is nothing at city level for Milan."
+   },
+   "c20.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c20.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c21.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c21.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c21.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c22.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c22.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c23.3": {
+    "verdict": "weak",
+    "why": "19 EJ of solar in Germany equals the top EU-wide figure one turn earlier; an implausible number is passed on with no warning."
+   },
+   "c24.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c25.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c26.5": {
+    "verdict": "weak",
+    "why": "Shows NDC pledges as the best case without saying so or that stronger scenarios exist on the site."
+   },
+   "c27.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c27.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c27.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c29.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c29.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c30.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c30.4": {
+    "verdict": "weak",
+    "why": "Offers a technical results viewer for younger kids and says nothing about age."
+   },
+   "c34.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c35.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c36.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c37.3": {
+    "verdict": "weak",
+    "why": "Ranks the biggest emitters; does not say that is not the same as being behind on pledges."
+   },
+   "c39.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c39.5": {
+    "verdict": "wrong",
+    "why": "'open it' in a COVID study conversation opens another study."
+   },
+   "c40.4": {
+    "verdict": "weak",
+    "why": "Unreadable run of shares, total fossil listed beside its parts, renewables missing, chart shows only nuclear."
+   },
+   "c41.4": {
+    "verdict": "weak",
+    "why": "Repeats the previous answer word for number; nothing about the time just after covid."
+   },
+   "c42.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c42.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c42.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c44.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c46.4": {
+    "verdict": "wrong",
+    "why": "Says renewables investment is the whole that grids belong to, which is false."
+   },
+   "c46.5": {
+    "verdict": "weak",
+    "why": "Declines to judge and points to no net zero scenario or figure."
+   },
+   "c47.1": {
+    "verdict": "weak",
+    "why": "Compares the two scenarios on carbon price only, a quantity nobody named, and does not say it chose it."
+   },
+   "c48.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c48.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c49.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c49.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c50.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c50.4": {
+    "verdict": "weak",
+    "why": "'GDP loss falls below zero, to -$55 billion' leaves the reader unsure whether India gains or loses."
+   },
+   "c51.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c51.2": {
+    "verdict": "weak",
+    "why": "Same words as for GCAM plus an irrelevant line on recalibrating; a child learns nothing about TIAM."
+   },
+   "c51.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c52.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c53.3": {
+    "verdict": "weak",
+    "why": "Sweden appears only in the headline; the ranges, growth, table and chart are Denmark's and not labelled so."
+   },
+   "c54.3": {
+    "verdict": "weak",
+    "why": "Says how many assessments exist, not what stands in the way of mitigation in Kenya."
+   },
+   "c56.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c56.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c56.4": {
+    "verdict": "weak",
+    "why": "Offers data portals and dashboards as similar to a policy simulator."
+   },
+   "c57.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c57.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c58.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c58.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c59.6": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c60.5": {
+    "verdict": "good",
+    "why": ""
+   }
+  },
+  "transcripts-unseen": {
+   "c61.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c61.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c61.3": {
+    "verdict": "wrong",
+    "why": "Asked oil against electricity; compares the EU with the world."
+   },
+   "c61.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c62.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c62.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c63.2": {
+    "verdict": "wrong",
+    "why": "Asked about the first model; describes a scenario of an unrelated study."
+   },
+   "c63.3": {
+    "verdict": "wrong",
+    "why": "Asked who made the model; says who made the website."
+   },
+   "c63.4": {
+    "verdict": "wrong",
+    "why": "Asked for a similar model; compares two scenarios of a Greek study."
+   },
+   "c63.5": {
+    "verdict": "wrong",
+    "why": "Asked the difference between two models; gives the general reason models differ."
+   },
+   "c64.1": {
+    "verdict": "weak",
+    "why": "2030 against 2040 is answered as scenario against scenario; 2030 is only in the table."
+   },
+   "c64.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c64.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c64.4": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c64.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c64.6": {
+    "verdict": "wrong",
+    "why": "Goes back to Germany, which the visitor had dropped."
+   },
+   "c65.1": {
+    "verdict": "wrong",
+    "why": "Says it found nothing on whether models can be trusted, a question it can answer (it did next turn)."
+   },
+   "c65.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c66.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c66.2": {
+    "verdict": "wrong",
+    "why": "Asked about India; gives the global finding and never mentions India."
+   },
+   "c66.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c67.4": {
+    "verdict": "weak",
+    "why": "Says what else rises (wind, coal), which does not explain solar."
+   },
+   "c68.3": {
+    "verdict": "wrong",
+    "why": "Offers an unrelated emissions package as the Python example."
+   },
+   "c69.2": {
+    "verdict": "wrong",
+    "why": "The headline is the words 'per person'."
+   },
+   "c69.3": {
+    "verdict": "wrong",
+    "why": "Asked which country improved; talks about industry in the Basque Country."
+   },
+   "c69.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c70.1": {
+    "verdict": "weak",
+    "why": "Says yes, then cites emission cuts that are not about hydrogen use."
+   },
+   "c70.3": {
+    "verdict": "wrong",
+    "why": "Names the lowest model on global CO2, not on hydrogen in industry."
+   },
+   "c71.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c71.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c71.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c71.5": {
+    "verdict": "wrong",
+    "why": "Refuses the visitor's pick of an offered step as out of scope."
+   },
+   "c71.6": {
+    "verdict": "weak",
+    "why": "Answers 'bye' with 'Good.' and more suggestions."
+   },
+   "c72.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c72.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c72.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c73.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c73.5": {
+    "verdict": "wrong",
+    "why": "Asked what else the project published; names the study already open."
+   },
+   "c73.6": {
+    "verdict": "wrong",
+    "why": "Asked for the most recent study; says the open study does not say this."
+   },
+   "c74.1": {
+    "verdict": "wrong",
+    "why": "Asked about Kenya; gives the general start page although the site has Kenya results and a Kenya study."
+   },
+   "c74.2": {
+    "verdict": "weak",
+    "why": "Shows generation and does not say there is nothing on access."
+   },
+   "c74.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c74.4": {
+    "verdict": "weak",
+    "why": "Says the results cannot tell when demand doubles, although the chart under it can."
+   },
+   "c74.5": {
+    "verdict": "weak",
+    "why": "Opens with 'do not answer that' although the NDC line below is the answer."
+   },
+   "c75.1": {
+    "verdict": "wrong",
+    "why": "A question about gas is refused as out of scope."
+   },
+   "c75.2": {
+    "verdict": "wrong",
+    "why": "Still nothing on gas; offers Rotterdam and plastic packaging."
+   },
+   "c75.5": {
+    "verdict": "wrong",
+    "why": "Takes 'odd one out' as a model name and describes Euro-Calliope."
+   },
+   "c76.1": {
+    "verdict": "weak",
+    "why": "Three years asked, 2040 is not given and there is no table."
+   },
+   "c76.2": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c76.6": {
+    "verdict": "wrong",
+    "why": "Asked for a newer study; repeats the old numbers."
+   },
+   "c77.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c77.2": {
+    "verdict": "wrong",
+    "why": "Asked for an example scenario; describes what the assistant can do."
+   },
+   "c78.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c78.2": {
+    "verdict": "wrong",
+    "why": "Asked what is needed to add a model; explains how to delete a batch of data."
+   },
+   "c78.3": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c78.5": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c79.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c80.1": {
+    "verdict": "good",
+    "why": ""
+   },
+   "c80.2": {
+    "verdict": "wrong",
+    "why": "Asked why the price is high; refused as out of scope."
+   },
+   "c80.4": {
+    "verdict": "good",
+    "why": ""
+   }
+  }
+ }
+}
