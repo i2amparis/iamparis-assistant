@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
-import { excerpt, problemWith, sentencesOf, splitHeadline, writeAnswer } from "./write.ts";
+import { asksWho, effectHeld, excerpt, problemWith, sentencesOf, splitHeadline, writeAnswer } from "./write.ts";
 
 const passages: Passage[] = [
   { id: "a", kind: "study", title: "Buildings study", heading: "Findings", text: "Heat pumps cover 61% of heat demand by 2050 in the electrification scenario. Renovation rates have to double.", path: "/results/a" },
@@ -109,3 +109,14 @@ describe("written answers", () => {
     expect(answer?.text).not.toContain("Renovation");
   });
 });
+
+it("lets a text say what happens to someone only when one source sentence does", () => {
+  const source = ["Steel may move out of the EU. Other regions gain from cheaper energy. Industry in the EU loses market share."];
+  expect(effectHeld("The EU loses if it limits steel trade.", ["The EU keeps its output. Free trade means no limits."])).toBe(false);
+  expect(effectHeld("The EU loses market share.", source)).toBe(true);
+  expect(effectHeld("The EU gains.", ["Steel may move out of the EU. Other countries gain."])).toBe(false);
+  expect(effectHeld("Emissions fall by 40% in the EU.", ["Nothing."])).toBe(true);
+  expect(asksWho("Who loses if the EU puts limits on steel trade?")).toBe(true);
+  expect(asksWho("What are the benefits of heat pumps?")).toBe(false);
+});
+it("does not cut an excerpt after i.e.", () => expect(excerpt("OPEN-PROM, i.e. the open version of Prometheus, is a model. It is new.", 10)).toBe("OPEN-PROM, i.e. the open version of Prometheus, is a model."));

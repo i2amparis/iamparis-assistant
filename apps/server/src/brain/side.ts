@@ -15,6 +15,8 @@ export type Signals = {
   act: "data" | "study";
   /** Places, models and scenarios of the question: the data has them, so they are not left over. */
   named: string[];
+  /** The question names a place that has results. */
+  place?: boolean;
   /** The question names one study by its title or as a study. */
   study: boolean;
   /** The best passage of a study and how well it fits, from the search. */
@@ -31,7 +33,7 @@ const FIGURE =
   /^(?:and |so |but |then )*(?:(?:by )?how (?:much|many|high|low|warm|hot|big|large|fast|far)|what (?:is|are|will|share|percentage)|when)\b|\b(?:highest|lowest|most|least)\b/i;
 /** Words that say how a quantity moves or is asked for, not which quantity. */
 const USUAL =
-  "co2 carbon dioxide ghg greenhouse gas gases emissions emission electricity electric power energy net zero climate use demand supply production generation consumption model models scenario scenarios under current policies policy trend median eu union states kingdom africa asia america usa china india keep keeps rising falling develop develops evolve go goes going down up instead compared agree disagree who pollutes emitter differ different between after before still ever continue peak double half drop drops shrink reduce reduced neutral fast faster slow slower quickly please also studies cover ndc pledges promises keeping difference baseline gdp jobs employment population";
+  "co2 carbon dioxide ghg greenhouse gas gases emissions emission electricity electric power energy net zero climate use demand supply production generation consumption model models scenario scenarios under current policies policy trend mix median eu union states kingdom africa asia america usa china india keep keeps rising falling develop develops evolve go goes going down up instead compared agree disagree who pollutes emitter differ different between after before still ever continue peak double half drop drops shrink reduce reduced neutral fast faster slow slower quickly please also studies cover ndc pledges promises keeping difference baseline gdp jobs employment population";
 
 /** "Cheaper finance" may be read as a scenario, but the data has none of that name. */
 export const knownScenario = (name: string): boolean => /polic|pledge|ndc|net.?zero|target|baseline|neutral|\d/i.test(name);
@@ -44,11 +46,13 @@ export function leftOver(text: string, named: string[] = []): string[] {
 
 /** The choice by rules; undefined when the form of the question and the data do not settle it. */
 export function sideByRules(text: string, s: Signals): Side | undefined {
+  const quantity = candidatePaths(text).length > 0;
+  // Numbers whatever the reader of the message took it for: a ranking, or a quantity with its place and year.
+  if (quantity && !s.study && !REASON.test(text) && (RANKS.test(text) || (s.place && /\b20\d\d\b/.test(text) && !leftOver(text, s.named).length))) return "numbers";
   if (s.act === "study") return "text";
   if (SHOW.test(text) || RANKS.test(text)) return "numbers";
   const score = s.best?.score ?? 0;
   if (s.study || (REASON.test(text) && score >= 5)) return "text";
-  const quantity = candidatePaths(text).length > 0;
   const left = leftOver(text, s.named);
   if (quantity && !left.length) return "numbers";
   // Two or more words that the data does not know, and a study's passage does.

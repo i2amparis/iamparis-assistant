@@ -33,3 +33,11 @@ describe("numbers or text", () => {
     expect((await sideOf(open, data(9, "Hydrogen"))).side).toBe("numbers");
   });
 });
+
+it("keeps rankings and a quantity with its place and year with the numbers", () => {
+  const study = { act: "study" as const, named: ["Greece"], place: true, study: false, best: { score: 20, text: "MUSE is the most optimistic model." } };
+  expect(sideByRules("Greek electricity mix 2050", { ...study, named: ["Greece", "Greek"] })).toBe("numbers");
+  expect(sideByRules("Which model is most optimistic about hydrogen use in industry worldwide?", study)).toBe("numbers");
+  expect(sideByRules("Why is electricity use in Greece lower in 2050?", study)).toBe("text");
+  expect(sideByRules("CO2 emissions in Greece in 2050", { ...study, study: true })).toBe("text");
+});

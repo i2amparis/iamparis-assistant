@@ -1,9 +1,9 @@
 import type { Decision, Source } from "../shared/types.ts";
 import type { Complete } from "./llm.ts";
 import type { Passage } from "./knowledge.ts";
-import { headlineOf, pick, theirVoice } from "./pick.ts";
+import { figureFirst, headlineOf, pick, theirVoice } from "./pick.ts";
 import { verifyPrompt, writePrompt } from "./prompts.ts";
-import { sentencesOf, splitHeadline } from "./sentences.ts";
+import { keepDots, sentencesOf, splitHeadline } from "./sentences.ts";
 export { sentencesOf, splitHeadline };
 
 export type Written = { headline: string; text: string; sources: Source[] };
@@ -12,14 +12,14 @@ const numbersIn = (text: string) =>
   (text.replace(/\[\d+\]/g, " ").match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,(?=\d{3}\b)/g, ""));
 /** About `words` words of a passage, cut at a sentence end. */
 export function excerpt(text: string, words: number): string {
-  const sentences = text.replace(/\s+/g, " ").match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*\s*/g) ?? [text];
+  const sentences = keepDots(text.replace(/\s+/g, " ")).match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*\s*/g) ?? [text];
   let out = "";
   for (const s of sentences) {
     if (out && (out + s).split(/\s+/).length > words) break;
     out += s;
   }
   const kept = out.trim().split(/\s+/);
-  return kept.length > words * 1.5 ? `${kept.slice(0, words).join(" ")}…` : out.trim();
+  return (kept.length > words * 1.5 ? `${kept.slice(0, words).join(" ")}…` : out.trim()).replace(/\u2024/g, ".");
 }
 /** The last answer as a passage: its heading quotes the question before, which the model reads but which proves nothing. */
 const headingOf = (p: Passage) => (p.id === "screen" ? "" : (p.heading ?? ""));
@@ -60,8 +60,32 @@ export function problemWith(sentence: string, passages: Passage[], question: str
   const said = new Set(content(`${question} ${basis}`).map(stem));
   const words = content(sentence);
   if (words.length > 4 && words.filter((w) => said.has(stem(w))).length / words.length < 0.5) return "Too little of it is in its source.";
+  const told = (cited.length ? cited.map((n) => passages[n - 1]) : passages).filter((p) => p.kind === "study" || p.kind === "story");
+  if (told.length && !effectHeld(sentence, told.map((p) => p.text))) return "It says what happens to someone, which no single sentence of its source does.";
   return undefined;
 }
+
+const ACTOR =
+  /\b(eu|europe\w*|countr\w+|regions?|econom(?:y|ies)|nations?|cit(?:y|ies)|china|india|africa|asia|usa|united states|germany|poland|greece|netherlands|consumers?|households?|citizens?|people|famil\w+|workers?|farmers?|compan\w+|firms?|industr(?:y|ies)|producers?|manufacturers?|steelmakers?|exporters?|importers?|investors?|governments?|tenants?|owners?)\b/gi;
+/** What is said to happen to someone, by kind: a source must have the same kind. */
+const EFFECTS = [
+  /\b(los(e|es|ing|t|ers?)|loss(es)?|suffer\w*|hurts?|harm(s|ed|ful)?|worse off|burden\w*|disadvantag\w*|weaken\w*)\b/i,
+  /\b(win|wins|won|winners?|gain\w*|benefit\w*|profit\w*|better off|advantag\w*|strengthen\w*)\b/i,
+  /\b(pay|pays|paid|bears?)\b/i,
+  /\bprotect\w*\b/i,
+];
+const actorsIn = (text: string) => [...text.matchAll(ACTOR)].map((m) => m[1].toLowerCase()).map((a) => (/^(eu|europe)/.test(a) ? "eu" : a.slice(0, 5)));
+/** "The EU loses": who, and what happens to them, must stand together in one sentence of the source. */
+export function effectHeld(sentence: string, sources: string[]): boolean {
+  const actors = actorsIn(sentence);
+  const said = EFFECTS.filter((e) => e.test(sentence));
+  if (!actors.length || !said.length) return true;
+  const lines = sources.flatMap((s) => sentencesOf(s.replace(/\s+/g, " ")));
+  return said.every((e) => lines.some((l) => e.test(l) && actorsIn(l).some((a) => actors.includes(a))));
+}
+/** Who wins, loses or pays: only a sentence of the site may say so. */
+export const asksWho = (question: string): boolean =>
+  /\b(who|whom|(which|what) (countr\w+|regions?|sectors?|groups?|people|industr\w+|compan\w+|households?|workers?))\b.{0,60}\b(wins?|winners?|los(e|es|ers?|ing)|gains?|benefits?|profits?|suffers?|pays?|hurts?|bears?|better off|worse off|hit)\b/i.test(question);
 
 const citedIn = (text: string) => [...new Set([...text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))];
 
@@ -99,6 +123,8 @@ function renumber(text: string, passages: Passage[]): { text: string; sources: S
 /** How a study was done is told better in a few written sentences than by any one of the page's. */
 const asksMethod = /^(and |so )*(how (was|were|is|did|does|do)\b.*\b(done|modell?ed|made|works?|carried out|studied|study|group\w*|choose|chosen|calculat\w*|get|got)\b|explain\b|describe\b)|\blook at\W*$/i;
 const asksWhether = /^(and |so |but )*(is|are|was|were|do|does|did|can|could|will|would|should|has|have)\b/i;
+/** "Which is cheaper, A or B": written freely, the two get swapped. */
+const asksWhich = /^(and |so |but )*(which|what)\b.*\b(cheaper|dearer|better|worse|faster|slower|higher|lower|larger|smaller|bigger|more|less)\b/i;
 /** Facts from studies and data stories are shown in their own words; the rest is written. */
 const picksFrom = (question: string, [first]: Passage[]) => (first.kind === "study" || first.kind === "story") && first.id.includes(":") && !asksMethod.test(question.trim());
 
@@ -116,10 +142,16 @@ async function pickAnswer(
   // A model's page says what the model can do, not what was found.
   passages = passages.filter((p) => p.kind === "study" || p.kind === "story");
   const picked = await pick(question, passages, write);
-  const { lines } = picked;
+  const who = asksWho(question);
+  const funder = /\bfund(s|ed|er|ers|ing)?\b/i.test(question);
+  // A question on the page answers nothing.
+  const fits = (l: { text: string }) => !/\?$/.test(l.text.trim()) && (!who || EFFECTS.some((e) => e.test(l.text))) && (!funder || /\b(fund|grant|financ|programme)/i.test(l.text));
+  const lines = figureFirst(question, picked.lines.filter(fits).map((l) => (funder ? { ...l, text: sentencesOf(l.text).filter((x) => fits({ text: x })).join(" ") } : l)));
+  // It picked something that is not about who paid for it: that is no answer, and no "none" either.
+  if (funder && picked.lines.length && !lines.length) return undefined;
   const sure = picked.sure >= (lines.length ? 0.75 : 0.9);
   // A written yes or no was false in one of three cases, a picked sentence in none.
-  const none = sure ? !lines.length : asksWhether.test(question.trim());
+  const none = sure ? !lines.length : asksWhether.test(question.trim()) || asksWhich.test(question.trim());
   trace.push({
     subject: "answer",
     question: "Which sentences on these pages answer the question?",
@@ -134,7 +166,7 @@ async function pickAnswer(
     reason: `The model picked ${picked.reply.trim() || "nothing"} (${Math.round(picked.sure * 100)}% sure). ${lines.map((l) => `“${l.text}”`).join(" ")}`,
     state: question,
   });
-  if (none) return "none";
+  if (none || (who && (!sure || !lines.length))) return "none";
   if (!sure || !lines.length) return undefined;
   const { headline, rest } = headlineOf(lines[0].text);
   const cited = [...(rest ? [{ text: rest, passage: lines[0].passage }] : []), ...lines.slice(1)].map((l) => ({ ...l, text: theirVoice(l.text) }))

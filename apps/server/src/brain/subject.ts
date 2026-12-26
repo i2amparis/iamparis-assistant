@@ -1,5 +1,6 @@
 import { apps, namedApps, searchApps, type App } from "../tools/apps.ts";
 import { modelIndex, searchKnowledge, type Passage } from "./knowledge.ts";
+import { sentencesOf } from "./sentences.ts";
 import { modelsNamed } from "./understand.ts";
 
 /**
@@ -340,3 +341,65 @@ const has = (word: string, text: string) =>
   wordsOf(text.replace(/[|_]/g, " ")).some((w) => (word.length > 5 ? w.startsWith(word.slice(0, 5)) : w.replace(/s$/, "") === word.replace(/s$/, "")));
 /** The words of the question that a chart's variable, place, scenarios and study do not have. */
 export const uncovered = (text: string, shown: string): string[] => askedWords(text).filter((w) => !has(w, shown));
+
+/** Words that nearly every page of this site has, and words of asking: sharing one says nothing. */
+const COMMON =
+  /^(take|takes|taking|stop|stops|keep|keeps|help|helps|work|works|look|looks|want|good|best|better|worst|important|problem|hard|easy|possible|really|actually|alone|only|also|into|out|off|between|after|before|other|others|some|any|every|main|thing|things|people|way|ways|there|they|them|these|those|who|whom|whose|why|you|your|get|gets|give|gives|put|set|lead|leads|find|finds|found|study|studies|model|models|modelling|scenario|scenarios|pathway|pathways|page|site|iam|paris|climate|energy|carbon|co2|emission|emissions|ghg|greenhouse|gases|policy|policies|action|actions|measure|measures|economy|current|currently|new|biggest|largest|small|case|cases|effect|effects|impact|impacts|part|role|like|just|still|ever|not|but|according|based|expensive|cheap|cheaper|cost|costs|money|cut|cuts|cutting|reduce|reduces|raise|drop|drops|block|blocks|compare|compared|demand|supply|production|consumption|transition|clean|cleaner|green|sustainable|worldwide|net|zero|neutral|needed|necessary|enough|union|states|kingdom)$/;
+const SAME_SUBJECT: [RegExp, string][] = [
+  [/^(home|house|household|housing|residential|dwelling|building)s?$/, "building"],
+  [/^(car|vehicle|truck|lorrie|lorry)s?$/, "vehicle"],
+  [/^(job|employment|unemployment|worker|labour)s?$/, "employment"],
+  [/^(farm|farming|farmer|agriculture|agricultural|crop)s?$/, "agriculture"],
+  [/^steel\w*$/, "steel"],
+  [/^electrif\w*$/, "electrification"],
+  [/^(sun|solar|photovoltaic|pv)$/, "solar"],
+];
+const subjectStem = (word: string) => {
+  const w = word.toLowerCase();
+  return SAME_SUBJECT.find(([form]) => form.test(w))?.[1] ?? (/^electric/.test(w) ? "electricity" : w.length > 5 ? w.slice(0, 5) : w.replace(/s$/, ""));
+};
+/** What a question is about: its words without places, amounts, words of asking and words of every page. */
+export const subjectOf = (text: string): string[] => askedWords(text.replace(/\bgreenhouse[- ]gas(es)?\b/gi, " ")).filter((w) => !COMMON.test(w));
+/**
+ * Whether a page or a chart has at least one subject word of the question. A question without any,
+ * such as "how do emissions change", is not held against it.
+ */
+export const sharesSubject = (question: string, shown: string, places: string[] = []): boolean => subjectShare(question, shown, places) > 0;
+/** The part of the question's subject words that a page or a chart has; all of them when it has none. */
+export function subjectShare(question: string, shown: string, places: string[] = []): number {
+  const own = new Set(places.flatMap(wordsOf));
+  const asked = subjectOf(question).filter((w) => !own.has(w));
+  if (!asked.length) return 1;
+  const there = new Set((shown.toLowerCase().match(/[\p{L}\d]+/gu) ?? []).map(subjectStem));
+  return asked.filter((w) => there.has(subjectStem(w))).length / asked.length;
+}
+
+/** How long or how fine a model runs, or which places it has: its page has a part for each. */
+export type PageFact = "steps" | "horizon" | "regions";
+export function factAsked(text: string): PageFact | undefined {
+  if (/\btime.?(steps?|slices?|periods?|resolution|intervals?)\b|\b(detailed|fine|granular)\b.*\bin time\b|\btemporal\b|\bhourly\b/i.test(text)) return "steps";
+  if (/\btime horizon\b|\bhow (far|long)\b.*\b(run|runs|go|goes|look|looks|future|ahead)\b/i.test(text)) return "horizon";
+  if (/\b(which|what|how many) (world )?(regions?|countries)\b(?!.*\b(highest|lowest|most|least|emit\w*|used|applied)\b)|\b(geograph\w*|spatial) (coverage|resolution|detail|scope)\b/i.test(text)) return "regions";
+  return undefined;
+}
+const STEP =
+  /\b(\d+|one|two|five|ten)[- ]year(ly)? (time[- ]?)?(steps?|periods?|intervals?)\b|\b(hour|minute)(ly|s)?\b.{0,20}\b(steps?|resolution|basis|bases|simulation|intervals?|periods?|time)\b|\bhourly\b|\btime[- ]?slices\b|\bannually\b|\byear[- ]by[- ]year\b|\b(annual|yearly) (time[- ]?)?(steps?|basis|resolution|intervals?)\b|\btime[- ]?steps?\b.{0,40}\d/i;
+const HORIZON = /\b(horizon|until|up to|through|to|by)\b.{0,40}\b(20[3-9]\d|2[1-3]\d\d)\b/i;
+const REGIONS = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\b(?! years?\b)(?: [\w-]+){0,3} (regions|countries|member states)\b/i;
+/** The sentences on a model's page that give its time steps, its horizon or its regions, best part of the page first. */
+export function pageFact(model: string, fact: PageFact): { text: string; passage: Passage } | undefined {
+  const form = fact === "steps" ? STEP : fact === "horizon" ? HORIZON : REGIONS;
+  const part = fact === "regions" ? /geograph|region/i : /time|horizon|temporal/i;
+  return searchKnowledge(fact === "regions" ? "regions countries geographic coverage" : "time periods steps horizon year annual hourly resolution", { limit: 60, model })
+    .map((h) => h.passage)
+    .filter((p) => !/publication|use-case|reference|polic|sustainable|calibration|socio|driver/.test(p.id))
+    .flatMap((p) => {
+      const lines = sentencesOf(p.text.replace(/\s+/g, " ").trim());
+      const at = lines.findIndex((l) => form.test(l) && l.length < 420 && !/\((Time|Space)\)/.test(l));
+      if (at < 0) return [];
+      const more = lines[at + 1] && form.test(lines[at + 1]) ? ` ${lines[at + 1]}` : "";
+      const own = part.test(p.heading ?? "") ? 4 : 0;
+      return [{ text: lines[at] + more, passage: p, score: own + (/\d|hourly|annually/i.test(lines[at]) ? 2 : 0) + (part.test(lines[at]) ? 1 : 0) }];
+    })
+    .sort((a, b) => b.score - a.score)[0];
+}

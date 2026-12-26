@@ -12,9 +12,11 @@ export type Line = { text: string; passage: number };
 
 const leans =
   /^(This|It|Its|These|Those|They|Their|Such|That|He|She|Here|Both|Instead|However|Moreover|Furthermore|In addition|Additionally|Similarly|Conversely|Otherwise|Therefore|Thus|Hence|As a result|By contrast|In contrast)\b/;
+/** Points back at something said before; "this study" is the page itself. */
+const refers = /^(This|It|Its|These|Those|They|Their|Such|That|He|She|Both|Here|Then)\b(?! (?:study|paper|page|model|work|analysis|research|tool)\b)|\bthese (?:two|three|four) \w+/;
 /** References, licences, addresses and captions are never an answer in themselves. */
 const reference =
-  /\bdoi\b|https?:\/\/|\bet al\b\.?,? \(|\(\d{4}\)\. |^(IAM PARIS|Zenodo|Abstract)\b|\bSSRN\b|^(Chart|Figure|Table) \d|\billustrated in\b|\bthis explainer\b|^\d+: |\w_\w+_\w/i;
+  /\bdoi\b|https?:\/\/|\bet al\b\.?,? \(|\(\d{4}\)\. |^(IAM PARIS|Zenodo|Abstract)\b|\bSSRN\b|^(Chart|Figure|Table)s? \d|\billustrated in\b|\bthis explainer\b|^\d+: |\w_\w+_\w/i;
 const asksReference = /\b(licen[cs]e|download|link|where|code|open|address|website|cite|citing)\b/i;
 const stems = (text: string) => (text.toLowerCase().match(/[\p{L}\d]{4,}/gu) ?? []).map((w) => w.slice(0, 6));
 const count = (text: string) => text.split(/\s+/).length;
@@ -28,7 +30,11 @@ export function linesOf(question: string, passages: Passage[], most = 25): Line[
     const plain = p.text.replace(/ \((?:see |e\.g\.,? )?[^()]*\bet al\.,? \d{4}[^()]*\)/g, "").replace(/\.\.(?=\s|$)/g, ".");
     for (const s of plain.split(/\n+/).flatMap((t) => sentencesOf(t.replace(/\s+/g, " ").trim()))) {
       const before = own.at(-1);
-      if (before && leans.test(s) && count(before.text) + count(s) <= 70) before.text += ` ${s}`;
+      // "Its text does not say how much. It models ...": what it does model is a sentence of its own.
+      if (before && p.kind === "study" && /^It /.test(s) && /\bdoes not (?:say|state)\b/i.test(before.text)) own.push({ text: s.replace(/^It /, "The study "), passage: i });
+      else if (before && leans.test(s) && count(before.text) + count(s) <= 70) before.text += ` ${s}`;
+      // "These show ..." refers to a sentence that would not be shown.
+      else if (refers.test(s)) continue;
       else if (count(s) >= 4 && (!reference.test(s) || asksReference.test(question))) own.push({ text: s, passage: i });
     }
     own.forEach((l, n) =>
@@ -63,6 +69,28 @@ function distinct(lines: Line[]): Line[] {
   }
   return out;
 }
+
+/** An amount with its unit: not a year, a count or the 2 of CO2. */
+const figure = (text: string) => /[€$£] ?\d|\d[\d.,]*\s*(%|percent|€|°C|thousand|million|billion|trillion|bn\b|tn\b|[kMGT]?t(onnes?)?\b|[kMGT]W(h|p)?\b|[TGPE]J\b|Mt\w*|Gt\w*|euros?|dollars?|hectares?|Mha|jobs?|years?\b)/i.test(text);
+export const asksAmount = (question: string) => /\b(how (much|many|high|low|large|big|expensive)|what (share|percentage|amount|level))\b|\bby how\b/i.test(question);
+/** For "how much", the picked sentence that holds the figure comes first. */
+export function figureFirst(question: string, lines: Line[]): Line[] {
+  if (!asksAmount(question) || !lines.length || figure(sentencesOf(lines[0].text)[0] ?? "")) return lines;
+  const whole = lines.flatMap((l) => sentencesOf(l.text).map((text) => ({ text, passage: l.passage })));
+  const at = whole.findIndex((l) => figure(l.text));
+  // One that points back needs what stands before it, and a later figure may be of something else.
+  if (at < 0 || refers.test(whole[at].text)) return lines;
+  // What leans on the sentence that moved up stays behind it.
+  const own = [whole[at], ...whole.slice(at + 1).filter((_, i, after) => after.slice(0, i + 1).every((x) => leans.test(x.text)))];
+  return [{ text: own.map((l) => l.text).join(" "), passage: whole[at].passage }, ...regroup(whole.filter((l) => !own.includes(l)))];
+}
+const regroup = (lines: Line[]): Line[] =>
+  lines.reduce<Line[]>((out, l) => {
+    const last = out.at(-1);
+    if (last && last.passage === l.passage) last.text += ` ${l.text}`;
+    else out.push({ ...l });
+    return out;
+  }, []);
 
 export type Picked = {
   /** The sentences that answer, best first; none when the model says that none does. */

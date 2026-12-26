@@ -4,6 +4,9 @@ import {
   modelStep,
   modelSubject,
   pageWords,
+  factAsked,
+  sharesSubject,
+  pageFact,
   scopeWords,
   subjectWords,
   toolInstead,
@@ -154,4 +157,21 @@ it("puts everyday words in the words of the model pages", () => {
   expect(modelSubject("farming")).toBe("agriculture");
   expect(pageWords("How detailed is PROMETHEUS in time?")).toContain("annually");
   expect(pageWords("What is PROMETHEUS?")).toBe("");
+});
+
+describe("sharesSubject", () => {
+  it.each([
+    ["Do heat pumps take over in Europe's buildings?", "Circular measures take up to 13% of the steel out of Europe's cars", false],
+    ["Do heat pumps take over in Europe's buildings?", "Final energy, residential: energy use in homes", true],
+    ["How much do circular economy measures cut steel demand?", "GDP GDP at purchasing power parity", false],
+    ["How expensive is it to electrify glass furnaces?", "Electricity generation", false],
+    ["How do emissions change worldwide?", "Emissions CO2", true],
+  ])("%s / %s", (question, shown, shares) => expect(sharesSubject(question, shown)).toBe(shares));
+});
+
+it("reads time steps and horizon from a model's page", () => {
+  expect(factAsked("What time steps does TIAM use?")).toBe("steps");
+  expect(factAsked("How far into the future does it run?")).toBe("horizon");
+  expect(factAsked("Which countries emit the most?")).toBeUndefined();
+  expect(pageFact("59", "steps")?.text).toContain("ten-year periods");
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Decision } from "../shared/types.ts";
 import type { Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
-import { bestLine, headlineOf, linesOf, theirVoice } from "./pick.ts";
+import { bestLine, figureFirst, headlineOf, linesOf, theirVoice } from "./pick.ts";
 import { writeAnswer } from "./write.ts";
 
 const passages: Passage[] = [
@@ -90,4 +90,16 @@ describe("headlines from the site's words", () => {
     const long = `Steel output falls by a fifth in ${"northern and southern and ".repeat(7)}eastern regions, while exports rise in two of the four models.`;
     expect(headlineOf(long).headline).toBe(long);
   });
+});
+
+it("puts the sentence with the figure first for how much", () => {
+  const lines = [{ text: "Circular measures lower steel demand in 2050. All measures together cut it by at most 5.5%.", passage: 0 }];
+  expect(figureFirst("How much do they cut steel demand?", lines)[0].text).toBe("All measures together cut it by at most 5.5%.");
+  const leaning = [{ text: "Measures lower demand. This is 5% at most. Reuse alone gives 3%.", passage: 0 }];
+  expect(figureFirst("How much do they cut steel demand?", leaning)).toBe(leaning);
+  expect(figureFirst("Why do they cut steel demand?", lines)).toBe(lines);
+});
+it("leaves out a sentence that points back at one that is not shown", () => {
+  const p = { id: "s:a", kind: "study" as const, title: "A", text: "These show a strong fall in all regions. Steel demand falls in all scenarios." };
+  expect(linesOf("How does steel demand change?", [p]).map((l) => l.text)).toEqual(["Steel demand falls in all scenarios."]);
 });
