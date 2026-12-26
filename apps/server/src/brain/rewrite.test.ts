@@ -62,6 +62,7 @@ describe("numbers that answer the full question", () => {
 describe("a year some way on", () => {
   it("counts from the year under discussion, or from now", () => {
     expect(yearsLater("same thing twenty years later", 2030)).toBe("same thing in 2050");
+    expect(yearsLater("and after that", 2030, 2026)).toBe("and in 2050");
     expect(yearsLater("how about in ten years", 0, 2026)).toBe("how about in 2035");
     expect(yearsLater("over the next ten years", 2030)).toBe("over the next ten years");
   });

@@ -316,6 +316,8 @@ describe("follow-ups keep what is under discussion", () => {
     expect((await talk("CO2 emissions in the EU", "who checked it")).reply.headline).toMatch(/peer-reviewed/);
     expect((await talk("CO2 emissions in the EU", "who can I ask about it")).reply.headline).toMatch(/contact page/);
     expect((await talk("CO2 emissions in the EU", "does it cost anything to use this")).reply.headline).toMatch(/free to read/);
+    expect((await talk("CO2 emissions in the EU", "who pays for all this")).reply.headline).toMatch(/fund/);
+    expect((await talk("CO2 emissions in the EU", "so which one do you believe")).reply.headline).toMatch(/^No single model is best/);
     expect((await talk("how is the data structured")).reply.headline).toMatch(/^One row for each model/);
     expect((await talk("I have no idea where to begin")).reply.headline).toMatch(/^Start with a question/);
     expect((await talk("CO2 emissions in the EU", "ok bye thx")).reply.headline).toBe("You're welcome.");
