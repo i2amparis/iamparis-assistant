@@ -1,0 +1,365 @@
+{
+ "about": "12 conversations written on 26 December 2026, after c81-c100 were read and before anything was changed for them. Run once.",
+ "conversations": [
+  {
+   "id": "c101",
+   "persona": "nurse",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "is climate change bad for health, any study",
+     "want": "What it has on health or air quality, or says it has none."
+    },
+    {
+     "text": "and air pollution",
+     "want": "Air pollutants: study or data."
+    },
+    {
+     "text": "which country is worst",
+     "want": "A ranking of countries on that pollutant."
+    },
+    {
+     "text": "how about in ten years",
+     "want": "The same ten years on."
+    },
+    {
+     "text": "ok where do I find all this",
+     "want": "The study or data page."
+    }
+   ]
+  },
+  {
+   "id": "c102",
+   "persona": "MEP assistant",
+   "context": {
+    "path": "/results",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "which of these is about jobs",
+     "want": "A study on employment."
+    },
+    {
+     "text": "what does it conclude",
+     "want": "Its finding."
+    },
+    {
+     "text": "for which countries",
+     "want": "Countries or regions covered."
+    },
+    {
+     "text": "when was it published",
+     "want": "Date or status."
+    },
+    {
+     "text": "give me the link",
+     "want": "A link or button to the study."
+    }
+   ]
+  },
+  {
+   "id": "c103",
+   "persona": "farmer",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "will my electricity bill go up in Spain",
+     "want": "Electricity price in Spain."
+    },
+    {
+     "text": "by how much",
+     "want": "Change in numbers."
+    },
+    {
+     "text": "and diesel",
+     "want": "Oil or fuel price, or what comes nearest."
+    },
+    {
+     "text": "why is that",
+     "want": "What the model says or honest limits."
+    },
+    {
+     "text": "can I trust it",
+     "want": "How far to trust results."
+    }
+   ]
+  },
+  {
+   "id": "c104",
+   "persona": "energy modeller",
+   "context": {
+    "path": "/models",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "which ones are open source",
+     "want": "Open models."
+    },
+    {
+     "text": "does the first cover transport",
+     "want": "Whether that model covers transport."
+    },
+    {
+     "text": "what about the last one",
+     "want": "The same for the last model."
+    },
+    {
+     "text": "who runs it",
+     "want": "The institute behind that model."
+    },
+    {
+     "text": "any results with it",
+     "want": "Studies or numbers from it."
+    }
+   ]
+  },
+  {
+   "id": "c105",
+   "persona": "reporter",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "EU emissions target 2040",
+     "want": "EU emissions in 2040, or the target."
+    },
+    {
+     "text": "are we on track",
+     "want": "Current policies against pledges or targets."
+    },
+    {
+     "text": "how far off",
+     "want": "The gap."
+    },
+    {
+     "text": "which countries drag it down",
+     "want": "EU countries with the most emissions or the least cut."
+    },
+    {
+     "text": "is Poland one of them",
+     "want": "Poland."
+    }
+   ]
+  },
+  {
+   "id": "c106",
+   "persona": "student",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "wind vs solar worldwide",
+     "want": "Compares the two."
+    },
+    {
+     "text": "when does solar overtake",
+     "want": "Year or that it does not / always was."
+    },
+    {
+     "text": "same for India",
+     "want": "India."
+    },
+    {
+     "text": "and add nuclear",
+     "want": "Three sources in India."
+    },
+    {
+     "text": "make it a table",
+     "want": "A table of the same."
+    }
+   ]
+  },
+  {
+   "id": "c107",
+   "persona": "town planner",
+   "context": {
+    "path": "/library",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "a tool to plan renewable energy for a village",
+     "want": "Tool for local or community energy."
+    },
+    {
+     "text": "is it free",
+     "want": "Licence or price of that tool."
+    },
+    {
+     "text": "do I need to code",
+     "want": "Whether it needs programming."
+    },
+    {
+     "text": "something simpler",
+     "want": "Another, simpler tool."
+    },
+    {
+     "text": "and for buildings",
+     "want": "Tool for buildings."
+    }
+   ]
+  },
+  {
+   "id": "c108",
+   "persona": "sceptic",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "why do the models disagree so much",
+     "want": "Reasons."
+    },
+    {
+     "text": "give an example",
+     "want": "An example with numbers or study."
+    },
+    {
+     "text": "so which one do you believe",
+     "want": "No favourite; how to read."
+    },
+    {
+     "text": "who pays for all this",
+     "want": "Funding."
+    },
+    {
+     "text": "fine. what about China's coal",
+     "want": "Coal in China."
+    }
+   ]
+  },
+  {
+   "id": "c109",
+   "persona": "French speaker",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "quelle est la part du nucleaire en France",
+     "want": "Nuclear share in France."
+    },
+    {
+     "text": "et l'eolien",
+     "want": "Wind in France."
+    },
+    {
+     "text": "en 2030 seulement",
+     "want": "2030."
+    },
+    {
+     "text": "quel scenario",
+     "want": "Scenario used."
+    },
+    {
+     "text": "merci",
+     "want": "Kind close."
+    }
+   ]
+  },
+  {
+   "id": "c110",
+   "persona": "bank analyst",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "carbon price EU 2030",
+     "want": "EU carbon price in 2030."
+    },
+    {
+     "text": "and after that",
+     "want": "Later years."
+    },
+    {
+     "text": "highest and lowest",
+     "want": "Range over models or scenarios."
+    },
+    {
+     "text": "what happens if it is not raised",
+     "want": "Current policies or honest."
+    },
+    {
+     "text": "export this please",
+     "want": "How to download it."
+    }
+   ]
+  },
+  {
+   "id": "c111",
+   "persona": "parent",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "my son has a school project on hydrogen, what can he use",
+     "want": "Tool, story or definition on hydrogen."
+    },
+    {
+     "text": "what is it even good for",
+     "want": "Uses of hydrogen."
+    },
+    {
+     "text": "is it dangerous",
+     "want": "Honest: site does not cover it."
+    },
+    {
+     "text": "show him a chart then",
+     "want": "A hydrogen chart."
+    },
+    {
+     "text": "in colours for the EU only",
+     "want": "EU hydrogen chart."
+    }
+   ]
+  },
+  {
+   "id": "c112",
+   "persona": "consultant",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "steel demand in Germany",
+     "want": "Steel in Germany."
+    },
+    {
+     "text": "versus 2020",
+     "want": "Change since 2020."
+    },
+    {
+     "text": "which study is that from",
+     "want": "Study name."
+    },
+    {
+     "text": "does another study say otherwise",
+     "want": "Another study on steel or honest."
+    },
+    {
+     "text": "summarise it in one line",
+     "want": "One line."
+    }
+   ]
+  }
+ ]
+}

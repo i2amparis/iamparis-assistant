@@ -1,0 +1,287 @@
+{
+ "about": "Read once, on bc31806, by the agent that also wrote the fixes. 'on' is the shipped setting, 'off' is REWRITE=off on the same commit; where both gave the same reply the verdict is the same.",
+ "on": {
+  "c81": [
+   "good",
+   "weak",
+   "weak",
+   "weak",
+   "weak"
+  ],
+  "c82": [
+   "good",
+   "wrong",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c83": [
+   "good",
+   "good",
+   "weak",
+   "good",
+   "weak"
+  ],
+  "c84": [
+   "weak",
+   "good",
+   "good",
+   "wrong",
+   "wrong"
+  ],
+  "c85": [
+   "good",
+   "wrong",
+   "weak",
+   "good",
+   "wrong"
+  ],
+  "c86": [
+   "good",
+   "wrong",
+   "weak",
+   "weak",
+   "good"
+  ],
+  "c87": [
+   "good",
+   "wrong",
+   "weak",
+   "wrong",
+   "wrong"
+  ],
+  "c88": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c89": [
+   "good",
+   "good",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c90": [
+   "good",
+   "wrong",
+   "good",
+   "wrong",
+   "good"
+  ],
+  "c91": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c92": [
+   "good",
+   "good",
+   "wrong",
+   "weak",
+   "good"
+  ],
+  "c93": [
+   "wrong",
+   "weak",
+   "weak",
+   "weak",
+   "wrong"
+  ],
+  "c94": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c95": [
+   "good",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c96": [
+   "wrong",
+   "good",
+   "good",
+   "wrong",
+   "wrong"
+  ],
+  "c97": [
+   "good",
+   "wrong",
+   "wrong",
+   "weak",
+   "good"
+  ],
+  "c98": [
+   "weak",
+   "wrong",
+   "weak",
+   "good",
+   "wrong"
+  ],
+  "c99": [
+   "good",
+   "wrong",
+   "weak",
+   "wrong",
+   "wrong"
+  ],
+  "c100": [
+   "wrong",
+   "weak",
+   "weak",
+   "weak",
+   "good"
+  ]
+ },
+ "off": {
+  "c81": [
+   "good",
+   "weak",
+   "weak",
+   "weak",
+   "weak"
+  ],
+  "c82": [
+   "good",
+   "wrong",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c83": [
+   "good",
+   "good",
+   "weak",
+   "good",
+   "weak"
+  ],
+  "c84": [
+   "weak",
+   "good",
+   "good",
+   "wrong",
+   "wrong"
+  ],
+  "c85": [
+   "good",
+   "wrong",
+   "weak",
+   "good",
+   "wrong"
+  ],
+  "c86": [
+   "good",
+   "wrong",
+   "weak",
+   "weak",
+   "good"
+  ],
+  "c87": [
+   "good",
+   "wrong",
+   "weak",
+   "wrong",
+   "wrong"
+  ],
+  "c88": [
+   "weak",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c89": [
+   "good",
+   "good",
+   "wrong",
+   "weak",
+   "wrong"
+  ],
+  "c90": [
+   "good",
+   "wrong",
+   "good",
+   "wrong",
+   "good"
+  ],
+  "c91": [
+   "good",
+   "wrong",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c92": [
+   "good",
+   "good",
+   "weak",
+   "weak",
+   "weak"
+  ],
+  "c93": [
+   "wrong",
+   "weak",
+   "weak",
+   "weak",
+   "weak"
+  ],
+  "c94": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "good"
+  ],
+  "c95": [
+   "good",
+   "wrong",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c96": [
+   "wrong",
+   "good",
+   "wrong",
+   "wrong",
+   "good"
+  ],
+  "c97": [
+   "good",
+   "wrong",
+   "weak",
+   "weak",
+   "good"
+  ],
+  "c98": [
+   "weak",
+   "wrong",
+   "weak",
+   "good",
+   "wrong"
+  ],
+  "c99": [
+   "good",
+   "wrong",
+   "good",
+   "good",
+   "wrong"
+  ],
+  "c100": [
+   "wrong",
+   "weak",
+   "weak",
+   "weak",
+   "good"
+  ]
+ }
+}
