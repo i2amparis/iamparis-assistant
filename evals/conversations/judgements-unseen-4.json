@@ -1,0 +1,287 @@
+{
+ "about": "Read once, on d3c135d, by the author of the conversations, who has not seen how the assistant works or other judgements. 'on' is the setting that was run; 'reasons' gives one line per turn. The want of c140 turn 2 was mistaken (the site does have a temperature series for Canada) and was judged on the reply instead.",
+ "on": {
+  "c121": [
+   "good",
+   "good",
+   "weak",
+   "good",
+   "good"
+  ],
+  "c122": [
+   "wrong",
+   "weak",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c123": [
+   "good",
+   "good",
+   "wrong",
+   "good",
+   "wrong"
+  ],
+  "c124": [
+   "good",
+   "wrong",
+   "good",
+   "good",
+   "wrong"
+  ],
+  "c125": [
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c126": [
+   "good",
+   "good",
+   "wrong",
+   "good",
+   "good"
+  ],
+  "c127": [
+   "good",
+   "good",
+   "weak",
+   "weak",
+   "wrong"
+  ],
+  "c128": [
+   "good",
+   "wrong",
+   "good",
+   "wrong",
+   "good"
+  ],
+  "c129": [
+   "good",
+   "good",
+   "good",
+   "good",
+   "weak"
+  ],
+  "c130": [
+   "weak",
+   "good",
+   "good",
+   "wrong",
+   "good"
+  ],
+  "c131": [
+   "weak",
+   "good",
+   "wrong",
+   "weak",
+   "wrong"
+  ],
+  "c132": [
+   "weak",
+   "wrong",
+   "weak",
+   "good",
+   "weak"
+  ],
+  "c133": [
+   "wrong",
+   "good",
+   "good",
+   "good",
+   "wrong"
+  ],
+  "c134": [
+   "wrong",
+   "weak",
+   "wrong",
+   "good",
+   "wrong"
+  ],
+  "c135": [
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong",
+   "wrong"
+  ],
+  "c136": [
+   "good",
+   "wrong",
+   "wrong",
+   "wrong",
+   "weak"
+  ],
+  "c137": [
+   "weak",
+   "good",
+   "wrong",
+   "weak",
+   "good"
+  ],
+  "c138": [
+   "good",
+   "good",
+   "wrong",
+   "good",
+   "wrong"
+  ],
+  "c139": [
+   "wrong",
+   "wrong",
+   "weak",
+   "wrong",
+   "good"
+  ],
+  "c140": [
+   "wrong",
+   "weak",
+   "wrong",
+   "good",
+   "good"
+  ]
+ },
+ "reasons": {
+  "c121": [
+   "2.2-2.9 °C by 2100 from the right study. Never says outright that this is above 2 °C.",
+   "Pledges slightly lower, with 30-34 and 23-38 Gt, which the study text supports.",
+   "Says how to quote it but not who did it; the citation is only a follow-up button.",
+   "Gives the address and the contact form, no invented phone number.",
+   "World CO2 chart to 2050, study, scenarios and spread named."
+  ],
+  "c122": [
+   "Says it could not find an answer; the site's glossary defines these models, and turn 2 quotes it.",
+   "Now gives the definition, but in harder words than a 14 year old asked for.",
+   "A paragraph about the IAM COMPACT project, not who makes models.",
+   "Plainly: projections under assumptions, not forecasts.",
+   "The Shortfall game with a link."
+  ],
+  "c123": [
+   "Spain 275 to 106 Mt by 2050 with model and scenario.",
+   "235 and 154 Mt for 2030 and 2040.",
+   "Says the results do not answer that, and repeats the chart. No table, though the two numbers are there.",
+   "Spain and Portugal side by side in a table for the same years.",
+   "Describes the current-policies scenario of another study; the numbers are OPEN-PROM's Baseline."
+  ],
+  "c124": [
+   "21 models with public code, on the model pages; only six are named.",
+   "Names only OPEN-PROM, which is not recorded as covering land use itself; GCAM, MUSE, OSeMOSYS, CLEWs and WILIAM are missed.",
+   "A real side-by-side table. Does not mention that MUSE is agent-based.",
+   "Three studies that do use MUSE, linked.",
+   "A general description of MUSE. The repository link the site records is not given or mentioned."
+  ],
+  "c125": [
+   "Offers citizen solar studies on Greece and EU cities; the site has a Kenya and Ethiopia barriers story and models for both.",
+   "'Where is the EU headed?' for barriers in Kenya.",
+   "The same EU studies for Ethiopia.",
+   "Answers who funds the site, not whether it gives funding.",
+   "A chart of electricity generation in Ethiopia instead of an access map; Energy Access Explorer is in the library."
+  ],
+  "c126": [
+   "Six models in a table for 2030 and 2050, with unit and scenario.",
+   "Why models differ, plainly.",
+   "Repeats the price range; never says it has no current ETS price.",
+   "EU wind capacity, 560 to 838 GW, with range.",
+   "Points to the Download button for exactly these numbers."
+  ],
+  "c127": [
+   "Who can publish, that a study starts as a draft, and to contact the team first.",
+   "Columns and layout stated. The file type is not.",
+   "How validation works in general; nothing on units.",
+   "Upload steps instead of a check beforehand; misses the online validation tool in the library.",
+   "How administrators tick and assign batches; nothing on who can see results."
+  ],
+  "c128": [
+   "Fair on limits and on how to judge a number.",
+   "A count of models with world results; ignores the request for a check against reality.",
+   "EU programmes and named projects.",
+   "Restates the funding, adds a Rotterdam card and does not meet the accusation.",
+   "Download route and Zenodo with licence."
+  ],
+  "c129": [
+   "World solar electricity with range and pledges case.",
+   "Compares solar and wind, and says it was the other way round in 2020.",
+   "Says plainly there is nothing for Georgia. The offered Angola is odd.",
+   "Turkey for both, with the wide disagreement of two models shown.",
+   "'A unit of energy' and a long source title; no sense of size."
+  ],
+  "c130": [
+   "Right figures, but in English to a German question without a word about it.",
+   "Takes current policies as doing nothing more and says so.",
+   "Project and study identified and linked. The title is only in the source and card.",
+   "Energy use of all German industry; the site has a study on exactly the German chemical industry.",
+   "Honest: English only, use the browser's translation."
+  ],
+  "c131": [
+   "Gives findings, not what the study is about.",
+   "The four models.",
+   "Repeats the emission figures word for word; feasibility is not touched.",
+   "'Open-access publication from van de Ven et al. (2023)' without journal, DOI or link, which the site has.",
+   "The same global findings a third time; India is not mentioned, not even as missing."
+  ],
+  "c132": [
+   "Restates that Poland spends more, with cost figures, but not the reason (cannot import cheaply, must retrofit kilns early).",
+   "Main findings of the study instead of what clinker is.",
+   "One fitting study without written results; misses Industrial transformation, which has findings on steel.",
+   "Honest that the steel study has no written findings, and says what it asks.",
+   "The citation has lost its author, year and title; only site, address and status are left."
+  ],
+  "c133": [
+   "One satellite emission-detection site for a school class; nothing suited to 16 year olds.",
+   "The local sea-level tool.",
+   "Says cost is not recorded and where to look.",
+   "Global Forest Watch first.",
+   "Offers the Circular Carbon Economy Index as a lesson plan; does not say it cannot write one."
+  ],
+  "c134": [
+   "Reads the 2030 target as net zero by 2030. The study says 39-51% cuts against 55%.",
+   "Honest that one study's text does not say, but gives nothing from EU path to net zero.",
+   "All energy imports in dollars, $0.46 to $150 trillion, for a question on gas dependency. The study text says how gas imports go per model.",
+   "Does not take sides and offers studies' conclusions. Could have given one.",
+   "Ignores the email request and shows the import chart again."
+  ],
+  "c135": [
+   "Lists the platform's nine projects to someone on the IAM COMPACT page.",
+   "Says IAM PARIS is running and works on a phone.",
+   "Describes IAM PARIS, not IAM COMPACT's seven studies.",
+   "Says there is no answer on the site; the study's scenario protocol names less meat consumption.",
+   "Compares ENCLUDE with the whole platform, not with IAM COMPACT or the behaviour study."
+  ],
+  "c136": [
+   "Says no page answers directly, and gives the Greek rooftop solar finding.",
+   "Solar power output of Greece falling 55% for a question on sunshine; Global Solar Atlas is in the library.",
+   "Switches to the global warming study; nothing on Greece.",
+   "Says the global study does not mention it; the 87 €/MWh tariff was in turn 1.",
+   "A 2030 price with scenario, but wholesale and in 2010 dollars per GJ, unreadable for a shop owner."
+  ],
+  "c137": [
+   "Right share, 49%, with range; in English to a French question without a word about it.",
+   "13% for the EU with range.",
+   "Compares nuclear with all electricity; why models disagree is not answered.",
+   "Takes the year, but gives EJ instead of the share asked about.",
+   "HOLISTIC and EPU-NTUA."
+  ],
+  "c138": [
+   "Hydrogen production in this study with range.",
+   "1.3 EJ in 2050 and range.",
+   "CO2 emissions by sector, without saying hydrogen was dropped.",
+   "Three models side by side, back on hydrogen.",
+   "CO2 from transport as the 'highest' above a hydrogen chart; not the highest model, no why."
+  ],
+  "c139": [
+   "A sentence on operating costs from EU-TIMES; no discount rate, no mention that it differs by model.",
+   "Says 'No' about an unrelated policy item. DICE has a damage relationship, on its own page.",
+   "What GEM-E3 covers; damages not addressed.",
+   "A description of GEM-E3 instead of the difference.",
+   "Post-Glasgow targets with the type of each model, though the study's own card is missing."
+  ],
+  "c140": [
+   "Tells a pensioner about ticking pages and assigning batches.",
+   "A Canadian figure from the site's data, but not what it is measured from, nor what +0.36 °C means. My want was mistaken in saying the site has none.",
+   "Italy under two scenarios; Canada is dropped without a word.",
+   "Politely outside its subject.",
+   "Honest that messages are kept and that the policy does not cover it."
+  ]
+ }
+}
