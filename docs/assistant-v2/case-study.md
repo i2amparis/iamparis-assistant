@@ -180,7 +180,122 @@ Thresholds marked * are our proposals, not published standards.
 | 24 | "Hi" and "Can I trust these numbers?" get a real reply, not a menu | F9 |
 | 25 | Every follow-up works when sent, and none repeats one already used | F9 |
 
-## Limits
+## What we built and how it scored
+
+Added on 26 December 2026. The code is on the branch `assistant-v2`. It has not been released. Rows marked "final run pending" are not measured yet.
+
+**Two kinds of score.** *Tuned* questions were read while fixing, some many times. They show that known faults were repaired. *Unseen* questions were written before the code they test, or without looking at it, and judged on their first run. They are the better guide to a new visitor, and they are much lower.
+
+### The decisions, and whether they held up
+
+| Finding | What was built | Did it hold up? |
+|---|---|---|
+| F1 Answer first | A headline in every reply; details below | Yes for the form. A headline can still answer another question |
+| F2 Code words numbers | Values, rankings and comparisons are worded by code from the rows | Yes, the clearest gain. Stated facts that were wrong fell from 28 to 0 of 254 tuned questions, after many fixes: code makes mistakes too |
+| F3 Check claims | Each written sentence is held against its source by code, then read again by the model | In part. It stops invented numbers and addresses. It does not stop false claims: 11 of 170 written answers made one |
+| F4 Nothing taken back | Only checked sentences are streamed | Yes, in tests. An earlier version did show text that it then withdrew |
+| F5 Assume visibly | Assumed study, model, scenario and years are chips | In part. Many chips have no ready choice, and a changed chip is not marked |
+| F6 Scenarios as scenarios | Scenario chip, model count, range, no "will" or "likely" | Mostly. A range is not given in every reply with a median |
+| F7 Reading is slow | Rules answer plain questions without the model; at most three passages for writing | Yes. Without the model the tuned score is still 344/401. Speed on the server was measured only on a small, easy sample |
+| F8 Measure the parts | Separate checks for numbers, content, conversations, pathways and faults | In part. The held-out set has not been run on v2, and no person has judged replies |
+| F9 Start, continue, recover | Next steps on every reply, a stop button, thumbs up or down, use of the open page | In part. Thumbs stay on the visitor's device, so unanswered questions are not collected |
+
+### Before and after
+
+Tuned questions:
+
+| Measure | Before | After | Evidence |
+|---|---|---|---|
+| Development questions right | 90/401 (22%), old assistant | 379/401 (95%), df48b1b | `evals/results/baseline-dev`, `v2-dev-9-*` |
+| Conversations right in every turn | 1/40 | 31/40 | same |
+| Same questions, no language model | 306/401, first v2 | 344/401, 14b37b4 | `evals/modes` |
+| 60 conversations, good / weak / wrong of 330 | 113 / 61 / 156, first v2 round | 249 / 57 / 24, df48b1b | `evals/conversations` |
+| 254 number questions with a wrong stated fact | 28, f0a829c | 0, 8334ecf | `evals/truth`, `run3` and `run6` |
+| Pathway steps with a problem | no comparable walk | 14 of 4,830 | `PATHWAYS.md`, `paths-m1` to `m4` |
+| Final development run | | **final run pending** | |
+| Final walk of the pathways | | **final run pending** | |
+
+Unseen questions, first run:
+
+| Measure | Result | Evidence |
+|---|---|---|
+| Held-out set, old assistant | 26/183 (14%) | `evals/README.md` |
+| Held-out set, v2 | **final run pending** | |
+| 20 conversations (c61 to c80), good / weak / wrong | 51 / 12 / 40 of 103 | `judgements-unseen.json` |
+| 40 questions on studies, models and tools (`fresh4`) | 27 / 9 / 15 of 51 replies | `evals/content/verdicts.md` |
+| 40 more, after sentences were picked (`fresh5`) | 18 / 8 / 18 of 44 replies | same |
+| 81 new number questions, wrong stated fact | 1 of 81 | `evals/truth`, `run5` |
+| 20 more conversations (c81 to c100), good / weak / wrong | 42 / 23 / 35 of 100, bc31806 | `judgements-unseen-2.json` |
+| 30 new content questions (`fresh6`) | **final run pending** | `fresh6.txt` |
+
+`fresh4` and `fresh5` are different questions, so they do not show that the assistant got worse. They do show no gain. The old assistant was not asked the conversations or the content questions; "before" there is an early v2.
+
+### A second reading of the conversations
+
+A second reader judged 140 randomly drawn turns without seeing the first verdicts, and committed its own before comparing.
+
+| | 60 conversations (tuned) | 20 conversations (unseen) |
+|---|---|---|
+| Turns read again | 80 of 330 | 60 of 103 |
+| Same verdict | 72 | 57 |
+| Good, first reader, all turns | 75% | 50% |
+| Good, corrected by the sample | about 69% (62 to 75) | about 51% (50 to 56) |
+
+Over both, 129 of 140 verdicts agree (92%, kappa 0.85). The first reader was slightly generous on the tuned conversations, so 69% is the fairer figure. **Both readers are AI models, probably the same one.** They can share blind spots. The agreement shows that the verdicts can be repeated, not that visitors would agree. Details: [independent.md](../../evals/conversations/independent.md).
+
+### What did not work
+
+- **Rules fitted to reported sentences did not carry over.** The share of good replies is about 69% on the conversations we fixed, about 51% on the first 20 new ones and 42% on the next 20. Each fix handled the wording that was reported. The next person used other words.
+- **Free writing by a 4B model invents claims.** Of 170 written answers, 11 made a false claim. Letting the model pick sentences by number cut this to 1, but 21 picked answers were true and beside the question, against 1 when written. We now pick for facts and yes or no questions, and write the rest. On the same 170 pairs nearly the same rule gives 5 false claims. Its limits were chosen on those pairs, so expect more.
+- **Numbers or text.** A question about a study's finding can get a chart, and a question about a quantity can get a text. A rule that lets a study's sentence replace a chart changed none of the 44 `fresh5` replies. Work on one place for this choice was unfinished when this was written.
+- **Rewriting follow-ups.** The model writes out a short follow-up as a full question when no rule can read it. On c81 to c100, on the same commit, 42 of 100 replies were good with it and 41 without; 35 were wrong with it and 32 without. That is no measurable gain. It was still switched on in that commit.
+- **A better reading prompt.** We tried 22 variants of the prompt that reads a question, on 211 labelled sentences. On the half used for tuning, the variant chosen in the end read 95 to 96 of 106 right, against 90 to 91 for today's prompt. On the other half it read 88 of 105, against 90. On the 260 single development questions it read 244, against 246. The gain did not carry over, so nothing was adopted. The other half was not fully unseen: the 211 sentences had been used in earlier checks of the wording rules. Evidence: `evals/review/reading.txt`, commit dbaaba0.
+- **Losing the thread.** The second reader's worst cases are confident answers about something else: "who made it" led to the makers of the website, and "the highest one" changed the quantity.
+
+### Limits
+
+- The same agents fixed the answers and judged them. The second reading reduces this problem but does not remove it, and it does not cover c81 to c100.
+- Each round was run once. Between runs 4 and 9 the development score went up and down between 370 and 379, so differences of a few answers mean little.
+- Several runs used code that was still being edited. For many, the commit is unknown (`evals/results/README.md`).
+- Other programs shared the GPU, so times are rough. The server sample has 39 easy turns on an early version.
+- The number check reads headlines and texts, not charts, tables or buttons. It cannot read two later kinds of reply: rankings by change and shares by place.
+- No real visitor has used this version.
+
+### The checklist, item by item
+
+"Data replies" are the 171 in `v2-dev-9-*` and the 234 in `transcripts-3` and `transcripts-unseen`, all from df48b1b. Counts without another source were made from these files on 26 December 2026 by searching for words and patterns. They show form, not meaning. No later code has been checked.
+
+| # | Status | Evidence |
+|---|---|---|
+| 1 | Met, form only | All 405 data replies have a headline. Whether it answers the question is a matter for the verdicts |
+| 2 | Partly | 44 of 46 written answers in the transcripts have at most three sentences, two have four; the code allows four. No pleasantries found |
+| 3 | Met | No raw variable path in a headline or text, 834 replies in the same files |
+| 4 | Partly | 0 wrong of 335 in `evals/truth` `run6`, a tuned set. Charts and tables are not checked |
+| 5 | Partly | Same run. Rankings by change and shares by place are not read by the check; `independent.md` has a ranking of the wrong quantity (c02.4) |
+| 6 | Met | All 46 written answers cite a passage in the text; in one (c24.3) a single mark covers several sentences. The headline carries no mark |
+| 7 | Partly | `evals/verify-probe.ts` tests 24 claims, many false without a wrong number, but no result was saved. The rates in `evals/truth/results/self-test.json` are for the number check, not for written answers |
+| 8 | Partly | `write.test.ts`: a number that the cited passage lacks is refused. Nothing checks the number together with its year or unit |
+| 9 | Partly | In `write.ts` no passage means no call. With weak passages the model is still asked whether they answer. No run measures this |
+| 10 | Met in tests | `write.test.ts`, and `assistant.spec.js` in the panel's repository. No live run compares the stream with `done` |
+| 11 | Met in tests | `assistant.spec.js` in the panel's repository, branch `assistant/v2` |
+| 12 | Partly | Of 575 assumed chips in `v2-dev-9-*`, 303 offer choices. For the rest, mostly study and scenario, the visitor types the change |
+| 13 | Met | No reply has more than one question or only a question, 834 replies |
+| 14 | Partly | The place changes and the rest stays (`followups-2.json`, `transcripts-3/c04`). The change is not marked |
+| 15 | Partly | Corrections last to turn six in c12 and c27, but c32 loses one after a single turn (`transcripts-3`). No test set for this |
+| 16 | Partly | Of 96 development replies with a median, 92 give the number of models and 89 a range |
+| 17 | Met | None of the three words in 405 data replies; a scenario chip on all 171 development ones |
+| 18 | Met, words only | "Impossible" appears in none of the 834 replies. No question was written to provoke it |
+| 19 | Not measured | Only whole turns were timed: on 39 easy turns, median 1.4 s, 95% within 14.1 s, slowest 14.4 s (`evals/modes/results/vm.json`) |
+| 20 | Partly | Writing gets at most three passages and token counts are in the trace. Picking sentences reads up to six passages (`pick.ts`) |
+| 21 | Met, tuned | Without the model, 124 of 138 questions on numbers, trends, targets, rankings and comparisons are right (`evals/modes/results/fixed-nomodel-*`) |
+| 22 | Not met | The held-out set has not been run on v2. Results are split by goal, not into the five parts of F8 |
+| 23 | Partly | 12 of 12 "unavailable" turns right in `v2-dev-9-*`, tuned. False answers and false refusals are not counted apart; `independent.md` lists ordinary questions that were turned away |
+| 24 | Met | Both get a real reply in `v2-dev-9-*` |
+| 25 | Partly | 14 of 4,830 steps had a problem: 13 repeat the reply before, 1 next step gives up. None of the 834 replies offers a question already asked. The walk is older than the last fixes |
+
+Totals: 10 met (some in form or in tests only), 13 partly, 1 not met, 1 not measured.
+
+## Limits of the research
 
 Vendor pages describe intentions and are not independent evidence. Several studies used larger, older or different models, and none measured Qwen3 4B on scenario data, so our own tests must decide. We looked at the Supabase, Algolia and Notion pages too [49, 50, 51], but they say too little about answer format to compare. We did not research Vercel's assistant or Claude's data answers.
 
