@@ -1,0 +1,713 @@
+{
+ "_comment": "Written by hand from the named sources and the site's own pages. Used by scripts/build_evidence.mjs. `plain` is for a 16 year old, `text` is the precise version, `questions` are for search only. Set `reviewed` to true once an expert has checked the card.",
+ "version": 1,
+ "concepts": [
+  {
+   "id": "climate-model",
+   "title": "Climate model",
+   "plain": "A climate model is a computer program that imitates how the air, the oceans, the land and the ice work together. Scientists feed it different amounts of greenhouse gases and see how warm the world gets. It is a way to try things out that nobody can try on the real planet.",
+   "text": "A climate model represents the climate system in numbers, using what is known about its physical, chemical and biological parts and how they affect each other. Such models range from simple to very complex. They are used to study and simulate the climate. Most models on IAM PARIS are of another kind: they describe energy, the economy and emissions, and some of them include a simple climate part to estimate warming.",
+   "siteLink": "/models",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a climate model?",
+    "What is a climate model for a school project?",
+    "How do climate models work?",
+    "Climate model explained simply"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "integrated-assessment-model",
+   "title": "Integrated assessment model (IAM)",
+   "plain": "An integrated assessment model is a computer model that puts several subjects together, such as energy, the economy, land and the climate. It helps to answer questions like: what would have to change to reach a climate target? It does not predict the future, it works out what follows from a set of assumptions.",
+   "text": "An integrated assessment model combines knowledge from two or more fields in one framework. Models used for climate mitigation may represent sectors such as energy and land use, the links between them, the economy as a whole, the greenhouse gas emissions that result, and a simplified climate system. Detailed process models follow technologies and sectors closely. Cost-benefit models weigh the cost of cutting emissions against the damage avoided.",
+   "siteLink": "/models",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is an IAM?",
+    "What is an integrated assessment model?",
+    "What does IAM stand for?",
+    "What do these models do?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "general-equilibrium",
+   "title": "General equilibrium (CGE) model",
+   "plain": "A general equilibrium model describes the whole economy at once: companies, households, jobs and trade. If one price changes, for example the price of energy, the model works out how everything else reacts. It is good at showing effects on the wider economy, and usually has less detail about single machines or power plants.",
+   "text": "A computable general equilibrium (CGE) model represents all sectors of an economy and the flows of income and demand between them. Prices adjust until supply and demand match in every market. Companies usually minimise their costs and households maximise their benefit. This makes it suited to questions about GDP, trade or jobs. Many versions assume perfect markets, although unemployment and other imperfections can be included. GEMINI-E3 and GEM-E3 are examples on IAM PARIS.",
+   "siteLink": "/models",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is a CGE model?",
+    "What is a general equilibrium model?",
+    "What does computable general equilibrium mean?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "partial-equilibrium",
+   "title": "Partial equilibrium model",
+   "plain": "A partial equilibrium model looks at one part of the economy, such as the energy market, in detail. It takes the rest, for example how much the economy grows, as given. It can show clearly which technologies win, but not how the change affects all other parts of the economy.",
+   "text": "A partial equilibrium model balances supply and demand in some sectors or markets, for example energy or agriculture, and treats the rest of the economy as given. Feedback from the wider economy, such as changes in wages or income, is left out. This leaves room for more detail on technologies and resources in the sectors it does cover. Energy system models and several detailed integrated assessment models work this way. GCAM is an example on IAM PARIS.",
+   "siteLink": "/models",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is a partial equilibrium model?",
+    "What does partial equilibrium mean?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "general-vs-partial-equilibrium",
+   "title": "General against partial equilibrium",
+   "plain": "A general equilibrium model covers the whole economy, a partial equilibrium model only a part of it, such as energy. The first shows how a policy spreads to jobs, trade and income. The second shows more detail inside the part it covers.",
+   "text": "Both kinds of model look for prices at which supply and demand match. General equilibrium models do so for all markets together, so a carbon price also changes wages, trade and income. Partial equilibrium models do so for selected markets, such as energy, and take the rest of the economy as fixed. The first suit questions about the wider economy, the second questions about technologies and sectors. Neither is better in general: it depends on the question.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is the difference between a CGE model and a partial equilibrium one?",
+    "General versus partial equilibrium",
+    "Which is better, general or partial equilibrium?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "optimisation-vs-simulation",
+   "title": "Optimisation and simulation models",
+   "plain": "An optimisation model searches for the best solution, for example the cheapest way to meet a climate target. A simulation model follows how a system behaves step by step when people and companies react to prices and rules. The first says what would be best, the second what might happen.",
+   "text": "An optimisation model maximises or minimises a goal, often the total cost of the energy system, within set limits. Its result describes a best path under its assumptions, not necessarily a likely one. A simulation model evaluates how a system behaves under chosen settings, often with rules based on past behaviour. It can compare options, but does not claim to find the best one. Some models on IAM PARIS combine both approaches.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is the difference between optimisation and simulation models?",
+    "What is an optimisation model?",
+    "What is a simulation model?",
+    "Do the models find the cheapest solution?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bottom-up-top-down",
+   "title": "Bottom-up and top-down models",
+   "plain": "Bottom-up models start from single technologies, such as heat pumps or wind turbines, and add them up. Top-down models start from the whole economy and look at the big links in it. Bottom-up shows more technical detail, top-down shows more of the wider picture.",
+   "text": "Models are often called bottom-up or top-down according to their level of detail. Bottom-up models describe individual technologies in a limited number of sectors, but can miss how those sectors interact with the whole system. Top-down models give a more aggregated view of the whole system, including markets and policy instruments, with less technological detail. The two labels are used differently by different modelling communities, and integrated assessment models often use elements of both.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is a bottom-up model?",
+    "What does top-down mean in modelling?",
+    "Bottom-up versus top-down models"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "perfect-foresight",
+   "title": "Perfect foresight",
+   "plain": "A model with perfect foresight knows everything that will happen in its own future, such as prices and new technologies. It can therefore plan the whole path in one go. Real people cannot do that, so such a result shows an ideal path rather than a forecast.",
+   "text": "In a model with perfect foresight, all future states of the system, such as technology costs, prices and demand, are known from the start. Decisions for today and for later years are made together, which gives one best path over the whole period. The result is a useful benchmark. It can be hard to follow in practice, because real decisions are taken without that knowledge. TIAM most commonly runs this way, according to its page here.",
+   "siteLink": "/models/59?tab=docs",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is perfect foresight?",
+    "Does the model know the future?",
+    "What does intertemporal optimisation mean?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "myopic-recursive-dynamic",
+   "title": "Myopic and recursive-dynamic models",
+   "plain": "A myopic model decides step by step, without knowing what comes later. That is closer to how people decide, but it can lead into choices that turn out to be expensive. Modellers also call this recursive dynamic or limited foresight.",
+   "text": "Recursive-dynamic models, also called myopic or limited foresight models, solve one time step after another. Each step is solved without information about later steps, so the whole path is unlikely to be the best one over the full period. It still describes a possible course of events, and can show the effect of short-sighted decisions. Perfect foresight models do the opposite and decide for all years at once. GEM-E3 and GCAM solve period by period.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is a myopic model?",
+    "What does recursive dynamic mean?",
+    "Difference between perfect foresight and myopic",
+    "What is limited foresight?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "discount-rate",
+   "title": "Discount rate",
+   "plain": "A discount rate says how much less we count money in the future than money today. With a high rate, costs and damage far in the future hardly matter in the calculation. With a low rate, they count more, so acting early looks more worthwhile.",
+   "text": "Discounting makes amounts of money in different years comparable. With a positive discount rate, future values weigh less than those of today. In models that aim for a temperature target, a lower rate brings emission cuts forward and leads to less overshoot. Social discount rates describe the view of society, while private rates describe what investors require. There is no single rate for all models on IAM PARIS: look at the documentation of each model.",
+   "siteLink": "/models",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is a discount rate?",
+    "What discount rate do your models use?",
+    "Why does the discount rate matter for climate policy?",
+    "What is a social discount rate?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "abatement-cost",
+   "title": "Abatement cost and marginal abatement cost",
+   "plain": "The abatement cost is what it costs to avoid one tonne of greenhouse gas. The marginal cost is the cost of the next tonne, after the easy savings are done. It can even be below zero, when a measure saves more money than it costs.",
+   "text": "The abatement cost of a measure is its extra cost, meaning investment plus the difference in running costs, divided by the emissions it avoids. It is given per tonne. A negative value means the measure saves money overall. Sorting measures by cost gives an abatement cost curve. The marginal abatement cost is the cost of the last tonne needed to reach a target, and tends to rise as targets become stricter.",
+   "source": {
+    "title": "World Bank, What You Need to Know About Abatement Costs and Decarbonisation",
+    "url": "https://www.worldbank.org/en/news/feature/2023/04/20/what-you-need-to-know-about-abatement-costs-and-decarbonisation"
+   },
+   "questions": [
+    "What is a marginal abatement cost?",
+    "What is an abatement cost curve?",
+    "What does MACC mean?",
+    "How much does it cost to avoid a tonne of CO2?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carbon-price",
+   "title": "Carbon price",
+   "plain": "A carbon price is what someone pays for each tonne of carbon dioxide they put into the air. It makes polluting more expensive and cleaner choices more attractive. In many models it also shows how much effort a climate target needs.",
+   "text": "A carbon price is the price for emitted or avoided carbon dioxide, or its equivalent in other greenhouse gases. It can be the rate of a carbon tax or the price of an emission permit. In many models it stands for the overall strength of climate policy. A high modelled carbon price therefore does not mean that a tax of that size is proposed: it can represent many policies together.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a carbon price?",
+    "What is a carbon tax?",
+    "Why is the carbon price so high in the models?",
+    "Is the carbon price a forecast?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "emissions-trading-system",
+   "title": "Emissions trading system (ETS)",
+   "plain": "In an emissions trading system, a government sets a limit on total emissions and hands out or sells permits up to that limit. Companies that pollute less can sell permits to companies that pollute more. The limit gets lower over time, so emissions have to fall.",
+   "text": "The EU Emissions Trading System works by cap and trade. The cap limits the total greenhouse gases that the covered installations and operators may emit, and it is lowered every year. It is expressed in allowances. One allowance gives the right to emit one tonne of CO2 equivalent. Allowances are sold in auctions and can be traded. Each year, companies must hand in enough allowances to cover their emissions, or pay heavy fines.",
+   "source": {
+    "title": "European Commission, About the EU ETS",
+    "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/about-eu-ets_en"
+   },
+   "questions": [
+    "What is the ETS?",
+    "What is emissions trading?",
+    "What does cap and trade mean?",
+    "How does the EU carbon market work?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "net-zero",
+   "title": "Net zero",
+   "plain": "Net zero means that people take as much greenhouse gas out of the air as they still put in. Emissions do not have to be exactly zero, but whatever is left must be balanced. Net zero CO2 counts only carbon dioxide, while net zero greenhouse gases counts the other gases too.",
+   "text": "Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, converted with a common measure. The two are not the same target, so check which one a study or a country means. At global scale, carbon neutrality means the same as net zero CO2.",
+   "source": {
+    "title": "IPCC AR6 Working Group I, Annex VII: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_AnnexVII.pdf"
+   },
+   "questions": [
+    "What does net zero mean?",
+    "What is the difference between net zero and carbon neutral?",
+    "Is net zero the same as zero emissions?",
+    "What is climate neutrality?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ccs",
+   "title": "Carbon capture and storage (CCS)",
+   "plain": "Carbon capture and storage means catching carbon dioxide at a factory or power plant before it reaches the air. The gas is then transported and stored for the long term. It stops new emissions, but it does not clean up what is already in the air.",
+   "text": "Carbon capture and storage separates carbon dioxide from industrial or energy-related sources, treats and compresses it, and transports it to a place where it is stored for the long term. On its own it lowers emissions and does not remove carbon dioxide from the atmosphere. Removal is possible when it is combined with bioenergy (BECCS) or with capture directly from the air (DACCS). Some scenarios on IAM PARIS limit CCS to test how much a pathway depends on it.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is CCS?",
+    "What is carbon capture and storage?",
+    "Does carbon capture remove CO2 from the air?",
+    "How does carbon capture work?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "beccs",
+   "title": "Bioenergy with carbon capture and storage (BECCS)",
+   "plain": "Plants take carbon dioxide out of the air while they grow. If we burn them for energy and store the carbon dioxide instead of releasing it, some of it is gone from the air. Whether this works overall depends on how the plants are grown, transported and processed.",
+   "text": "BECCS is carbon capture and storage applied to a plant that runs on bioenergy. The biomass has taken up carbon dioxide while growing, so storing the gas can remove carbon dioxide from the atmosphere. Whether it does depends on the total emissions of the whole supply chain. In many scenarios it is one of the options that makes net-negative emissions possible, and the amount used differs strongly between models and assumptions about land and biomass.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is BECCS?",
+    "What is bioenergy with carbon capture?",
+    "What are negative emissions?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "direct-air-capture",
+   "title": "Direct air capture (DAC)",
+   "plain": "Direct air capture machines pull carbon dioxide straight out of the ordinary air. If the gas is then stored for good, there is less of it in the air. The process needs energy, so where that energy comes from matters.",
+   "text": "Direct air capture is a chemical process that takes carbon dioxide from the surrounding air and produces a pure stream of it. If that carbon dioxide is then stored for the long term, the combination is called direct air carbon capture and storage (DACCS), and it counts as carbon dioxide removal. Capture alone is not removal: if the gas is used in a product that soon releases it, it returns to the air.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is direct air capture?",
+    "What is DAC?",
+    "What does DACCS mean?",
+    "Can we suck CO2 out of the air?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carbon-dioxide-removal",
+   "title": "Carbon dioxide removal (CDR)",
+   "plain": "Carbon dioxide removal means taking carbon dioxide out of the air on purpose and keeping it out for a long time. Planting forests can do it, and so can some technologies. It can balance the emissions that are hardest to avoid.",
+   "text": "Carbon dioxide removal covers human activities that take carbon dioxide from the atmosphere and store it durably, in geological formations, on land, in the ocean or in products. It includes strengthening natural sinks, for example through afforestation, as well as technologies such as BECCS and direct air capture with storage. Natural uptake that is not caused by people does not count. Pathways to net zero use removal to balance the emissions that remain.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is carbon dioxide removal?",
+    "What is CDR?",
+    "What are negative emission technologies?",
+    "Do trees count as removal?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "scenario-vs-forecast",
+   "title": "Scenario, projection and forecast",
+   "plain": "A scenario is a story in numbers: if these things happen, this is what follows. It is not a prediction, because nobody knows which assumptions will come true. Comparing scenarios shows what a choice changes.",
+   "text": "A scenario is a plausible description of how the future may develop, built on a consistent set of assumptions about driving forces such as technology and prices. Scenarios are neither predictions nor forecasts. A projection is a possible future course of a quantity, often calculated with a model, and depends on assumptions that may or may not come true. So results on IAM PARIS should be read as what happens if the assumptions hold.",
+   "siteLink": "/results",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "Is this a prediction?",
+    "What is the difference between a scenario and a forecast?",
+    "What is a scenario?",
+    "Will this really happen?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "baseline-scenario",
+   "title": "Baseline or reference scenario",
+   "plain": "A baseline is the scenario you compare the others with. It often shows a future without new climate policy. The gap between the baseline and another scenario shows what the policy changes.",
+   "text": "A reference scenario, also called a baseline scenario, is the starting point for comparing two or more scenarios. It may assume no climate policy at all, or the policies in place or planned when the study was made. Studies therefore mean different things by the same word, so check the definition in the study before comparing baselines. Business as usual is an older term for a scenario without extra policies, and is used less often now.",
+   "siteLink": "/results",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a baseline scenario?",
+    "What does business as usual mean?",
+    "What is a reference scenario?",
+    "What is the scenario compared with?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "current-policies-scenario",
+   "title": "Current policies scenario",
+   "plain": "A current policies scenario asks where we end up if countries keep the climate rules they already have and add little or nothing. It leaves out promises that are not yet law. It is useful to see how far away the targets still are.",
+   "text": "A current policies scenario follows climate policies that are already in force and shows where they lead. Pledges that have not been turned into policy are left out, or appear in a separate scenario. The cut-off date matters: a study from an earlier year does not know later laws. Studies also differ in how they continue policies after their end date. On IAM PARIS, scenario names with CP or CurPol usually stand for current policies.",
+   "siteLink": "/results",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Chapter 3: Mitigation Pathways Compatible with Long-term Goals",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter03.pdf"
+   },
+   "questions": [
+    "What is a current policies scenario?",
+    "What does CP_EI mean?",
+    "What does CurPol mean?",
+    "What happens if we just keep today's policies?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ndc-scenario",
+   "title": "NDC and NDC scenario",
+   "plain": "An NDC is a country's own climate plan under the Paris Agreement. It says how much the country wants to cut its emissions. An NDC scenario shows what happens if countries do what they promised in these plans.",
+   "text": "Nationally determined contributions, or NDCs, are the national climate action plans of the countries in the Paris Agreement. They set out how a country plans to cut greenhouse gas emissions and adapt to climate change, and must be updated every five years with rising ambition. An NDC scenario assumes that these pledges are met. What happens after the pledge year is an assumption of the study, so check how the study continues the path.",
+   "siteLink": "/results",
+   "source": {
+    "title": "United Nations, All About the NDCs",
+    "url": "https://www.un.org/en/climatechange/all-about-ndcs"
+   },
+   "questions": [
+    "What is an NDC?",
+    "What are nationally determined contributions?",
+    "What does NDC scenario mean?",
+    "What did countries promise under the Paris Agreement?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "long-term-targets",
+   "title": "Long-term strategies and targets (LTS, LTT)",
+   "plain": "Many countries have promised a goal for the middle of the century, such as net zero emissions by 2050. A long-term target scenario shows what happens if they reach it. It usually goes further than the plans for the next few years.",
+   "text": "Countries in the Paris Agreement were invited to submit long-term strategies for development with low greenhouse gas emissions. They look towards the middle of the century, and a growing number aim for net zero emissions. Scenarios with LTS or LTT in their name on IAM PARIS add such long-term targets to the nearer-term pledges. Whether all targets count, or only those written into law, differs between studies.",
+   "siteLink": "/results",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Chapter 4: Mitigation and Development Pathways in the Near to Mid-term",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter04.pdf"
+   },
+   "questions": [
+    "What does LTT mean?",
+    "What is a long-term strategy?",
+    "What does NDC_LTT mean?",
+    "What is a long-term target scenario?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "overshoot",
+   "title": "Temperature overshoot",
+   "plain": "Overshoot means that warming goes above a limit, such as 1.5 degrees, for some time and comes back down later. To come back down, people have to take a lot of carbon dioxide out of the air. Some paths overshoot only a little, others by more and for longer.",
+   "text": "In an overshoot pathway, the concentration, forcing or global warming level first goes above a chosen limit and then returns to it or below it before the end of a given period, for example before 2100. Pathways differ in how large and how likely the overshoot is, and how long it lasts. A return usually requires net-negative carbon dioxide emissions, meaning that more is removed from the air than emitted.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is overshoot?",
+    "What does temperature overshoot mean?",
+    "Can warming go back down again?",
+    "What is a pathway without overshoot?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carbon-budget",
+   "title": "Carbon budget",
+   "plain": "A carbon budget is the total amount of carbon dioxide people can still emit before warming passes a certain limit. It works like money in a purse: what is spent now is gone for later. The budget is an estimate, linked to a chance of staying below the limit.",
+   "text": "A carbon budget is the largest amount of net carbon dioxide emissions, added up over time, that would limit global warming to a given level with a given probability. The effect of other greenhouse gases is taken into account. Counted from before industrialisation it is called the total budget, and counted from a recent date the remaining budget. Because it counts the sum over all years, the path matters as well as the year of net zero.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a carbon budget?",
+    "How much CO2 can we still emit?",
+    "What is the remaining carbon budget?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ssp",
+   "title": "Shared Socio-economic Pathways (SSPs)",
+   "plain": "The SSPs are five stories about how the world might develop, for example more equal and green, or divided and full of rivalry. They describe people, wealth and technology, not climate policy. Modellers use them so that their studies start from the same assumptions.",
+   "text": "The Shared Socio-economic Pathways are five narratives of how society may develop. They are sustainability (SSP1), middle of the road (SSP2), regional rivalry (SSP3), inequality (SSP4) and fossil-fuelled development (SSP5). They differ in how hard it would be to cut emissions and to adapt. The narratives have been translated into figures for population, education, economic growth and urbanisation, which models use as inputs. Climate policy is added separately.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is an SSP?",
+    "What are the Shared Socioeconomic Pathways?",
+    "What does SSP2 mean?",
+    "Which SSPs are there?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "model-comparison",
+   "title": "Model comparison",
+   "plain": "In a model comparison, several models get the same question and the same main assumptions. If they agree, we can be more confident in the result. If they do not agree, we learn which assumptions matter.",
+   "text": "In a model intercomparison, several models run the same set of scenarios so that their results can be compared. It is one of the established ways of evaluating integrated assessment models. It helps to link the behaviour of a model to its results, and shows which findings hold across different kinds of model. Agreement between models is not proof, because models can share the same assumptions. Several studies on IAM PARIS are comparisons of this kind.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "Wilson et al. (2021), Evaluating process-based integrated assessment models of climate change mitigation, Climatic Change",
+    "url": "https://ueaeprints.uea.ac.uk/79914/1/2021_Wilson_ClimCh_IAMEvaluation.pdf"
+   },
+   "questions": [
+    "What is a model intercomparison?",
+    "Why do you use several models?",
+    "What does multi-model analysis mean?",
+    "Why compare models?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "why-models-differ",
+   "title": "Why models give different results",
+   "plain": "Models are built in different ways, so the same question can have different answers. They may assume other costs, include other technologies or decide in another way. A wide range is not a mistake: it shows what we do not know for sure.",
+   "text": "Integrated assessment models differ in their economic approach, in how much detail they give each sector, and in how the sectors are linked. The IPCC notes that this leads to different results for global totals as well as for sectors and regions. Input assumptions such as technology costs, demand and the starting data add to the spread. When results differ, look at the range and at what each model covers, rather than at one number only.",
+   "siteLink": "/models/comparison",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "Why do the models give different results?",
+    "Why don't the models agree?",
+    "Which model is right?",
+    "Why is the range so wide?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "harmonisation",
+   "title": "Harmonisation",
+   "plain": "Models often start from slightly different data about the past. Harmonisation adjusts their results so that they begin at the same point. Then differences in the future are easier to compare.",
+   "text": "Integrated assessment models may use different historical data sets. In harmonisation, their emission results are therefore adjusted to a common source of historical emissions. This makes it easier to compare scenarios and to use them in climate models. The adjusted values are not the original output of the model. On IAM PARIS, some studies have a Harmonisation page, and scenario names ending in Harmonized mark adjusted results.",
+   "siteLink": "/results",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex III: Scenarios and Modelling Methods",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-III.pdf"
+   },
+   "questions": [
+    "What is harmonisation?",
+    "What does Harmonized mean in the scenario name?",
+    "What is the difference between harmonised and original results?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "calibration-validation",
+   "title": "Calibration and validation",
+   "plain": "Calibration means setting up a model so that it matches a known year from the past. Validation, or evaluation, means testing whether the model behaves sensibly on things it was not adjusted to. Passing such a test builds trust, but does not guarantee the future.",
+   "text": "To test a model against history, its variables and parameters are first calibrated to the starting conditions and outside drivers of a past period. The model is then run to see how well it reproduces outcomes that were not used for calibration. Researchers combine this with other methods, such as model comparison and sensitivity analysis. Matching the past does not prove that a model is reliable for the future, because conditions may change.",
+   "siteLink": "/models",
+   "source": {
+    "title": "Wilson et al. (2021), Evaluating process-based integrated assessment models of climate change mitigation, Climatic Change",
+    "url": "https://ueaeprints.uea.ac.uk/79914/1/2021_Wilson_ClimCh_IAMEvaluation.pdf"
+   },
+   "questions": [
+    "What is calibration?",
+    "How are the models validated?",
+    "Can I trust these models?",
+    "How do you know the model is right?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "uncertainty",
+   "title": "Uncertainty",
+   "plain": "Uncertainty means that we do not know something completely. In climate studies it comes from missing knowledge, from rough data and from not knowing what people will do. That is why studies show ranges and several scenarios instead of one number.",
+   "text": "Uncertainty is a state of incomplete knowledge. It can come from a lack of information, from imprecise data, from processes that are not fully understood, or from human behaviour that cannot be foreseen. It can be expressed in numbers, such as a range or a probability, or in words. Studies deal with it by comparing scenarios, by running several models, and by changing one assumption at a time to see how much the result moves.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "How certain are these results?",
+    "What is uncertainty?",
+    "Why are there ranges?",
+    "How reliable are the numbers?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "damage-function",
+   "title": "Damage function",
+   "plain": "A damage function turns warming into a loss of money: so many degrees, so much damage. It lets a model compare the cost of climate change with the cost of preventing it. The result depends strongly on which function is chosen.",
+   "text": "A damage function links global warming to economic loss. Cost-benefit models such as DICE use it to weigh the cost of cutting emissions against the damage avoided. The page of DICE on IAM PARIS describes its function as quadratic in temperature change, and notes that results are very sensitive to this choice, especially beyond 2°C. Many detailed process models have no damage function. Their mitigation costs then leave out the benefits of avoided climate change.",
+   "siteLink": "/models/15?tab=docs",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Chapter 3 (damage functions) and the DICE page on IAM PARIS",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter03.pdf"
+   },
+   "questions": [
+    "What is a damage function?",
+    "Do the models include damage from climate change?",
+    "How is climate damage calculated?",
+    "Does DICE include climate damage?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "social-cost-of-carbon",
+   "title": "Social cost of carbon",
+   "plain": "The social cost of carbon is the damage caused by one more tonne of carbon dioxide, expressed in money. It adds up harm now and in the future. It is a different thing from the carbon price that companies pay.",
+   "text": "The social cost of carbon is the present value of the total climate damage caused by emitting one more tonne of carbon. It depends on how damage is estimated and on the discount rate, because much of the harm lies in the future. It answers what a tonne costs society. A carbon price in a scenario usually answers another question: how strong a policy must be to reach a target.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is the social cost of carbon?",
+    "What does a tonne of CO2 cost society?",
+    "Is the social cost of carbon the same as the carbon price?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "primary-final-energy",
+   "title": "Primary, secondary and final energy",
+   "plain": "Primary energy is energy as nature gives it, such as coal, wind or sunlight. Final energy is what arrives at your home, car or factory, such as electricity or petrol. Some energy is lost on the way, so the two numbers are not the same.",
+   "text": "Primary energy is the energy contained in natural resources, such as coal, biomass, sunlight or wind. Part of it is converted into secondary energy, such as electricity or refined fuels. Final energy is what is delivered to users such as households and companies, who turn it into light, heat or movement. Losses occur along the way. Primary energy can be counted by several methods, so check the method before comparing sources.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is final energy?",
+    "What is the difference between primary and final energy?",
+    "What is primary energy?",
+    "What is secondary energy?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "energy-units",
+   "title": "Energy units: EJ, TWh and kWh",
+   "plain": "Energy use at home is counted in kilowatt-hours (kWh). A terawatt-hour (TWh) is a billion of those, and one exajoule (EJ) is about 278 TWh. Models use the large units because they add up whole countries or the world.",
+   "text": "One exajoule (EJ) is about 278 terawatt-hours (TWh), and one TWh is one billion kilowatt-hours (kWh). For a sense of scale: the average home in the United States used 12,194 kWh of electricity in 2022, according to the US EPA. At that rate, one TWh would supply about 82,000 such homes for a year, and one EJ about 23 million.",
+   "source": {
+    "title": "US EPA, Greenhouse Gas Equivalencies Calculator: Calculations and References",
+    "url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references"
+   },
+   "questions": [
+    "What is an exajoule?",
+    "How much is 1 EJ?",
+    "How much is a terawatt-hour?",
+    "Convert EJ to TWh"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "emission-units",
+   "title": "Emission units: Mt and Gt of CO2",
+   "plain": "Emissions are counted in tonnes of carbon dioxide. One megatonne (Mt) is a million tonnes, and one gigatonne (Gt) is a thousand megatonnes. A typical car in the United States emits about 4 tonnes in a year, so one megatonne is like more than 200,000 cars.",
+   "text": "One megatonne (Mt) is a million tonnes and one gigatonne (Gt) is a billion tonnes. The US EPA puts the emissions of an average petrol passenger vehicle in the United States at 4.29 tonnes of CO2 equivalent a year. One Mt is therefore roughly the yearly emissions of 233,000 such vehicles. CO2 equivalent (CO2e) puts different greenhouse gases on one scale, so do not compare it directly with figures for CO2 alone.",
+   "source": {
+    "title": "US EPA, Greenhouse Gas Equivalencies Calculator: Calculations and References",
+    "url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references"
+   },
+   "questions": [
+    "How much is a megatonne of CO2?",
+    "What does Mt CO2 mean?",
+    "What is a gigatonne?",
+    "What does CO2 equivalent mean?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "energy-poverty",
+   "title": "Energy poverty",
+   "plain": "Energy poverty means that people cannot get or afford the energy they need, for example to heat their home or to cook. Low income, high energy bills and badly insulated homes are common reasons. In some countries the main problem is that there is no electricity connection at all.",
+   "text": "Energy poverty occurs when households cannot afford or access the energy services they need, or cut their use so far that their health and wellbeing suffer. The European Commission names three main causes: a high share of spending on energy, low income, and poor energy performance of buildings and appliances. Definitions and indicators differ between countries and studies, so check which one a result uses. The CHANCE model on IAM PARIS reports several such indicators.",
+   "siteLink": "/models/8?tab=docs",
+   "source": {
+    "title": "European Commission, Energy poverty",
+    "url": "https://energy.ec.europa.eu/topics/markets-and-consumers/energy-consumers-and-prosumers/energy-poverty_en"
+   },
+   "questions": [
+    "What is energy poverty?",
+    "Who is energy poor?",
+    "What does fuel poverty mean?",
+    "What causes energy poverty?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "clinker",
+   "title": "Clinker",
+   "plain": "Clinker is the main ingredient of cement: grey balls about the size of marbles, made by heating limestone and other materials in a very hot kiln. Making it releases a lot of carbon dioxide, partly from the limestone itself. That is why using less clinker in cement cuts emissions.",
+   "text": "Clinker is the substance formed when raw materials react in a cement kiln. After cooling, it is ground to make cement. Heating limestone drives carbon dioxide out of the rock, so these process emissions remain even with clean fuel. The clinker factor is the share of clinker in finished cement. The study on the Polish cement sector on IAM PARIS lowers it with other materials, and uses carbon capture for the process emissions.",
+   "siteLink": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+   "source": {
+    "title": "American Cement Association, How Cement Is Made, and the Polish cement study on IAM PARIS",
+    "url": "https://www.cement.org/cement-concrete/how-cement-is-made/"
+   },
+   "questions": [
+    "What is clinker?",
+    "What do they mean by clinker?",
+    "What is the clinker factor?",
+    "Why does cement cause emissions?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "circular-economy",
+   "title": "Circular economy",
+   "plain": "In a circular economy, things are used for longer, repaired, shared and recycled instead of thrown away. Less new material has to be made. That saves energy, waste and emissions.",
+   "text": "A circular economy is a system that keeps the input and loss of materials and energy small by reducing, reusing, recycling and recovering them. Strategies include refusing, repairing, refurbishing and remanufacturing products. Recycling is only one of them, and often not the first choice. The TRANSIENCE studies on IAM PARIS look at circularity in passenger cars, in plastic packaging and in the German chemical industry.",
+   "siteLink": "/transience",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a circular economy?",
+    "What does circularity mean?",
+    "Is circular economy the same as recycling?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "just-transition",
+   "title": "Just transition",
+   "plain": "A just transition means that the change to a clean economy is fair. Workers and regions that depend on coal or oil should not be left alone with the costs. It can include training, new jobs and a say in the decisions.",
+   "text": "A just transition is a set of principles, processes and practices that aim to leave no people, workers, sectors, countries or regions behind in the move from a high-carbon to a low-carbon economy. It calls for active measures by governments to keep negative social, environmental and economic effects small and spread the benefits. Examples are retraining for decent work, fairness in energy and land use planning, and investment in a more varied local economy.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What is a just transition?",
+    "What about workers in coal regions?",
+    "Is the energy transition fair?"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "stranded-assets",
+   "title": "Stranded assets",
+   "plain": "A stranded asset is something expensive, such as a power plant, that loses its value earlier than its owner expected. This can happen when rules change or a cheaper technology arrives. Building new coal plants today carries that risk.",
+   "text": "Stranded assets lose value, or turn into liabilities, because the income expected from them changes unexpectedly. Causes include innovation, changes in the business environment, and new public rules at home or abroad. In climate studies the term often refers to fossil fuel plants, mines or reserves that close or stay unused before the end of their planned life. Models can show this when plants retire early or run far less than planned.",
+   "source": {
+    "title": "IPCC AR6 Working Group III, Annex I: Glossary",
+    "url": "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Annex-I.pdf"
+   },
+   "questions": [
+    "What are stranded assets?",
+    "What happens to coal plants that close early?",
+    "What is a stranded coal plant?"
+   ],
+   "reviewed": false
+  }
+ ]
+}
