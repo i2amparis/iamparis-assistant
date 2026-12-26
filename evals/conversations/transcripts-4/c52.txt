@@ -1,0 +1,52 @@
+c52 policy 
+
+1> Has the EU a target for 2040?
+  want: Says what is on the site about the EU 2040 target.
+[answer 4ms] **The study pages here do not describe an EU climate target for 2040.** The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.
+  sources: EU path to net zero
+  next: What did EU path to net zero find? | CO2 emissions in the EU in 2040
+  read as: (fixed route) answer:eu-2040-target
+
+2> how far are the models from it
+  want: Compares EU results in 2040 with that target.
+[result 477ms] **Greenhouse gas emissions in the EU fall to about 2.4 billion tonnes of CO2 equivalent by 2040 under current policies, according to GCAM.** No other model in this study covers this [1]. That is 42% lower than in 2020.
+  chart: Greenhouse gas emissions in the EU billion tonnes of CO2 equivalent a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Greenhouse gas emissions · region=EU · ~modelName=GCAM · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How do greenhouse gas emissions in the EU change over time?} | When does it reach net zero? {When do models reach net zero for greenhouse gas emissions in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) study:eu-headed, variable:Emissions|Kyoto Gases
+
+3> in million tonnes
+  want: Same in Mt.
+[result 186ms] **That is 2,400 million tonnes in 2040 under current policies.** Greenhouse gas emissions in the EU: 2,400 Mt CO2-equiv/yr, the one model that has both [1].
+  chart: Greenhouse gas emissions in the EU billion tonnes of CO2 equivalent a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Greenhouse gas emissions · region=EU · ~modelName=GCAM · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How do greenhouse gas emissions in the EU change over time?} | When does it reach net zero? {When do models reach net zero for greenhouse gas emissions in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) study:eu-headed, variable:Emissions|Kyoto Gases
+
+4> only CO2 or everything?
+  want: Says which gases the number covers.
+[answer 4ms] **These numbers already count all greenhouse gases, as CO2 equivalent.** “Where is the EU headed?” publishes them as “greenhouse gas emissions” [1].
+  sources: Where is the EU headed?
+  next: Only CO2 {CO2 emissions in EU} | Methane {Methane emissions in EU} | How far do the models agree?
+  read as: (fixed route) 
+
+5> give me all greenhouse gases then
+  want: EU greenhouse gas emissions.
+[answer 3ms] **These numbers already count all greenhouse gases, as CO2 equivalent.** “Where is the EU headed?” publishes them as “greenhouse gas emissions” [1].
+  sources: Where is the EU headed?
+  next: Only CO2 {CO2 emissions in EU} | Methane {Methane emissions in EU} | How far do the models agree?
+  read as: (fixed route) 
+
+6> in 2040
+  want: EU greenhouse gases in 2040.
+[result 271ms] **Greenhouse gas emissions in the EU fall to about 2.4 billion tonnes of CO2 equivalent by 2040 under current policies, according to GCAM.** No other model in this study covers this [1]. That is 42% lower than in 2020.
+  chart: Greenhouse gas emissions in the EU billion tonnes of CO2 equivalent a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Greenhouse gas emissions · region=EU · ~modelName=GCAM · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How do greenhouse gas emissions in the EU change over time?} | When does it reach net zero? {When do models reach net zero for greenhouse gas emissions in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | value | greenhouse gas emissions | EU | - | - | 2040   [The model wrote: data | value | greenhouse gas emissions | EU | - | - | 2040]

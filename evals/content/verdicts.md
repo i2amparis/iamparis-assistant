@@ -193,3 +193,17 @@ The card with numbers is sometimes beside the point: global CO2 emissions for a 
 ## Development set after the change
 
 `../results/side-try.*`: 379 of 401 turns do what was asked. The last full run before, `truth-fixes`, had 376, but other changes came in between. New failures against it include "Do heat pumps take over in Europe's buildings?", which now gets a page on passenger cars as the closest, and "what blocks climate action in Kenya and Ethiopia?", which gets a page on behavioural change.
+
+## Last fix (c612818), replayed
+
+All these questions were known by then, so this is a check for losses, not a score. `results/fresh5-final.*` and `results/fresh6-final.*`: 7 of 74 headlines differ from the runs above and none is worse. r.s06 no longer says that the EU loses, r.m02 gives TIAM's time steps, r.s03 shows gas use in homes. Development set (`../results/side-last.*`): 381 of 401.
+
+The 60 conversations (`../conversations/transcripts-4`) against `transcripts-3`: 34 of 330 headlines differ. Commits of others lie in between. Worse:
+
+- c11.5: "source?" names another study than the one the conversation was about.
+- c38.4: "what if a variable is not in the list" gets a sentence about the model GEMINI-E3.
+- c42.3: "which one is right" says that the results do not answer that, instead of that no model is right by itself.
+- c46.4: "and in grids" says that there are no results, instead of showing investment as a whole.
+- c46.5: "is that enough for net zero" has the same headline but no chart.
+- c50.2: "of what" gets a page on steel instead of the one on the carbon price.
+- c60.4: "and food waste" stays with the study on behaviour and says that it has nothing.

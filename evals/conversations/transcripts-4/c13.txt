@@ -1,0 +1,56 @@
+c13 modeller 
+
+1> Emissions|CO2|Energy, World, NDC_LTT, GCAM
+  want: Gives energy CO2 for the world for that scenario and model.
+[result 1326ms] **Global CO2 emissions from energy in 2050 are about 14% lower under NDC pledges than under current policies.** Both figures come from GCAM, 35 billion tonnes and 30 [1].
+  chart: Global CO2 emissions from energy billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change // Current policies , 32.2 , 34.6 , +7% // NDC pledges , 32.2 , 29.8 , −7%
+  cards: Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=World · modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do global CO2 emissions from energy change over time?} | And in the EU? {Show CO2 emissions from energy in the EU}
+  read as: data | compare | emissions¦co2¦energy world ndc_ltt  | World | GCAM | - | -   [The model wrote: model | - | what it is | - | GCAM | - | NDC_LTT]
+
+2> same for TIAM
+  want: Same with TIAM instead of GCAM.
+[result 397ms] **Global CO2 emissions from energy in 2050 are about 9% lower under NDC pledges than under current policies.** Both figures come from TIAM, 28 billion tonnes and 26 [1].
+  chart: Global CO2 emissions from energy billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change // Current policies , 33.7 , 28.2 , −16% // NDC pledges , 33.7 , 25.7 , −24%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=World · modelName=TIAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do global CO2 emissions from energy change over time?} | And in the EU? {Show CO2 emissions from energy in the EU}
+  read as: data | compare | emissions¦co2¦energy world ndc_ltt | World | TIAM | - | -   [The model wrote: data | compare | emissions¦co2¦energy world ndc_ltt | World | TIAM | - | -]
+
+3> same but EU
+  want: TIAM, NDC_LTT, EU.
+[result 515ms] **CO2 emissions from energy in the EU in 2050 are about 38% lower under NDC pledges than under current policies.** Both figures come from TIAM, 1.4 billion tonnes and 0.85 [1].
+  chart: CO2 emissions from energy in the EU billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change // Current policies , 3.62 , 1.38 , −62% // NDC pledges , 3.62 , 0.852 , −76%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=EU · modelName=TIAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do CO2 emissions from energy in the EU change over time?} | And worldwide? {Show global CO2 emissions from energy}
+  read as: data | compare | emissions¦co2¦energy world ndc_ltt | EU | TIAM | - | -   [The model wrote: data | compare | emissions¦co2¦energy world ndc_ltt | EU | TIAM | - | -]
+
+4> now current policies
+  want: TIAM, EU, current policies.
+[result 369ms] **CO2 emissions from energy in the EU fall by about 62% between 2020 and 2050 under current policies, according to TIAM.** It goes from 3.6 to 1.4 billion tonnes a year [1].
+  chart: CO2 emissions from energy in the EU billion tonnes of CO2 a year 1 lines: TIAM
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=EU · modelName=TIAM · scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How do CO2 emissions from energy in the EU change over time?} | And worldwide? {Show global CO2 emissions from energy}
+  read as: data | compare | emissions¦co2¦energy world ndc_ltt | EU | TIAM | current policies | -   [The model wrote: data | compare | emissions, co2, energy, world, NDC pledges | EU | TIAM | current policies | -]
+
+5> difference in 2050?
+  want: Gives the difference between the two scenarios in 2050 for the EU.
+[result 193ms] **That was already for 2050: CO2 emissions from energy in the EU in 2050 are about 38% lower under NDC pledges than under current policies.** Both figures come from TIAM, 1.4 billion tonnes and 0.85 [1].
+  chart: CO2 emissions from energy in the EU billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change // Current policies , 3.62 , 1.38 , −62% // NDC pledges , 3.62 , 0.852 , −76%
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from energy · region=EU · modelName=TIAM · scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare emissions|co2|energy world ndc_ltt in EU with the world}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2|Energy

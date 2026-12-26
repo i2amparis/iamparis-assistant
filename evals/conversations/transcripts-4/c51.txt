@@ -1,0 +1,50 @@
+c51 student 
+
+1> can you explain GCAM like I'm five
+  want: A plain explanation of GCAM.
+[answer 4ms] **GCAM, simply put: it follows some markets in detail, such as energy and land, and finds the prices at which supply meets demand there.** Think of it as a careful “what if” calculator: you give it assumptions and a policy, and it returns energy use, emissions and costs year by year. In its team's words: GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. [1]
+  sources: GCAM
+  actions: Open model page /models/30
+  next: What does GCAM cover? | Which studies use GCAM? | Compare it with another {Compare GCAM and TIAM}
+  read as: (fixed route) 
+
+2> and TIAM
+  want: The same for TIAM.
+[answer 5ms] **TIAM-Grantham, simply put: it follows some markets in detail, such as energy and land, and finds the prices at which supply meets demand there.** Think of it as a careful “what if” calculator: you give it assumptions and a policy, and it returns energy use, emissions and costs year by year. In its team's words: ETSAP is recalibrating and improving the geographical resolution of the TIAM model. [1]
+  sources: TIAM_Grantham
+  actions: Open model page /models/59
+  next: What does TIAM_Grantham cover? | Which studies use TIAM_Grantham? | Compare it with another {Compare TIAM_Grantham and GCAM}
+  read as: (fixed route) 
+
+3> so whats the difference
+  want: The main difference between GCAM and TIAM.
+[answer 5ms] **GCAM and TIAM_Grantham are the same kind of model but cover different things.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only GCAM is documented as covering Energy storage, F-gases and Land-use CO₂ [1].
+  table:  , GCAM , TIAM_Grantham // Type , Partial equilibrium , Partial Equilibrium // Developed by , Joint Global Change Research Institute , Grantham, E4SMA // Projects , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT , PARIS REINFORCE, IAM COMPACT // Geography , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: // Sectors , 7 of 7 topics covere
+  sources: GCAM | TIAM_Grantham
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from GCAM and TIAM} | What is GCAM? | Why do models give different results?
+  read as: (fixed route) 
+
+4> which gives higher emissions for the world
+  want: Names the higher of the two for world emissions.
+[result 519ms] **GCAM gives the highest global CO2 emissions in 2050: 29 billion tonnes under current policies (harmonised).** Next is TIAM with 24 billion tonnes; GCAM is 19% higher [1].
+
+Under NDC pledges (harmonised) it is TIAM instead, with 19 billion tonnes.
+  chart: Global CO2 emissions, 2050 billion tonnes of CO2 a year 2 lines: GCAM; TIAM
+  table: Model , 2020 , 2050 , Change // GCAM , 37 , 28.5 , −23% // TIAM , 41.3 , 24 , −42%
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=World · modelName=GCAM, TIAM · ~scenario=Current policies (harmonised), NDC pledges (harmonised), NDCs with long-term strategies (harmonised) · ~years=2010 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies (harmonised) and NDC pledges (harmonised) {Compare current policies (harmonised) and NDC pledges (harmonised) for global CO2 emissions} | How does it change over time? {How do global CO2 emissions change over time?} | And in the EU? {Show CO2 emissions in the EU}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2
+
+5> show me the numbers
+  want: Shows numbers for both.
+[result 188ms] **Here are the same results, with the numbers in the table.** GCAM gives the highest global CO2 emissions in 2050: 29 billion tonnes under current policies (harmonised). Download saves them as a spreadsheet file.
+  chart: Global CO2 emissions, 2050 billion tonnes of CO2 a year 2 lines: GCAM; TIAM
+  table: Model , 2020 , 2050 , Change // GCAM , 37 , 28.5 , −23% // TIAM , 41.3 , 24 , −42%
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=World · modelName=GCAM, TIAM · ~scenario=Current policies (harmonised), NDC pledges (harmonised), NDCs with long-term strategies (harmonised) · ~years=2010 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies (harmonised) and NDC pledges (harmonised) {Compare current policies (harmonised) and NDC pledges (harmonised) for global CO2 emissions} | How does it change over time? {How do global CO2 emissions change over time?} | And in the EU? {Show CO2 emissions in the EU}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2

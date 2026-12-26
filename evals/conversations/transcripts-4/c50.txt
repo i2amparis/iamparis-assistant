@@ -1,0 +1,54 @@
+c50 ngo 
+
+1> Do poor countries pay more?
+  want: Speaks to cost or equity from the studies.
+[answer 1727ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: DREEM (/models/16); OSeMOSYS (/models/52); NEMESIS-World (/models/84)
+  actions: Contact the team /contact
+  next: Studies about poverty and carbon price | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | poverty and carbon price | - | - | - | -   [The model wrote: study | - | poverty and carbon price | - | - | - | -]
+
+2> of what
+  want: Handles the unclear turn without a dead end.
+[answer 1120ms] **No page answers that directly; the closest is from “Implications of EU steel industry relocation”.** Main findings: The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. [1]
+  cards: DICE (/models/15); CONTO (/models/14)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: explain | - | Do poor countries pay more? | - | - | - | -   [The model wrote: explain | - | Do poor countries pay more? | - | - | - | -]
+
+3> climate policy costs, gdp loss
+  want: GDP effect of climate policy.
+[answer 1613ms] **Models disagree on whether today's EU climate policies raise or lower GDP, but the two that report jobs find more of them in the long run.** Two models (GEMINI-E3 and ICES) show a loss of GDP compared with no policy, NEMESIS shows almost no effect, and E3ME shows a gain [1]. NEMESIS and E3ME both find a positive effect on total employment [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the EU headed?: Main findings
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | climate policy costs and GDP loss | - | - | - | -   [The model wrote: study | - | climate policy costs and GDP loss | - | - | - | -]
+
+4> in India
+  want: GDP effect for India.
+[result 457ms] **The GDP loss from climate policy in India falls below zero, to −$55 billion by 2050 under current policies, according to GEMINI-E3.** It is the only model in this study that covers this, going from almost nothing to −$55 billion [1].
+
+Under NDC pledges the 2050 figure is higher, at −$41 billion.
+
+These numbers come from another study than “Implications of EU steel industry relocation”.
+  chart: The GDP loss from climate policy in India billion US dollars a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=The GDP loss from climate policy · region=India · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges · ~years=2015 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for the GDP loss from climate policy in India} | And worldwide? {Show the GDP loss from climate policy worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Policy Cost|GDP Loss
+
+5> compare with the EU
+  want: India and EU side by side.
+[result 282ms] **The EU has higher GDP loss from climate policy than India in 2050: $80 against −$55 billion under current policies.** Both figures come from GEMINI-E3, −$55 billion and $80 [1].
+
+From 2020, the EU grows from $6.7 to $80 billion and India falls below zero, to −$55 billion.
+  chart: The GDP loss from climate policy: India and the EU billion US dollars a year 2 lines: India; The EU
+  table: Region , 2020 , 2050 , Change // The EU , $6.68 , $80.3 , – // India , $0.701 , −$54.6 , –
+  scope: ~workspace_code=Where is the world headed? · variable=The GDP loss from climate policy · region=India, EU · ~modelName=GEMINI-E3 · ~scenario=Current policies · ~years=2015 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only India {Show the GDP loss from climate policy in India}
+  read as: (fixed route) study:world-headed, variable:Policy Cost|GDP Loss

@@ -1,0 +1,76 @@
+c05 modeller 
+
+1> Final energy demand in industry, EU, GCAM vs TIAM
+  want: Compares GCAM and TIAM for EU industry final energy.
+[result 649ms] **TIAM gives higher energy use in industry in the EU than GCAM in 2050: 16 against 13 EJ under current policies.** The gap is 2.7 EJ [1].
+
+From 2020, TIAM grows by 10% and GCAM falls by 8%.
+  chart: Energy use in industry in the EU exajoules a year 2 lines: GCAM; TIAM
+  table: Model , 2020 , 2050 , Change // TIAM , 14.2 , 15.6 , +10% // GCAM , 14 , 12.9 , −8%
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · modelName=GCAM, TIAM · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | How does it change over time? {How does energy use in industry in the EU change over time?}
+  read as: data | compare | final energy demand in industry | EU | GCAM, TIAM | - | -   [The model wrote: model | compare | final energy demand in industry | EU | GCAM, TIAM | - | -]
+
+2> why do they differ
+  want: Explains reasons these two models differ, or where they differ in the numbers.
+[result 98ms] **Models do not agree on the direction of energy use in industry in the EU: by 2050, one shows a rise and one a fall.** In 2050, GCAM is lowest at 13 EJ and TIAM highest at 16 EJ [1].
+
+Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
+  chart: Energy use in industry in the EU exajoules a year 2 lines: GCAM; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · modelName=GCAM, TIAM · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How does it change over time? {How does energy use in industry in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) 
+
+3> only TIAM
+  want: Shows only TIAM for the same quantity.
+[result 177ms] **Energy use in industry in the EU grows by about 10% between 2020 and 2050 under current policies, according to TIAM.** It goes from 14.2 to 15.6 EJ a year [1]. The low point comes earlier, around 2030.
+  chart: Energy use in industry in the EU exajoules a year 1 lines: TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · modelName=TIAM · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | How does it change over time? {How does energy use in industry in the EU change over time?}
+  read as: (fixed route) study:eu-headed, variable:Final Energy|Industry
+
+4> add GEMINI-E3
+  want: Adds GEMINI-E3 to TIAM, or says it does not report this.
+[result 572ms] **TIAM gives higher energy use in industry in the EU than GEMINI-E3 in 2050: 15 against 12 EJ under current policies.** The gap is 2.8 EJ [1].
+
+From 2020, TIAM grows by 11% and GEMINI-E3 stays roughly level.
+
+These numbers come from another study than before, “Where is the world headed?”, so the two answers do not have to match.
+  chart: Energy use in industry in the EU exajoules a year 2 lines: GEMINI-E3; TIAM
+  table: Model , 2020 , 2050 , Change // TIAM , 13.4 , 14.8 , +11% // GEMINI-E3 , 12.2 , 12 , −1%
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in industry · region=EU · modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | How does it change over time? {How does energy use in industry in the EU change over time?} | And worldwide? {Show energy use in industry worldwide}
+  read as: data | compare | final energy demand in industry | EU | TIAM_Grantham 3.2, GEMINI-E3 | - | -   [The model wrote: data | compare | final energy demand in industry | EU | TIAM_Grantham 3.2, GEMINI-E3 | - | -]
+
+5> what about after 2050
+  want: Says whether results go beyond 2050 and gives them if they do.
+[result 712ms] **Energy use in industry in the EU is between 12 and 15 EJ in 2050 under current policies.** TIAM gives the higher figure and GEMINI-E3 the lower [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Energy use in industry in the EU exajoules a year 4 lines: GEMINI-E3, current policies; TIAM, current policies; GEMINI-E3, NDC pledges; TIAM, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in industry · region=EU · modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges · years=2050 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in industry in the EU} | And worldwide? {Show energy use in industry worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | final energy demand in industry | EU | TIAM_Grantham 3.2, GEMINI-E3 | - | 2050-2100   [The model wrote: data | compare | final energy demand in industry | EU | TIAM_Grantham 3.2, GEMINI-E3 | - | 2051-2070]
+
+6> go back to the two models
+  want: Returns to GCAM and TIAM for the same quantity.
+[result 311ms] **Models disagree on whether energy use in industry in the EU rises or falls by 2050 under current policies.** GCAM goes from 14 to 12.9 EJ; TIAM goes from 14.2 to 15.6 EJ [1]. The low point comes earlier, around 2030.
+
+These numbers come from another study than before, “Where is the EU headed?”, so the two answers do not have to match.
+  chart: Energy use in industry in the EU exajoules a year 2 lines: GCAM; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in industry · region=EU · modelName=GCAM, TIAM · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) study:eu-headed, variable:Final Energy|Industry

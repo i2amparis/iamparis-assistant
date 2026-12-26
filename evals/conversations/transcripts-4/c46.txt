@@ -1,0 +1,45 @@
+c46 investor 
+
+1> investment in renewables EU
+  want: Investment in renewables or power supply in the EU.
+[result 917ms] **Models disagree on whether investment in renewables other than biomass power in the EU rises or falls by 2050 under current policies.** E3ME goes from $115 to $103 billion; GCAM goes from $115 to $437 billion [1].
+  chart: Investment in renewables other than biomass power in the EU billion US dollars a year 2 lines: E3ME; GCAM
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME, GCAM · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | trend | renewable energy investment | EU | - | - | -   [The model wrote: data | trend | renewable energy investment | EU | - | - | -]
+
+2> per year or total?
+  want: States the unit: per year.
+[answer 971ms] **The numbers are per year.** They are amounts each year, not a total over the years [1].
+  sources: Where is the EU headed?
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) answer:screen
+
+3> after 2040
+  want: Same after 2040.
+[result 300ms] **Investment in renewables other than biomass power in the EU grows by 21 to 65% between 2040 and 2050 under current policies.** E3ME goes from $85 to $103 billion; GCAM goes from $265 to $437 billion [1].
+  chart: Investment in renewables other than biomass power in the EU billion US dollars a year 2 lines: E3ME; GCAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Investment in renewables other than biomass power · region=EU · ~modelName=E3ME, GCAM · ~scenario=Current policies · years=2040 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | trend | renewable energy investment | EU | - | - | 2040-2100   [The model wrote: data | trend | renewable energy investment | EU | - | - | 2040-2050]
+
+4> and in grids
+  want: Investment in networks for the EU.
+[answer 1848ms] **IAM PARIS has no published results on renewable energy investment in grids for the EU.** These come closest.
+  cards: OnSSET (/models/49); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); International Renewable Energy Agency (IRENA) Datasets (/application_library/563)
+  next: CO2 emissions for EU | What data does IAM PARIS have? | Studies about renewable energy investment in grids
+  read as: data | trend | renewable energy investment in grids | EU | - | - | 2040-2100   [The model wrote: data | trend | renewable energy investment in grids | EU | - | - | 2040-2100]
+
+5> is that enough for net zero
+  want: Links to net zero scenarios or says what the models show.
+[answer 177ms] **The results give numbers; whether that is enough is a judgement they do not make.** Figures per person, the change since 2020 and the scenarios with stronger policy are the usual ways to weigh it [1].
+  cards: OnSSET (/models/49); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); International Renewable Energy Agency (IRENA) Datasets (/application_library/563)
+  next: Per person | Which falls fastest? {in percent since 2020} | Is there a tool about fair shares? {Is there a tool about equity and fair shares?}
+  read as: (fixed route) study:eu-headed, variable:Investment|Energy Supply|Electricity|Transmission and Distribution

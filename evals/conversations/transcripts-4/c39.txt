@@ -1,0 +1,50 @@
+c39 returning 
+
+1> take me to the paris reinforce studies
+  want: Lists or opens the PARIS REINFORCE studies.
+[studies 404ms] **6 studies fit PARIS REINFORCE; start with “Where is the world headed?”.** A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  actions: Open in Results /results?project=paris-reinforce
+  next: What did the first one find? {What did the study “Where is the world headed?” find?} | Studies about temperature & warming | Which models did it use? {Which models are in the study “Where is the world headed?”?}
+  read as: studies | - | Paris 2020 | - | - | - | -   [The model wrote: studies | - | Paris 2020 | - | - | - | -]
+
+2> the covid one
+  want: Goes to the COVID recovery packages study.
+[answer 8ms] **“COVID recovery packages”: an analysis of climate-employment co-benefits of green recovery packages in six major emitting regions.** It found: In the EU, recovery money spent in the best way on clean power would close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic. [1]
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  sources: COVID recovery packages
+  actions: Open the study /results/paris-reinforce/covid-recovery-packages/policy_questions
+  next: Which models did it use? {Which models are in the study “COVID recovery packages”?} | What scenarios does it compare? {Which scenarios are in the study “COVID recovery packages”?} | Find similar studies {Studies about Jobs & employment}
+  read as: (fixed route) 
+
+3> jobs
+  want: What the COVID study says on jobs.
+[result 536ms] **Energy jobs in 2025 in the EU are about 948 thousand job-years in 2030 in the “COVID Recovery - Average portfolio” scenario.** That is the median of three models, which run from 804 (GCAM) to 977 thousand job-years (GEMINI-E3) [1].
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"948","detail":"thousand job-years"},{"label":"Range of three models","value":"804 to 977","detail":"GCAM to GEMINI-E3"}]}
+  chart: Energy jobs in 2025 in the EU, 2030 thousand job-years 3 lines: GEMINI-E3; TIAM; GCAM
+  scope: ~workspace_code=COVID recovery packages · variable=Energy jobs in 2025 · ~region=EU · ~modelName=GCAM, TIAM, GEMINI-E3 · ~scenario=COVID Recovery - Average portfolio · ~years=2030
+  sources: COVID recovery packages
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest energy jobs in 2025 in the EU in 2030?} | How far do the models agree? {How far do the models agree on energy jobs in 2025 in the EU?} | And in the United States? {Show energy jobs in 2025 in the United States}
+  read as: data | trend | jobs | - | - | - | -   [The model wrote: studies | - | jobs | - | - | - | -]
+
+4> which country gained the most
+  want: Names the country with most jobs or says what is reported.
+[result 689ms] **India is the highest of the six on employment in 2050, at 0.66 billion, against 0.083 for Brazil under current policies.** In between: China at 0.66, Indonesia at 0.15 and the United States at 0.15 billion [1].
+
+Each figure is the median of the two to three models that report the place; the table gives their range.
+  chart: Employment: India, China, Indonesia, the United States, Nigeria and Brazil billion 6 lines: India; China; Indonesia; The United States; Nigeria; Brazil
+  table: Region , 2020 , 2050 , Change , Range in 2050 // India , 0.54 , 0.66 , +22% , 0.635 to 1.14 // China , 0.758 , 0.655 , −14% , 0.59 to 0.896 // Indonesia , 0.134 , 0.152 , +14% , 0.144 to 0.161 // The United States , 0.135 , 0.149 , +11% , 0.119 to 0.183 // Nigeria , 0.0478 , 0.0859 , +80% , 0.0443 to 0.128 // Brazil , 0.0906 , 0.0829 , −8% , 0.0633 to 0.0939
+  scope: ~workspace_code=Where is the world headed? · variable=Employment · ~region=6 regions · ~modelName=E3ME, GEMINI-E3, ICES · ~scenario=Current policies · ~years=2010 to 2050
+  notes: Ranked among the 25 countries that at least 2 of the models report.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare employment in India, China and Indonesia} | Only India {Show employment in India}
+  read as: data | trend | jobs | - | - | - | -   [The model wrote: data | trend | jobs | - | - | - | -]
+
+5> open it
+  want: Opens the COVID study page.
+[navigation 5ms] **“Where is the world headed?” is one click away.** A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts
+  actions: Open the page /results/paris-reinforce/where-is-the-world-headed/policy_questions
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: (fixed route) 

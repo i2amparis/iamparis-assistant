@@ -1,0 +1,52 @@
+c54 returning 
+
+1> where can I find the insights
+  want: Links the insight pages.
+[answer 136ms] **Data stories are short illustrated pages that explain one finding with charts; there are 5 of them.** They are a good first read if a full study is too much. Some studies also have insight pages that answer a single question.
+  sources: Results
+  actions: Go to page /results
+  next: What stands in the way of mitigation in Kenya? | Where do I start?
+  read as: platform | - | insights | - | - | - | -   [The model wrote: platform | - | insights | - | - | - | -]
+
+2> (click 1) What stands in the way of mitigation in Kenya?
+  want: Gives a real answer to the offered step.
+[answer 1640ms] **No page answers that directly; the closest is from “What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?”.** Barriers, enablers and policy options: Feasibility assessments: 106 (Five sectors, six dimensions); Countries: 4 (Kenya, Ethiopia, Ukraine, Sri Lanka); Name finance or cost as a barrier: 41% (More than any other theme); Policies reviewed: 109 (With what works and what doesn’t). [1]
+  cards: What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka? (/datastories/insights/mitigation-barriers)
+  sources: What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | barriers to mitigation | Kenya | - | - | -   [The model wrote: study | - | barriers to mitigation | Kenya | - | - | -]
+
+3> tell me more
+  want: More on the same subject.
+[answer 2608ms] **There are 106 feasibility assessments across five sectors and six dimensions for four countries.** The data comes from the Barriers and Enablers Database with Policy Options [2].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?: Barriers, enablers and policy options | What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?: Where the data comes from
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | barriers to mitigation | Kenya | - | - | -   [The model wrote: study | - | barriers to mitigation | Kenya | - | - | -]
+
+4> no the other one
+  want: Handles the alternative from the last list.
+[answer 1949ms] **No page answers that directly; the closest is from “What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?”.** Barriers, enablers and policy options: Five sectors, six kinds of feasibility, four countries: 106 assessments of what helps and what blocks climate action, and 109 policies reviewed alongside them. Money is the barrier named most often, in 41% of the assessments that record one. What comes next differs by country and sector. [1]
+  cards: What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka? (/datastories/insights/mitigation-barriers)
+  sources: What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka?
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | other feasibility assessments | - | - | - | -   [The model wrote: model | - | other feasibility assessments | - | - | - | -]
+
+5> ok show me emissions for the UK
+  want: UK emissions.
+[result 617ms] **CO2 emissions in the UK fall by about 31% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 399 to 274 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 233 million tonnes.
+  chart: CO2 emissions in the UK million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=UK · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in the UK?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in the UK} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | CO2 emissions | the UK | - | - | -   [The model wrote: data | trend | CO2 emissions | UK | - | - | -]
+
+6> and scotland
+  want: Says there is no Scotland, offers the UK.
+[answer 1408ms] **No study here publishes CO2 emissions for Scotland.** It is published for 96 other regions, such as the world, the EU, Argentina and Australia.
+  cards: Results (/results)
+  next: CO2 emissions for World | CO2 emissions for EU | CO2 emissions for Argentina
+  read as: data | trend | CO2 emissions | Scotland | - | - | -   [The model wrote: data | trend | CO2 emissions | Scotland | - | - | -]

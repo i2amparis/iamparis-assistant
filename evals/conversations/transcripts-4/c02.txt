@@ -1,0 +1,55 @@
+c02 journalist 
+
+1> How much of the EU's power comes from renewables in 2030?
+  want: Gives a share or the TWh of renewables against the total in 2030.
+[result 1628ms] **Renewables make up about 50% of electricity generation in the EU in 2030 under current policies.** That is the median of six models, which run from 38% (NEMESIS) to 61% (ICES) [1]. In 2020 it was 37%. Each share is worked out inside one model.
+
+Counted here: wind, solar, hydropower, biomass and geothermal.
+  chart: Renewables, share of electricity generation in the EU % 6 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=6 variables · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {How much of the EU's power comes from renewables in 2030, according to the study “Power to the People transitions in EU cities”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare electricity generation, wind electricity generation and solar electricity generation in the EU} | Only electricity {Show electricity generation in the EU}
+  read as: data | value | renewable electricity generation | EU | - | - | 2030   [The model wrote: data | value | renewable electricity generation | EU | - | - | 2030]
+
+2> source?
+  want: Names the study the number comes from, with a link.
+[answer 5ms] **The numbers come from the study “Where is the EU headed?”.** They are its published results for Current policies. The models are E3ME, EU-TIMES, GCAM, ICES, NEMESIS and TIAM [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?
+  next: How do I cite it? {How do I cite the study “Where is the EU headed?”?} | What did the study find? {What did the study “Where is the EU headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+3> which model says that
+  want: Names the models and what each gives for the same quantity.
+[result 181ms] **It is the median of six models, which run from 38% (NEMESIS) to 61% (ICES).** Renewables make up about 50% of electricity generation in the EU in 2030 under current policies. In 2020 it was 37%. Each share is worked out inside one model.
+
+Counted here: wind, solar, hydropower, biomass and geothermal.
+  chart: Renewables, share of electricity generation in the EU % 6 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=6 variables · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare electricity generation, wind electricity generation and solar electricity generation in the EU} | Only electricity {Show electricity generation in the EU}
+  read as: (fixed route) study:eu-headed, variable:Secondary Energy|Electricity, Secondary Energy|Electricity|Wind, Secondary Energy|Electricity|Solar, Secondary Energy|Electricity|Hydr
+
+4> the highest one
+  want: Names the highest model for the same quantity in 2030.
+[result 729ms] **TIAM gives the highest electricity generation from renewables other than biomass in the EU in 2030: 9.4 EJ (2,600 TWh) under current policies.** Next is GCAM with 8.3 EJ; TIAM is 12% higher [1]. The other three are between 4.2 and 5.5 EJ.
+  chart: Electricity generation from renewables other than biomass in the EU, 2030 exajoules a year 5 lines: TIAM; GCAM; EU-TIMES; E3ME; NEMESIS
+  table: Model , 2020 , 2030 , Change // TIAM , 6.35 , 9.37 , +47% // GCAM , 4.6 , 8.35 , +81% // EU-TIMES , 3.06 , 5.54 , +81% // E3ME , 3.67 , 5.08 , +38% // NEMESIS , 3.67 , 4.19 , +14%
+  scope: ~workspace_code=Where is the EU headed? · variable=Electricity generation from renewables other than biomass · region=EU · ~modelName=5 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How far do the models agree? {How far do the models agree on electricity generation from renewables other than biomass in the EU?} | How does it change over time? {How does electricity generation from renewables other than biomass in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | highest | renewable electricity generation | EU | - | - | 2030   [The model wrote: data | highest | renewable electricity generation | EU | - | - | 2030]
+
+5> can i print this number
+  want: Says yes with the caveat that it is a model result, and how to credit it.
+[answer 6ms] **Yes, if you name the study and say that it is a model result, not a measurement.** The source is “Where is the EU headed?”. Give the scenario and the models with the number, and check it on the study's page before it goes out [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?
+  next: How do I cite it? {How do I cite the study “Where is the EU headed?”?} | Can I trust these numbers? | Is it peer-reviewed? {Which studies are peer-reviewed?}
+  read as: (fixed route) 

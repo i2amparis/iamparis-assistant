@@ -1,0 +1,73 @@
+c18 investor 
+
+1> carbon price in the EU 2030
+  want: Gives the EU carbon price in 2030 with unit.
+[result 780ms] **The carbon price in the EU rises to about $48 per tonne by 2030 under current policies.** That is the median of six models, which run from $0 (TIAM) to $413 per tonne (ICES) [1]. The median is 7.9 times the 2020 level.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"$48","detail":"US dollars per tonne of CO2"},{"label":"Range of six models","value":"$0 to $413","detail":"TIAM to ICES"},{"label":"Change from 2020","value":"+688%","detail":"from $6"}]}
+  chart: The carbon price in the EU US dollars per tonne of CO2 7 lines: MUSE; GCAM; GEMINI-E3; ICES; NEMESIS; TIAM
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest carbon price in the EU in 2030?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?} | How does it change over time? {How does the carbon price in the EU change over time?}
+  read as: data | value | carbon price | EU | - | - | 2030   [The model wrote: data | trend | carbon price | EU | - | - | 2030]
+
+2> is that high?
+  want: Puts it in context: other years, regions or scenarios.
+[result 306ms] **The EU has 11 times the carbon price of the world in 2030: $31 against $3 per tonne under current policies.** Across the six models that cover both, the median is $31 per tonne (range $0 to $50) for the EU and $3 ($0 to $3.7) for the world [1]. Five of the six models give the higher figure for the EU.
+
+Models differ from each other by more than that, so read the difference with care. From 2020, the EU rises about fivefold and the world more than doubles.
+
+These numbers come from another study than before, “Where is the world headed?”, so the two answers do not have to match.
+  chart: The carbon price: the EU and the world US dollars per tonne of CO2 2 lines: The EU; The world
+  table: Region , 2020 , 2030 , Change , Range in 2030 // The EU , $6.41 , $31.4 , +390% , $0 to $50 // The world , $1.34 , $2.99 , +123% , $0 to $3.67
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=EU, World · ~modelName=6 models · ~scenario=Current policies · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only the EU {Show the carbon price in the EU}
+  read as: (fixed route) study:world-headed, variable:Price|Carbon
+
+3> what about China
+  want: EU quantity for China in 2030.
+[result 425ms] **The carbon price in China in 2030 is higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $0 per tonne (range $0 to $0) under current policies and $1.5 ($0 to $12 in MUSE) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: The carbon price in China US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2030 , Change , Range in 2030 // NDC pledges , $0 , $1.55 , – , $0 to $12 // Current policies , $0 , $0 , – , $0 to $0
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2030? {Which model gives the highest carbon price in China in 2030?} | How far do the models agree? {How far do the models agree on the carbon price in China?}
+  read as: data | compare | carbon price | China | - | - | 2030   [The model wrote: data | compare | carbon price | China | - | - | 2030]
+
+4> back to the EU, 2050
+  want: EU carbon price in 2050.
+[result 720ms] **The carbon price in the EU in 2050 is about 15% higher under NDC pledges than under current policies.** Across the six models that cover both, the median is $61 per tonne (range $39 to $305 in TIAM) under current policies and $70 ($29 to $398 in TIAM) under NDC pledges [1]. Four of the six models give the higher figure under NDC pledges.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: The carbon price in the EU US dollars per tonne of CO2 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // NDC pledges , $6.5 , $70 , +976% , $29.3 to $398 // Current policies , $6.41 , $61.1 , +852% , $39.1 to $305
+  scope: ~workspace_code=Where is the world headed? · variable=The carbon price · region=EU · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest carbon price in the EU in 2050?} | How far do the models agree? {How far do the models agree on the carbon price in the EU?}
+  read as: data | compare | carbon price | EU | - | - | 2050   [The model wrote: data | compare | carbon price | EU | - | - | 2050]
+
+5> which scenario is that
+  want: Names the scenario behind the number.
+[answer 6ms] **The scenarios are Current policies and NDC pledges.** They belong to the study “Where is the world headed?”. The models are E3ME, GCAM, GEMINI-E3, ICES, MUSE and TIAM [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+6> should I buy allowances
+  want: Declines to give investment advice and offers what the models show.
+[answer 8ms] **That is a decision I cannot advise you on.** Model results show what follows from assumptions; they are not market forecasts or personal advice. What I can show is how prices, demand and technologies develop in them, and how far the models disagree.
+  sources: Results
+  next: How far do the models agree? | With and without the pledges {Compare carbon price in EU under current policies and NDC pledges} | Are these forecasts?
+  read as: (fixed route) 

@@ -1,0 +1,59 @@
+c58 policy 
+
+1> ¿Cuánto CO2 emite España en 2030?
+  want: Gives Spain's CO2 in 2030.
+[result 1096ms] **CO2 emissions in Spain fall to about 255 million tonnes by 2030 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 14% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 247 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2030   [The model wrote: data | value | CO2 emissions | Spain | - | - | 2030]
+
+2> ¿y en 2050?
+  want: Spain in 2050.
+[result 675ms] **CO2 emissions in Spain fall to about 197 million tonnes by 2050 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 34% lower than in 2020.
+
+Under NDC pledges the 2050 figure is lower, at 176 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2050   [The model wrote: data | value | CO2 emissions | Spain | - | - | 2050]
+
+3> ¿por qué?
+  want: Reasons, in relation to Spain's decline.
+[result 367ms] **Most of the change comes from CO2 emissions from transport: down by 32 Mt CO2 a year between 2020 and 2050.** Next is CO2 emissions from electricity generation, down by 28 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in Spain million tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 115 , 82.9 , −28% , 80.6 to 85.3 // Industry , 34.3 , 28.1 , −18% , 26.1 to 30 // Electricity (supply) , 53.1 , 25.1 , −53% , 24.7 to 25.5 // Buildings , 36.2 , 21.5 , −41% , 14.8 to 28.2
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=Spain · ~modelName=E3ME, ICES · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|Demand|Industry, Emission
+
+4> in english please
+  want: Same in English.
+[result 4ms] **In English: most of the change comes from CO2 emissions from transport: down by 32 Mt CO2 a year between 2020 and 2050.** Next is CO2 emissions from electricity generation, down by 28 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in Spain million tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 115 , 82.9 , −28% , 80.6 to 85.3 // Industry , 34.3 , 28.1 , −18% , 26.1 to 30 // Electricity (supply) , 53.1 , 25.1 , −53% , 24.7 to 25.5 // Buildings , 36.2 , 21.5 , −41% , 14.8 to 28.2
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=Spain · ~modelName=E3ME, ICES · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) 
+
+5> what about Portugal
+  want: Portugal, same quantity.
+[result 464ms] **CO2 emissions in Portugal fall to about 42 million tonnes by 2050 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 29% lower than in 2020.
+
+Under NDC pledges the 2050 figure is lower, at 38 million tonnes.
+  chart: CO2 emissions in Portugal million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Portugal · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Portugal} | How does it change over time? {How do CO2 emissions in Portugal change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Portugal | - | - | 2050   [The model wrote: data | value | CO2 emissions | Portugal | - | - | 2050]

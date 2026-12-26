@@ -1,0 +1,47 @@
+c19 city 
+
+1> I work for the city of Milan, anything on buildings?
+  want: Offers buildings studies and says there is no city level data.
+[studies 248ms] **One study is about buildings: “Buildings Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Buildings sector
+  cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  actions: Open in Results /results?sector=buildings
+  next: What did the first one find? {What did the study “Buildings Transformation” find?} | Studies about heat pumps | Which models did it use? {Which models are in the study “Buildings Transformation”?}
+  read as: studies | - | buildings energy use | Milan | - | - | -   [The model wrote: studies | - | buildings energy use | Milan | - | - | -]
+
+2> the first one, what did it find
+  want: Gives a finding of the first study listed.
+[answer 825ms] **“Buildings Transformation” does not say this in its published text.** An analysis of opportunities and constraints for decarbonisation in the Buildings sector. [1]
+  cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions)
+  sources: Buildings Transformation
+  next: Which models did it use? {Which models are in the study “Buildings Transformation”?} | What scenarios does it compare? {Which scenarios are in the study “Buildings Transformation”?} | Find similar studies {Studies about Heat pumps}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:Write an answer from these passages only., rewrite:full, answer:Which sentences on these page
+
+3> for Italy?
+  want: Buildings results or findings for Italy, or says it is not there.
+[result 483ms] **Energy use in buildings in Italy falls by about 39% in ICES but stays roughly level in E3ME between 2020 and 2050 under current policies.** E3ME goes from 1.8 to 1.8 EJ; ICES goes from 1.6 to 0.96 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+
+These numbers come from another study than “Buildings Transformation”.
+  chart: Energy use in buildings in Italy exajoules a year 4 lines: E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in buildings · region=Italy · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in buildings in Italy} | And worldwide? {Show energy use in buildings worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Final Energy|Residential and Commercial
+
+4> energy use in buildings then
+  want: Buildings energy use, for Italy.
+[answer 2035ms] **Energy use in buildings falls by about 39% in ICES but stays roughly level in E3ME between 2020 and 2050 under current policies.** The middle value of the models shows a fall of 20% from 2020 to 2050 [1].
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in buildings · region=Italy · ~modelName=E3ME, ICES · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in buildings in Italy} | And worldwide? {Show energy use in buildings worldwide} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | energy use in buildings | Italy | - | - | -   [The model wrote: data | trend | energy use in buildings | Italy | - | - | -]
+
+5> and heat pumps
+  want: Heat pumps in buildings, from studies or data.
+[answer 1040ms] **IAM PARIS has no published results on heat pumps in buildings.** These come closest.
+  cards: FORECAST (/models/27); Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions); Global Climate Risk Index (/application_library/536)
+  next: What data does IAM PARIS have? | Studies about heat pumps in buildings
+  read as: data | trend | heat pumps in buildings | Italy | - | - | -   [The model wrote: data | trend | heat pumps in buildings | Italy | - | - | -]

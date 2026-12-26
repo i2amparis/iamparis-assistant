@@ -1,0 +1,52 @@
+c08 policy 
+
+1> What did the EU path to net zero study find?
+  want: States a finding of that study.
+[answer 2024ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
+  list: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  sources: EU path to net zero: Findings | EU path to net zero: Findings | EU path to net zero: Findings
+  next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
+  read as: (fixed route) answer:finding0
+
+2> which countries does it cover
+  want: Lists or summarises the regions in that study.
+[answer 155ms] **“EU path to net zero” has results for 39 regions.** The first 30 are listed; the study's data page has all of them [1].
+  list: Austria; Belgium; BE LU NL; Bulgaria; Switzerland; Cyprus; Czechia; Germany; Denmark; Estonia; Spain; EU27; EU27+UK; EU28; Finland; France; Greece; Croatia; Hungary; Ireland; Iceland; Italy; Lithuania; Luxembourg; Latvia; Malta; Netherlands; Norway; Poland; Portugal
+  sources: EU path to net zero
+  next: What did the study find? {What did the study “EU path to net zero” find?} | What does it measure? {Which variables are in the study “EU path to net zero”?} | Which scenarios? {Which scenarios are in the study “EU path to net zero”?}
+  read as: (fixed route) 
+
+3> and the models?
+  want: Lists the models in that same study.
+[answer 138ms] **“EU path to net zero” has results for 9 models.** They are ALADIN, E4SMA-EU-TIMES 1.0, FORECAST, GCAM, GCAM-PR 5.3, GEMINI-E3 7.0, Gemini-E3, ICES-XPS 1.0 and NEMESIS 5.1. They are read from the study's published results [1].
+  list: ALADIN; E4SMA-EU-TIMES 1.0; FORECAST; GCAM; GCAM-PR 5.3; GEMINI-E3 7.0; Gemini-E3; ICES-XPS 1.0; NEMESIS 5.1
+  sources: EU path to net zero
+  next: What did the study find? {What did the study “EU path to net zero” find?} | What does it measure? {Which variables are in the study “EU path to net zero”?} | Which scenarios? {Which scenarios are in the study “EU path to net zero”?}
+  read as: (fixed route) 
+
+4> the first one, what is it
+  want: Describes the first model listed.
+[answer 218ms] **ALADIN is a sectoral focus model developed by Fraunhofer ISI.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
+  table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
+  sources: ALADIN
+  actions: Open model page /models/6
+  next: What does ALADIN cover? | Which studies use ALADIN? | How does it differ from GCAM? {Compare ALADIN and GCAM}
+  read as: model | - | ALADIN | - | - | - | -   [The model wrote: model | - | ALADIN | - | - | - | -]
+
+5> ok back to the study, what about hydrogen
+  want: Answers on hydrogen in the EU net zero study.
+[answer 1948ms] **“Decarbonising the Port of Rotterdam: Main findings” on the Port of Rotterdam shows that iridium use rises strongly for green hydrogen production and could become a bottleneck.** Lithium use also rises more than tenfold between 2025 and 2045 [1].
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Decarbonising the Port of Rotterdam: Main findings
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:Which sentences on these pages answer the question?, answer:study:power-people:checked-on-pv-
+
+6> show me
+  want: Shows hydrogen numbers or a chart for the EU.
+[answer 2418ms] **The study found that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040.** It also found that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, with a median reduction of 40% (range: 22%, 61%) [2]. All models agree that the power sector must be fully decarbonised by 2050 [3].
+  list: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  sources: EU path to net zero: Findings | EU path to net zero: Findings | EU path to net zero: Findings
+  next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
+  read as: study | - | hydrogen in the energy system | - | - | - | -   [The model wrote: study | - | hydrogen in the energy system | - | - | - | -]

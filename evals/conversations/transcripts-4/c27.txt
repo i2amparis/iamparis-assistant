@@ -1,0 +1,83 @@
+c27 ngo 
+
+1> deforestation in Brazil
+  want: Forest or land use results for Brazil.
+[result 647ms] **CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from 45 to −227 million tonnes a year [1]. The low point comes earlier, around 2040.
+
+Under NDC pledges the 2050 figure is higher, at −191 million tonnes.
+  chart: CO2 emissions from agriculture and land use in Brazil million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions from agriculture and land use in Brazil?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from agriculture and land use in Brazil} | And worldwide? {Show global CO2 emissions from agriculture and land use}
+  read as: data | trend | deforestation in Brazil | Brazil | - | - | -   [The model wrote: tool | - | deforestation in Brazil | - | - | - | -]
+
+2> in hectares
+  want: Same in hectares, or the unit used and its conversion.
+[result 2015ms] **These results do not answer that; this is what they do show.** CO2 emissions from agriculture and land use in Brazil fall below zero, to −227 million tonnes by 2050 under current policies, according to GCAM. There are no separate numbers for deforestation, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from 45 to −227 million tonnes a year [1]. The low point comes earlier, around 2040.
+
+Under NDC pledges the 2050 figure is higher, at −191 million tonnes.
+  chart: CO2 emissions from agriculture and land use in Brazil million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare deforestation in Brazil in Brazil with the world}
+  read as: data | trend | deforestation in Brazil | Brazil | - | - | -   [The model wrote: data | trend | deforestation in Brazil | Brazil | - | - | -]
+
+3> no, Indonesia
+  want: Same quantity for Indonesia.
+[result 964ms] **CO2 emissions from agriculture and land use in Indonesia fall by about 89% between 2020 and 2050 under current policies, according to GCAM.** There are no separate numbers for deforestation, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from 174 to 19 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is higher, at 30 million tonnes.
+  chart: CO2 emissions from agriculture and land use in Indonesia million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Indonesia · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions from agriculture and land use in Indonesia?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from agriculture and land use in Indonesia} | And worldwide? {Show global CO2 emissions from agriculture and land use}
+  read as: data | trend | deforestation in Brazil | Indonesia | - | - | -   [The model wrote: data | trend | deforestation in Brazil | Indonesia | - | - | -]
+
+4> is it getting better or worse
+  want: Direction for Indonesia.
+[result 273ms] **By this measure better: CO2 emissions from agriculture and land use in Indonesia fall between 2020 and 2050 under current policies.** The median goes from 174 to 19 Mt CO2/yr [1]. Whether that is enough is a judgement the results do not make.
+  chart: CO2 emissions from agriculture and land use in Indonesia million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Indonesia · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions from agriculture and land use in Indonesia?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions from agriculture and land use in Indonesia} | And worldwide? {Show global CO2 emissions from agriculture and land use}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2|AFOLU
+
+5> compare them
+  want: Compares Brazil and Indonesia.
+[result 462ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2050: 19 against −227 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
+
+Both figures come from GCAM, −227 million tonnes and 19 [1].
+
+From 2020, Indonesia falls by 89% and Brazil falls below zero, to −227 million tonnes.
+  chart: CO2 emissions from agriculture and land use: Brazil and Indonesia million tonnes of CO2 a year 2 lines: Brazil; Indonesia
+  table: Region , 2020 , 2050 , Change // Indonesia , 174 , 19 , −89% // Brazil , 44.8 , −227 , –
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil, Indonesia · ~modelName=GCAM · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Brazil {Show CO2 emissions from agriculture and land use in Brazil}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2|AFOLU
+
+6> what about 2100
+  want: Same comparison for 2100 or says where results end.
+[result 492ms] **Indonesia has higher CO2 emissions from agriculture and land use than Brazil in 2100: −0.63 against −114 million tonnes under current policies.** There are no separate numbers for deforestation, so this covers the whole sector.
+
+Both figures come from GCAM, −114 million tonnes and −0.63 [1].
+
+From 2020, Indonesia falls to just below zero and Brazil falls below zero, to −114 million tonnes.
+  chart: CO2 emissions from agriculture and land use: Brazil and Indonesia million tonnes of CO2 a year 2 lines: Brazil; Indonesia
+  table: Region , 2020 , 2100 , Change // Indonesia , 174 , −0.626 , – // Brazil , 44.8 , −114 , –
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil, Indonesia · ~modelName=GCAM · ~scenario=Current policies · years=2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only Brazil {Show CO2 emissions from agriculture and land use in Brazil}
+  read as: data | compare | deforestation in Brazil | Brazil, Indonesia | - | - | 2100   [The model wrote: data | compare | deforestation in Brazil | Brazil, Indonesia | - | - | 2100]

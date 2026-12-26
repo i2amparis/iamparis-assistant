@@ -1,0 +1,49 @@
+c24 student on /results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions
+
+1> what is this about
+  want: Summarises the steel relocation study.
+[answer 5ms] **This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU.** That is how the page of “Implications of EU steel industry relocation” puts it. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  actions: Open its data /results/iam-compact/implications-of-eu-steel-industry-relocation/graphs
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: (fixed route) 
+
+2> why would steel move
+  want: Explains drivers of relocation from the study.
+[answer 354ms] **The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy.** It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation: Main findings
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel relocation | - | - | - | -   [The model wrote: study | - | steel relocation | - | - | - | -]
+
+3> where to
+  want: Names the regions steel would move to.
+[answer 823ms] **No page answers that directly; the closest is from “Implications of EU steel industry relocation”.** Main findings: The study's page does not state its results in words. It says that preliminary results were presented in December 2023; the figures are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | where to find | - | - | - | -   [The model wrote: study | - | where to find | - | - | - | -]
+
+4> is that good for the climate
+  want: Says what the study finds on emissions.
+[answer 151ms] **“Implications of EU steel industry relocation” looks at this, but its text does not state the result.** The study's page does not state its results in words. It says that preliminary results were presented in December 2023; the figures are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | climate impact | - | - | - | -   [The model wrote: study | - | climate impact | - | - | - | -]
+
+5> which scenarios are there
+  want: Lists the scenarios in the study.
+[answer 303ms] **“Implications of EU steel industry relocation” has results for 3 scenarios: Carbon border adjustment (CBAM), Energy independence and NDC pledges with long-term targets.** They are read from the study's published results [1].
+  list: Carbon border adjustment (CBAM); Energy independence; NDC pledges with long-term targets
+  sources: Implications of EU steel industry relocation
+  next: What did the study find? {What did the study “Implications of EU steel industry relocation” find?} | What does it measure? {Which variables are in the study “Implications of EU steel industry relocation”?} | Which models are in it? {Which models are in the study “Implications of EU steel industry relocation”?}
+  read as: study | - | scenarios | - | - | - | -   [The model wrote: study | - | scenarios | - | - | - | -]
+
+6> explain the second one
+  want: Explains the second scenario listed.
+[answer 115ms] **“Energy independent” is one of the scenarios of “Implications of EU steel industry relocation”; its page does not describe it further.** Its numbers show what it leads to [1].
+  sources: Implications of EU steel industry relocation
+  next: Show its emissions {show me CO2 from it} | Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?}
+  read as: (fixed route) spelling:Read “independence” as “independent”., answer:Write an answer from these passages only.

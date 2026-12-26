@@ -1,0 +1,48 @@
+c25 modeller 
+
+1> which models cover land use?
+  want: Lists models covering land use.
+[answer 9ms] **36 models on IAM PARIS cover land, GCAM, TIAM-Grantham and MUSE among them.** These document it in most detail. The Models page shows the full coverage of each.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); MUSE (/models/45); CLEWs (/models/13); CLEWs - Kenya (/models/11); DYNERIO (/models/17)
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM?
+  read as: (fixed route) 
+
+2> the second one
+  want: Describes the second model listed.
+[answer 256ms] **TIAM_Grantham is a partial equilibrium model developed by Grantham, E4SMA.** ETSAP is recalibrating and improving the geographical resolution of the TIAM model. The new version of the model will be available in 2020 and will cover 31 regions, with the same details and general approach of the existing version of the model. [1]
+  table: TIAM_Grantham ,  // Type , Partial Equilibrium // Developed by , Grantham, E4SMA // Projects , PARIS REINFORCE, IAM COMPACT // Sectors , 6 of 7 topics covered // Mitigation and adaptation , 14 of 15 topics covered // Emissions , 3 of 10 topics covered
+  sources: TIAM_Grantham
+  actions: Open model page /models/59
+  next: What does TIAM_Grantham cover? | Which studies use TIAM_Grantham? | How does it differ from GCAM? {Compare TIAM_Grantham and GCAM}
+  read as: model | - | TIAM Grantham | - | TIAM_Grantham | - | -   [The model wrote: model | - | TIAM Grantham | - | TIAM_Grantham | - | -]
+
+3> what does it not cover
+  want: Lists what that model lacks.
+[answer 5ms] **TIAM_Grantham does not cover energy storage, adaptation measures, F-gases and land-use CO₂.** It does cover energy sources, energy transformation, industry, transportation and buildings. This is what the model's team documented [1].
+  sources: TIAM_Grantham
+  actions: Open model page /models/59
+  next: What does TIAM_Grantham cover? | Which studies use TIAM_Grantham? | How does it differ from GCAM? {Compare TIAM_Grantham and GCAM}
+  read as: (fixed route) 
+
+4> compare it with GCAM
+  want: Compares that model with GCAM.
+[answer 372ms] **TIAM_Grantham and GCAM are the same kind of model but cover different things.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. // Sectors , 6 of 7 topics covere
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: model | - | differences between models | - | TIAM_Grantham, GCAM | - | -   [The model wrote: model | - | differences between models | - | TIAM_Grantham, GCAM | - | -]
+
+5> which of them is better
+  want: Explains neither is right and what each suits.
+[answer 5ms] **None is better in general: it depends on the question.** Look at what each covers, its regions and time steps, and whether it follows the whole economy or the energy system in detail. For a robust answer, compare several.
+  sources: Model comparison
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | Which model should I use? | Why do models give different results?
+  read as: (fixed route) 
+
+6> who developed the first
+  want: Names the developer of the first of the two compared.
+[answer 5ms] **TIAM_Grantham is developed by Grantham, E4SMA.** From its page in the model registry [1].
+  sources: TIAM_Grantham
+  next: What is TIAM_Grantham? | What does TIAM_Grantham cover? | Which studies use TIAM_Grantham?
+  read as: (fixed route) 

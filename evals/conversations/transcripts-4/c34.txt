@@ -1,0 +1,54 @@
+c34 journalist 
+
+1> hey can you tell me if the paris agreement is working
+  want: Answers from results: current policies against the goals.
+[result 426ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3).
+  chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: data | when | CO2 emissions | World | - | current policies | -   [The model wrote: data | when | CO2 emissions | World | - | current policies | -]
+
+2> according to whom
+  want: Names the study or models.
+[answer 4ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies. The models are E3ME, GCAM, GEMINI-E3 and MUSE [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+3> what if countries do more
+  want: Shows effect of more ambitious scenarios.
+[result 191ms] **Global CO2 emissions in 2050 are about 16% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 39 billion tonnes (range 28 to 44) under current policies and 33 (25 to 42) under NDC pledges [1]. All four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+
+NDC pledges stand for countries doing more than what is in force today.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 36.8 , 39.2 , +7% , 28.3 to 44.2 // NDC pledges , 36.7 , 33.1 , −10% , 25 to 41.7
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+4> how many degrees is that
+  want: Temperature under the more ambitious scenario.
+[result 185ms] **Global mean temperature rises by about 0.53 °C between 2020 and 2050 under NDC pledges.** Across five models, the median goes from 1.24 to 1.77 °C [1]. Results for 2050 run from 1.7 (TIAM) to 1.8 °C (GEMINI-E3).
+  chart: Global mean temperature degrees Celsius 6 lines: E3ME; GCAM; GEMINI-E3; MUSE; TIAM; Median
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · scenario=NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare NDC pledges and current policies {Compare NDC pledges and current policies for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: (fixed route) study:world-headed, variable:Temperature|Global Mean
+
+5> and if they do nothing
+  want: Temperature under current policies or baseline.
+[result 183ms] **Current policies come closest to “doing nothing more”: global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+  chart: Global mean temperature degrees Celsius 6 lines: E3ME; GCAM; GEMINI-E3; MUSE; TIAM; Median
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: (fixed route) study:world-headed, variable:Temperature|Global Mean

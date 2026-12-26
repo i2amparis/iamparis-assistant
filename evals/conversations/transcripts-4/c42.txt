@@ -1,0 +1,53 @@
+c42 student 
+
+1> Why do the models give different answers?
+  want: Explains why models differ.
+[answer 4ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: (fixed route) answer:disagree
+
+2> give me an example
+  want: Shows one real case where models differ.
+[result 188ms] **Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes.** In 2050, MUSE is lowest at 28 billion tonnes and GEMINI-E3 highest at 44 billion tonnes, 1.6 times as much [1]. The median of the four is 39 billion tonnes. Most move the same way from 2020; MUSE goes the other way.
+
+Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions} | How does it change over time? {How do global CO2 emissions change over time?} | And in the EU? {Show CO2 emissions in the EU}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+3> which one is right
+  want: Says none is right by itself and how to read the range.
+[result 2222ms] **These results do not answer that; this is what they do show.** Under current policies, models differ on global CO2 emissions in 2050: from 28 to 44 billion tonnes. In 2050, MUSE is lowest at 28 billion tonnes and GEMINI-E3 highest at 44 billion tonnes, 1.6 times as much [1]. The median of the four is 39 billion tonnes. Most move the same way from 2020; MUSE goes the other way.
+
+Models differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare CO2 emissions in World with the world}
+  read as: data | agreement | CO2 emissions | World | - | - | -   [The model wrote: data | agreement | CO2 emissions | World | - | - | -]
+
+4> so should I use the average
+  want: Explains median and range use.
+[answer 4ms] **The median is the middle value when the models are put in order, so one extreme model does not pull it.** Range charts and number tiles on the platform use it when several models ran a scenario. Look at the lowest and highest values too, because the median alone hides how far the models are apart.
+  sources: Boards & charts
+  next: What does the shaded band mean? | Why do models disagree?
+  read as: (fixed route) answer:median
+
+5> show me the range for EU emissions 2050
+  want: Gives the range for EU emissions in 2050.
+[result 656ms] **CO2 emissions in the EU fall to about 2.1 billion tonnes by 2050 under current policies.** That is the median of four models, which run from 1.1 (GCAM) to 2.4 billion tonnes (E3ME) [1]. The median is 33% lower than in 2020.
+
+Under NDC pledges the median is lower, at 1.6 billion tonnes (range 1.2 to 2.3).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"2.1","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"1.1 to 2.4","detail":"GCAM to E3ME"},{"label":"Change from 2020","value":"−33%","detail":"from 3.2"}]}
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=EU · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in the EU} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | value | CO2 emissions | EU | - | - | 2050   [The model wrote: data | range | CO2 emissions | EU | - | - | 2050]

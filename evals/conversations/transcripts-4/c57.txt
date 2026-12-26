@@ -1,0 +1,79 @@
+c57 modeller 
+
+1> do you have Trade variables for steel
+  want: Steel trade variable or nearest.
+[answer 243ms] **“Implications of EU steel industry relocation” looks at this, but its text does not state the result.** The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: study | - | steel trade variables | - | - | - | -   [The model wrote: tool | - | steel trade variables | - | - | - | -]
+
+2> steel production then
+  want: Steel production for the world or EU.
+[result 996ms] **Steel production in the EU rises by about 16% between 2020 and 2050 in the “Carbon border adjustment (CBAM)” scenario, according to GCAM.** It is the only model in this study that covers this, going from 157 to 182 million tonnes a year [1]. The low point comes earlier, around 2030.
+
+In the “Energy independence” scenario the picture is almost the same.
+  chart: Steel production in the EU million tonnes a year 3 lines: Carbon border adjustment (CBAM); Energy independence; NDC pledges with long-term targets
+  scope: ~workspace_code=Implications of EU steel industry relocation · variable=Steel production · region=EU · ~modelName=GCAM · ~scenario=Carbon border adjustment (CBAM), Energy independence, NDC pledges with long-term targets · ~years=2005 to 2050
+  sources: Implications of EU steel industry relocation
+  actions: Open in the Studio
+  next: Compare carbon border adjustment (CBAM) and energy independence {Compare carbon border adjustment (CBAM) and energy independence for steel production in the EU} | What does the study conclude? {What does the study “Implications of EU steel industry relocation” conclude?}
+  read as: data | trend | steel production | - | - | - | -   [The model wrote: study | - | steel production | - | - | - | -]
+
+3> India
+  want: Steel production in India.
+[result 561ms] **Steel production in India rises about fourfold between 2020 and 2050 under current policies, according to GCAM.** It is the only model in this study that covers this, going from 97 to 415 million tonnes a year [1].
+
+Under NDC pledges the picture is almost the same.
+
+These numbers come from another study than before, “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”, so the two answers do not have to match.
+  chart: Steel production in India million tonnes a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=India · ~modelName=GCAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for steel production in India} | And worldwide? {Show global steel production} | What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?}
+  read as: data | trend | steel production | India | - | - | -   [The model wrote: data | trend | steel production | India | - | - | -]
+
+4> China
+  want: Steel production in China.
+[result 432ms] **Steel production in China rises by about 11% between 2020 and 2050 under current policies, according to GCAM.** It is the only model in this study that covers this, going from 0.99 to 1.1 billion tonnes a year [1]. The high point comes earlier, around 2035.
+
+Under NDC pledges the picture is almost the same.
+  chart: Steel production in China billion tonnes a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Steel production · region=China · ~modelName=GCAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for steel production in China} | And worldwide? {Show global steel production} | What does the study conclude? {What does the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” conclude?}
+  read as: data | trend | steel production | China | - | - | -   [The model wrote: data | trend | steel production | China | - | - | -]
+
+5> both
+  want: India and China together.
+[result 384ms] **China is the highest of the three on steel production in 2050, at 0.61 billion tonnes, against 0.14 for the EU27.** In between: India at 0.37 billion tonnes [1]. All figures come from WISEE-EDM.
+
+These numbers come from another study than before, “Industrial transformation”, so the two answers do not have to match.
+  chart: Steel production: China, India and the EU27 billion tonnes a year 3 lines: China; India; The EU27
+  table: Region , 2020 , 2050 , Change // China , 1.06 , 0.613 , −42% // India , 0.106 , 0.374 , +253% // The EU27 , 0.166 , 0.139 , −16%
+  scope: ~workspace_code=Industrial transformation · variable=Steel production · region=China, India, EU27 · ~modelName=WISEE-EDM · ~scenario=1.5 °C DRI-trade · ~years=2020 to 2050
+  sources: Industrial transformation
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Industrial transformation” conclude?} | Only China {Show steel production in China}
+  read as: (fixed route) study:industrial-transf, variable:Production|Steel
+
+6> until 2070
+  want: Extends to 2070 or says where results end.
+[result 405ms] **These results stop in 2050: China is the highest of the three on steel production in 2050, at 0.61 billion tonnes, against 0.14 for the EU27.** In between: India at 0.37 billion tonnes [1]. All figures come from WISEE-EDM.
+  chart: Steel production: China, India and the EU27 billion tonnes a year 3 lines: China; India; The EU27
+  table: Region , 2020 , 2050 , Change // China , 1.06 , 0.613 , −42% // India , 0.106 , 0.374 , +253% // The EU27 , 0.166 , 0.139 , −16%
+  scope: ~workspace_code=Industrial transformation · variable=Steel production · region=China, India, EU27 · ~modelName=WISEE-EDM · ~scenario=1.5 °C DRI-trade · years=2020 to 2050
+  sources: Industrial transformation
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare steel production in China with the world}
+  read as: data | compare | steel production | China, India, EU | - | - | 2000-2070   [The model wrote: data | compare | steel production | China, India, the EU | - | - | 2070]
+
+7> which model is this
+  want: Names the models.
+[answer 6ms] **The numbers come from one model: WISEE-EDM.** They belong to the study “Industrial transformation”. The model is WISEE-EDM [1].
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: Industrial transformation
+  next: How do I cite it? {How do I cite the study “Industrial transformation”?} | What did the study find? {What did the study “Industrial transformation” find?} | Can I trust these numbers?
+  read as: (fixed route) 

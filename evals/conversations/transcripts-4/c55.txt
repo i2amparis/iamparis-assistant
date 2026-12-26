@@ -1,0 +1,54 @@
+c55 journalist 
+
+1> Which country will be the biggest emitter in 2050?
+  want: Names the country, not the world.
+[result 369ms] **China has the highest CO2 emissions in 2050: 8.1 billion tonnes under current policies.** Next is India with 6.4 billion tonnes; China is 27% higher [1]. The other four are between 0.82 and 3.9 billion tonnes.
+
+Each figure is the median of the two to four models that report the place; the table gives their range. These are model results, not forecasts.
+  chart: CO2 emissions, 2050 billion tonnes of CO2 a year 6 lines: China; India; The United States; Russia; Indonesia; Japan
+  table: Region , 2020 , 2050 , Change , Range in 2050 // China , 11.7 , 8.07 , −31% , 6.54 to 9.94 // India , 2.8 , 6.37 , +128% , 2.32 to 7.5 // The United States , 4.82 , 3.85 , −20% , 3.07 to 4.26 // Russia , 1.74 , 1.83 , +5% , 1.57 to 2.17 // Indonesia , 0.638 , 1.14 , +79% , 1.1 to 1.18 // Japan , 1.17 , 0.82 , −30% , 0.766 to 0.894
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=6 regions · ~modelName=4 models · ~scenario=Current policies · years=2050
+  notes: Ranked among the 14 countries that at least 2 of the models report. Saudi Arabia would rank here too, but fewer models report it.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China, India and the United States} | Only China {Show CO2 emissions in China}
+  read as: data | highest | CO2 emissions | - | - | - | 2050   [The model wrote: data | highest | CO2 emissions | - | - | - | 2050]
+
+2> and today?
+  want: Biggest emitter in 2020 or 2025.
+[result 880ms] **China has the highest CO2 emissions in 2025: 12 billion tonnes under current policies.** Next is the United States with 4.5 billion tonnes; China is 2.5 times as high [1]. The other four are between 0.77 and 3.4 billion tonnes.
+
+Each figure is the median of the three to four models that report the place; the table gives their range. These are model results, not forecasts.
+  chart: CO2 emissions, 2025 billion tonnes of CO2 a year 6 lines: China; The United States; India; Russia; Japan; South Korea
+  table: Region , 2020 , 2025 , Change , Range in 2025 // China , 11.7 , 11.5 , −1% , 10.8 to 12.8 // The United States , 4.82 , 4.55 , −6% , 4.25 to 4.81 // India , 2.8 , 3.36 , +20% , 3.04 to 3.54 // Russia , 1.74 , 1.79 , +3% , 1.68 to 1.95 // Japan , 1.17 , 1.12 , −4% , 1.09 to 1.17 // South Korea , 0.769 , 0.771 , 0% , 0.668 to 0.884
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=6 regions · ~modelName=4 models · ~scenario=Current policies · years=2025
+  notes: Ranked among the 14 countries that at least 2 of the models report.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions in China, the United States and India} | Only China {Show CO2 emissions in China}
+  read as: data | highest | CO2 emissions | - | - | - | 2023   [The model wrote: data | highest | CO2 emissions | - | - | - | 2023]
+
+3> who is second
+  want: Names the second.
+[answer 103ms] **The United States is second of the 6 shown for CO2 emissions in 2025, at 4,550 Mt CO2 a year under current policies.** The order: China 11,500, the United States 4,550, India 3,360, Russia 1,790, Japan 1,120 and South Korea 771 [1].
+  sources: Where is the world headed?
+  next: Who is third? | How far do the models agree?
+  read as: (fixed route) 
+
+4> why is india growing
+  want: Explains India's growth from the results or studies.
+[result 482ms] **Most of the change comes from CO2 emissions from electricity generation: up by 1,730 Mt CO2 a year between 2020 and 2050.** Next is CO2 emissions from industry, up by 558 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in India billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Electricity (supply) , 1.39 , 3.12 , +124% , 0.513 to 4.13 // Industry , 0.574 , 1.13 , +97% , 0.238 to 1.81 // Transport , 0.316 , 0.765 , +142% , 0.35 to 1.49 // Buildings , 0.175 , 0.418 , +139% , 0.176 to 0.597
+  scope: ~workspace_code=Where is the world headed? · variable=4 variables · region=India · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|Demand|Industry, Emission
+
+5> is it certain
+  want: Speaks to model agreement.
+[answer 106ms] **Only roughly: 6 models run from 513 to 4,130 Mt CO2 a year in 2050.** The numbers are copied exactly from the published results. What is uncertain is the future: they are projections under stated assumptions, not forecasts.
+  sources: Where is the world headed?
+  next: Which model is highest? | Why do models give different results? | What if countries keep their pledges? {CO2 emissions by sector in India under NDC pledges}
+  read as: (fixed route) 

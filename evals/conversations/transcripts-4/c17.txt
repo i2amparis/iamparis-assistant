@@ -1,0 +1,65 @@
+c17 utility 
+
+1> offshore wind capacity EU 2030
+  want: Gives GW in 2030 for offshore wind, or wind with a clear note.
+[result 653ms] **Offshore wind capacity in the EU is between 13 and 57 GW in 2030 under current policies.** EU-TIMES gives the higher figure and GCAM the lower [1].
+  chart: Offshore wind capacity in the EU gigawatts 2 lines: EU-TIMES; GCAM
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Offshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {offshore wind capacity EU 2030, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | How does it change over time? {How does offshore wind capacity in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | value | offshore wind capacity | EU | - | - | 2030   [The model wrote: data | value | offshore wind capacity | EU | - | - | 2030]
+
+2> onshore too
+  want: Adds onshore wind.
+[result 306ms] **Onshore is above offshore in wind capacity in the EU in 2030 in both models: 256 to 659 GW against 13 to 57 GW.** Across the two models that cover both, the midpoint is 35 GW (range 13 to 57) for offshore and 457 (256 to 659) for onshore [1]. Both models give the higher figure for onshore.
+
+From 2020, onshore roughly doubles and offshore more than doubles.
+  chart: Offshore and onshore in wind capacity in the EU gigawatts 4 lines: EU-TIMES, offshore; GCAM, offshore; EU-TIMES, onshore; GCAM, onshore
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Onshore , 220 , 457 , +108% , 256 to 659 // Offshore , 13.2 , 35.2 , +166% , 13.2 to 57.1
+  scope: ~workspace_code=Where is the EU headed? · variable=Offshore wind capacity, onshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Only offshore {Show offshore wind capacity in the EU}
+  read as: (fixed route) study:eu-headed, variable:Capacity|Electricity|Wind|Offshore, Capacity|Electricity|Wind|Onshore
+
+3> in 2040
+  want: Both for 2040.
+[result 422ms] **Onshore is 11 times as large as offshore in wind capacity in the EU in 2040: 507 against 45 GW under current policies.** Across the two models that cover both, the midpoint is 45 GW (range 33 to 57) for offshore and 507 (259 to 754) for onshore [1]. Both models give the higher figure for onshore.
+
+From 2020, onshore more than doubles and offshore more than triples.
+  chart: Offshore and onshore in wind capacity in the EU gigawatts 4 lines: EU-TIMES, offshore; GCAM, offshore; EU-TIMES, onshore; GCAM, onshore
+  table: Variable , 2020 , 2040 , Change , Range in 2040 // Onshore , 220 , 507 , +131% , 259 to 754 // Offshore , 13.2 , 45.2 , +241% , 33.2 to 57.1
+  scope: ~workspace_code=Where is the EU headed? · variable=Offshore wind capacity, onshore wind capacity · region=EU · ~modelName=EU-TIMES, GCAM, TIAM · ~scenario=Current policies · years=2040
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Only offshore {Show offshore wind capacity in the EU}
+  read as: data | compare | offshore wind capacity and onshore wind capacity | EU | - | - | 2040   [The model wrote: data | compare | offshore wind capacity and onshore wind capacity | EU | - | - | 2040]
+
+4> what does that cost
+  want: Gives investment or capital cost for wind, or says plainly what exists.
+[result 699ms] **The capital cost of offshore wind in the EU falls by 17 to 36% between 2020 and 2040 under current policies.** Onshore wind capacity in the EU grows to about 754 GW by 2040 under current policies. It is measured in another unit, so the chart shows the capital cost of offshore wind only.
+
+GCAM goes from $2,860 to $1,820 per kW; NEMESIS goes from $4,440 to $3,670 per kW [1].
+  chart: The capital cost of offshore wind in the EU US dollars per kW 2 lines: GCAM; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=The capital cost of offshore wind · region=EU · ~modelName=GCAM, NEMESIS · ~scenario=Current policies · years=2040
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | How does it change over time? {How does the capital cost of offshore wind in the EU change over time?}
+  read as: data | compare | cost of offshore wind capacity and onshore wind capacity | EU | - | - | 2040   [The model wrote: data | compare | cost of offshore wind capacity and onshore wind capacity | EU | - | - | 2040]
+
+5> compare with nuclear
+  want: Compares wind with nuclear for the EU.
+[result 320ms] **Nuclear is twice as large as offshore wind in the capital cost of power in the EU in 2040: $5,600 against $2,750 per kW.** Across the two models that cover both, the midpoint is $2,750 per kW (range $1,820 to $3,670) for offshore wind and $5,600 ($5,070 to $6,130) for nuclear [1]. Both models give the higher figure for nuclear.
+
+From 2020, nuclear falls by 10% and offshore wind falls by 25%.
+  chart: Offshore wind and nuclear in the capital cost of power in the EU US dollars per kW 4 lines: GCAM, offshore wind; NEMESIS, offshore wind; GCAM, nuclear; NEMESIS, nuclear
+  table: Variable , 2020 , 2040 , Change , Range in 2040 // Nuclear , $6,260 , $5,600 , −10% , $5,070 to $6,130 // Offshore wind , $3,650 , $2,750 , −25% , $1,820 to $3,670
+  scope: ~workspace_code=Where is the EU headed? · variable=The capital cost of offshore wind, the capital cost of nuclear · region=EU · ~modelName=GCAM, NEMESIS · ~scenario=Current policies · years=2040
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Only offshore wind {Show the capital cost of offshore wind in the EU}
+  read as: (fixed route) study:eu-headed, variable:Capital Cost|Electricity|Wind|Offshore, Capital Cost|Electricity|Nuclear

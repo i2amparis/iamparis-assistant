@@ -1,0 +1,67 @@
+c31 utility 
+
+1> electricity price in Germany
+  want: Electricity price for Germany or says what exists.
+[result 439ms] **The wholesale price of electricity in Germany roughly doubles between 2020 and 2050 in the “Where is the world headed, 2021” scenario, according to NEMESIS.** It is the only model in this study that covers this, going from $22 to $44 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $49 per GJ.
+  chart: The wholesale price of electricity in Germany US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Germany · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in Germany} | And worldwide? {Show the wholesale price of electricity worldwide} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: data | trend | electricity price | Germany | - | - | -   [The model wrote: data | trend | electricity price | Germany | - | - | -]
+
+2> for households
+  want: Says whether household prices exist, offers nearest.
+[result 206ms] **There are no separate numbers for households; this is the nearest there is.** The wholesale price of electricity in Germany roughly doubles between 2020 and 2050 in the “Where is the world headed, 2021” scenario, according to NEMESIS. There are no separate numbers for households, so this covers the whole sector.
+
+It is the only model in this study that covers this, going from $22 to $44 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $49 per GJ.
+  chart: The wholesale price of electricity in Germany US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Germany · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare electricity price in Germany with the world}
+  read as: data | trend | electricity price for households | Germany | - | - | -   [The model wrote: data | trend | electricity price for households | Germany | - | - | -]
+
+3> and in the EU
+  want: Electricity price for the EU.
+[result 386ms] **The wholesale price of electricity in the EU27 rises by about 85% between 2020 and 2050 in the “Where is the world headed, 2021” scenario.** There are no separate numbers for households, so this covers the whole sector.
+
+NEMESIS is the only model in this study that covers this, going from $28 to $52 per GJ [1].
+
+In the “Net zero with EU policies” scenario the 2050 figure is higher, at $56 per GJ.
+  chart: The wholesale price of electricity in the EU27 US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=EU27 · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  notes: Money is in 2010 US dollars. / GCAM reports the EU with the United Kingdom, so it is not in this figure.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in the EU27} | And worldwide? {Show the wholesale price of electricity worldwide} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: data | trend | electricity price for households | EU | - | - | -   [The model wrote: data | trend | electricity price for households | EU | - | - | -]
+
+4> will it go down
+  want: Direction of the EU electricity price.
+[result 1729ms] **The wholesale price of electricity in the EU rises by about 14% in GCAM but by about 90% in NEMESIS between 2020 and 2050.** GCAM goes from $23 to $26 per GJ; NEMESIS goes from $30 to $57 per GJ [1].
+
+These are model results, not forecasts.
+  chart: The wholesale price of electricity in the EU US dollars per GJ 2 lines: GCAM; NEMESIS
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=The wholesale price of electricity · region=EU · ~modelName=GCAM, NEMESIS · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {Will the wholesale electricity price in the EU27 fall, according to the study “Circularity in the German chemical industry”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | trend | electricity price for households | EU | - | - | -   [The model wrote: data | trend | electricity price for households | EU | - | - | -]
+
+5> why
+  want: Reasons for that direction.
+[answer 4ms] **The results show how it changes, not why.** Each model reaches its numbers from what it assumes about policy, costs, growth and demand. The page of “EU path to net zero” describes what was assumed [1].
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  sources: EU path to net zero
+  next: Why do models give different results? | What does policy change? {Compare the wholesale price of electricity in EU under current policies and NDC pledges}
+  read as: (fixed route) 

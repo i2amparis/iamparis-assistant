@@ -1,0 +1,45 @@
+c56 student on /application_library/520
+
+1> what is this
+  want: Describes the open tool.
+[answer 5ms] **En-ROADS is an online simulator that provides policymakers, educators, businesses, the media, and the public with the ability to test and explore cross-sector climate solutions.** Users can test the impact that dozens of policies—such as electrifying transport, pricing carbon, and improving agricultural practices—have on hundreds of factors like energy prices, temperature, air quality, and sea level rise. [1]
+  sources: En-ROADS
+  actions: Open its page /application_library/520
+  next: How do I use it? | Find similar tools {Is there a tool about adaptation?} | Studies about adaptation
+  read as: (fixed route) 
+
+2> how do I use it
+  want: How to use or open it.
+[answer 4ms] **Open En-ROADS from its page in the app library.** The page links to the tool, which runs on its own site [1].
+  sources: En-ROADS
+  actions: Open its page /application_library/520
+  next: Who made it? | Find similar tools {Is there a tool about adaptation?}
+  read as: (fixed route) 
+
+3> who made it
+  want: Its creator.
+[answer 4ms] **En-ROADS was made by Climate Interactive.** It is listed with the year 2005. The app library links to the tool's own site [1].
+  sources: En-ROADS
+  actions: Open its page /application_library/520
+  next: How do I use it? | Find similar tools {Is there a tool about adaptation?} | Studies about adaptation
+  read as: (fixed route) 
+
+4> are there others like it
+  want: Similar tools.
+[apps 4ms] **Closest to En-ROADS: NOAA Climate.gov, IMF Climate Dashboard and Energy Policy Tracker.** The Climate.gov Maps & Data section contains more than 280 descriptions of datasets and services spanning a wide range of climate-related subjects.
+  cards: NOAA Climate.gov (/application_library/583); IMF Climate Dashboard (/application_library/560); Energy Policy Tracker (/application_library/524); Subak Data Catalogue (/application_library/612)
+  actions: Open the app library /application_library
+  next: Tell me about NOAA Climate.gov | Tools with interactive maps
+  read as: (fixed route) 
+
+5> what do your models say about world temperature
+  want: World temperature results.
+[result 193ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+
+Under NDC pledges the picture is almost the same.
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: (fixed route) study:world-headed, variable:Temperature|Global Mean

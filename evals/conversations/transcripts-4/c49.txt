@@ -1,0 +1,62 @@
+c49 modeller 
+
+1> cost of capital study - what assumptions did they make
+  want: Assumptions of the cost of capital study.
+[answer 2712ms] **The study started from measured costs of capital in 2018.** For the future, it asked 20 stakeholders, including the European Commission's DG Trade and DG ECFIN, the European Central Bank and the National Bank of Belgium, to provide survey responses [1]. For RES & green H2, future WACCs decrease; for fossil fuels and nuclear, they increase (and for CCS, they decrease) [2].
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways: How it was done | Cost of capital evolution effects on regional mitigation pathways: Scenario design
+  next: Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: study | - | assumptions in the cost of capital study | - | - | - | -   [The model wrote: study | - | assumptions in the cost of capital study | - | - | - | -]
+
+2> which regions
+  want: Regions in that study.
+[answer 87ms] **“Cost of capital evolution effects on regional mitigation pathways” has results for 33 regions.** The first 30 are listed; the study's data page has all of them [1].
+  list: Africa Eastern; Africa Northern; Africa Southern; Africa Western; Argentina; Australia NZ; Brazil; Canada; Central America and Caribbean; Central Asia; China; Colombia; EU-12; EU-15; Europe Eastern; Europe Non EU; European Free Trade Association; India; Indonesia; Japan; Mexico; Middle East; Pakistan; Russia; South Africa; South America Northern; South America Southern; South Asia; South Korea; Southeast Asia
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: What did the study find? {What did the study “Cost of capital evolution effects on regional mitigation pathways” find?} | What does it measure? {Which variables are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Which scenarios? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?}
+  read as: (fixed route) 
+
+3> what happens in Africa
+  want: Finding or data for Africa in that study.
+[result 187ms] **CO2 emissions in Africa rise by about 75% between 2020 and 2050 under current policies, according to GEMINI-E3.** It is the only model in this study that covers this, going from 1.39 to 2.43 billion tonnes a year [1].
+
+Under NDC pledges the picture is almost the same.
+
+These numbers come from another study than “Cost of capital evolution effects on regional mitigation pathways”.
+  chart: CO2 emissions in Africa billion tonnes of CO2 a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Africa · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2015 to 2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Africa?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Africa} | And worldwide? {Show global CO2 emissions}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2
+
+4> why
+  want: Reason for that from the study.
+[result 361ms] **Most of the change comes from CO2 emissions from electricity generation: up by 279 Mt CO2 a year between 2020 and 2050.** Next is CO2 emissions from industry, up by 265 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in Africa million tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change // Electricity (supply) , 495 , 774 , +56% // Transport , 304 , 436 , +43% // Industry , 134 , 399 , +197% // Buildings , 127 , 291 , +130%
+  scope: ~workspace_code=Post-Glasgow targets · variable=4 variables · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: (fixed route) study:post-glasgow, variable:Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|Demand|Industry, Emission
+
+5> show electricity from solar there
+  want: Solar electricity for Africa.
+[result 200ms] **Solar electricity generation in Africa grows from 0.033 to 1.3 EJ between 2020 and 2050 under current policies.** GEMINI-E3 goes from 0.031 to 1.2 EJ; TIAM goes from 0.035 to 1.5 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Solar electricity generation in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Solar electricity generation · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in Africa} | And worldwide? {Show global solar electricity generation} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: (fixed route) study:post-glasgow, variable:Secondary Energy|Electricity|Solar
+
+6> which study is this from
+  want: Names the study of the data shown.
+[answer 4ms] **The numbers come from the study “Post-Glasgow targets”.** They are its published results for Current policies, NDC pledges and NDC pledges with long-term targets. The models are GEMINI-E3 and TIAM [1].
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets
+  next: How do I cite it? {How do I cite the study “Post-Glasgow targets”?} | What did the study find? {What did the study “Post-Glasgow targets” find?} | Can I trust these numbers?
+  read as: (fixed route) 

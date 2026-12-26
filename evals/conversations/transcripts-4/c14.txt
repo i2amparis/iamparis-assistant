@@ -1,0 +1,47 @@
+c14 firsttime 
+
+1> hi
+  want: Greets and offers concrete starting points.
+[help 3ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+2> (click 1) How do CO2 emissions change in the EU under current policies?
+  want: Gives a real answer to the offered step.
+[result 528ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  cards: Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {How do CO2 emissions change in the EU under current policies, according to the study “Global impacts of NDCs”?} | When do models reach net zero? {When do models reach net zero for CO2 emissions in the EU?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | trend | CO2 emissions | EU | - | current policies | -   [The model wrote: data | trend | CO2 emissions | EU | - | current policies | -]
+
+3> why?
+  want: Explains the reason behind the last answer.
+[result 605ms] **Most of the change comes from CO2 emissions from electricity generation: down by 481 Mt CO2 a year between 2020 and 2050.** Next is CO2 emissions from transport, down by 364 [1]. These are medians of the models. The results show where it changes; the reasons lie in what each model assumes about policy, costs and demand.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in the EU billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 1.14 , 0.779 , −32% , 0.388 to 0.912 // Electricity (supply) , 0.968 , 0.433 , −55% , −0.241 to 0.813 // Buildings , 0.515 , 0.418 , −19% , 0.254 to 0.624 // Industry , 0.433 , 0.26 , −40% , −0.0192 to 0.451
+  scope: ~workspace_code=Where is the EU headed? · variable=4 variables · region=EU · ~modelName=10 models · scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What do studies say about it? {What do the studies say about cutting CO2 emissions?} | Why do models give different results? | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: (fixed route) study:eu-headed, variable:Emissions|CO2|Energy|Supply|Electricity, Emissions|CO2|Energy|Demand|Transportation, Emissions|CO2|Energy|Demand|Industry, Emissions|C
+
+4> (click 1) What do the studies say about cutting CO2 emissions?
+  want: Gives a real answer to the offered step.
+[answer 2368ms] **The study found that with current policies, EU emissions fall by 33% to 45% by 2030 compared with 1990.** The 40% target is within reach, but the 55% target is not [1]. By 2050, emissions are 43% to 76% below 1990, but this is not climate neutrality [2]. Energy supply, like power plants, accounts for 47% of emission cuts between 2020 and 2050 [3].
+  cards: Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies. (/results/paris-reinforce/where-is-the-world-headed/graphs)
+  list: What is the role of import dependency in Europe?; What is the role of Carbon Capture and Storage (CCS)?; What will the role of electrification be in the transport sector?; What is the future of hydrogen in the EU?; What are the costs and gains of current policies?
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?: Findings | Where is the EU headed?: Findings | Where is the EU headed?: Findings
+  next: Show the numbers {Show a chart of CO2 emissions} | Which models did it use? {Which models are in the study “Where is the EU headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the EU headed?”?} | Find similar studies {Studies about Current policies}
+  read as: study | - | cutting CO2 emissions | - | - | - | -   [The model wrote: study | - | cutting CO2 emissions | - | - | - | -]
+
+5> what else
+  want: Offers other things worth asking, not a repeat.
+[answer 5ms] **“Where is the EU headed?” also answers these questions.** Ask me one of them, or open the study to read them all [1].
+  list: What is the role of import dependency in Europe?; What is the role of Carbon Capture and Storage (CCS)?; What will the role of electrification be in the transport sector?; What is the future of hydrogen in the EU?; What are the costs and gains of current policies?; Where is Europe headed towards in 2050?
+  sources: Where is the EU headed?
+  next: What is the role of import dependency in Europe? | What is the role of Carbon Capture and Storage (CCS)? | What will the role of electrification be in the transport sector?
+  read as: (fixed route) 

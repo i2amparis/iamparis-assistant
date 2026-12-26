@@ -1,0 +1,40 @@
+c09 modeller on /models/6
+
+1> what is this model good for
+  want: Says what ALADIN covers or is used for.
+[answer 6ms] **ALADIN is a sectoral focus model developed by Fraunhofer ISI.** The ALADIN model (ALternative Automobiles Diffusion and INfrastructure) is an agent-based simulation of alternative fuel vehicles purchase decision. It uses driving data from several thousand individual vehicles. [1]
+  table: ALADIN ,  // Type , Sectoral Focus // Developed by , Fraunhofer ISI // Projects , PARIS REINFORCE // Sectors , 1 of 7 topics covered // Mitigation and adaptation , 1 of 15 topics covered // Emissions , 4 of 10 topics covered
+  sources: ALADIN
+  actions: Open model page /models/6
+  next: What does ALADIN cover? | Which studies use ALADIN? | How does it differ from GCAM? {Compare ALADIN and GCAM}
+  read as: (fixed route) 
+
+2> who made it
+  want: Names the institute behind ALADIN.
+[answer 6ms] **ALADIN is developed by Fraunhofer ISI.** From its page in the model registry [1].
+  sources: ALADIN
+  next: What is ALADIN? | What does ALADIN cover? | Which studies use ALADIN?
+  read as: (fixed route) 
+
+3> does it cover aviation?
+  want: Says whether ALADIN covers aviation.
+[answer 4ms] **No, ALADIN is not documented as covering aviation measures.** This is what the model's team documented [1].
+  sources: ALADIN
+  actions: Open model page /models/6
+  next: What does ALADIN cover? | Which studies use ALADIN? | How does it differ from GCAM? {Compare ALADIN and GCAM}
+  read as: (fixed route) 
+
+4> compare it with PRIMES
+  want: Compares ALADIN with PRIMES, or says PRIMES is not documented.
+[answer 4ms] **PRIMES is not among the 70 models documented here.** GEM-E3 and EGMM mention it on their pages.
+  cards: GEM-E3 (/models/75); EGMM (/models/21)
+  actions: Open the Models page /models
+  next: What is GEM-E3? | Which models cover transport? | Compare GCAM and TIAM
+  read as: (fixed route) 
+
+5> which studies use it
+  want: Lists studies using ALADIN or says none does.
+[answer 4ms] **ALADIN is used in 4 studies on IAM PARIS.** 
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  next: What is ALADIN? | What does ALADIN cover? | CO2 emissions in the EU from ALADIN
+  read as: (fixed route) 

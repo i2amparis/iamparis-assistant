@@ -1,0 +1,58 @@
+c07 teacher 
+
+1> I teach geography to 14 year olds, what can I use here?
+  want: Offers suitable tools, games or simple charts for a class.
+[answer 5ms] **Start with the big picture, then let people change one thing at a time.** A chart of world emissions, the difference between two scenarios and one of the interactive tools make a good first lesson.
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  sources: Application library
+  next: What is an IAM? {What is an integrated assessment model?} | What is a scenario? | Show world emissions {Global CO2 emissions}
+  read as: (fixed route) 
+
+2> the second one
+  want: Tells about the second item listed in the last reply.
+[apps 156ms] **Shortfall - Power Grid Optimisation Game is in the app library.** You are an energy planner. Build a portfolio of power plants across 3 years that meets rising electricity demand at the lowest possible total cost. Cost includes capital, operating, shortfall penalties, and carbon tax (or bonus).
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  actions: Open its page /application_library/630
+  next: Tools with interactive maps | Tools with data to download {Datasets about emissions}
+  read as: (fixed route) rewrite:full
+
+3> is it in english
+  want: Answers about that tool or says the listing does not say.
+[answer 450ms] **Yes, it is in English.** Source: Shortfall - Power Grid Optimisation Game [1].
+  sources: Shortfall - Power Grid Optimisation Game
+  actions: Open its page /application_library/630
+  next: How do I use it? | Find similar tools {Is there a tool about power grid?} | Studies about power grid
+  read as: (fixed route) answer:tool
+
+4> something easier
+  want: Offers an easier alternative tool.
+[apps 6ms] **The library has no other game; En-ROADS, HectorUI for climate model simulation and Kapsarc Data Portal come closest.** En-ROADS is an online simulator that provides policymakers, educators, businesses, the media, and the public with the ability to test and explore cross-sector climate solutions.
+  cards: En-ROADS (/application_library/520); HectorUI for climate model simulation (/application_library/552); Kapsarc Data Portal (/application_library/569)
+  actions: Open the app library /application_library
+  next: Tools with interactive maps | Tell me about En-ROADS
+  read as: (fixed route) 
+
+5> show me a simple chart of world temperature
+  want: Shows a chart of global temperature.
+[result 1191ms] **Global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the median goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+
+Under NDC pledges the picture is almost the same.
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global mean temperature in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: data | trend | world temperature chart | World | - | - | -   [The model wrote: tool | - | world temperature chart | - | - | - | -]
+
+6> what does it mean
+  want: Explains the temperature chart in plain words.
+[result 2487ms] **In short: global mean temperature rises by about 0.57 °C between 2020 and 2050 under current policies.** Across five models, the middle result goes from 1.24 to 1.81 °C [1]. They land close together in 2050, from 1.78 to 1.83 °C.
+
+Under NDC pledges the picture is almost the same. “Current policies” means that climate policies already in place continue.
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare world temperature chart in World with the world}
+  read as: data | trend | global mean temperature rise | World | - | current policies | 2020-2050   [The model wrote: data | trend | global mean temperature rise | World | - | current policies | 2020-2050]

@@ -1,0 +1,39 @@
+c26 firsttime 
+
+1> what is a scenario
+  want: Defines scenario.
+[answer 4ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
+  read as: (fixed route) answer:scenario
+
+2> like what?
+  want: Gives examples of scenarios used here.
+[answer 4ms] **Current policies keeps only the climate policies already in place, NDC adds countries' pledges, and net zero reaches a set end point.** A baseline is the reference to compare with, and studies differ on whether it includes policies already in force. NDC scenarios follow the pledges made under the Paris Agreement, mostly for 2030. Those with LTT or LTS in the name add countries' long-term targets, often net zero around mid-century. Each study defines its own versions, so check its page before comparing two studies.
+  sources: Results | IPCC AR6 Working Group III, chapter 3
+  next: Compare current policies and net zero for the EU | What is an NDC? | What is harmonisation?
+  read as: (fixed route) answer:common-scenarios
+
+3> which is the most realistic
+  want: Says scenarios have no probabilities, and what current policies means.
+[answer 4ms] **None of them: the scenarios carry no probability.** Each one shows what follows if its assumptions hold. Current policies is the usual starting point, because it adds nothing to what is already in force.
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  next: Show current policies for the world {Global CO2 emissions under current policies} | Which scenarios are common here? | Are these forecasts?
+  read as: (fixed route) 
+
+4> show me that one for the world
+  want: Shows world emissions under current policies.
+[result 481ms] **Global CO2 emissions rise by about 7% between 2020 and 2050 under current policies.** Across four models, the median goes from 37 to 39 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 28 (MUSE) to 44 billion tonnes (GEMINI-E3).
+  chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: (fixed route) study:world-headed, variable:Emissions|CO2
+
+5> and the best case
+  want: World emissions under the most ambitious scenario.
+[answer 95ms] **The results for CO2 emissions in the world in 2050 run from 9.2 billion tonnes of CO2 (GCAM, NDC pledges with long-term targets) to 52 billion tonnes of CO2 (GEMINI-E3, baseline).** That is over 13 scenarios and 4 models of the study [1]. The results do not say which case is best or worst, or how likely each is.
+  sources: Where is the world headed?
+  next: How far do the models agree? | What does policy change? {Compare CO2 emissions in World under current policies and NDC pledges}
+  read as: (fixed route) 

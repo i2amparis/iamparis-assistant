@@ -1,0 +1,61 @@
+c15 ngo 
+
+1> methane emissions worldwide
+  want: Gives the trend in world methane.
+[result 1707ms] **Global methane emissions rise by about 14% between 2020 and 2050 under current policies.** GCAM goes from 373 to 412 million tonnes; GEMINI-E3 goes from 382 to 447 million tonnes [1].
+
+Under NDC pledges the two give 380 to 417 million tonnes.
+  chart: Global methane emissions million tonnes of methane a year 4 lines: GCAM, current policies; GEMINI-E3, current policies; GCAM, NDC pledges; GEMINI-E3, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Methane emissions · region=World · ~modelName=GCAM, GEMINI-E3 · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global methane emissions} | And in the EU? {Show methane emissions in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | methane emissions | World | - | - | -   [The model wrote: data | trend | methane emissions | World | - | - | -]
+
+2> where does it come from
+  want: Names the sources of methane (farming, energy, waste) with numbers if there are any.
+[answer 4ms] **The numbers come from the study “Where is the world headed?”.** They are its published results for Current policies and NDC pledges. The models are GCAM and GEMINI-E3 [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?
+  next: How do I cite it? {How do I cite the study “Where is the world headed?”?} | What did the study find? {What did the study “Where is the world headed?” find?} | Can I trust these numbers?
+  read as: (fixed route) 
+
+3> which country is worst
+  want: Names the country with the highest methane emissions.
+[result 644ms] **India has the highest methane emissions in 2050: 48 million tonnes under current policies.** Next is China with 37 million tonnes; India is 30% higher [1]. The other four are between 11 and 32 million tonnes.
+
+All figures come from GCAM.
+  chart: Methane emissions, 2050 million tonnes of methane a year 6 lines: India; China; The United States; Russia; Brazil; Indonesia
+  table: Region , 2020 , 2050 , Change // India , 36.7 , 47.5 , +30% // China , 51.2 , 36.7 , −28% // The United States , 25.5 , 31.8 , +25% // Russia , 28.7 , 30.6 , +7% // Brazil , 20.8 , 21.9 , +5% // Indonesia , 11.2 , 11.4 , +2%
+  scope: ~workspace_code=Where is the world headed? · variable=Methane emissions · region=6 regions · ~modelName=GCAM · ~scenario=Current policies · ~years=2005 to 2100
+  notes: Ranked among the 14 countries this study reports separately.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare methane emissions in India, China and the United States} | Only India {Show methane emissions in India}
+  read as: data | highest | methane emissions | World | - | - | -   [The model wrote: data | highest | methane emissions | World | - | - | -]
+
+4> and per scenario
+  want: Shows methane by scenario.
+[result 446ms] **Global methane emissions in 2050 are highest under current policies, at 430 million tonnes.** Next is NDC pledges with 399 million tonnes, 7% lower [1].
+
+Each figure is the midpoint of the two models that cover all of them; the table gives their range.
+  chart: Global methane emissions, 2050 million tonnes of methane a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 378 , 430 , +14% , 412 to 447 // NDC pledges , 377 , 399 , +6% , 380 to 417
+  scope: ~workspace_code=Where is the world headed? · variable=Methane emissions · region=World · ~modelName=GCAM, GEMINI-E3 · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global methane emissions} | How does it change over time? {How do global methane emissions change over time?} | And in the EU? {Show methane emissions in the EU}
+  read as: data | highest | methane emissions | World | - | - | -   [The model wrote: data | highest | methane emissions | World | - | - | -]
+
+5> what can be done about it
+  want: Answers from studies on methane or AFOLU measures.
+[result 344ms] **What the results can show is the effect of policy: global methane emissions in 2050 are about 7% lower under NDC pledges than under current policies.** Across the two models that cover both, the midpoint is 430 million tonnes (range 412 to 447) under current policies and 399 (380 to 417) under NDC pledges [1]. Both models give the higher figure under current policies.
+
+They do not list single measures for this.
+  chart: Global methane emissions million tonnes of methane a year 4 lines: GCAM, current policies; GEMINI-E3, current policies; GCAM, NDC pledges; GEMINI-E3, NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 378 , 430 , +14% , 412 to 447 // NDC pledges , 377 , 399 , +6% , 380 to 417
+  scope: ~workspace_code=Where is the world headed? · variable=Methane emissions · region=World · ~modelName=GCAM, GEMINI-E3 · scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which tools cover this? {Is there a tool about methane emissions?} | Which model is highest in 2050?
+  read as: (fixed route) study:world-headed, variable:Emissions|CH4
