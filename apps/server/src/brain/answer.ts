@@ -14,7 +14,7 @@ import { curatedPage, scenarioLabel } from "../tools/curation.ts";
 import { apps, appCard, libraryPath, namedApps, namedAppTypes, searchApps } from "../tools/apps.ts";
 import { correctSpelling } from "../tools/spelling.ts";
 import type { Results } from "../tools/results.ts";
-import { facetKeys, type StudySelection } from "../shared/types.ts";
+import { facetKeys, type Focus, type StudySelection } from "../shared/types.ts";
 import { facetLabel, filterStudies, inEu, namedFacets, selectionQuery, studies, studyCard, type Study } from "../tools/studies.ts";
 import { buildPlan } from "../turn/analysis.ts";
 import { chartFilters, planPatch, usableChart } from "../turn/chart.ts";
@@ -31,6 +31,7 @@ import { adds, byRules, leastWord, modelsNamed, onlyScope, parseLine, lineOf, pl
 import { asksShare, candidatePaths } from "./variables.ts";
 import type { AgentInput, Retrieve, RunAgent } from "./agent/types.ts";
 import type { CompleteJson } from "./llm.ts";
+import { resolveFocus } from "./focus.ts";
 import { bestLine } from "./pick.ts";
 import { knownScenario, sideOf } from "./side.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
@@ -2543,7 +2544,13 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       agentAnswered = true;
       if (outcome.last) conversation.last = outcome.last;
       if (outcome.draft) conversation.draft = outcome.draft;
-      if (outcome.focus) conversation.focus = [...(conversation.focus ?? []), outcome.focus].slice(-5);
+      const now = outcome.focus;
+      if (now) {
+        // Also a page opened on the way, so that "back to the first study" finds it. A subject that returns moves to the end.
+        const same = (f: Focus) => f.kind === now.kind && (f.id ?? f.title) === (now.id ?? now.title);
+        const { earlier } = resolveFocus(text, conversation, input.context);
+        conversation.focus = [...earlier.filter((f) => !same(f)), now].slice(-5);
+      }
       return outcome.reply;
     } catch (error) {
       if (error instanceof Error && error.message === "The reader left.") throw error;
