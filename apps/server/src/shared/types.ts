@@ -208,6 +208,8 @@ export type Source = {
   /** Site path, or an external address. */
   path?: string;
   url?: string;
+  /** The passage the statement rests on, as the site words it. */
+  quote?: string;
 };
 /** One thing the numbers are about ("Region: EU"). `assumed`: the user did not say it. */
 export type ScopeChip = {

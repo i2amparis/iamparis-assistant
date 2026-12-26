@@ -2557,6 +2557,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (/^(cancel|stop|reset|start over|new chat|clear)[.!]?$/i.test(text)) {
       conversation.last = undefined;
       conversation.draft = undefined;
+      conversation.focus = undefined;
       return { kind: "help", headline: "Done, we start fresh.", text: "What would you like to know?", followups: smallTalk("hello")!.followups };
     }
     // "How does it work" and "studies on that" mean what was just described, not this assistant or more of the same.
