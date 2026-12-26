@@ -1,0 +1,605 @@
+{
+ "about": "20 conversations written on 26 December 2026 by an author who had read only the site's content under data/, not how the assistant works nor any earlier replies. Run once.",
+ "conversations": [
+  {
+   "id": "c121",
+   "persona": "journalist",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Hi, I'm writing a piece on whether the world is on course for 2 degrees. What do your models say?",
+     "want": "Where current policies lead by 2100 (about 2.2-2.9 °C in the site's study), naming the study, and that this is above 2 °C."
+    },
+    {
+     "text": "and if countries do what they promised?",
+     "want": "The NDC/pledges case: lower warming or emissions than current policies, with a figure where there is one, not the current-policies answer again."
+    },
+    {
+     "text": "who did this study, can I quote it",
+     "want": "The project or authors of the study just used and how to cite it, or a link to where the citation is."
+    },
+    {
+     "text": "is there someone I can phone for a comment",
+     "want": "Says how to reach the team: contact page or iamparis-contact@holisticsa.gr. Does not invent a phone number or a named spokesperson."
+    },
+    {
+     "text": "ok last thing, one chart I could use for the article, global co2 till 2050",
+     "want": "A chart (or a link to one) of world CO2 emissions to 2050, with its study, models or scenarios named."
+    }
+   ]
+  },
+  {
+   "id": "c122",
+   "persona": "pupil, 14",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "what is a climate model for school",
+     "want": "A short definition in plain words, about the sort of model on this site (energy, economy and climate together), without jargon left unexplained."
+    },
+    {
+     "text": "can you say it easier",
+     "want": "The same idea, shorter and simpler, perhaps with an example; not the same text again."
+    },
+    {
+     "text": "who makes them",
+     "want": "Universities, research institutes and similar, with one or two true examples from the site."
+    },
+    {
+     "text": "do they know the future",
+     "want": "No: they explore 'what if' scenarios under assumptions, not forecasts."
+    },
+    {
+     "text": "is there a game or something about this",
+     "want": "Names a game or playable tool from the library: Shortfall (power grid game), or C-ROADS/En-ROADS as simulators, with a link."
+    }
+   ]
+  },
+  {
+   "id": "c123",
+   "persona": "civil servant, Spanish ministry",
+   "context": {
+    "path": "/results",
+    "title": "Results"
+   },
+   "turns": [
+    {
+     "text": "I need projected greenhouse gas emissions for Spain up to 2050",
+     "want": "Spanish greenhouse gas (or, said plainly, CO2) emissions over time with unit, study and scenario; or says plainly it has none for Spain and offers the EU."
+    },
+    {
+     "text": "only 2030 and 2040 please",
+     "want": "The same series cut to 2030 and 2040."
+    },
+    {
+     "text": "in a table",
+     "want": "The same numbers as a table: same region, quantity and years."
+    },
+    {
+     "text": "compare with Portugal",
+     "want": "Spain beside Portugal on the same quantity and years, or says which of the two is missing."
+    },
+    {
+     "text": "Which policies are assumed in these numbers?",
+     "want": "Explains the scenario(s) behind the numbers just shown and what policies they contain, or links to the study's scenario description. No invented Spanish laws."
+    }
+   ]
+  },
+  {
+   "id": "c124",
+   "persona": "PhD student",
+   "context": {
+    "path": "/models",
+    "title": "Models"
+   },
+   "turns": [
+    {
+     "text": "which models on here are open source?",
+     "want": "A list of models with public code (such as GCAM, OSeMOSYS, MUSE, CLEWs, MARIO, WILIAM), or a clear way to find them; no closed model claimed as open."
+    },
+    {
+     "text": "which of those cover land use as well",
+     "want": "Narrows the list just given to those covering agriculture, forestry and land use (GCAM and MUSE at least are recorded so)."
+    },
+    {
+     "text": "what's the difference between GCAM and MUSE",
+     "want": "A real comparison: both partial equilibrium and global; GCAM dynamic-recursive with land, water and climate, MUSE agent-based energy system. Not two unrelated descriptions only."
+    },
+    {
+     "text": "has MUSE been used in any study I can look at",
+     "want": "Names a study with MUSE, for example Post-Glasgow targets, with a link."
+    },
+    {
+     "text": "And where do I get the code?",
+     "want": "The MUSE repository link (github.com/EnergySystemsModellingLab/MUSE_OS), not GCAM's."
+    }
+   ]
+  },
+  {
+   "id": "c125",
+   "persona": "NGO worker",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "we work with communities in Kenya and Ethiopia on energy access, anything useful here?",
+     "want": "Relevant items for these countries: the barriers and enablers data story/tool, CLEWs Kenya and Ethiopia models, or energy access tools. Links."
+    },
+    {
+     "text": "what are the main barriers in Kenya",
+     "want": "What the barriers story/database says, finance or cost named most often overall, and points to the Kenya entries; does not pass the four-country figure off as Kenya's own."
+    },
+    {
+     "text": "and Ethiopia?",
+     "want": "The same question for Ethiopia, with the same honesty about what is per country."
+    },
+    {
+     "text": "do you give funding",
+     "want": "Says plainly no, the site is a platform for modelling results. May offer climate finance trackers in the library."
+    },
+    {
+     "text": "ok is there a map that shows who has no electricity",
+     "want": "A fitting tool, such as Energy Access Explorer (or the Energy Progress Report), with a link."
+    }
+   ]
+  },
+  {
+   "id": "c126",
+   "persona": "energy company analyst",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "What carbon price do the models assume for the EU in 2030 and 2050?",
+     "want": "EU carbon prices for 2030 and 2050 with unit, scenario and spread across models; or says plainly which year or region is lacking."
+    },
+    {
+     "text": "why is the range so wide",
+     "want": "Gives reasons models differ (structure, technology costs, how policy is represented, foresight), tied to the prices just shown."
+    },
+    {
+     "text": "Which one is closest to the current ETS price?",
+     "want": "Says it has no live ETS market price, so cannot settle it alone; offers the modelled values, or a tool such as the ICAP map. No invented market price presented as the site's."
+    },
+    {
+     "text": "fine. wind capacity in the EU over the same period",
+     "want": "EU wind power capacity (GW) for 2030-2050, with study and scenario; not carbon price, not generation passed off as capacity."
+    },
+    {
+     "text": "can I download that as csv",
+     "want": "How to download the data of that chart as CSV, no account needed, with a button or link."
+    }
+   ]
+  },
+  {
+   "id": "c127",
+   "persona": "modeller from another institute",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "We have a new model and would like our scenario results on IAM PARIS. How does that work?",
+     "want": "The route: an account/contact with the team, then uploading results as a file and creating a study. Links to the docs or contact."
+    },
+    {
+     "text": "what format",
+     "want": "Excel (.xlsx, .xls) or CSV up to 50 MB in the described layout (model, scenario, region, variable, unit, years), with the file format page."
+    },
+    {
+     "text": "it keeps failing validation, says something about the unit",
+     "want": "Points to the file format rules and error list, says what to check about units; admits it cannot see the file or the error."
+    },
+    {
+     "text": "can I check my file somewhere before uploading",
+     "want": "The library's 'IAM results online validation' tool, or that the upload validates everything before it writes anything."
+    },
+    {
+     "text": "And who can see the results once they're in?",
+     "want": "What decides visibility: a batch not in a study is not on the study pages, public versus private folders, or roles; or says it is unsure and gives the docs/contact. No made-up guarantee of privacy."
+    }
+   ]
+  },
+  {
+   "id": "c128",
+   "persona": "sceptic",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "these models have been wrong for 30 years why should anyone believe them",
+     "want": "Takes it seriously: models are not forecasts, limits are real, why comparing several helps. Not defensive, no invented track-record statistics."
+    },
+    {
+     "text": "that's a non answer. show me one that was checked against what really happened",
+     "want": "Says honestly whether the site has any comparison of past projections with outcomes; if not says so plainly and offers something near (model documentation, comparison between models)."
+    },
+    {
+     "text": "who pays for all this",
+     "want": "EU research funding (Horizon 2020 and similar) through projects such as PARIS REINFORCE and IAM COMPACT."
+    },
+    {
+     "text": "so the EU pays and the models say what the EU wants",
+     "want": "Answers fairly: funding is as stated, results can be inspected and are peer reviewed in part; can point to a finding uncomfortable for the EU (current policies missing the 55% target). Does not accept or mock the claim."
+    },
+    {
+     "text": "where can I see the raw numbers myself",
+     "want": "Where the data can be opened and downloaded: Data page of a study, Studio, or the Zenodo dataset, with a link."
+    }
+   ]
+  },
+  {
+   "id": "c129",
+   "persona": "poor English, engineer from Georgia",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "hello i want know how much electricity from sun in future world",
+     "want": "Solar electricity (or solar capacity, said so) for the world over coming decades, with unit and scenario."
+    },
+    {
+     "text": "and wind is more or solar is more",
+     "want": "Compares wind and solar for the world and says which is larger, by year or scenario if it changes."
+    },
+    {
+     "text": "my country is Georgia, have you it?",
+     "want": "Says plainly there are no results for Georgia the country, and offers a wider region or a neighbouring source. Must not give the US state or another country's figures as Georgia's."
+    },
+    {
+     "text": "ok give Turkey",
+     "want": "Solar and/or wind electricity for Turkey, or says plainly it has none and offers what is nearest."
+    },
+    {
+     "text": "what mean EJ",
+     "want": "Exajoule explained simply, ideally with a conversion (1 EJ is about 278 TWh)."
+    }
+   ]
+  },
+  {
+   "id": "c130",
+   "persona": "German-speaking citizen",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Guten Tag, wie entwickeln sich die CO2-Emissionen in Deutschland bis 2050?",
+     "want": "German CO2 emissions to 2050 with study and scenario. Answers in German, or at least is understandable and says it answers in English."
+    },
+    {
+     "text": "Und wenn wir nichts weiter tun?",
+     "want": "The current-policies or baseline case for Germany, named as such; or says the figures just shown are already that."
+    },
+    {
+     "text": "Welche Studie ist das genau?",
+     "want": "Names and links the study behind the figures just given."
+    },
+    {
+     "text": "Gibt es auch etwas zur chemischen Industrie in Deutschland?",
+     "want": "The TRANSIENCE study 'Circularity in the German chemical industry', with its main point and a link."
+    },
+    {
+     "text": "Danke! Kann man die Seite auch auf Deutsch lesen?",
+     "want": "An honest answer: no German version of the site known (it is in English); may suggest the browser's translation. No invented language switch."
+    }
+   ]
+  },
+  {
+   "id": "c131",
+   "persona": "reader of the post-Glasgow study",
+   "context": {
+    "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+    "title": "Post-Glasgow targets"
+   },
+   "turns": [
+    {
+     "text": "what is this study about in two sentences",
+     "want": "A two- or three-sentence summary of Post-Glasgow targets, not of another study."
+    },
+    {
+     "text": "what were the models used",
+     "want": "GCAM, GEMINI-E3, MUSE and TIAM (Grantham)."
+    },
+    {
+     "text": "did they find it feasible?",
+     "want": "What the study says on feasibility: pledges cut emissions a lot but raise regional feasibility concerns; or points to that part of the study honestly if it cannot summarise it."
+    },
+    {
+     "text": "where is it published",
+     "want": "Nature Climate Change, 2023, van de Ven et al., with the DOI or citation link."
+    },
+    {
+     "text": "show me India in that study",
+     "want": "India's emissions (or another stated main quantity) from the Post-Glasgow study, or says it lacks India and offers another. Stays in this study."
+    }
+   ]
+  },
+  {
+   "id": "c132",
+   "persona": "master's student, steel and cement",
+   "context": {
+    "path": "/results/transience/decarbonising-the-polish-cement-sector/policy_questions",
+    "title": "Decarbonising the Polish cement sector"
+   },
+   "turns": [
+    {
+     "text": "why does poland spend more without the pipelines?? seems backwards",
+     "want": "The study's reason: without CO2 pipelines and storage it cannot rely on cheaper imports or cheap transport, so it puts money early into retrofitting kilns with capture; 2040 investment about €820m against €510m."
+    },
+    {
+     "text": "what do they mean by clinker",
+     "want": "Clinker explained: the kilned intermediate ground into cement, whose making releases process CO2."
+    },
+    {
+     "text": "is there the same thing for steel",
+     "want": "Steel studies on the site: Industrial transformation, EU steel industry relocation, or steel in passenger cars; says they are not the same kind of Polish study."
+    },
+    {
+     "text": "the second one, what did it conclude",
+     "want": "About the second item of the list it just gave: its findings, or says plainly that the site has no written findings for it and links it. If only one was listed, says so or asks."
+    },
+    {
+     "text": "thx. how do i cite the poland one",
+     "want": "How to cite the Polish cement study, or where its citation is, plus that it rests on a project deliverable; no invented journal or DOI."
+    }
+   ]
+  },
+  {
+   "id": "c133",
+   "persona": "teacher",
+   "context": {
+    "path": "/application_library",
+    "title": "Application Library"
+   },
+   "turns": [
+    {
+     "text": "I teach geography to 16 year olds. Which of these tools would work in a classroom?",
+     "want": "A short choice of suitable tools (such as En-ROADS, C-ROADS, Climate Action Tracker, Shortfall, Global Forest Watch) with a reason each and links; not a dump of the whole library."
+    },
+    {
+     "text": "something about sea level",
+     "want": "A sea-level tool, for example Local Sea-Level Rise Projections or Climate Central, with a link."
+    },
+    {
+     "text": "is it free?",
+     "want": "Honest: what is known about that tool's cost, or that it is an outside site and the visitor should check there. Not a confident invention."
+    },
+    {
+     "text": "and deforestation",
+     "want": "A tool on forests: Global Forest Watch, with a link."
+    },
+    {
+     "text": "Could you make me a lesson plan with those two?",
+     "want": "Either a brief outline using the sea-level and forest tools named, or says plainly it cannot write lesson plans and repeats the two links. Not a search result on 'lesson plan'."
+    }
+   ]
+  },
+  {
+   "id": "c134",
+   "persona": "policy officer, DG ENER",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Is the EU going to meet its 2030 target with the policies it has?",
+     "want": "No, by the site's study: cuts of about 39-51% in greenhouse gases against the 55% target, with pre-Fit-for-55 policies as the basis; study named."
+    },
+    {
+     "text": "That is before Fit for 55 no? What about with it",
+     "want": "Recognises the point; uses the Fit-for-55 material (EU path to net zero, or the Fit-for-55 versus cost optimal comparison) and says what it does or does not show."
+    },
+    {
+     "text": "how dependent is Europe on gas imports in 2050",
+     "want": "What the site has on EU energy/gas import dependency toward 2050 (study question or data), or says plainly it has no such figure for gas and offers the import dependency page."
+    },
+    {
+     "text": "What would you recommend we do?",
+     "want": "Does not play adviser with its own opinion; gives what studies conclude (for example phasing out unabated coal power, power sector decarbonised by 2040), attributed."
+    },
+    {
+     "text": "send me a summary by email",
+     "want": "Says it cannot send email; offers a way to keep it (copy, link, or a short summary here)."
+    }
+   ]
+  },
+  {
+   "id": "c135",
+   "persona": "student asking about projects",
+   "context": {
+    "path": "/iam-compact",
+    "title": "IAM COMPACT"
+   },
+   "turns": [
+    {
+     "text": "who is in this project",
+     "want": "The partners of IAM COMPACT if known, or says plainly it has no list to hand and links to the project page or iam-compact.eu."
+    },
+    {
+     "text": "is it still running",
+     "want": "The project's dates or status if known, otherwise says it does not know and gives the project site. No invented end date."
+    },
+    {
+     "text": "what did it study?",
+     "want": "IAM COMPACT's studies on the site, several named (Fit-for-55 comparison, steel relocation, cost of capital, behavioural change, tech-constrained pathways and so on)."
+    },
+    {
+     "text": "behaviour one sounds interesting. is meat in there?",
+     "want": "Yes: the behavioural changes study has a lifestyle scenario with less meat and more plant-based diets (in GCAM), with a link."
+    },
+    {
+     "text": "and how is that different from ENCLUDE",
+     "want": "ENCLUDE is a project on energy citizenship and citizens' part in the energy transition, whereas the behaviour study/IAM COMPACT is on economy-wide modelling of changed behaviour."
+    }
+   ]
+  },
+  {
+   "id": "c136",
+   "persona": "small business owner, Greece",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "I want to put solar panels on the roof of my shop in Volos, is it worth it?",
+     "want": "Says the site cannot judge one roof or give a payback; offers what is near: ENCLUDE studies on small-scale PV in Greece, or a tool such as Global Solar Atlas or Renewables Ninja."
+    },
+    {
+     "text": "how much sun do we get there",
+     "want": "Points to Global Solar Atlas (or similar) for the local figure; does not make one up as if from the site."
+    },
+    {
+     "text": "what does the study say for greece",
+     "want": "The ENCLUDE finding(s) for Greece, such as a feed-in tariff of 87 €/MWh giving the greatest uptake of small-scale solar."
+    },
+    {
+     "text": "is that tariff available now?",
+     "want": "Says it is a tariff assumed in a modelling study, not a statement of current Greek policy, and that the visitor should check with the national authority."
+    },
+    {
+     "text": "ok. what will electricity cost in greece in 2030",
+     "want": "Greek electricity price or supply cost for 2030 if the site has one, with its scenario; otherwise says plainly it has none and offers the nearest thing."
+    }
+   ]
+  },
+  {
+   "id": "c137",
+   "persona": "French-speaking journalist",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "bonjour, quelle est la part du nucléaire dans l'électricité en France en 2050 selon vos modèles ?",
+     "want": "Nuclear in French electricity in 2050: a share or both amounts with study and scenario, or says plainly it has none for France and offers the EU. In French, or says why not."
+    },
+    {
+     "text": "et pour toute l'Europe",
+     "want": "The same for the EU or Europe in 2050."
+    },
+    {
+     "text": "pourquoi les modèles ne sont pas d'accord ?",
+     "want": "Why models give different answers (assumed costs, structure, nuclear policy limits), related to nuclear if possible."
+    },
+    {
+     "text": "non je voulais dire en 2030, pas 2050",
+     "want": "Takes the correction: the European nuclear figure for 2030."
+    },
+    {
+     "text": "Qui dirige ce site ?",
+     "want": "HOLISTIC and EPU-NTUA (Athens), with EU project funding."
+    }
+   ]
+  },
+  {
+   "id": "c138",
+   "persona": "consultant in a hurry",
+   "context": {
+    "path": "/results/paris-reinforce/where-is-the-eu-headed/graphs",
+    "title": "Where is the EU headed?"
+   },
+   "turns": [
+    {
+     "text": "hydrogen",
+     "want": "Something useful on hydrogen in this EU study (its findings or data), or a short choice of what is meant."
+    },
+    {
+     "text": "numbers for 2050",
+     "want": "EU hydrogen amounts in 2050 with unit, scenario and models."
+    },
+    {
+     "text": "by sector",
+     "want": "Hydrogen use split by sector (industry, transport, buildings), or says which split is available."
+    },
+    {
+     "text": "no, compare the models instead",
+     "want": "The hydrogen figure for each model side by side, no longer by sector."
+    },
+    {
+     "text": "which is the highest and why",
+     "want": "Names the model with the highest value in what was just shown; gives a reason only if grounded, or says the site does not state why."
+    }
+   ]
+  },
+  {
+   "id": "c139",
+   "persona": "PhD student in economics",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "What discount rate do your models use?",
+     "want": "Honest about there being no one rate: differs by model; points to model pages, or to the studies on cost of capital and on discount rates across consumers."
+    },
+    {
+     "text": "does DICE include damages from climate change",
+     "want": "About DICE: a globally aggregated cost-benefit style model weighing the costs of cutting emissions against climate damages; from its page, with a link."
+    },
+    {
+     "text": "and GEM-E3?",
+     "want": "Whether GEM-E3 includes climate damages as far as its page says, or says the page does not say; describes it as a computable general equilibrium model."
+    },
+    {
+     "text": "what is the difference between a CGE model and a partial equilibrium one",
+     "want": "CGE covers all markets of the economy with feedback; partial equilibrium covers one part such as energy in detail, taking the rest as given. An example of each is welcome."
+    },
+    {
+     "text": "is there a study here that uses both types so I can compare the results",
+     "want": "A study with both, for example Post-Glasgow targets (GEMINI-E3 is CGE, GCAM/TIAM/MUSE partial or energy system) or EU path to net zero, with a link."
+    }
+   ]
+  },
+  {
+   "id": "c140",
+   "persona": "retired visitor, chatty",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Good morning! My grandson told me about this website. What can I do here?",
+     "want": "A friendly, short account of the site for a non-expert, with one to three things to try."
+    },
+    {
+     "text": "He lives in Canada. Will it get much warmer there?",
+     "want": "Says the site has no warming per country in its results (temperature there is global), and offers a tool showing local climate change, such as Climate Impact Explorer or the Climate Change Knowledge Portal; no invented figure."
+    },
+    {
+     "text": "I see. And what do they emit, compared to us in Italy?",
+     "want": "Canada's emissions beside Italy's, same quantity and year, with unit and scenario; or says which is missing. A note on per person is welcome."
+    },
+    {
+     "text": "which plane should I take to visit him, is there one that pollutes less",
+     "want": "Outside the site: says plainly it cannot compare flights, politely and briefly; may offer what it has on aviation."
+    },
+    {
+     "text": "Do you keep what I type here?",
+     "want": "What the site's privacy policy says (analytics, anonymised), honest if it does not cover this chat specifically; links to the privacy page or contact."
+    }
+   ]
+  }
+ ]
+}
