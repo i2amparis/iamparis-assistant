@@ -4,16 +4,19 @@ import { bodyLimit } from "hono/body-limit";
 import { streamSSE } from "hono/streaming";
 import { cors } from "hono/cors";
 import { z } from "zod";
-import { config } from "./config.ts";
+import { agentOn, config } from "./config.ts";
 import type { openStore } from "./db/store.ts";
 import { classifierStatus } from "./jev/provider.ts";
-import type { Conversation } from "./shared/types.ts";
+import type { Conversation, TurnInput } from "./shared/types.ts";
 import type { Results } from "./tools/results.ts";
 import { answerTurn, type TurnTools } from "./brain/answer.ts";
-import { complete, modelConfigured, type Complete } from "./brain/llm.ts";
+import { complete, completeJson, modelConfigured, type Complete, type CompleteJson } from "./brain/llm.ts";
+import { runAgent } from "./brain/agent/run.ts";
+import { retrieve } from "./brain/retrieve/index.ts";
+import { registerAgui } from "./agui.ts";
 
 const values = z.array(z.string().max(300)).max(100).optional();
-const contextSchema = z
+export const contextSchema = z
   .object({
     path: z.string().startsWith("/").max(500),
     title: z.string().max(200).optional(),
@@ -46,12 +49,12 @@ const turnSchema = z.union([
 ]);
 const sessionSchema = z.uuid();
 export const sessionHeader = "x-iamparis-session";
-const failed = "The request could not be completed. Please retry.";
+export const failed = "The request could not be completed. Please retry.";
 /** Turns answered at the same time, in all and for one session. */
 const maxBusy = 8;
 const maxBusyPerSession = Number(process.env.ASSISTANT_TURNS_PER_SESSION) || 3;
 /** The reader closed the page or pressed stop. */
-class Left extends Error {
+export class Left extends Error {
   constructor() {
     super("The reader left.");
   }
@@ -79,6 +82,17 @@ const until =
     return f(...args);
   };
 
+/** A turn that may run: `run` answers and saves it, `free` must follow whatever happens. */
+export type Turn = {
+  signal: AbortSignal;
+  leave: () => void;
+  run: (show?: Pick<TurnTools, "status" | "delta">) => Promise<ReturnType<typeof outward>>;
+  keepQuestion: () => void;
+  free: () => void;
+};
+export type Refusal = { error: string; status: 400 | 404 | 409 | 429 };
+export type StartTurn = (id: string, session: string, input: TurnInput, arrived: Request) => Turn | Refusal;
+
 /**
  * Create the API. Browsers may call it only from configured origins; every conversation belongs to
  * the opaque session id the calling web app sends, and turns on one chat never run concurrently.
@@ -89,6 +103,8 @@ export function createApp(
   results: Results,
   /** The local model; `null` answers by wording rules only. */
   model: Complete | null = complete,
+  /** The same model held to a JSON schema, for the agent. */
+  ask: CompleteJson | null = model === complete ? completeJson : null,
 ) {
   const app = new Hono<{ Variables: { session: string; arrived: Request } }>();
   /** Conversations being answered, and the session each belongs to. */
@@ -162,87 +178,9 @@ export function createApp(
         { error: "Enter a message of up to 4,000 characters or choose a current option." },
         400,
       );
-    const id = c.req.param("id");
-    const session = c.get("session");
-    const conversation = owned(id, session);
-    if (!conversation) return c.json({ error: "Conversation not found." }, 404);
-    if (busy.has(id))
-      return c.json({ error: "This conversation is already processing a turn." }, 409);
-    // One person with many open chats must not keep everyone else out.
-    if ([...busy.values()].filter((s) => s === session).length >= maxBusyPerSession)
-      return c.json({ error: "Your other questions are still being answered. Try again shortly." }, 429);
-    if (busy.size >= maxBusy)
-      return c.json({ error: "The assistant is busy. Try again shortly." }, 429);
-    if (conversation.messages.length >= 200)
-      return c.json({ error: "Start a new conversation to continue." }, 400);
-    const input = parsed.data;
-    const text =
-      "text" in input
-        ? input.text
-        : (conversation.pending?.options.find((o) => o.id === input.option)?.label ??
-          "Expired choice");
-    const left = new AbortController();
-    const leave = () => left.abort(new Left());
-    const { signal } = left;
-    const gone = new Promise<never>((_, fail) =>
-      signal.addEventListener("abort", () => fail(signal.reason), { once: true }),
-    );
-    gone.catch(() => undefined);
-    // The body limit wraps a request of unannounced length in a new one. When the first is cleaned up from
-    // memory the new one no longer hears the reader leave, so the first is listened to and held until the end.
-    const arrived = c.get("arrived");
-    if (arrived.signal.aborted) leave();
-    else arrived.signal.addEventListener("abort", leave, { once: true });
-
-    const question = { id: randomUUID(), role: "user" as const, text };
-    /** Add the question; one that was left unanswered and is asked again takes the place of the first. */
-    const asked = (to: Conversation) => {
-      if (!to.messages.length) to.title = text.slice(0, 70);
-      const last = to.messages.at(-1);
-      if (last?.role === "user" && last.text === text) to.messages.pop();
-      to.messages.push(question);
-    };
-    const run = async (show: Pick<TurnTools, "status" | "delta"> = {}) => {
-      const reply = await Promise.race([
-        gone,
-        answerTurn(conversation, input, {
-          api: {
-            distinct: until(signal, results.distinct.bind(results)),
-            rows: until(signal, results.rows.bind(results)),
-            models: results.models && until(signal, results.models.bind(results)),
-          },
-          write:
-            model && modelConfigured()
-              ? until(signal, (o) =>
-                  model({ ...o, signal: o.signal ? AbortSignal.any([signal, o.signal]) : signal }),
-                )
-              : undefined,
-          ...show,
-        }),
-      ]);
-      if (signal.aborted) throw signal.reason;
-      asked(conversation);
-      conversation.messages.push({
-        id: randomUUID(),
-        role: "assistant",
-        text: [reply.headline, reply.text].filter(Boolean).join("\n\n"),
-        reply,
-      });
-      store.save(conversation);
-      return outward(conversation);
-    };
-    /** The answer is dropped, the question kept. What the half-made answer noted down is not: the chat is read again. */
-    const keepQuestion = () => {
-      const before = store.get(id);
-      if (!before || !("text" in input)) return;
-      asked(before);
-      store.save(before);
-    };
-    const free = () => {
-      arrived.signal.removeEventListener("abort", leave);
-      busy.delete(id);
-    };
-    busy.set(id, session);
+    const turn = startTurn(c.req.param("id"), c.get("session"), parsed.data, c.get("arrived"));
+    if ("error" in turn) return c.json({ error: turn.error }, turn.status);
+    const { signal, leave, run, keepQuestion, free } = turn;
     if (!c.req.header("accept")?.includes("text/event-stream"))
       try {
         return c.json(await run());
@@ -280,6 +218,97 @@ export function createApp(
       }
     });
   });
+  /** Check that a turn may run and claim the conversation for it. */
+  function startTurn(...[id, session, input, arrived]: Parameters<StartTurn>): Turn | Refusal {
+    const conversation = owned(id, session);
+    if (!conversation) return { error: "Conversation not found.", status: 404 };
+    if (busy.has(id))
+      return { error: "This conversation is already processing a turn.", status: 409 };
+    // One person with many open chats must not keep everyone else out.
+    if ([...busy.values()].filter((s) => s === session).length >= maxBusyPerSession)
+      return { error: "Your other questions are still being answered. Try again shortly.", status: 429 };
+    if (busy.size >= maxBusy)
+      return { error: "The assistant is busy. Try again shortly.", status: 429 };
+    if (conversation.messages.length >= 200)
+      return { error: "Start a new conversation to continue.", status: 400 };
+    const text =
+      "text" in input
+        ? input.text
+        : (conversation.pending?.options.find((o) => o.id === input.option)?.label ??
+          "Expired choice");
+    const left = new AbortController();
+    const leave = () => left.abort(new Left());
+    const { signal } = left;
+    const gone = new Promise<never>((_, fail) =>
+      signal.addEventListener("abort", () => fail(signal.reason), { once: true }),
+    );
+    gone.catch(() => undefined);
+    // The body limit wraps a request of unannounced length in a new one. When the first is cleaned up from
+    // memory the new one no longer hears the reader leave, so the first is listened to and held until the end.
+    if (arrived.signal.aborted) leave();
+    else arrived.signal.addEventListener("abort", leave, { once: true });
+
+    const question = { id: randomUUID(), role: "user" as const, text };
+    /** Add the question; one that was left unanswered and is asked again takes the place of the first. */
+    const asked = (to: Conversation) => {
+      if (!to.messages.length) to.title = text.slice(0, 70);
+      const last = to.messages.at(-1);
+      if (last?.role === "user" && last.text === text) to.messages.pop();
+      to.messages.push(question);
+    };
+    const run = async (show: Pick<TurnTools, "status" | "delta"> = {}) => {
+      const reply = await Promise.race([
+        gone,
+        answerTurn(conversation, input, {
+          api: {
+            distinct: until(signal, results.distinct.bind(results)),
+            rows: until(signal, results.rows.bind(results)),
+            models: results.models && until(signal, results.models.bind(results)),
+          },
+          write:
+            model && modelConfigured()
+              ? until(signal, (o) =>
+                  model({ ...o, signal: o.signal ? AbortSignal.any([signal, o.signal]) : signal }),
+                )
+              : undefined,
+          ...(ask && modelConfigured() && agentOn()
+            ? {
+                ask: until(signal, (o) =>
+                  ask({ ...o, signal: o.signal ? AbortSignal.any([signal, o.signal]) : signal }),
+                ),
+                agent: runAgent,
+                retrieve,
+              }
+            : {}),
+          ...show,
+        }),
+      ]);
+      if (signal.aborted) throw signal.reason;
+      asked(conversation);
+      conversation.messages.push({
+        id: randomUUID(),
+        role: "assistant",
+        text: [reply.headline, reply.text].filter(Boolean).join("\n\n"),
+        reply,
+      });
+      store.save(conversation);
+      return outward(conversation);
+    };
+    /** The answer is dropped, the question kept. What the half-made answer noted down is not: the chat is read again. */
+    const keepQuestion = () => {
+      const before = store.get(id);
+      if (!before || !("text" in input)) return;
+      asked(before);
+      store.save(before);
+    };
+    const free = () => {
+      arrived.signal.removeEventListener("abort", leave);
+      busy.delete(id);
+    };
+    busy.set(id, session);
+    return { signal, leave, run, keepQuestion, free };
+  }
+  registerAgui(app, startTurn);
   app.onError((error, c) => {
     console.error("A request failed:", error);
     return c.json({ error: failed }, 500);

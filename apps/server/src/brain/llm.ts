@@ -24,6 +24,23 @@ export type CompleteOptions = {
 /** Write text with the local model. Rejects when it is not reachable; callers then use rules. */
 export type Complete = (options: CompleteOptions) => Promise<Completion>;
 
+export type JsonOptions = {
+  /** The fixed part first: Ollama keeps it evaluated between turns. */
+  system: string;
+  messages: { role: "user" | "assistant"; content: string }[];
+  /** JSON schema the reply is held to while it is written. */
+  schema: Record<string, unknown>;
+  maxTokens?: number;
+  signal?: AbortSignal;
+  timeout?: number;
+};
+/**
+ * A reply in the shape of a JSON schema. Addressed as a chat this model thinks aloud, and its own
+ * tool calling chose right in 1 of 12 trials; held to a schema it did in 12 of 12 (docs/assistant-v2/AGENT.md).
+ * It can still garble digits ("2:50" for 2050): never take a number from it that nobody wrote.
+ */
+export type CompleteJson = (options: JsonOptions) => Promise<Omit<Completion, "confidence">>;
+
 /** Whether a generating model is configured at all (`manual` turns it off). */
 export const modelConfigured = () => providerSettings().provider === "ollama";
 
@@ -46,6 +63,28 @@ const inert = (text: string) => text.replace(/<\|/g, "< |").replace(/<\/?think>/
  * turns (on the CPU server that saves 11 of 15 seconds).
  */
 export const complete: Complete = async (options) => {
+  return request(
+    "/api/generate",
+    {
+      raw: true,
+      logprobs: true,
+      prompt: `${options.system}\n${inert(options.user)}\n${options.prefill ?? ""}`,
+    },
+    options,
+  );
+};
+export const completeJson: CompleteJson = async ({ system, messages, schema, ...options }) =>
+  request(
+    "/api/chat",
+    {
+      think: false,
+      format: schema,
+      messages: [{ role: "system", content: system }, ...messages.map((m) => ({ ...m, content: inert(m.content) }))],
+    },
+    { maxTokens: 200, ...options },
+  );
+type RequestOptions = Pick<CompleteOptions, "stop" | "maxTokens" | "temperature" | "onText" | "signal" | "timeout">;
+async function request(path: string, body: Record<string, unknown>, options: RequestOptions): Promise<Completion> {
   const settings = providerSettings();
   if (settings.provider !== "ollama") throw new Error("No local model is configured.");
   if (Date.now() < restUntil) throw new Error("The local model did not answer lately.");
@@ -67,18 +106,16 @@ export const complete: Complete = async (options) => {
   if (options.signal?.aborted) stop();
   try {
     limit.signal.throwIfAborted();
-    const response = await fetch(`${settings.baseURL.replace(/\/$/, "")}/api/generate`, {
+    const response = await fetch(`${settings.baseURL.replace(/\/$/, "")}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       redirect: "error",
       signal: limit.signal,
       body: JSON.stringify({
         model: settings.model,
-        raw: true,
+        ...body,
         stream: true,
         keep_alive: -1,
-        logprobs: true,
-        prompt: `${options.system}\n${inert(options.user)}\n${options.prefill ?? ""}`,
         options: {
           temperature: options.temperature ?? 0,
           num_predict: options.maxTokens ?? 60,
@@ -97,14 +134,16 @@ export const complete: Complete = async (options) => {
       if (!line.trim()) return;
       const part = JSON.parse(line) as typeof last & {
         response?: string;
+        message?: { content?: string };
         error?: string;
         logprobs?: { logprob: number }[];
       };
       if (part.error) throw new Error("The local model did not answer.");
       if (!text && part.logprobs?.[0]) confidence = Math.exp(part.logprobs[0].logprob);
-      if (part.response) {
-        text += part.response;
-        options.onText?.(part.response);
+      const piece = part.response ?? part.message?.content;
+      if (piece) {
+        text += piece;
+        options.onText?.(piece);
       }
       last = part;
     };
@@ -135,4 +174,4 @@ export const complete: Complete = async (options) => {
     clearTimeout(timer);
     options.signal?.removeEventListener("abort", stop);
   }
-};
+}

@@ -322,6 +322,25 @@ export type Reply = {
   trace: Decision[];
 };
 export type Message = { id: string; role: "user" | "assistant"; text: string; reply?: Reply };
+/** What the conversation is about now, kept by code (brain/focus.ts). */
+export type Focus = {
+  kind: "study" | "model" | "project" | "tool" | "concept" | "data" | "page";
+  /** Study code, model id, project slug, library id or concept id. */
+  id?: string;
+  /** As a visitor would name it. */
+  title: string;
+  path?: string;
+  /** Limits of the numbers under discussion. */
+  topic?: string;
+  places?: string[];
+  models?: string[];
+  scenarios?: string[];
+  years?: string[];
+  /** What the last list showed, in order, for "the second one". */
+  listed?: { kind: Focus["kind"]; id?: string; title: string }[];
+  /** Who set it: the open page, the visitor's words, or an answer. */
+  by: "page" | "visitor" | "answer";
+};
 export type Conversation = {
   id: string;
   /** Opaque per-browser id shared with the web app; only that session can read the chat. */
@@ -338,6 +357,8 @@ export type Conversation = {
   last?: { line: string; study?: string; model?: string; places?: string[]; /** The question that ranked countries, while its answer is under discussion. */ ranking?: string; /** "person", or the share asked for without its place and year: kept until another measure is asked. */ measure?: string };
   /** The model last described, so "who developed it?" can be answered. */
   subject?: { kind: "model"; id: string };
+  /** What the conversation is about, newest last; at most five. */
+  focus?: Focus[];
 };
 export type TurnInput = ({ text: string } | { token: string; option: string }) & {
   context?: PageContext;

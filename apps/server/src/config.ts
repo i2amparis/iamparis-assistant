@@ -1,3 +1,5 @@
+/** The agent that reads the whole conversation (brain/agent). Read at each turn, so tests can switch it. */
+export const agentOn = () => process.env.ASSISTANT_AGENT === "on";
 export const config = {
   /** Healthy lookups take 0.1 s, the slowest of 224 took 1.3 s (evals/modes). */
   apiTimeout: 12000,

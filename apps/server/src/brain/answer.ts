@@ -29,6 +29,8 @@ import { noAnswer, rewrite, speaksTo } from "./rewrite.ts";
 import { smallTalk, starters } from "./talk.ts";
 import { adds, byRules, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
 import { asksShare, candidatePaths } from "./variables.ts";
+import type { AgentInput, Retrieve, RunAgent } from "./agent/types.ts";
+import type { CompleteJson } from "./llm.ts";
 import { bestLine } from "./pick.ts";
 import { knownScenario, sideOf } from "./side.ts";
 import { excerpt, splitHeadline, writeAnswer } from "./write.ts";
@@ -44,6 +46,13 @@ export type TurnTools = {
   delta?: (text: string, headline?: boolean) => void;
   /** The message was written out as a full question already (brain/rewrite.ts). */
   whole?: boolean;
+  /** The local model held to a JSON schema; without it the agent does not run. */
+  ask?: CompleteJson;
+  /** The agent before the wording rules (brain/agent); undefined when it is switched off. */
+  agent?: RunAgent;
+  retrieve?: Retrieve;
+  /** The reading of the message, when the agent made it: only the act is carried out. */
+  request?: Request;
 };
 type Draftless = Omit<Reply, "trace">;
 
@@ -2515,6 +2524,34 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return reply;
   }
 
+  /** Whether the agent gave the answer; then nothing below replaces it. */
+  let agentAnswered = false;
+  /** The agent reads the whole conversation and looks things up; undefined when it has nothing better. */
+  async function byAgent(): Promise<Draftless | undefined> {
+    if (!tools.agent || !tools.ask || !tools.retrieve || tools.whole) return undefined;
+    // A click never depends on how the model reads it.
+    if (conversation.messages.at(-1)?.reply?.followups?.some((f) => f.text === typed)) return undefined;
+    const native: AgentInput["native"] = async (question, request) => {
+      const own: Conversation = { ...conversation, messages: [], last: undefined, draft: undefined };
+      const { trace: steps, ms: _ms, ...reply } = await answerTurn(own, { ...input, text: question } as TurnInput, { ...tools, whole: true, request });
+      trace.push(...steps);
+      return reply.kind === "error" ? undefined : { reply, last: own.last, draft: own.draft };
+    };
+    try {
+      const outcome = await tools.agent({ text, conversation, context: input.context, chart, api, ask: tools.ask, write: tools.write, retrieve: tools.retrieve, status, delta: tools.delta, trace, native });
+      if (!outcome) return undefined;
+      agentAnswered = true;
+      if (outcome.last) conversation.last = outcome.last;
+      if (outcome.draft) conversation.draft = outcome.draft;
+      if (outcome.focus) conversation.focus = [...(conversation.focus ?? []), outcome.focus].slice(-5);
+      return outcome.reply;
+    } catch (error) {
+      if (error instanceof Error && error.message === "The reader left.") throw error;
+      trace.push({ subject: "agent", question: "The agent failed; the rules answer.", options: [], probabilities: {}, ms: 0, source: "policy", outcome: "error", reason: error instanceof Error ? error.message : String(error) });
+      return undefined;
+    }
+  }
+
   async function respond(): Promise<Draftless> {
     if (!("text" in input)) return { kind: "answer", headline: "Those choices belong to an earlier version of this chat.", text: "Type your question, or pick one of these.", followups: smallTalk("hello")!.followups };
     if (/^(cancel|stop|reset|start over|new chat|clear)[.!]?$/i.test(text)) {
@@ -2561,6 +2598,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (layout) return fromFaq(layout.faq);
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
+    if (tools.request) return carryOut(tools.request);
+    const planned = await byAgent();
+    if (planned) return planned;
     const named = await onSubject();
     if (named) return named;
     const leant = await leaning();
@@ -2646,6 +2686,10 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       const reply = await inWhole();
       if (reply) return reply;
     }
+    return carryOut(request);
+  }
+
+  async function carryOut(request: Request): Promise<Draftless> {
     switch (request.act) {
       case "data":
       case "study":
@@ -2689,7 +2733,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     };
   }
   // Nothing on the site says it, but the last answer may.
-  if (/^(I could not find an(ything| answer)|No page answers that|The model page of .+ does not say|“.+” does not say this)/.test(answer.headline ?? "")) {
+  if (agentAnswered) {
+    // It has looked everywhere already.
+  } else if (/^(I could not find an(ything| answer)|No page answers that|The model page of .+ does not say|“.+” does not say this)/.test(answer.headline ?? "")) {
     const read = await fromScreen().catch(() => undefined);
     // Read as a follow-up it led nowhere: read it once more as the full question it stands for.
     const whole = read ? undefined : await inWhole().catch(() => undefined);
@@ -2711,7 +2757,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   // The same results again for a different question: say that they do not answer it.
   const asksAgain = conversation.messages.filter((m) => m.role === "user").at(-1)?.text?.trim().toLowerCase() === typed.toLowerCase();
   const saidLately = conversation.messages.filter((m) => m.role === "assistant").slice(-3).map((m) => m.reply?.headline);
-  if (answer.kind === "result" && answer.headline && saidLately.includes(answer.headline) && !asksAgain && !/\b(back|again|return|undo|summar\w+)\b/i.test(text) && (answer.headline === lastSaid || !placesIn(text).length) && !/^(show|open)\b|^(yes|ok)\W*$/i.test(text)) {
+  if (!agentAnswered && answer.kind === "result" && answer.headline && saidLately.includes(answer.headline) && !asksAgain && !/\b(back|again|return|undo|summar\w+)\b/i.test(text) && (answer.headline === lastSaid || !placesIn(text).length) && !/^(show|open)\b|^(yes|ok)\W*$/i.test(text)) {
     // "OK, passenger" after freight: the word nothing here has numbers for.
     const now = conversation.last ? parseLine(conversation.last.line) : undefined;
     const fresh = (now?.topic.toLowerCase().match(/\p{L}{4,}/gu) ?? []).filter((w) => before && !before.topic.toLowerCase().includes(w.slice(0, 5)) && text.toLowerCase().includes(w.slice(0, 5)) && !/^(only|just|from|with|that|this|emissions?|energy|total|show|about|global|world\w*|data|numbers?|biggest|highest|lowest|much|many|sector)$/.test(w));
