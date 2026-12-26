@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   missingName,
   modelStep,
+  modelSubject,
+  pageWords,
   scopeWords,
-  speaksOf,
   subjectWords,
   toolInstead,
   toolNamed,
@@ -140,12 +141,17 @@ describe("names the site does not have", () => {
   ])("leaves alone: %s", (q) => expect(missingName(q)).toBeUndefined());
 });
 
-it("knows when a chart lacks what was asked and a sentence has it", () => {
+it("knows what a question names that a chart does not have", () => {
   const q = "Will heat pumps lower the energy use of homes in Greece?";
   const lacking = uncovered(q, "Final Energy|Residential Energy use of homes Greece");
   expect(lacking).toEqual(["heat", "pumps"]);
-  expect(speaksOf("Heat pumps lower the energy use of homes.", lacking, false)).toBe(true);
-  expect(speaksOf("Homes use a third of all energy.", lacking, true)).toBe(false);
   expect(uncovered("Will hydrogen be green?", "Hydrogen greenhouse")).toEqual(["green"]);
   expect(uncovered("CO2 emissions in the EU in 2050", "Emissions|CO2 EU")).toEqual([]);
+});
+
+it("puts everyday words in the words of the model pages", () => {
+  expect(modelSubject("good for studying jobs")).toBe("employment");
+  expect(modelSubject("farming")).toBe("agriculture");
+  expect(pageWords("How detailed is PROMETHEUS in time?")).toContain("annually");
+  expect(pageWords("What is PROMETHEUS?")).toBe("");
 });

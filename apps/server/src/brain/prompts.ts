@@ -168,3 +168,31 @@ Numbers: 2
 Question: will ships run on batteries?
 Numbers: 0
 ###`;
+
+/** Numbers from the data or the text of a study (brain/side.ts). */
+export const sidePrompt = `A site has two sources. "numbers": a database of model results as charts: emissions, energy use by fuel, electricity, carbon price, GDP, temperature, per country and year. "study": the texts of studies, for reasons, costs of a policy, who gains, conditions, technologies, cities, companies, products and policies. Say which source answers the question.
+
+Question: how much oil will Brazil use in 2040?
+Source: numbers
+Question: is Brazil's wind power growing under current policies
+Source: numbers
+Question: would a ban on gas boilers save families money?
+Source: study
+Question: gdp japan outlook
+Source: numbers
+Question: how much would a tax on plastic cut waste?
+Source: study
+Question: who emits more, Japan or Brazil?
+Source: numbers
+Question: why do ships still need oil?
+Source: study
+Question: can aluminium smelters run on solar power?
+Source: study
+Question: when does the EU reach net zero
+Source: numbers
+Question: which subsidy works best for batteries at home?
+Source: study
+Question: do models agree on coal in Japan?
+Source: numbers
+Question: what do the Paris pledges change for farmers?
+Source: study`;
