@@ -1,0 +1,127 @@
+Reading prompts compared (reading.ts), 25 and 26 December 2026, qwen3:4b on this computer. Nothing was adopted.
+The variants are in reading-variants.ts. The same prompt differs by one or two sentences between runs, and other work
+shared the graphics card, so only medians near 300 ms are the speed of an idle machine. Token counts include the message.
+In the rounds after the first two, a narrower "show me" rule in guard() was in place for every variant, base included;
+it made no difference to the score of today's prompt (90 or 91) and was taken out again.
+
+## Tuning half (106 sentences), by round
+base         right 90 of 106   (first round, before the rule)
+pairs        right 89 of 106
+wide         right 94 of 106   1,579 tokens
+definitions  right 91 of 106
+both         right 88 of 106
+few          right 90 of 106
+countries    right 94 of 106   1,598 tokens
+-- then, second and third run: base 91, 91; wide 95, 95; definitions 92, 93
+--
+lean         right 95 of 106   wrong act 6, ask 0, topic 1, places 4, models 0   prompt 1530 tokens, median 1486 ms
+leanDefined  right 93 of 106   wrong act 8, ask 0, topic 1, places 4, models 0   prompt 1549 tokens, median 1530 ms
+besides      right 92 of 106   wrong act 9, ask 0, topic 1, places 4, models 0   prompt 1528 tokens, median 751 ms
+mixed        right 95 of 106   wrong act 8, ask 0, topic 1, places 2, models 0   prompt 1531 tokens, median 1172 ms
+wide         right 94 of 106   wrong act 8, ask 0, topic 1, places 3, models 0   prompt 1576 tokens, median 1012 ms
+--
+lean2        right 95 of 106   wrong act 8, ask 0, topic 0, places 3, models 0   prompt 1524 tokens, median 937 ms
+lean-bias    right 93 of 106   wrong act 7, ask 0, topic 2, places 4, models 0   prompt 1495 tokens, median 977 ms
+lean-buildings right 96 of 106   wrong act 6, ask 0, topic 1, places 3, models 0   prompt 1500 tokens, median 1097 ms
+--
+lean3        right 95 of 106   wrong act 6, ask 0, topic 1, places 4, models 0   prompt 1494 tokens, median 1156 ms
+lean4        right 95 of 106   wrong act 7, ask 0, topic 1, places 3, models 0   prompt 1462 tokens, median 298 ms
+--
+lean5        right 94 of 106   wrong act 9, ask 0, topic 0, places 3, models 0   prompt 1487 tokens, median 1493 ms
+lean6        right 92 of 106   wrong act 9, ask 0, topic 1, places 4, models 0   prompt 1430 tokens, median 1572 ms
+--
+lean7        right 91 of 106   wrong act 11, ask 0, topic 2, places 3, models 0   prompt 1444 tokens, median 1039 ms
+lean8        right 89 of 106   wrong act 12, ask 0, topic 2, places 3, models 0   prompt 1490 tokens, median 306 ms
+--
+base         right 90 of 106   wrong act 10, ask 0, topic 3, places 4, models 0   prompt 1317 tokens, median 310 ms
+lean-buildings right 95 of 106   wrong act 7, ask 0, topic 1, places 3, models 0   prompt 1504 tokens, median 784 ms
+lean9        right 95 of 106   wrong act 8, ask 0, topic 1, places 2, models 0   prompt 1510 tokens, median 1033 ms
+lean10       right 93 of 106   wrong act 8, ask 0, topic 1, places 4, models 0   prompt 1541 tokens, median 1026 ms
+lean11       right 93 of 106   wrong act 10, ask 0, topic 0, places 3, models 0   prompt 1511 tokens, median 846 ms
+
+## Dev questions (260): act leads to what the reply has to be, place kept
+--
+base: 246 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 1195 ms, 1320 tokens
+lean5: 243 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 1263 ms, 1485 tokens
+lean4: 242 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 1309 ms, 1463 tokens
+lean-buildings: 244 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 335 ms, 1505 tokens
+--
+base: 246 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 346 ms, 1326 tokens
+lean9: 242 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 440 ms, 1513 tokens
+lean10: 243 of 260 dev questions read as an act that leads to what they expect, with their place
+   median 354 ms, 1549 tokens
+
+## The other half (105 sentences), read once, for the best variant
+
+base         right 90 of 105   wrong act 11, ask 0, topic 3, places 2, models 2   prompt 1318 tokens, median 735 ms
+   How can I help the climate?
+      platform | - | climate action | - | - | - | -   [act]
+   Show me the definition of final energy
+      platform | - | definition of final energy | - | - | - | -   [act]
+   Show me how accurate past emissions projections were
+      data | trend | past emissions projections | - | - | - | -   [act]
+   Show me the energy ministry's projects
+      data | trend | energy policy | Greece | - | - | -   [act, topic, places]
+   Any studies in Greek?
+      studies | - | Greek energy policy | Greece | - | - | -   [places]
+   Studies with GCAM
+      studies | - | GCAM | - | - | - | -   [models]
+   Tool to upload my results
+      tool | - | upload results | - | - | - | -   [act]
+   What is in the message?
+      data | trend | - | - | - | - | -   [act]
+   Where are the results from?
+      explain | - | where are the results from | - | - | - | -   [act]
+   Where is my home
+      platform | - | location | - | - | - | -   [topic]
+   Only if Germany cooperates
+      data | trend | CO2 emissions | Germany | Germany | - | -   [act, models]
+   Which one is a better tool, less complicated?
+      explain | - | which model is better | - | - | - | -   [act]
+   Previous version of the report
+      studies | - | previous version of the report | - | - | - | -   [act]
+   What does it say about gas?
+      explain | - | gas | - | - | - | -   [act]
+   Is this free to use?
+      platform | - | using and citing the data | - | - | - | -   [topic]
+lean-buildings right 88 of 105   wrong act 14, ask 0, topic 3, places 2, models 1   prompt 1498 tokens, median 866 ms
+   How can I help the climate?
+      platform | - | how to help the climate | - | - | - | -   [act]
+   Show me the energy ministry's projects
+      data | trend | projects of the energy ministry | - | - | - | -   [act]
+   Any studies in Greek?
+      studies | - | Greek studies | Greece | - | - | -   [places]
+   Studies with GCAM
+      studies | - | GCAM | - | - | - | -   [models]
+   Datasets for my thesis on Greek emissions
+      platform | - | datasets for Greek emissions | - | - | - | -   [act, places]
+   Tool to upload my results
+      tool | - | upload results | - | - | - | -   [act]
+   Where are the projects located?
+      studies | - | projects locations | - | - | - | -   [act]
+   Where are the results from?
+      explain | - | where are the results from | - | - | - | -   [act]
+   I want to see results
+      data | trend | - | - | - | - | -   [act, topic]
+   Is there an Excel file of all studies?
+      study | - | Excel file of all studies | - | - | - | -   [act]
+   Only if Germany cooperates
+      data | trend | CO2 emissions | Germany | - | Germany | -   [act]
+   Which one is a better tool, less complicated?
+      explain | - | which model is better | - | - | - | -   [act]
+   Who has the largest army?
+      chat | - | who has the largest army | - | - | - | -   [act]
+   Which way is faster to change my password?
+      chat | - | small talk | - | - | - | -   [act, topic]
+   Previous version of the report
+      studies | - | previous version of the report | - | - | - | -   [act]
+   What does it say about gas?
+      explain | - | what it says about gas | - | - | - | -   [act]
+   Is this free to use?
+      platform | - | using and citing the data | - | - | - | -   [topic]
