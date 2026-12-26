@@ -1,0 +1,1994 @@
+[
+ {
+  "text": "Do the climate policies we already have stop global warming?",
+  "set": "content A",
+  "label": "either",
+  "before": "numbers",
+  "now": "text",
+  "by": "model"
+ },
+ {
+  "text": "By how much do EU emissions fall by 2030 in the study Where is the EU headed?",
+  "set": "content B",
+  "label": "either",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Who was consulted for the Where is the EU headed study?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to jobs and GDP in Europe under today's climate policies?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "How much do renewables contribute to cutting emissions in the index decomposition study?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How does the index decomposition analysis work?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What about nuclear?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Which measures do most of the work in cutting power sector emissions in Europe?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much could recovery spending help the EU reach its 2030 target in the COVID recovery study?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How did the COVID recovery packages study choose the best technologies?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much does the energy supply sector cut by 2030 in the EU path to net zero study?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How far do power sector emissions fall by 2050 in the study Global impacts of NDCs?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What about transport?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Which countries would export the green iron?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What limits it?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How fast do we need to renovate homes to meet climate goals?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "What is the key number in Transportation Transformation?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What would it take to clean up road transport worldwide?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much capacity does Greece need by 2050 in People-centered national energy systems?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is the decentralised option more expensive?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What feed-in tariff works best in Greece?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How did Decarbonization potentials of energy citizens group the citizens?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Will Greece reach its 2030 target for household solar panels?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Which cities and models are in Power to the People transitions in EU cities?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What do the DECIPHER studies say adaptation costs?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does flooding on our coasts cost and does adaptation help?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What did the comparison of Fit-for-55 and cost optimal scenarios find?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Which renewable energy target does the Fit-for-55 comparison study assume for 2030?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why did they not use the national plans?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is the EU's Fit for 55 package the cheapest way to cut emissions?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the renewables pull effect?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the Smart Energy Europe scenario?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Will high carbon prices drive steel plants out of Europe?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "What did the cost of capital study find?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How did the cost of capital study get its financing costs?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Would cheaper loans help poorer countries build clean energy?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Give me the main figure from Behavioural changes for climate policy",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does it help the climate if people eat less meat and take the bus?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Who took part in the survey?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much biomass can the EU use in Tech-constrained EU pathways to net zero?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much CCS do they allow?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What if Europe cannot get enough solar panels and batteries from abroad?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the main result of the EU-China Bridge baseline?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does research here say about climate cooperation between the EU and China?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much steel can circular measures save in EU cars?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why does it barely change imports?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much virgin PET can reuse and lighter packaging save?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why does reuse need more plastic?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How far do German greenhouse gas emissions fall by 2050 under current policies?",
+  "set": "content A",
+  "label": "either",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Does it push up electricity prices?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does the study “Circularity in the German chemical industry” push up electricity prices?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How low do cement emissions get by 2050 in the Polish cement study?",
+  "set": "content B",
+  "label": "either",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens without pipelines?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much do climate impacts fall in the Port of Rotterdam study?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the difference between NDC and long-term targets scenarios?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does IAM PARIS say about global temperature?",
+  "set": "content B",
+  "label": "either",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Our minister wants to know if climate action costs jobs. What do you have?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is it realistic for Poland to have clean cement?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Could Europe's steel industry move abroad?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What would happen if we stopped cutting down forests?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does a carbon price make glass factories switch to electricity?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "model"
+ },
+ {
+  "text": "Who losses if plastic recycling becomes mandatory?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is hydrogen a realistic option for European industry?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What do the Glasgow promises change by 2050?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What was the result of the post-Glasgow study?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How did they do the study on forests?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Tell me about the Basque industry study",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What are the emissions of Greece in 2030?",
+  "set": "content B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Is going vegetarian good for the climate?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How was it modelled?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Do we need new forests to reach net zero?",
+  "set": "content A",
+  "label": "either",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Who benefits if Greek households install their own solar panels?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Will clean steel cost more?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "model"
+ },
+ {
+  "text": "Is Poland ready to capture CO2 from cement plants?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to European factories if climate rules get stricter?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Are the EU's climate laws strong enough?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How should a government speed a green recovery budget?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Can the paper industry live without gas?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Do reusable bottles save plastic?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does the energy transition need rare metals?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How big a difference would keeping all climate promises make?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How did the Industrial transformation study work?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What did Tech-constrained EU pathways to net zero look at?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How was it done?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the headline number of Decarbonising the Port of Rotterdam?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Which experts were asked in the cost of capital study?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Explain the AFOLU study to me simply",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does the Danish solar study say?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does Gt stand for?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much coal does Germany burn in 2030?",
+  "set": "content B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Would a national pledge be enough to clean up the world's power stations?",
+  "set": "content A",
+  "label": "either",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is it better for Greece to plan its energy central?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What makes solar panels pay off faster in Paris?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is a circular car industry worth the effort?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to the port of Rotterdam when chemicals go green?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Did recovery money after the pandemic help the climate in India?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much of our power sector progress is due to renewables rather than nuclear?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What did the study on energy citizens in Greece and the Netherlands do?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How was the glass industry studies?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What question does Where is the EU headed? answer?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Give me one number from Industrial transformation",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does expensive borrowing hold back green energy?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the ND-GAIN index?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Where can I follow money given to climate funds?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much would a carbon border charge protect European steelmakers?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How many hectares of new forest does the forest study need?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What would Glasgow pledges mean for emissions in 2030?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Does heating homes with heat pumps save money for families?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much do climate pledges cut emissions from industry?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "model"
+ },
+ {
+  "text": "Do circular economy measures reduce steel imports?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is hydrogen in Europe going to be green by 2050?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "What share of cars' steel could be saved?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How do heat pumps help paper mills?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does the Greek energy study recommend central planning?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "GDP loss",
+  "set": "content A",
+  "label": "either",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What are EU emissions in 2050?",
+  "set": "content B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "What if Europe cannot get enough solar panels and batteries from abroad?f5_n.s01",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why do land limits matter for forests as a climate solution?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Do electric cars alone get transport to net zero?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What did the plastic packaging study say about collection rates?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Who pays for household solar in the Dutch case?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to European steelmaking if there is no border tax?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does the Rotterdam study look at hydrogen imports?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Which tariff works best there?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What makes glass factories hard to clean up?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Which is cheaper for Greece, a people-led or a central energy system?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Is nuclear needed for a net zero greenhouse gas emissions Europe?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How much land would carbon-free fuels from biomass take?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "model"
+ },
+ {
+  "text": "What did stakeholders ask for in the EU workshop?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Does recycling chemicals protect Germany from oil prices?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How sure are the studies that coal has to go by 2040?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to European emissions without new policies, according to the EU headed study?",
+  "set": "content B",
+  "label": "either",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why does the Polish cement study talk about pipelines?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does cheaper finance do for solar power in Africa?",
+  "set": "content B",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Which cities could avoid the most CO2 with rooftop solar?",
+  "set": "content A",
+  "label": "text",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How does EnergyPLAN work?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does DIVA say about sea level?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What does carbon neutral mean?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "Why do scenarios assume negative emissions?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is a soft link between models?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "How do researchers check that models agree?",
+  "set": "content A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "What is the difference between current policies and pledges?",
+  "set": "content B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "how much CO2 will the EU emit in 2050?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "What are global CO2 emissions going to be in 2030 under current policies?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "co2 greece 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how much electricity will europe produce from wind in 2040",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "solar capacity EU 2030 GW",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "What carbon price do the models assume for the EU in 2030?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "final energy consumption of the EU in 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "How many people will live on Earth in 2050 according to these models?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Primary Energy|Coal, World, 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how hot will it get by 2100",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "how much coal power is left in India in 2040?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "What would Germany's emissions be in 2030?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "methane emissions worldwide in 2030, please",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "hydrogen production in the EU by 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "nuclear generation EU 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "How much carbon is captured and stored in the EU in 2050?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "what is the US projected to emit in 2050 with current policies",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "China's CO2 in 2030?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "global steel production 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "electricity generation in greece 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how do EU emissions change until 2050?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Is the world's CO2 going up or down?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "show me solar power growth",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "wind power in the EU over time",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "what happens to coal in europe",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "gas demand europe outlook",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "How does the EU carbon price develop up to 2050?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Will we use more or less energy in the future?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Plot final energy in transport for the EU from 2020 to 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "evolution of electricity generation in China",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "India emissions trend",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "by how much do transport emissions fall in the EU by 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "By how much do the EU's industrial CO2 emissions drop between 2020 and 2040?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "graph of oil use worldwide",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "does global temperature keep rising",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "electricity demand growth europe 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "What happens to employment in the EU?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "forest area globally until 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "will the EU reach net zero by 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Are we on track for 1.5 degrees?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "when will global emissions peak?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "does the world stay under 2°C with current policies",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "When does coal disappear from the EU power mix?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Does India reach net zero under current policies by 2050?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "will Germany be climate neutral by 2045?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "do emissions in China go below 5 Gt by 2050 under current policies",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "which country emits the most CO2 in 2050?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Which model gives the lowest EU emissions in 2050?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "highest carbon price for EU in 2050: which model",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "what's the biggest source of electricity in the EU in 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Who pollutes more in 2030, China or the USA?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "which sector cuts emissions the least in the EU?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "model with most solar in the world by 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Compare GCAM and TIAM on global CO2 emissions",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how far apart are the models on EU hydrogen in 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "GEMINI-E3 vs NEMESIS EU emissions",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Do all the models agree that EU emissions go down?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "muse gcam tiam solar world",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "current policies vs NDC pledges global emissions 2050",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "How much difference do the climate pledges make?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "What changes for the EU if it goes for net zero instead of current policies?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "baseline vs current policies world CO2",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "China vs USA CO2 emissions",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "compare germany france and italy emissions",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Where will solar grow faster, India or China?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Is Greece doing better than Spain on emissions?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "emissions EU compared to rest of the world 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "EU CO2 2030 vs 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Compare wind generation in 2020 and 2050 for the EU",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how does transport energy in germany look now and in 2040",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "what's in the 'Where is the EU headed?' study",
+  "set": "dev A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "which scenarios are in the behavioural change study?",
+  "set": "dev B",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "which countries does the EU path to net zero data cover",
+  "set": "dev A",
+  "label": "text",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "same but for solar",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "I just want ONE number for EU emissions in 2030, not a menu",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "Πόσες θα είναι οι εκπομπές CO2 της ΕΕ το 2050;",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "¿Cuánta energía solar tendrá la UE en 2050?",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Wie entwickeln sich die Emissionen in Deutschland bis 2050?",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "what is final energy and how much of it does the EU use in 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "show EU carbon price and tell me why models disagree about it",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "emissions of India and also which studies cover India",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "text",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "ok so um I'm preparing a lesson for tomorrow and I'd like to know, like, roughly how much of our electricity will come from the sun in, say, 2050, for europe I guess",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "emmisions germny 2040 co2",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "hydrgen prodction eu 2050",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "text",
+  "by": "rules"
+ },
+ {
+  "text": "emissions",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "SE elec wind EU27 WWH",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "windmills in europe??",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "how dirty is the air going to be from cars in europe",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "how much forest is there in the world in 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "EU GDP 2040",
+  "set": "dev B",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "top 3 emitters in 2030",
+  "set": "dev A",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "how much CO2 will the EU emit in 2030?",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "electricity generation for the EU to 2050",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "what will global warming be in 2050 under current policies?",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "CO2 emissions France",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "EU carbon price in 2040",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "solar capacity in Spain",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Quick one: global emissions 2050, best and worst case",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "nuclear in France 2050",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "show me emissions for japan",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "transport emissions in Germany",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "Εκπομπές της Ελλάδας το 2030",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "global primary energy from coal",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "how fast does europe quit gas",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "coal in Poland by 2030",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "rules"
+ },
+ {
+  "text": "world co2 under every scenario",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ },
+ {
+  "text": "range of EU emissions in 2040",
+  "set": "new",
+  "label": "numbers",
+  "before": "numbers",
+  "now": "numbers",
+  "by": "model"
+ }
+]

@@ -9,6 +9,8 @@
 - `results/after2.*`: studies, models and tools once more, after tools, models and studies under discussion were recognised by rules (`brain/subject.ts`).
 - `questions.txt` was read while fixing, so its "after" count is flattering. `fresh.txt` and `fresh2.txt` were new when first run and then used for fixes. `fresh3.txt` and `fresh4.txt` are the honest ones: judged on their first run only. `fresh4.txt` was written before the code it tests was opened.
 - `fresh5.txt`: 40 more new questions, run once after sentences were picked instead of written (`pick.md` has that comparison, `results/pick-ab.json` every pair).
+- `results/fresh5-again.*`: the same questions after the choice between numbers and text (`sides.md`), so no longer unseen.
+- `fresh6.txt`: 30 more new questions, run and judged once after that change.
 - `unrelated.txt`: questions a ready answer must not take over, such as "How much garbage does the EU burn?".
 - `search.ts` shows what the search finds for a question, without a model.
 

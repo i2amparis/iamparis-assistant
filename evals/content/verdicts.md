@@ -145,3 +145,51 @@ This is no better than `fresh4` (27 good of 51); the questions differ, so the tw
 - Study questions still get a chart, a list or a neighbouring sentence instead of an answer. The rule that a study's sentence beats a chart changed none of the 44.
 - n.m07 and n.m08 say "the model page does not say" although it does.
 - n.g02 is a false claim by free writing: one cement study is given as the reason for all scenarios.
+
+## fresh5 again, after the choice between numbers and text
+
+Commit dcacc9a. These questions had been read and were used while working on the change, so this score is flattering.
+
+| fresh5 again | Replies | Good | Weak | Wrong |
+|---|---|---|---|---|
+| Studies | 19 | 7 | 4 | 8 |
+| Models | 12 | 10 | 2 | 0 |
+| Tools | 8 | 3 | 2 | 3 |
+| Platform and terms | 5 | 1 | 2 | 2 |
+| All | 44 | 21 | 10 | 13 |
+
+First run: 18, 8, 18. Changed: n.s15 weak to good; n.m05 and n.m08 wrong to good; n.s18, n.m03.2 and n.m07 wrong to weak. n.s04.1, n.s11 and n.s17 no longer lead with an unrelated chart but say that nothing was found, and stay wrong.
+
+## fresh6
+
+30 new questions, written and committed (25045b1) before the change was finished, run once on dcacc9a, judged once, nothing changed afterwards. Four of them are close to what was being fixed: r.m02, r.m04, r.m05, r.m07.
+
+| fresh6 | Replies | Good | Weak | Wrong |
+|---|---|---|---|---|
+| Studies | 16 | 9 | 5 | 2 |
+| Models | 7 | 5 | 0 | 2 |
+| Tools | 4 | 3 | 0 | 1 |
+| Platform and terms | 3 | 3 | 0 | 0 |
+| All | 30 | 20 | 5 | 5 |
+
+Without those four: 17 good, 5 weak, 4 wrong of 26. The questions differ from fresh5, so the two do not measure the change.
+
+Weak:
+- r.s04: nothing found, although no study seems to compare the costs either.
+- r.s08: leaves out that "up to 9%" is for the EU.
+- r.s10: only the closest page.
+- r.s14: names the study on flood damage, not that its text states no cost.
+- r.s15: gives the carbon price that electric furnaces need as their cost.
+
+Wrong:
+- r.s03: nothing found, with cards on cement and cars.
+- r.s06: "The EU loses if it puts limits on steel trade" is a claim the study's text does not make.
+- r.m01: names only OSeMOSYS for water; GCAM and the CLEWs models cover it too.
+- r.m02: says the page of TIAM does not give its time steps, but it does (ten-year periods, six time slices).
+- r.t03: offers a calculator for countries as one for a personal footprint.
+
+The card with numbers is sometimes beside the point: global CO2 emissions for a question about eating less meat (r.s07).
+
+## Development set after the change
+
+`../results/side-try.*`: 379 of 401 turns do what was asked. The last full run before, `truth-fixes`, had 376, but other changes came in between. New failures against it include "Do heat pumps take over in Europe's buildings?", which now gets a page on passenger cars as the closest, and "what blocks climate action in Kenya and Ethiopia?", which gets a page on behavioural change.

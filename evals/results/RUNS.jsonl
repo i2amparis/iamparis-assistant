@@ -1,0 +1,1 @@
+{"name":"side-try","at":"2026-12-26T03:35:36.465Z","commit":"268e12b","uncommitted":["apps/server/src/zz-rw.ts"],"node":"v24.12.0","model":"qwen3:4b","provider":"ollama","script":"run.mjs","set":"dev"}
