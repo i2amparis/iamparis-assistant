@@ -4,6 +4,7 @@
 //   node evals/paths.mjs --map paths-a,paths-b --typed followups     write docs/assistant-v2/PATHWAYS.md from saved walks
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { record } from "./version.mjs";
 
 const { values: args } = parseArgs({
   options: {
@@ -157,6 +158,7 @@ await new Promise((resolve) => {
 });
 mkdirSync(here("./results/"), { recursive: true });
 writeFileSync(here(`./results/${args.name}.json`), JSON.stringify(log, null, 1));
+record(args.name, { script: "paths.mjs", only: args.only, depth: args.depth, steps: log.length });
 const bad = log.filter((l) => l.problems.length);
 const counts = {};
 for (const l of bad) for (const p of l.problems) counts[p.replace(/:.*| \/.*/, "")] = (counts[p.replace(/:.*| \/.*/, "")] ?? 0) + 1;

@@ -1,14 +1,17 @@
 // Hold the conversations of conversations.json with a running assistant and save what it says.
-//   node evals/conversations/run.mjs --api http://127.0.0.1:8794/api [--only c01-c20] [--jobs 4]
+//   node evals/conversations/run.mjs --api http://127.0.0.1:8794/api [--set unseen] [--out transcripts-unseen] [--only c01-c20] [--jobs 4]
 // Writes transcripts/<id>.json (full replies) and transcripts/<id>.txt (to read).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { record } from "../version.mjs";
 const arg = (name, or) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : or);
 const api = arg("--api", "http://127.0.0.1:8794/api");
-const [from, to = from] = arg("--only", "c00-c99").split("-");
+const [from, to = from] = arg("--only", "c00-c999").split("-");
 const here = new URL("./", import.meta.url);
-mkdirSync(new URL("transcripts/", here), { recursive: true });
-const { conversations } = JSON.parse(readFileSync(new URL("conversations.json", here), "utf8"));
-const queue = conversations.filter((c) => c.id >= from && c.id <= to);
+const out = `${arg("--out", "transcripts")}/`;
+mkdirSync(new URL(out, here), { recursive: true });
+const { conversations } = JSON.parse(readFileSync(new URL(`${arg("--set", "conversations")}.json`, here), "utf8"));
+const number = (id) => Number(id.slice(1));
+const queue = conversations.filter((c) => number(c.id) >= number(from) && number(c.id) <= number(to));
 
 const show = (r, ms) => {
   const out = [`[${r.kind} ${ms}ms] ${r.headline ? `**${r.headline}** ` : ""}${r.text}`];
@@ -50,8 +53,9 @@ async function hold(c) {
     const { plan, ...rest } = reply;
     log.push({ said, want: t.want, ms, reply: { ...rest, rows: plan?.rows.length } });
   }
-  writeFileSync(new URL(`transcripts/${c.id}.json`, here), JSON.stringify({ ...c, log }));
-  writeFileSync(new URL(`transcripts/${c.id}.txt`, here), text.join("\n") + "\n");
+  writeFileSync(new URL(`${out}${c.id}.json`, here), JSON.stringify({ ...c, log }));
+  writeFileSync(new URL(`${out}${c.id}.txt`, here), text.join("\n") + "\n");
 }
 const jobs = Math.min(4, Number(arg("--jobs", 4)));
 await Promise.all(Array.from({ length: jobs }, async () => { for (let c; (c = queue.shift()); ) await hold(c).catch((e) => console.log(c.id, e)); }));
+record(out.slice(0, -1), { script: "conversations/run.mjs", set: arg("--set", "conversations"), only: arg("--only") });

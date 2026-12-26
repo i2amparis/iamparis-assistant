@@ -2,6 +2,7 @@
 //   node evals/followups.mjs --api URL [--only numbers,study] [--jobs 6] [--name followups]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { record } from "./version.mjs";
 const { values: args } = parseArgs({ options: { api: { type: "string", default: "http://127.0.0.1:8797/api" }, only: { type: "string" }, jobs: { type: "string", default: "6" }, name: { type: "string", default: "followups" } } });
 
 // after: what was said first (and on which page); want: what the reply to the follow-up must look like.
@@ -68,6 +69,7 @@ const order = Object.keys(after);
 log.sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
 mkdirSync(new URL("./results/", import.meta.url), { recursive: true });
 writeFileSync(new URL(`./results/${args.name}.json`, import.meta.url), JSON.stringify(log, null, 1));
+record(args.name, { script: "followups.mjs", steps: log.length });
 const bad = log.filter((l) => l.problems.length);
 for (const l of bad) console.log(`${l.state} → “${l.text}”: ${l.problems.join("; ")} | ${(l.headline ?? "").slice(0, 170)}`);
 console.log(`${log.length} follow-ups, ${bad.length} with a problem`);

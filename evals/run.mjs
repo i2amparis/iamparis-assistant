@@ -5,6 +5,7 @@
 //   node evals/run.mjs --set dev --verify         check the question file against the live results
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { record, version } from "./version.mjs";
 import { parseArgs } from "node:util";
 import { filtersOf, hasChart, isBareMenu, isV2, prose, specific, universal } from "./checks.mjs";
 
@@ -415,6 +416,7 @@ const summary = {
   set: args.set,
   api: saved?.summary.api ?? args.api,
   at: saved?.summary.at ?? new Date().toISOString(),
+  code: saved ? saved.summary.code : version(),
   turns: turns.length,
   asked: turns.filter(good).length,
   clean: turns.filter(clean).length,
@@ -475,6 +477,7 @@ writeFileSync(
   `{"summary":${JSON.stringify(summary)},\n"cases":[\n${runs.map((r) => JSON.stringify(r)).join(",\n")}\n],\n"clicks":[\n${clicks.map((c) => JSON.stringify(c)).join(",\n")}\n]}\n`,
 );
 writeFileSync(here(`./results/${name}.md`), report);
+if (!saved) record(name, { script: "run.mjs", set: args.set });
 console.log(report.split("## Failures")[0]);
 console.log(
   `${Math.round((performance.now() - started) / 1000)} s. Failures and replies: evals/results/${name}.md and .json`,
