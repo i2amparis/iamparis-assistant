@@ -114,6 +114,11 @@ function isKnown(word: string) {
   return stems.some((stem) => known.has(stem));
 }
 
+/** "dependent" and "independent" are both words: a repair never adds or drops a prefix that turns the meaning round. */
+const opposite = (a: string, b: string) =>
+  /^(in|un|im|ir|il|non|dis|de|re)$/.test(
+    a.endsWith(b) ? a.slice(0, -b.length) : b.endsWith(a) ? b.slice(0, -a.length) : "",
+  );
 const cache = new Map<string, string | undefined>();
 /** The anchor a misspelled word stands for, if exactly one is close enough. */
 function repair(word: string): string | undefined {
@@ -124,6 +129,7 @@ function repair(word: string): string | undefined {
     let best = limit + 1;
     let tie = false;
     for (const anchor of anchors) {
+      if (opposite(word, anchor)) continue;
       const d = distance(word, anchor, limit);
       if (d < best) [found, best, tie] = [anchor, d, false];
       else if (d === best && anchor !== found) tie = true;
