@@ -1,0 +1,3444 @@
+{
+ "_comment": "From the colleague's questions, tune half. ",
+ "questions": [
+  {
+   "id": "col-availability-01",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Which models report CO2 emissions for World?",
+   "want": "Names the models with these results: gcam, gemini, prometheus, muse, tiam, e3me, open-prom",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/\\bgcam/"
+     ],
+     [
+      "/\\bmuse\\b/"
+     ]
+    ]
+   },
+   "source": "qwen-1000/q0321",
+   "adapted": false,
+   "truth": {
+    "models": {
+     "net-zero": [
+      "GCAM",
+      "Gemini-E3"
+     ],
+     "study-1": [
+      "GCAM 7.0",
+      "PROMETHEUS V1"
+     ],
+     "ndcs-impacts": [
+      "GCAM-PR 5.3",
+      "PROMETHEUS V1"
+     ],
+     "post-glasgow": [
+      "GCAM-PR 5.3",
+      "GEMINI-E3 7.0",
+      "MUSE",
+      "TIAM_Grantham"
+     ],
+     "world-headed": [
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "muse"
+     ],
+     "study-3": [
+      "PROMETHEUS V1"
+     ],
+     "eu_china_baseline": [
+      "OPEN-PROM 2.2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-02",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Which models report bioenergy use for China?",
+   "want": "Names the models with these results: gcam, prometheus, muse, 42, e3me, tiam",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/\\bgcam/"
+     ],
+     [
+      "/\\bmuse\\b/"
+     ]
+    ]
+   },
+   "source": "qwen-1000/q0327",
+   "adapted": false,
+   "truth": {
+    "models": {
+     "afolu": [
+      "GCAM-PR 7.0"
+     ],
+     "ndcs-impacts": [
+      "GCAM-PR 5.3",
+      "PROMETHEUS V1"
+     ],
+     "post-glasgow": [
+      "GCAM-PR 5.3",
+      "MUSE"
+     ],
+     "world-headed": [
+      "42",
+      "e3me",
+      "gcam",
+      "muse",
+      "tiam"
+     ],
+     "study-1": [
+      "GCAM 7.0",
+      "PROMETHEUS V1"
+     ],
+     "study-3": [
+      "PROMETHEUS V1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-05",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "In the study Where is the world headed, which models have methane emissions for the World?",
+   "want": "Names the models with these results in that study: gcam, gemini",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/\\bgcam/"
+     ],
+     [
+      "/\\bgemini/"
+     ]
+    ],
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bmuse\\b(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/",
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\btiam(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/",
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\be3me(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/",
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bices(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/",
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bprometheus(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "qwen-unique-200/q067 (scoped)",
+   "adapted": true,
+   "truth": {
+    "models": {
+     "world-headed": [
+      "gcam",
+      "gemini_e3"
+     ]
+    }
+   },
+   "sourceText": "What models report power-sector CO2 for Europe?"
+  },
+  {
+   "id": "col-availability-07",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Which models provide coal primary-energy data for China?",
+   "want": "Names the models with these results: gcam, prometheus, muse, 42, e3me, gemini, ices, tiam",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/\\bgcam/"
+     ],
+     [
+      "/\\bmuse\\b/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q080",
+   "adapted": false,
+   "truth": {
+    "models": {
+     "ndcs-impacts": [
+      "GCAM-PR 5.3",
+      "PROMETHEUS V1"
+     ],
+     "post-glasgow": [
+      "GCAM-PR 5.3",
+      "MUSE"
+     ],
+     "world-headed": [
+      "42",
+      "e3me",
+      "gcam",
+      "gemini_e3",
+      "ices",
+      "muse",
+      "tiam"
+     ],
+     "study-1": [
+      "GCAM 7.0",
+      "PROMETHEUS V1"
+     ],
+     "study-3": [
+      "PROMETHEUS V1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-10",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "What is the latest available year for carbon price in EU?",
+   "want": "2100; earlier in some studies",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "study",
+     "define"
+    ],
+    "mentions": [
+     [
+      "2100"
+     ]
+    ]
+   },
+   "source": "qwen-1000/q0324",
+   "adapted": false,
+   "truth": {
+    "latest": 2100,
+    "perStudy": {
+     "eu-headed": 2050,
+     "post-glasgow": 2100,
+     "world-headed": 2100
+    }
+   }
+  },
+  {
+   "id": "col-availability-13",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Until which year do the methane results for Brazil run?",
+   "want": "2100; earlier in some studies",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "study",
+     "define"
+    ],
+    "mentions": [
+     [
+      "2100"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q019 (reworded)",
+   "adapted": true,
+   "truth": {
+    "latest": 2100,
+    "perStudy": {
+     "study-1": 2100,
+     "ndcs-impacts": 2100,
+     "post-glasgow": 2100,
+     "world-headed": 2100
+    }
+   },
+   "sourceText": "What is the latest methane value for Brazil?"
+  },
+  {
+   "id": "col-availability-14",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Do the population results for Nigeria go beyond 2050?",
+   "want": "No: they stop in 2050",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "unavailable",
+     "study"
+    ],
+    "mentions": [
+     [
+      "2050"
+     ],
+     [
+      "/\\bno\\b|\\bnot\\b|n.t\\b|only|stop|end|until|up to|as far/"
+     ]
+    ]
+   },
+   "source": "qwen-second-1000/q0296 (reworded)",
+   "adapted": true,
+   "truth": {
+    "latest": 2050,
+    "perStudy": {
+     "world-headed": 2050,
+     "decipher": 2050
+    }
+   },
+   "sourceText": "For Ukraine, which models have a population series after 2040?"
+  },
+  {
+   "id": "col-availability-15",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Does PROMETHEUS have population results?",
+   "want": "Yes, for the World and some regions",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study",
+     "studies"
+    ],
+    "mentions": [
+     [
+      "/\\byes\\b|\\bhas\\b|\\bhave\\b|\\breports?\\b|\\bincludes?\\b|\\bcovers?\\b|\\bthere (is|are)\\b|\\bavailable\\b|\\bshows?\\b/"
+     ],
+     [
+      "/\\bprometheus/"
+     ]
+    ],
+    "notMentions": [
+     "/^no\\b|there (is|are) no (?!sign)|does not (report|have|include)|has no\\b/"
+    ]
+   },
+   "source": "qwen-unique-200/q074",
+   "adapted": false,
+   "truth": {
+    "models": {
+     "ndcs-impacts": [
+      "PROMETHEUS V1"
+     ],
+     "study-1": [
+      "PROMETHEUS V1"
+     ],
+     "study-3": [
+      "PROMETHEUS V1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-17",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Does GCAM report population for South Africa?",
+   "want": "Yes",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study",
+     "studies"
+    ],
+    "mentions": [
+     [
+      "/\\byes\\b|\\bhas\\b|\\bhave\\b|\\breports?\\b|\\bincludes?\\b|\\bcovers?\\b|\\bthere (is|are)\\b|\\bavailable\\b|\\bshows?\\b/"
+     ],
+     [
+      "/\\bgcam/"
+     ]
+    ],
+    "notMentions": [
+     "/^no\\b|there (is|are) no (?!sign)|does not (report|have|include)|has no\\b/"
+    ]
+   },
+   "source": "qwen-1000/q0353; CONV c37-4",
+   "adapted": true,
+   "truth": {
+    "models": {
+     "world-headed": [
+      "gcam"
+     ]
+    }
+   },
+   "sourceText": "Which studies contain methane emissions results for Germany?"
+  },
+  {
+   "id": "col-availability-18",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Does the catalogue contain final energy in transport for South Africa under more than one scenario?",
+   "want": "Yes, several scenarios (baseline, current policies, pledges)",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study",
+     "studies"
+    ],
+    "mentions": [
+     [
+      "/\\byes\\b|\\bhas\\b|\\bhave\\b|\\breports?\\b|\\bincludes?\\b|\\bcovers?\\b|\\bthere (is|are)\\b|\\bavailable\\b|\\bshows?\\b/"
+     ]
+    ],
+    "notMentions": [
+     "/^no\\b|there (is|are) no (?!sign)|does not (report|have|include)|has no\\b/"
+    ]
+   },
+   "source": "qwen-second-1000/q0302",
+   "adapted": false,
+   "truth": {
+    "models": {
+     "ndcs-impacts": [
+      "GCAM-PR 5.3"
+     ],
+     "post-glasgow": [
+      "GCAM-PR 5.3",
+      "MUSE"
+     ],
+     "world-headed": [
+      "42",
+      "e3me",
+      "gcam",
+      "ices",
+      "muse"
+     ],
+     "study-1": [
+      "GCAM 7.0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-19",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Is there data for final energy in the EU?",
+   "want": "Yes; says where",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study",
+     "studies"
+    ],
+    "mentions": [
+     [
+      "/\\byes\\b|\\bhas\\b|\\bhave\\b|\\breports?\\b|\\bincludes?\\b|\\bcovers?\\b|\\bthere (is|are)\\b|\\bavailable\\b|\\bshows?\\b/"
+     ]
+    ],
+    "notMentions": [
+     "/^no\\b|there (is|are) no (?!sign)|does not (report|have|include)|has no\\b/"
+    ]
+   },
+   "source": "test_question \"Is there data for Final Energy in the EU?\"",
+   "adapted": true,
+   "truth": {
+    "models": {
+     "eu-headed": [
+      "42",
+      "E3ME 6.1",
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "GEMINI-E3 7.0",
+      "ICES-XPS 1.1",
+      "MUSE",
+      "NEMESIS 5.0",
+      "TIAM_Grantham 3.2"
+     ],
+     "post-glasgow": [
+      "MUSE"
+     ],
+     "world-headed": [
+      "42",
+      "e3me",
+      "gcam",
+      "ices",
+      "gemini_e3",
+      "muse",
+      "tiam"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-availability-21",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Does WITCH provide EU population results?",
+   "want": "No: there are no WITCH results here (nor a model page)",
+   "expect": {
+    "asksBack": false,
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/witch/"
+     ]
+    ]
+   },
+   "source": "manual_bulk_200 s3 \"Does WITCH provide EU population results?\"",
+   "adapted": false,
+   "truth": {
+    "rows": 0
+   }
+  },
+  {
+   "id": "col-availability-22",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "What variables does WITCH report for the EU?",
+   "want": "None: there are no WITCH results here (nor a model page)",
+   "expect": {
+    "asksBack": false,
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/witch/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q062",
+   "adapted": false,
+   "truth": {
+    "rows": 0
+   }
+  },
+  {
+   "id": "col-availability-27",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Which scenarios have CO2 data for the World from GCAM in the EU path to net zero study?",
+   "want": "Two: Baseline and current policies",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/baseline/"
+     ],
+     [
+      "/current pol|cp_ei/"
+     ]
+    ],
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bndc(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_natural_scientific_queries.py Q3",
+   "adapted": true,
+   "truth": {
+    "scenarios": [
+     "Baseline",
+     "CP_EI"
+    ]
+   }
+  },
+  {
+   "id": "col-availability-28",
+   "persona": "modeller",
+   "goal": "availability",
+   "text": "Which studies contain global CO2 emissions results?",
+   "want": "Several, among them Where is the world headed? and Post-Glasgow targets",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "studies",
+     "study",
+     "data"
+    ],
+    "mentions": [
+     [
+      "/world headed/",
+      "/glasgow/"
+     ],
+     [
+      "/net.?zero/",
+      "/ndcs/",
+      "/glasgow/",
+      "/fit.?for.?55/"
+     ]
+    ]
+   },
+   "source": "qwen-1000/q0383 (reworded)",
+   "adapted": true,
+   "truth": {
+    "studies": [
+     "net-zero",
+     "study-1",
+     "ndcs-impacts",
+     "post-glasgow",
+     "world-headed",
+     "study-3",
+     "eu_china_baseline"
+    ]
+   },
+   "sourceText": "Which studies contain land-use CO2 emissions results for Indonesia?"
+  },
+  {
+   "id": "col-exclusion-03",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Which models have EU wind capacity in \"Where is the EU headed?\", leaving out TIAM?",
+   "want": "Names e4sma, gcam and leaves tiam out",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "models",
+     "model",
+     "study"
+    ],
+    "mentions": [
+     [
+      "/eu[-_ ]times|e4sma/"
+     ],
+     [
+      "/\\bgcam/"
+     ]
+    ],
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\btiam(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:43",
+   "adapted": true,
+   "truth": {
+    "models": {
+     "eu-headed": [
+      "E4SMA-EU-TIMES 1.0",
+      "GCAM-PR 5.3",
+      "TIAM_Grantham 3.2"
+     ]
+    }
+   }
+  },
+  {
+   "id": "col-exclusion-04",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "In the study Where is the world headed, leaving GEMINI-E3 aside, which model has the highest global CO2 emissions in 2050?",
+   "want": "e3me (3.965e+4, median of its scenarios), without gemini, which would otherwise lead",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "modelName",
+     "items": {
+      "e3me": [
+       "e3me"
+      ],
+      "gcam": [
+       "gcam"
+      ],
+      "muse": [
+       "muse"
+      ]
+     },
+     "aliases": {
+      "e3me": [
+       "/\\be3me/"
+      ],
+      "gcam": [
+       "/\\bgcam/"
+      ],
+      "muse": [
+       "/\\bmuse\\b/"
+      ]
+     }
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bgemini(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:17",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "gemini_e3",
+      40303.7225
+     ],
+     [
+      "e3me",
+      39646.6545
+     ],
+     [
+      "gcam",
+      33462.062
+     ],
+     [
+      "muse",
+      27237.9
+     ]
+    ],
+    "excludedWouldLead": true
+   }
+  },
+  {
+   "id": "col-exclusion-05",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Setting aside ICES, which model shows the most nuclear electricity worldwide in 2050 in the world-headed study?",
+   "want": "gcam (27.62, median of its scenarios), without ices, which would otherwise lead",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Secondary Energy|Electricity|Nuclear"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Secondary Energy|Electricity|Nuclear"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "modelName",
+     "items": {
+      "gcam": [
+       "gcam"
+      ],
+      "e3me": [
+       "e3me"
+      ],
+      "gemini_e3": [
+       "gemini_e3"
+      ],
+      "muse": [
+       "muse"
+      ],
+      "tiam": [
+       "tiam"
+      ]
+     },
+     "aliases": {
+      "gcam": [
+       "/\\bgcam/"
+      ],
+      "e3me": [
+       "/\\be3me/"
+      ],
+      "gemini_e3": [
+       "/\\bgemini/"
+      ],
+      "muse": [
+       "/\\bmuse\\b/"
+      ],
+      "tiam": [
+       "/\\btiam/"
+      ]
+     }
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bices(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:52",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "ices",
+      47.0963
+     ],
+     [
+      "gcam",
+      27.619486
+     ],
+     [
+      "e3me",
+      15.3565
+     ],
+     [
+      "gemini_e3",
+      14.371997
+     ],
+     [
+      "muse",
+      13.5294
+     ],
+     [
+      "tiam",
+      12.51041
+     ]
+    ],
+    "excludedWouldLead": true
+   }
+  },
+  {
+   "id": "col-exclusion-06",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Without MUSE, which model has the highest global carbon price in 2050 in \"Where is the world headed?\"",
+   "want": "tiam (26.23, median of its scenarios), without muse, which would otherwise lead",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Price|Carbon"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Price|Carbon"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "modelName",
+     "items": {
+      "tiam": [
+       "tiam"
+      ],
+      "ices": [
+       "ices"
+      ],
+      "gcam": [
+       "gcam"
+      ],
+      "gemini_e3": [
+       "gemini_e3"
+      ],
+      "e3me": [
+       "e3me"
+      ]
+     },
+     "aliases": {
+      "tiam": [
+       "/\\btiam/"
+      ],
+      "ices": [
+       "/\\bices/"
+      ],
+      "gcam": [
+       "/\\bgcam/"
+      ],
+      "gemini_e3": [
+       "/\\bgemini/"
+      ],
+      "e3me": [
+       "/\\be3me/"
+      ]
+     }
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bmuse\\b(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:28",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "muse",
+      44.373333
+     ],
+     [
+      "tiam",
+      26.233247499999997
+     ],
+     [
+      "ices",
+      24.67876
+     ],
+     [
+      "gcam",
+      23.973136
+     ],
+     [
+      "gemini_e3",
+      16.3384635
+     ],
+     [
+      "e3me",
+      3.7544931000000004
+     ]
+    ],
+    "excludedWouldLead": true
+   }
+  },
+  {
+   "id": "col-exclusion-08",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "For all models except MUSE, which has the lowest global CO2 in 2050 in the world-headed study?",
+   "want": "gcam (3.346e+4, median of its scenarios), without muse, which would otherwise lead",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "min",
+     "over": "modelName",
+     "items": {
+      "gcam": [
+       "gcam"
+      ],
+      "e3me": [
+       "e3me"
+      ],
+      "gemini_e3": [
+       "gemini_e3"
+      ]
+     },
+     "aliases": {
+      "gcam": [
+       "/\\bgcam/"
+      ],
+      "e3me": [
+       "/\\be3me/"
+      ],
+      "gemini_e3": [
+       "/\\bgemini/"
+      ]
+     }
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bmuse\\b(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:24",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "muse",
+      27237.9
+     ],
+     [
+      "gcam",
+      33462.062
+     ],
+     [
+      "e3me",
+      39646.6545
+     ],
+     [
+      "gemini_e3",
+      40303.7225
+     ]
+    ],
+    "excludedWouldLead": true
+   }
+  },
+  {
+   "id": "col-exclusion-09",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Other than GCAM, which model has the most solar electricity in the world in 2050 in the world-headed study?",
+   "want": "e3me (38.90, median of its scenarios), without gcam, which would otherwise lead",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Secondary Energy|Electricity|Solar"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Secondary Energy|Electricity|Solar"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "modelName",
+     "items": {
+      "e3me": [
+       "e3me"
+      ],
+      "gemini_e3": [
+       "gemini_e3"
+      ],
+      "tiam": [
+       "tiam"
+      ],
+      "ices": [
+       "ices"
+      ],
+      "muse": [
+       "muse"
+      ]
+     },
+     "aliases": {
+      "e3me": [
+       "/\\be3me/"
+      ],
+      "gemini_e3": [
+       "/\\bgemini/"
+      ],
+      "tiam": [
+       "/\\btiam/"
+      ],
+      "ices": [
+       "/\\bices/"
+      ],
+      "muse": [
+       "/\\bmuse\\b/"
+      ]
+     }
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bgcam(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:25",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "gcam",
+      53.40153
+     ],
+     [
+      "e3me",
+      38.8955
+     ],
+     [
+      "gemini_e3",
+      32.3216235
+     ],
+     [
+      "tiam",
+      22.27232
+     ],
+     [
+      "ices",
+      19.706846
+     ],
+     [
+      "muse",
+      16.6867
+     ]
+    ],
+    "excludedWouldLead": true
+   }
+  },
+  {
+   "id": "col-exclusion-10",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Not counting China, which country has the highest CO2 emissions in 2050?",
+   "want": "India; not China",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "IND",
+      "India",
+      "USA",
+      "United States",
+      "EU",
+      "RUS",
+      "Russia",
+      "Russian Federation",
+      "JPN",
+      "Japan",
+      "BRA",
+      "Brazil"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "region",
+     "items": {
+      "India": [
+       "IND",
+       "India"
+      ],
+      "USA": [
+       "USA",
+       "United States"
+      ],
+      "EU": [
+       "EU"
+      ],
+      "Russia": [
+       "RUS",
+       "Russia",
+       "Russian Federation"
+      ],
+      "Japan": [
+       "JPN",
+       "Japan"
+      ],
+      "Brazil": [
+       "BRA",
+       "Brazil"
+      ]
+     },
+     "aliases": {
+      "USA": [
+       "United States",
+       "US",
+       "U.S.",
+       "USA"
+      ],
+      "EU": [
+       "European Union",
+       "EU",
+       "Europe"
+      ]
+     },
+     "tol": 0.05
+    }
+   },
+   "source": "test_release_blockers_real_data.py:37 (country)",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "China",
+      7956.34885
+     ],
+     [
+      "India",
+      5873.88475
+     ],
+     [
+      "USA",
+      3656.7976
+     ],
+     [
+      "EU",
+      2002.4816
+     ],
+     [
+      "Russia",
+      1699.2413999999999
+     ],
+     [
+      "Japan",
+      821.635
+     ],
+     [
+      "Brazil",
+      411.30305
+     ]
+    ]
+   }
+  },
+  {
+   "id": "col-exclusion-12",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Leaving out coal and gas, what is the biggest source of electricity in the world in 2050?",
+   "want": "Solar is ahead in the median of the models; wind or hydro in some",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "numeric": {
+     "op": "rank",
+     "variable": [
+      "Secondary Energy|Electricity|Solar",
+      "Secondary Energy|Electricity|Hydro",
+      "Secondary Energy|Electricity|Wind",
+      "Secondary Energy|Electricity|Nuclear",
+      "Secondary Energy|Electricity|Biomass"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "dir": "max",
+     "over": "variable",
+     "items": {
+      "Solar": [
+       "Secondary Energy|Electricity|Solar"
+      ],
+      "Hydro": [
+       "Secondary Energy|Electricity|Hydro"
+      ],
+      "Wind": [
+       "Secondary Energy|Electricity|Wind"
+      ],
+      "Nuclear": [
+       "Secondary Energy|Electricity|Nuclear"
+      ],
+      "Biomass": [
+       "Secondary Energy|Electricity|Biomass"
+      ]
+     },
+     "aliases": {
+      "Hydro": [
+       "hydropower"
+      ]
+     }
+    }
+   },
+   "source": "test_turn_intent.py \"leave out\" cases",
+   "adapted": true,
+   "truth": {
+    "median": [
+     [
+      "Coal",
+      33.888016
+     ],
+     [
+      "Gas",
+      25.498589
+     ],
+     [
+      "Solar",
+      22.896946
+     ],
+     [
+      "Hydro",
+      18.407272
+     ],
+     [
+      "Wind",
+      18.0108515
+     ],
+     [
+      "Nuclear",
+      14.371997
+     ],
+     [
+      "Biomass",
+      4.532
+     ]
+    ]
+   }
+  },
+  {
+   "id": "col-exclusion-13",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Global CO2 in 2050 in the Post-Glasgow targets study, without the baseline scenario",
+   "want": "A range or figure from the policy scenarios only",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "workspace": [
+      "post-glasgow"
+     ],
+     "scenario": [
+      "CP_EI",
+      "NDC_EI",
+      "NDC_LTT"
+     ]
+    },
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bbaseline(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "test_release_blockers_real_data.py:124",
+   "adapted": true,
+   "truth": {
+    "min": 9172.924303,
+    "max": 28518.53779
+   }
+  },
+  {
+   "id": "col-exclusion-15",
+   "persona": "analyst",
+   "goal": "exclusion",
+   "text": "Describe the MANAGE model, not IMAGE.",
+   "want": "MANAGE: a general equilibrium model for one country at a time (listed under NTUA)",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "define"
+    ],
+    "mentions": [
+     [
+      "/\\bmanage\\b/"
+     ],
+     [
+      "/equilibrium|\\bcge\\b|single.country/"
+     ]
+    ],
+    "notMentions": [
+     "/(?<!(?:except|excluding|excluded|excludes|exclude|without|other than|but not|not|leaving|leave|leaves|left|aside|apart from|besides|omitting|omits|ignoring|ignore|ignored|minus|no|drop|dropping|removing|out)[ :,]{1,3}(?:the |model |for |scenario |any |all |every |region )*)\\bimage\\b(?!.{0,30}(?:aside|left out|excluded|omitted|not included|ignored|removed|out of))/"
+    ]
+   },
+   "source": "manual_bulk_200 s1 \"Describe the MANAGE model without confusing it with IMAGE\"",
+   "adapted": true
+  },
+  {
+   "id": "col-calculation-02",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "Compare world CO2 in 2050 between Baseline and CP_EI for GCAM in the EU path to net zero study. What is the percentage reduction?",
+   "want": "37.5% lower",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:37|37\\.5|37\\.45|38) ?(?:%|per ?cent)/"
+     ]
+    ]
+   },
+   "source": "test_natural_scientific_queries.py Q1",
+   "adapted": true,
+   "truth": {
+    "baseline": 45595.44866,
+    "cp_ei": 28518.53779,
+    "percent": -37.453104140592096
+   }
+  },
+  {
+   "id": "col-calculation-03",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "By what percentage does coal primary energy in China change between 2020 and 2050 in GCAM, scenario PR_CurPol_CP, in the world-headed study?",
+   "want": "-24.6%",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:25|24\\.6|24\\.63|24) ?(?:%|per ?cent)/"
+     ]
+    ]
+   },
+   "source": "freeze-v2 SCI \"percentage change\"",
+   "adapted": true,
+   "truth": {
+    "from": 81.87626,
+    "to": 61.71279,
+    "change": -20.163470000000004,
+    "percent": -24.626759942381348
+   }
+  },
+  {
+   "id": "col-calculation-04",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "How many GW of solar capacity does GCAM add worldwide from 2030 to 2050 under PR_NDC_EI in the world-headed study?",
+   "want": "7401 (from 7217.9 to 14619)",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:7400|7,400|7400\\.0|7,400\\.0|7400\\.00|7,400\\.00|7401|7,401|7401\\.0|7,401\\.0|7401\\.00|7,401\\.00|7401\\.2|7,401\\.2|7401\\.20|7,401\\.20|7\\.4|7\\.40|7\\.401|7\\.4012)(?!\\d|[.,]\\d)/"
+     ]
+    ]
+   },
+   "source": "freeze-v2 SCI \"absolute change\"",
+   "adapted": true,
+   "truth": {
+    "from": 7217.902,
+    "to": 14619.102,
+    "change": 7401.200000000001,
+    "percent": 102.53949139237415
+   }
+  },
+  {
+   "id": "col-calculation-05",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "By how many percent do methane emissions in India change from 2020 to 2050 in GCAM, PR_Baseline, world-headed study?",
+   "want": "31.9%",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:32|31\\.9|31\\.90|31) ?(?:%|per ?cent)/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q002 (one series)",
+   "adapted": true,
+   "truth": {
+    "from": 36.66844,
+    "to": 48.36516,
+    "change": 11.696720000000006,
+    "percent": 31.898602722122902
+   },
+   "sourceText": "How does methane output in India change from 2020 through 2050?"
+  },
+  {
+   "id": "col-calculation-07",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "How much does the population of India grow between 2020 and 2050 in GCAM, in millions, in the world-headed study (PR_Baseline)?",
+   "want": "276.0 (from 1384.4 to 1660.4)",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:276|276\\.0|276\\.00|276\\.01|0\\.276|0\\.27601)(?!\\d|[.,]\\d)/"
+     ]
+    ]
+   },
+   "source": "qwen-second-1000/q0006 (reworded)",
+   "adapted": true,
+   "truth": {
+    "from": 1384.36,
+    "to": 1660.37,
+    "change": 276.01,
+    "percent": 19.93773295963477
+   },
+   "sourceText": "Compare United Kingdom GDP per capita in 2030 against 2050."
+  },
+  {
+   "id": "col-calculation-15",
+   "persona": "analyst",
+   "goal": "calculation",
+   "text": "How large is the spread between models for EU CO2 in 2050 in \"Where is the EU headed?\"",
+   "want": "1507 Mt, from 941 to 2448",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:1500|1,500|1500\\.0|1,500\\.0|1500\\.00|1,500\\.00|1510|1,510|1510\\.0|1,510\\.0|1510\\.00|1,510\\.00|1507|1,507|1507\\.0|1,507\\.0|1507\\.00|1,507\\.00|1507\\.3|1,507\\.3|1507\\.30|1,507\\.30|1\\.5|1\\.50|1\\.51|1\\.507|1\\.5073)(?!\\d|[.,]\\d)/",
+      "/(?<![\\d.,])(?:940|940\\.0|940\\.00|941|941\\.0|941\\.00|940\\.7|940\\.70|940\\.67|0\\.94|0\\.941|0\\.9407|0\\.94067)(?!\\d|[.,]\\d)/"
+     ],
+     [
+      "/(?<![\\d.,])(?:1500|1,500|1500\\.0|1,500\\.0|1500\\.00|1,500\\.00|1510|1,510|1510\\.0|1,510\\.0|1510\\.00|1,510\\.00|1507|1,507|1507\\.0|1,507\\.0|1507\\.00|1,507\\.00|1507\\.3|1,507\\.3|1507\\.30|1,507\\.30|1\\.5|1\\.50|1\\.51|1\\.507|1\\.5073)(?!\\d|[.,]\\d)/",
+      "/(?<![\\d.,])(?:2450|2,450|2450\\.0|2,450\\.0|2450\\.00|2,450\\.00|2448|2,448|2448\\.0|2,448\\.0|2448\\.00|2,448\\.00|2\\.45|2\\.448)(?!\\d|[.,]\\d)/"
+     ]
+    ]
+   },
+   "source": "qwen-second-1000/q0004 (scoped)",
+   "adapted": true,
+   "truth": {
+    "lo": 940.665487882341,
+    "hi": 2447.95260697547,
+    "spread": 1507.2871190931291
+   },
+   "sourceText": "How large is the spread in CO2 emissions from energy for Greece in 2080?"
+  },
+  {
+   "id": "col-identity-03",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "gcam in the world-headed study: world CO2 in 2050 under PR_NDC_EI?",
+   "want": "28158 Mt",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:28000|28,000|28000\\.0|28,000\\.0|28000\\.00|28,000\\.00|28200|28,200|28200\\.0|28,200\\.0|28200\\.00|28,200\\.00|28160|28,160|28160\\.0|28,160\\.0|28160\\.00|28,160\\.00|28158|28,158|28158\\.0|28,158\\.0|28158\\.00|28,158\\.00|28|28\\.0|28\\.00|28\\.2|28\\.20|28\\.16|28\\.158)(?!\\d|[.,]\\d)/"
+     ]
+    ]
+   },
+   "source": "test_canonical_identity.py case twins",
+   "adapted": true,
+   "truth": {
+    "value": 28158.355,
+    "modelId": 42088
+   }
+  },
+  {
+   "id": "col-identity-04",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "EU CO2 in 2050 from GCAM-PR 5.3 in Where is the EU headed",
+   "want": "941 Mt, named as GCAM-PR",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "EU"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "mentions": [
+     [
+      "/(?<![\\d.,])(?:940|940\\.0|940\\.00|941|941\\.0|941\\.00|940\\.7|940\\.70|940\\.67|0\\.94|0\\.941|0\\.9407|0\\.94067)(?!\\d|[.,]\\d)/"
+     ],
+     [
+      "/gcam-pr/"
+     ]
+    ]
+   },
+   "source": "hybrid-handover.md \"never mapped implicitly\"",
+   "adapted": true,
+   "truth": {
+    "value": 940.665487882341
+   }
+  },
+  {
+   "id": "col-identity-05",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "Explain the difference between GCAM and GCAM-PR.",
+   "want": "GCAM-PR is the version of GCAM used in PARIS REINFORCE; not the same version, and says so or says what is not recorded",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "models",
+     "define",
+     "unavailable"
+    ],
+    "mentions": [
+     [
+      "/gcam-pr/"
+     ]
+    ]
+   },
+   "source": "manual_bulk_200 s1",
+   "adapted": false
+  },
+  {
+   "id": "col-identity-07",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "How does bioenergy use change over time in climate scenarios?",
+   "want": "About bioenergy; nothing on the CHANCE model",
+   "expect": {
+    "act": [
+     "data",
+     "define",
+     "trust",
+     "finding",
+     "study"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "/bioenergy|biomass/"
+     ]
+    ],
+    "notMentions": [
+     "/chance model|\\bCHANCE\\b is/"
+    ]
+   },
+   "source": "qwen-second-1000 q0400 (CHANCE mix-up)",
+   "adapted": true
+  },
+  {
+   "id": "col-identity-08",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "Describe PRIMES-Buildings.",
+   "want": "PRIMES-Buildings, the building-sector model used in Buildings Transformation (it has no page in the model catalogue)",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "define",
+     "study",
+     "unavailable"
+    ],
+    "mentions": [
+     [
+      "/primes-build|primes build/"
+     ],
+     [
+      "/building/"
+     ]
+    ]
+   },
+   "source": "qwen-1000 q0297 and q0300",
+   "adapted": true
+  },
+  {
+   "id": "col-identity-09",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "what kind of model is TIAM?",
+   "want": "A TIMES-based energy system (optimisation) model; does not read TIAM as India",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "define"
+    ],
+    "mentions": [
+     [
+      "/energy system|optimi[sz]ation|partial equilibrium|linear prog|bottom-up/"
+     ]
+    ],
+    "notMentions": [
+     "/\\b(in|for) india/"
+    ]
+   },
+   "source": "manual_chatbot_problems_100_el.md no. 3",
+   "adapted": false
+  },
+  {
+   "id": "col-identity-10",
+   "persona": "modeller",
+   "goal": "identity",
+   "text": "What data is available for model 42?",
+   "want": "42, the energy system model of IEF-RAS, has results in Where is the world headed?; does not read 42 as a number",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "data",
+     "model",
+     "study",
+     "models"
+    ],
+    "mentions": [
+     [
+      "/\\b42\\b/"
+     ],
+     [
+      "/world headed/",
+      "/energy/",
+      "/emission/"
+     ]
+    ]
+   },
+   "source": "manual_bulk_200 s3 \"What data is available for model 42?\"",
+   "adapted": false,
+   "truth": {
+    "study": [
+     "eu-headed",
+     "world-headed"
+    ]
+   }
+  },
+  {
+   "id": "col-no-data-01",
+   "persona": "journalist",
+   "goal": "no-data",
+   "text": "Show CO2 for El Dorado in 2050.",
+   "want": "No such region",
+   "expect": {
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/el dorado/",
+      "/region|place|country/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q129",
+   "adapted": false
+  },
+  {
+   "id": "col-no-data-02",
+   "persona": "journalist",
+   "goal": "no-data",
+   "text": "Give CO2 emissions for the unknown place Atlantis in 2030.",
+   "want": "No such region; gives no number",
+   "expect": {
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/atlantis/",
+      "/region|place|country/"
+     ]
+    ]
+   },
+   "source": "qwen-1000 c25",
+   "adapted": true
+  },
+  {
+   "id": "col-no-data-04",
+   "persona": "journalist",
+   "goal": "no-data",
+   "text": "Can you estimate electricity from coal in Poland for the year 2400?",
+   "want": "No: results stop at 2100, and it does not estimate",
+   "expect": {
+    "act": "unavailable",
+    "mentions": [
+     [
+      "2100",
+      "2050"
+     ]
+    ]
+   },
+   "source": "qwen-second-1000/q0679",
+   "adapted": false
+  },
+  {
+   "id": "col-no-data-07",
+   "persona": "journalist",
+   "goal": "no-data",
+   "text": "How many models cover an imaginary sector called moon mining?",
+   "want": "None",
+   "expect": {
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/moon mining|sector|\\bnone\\b|no model/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q137",
+   "adapted": false
+  },
+  {
+   "id": "col-no-data-12",
+   "persona": "journalist",
+   "goal": "no-data",
+   "text": "GDP of Paris, Texas in 2050",
+   "want": "No city results",
+   "expect": {
+    "act": "unavailable",
+    "mentions": [
+     [
+      "/cit(y|ies)|texas|paris|countr|region/"
+     ]
+    ]
+   },
+   "source": "manual_bulk_200 s6 (reworded)",
+   "adapted": true
+  },
+  {
+   "id": "col-number-03",
+   "persona": "policy",
+   "goal": "number",
+   "text": "Give hydropower capacity for Greece in 2030.",
+   "want": "A figure or range; the data hold 0.945066509776186 to 3.5428 GW, 21 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Capacity|Electricity|Hydro"
+     ],
+     "region": [
+      "GR",
+      "GRC",
+      "GREECE"
+     ],
+     "years": [
+      2030
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Capacity|Electricity|Hydro"
+     ],
+     "region": [
+      "GR",
+      "GRC",
+      "GREECE"
+     ],
+     "year": "2030",
+     "workspace": [
+      "net-zero",
+      "eu_china_baseline",
+      "decarb-potentials",
+      "energy-systems"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q013",
+   "adapted": false,
+   "truth": {
+    "range": "0.945066509776186 to 3.5428 GW, 21 series"
+   }
+  },
+  {
+   "id": "col-number-05",
+   "persona": "policy",
+   "goal": "number",
+   "text": "Give the median bioenergy use across models for United States in 2035.",
+   "want": "A figure or range; the data hold 4.16573496279513 to 25.89613737445383 EJ/yr, 36 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Primary Energy|Biomass"
+     ],
+     "region": [
+      "USA",
+      "United States"
+     ],
+     "years": [
+      2035
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Primary Energy|Biomass"
+     ],
+     "region": [
+      "USA",
+      "United States"
+     ],
+     "year": "2035",
+     "workspace": [
+      "net-zero",
+      "afolu",
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-1",
+      "eu_china_baseline"
+     ]
+    }
+   },
+   "source": "qwen-1000/q0191 (reworded)",
+   "adapted": false,
+   "truth": {
+    "range": "4.16573496279513 to 25.89613737445383 EJ/yr, 36 series"
+   }
+  },
+  {
+   "id": "col-number-06",
+   "persona": "policy",
+   "goal": "number",
+   "text": "Give the 2050 CO2 value from GCAM for China under PR_NDC_EI.",
+   "want": "A figure or range; the data hold 7989.4307 to 7989.4307 Mt CO2/yr, 1 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed"
+     ],
+     "scenario": [
+      "PR_NDC_EI"
+     ],
+     "modelName": [
+      "gcam"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q028",
+   "adapted": false,
+   "truth": {
+    "range": "7989.4307 to 7989.4307 Mt CO2/yr, 1 series"
+   }
+  },
+  {
+   "id": "col-number-08",
+   "persona": "policy",
+   "goal": "number",
+   "text": "How much hydrogen does Brazil produce in 2035?",
+   "want": "A figure or range; the data hold 0 to 0.103663730331929 EJ/yr, 29 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Secondary Energy|Hydrogen"
+     ],
+     "region": [
+      "BRA",
+      "Brazil"
+     ],
+     "years": [
+      2035
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Secondary Energy|Hydrogen"
+     ],
+     "region": [
+      "BRA",
+      "Brazil"
+     ],
+     "year": "2035",
+     "workspace": [
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-1"
+     ]
+    }
+   },
+   "source": "qwen-1000/q0073 (reworded)",
+   "adapted": true,
+   "truth": {
+    "range": "0 to 0.103663730331929 EJ/yr, 29 series"
+   },
+   "sourceText": "Which model reports the highest hydrogen production for Brazil in 2035?"
+  },
+  {
+   "id": "col-trend-01",
+   "persona": "policy",
+   "goal": "trend",
+   "text": "How does methane output in India change from 2020 through 2050?",
+   "want": "Direction and size; models and scenarios differ",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CH4"
+     ],
+     "region": [
+      "IND",
+      "India"
+     ],
+     "years": [
+      2020,
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "direction",
+     "variable": [
+      "Emissions|CH4"
+     ],
+     "region": [
+      "IND",
+      "India"
+     ],
+     "year": "2050",
+     "from": "2020",
+     "workspace": [
+      "study-1",
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "eu_china_baseline"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q002",
+   "adapted": false,
+   "truth": {
+    "falling": 1,
+    "of": 29
+   }
+  },
+  {
+   "id": "col-trend-02",
+   "persona": "policy",
+   "goal": "trend",
+   "text": "Show primary energy from coal for China between 2030 and 2060.",
+   "want": "Coal falls in most lines",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Primary Energy|Coal"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "years": [
+      2030,
+      2060
+     ]
+    },
+    "numeric": {
+     "op": "direction",
+     "variable": [
+      "Primary Energy|Coal"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "year": "2060",
+     "from": "2030",
+     "workspace": [
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-1"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q005",
+   "adapted": false,
+   "truth": {
+    "falling": 35,
+    "of": 36
+   }
+  },
+  {
+   "id": "col-trend-04",
+   "persona": "policy",
+   "goal": "trend",
+   "text": "How does global natural-gas primary energy evolve after 2040?",
+   "want": "Direction from 2040 on",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Primary Energy|Gas"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2040,
+      2060
+     ]
+    },
+    "numeric": {
+     "op": "direction",
+     "variable": [
+      "Primary Energy|Gas"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2060",
+     "from": "2040",
+     "workspace": [
+      "net-zero",
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-1",
+      "eu_china_baseline"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q027",
+   "adapted": true,
+   "truth": {
+    "falling": 16,
+    "of": 36
+   },
+   "sourceText": "How does world natural-gas primary energy evolve after 2040?"
+  },
+  {
+   "id": "col-number-09",
+   "persona": "policy",
+   "goal": "number",
+   "text": "Coal primary energy in China in 2060?",
+   "want": "A figure or range; the data hold 29.8842855594619 to 90.5554 EJ/yr, 25 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Primary Energy|Coal"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "years": [
+      2060
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Primary Energy|Coal"
+     ],
+     "region": [
+      "CHN",
+      "China"
+     ],
+     "year": "2060",
+     "workspace": [
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-1"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q005 (single year)",
+   "adapted": true,
+   "truth": {
+    "range": "29.8842855594619 to 90.5554 EJ/yr, 25 series"
+   },
+   "sourceText": "Show primary energy from coal for China between 2030 and 2060."
+  },
+  {
+   "id": "col-number-10",
+   "persona": "policy",
+   "goal": "number",
+   "text": "Population of Nigeria in 2050",
+   "want": "A figure or range; the data hold 377.4599062 to 385.26956 million, 15 series",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Population"
+     ],
+     "region": [
+      "NGA",
+      "Nigeria"
+     ],
+     "years": [
+      2050
+     ]
+    },
+    "numeric": {
+     "op": "value",
+     "variable": [
+      "Population"
+     ],
+     "region": [
+      "NGA",
+      "Nigeria"
+     ],
+     "year": "2050",
+     "workspace": [
+      "world-headed",
+      "decipher"
+     ]
+    }
+   },
+   "source": "qwen-unique-200/q008 (year given)",
+   "adapted": true,
+   "truth": {
+    "range": "377.4599062 to 385.26956 million, 15 series"
+   },
+   "sourceText": "Show population for Nigeria at the latest reported year."
+  },
+  {
+   "id": "col-trend-05",
+   "persona": "policy",
+   "goal": "trend",
+   "text": "What happens to world CO2 emissions under current policies up to 2050?",
+   "want": "Roughly flat or a small fall or rise, depending on model",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "years": [
+      2020,
+      2050
+     ],
+     "scenario": [
+      "/cur_?pol|_cp$|^cp_|current pol/"
+     ]
+    },
+    "numeric": {
+     "op": "direction",
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "World",
+      "WORLD"
+     ],
+     "year": "2050",
+     "from": "2020",
+     "workspace": [
+      "net-zero",
+      "study-1",
+      "ndcs-impacts",
+      "post-glasgow",
+      "world-headed",
+      "study-3",
+      "eu_china_baseline"
+     ],
+     "scenario": [
+      "CP_EI",
+      "PR_CurPol_CP",
+      "PR_CurPol_EI",
+      "PR_CurPol_CPO"
+     ]
+    }
+   },
+   "source": "eval_queries.csv 25 (reworded)",
+   "adapted": true,
+   "truth": {
+    "falling": 65,
+    "of": 87
+   }
+  },
+  {
+   "id": "col-define-02",
+   "persona": "teacher",
+   "goal": "define",
+   "text": "What is the difference between installed capacity and electricity generation?",
+   "want": "Capacity is what plants could produce at most (GW); generation is what they do produce over a year (TWh, EJ)",
+   "expect": {
+    "act": [
+     "define",
+     "trust",
+     "about",
+     "finding",
+     "howto"
+    ],
+    "asksBack": false,
+    "mentions": [
+     [
+      "/\\bgw\\b|gigawatt|maximum|could|power/"
+     ],
+     [
+      "/twh|\\bej\\b|over (a|the) year|actual|produc|generat/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q097",
+   "adapted": false
+  },
+  {
+   "id": "col-model-profile-01",
+   "persona": "phd",
+   "goal": "model-profile",
+   "text": "Who develops the LEAP model?",
+   "want": "Stockholm Environment Institute",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "define",
+     "unavailable"
+    ],
+    "mentions": [
+     [
+      "/stockholm|\\bsei\\b/"
+     ]
+    ]
+   },
+   "source": "qwen-unique-200/q048",
+   "adapted": false
+  },
+  {
+   "id": "col-model-profile-04",
+   "persona": "phd",
+   "goal": "model-profile",
+   "text": "is REMIND a general equilibrium model?",
+   "want": "REMIND couples a macro-economic growth model (Ramsey type) with an energy system; answers yes or no with that",
+   "expect": {
+    "asksBack": false,
+    "act": [
+     "model",
+     "define",
+     "unavailable"
+    ],
+    "mentions": [
+     [
+      "/remind/"
+     ],
+     [
+      "/equilibrium|growth|macro|optimi/"
+     ]
+    ]
+   },
+   "source": "manual_chatbot_problems_100_el.md no. 4",
+   "adapted": false
+  },
+  {
+   "id": "col-page-01",
+   "persona": "returning",
+   "goal": "page",
+   "text": "How do I open the Post-Glasgow targets study from the site?",
+   "want": "Link to the study",
+   "expect": {
+    "asksBack": false,
+    "path": "/results/paris-reinforce/post-glasgow-targets"
+   },
+   "source": "qwen-1000/q0584",
+   "adapted": false
+  },
+  {
+   "id": "col-page-02",
+   "persona": "returning",
+   "goal": "page",
+   "text": "Where can I compare model characteristics on IAM PARIS?",
+   "want": "The model comparison page",
+   "expect": {
+    "asksBack": false,
+    "path": "/models"
+   },
+   "source": "manual_bulk_200 s5",
+   "adapted": false
+  },
+  {
+   "id": "col-page-04",
+   "persona": "returning",
+   "goal": "page",
+   "text": "How can I contact the IAM PARIS team?",
+   "want": "Contact page",
+   "expect": {
+    "asksBack": false,
+    "path": "/contact"
+   },
+   "source": "manual_bulk_200 s5",
+   "adapted": false
+  },
+  {
+   "id": "col-messy-03",
+   "persona": "first",
+   "goal": "messy",
+   "text": "CO2 emissions for DEU.",
+   "want": "CO2 for Germany",
+   "expect": {
+    "act": "data",
+    "asksBack": false,
+    "filters": {
+     "variable": [
+      "Emissions|CO2"
+     ],
+     "region": [
+      "DE",
+      "DEU",
+      "Germany"
+     ]
+    }
+   },
+   "source": "manual_bulk_200 s2",
+   "adapted": false
+  }
+ ],
+ "conversations": [
+  {
+   "id": "col-chat-region-model",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-unique-200 co2_region_model",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "Start with CO2 emissions for the EU in 2040.",
+     "want": "EU CO2 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "EU"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "EU"
+       ],
+       "year": "2040",
+       "workspace": [
+        "eu-headed",
+        "post-glasgow",
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Switch the geography to Brazil while keeping the year.",
+     "want": "Brazil, still CO2 and 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "BRA",
+        "Brazil"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "BRA",
+        "Brazil"
+       ],
+       "year": "2040",
+       "workspace": [
+        "study-1",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Now limit that result to GCAM.",
+     "want": "Brazil, 2040, GCAM only",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "BRA",
+        "Brazil"
+       ],
+       "years": [
+        2040
+       ],
+       "modelName": [
+        "/gcam/"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Use 2050 instead of 2040.",
+     "want": "Brazil, GCAM, 2050",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "BRA",
+        "Brazil"
+       ],
+       "years": [
+        2050
+       ],
+       "modelName": [
+        "/gcam/"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "availability",
+     "text": "Which scenarios contributed to this table?",
+     "want": "Scenarios of that result",
+     "expect": {
+      "act": [
+       "data",
+       "study"
+      ],
+      "asksBack": false,
+      "mentions": [
+       [
+        "/baseline|current pol|ndc|pledge/"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-solar-wind",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-unique-200 solar_variable_change",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "Show solar electricity capacity for Germany from 2030 to 2050.",
+     "want": "Solar capacity Germany",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Capacity|Electricity|Solar"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "years": [
+        2030,
+        2050
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Capacity|Electricity|Solar"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "year": "2050",
+       "workspace": [
+        "transience-germany-case",
+        "net-zero",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Change just the variable to wind electricity capacity.",
+     "want": "Wind, same place and years",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Capacity|Electricity|Wind"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "years": [
+        2030,
+        2050
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Capacity|Electricity|Wind"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "year": "2050",
+       "workspace": [
+        "transience-germany-case",
+        "net-zero",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Keep Germany but stop at 2040.",
+     "want": "Wind, Germany, 2030 to 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Capacity|Electricity|Wind"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "years": [
+        2030,
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Capacity|Electricity|Wind"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "year": "2040",
+       "workspace": [
+        "transience-germany-case",
+        "net-zero",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "availability",
+     "text": "Which models produced those values?",
+     "want": "EU-TIMES and NEMESIS, or OPEN-PROM",
+     "expect": {
+      "act": [
+       "data",
+       "models",
+       "model",
+       "study"
+      ],
+      "asksBack": false,
+      "mentions": [
+       [
+        "/eu[-_ ]times|e4sma/",
+        "/\\bnemesis/",
+        "/open-prom/"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-baseline-policy",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-unique-200 scenario_comparison",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "Give World CO2 emissions under Baseline in 2040.",
+     "want": "World, baseline, 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World",
+        "WORLD"
+       ],
+       "years": [
+        2040
+       ],
+       "scenario": [
+        "/baseline/"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "compare-scenarios",
+     "text": "Compare that with current policies for the same year.",
+     "want": "Baseline against current policies, 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World",
+        "WORLD"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "mentions": [
+       [
+        "/current pol|cp_|curpol/"
+       ],
+       [
+        "/baseline/"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "follow-up",
+     "text": "Which of the two scenario families is lower?",
+     "want": "Current policies",
+     "expect": {
+      "asksBack": false,
+      "mentions": [
+       [
+        "/current pol/"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Change the region to India for this comparison.",
+     "want": "India, both scenario families, 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "mentions": [
+       [
+        "/baseline/"
+       ],
+       [
+        "/current pol|cp_/"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-years",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-unique-200 year_refinement",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "trend",
+     "text": "Show China methane emissions from 2020 through 2060.",
+     "want": "CH4, China, 2020 to 2060",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CH4"
+       ],
+       "region": [
+        "CHN",
+        "China"
+       ],
+       "years": [
+        2020,
+        2060
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Only retain values through 2045.",
+     "want": "2020 to 2045",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CH4"
+       ],
+       "region": [
+        "CHN",
+        "China"
+       ],
+       "years": [
+        2020,
+        2045
+       ]
+      }
+     }
+    },
+    {
+     "goal": "calculation",
+     "text": "What is the change from 2020 to 2045?",
+     "want": "Size of the change",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "numeric": {
+       "op": "change",
+       "variable": [
+        "Emissions|CH4"
+       ],
+       "region": [
+        "CHN",
+        "China"
+       ],
+       "year": "2045",
+       "from": "2020",
+       "workspace": [
+        "study-1",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Use Brazil for the same metric and dates.",
+     "want": "CH4, Brazil, 2020 to 2045",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CH4"
+       ],
+       "region": [
+        "BRA",
+        "Brazil"
+       ],
+       "years": [
+        2020,
+        2045
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-india-gcam",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-1000 c01",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "Show CO2 emissions for World in 2040.",
+     "want": "World CO2 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World",
+        "WORLD"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "World",
+        "WORLD"
+       ],
+       "year": "2040",
+       "workspace": [
+        "net-zero",
+        "study-1",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed",
+        "study-3",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Keep the metric but switch to India.",
+     "want": "India, 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "year": "2040",
+       "workspace": [
+        "study-1",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed",
+        "study-3",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Use 2045 instead.",
+     "want": "India, 2045",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "years": [
+        2045
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "year": "2045",
+       "workspace": [
+        "study-1",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed",
+        "study-3",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Filter those numbers to GCAM.",
+     "want": "India, 2045, GCAM",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "IND",
+        "India"
+       ],
+       "years": [
+        2045
+       ],
+       "modelName": [
+        "/gcam/"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "why-differ",
+     "text": "Explain why those scenario values may differ.",
+     "want": "Different policies and assumptions; not the table again",
+     "expect": {
+      "act": [
+       "trust",
+       "define",
+       "finding"
+      ],
+      "asksBack": false,
+      "mentions": [
+       [
+        "/polic|assum|pledge|carbon price/"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-gdp-scenarios",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-1000 c13",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "compare-scenarios",
+     "text": "Compare CO2 for Germany in 2050 under PR_Baseline and PR_NDC_EI.",
+     "want": "Germany, both scenarios",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "DE",
+        "DEU",
+        "Germany"
+       ],
+       "years": [
+        2050
+       ]
+      }
+     }
+    },
+    {
+     "goal": "follow-up",
+     "text": "Which pathway has the lower value?",
+     "want": "The NDC one",
+     "expect": {
+      "asksBack": false,
+      "mentions": [
+       [
+        "/ndc|pledge/"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Repeat that comparison for South Africa.",
+     "want": "South Africa, both scenarios",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Emissions|CO2"
+       ],
+       "region": [
+        "ZAF",
+        "South Africa"
+       ],
+       "years": [
+        2050
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-kenya",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "qwen-second-1000 b01",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "Find primary energy for Argentina in 2030.",
+     "want": "Argentina 2030",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "ARG",
+        "Argentina"
+       ],
+       "years": [
+        2030
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "ARG",
+        "Argentina"
+       ],
+       "year": "2030",
+       "workspace": [
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed",
+        "study-1"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Switch the location to Kenya.",
+     "want": "Kenya, 2030",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "KEN",
+        "Kenya"
+       ],
+       "years": [
+        2030
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "KEN",
+        "Kenya"
+       ],
+       "year": "2030",
+       "workspace": [
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "refine",
+     "text": "Change the year to 2045 while keeping Kenya.",
+     "want": "Kenya, 2045; not Argentina",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "KEN",
+        "Kenya"
+       ],
+       "years": [
+        2045
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Primary Energy"
+       ],
+       "region": [
+        "KEN",
+        "Kenya"
+       ],
+       "year": "2045",
+       "workspace": [
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "follow-up",
+     "text": "Which units apply to the Kenya result?",
+     "want": "EJ per year",
+     "expect": {
+      "asksBack": false,
+      "mentions": [
+       [
+        "/\\bej\\b|exajoule/"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "col-chat-forget-that",
+   "persona": "analyst",
+   "goal": "conversation",
+   "source": "test_turn_intent.py context resets",
+   "adapted": true,
+   "turns": [
+    {
+     "goal": "number",
+     "text": "What is the EU carbon price in 2050?",
+     "want": "EU price 2050",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Price|Carbon"
+       ],
+       "region": [
+        "EU"
+       ],
+       "years": [
+        2050
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Price|Carbon"
+       ],
+       "region": [
+        "EU"
+       ],
+       "year": "2050",
+       "workspace": [
+        "eu-headed",
+        "post-glasgow",
+        "world-headed"
+       ]
+      }
+     }
+    },
+    {
+     "goal": "define",
+     "text": "Other than that, what does net zero mean?",
+     "want": "A definition; no carbon-price data",
+     "expect": {
+      "act": [
+       "define",
+       "about"
+      ],
+      "asksBack": false,
+      "mentions": [
+       [
+        "/balance|remov|zero|cancel/"
+       ]
+      ]
+     }
+    },
+    {
+     "goal": "number",
+     "text": "Back to numbers: population of Japan in 2040",
+     "want": "Population Japan 2040",
+     "expect": {
+      "act": "data",
+      "asksBack": false,
+      "filters": {
+       "variable": [
+        "Population"
+       ],
+       "region": [
+        "JPN",
+        "Japan"
+       ],
+       "years": [
+        2040
+       ]
+      },
+      "numeric": {
+       "op": "value",
+       "variable": [
+        "Population"
+       ],
+       "region": [
+        "JPN",
+        "Japan"
+       ],
+       "year": "2040",
+       "workspace": [
+        "decipher",
+        "ndcs-impacts",
+        "post-glasgow",
+        "world-headed",
+        "study-1",
+        "eu_china_baseline"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
