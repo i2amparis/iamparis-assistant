@@ -1,0 +1,47 @@
+c169 investor relations person on /results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions
+
+1> WACC and cost of capital, same thing here?
+  want: How the two terms relate: the weighted average cost of capital is a usual measure of it, and how this study uses it if stated.
+[answer 12456ms] **WACC values are used for high-income countries (incl. China) and middle- and low-income countries.** Values between 2018 & 2050 change linearly (see ANNEX F). [2] WACCs decrease for renewable energy and green hydrogen in the low-risk scenario. [3] WACCs increase for fossil fuels and nuclear in the high-risk scenario. [3]
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways | Cost of capital evolution effects on regional mitigation pathways | Cost of capital evolution effects on regional mitigation pathways
+  next: What did the study find? {What did the study “Cost of capital evolution effects on regional mitigation pathways” find?} | Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Which scenarios? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?}
+  read as: (fixed route) focus:Cost of capital evolution effects on regional mitigation pathways, answer:Which sentences on these pages answer the question?, search:What does the site h
+
+2> what rate do they assume for africa versus europe
+  want: The financing rates assumed for the two regions, or an honest statement that they are not found with where to look.
+[answer 12114ms] **I could not find this for Africa; this is the nearest there is.** The study “Cost of capital evolution effects on regional mitigation pathways” comes from the IAM COMPACT project. The site credits the project and names no individual authors for the study. Year in the citation: 2025. The site gives no review status. The study's record on the site was last updated on 2025-07-02. [1]
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Cost of capital evolution effects on regional mitigation pathways, search:What does the site have on it?, asked:What rate do they assume for Africa versus
+
+3> so what happens to renewables in poor countries if financing gets cheaper
+  want: The study's result on the effect of converging or lower financing costs on renewables or mitigation in developing regions.
+[answer 2658ms] **“Cost of capital evolution effects on regional mitigation pathways” has results for 33 regions.** The first 30 are listed; the study's data page has all of them [1].
+  list: Africa Eastern; Africa Northern; Africa Southern; Africa Western; Argentina; Australia NZ; Brazil; Canada; Central America and Caribbean; Central Asia; China; Colombia; EU-12; EU-15; Europe Eastern; Europe Non EU; European Free Trade Association; India; Indonesia; Japan; Mexico; Middle East; Pakistan; Russia; South Africa; South America Northern; South America Southern; South Asia; South Korea; Southeast Asia
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: What does it measure? {Which variables are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Cost of capital evolution effects on regional mitigation pathways, search:What does the site have on it?, asked:What happens to renewables in poor countri
+
+4> How much investment is that per year, worldwide
+  want: Global annual investment figure with currency, unit, scenario and what it includes; honest if this study does not give it.
+[result 7803ms] **Investment in energy supply worldwide more than doubles between 2020 and 2050 under current policies, according to GEMINI-E3.** It is the only model in this study that covers this, going from $2.6 to $5.8 trillion [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Investment in energy supply worldwide trillion US dollars a year 2 lines: Current policies; NDC pledges
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Investment in energy supply · region=World · ~modelName=GEMINI-E3 · ~scenario=Current policies, NDC pledges · ~years=2015 to 2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {How much investment is that per year, worldwide, according to the study “People-centered national energy systems”?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for investment in energy supply worldwide} | And in the EU? {Show investment in energy supply in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | investment in energy | World | - | - | -   [The model wrote: data | trend | investment in energy | World | - | - | -]
+
+5> ok. which solar company has the best outlook?
+  want: No stock or company advice; the site has scenarios by technology and region, not firms.
+[studies 1939ms] **3 studies are about solar PV; start with “People-centered national energy systems”.** A study on people-centered and 100% renewable-based national energy systems in Greece
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  actions: Open in Results /results?tag=solar
+  next: What did the first one find? {What did the study “People-centered national energy systems” find?} | Studies about citizens & prosumers | Which models did it use? {Which models are in the study “People-centered national energy systems”?}
+  read as: (fixed route) focus:solar electricity generation in World, search:What does the site have on it?, asked:which solar company has the best outlook?, plan:list_studies, tool:lis

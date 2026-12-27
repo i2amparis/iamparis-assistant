@@ -86,6 +86,8 @@ export function availabilityAsked(text: string): Asked | undefined {
       return (strong && (place || quantity || model || refers.test(t))) || (place && /\b(?:have|has|with|includ\w*|contain\w*)\b/i.test(t)) ? { target, form: "list" } : undefined;
     }
     if (own && (place || quantity || model || refers.test(t) || target === "variable")) return { target, form: "list" };
+    // "Which countries does DLR_LEV cover?": one record of the results is named, so they can tell.
+    if (target === "region" && modelHits(t).some((h) => h.exact || (h.ids.length === 1 && h.ids[0] === h.said))) return { target, form: "list" };
     // "What regions does it cover?" about a model is on its page.
     return place && loosely.test(t) && (target === "modelName" || quantity || model) ? { target, form: "list" } : undefined;
   }

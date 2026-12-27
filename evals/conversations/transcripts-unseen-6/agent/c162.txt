@@ -1,0 +1,53 @@
+c162 trade union researcher, Germany on /
+
+1> looking for something about chemical industry in Rhine Ruhr
+  want: The study on circularity in the German chemical industry (TRANSIENCE), with a link.
+[answer 5730ms] **The Rhine-Ruhr hosts one of Europe's largest chemical clusters and the region's most important industrial employer: 79,000 people worked in refining and chemicals there in 2023.** It is also under pressure. [1]
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Circularity in the German chemical industry: Chemical recycling would strengthen Germany's resilience, but competitiveness depends on investment
+  next: What did the study find? {What did the study “Circularity in the German chemical industry” find?} | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?} | Which scenarios? {Which scenarios are in the study “Circularity in the German chemical industry”?}
+  read as: studies | - | chemical industry | Rhine Ruhr | - | - | -   [The model wrote: studies | - | chemical industry | Rhine Ruhr | - | - | -]
+
+2> how many people work there
+  want: The employment figure given in that study for refining and chemicals in the Rhine-Ruhr, with its year.
+[result 11750ms] **Population in Germany stays near 84 million people in 2025, according to OPEN-GEM.** Results are published for 2020 and 2025 but not 2023, so this uses 2025.
+
+No other model in this study has comparable results for 2025 [1]. That is about the same as in 2020.
+  chart: Population in Germany million people 4 lines: BASE OIL; Baseline; CHM REC; CHM REC INV
+  scope: ~workspace_code=Circularity in the German chemical industry · variable=Population · ~region=Germany · ~modelName=OPEN-GEM · ~scenario=4 scenarios · years=2023
+  sources: Circularity in the German chemical industry
+  actions: Open in the Studio
+  next: Compare BASE OIL and baseline {Compare BASE OIL and baseline for population in Germany} | How does it change over time? {How does population in Germany change over time?} | What does the study conclude? {What does the study “Circularity in the German chemical industry” conclude?}
+  read as: data | value | employment in chemical industry | Rhine-Ruhr | - | - | 2023   [The model wrote: data | trend | employment in chemical industry | Rhine-Ruhr | - | - | 2023]
+
+3> And does recycling save these jobs or cost jobs?
+  want: What the study says on competitiveness or employment under chemical recycling and its dependence on investment. If jobs are not given, says so.
+[result 3214ms] **Demand for chemical recycling and chemical recycling production are practically level in 2025 in Germany: $0 against $0 billion in the “BASE OIL” scenario.** Results are published for 2020 and 2025 but not 2023, so this uses 2025.
+
+Both figures come from OPEN-GEM, $0 billion and $0 [1].
+
+In 2020 it was the other way round: $0 for chemical recycling production and $0 for demand for chemical recycling.
+  chart: Demand for chemical recycling and chemical recycling production in Germany billion US dollars 2 lines: Demand for chemical recycling; Chemical recycling production
+  table: Variable , 2020 , 2025 , Change // Demand for chemical recycling , $0 , $0 , +5% // Chemical recycling production , $0 , $0 , +3%
+  scope: ~workspace_code=Circularity in the German chemical industry · variable=Demand for chemical recycling, chemical recycling production · region=Germany · ~modelName=OPEN-GEM · scenario=4 scenarios · years=2023
+  notes: Money is in 2017 US dollars.
+  sources: Circularity in the German chemical industry
+  actions: Open in the Studio
+  next: Only demand for chemical recycling {Show demand for chemical recycling in Germany} | What data does IAM PARIS have?
+  read as: (fixed route) focus:employment in Germany, search:What does the site have on it?, asked:Does recycling save jobs or cost jobs in the Rhine-Ruhr chemical industry in Germany?,
+
+4> sorry what is pyrolysis
+  want: A short plain explanation of pyrolysis as chemical recycling of plastic waste, ideally with its state of readiness.
+[answer 2195ms] **Chemical recycling addresses what mechanical recycling cannot: pyrolysis heats plastic waste without oxygen until it breaks down into liquid hydrocarbons, yielding pyrolysis oil that can be upgraded and fed to a cracker in place of fossil naphtha.** However, no chemical recycling technology is commercially available today. [1] Pyrolysis is the most advanced route, at a technology readiness level of 6 to 8, with industrial-scale demonstrators under construction. [1]
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Circularity in the German chemical industry: Chemical recycling would strengthen Germany's resilience, but competitiveness depends on investment
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:demand for chemical recycling and chemical recycling production in Germany, search:What does the site have on it?, asked:What is pyrolysis?, plan:read, an
+
+5> which models are behind that study
+  want: The models used in the German chemical study, not in some other study; honest if not listed.
+[answer 1355ms] **“Circularity in the German chemical industry” has results for 2 models: OPEN-GEMv1.0 and OPEN-PROMv2.2.1.** They are read from the study's published results [1].
+  list: OPEN-GEMv1.0; OPEN-PROMv2.2.1
+  sources: Circularity in the German chemical industry
+  next: What does it measure? {Which variables are in the study “Circularity in the German chemical industry”?} | Tools with interactive maps
+  read as: (fixed route) focus:Circularity in the German chemical industry, search:What does the site have on it?, asked:Which models are behind the study “Circularity in the German che

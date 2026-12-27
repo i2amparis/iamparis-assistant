@@ -1,0 +1,38 @@
+c164 civil servant, Dutch municipality on /projects
+
+1> what is ENCLUDE
+  want: The ENCLUDE project in short: energy citizenship and decarbonisation, with a link to its page or studies.
+[answer 8141ms] **ENCLUDE is a Horizon 2020 project that helps the EU to fulfill its promise of a just and inclusive decarbonization pathway by sharing and co-creating knowledge and practices.** It has three published studies and three models: ATOM, DREEM, and OSeMOSYS [2]. It received EU funding under grant agreement No. 101022791 [2].
+  sources: ENCLUDE: What it is | ENCLUDE: Studies, models and funding
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | ENCLUDE project | - | - | - | -   [The model wrote: model | - | ENCLUDE | - | - | - | -]
+
+2> has it got something about the netherlands
+  want: The study on decarbonisation potentials of energy citizens covers the Netherlands (with Greece); link.
+[answer 7088ms] **ENCLUDE has studies on the Netherlands.** The Netherlands is listed as one of the countries in the region filter [1].
+  sources: Results
+  next: CO2 emissions in the Netherlands | Studies about ENCLUDE
+  read as: (fixed route) focus:ENCLUDE, search:What does the site have on it?, asked:Does ENCLUDE have anything about the Netherlands?, plan:study, tool:study, answer:project-facts:encl
+
+3> how much rooftop solar would citizens there add by 2030
+  want: PV adoption by citizens in the Netherlands by 2030 from this study, with unit and policy scheme; honest if not found, and not the figure for Greece.
+[answer 14329ms] **Rooftop solar capacity is not published for the Netherlands, only for Greece. For the Netherlands the nearest is new solar PV capacity (max) and new solar PV capacity (min).** 
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  next: Much rooftop solar would citizens netherlands add 2030 in the EU | Studies about much rooftop solar would citizens netherlands add 2030
+  read as: data | trend | rooftop solar electricity generation | the Netherlands | - | - | 2030   [The model wrote: data | trend | rooftop solar electricity generation | Netherlands | - | - | 2030]
+
+4> they talk of clusters, what are those
+  want: Citizen clusters: groups of citizens with similar traits, formed by a clustering method, and why they matter in this study.
+[answer 6470ms] **The ENCLUDE project has three published studies: “People-centered national energy systems”, “Decarbonization potentials of energy citizens”, and “Power to the People transitions in EU cities”.** The study on decarbonization potentials of energy citizens defines citizen clusters [2].
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: ENCLUDE: Studies | Decarbonization potentials of energy citizens: RQ2: What are the carbon emissions that could be avoided through the further empowering of prosumerism in Greece and the Netherlands by 2030 for the different citizen clusters that have been defined?
+  next: What did the study find? {What did the study “Decarbonization potentials of energy citizens” find?} | Which models did it use? {Which models are in the study “Decarbonization potentials of energy citizens”?} | Which scenarios? {Which scenarios are in the study “Decarbonization potentials of energy citizens”?}
+  read as: (fixed route) focus:ENCLUDE, search:What does the site have on it?, asked:What are the citizen clusters in the ENCLUDE project?, plan:read, answer:Which sentences on these pa
+
+5> is that project still running or finished?
+  want: The status or dates of ENCLUDE if the site gives them; otherwise says so and points to the project's website.
+[answer 1033ms] **IAM PARIS does not state when ENCLUDE started or ends, whether it is still running, or its full list of partners.** It names only the institutes behind the models linked to ENCLUDE. For dates and partners, see the project website: https://encludeproject.eu [1]
+  cards: ENCLUDE (/enclude)
+  sources: ENCLUDE
+  next: Which studies has it published? {Which studies did the ENCLUDE project publish?} | Which models does it use? {Which models does the ENCLUDE project use?} | Who funds it? {Who funds the ENCLUDE project?}
+  read as: (fixed route) focus:ENCLUDE, search:What does the site have on it?, asked:Is the ENCLUDE project still running or finished?, plan:study, tool:study

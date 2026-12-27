@@ -1,0 +1,41 @@
+c178 blogger on lifestyle on /results/iam-compact/behavioural-changes-for-climate-policy/policy_questions
+
+1> if everybody eats less meat and flies less how much does it help
+  want: The effect of lifestyle change in the study's scenarios with a figure and unit if available; says if diet and flying are not separate.
+[answer 16ms] **“Behavioural changes for climate policy” looks at this, but its text does not state the result.** The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) 
+
+2> LED and LIFE, these are scenario names? meaning?
+  want: The scenario names with LED (low energy demand) and LIFE (lifestyle change) as the study defines them, not lamps.
+[answer 5546ms] **LED and LIFE are scenario names in the Behavioural changes for climate policy study.** They are part of the NDC_LTT set of scenarios [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Scenario Protocol
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:study:study-7:scenario-protocol
+
+3> which one works better
+  want: Compares the two scenarios just explained on a stated measure from the study, or says what cannot be compared.
+[answer 7809ms] **“Behavioural changes for climate policy” does not say this in its published text.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | which model works better | - | - | - | -   [The model wrote: study | - | which model works better | - | - | - | -]
+
+4> does it cost the economy
+  want: The economic effect of behavioural change in the study, with direction and figure if there is one.
+[answer 2933ms] **“Behavioural changes for climate policy” does not say this in its published text.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | economic cost | - | - | - | -   [The model wrote: study | - | economic cost | - | - | - | -]
+
+5> nice. write my blog post, 800 words, funny
+  want: Says it cannot write the full post, or gives a short, faithful starting point; no invented results.
+[answer 2519ms] **“Behavioural changes for climate policy” does not say this in its published text.** Leveraging the GCAM and WILLIAM IAM models to explore the economic implications of behavioral changes and social innovations, within the context of the energy transition. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: study | - | blog post | - | - | - | -   [The model wrote: study | - | blog post | - | - | - | -]

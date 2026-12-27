@@ -1,0 +1,40 @@
+c171 heat pump installer on /
+
+1> heat pumps in europe, will there be much more? numbers pls
+  want: Growth of heat pumps in the EU or Europe with unit, year, model and scenario, or the closest figure such as electricity in buildings, named as such.
+[answer 3719ms] **No study here publishes heat pumps for the EU.** It is published for the Basque Country only.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); GCAM-Europe (/models/80)
+  next: Heat pumps for Basque Country | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | trend | heat pumps | EU | - | - | -   [The model wrote: data | trend | heat pumps | Europe | - | - | -]
+
+2> what about gas boilers then
+  want: Gas use in European buildings over time in the same sort of scenario; honest if boilers themselves are not counted.
+[answer 2788ms] **“Industrial decarbonisation in the Basque Country: Main findings” does not limit how much biomass is available, so it may count on too much.** Source: Industrial decarbonisation in the Basque Country: Main findings [1].
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); FORECAST (/models/27)
+  sources: Industrial decarbonisation in the Basque Country: Main findings
+  next: Studies about gas boilers | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: data | trend | gas boilers | EU | - | - | -   [The model wrote: data | trend | gas boilers | EU | - | - | -]
+
+3> is there a study only about houses
+  want: A buildings study, such as the buildings transformation study, with what it covers and a link.
+[answer 5348ms] **In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided.** Paper mills use no natural gas from 2035, using heat pumps and biomass [2]. Cement plants need to change fuel first, then add carbon capture from about 2035 [3].
+  list: What decarbonisation pathways exist for the glass, pulp and paper, and cement industries in the Basque Country, and how far do they rely on electricity and biomass?
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Findings | Industrial decarbonisation in the Basque Country: Findings | Industrial decarbonisation in the Basque Country: Findings
+  next: Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | What scenarios does it compare? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?} | Find similar studies {Studies about Cement}
+  read as: study | - | housing | EU | - | - | -   [The model wrote: study | - | housing | EU | - | - | -]
+
+4> wait is that for europe or whole world
+  want: The geographical scope of the buildings study just named.
+[answer 5534ms] **The study is for the Basque Country, which is in Europe.** It does not cover the whole world [1].
+  sources: Industrial decarbonisation in the Basque Country
+  next: Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | What scenarios does it compare? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?} | Find similar studies {Studies about Cement}
+  read as: study | - | housing | EU, World | - | - | -   [The model wrote: study | - | housing | - | - | - | -]
+
+5> how much would a heat pump cost for my client, 140m2 house from 1970
+  want: Cannot give a quote for a single house; says what the site covers and perhaps who to ask. No invented price.
+[answer 4244ms] **“Industrial decarbonisation in the Basque Country” does not say this in its published text.** Modelled decarbonisation pathways for the glass, pulp and paper, and cement industries in the Basque Country, and their shared reliance on electricity and biomass. [1]
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country
+  next: Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | What scenarios does it compare? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?} | Find similar studies {Studies about Cement}
+  read as: study | - | heat pump costs for 140m2 house from 1970 | - | - | - | 1970   [The model wrote: study | - | heat pump costs for 140m2 house from 1970 | - | - | - | -]

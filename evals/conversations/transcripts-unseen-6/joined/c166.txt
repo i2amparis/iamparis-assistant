@@ -1,0 +1,46 @@
+c166 modeller, Brazil on /models
+
+1> is there any model from brazil here
+  want: Brazilian model(s) on the site, such as SISGEMA, with a link.
+[answer 1090ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | models from Brazil | - | - | - | -   [The model wrote: model | - | models from Brazil | - | - | - | -]
+
+2> brazil emissions in 2050, NDC scenario
+  want: Brazil's emissions for 2050 in an NDC scenario with gas, unit, model and study, or honest about what there is.
+[result 2193ms] **CO2 emissions in Brazil fall to about 0.37 billion tonnes by 2050 under NDC pledges.** That is the median of four models, which run from 0.18 (MUSE) to 0.39 billion tonnes (GEMINI-E3) [1]. The median is 27% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"0.37","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"0.18 to 0.39","detail":"MUSE to GEMINI-E3"},{"label":"Change from 2020","value":"−27%","detail":"from 0.51"}]}
+  chart: CO2 emissions in Brazil billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Brazil · ~modelName=4 models · scenario=NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in Brazil in 2050?} | Compare NDC pledges and current policies {Compare NDC pledges and current policies for CO2 emissions in Brazil} | How far do the models agree? {How far do the models agree on CO2 emissions in Brazil?}
+  read as: data | value | CO2 emissions | Brazil | - | NDC pledges | 2050   [The model wrote: data | trend | CO2 emissions | Brazil | - | NDC pledges | 2050]
+
+3> does it include deforestation or only energy
+  want: Whether the figure just given includes land-use emissions or only energy and industry. Refers to that figure.
+[result 4254ms] **There are no separate numbers for deforestation; the nearest is CO2 emissions from agriculture and land use.** CO2 emissions from agriculture and land use in Brazil fall to about −191 million tonnes by 2050 under NDC pledges, according to GCAM. No other model in this study covers this [1]. In 2020 the figure was 45 million tonnes.
+  chart: CO2 emissions from agriculture and land use in Brazil million tonnes of CO2 a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil · ~modelName=GCAM · scenario=NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare NDC pledges and current policies {Compare NDC pledges and current policies for CO2 emissions from agriculture and land use in Brazil} | How does it change over time? {How do CO2 emissions from agriculture and land use in Brazil change over time?} | And worldwide? {Show global CO2 emissions from agriculture and land use}
+  read as: data | value | CO2 emissions deforestation | Brazil | - | NDC pledges | 2050   [The model wrote: data | value | CO2 emissions | Brazil | - | NDC pledges | 2050]
+
+4> then give me the other one too if exists
+  want: The other kind of Brazil's emissions (with or without land use), or says that it is not available.
+[result 14711ms] **These results do not answer that; this is what they do show.** There are no separate numbers for deforestation; the nearest is CO2 emissions from agriculture and land use. CO2 emissions from agriculture and land use in Brazil fall to about −191 million tonnes by 2050 under NDC pledges, according to GCAM. No other model in this study covers this [1]. In 2020 the figure was 45 million tonnes.
+  chart: CO2 emissions from agriculture and land use in Brazil million tonnes of CO2 a year 1 lines: GCAM
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=Brazil · ~modelName=GCAM · scenario=NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare CO2 emissions deforestation in Brazil with the world}
+  read as: data | value | CO2 emissions deforestation | Brazil | - | NDC pledges | 2050   [The model wrote: data | value | CO2 emissions deforestation | Brazil | - | NDC pledges | 2050]
+
+5> I would like to join your network with my institute, whom do I write
+  want: The contact page or address for the team. No invented membership procedure.
+[answer 5977ms] **Write to iamparis-contact@holisticsa.gr or use the form on the contact page.** The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.
+  sources: Contact
+  next: Who is behind this? | How do I report a mistake?
+  read as: platform | - | joining the network | - | - | - | -   [The model wrote: platform | - | joining the network | - | - | - | -]

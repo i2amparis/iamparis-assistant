@@ -1,0 +1,46 @@
+c173 think tank researcher, Beijing on /results/eu-china-bridge/baseline/policy_questions
+
+1> The explanation of this study is missing?
+  want: Confirms that the explainer is still being written, and that the results can be browsed in the Data Explorer.
+[answer 798ms] **“Baseline” does not say this in its published text.** Baseline for the EU-CHINA BRIDGE studies. [1]
+  cards: Baseline (/results/eu-china-bridge/baseline/policy_questions)
+  sources: Baseline
+  next: Which models did it use? {Which models are in the study “Baseline”?} | What scenarios does it compare? {Which scenarios are in the study “Baseline”?} | Find similar studies {Studies about Multi-model}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?
+
+2> Which models have delivered data for it
+  want: Models with results in the EU-CHINA BRIDGE baseline, from the data.
+[answer 869ms] **NEMESIS 5.0 comes closest to delivered data.** The NEMESIS model is designed to deliver outputs in annual step. NEMESIS with its level of detail requires a big consolidated database for its functioning. [1]
+  cards: NEMESIS 5.0 (/models/47); CLIMACRED (/models/73)
+  sources: NEMESIS 5.0
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: (fixed route) 
+
+3> I need primary energy of China 2035 from it, by source
+  want: China's primary energy in 2035 from this baseline by fuel, with unit and model; honest on gaps.
+[result 2736ms] **Coal is the largest of the eight in primary energy supply in China in 2035, at 57 EJ, against 4.2 for hydropower.** In between: oil at 22, gas at 16 and nuclear at 14 EJ [1]. All figures come from OPEN-PROM.
+  chart: Coal, gas, oil, nuclear, hydropower, biomass, wind and solar in primary energy supply in China exajoules a year 8 lines: Coal; Gas; Oil; Nuclear; Hydropower; Biomass
+  table: Variable , 2020 , 2035 , Change // Coal , 79.3 , 57.5 , −28% // Oil , 31.3 , 22.5 , −28% // Gas , 12.9 , 15.8 , +22% // Nuclear , 4.34 , 14.3 , +229% // Solar , 2.01 , 13.8 , +588% // Biomass , 4.68 , 10.3 , +119%
+  scope: ~workspace_code=Baseline · variable=8 variables · region=China · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2035
+  sources: Baseline
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Baseline” conclude?} | Compare them over time {Compare primary energy from coal, primary energy from gas and primary energy from oil in China} | Only coal {Show primary energy from coal in China}
+  read as: data | value | primary energy by source | China | - | - | 2035   [The model wrote: data | value | primary energy by source | China | - | - | 2035]
+
+4> and same for EU so I can compare
+  want: The EU's primary energy in 2035 by source from the same baseline, same unit.
+[result 1392ms] **Primary energy from biomass in the EU27 grows to about 8,160,000 EJ by 2035 in the baseline scenario, according to PRIMES.** No other model in this study covers this [1]. That is 27% higher than in 2020.
+  chart: Primary energy from biomass in the EU27 exajoules a year 1 lines: PRIMES
+  scope: ~workspace_code=Baseline · variable=Primary energy from biomass · region=EU27 · ~modelName=PRIMES · ~scenario=Baseline · years=2035
+  sources: Baseline
+  actions: Open in the Studio
+  next: How does it change over time? {How does primary energy from biomass in the EU27 change over time?} | And worldwide? {Show global primary energy from biomass} | What does the study conclude? {What does the study “Baseline” conclude?}
+  read as: data | value | primary energy by source | EU | - | - | 2035   [The model wrote: data | value | primary energy by source | EU | - | - | 2035]
+
+5> Is there perhaps also a chinese national model documented
+  want: Chinese national models in the documentation, such as China-MORE, MAPLE or IMACLIM-China, with links.
+[answer 4883ms] **TIMES-GEO comes closest to chinese national.** The model was developed in the framework of project Chimera (Multi-model innovations in Integrated Assessment Modelling of Global, Chinese, and Irish energy-economy-environment-climate systems investigating deep decarbonisation pathways from the Paris Agreement to the United Nations sustainable development goals in 2018-2022 funded by the Science Foundation Ireland and National Science Foundation of China. [1]
+  cards: TIMES-GEO (/models/60)
+  sources: TIMES-GEO
+  next: Studies about Chinese national models | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | Chinese national models | - | - | - | -   [The model wrote: model | - | Chinese national models | - | - | - | -]

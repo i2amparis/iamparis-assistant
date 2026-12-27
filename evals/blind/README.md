@@ -1,10 +1,9 @@
 # Blind test material
 
-`unseen-6.json`: 20 conversations, 100 turns, written before round 2 was joined. Not run, not read.
-**Whoever builds or tunes the assistant must not open it.** Run it once per system on frozen code, then move it to `evals/conversations/`.
+`hybrid-check.json`: 60 questions and 7 conversations from the colleague's material, the half kept for checking; `results/` holds its runs.
+**Whoever builds or tunes the assistant must not open it or its results.** The other half, `evals/questions/hybrid-tune.json`, is for tuning.
+To run it, copy it to `evals/questions/`, read the totals only, and move it and its results back.
+Turns right: 44 of 88 before the two projects were joined (4c8ef7b), 66 of 88 after (fc94124), agent off.
 
-`packets.mjs` makes shuffled A/B packets of two runs, `JUDGE.md` is what the judges get, `score.mjs` adds up their verdicts.
-
-`hybrid-check.json`: 60 questions and 7 conversations taken from the colleague's material, the half kept for checking; `results/` holds its runs. The same rule holds.
-The other half, `evals/questions/hybrid-tune.json`, is for tuning. To run the check half, copy it to `evals/questions/`, read the totals only, and move it and its results back.
-Before the two projects were joined (4c8ef7b, agent off): check 44 of 88 turns, tune 68 of 92.
+A new blind set of conversations is needed: `unseen-6` was run and judged on 27 December and is now in `evals/conversations/`.
+`packets.mjs` makes shuffled packets of any number of versions, `JUDGE.md` is what the judges get, `score.mjs` adds up their verdicts.

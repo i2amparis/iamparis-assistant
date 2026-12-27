@@ -1,0 +1,53 @@
+c172 PhD candidate, adaptation on /results/decipher/decipher-modelling-studies/policy_questions
+
+1> How many scenarios are there in DECIPHER and how do they differ
+  want: The number of scenarios as on the page (nine alternatives and a baseline) and their dimensions: damage, adaptation, mitigation, biodiversity.
+[answer 159ms] **“Decipher modelling studies” has results for 14 scenarios.** They are Baseline, Baseline, high adaptation compared with baseline, Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation, Baseline, low adaptation compared with baseline, Current policies, NDC pledges with long-term strategies compared with baseline, NDC pledges with long-term strategies, high adaptation compared with NDC pledges with long-term strategies, NDC pledges with long-term strategies, high adaptation with biodiversity protection compared with NDC pledges with long-term strategies, high adaptation, NDC pledges with long-term strategies, low adaptation compared with NDC pledges with long-term strategies, NDC pledges with long-term targets, NDC pledges with long-term targets, no Russian imports, NDC pledges with long-term targets, limited bioenergy, NDC pledges with long-term targets, limited CCS and NDC pledges with long-term targets, limited renewables. They are read from the study's published results [1].
+  list: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline; Current policies; NDC pledges with long-term strategies compared with baseline; NDC pledges with long-term strategies, high adaptation compared with NDC pledges with long-term strategies; NDC pledges with long-term strategies, high adaptation with biodiversity protection compared with NDC pledges with long-term st
+  sources: Decipher modelling studies
+  next: What did the study find? {What did the study “Decipher modelling studies” find?} | What does it measure? {Which variables are in the study “Decipher modelling studies”?} | Which models are in it? {Which models are in the study “Decipher modelling studies”?}
+  read as: (fixed route) focus:Decipher modelling studies, answer:“Decipher modelling studies” has results for 14 scenarios.
+
+2> what kind of damage is meant, storms? heat?
+  want: The damages covered: coastal and river flooding, according to the study.
+[answer 7615ms] **The DECIPHER studies model damage from coastal and river floods.** Most models on IAM PARIS describe energy, the economy and emissions, not climate damage. [2]
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: Decipher modelling studies | Climate model
+  next: Which scenarios? {Which scenarios are in the study “Decipher modelling studies”?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:Decipher modelling studies, search:What does the site have on it?, asked:what kind of damage is meant, storms? heat?, plan:study, tool:study, answer:Write
+
+3> GDP loss in the high damage one
+  want: GDP effect in the high-damage scenario compared to the baseline, with region, year and model; honest if not found.
+[result 4230ms] **This study has no “high damage scenario” scenario for this, so its main ones are shown.** Global GDP grows by about 84% between 2025 and 2050 in the baseline scenario, according to E3ME. It is the only model in this study that covers this, going from $72 to $133 trillion [1].
+
+In the comparison “Baseline, high adaptation compared with baseline” the picture is almost the same.
+  chart: Global GDP trillion US dollars 4 lines: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  scope: ~workspace_code=Decipher modelling studies · variable=GDP · ~region=World · ~modelName=E3ME · ~scenario=4 scenarios · ~years=2025 to 2050
+  notes: Money is in 2017 US dollars.
+  sources: Decipher modelling studies
+  actions: Open in the Studio
+  next: What does the study say? {What is the GDP loss in the high damage scenario, according to the study “Decipher modelling studies”?} | Compare baseline and baseline, high adaptation compared with baseline {Compare baseline and baseline, high adaptation compared with baseline for global GDP} | What does the study conclude? {What does the study “Decipher modelling studies” conclude?}
+  read as: data | trend | GDP loss | - | - | high damage scenario | -   [The model wrote: data | value | GDP loss | - | - | high damage scenario | -]
+
+4> and with adaptation does that get smaller
+  want: Compares the same GDP effect with adaptation, in line with the previous turn, in direction and size if available.
+[result 4712ms] **Global GDP rises by about 84% between 2025 and 2050 in the baseline scenario.** There are no results for 2020, so this uses 2025. Each figure is the result of one model. [1]
+  chart: Global GDP trillion US dollars 4 lines: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline
+  scope: workspace_code=Decipher modelling studies · variable=GDP · ~region=World · modelName=E3ME · ~scenario=4 scenarios · ~years=2025 to 2050
+  notes: Money is in 2017 US dollars.
+  sources: Decipher modelling studies
+  actions: Open in the Studio
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:GDP in World, search:What does the site have on it?, asked:Does the GDP loss get smaller with adaptation in the DECIPHER studies?, plan:numbers, numbers:2
+
+5> is there a way to see both in one graph
+  want: How to show both scenarios in one chart in the data explorer or Analysis page, or a chart with both.
+[result 3499ms] **Global GDP rises by about 84% between 2025 and 2050 in the baseline scenario.** There are no results for 2020, so this uses 2025. Each figure is the result of one model. [1]
+  chart: Global GDP trillion US dollars 4 lines: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline
+  scope: workspace_code=Decipher modelling studies · variable=GDP · ~region=World · modelName=E3ME · ~scenario=4 scenarios · ~years=2025 to 2050
+  notes: Money is in 2017 US dollars.
+  sources: Decipher modelling studies
+  actions: Open in the Studio
+  next: Tools with interactive maps | Why do models give different results?
+  read as: (fixed route) focus:GDP in the world, search:What does the site have on it?, asked:Is there a way to see both in one graph?, plan:reshape, asked:Is there a way to see both GD

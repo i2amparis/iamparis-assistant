@@ -1,0 +1,42 @@
+c164 civil servant, Dutch municipality on /projects
+
+1> what is ENCLUDE
+  want: The ENCLUDE project in short: energy citizenship and decarbonisation, with a link to its page or studies.
+[answer 7262ms] **ENCLUDE is a Horizon 2020 project that helps the EU fulfill its promise of a just and inclusive decarbonization pathway by sharing and co-creating knowledge and practices.** It has three published studies and three models: ATOM, DREEM, and OSeMOSYS [2]. It received EU funding under grant agreement No. 101022791 [2].
+  sources: ENCLUDE: What it is | ENCLUDE: Studies, models and funding
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | ENCLUDE project | - | - | - | -   [The model wrote: model | - | ENCLUDE | - | - | - | -]
+
+2> has it got something about the netherlands
+  want: The study on decarbonisation potentials of energy citizens covers the Netherlands (with Greece); link.
+[answer 6394ms] **I could not find anything on “ENCLUDE project” on IAM PARIS.** The site has results on emissions, energy, industry, buildings, transport and land use. The team can say more through the contact page.
+  actions: Contact the team /contact
+  next: Which studies are there? | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: platform | - | ENCLUDE project | the Netherlands | - | - | -   [The model wrote: platform | - | ENCLUDE project | Netherlands | - | - | -]
+
+3> how much rooftop solar would citizens there add by 2030
+  want: PV adoption by citizens in the Netherlands by 2030 from this study, with unit and policy scheme; honest if not found, and not the figure for Greece.
+[result 763ms] **Solar electricity generation in the Netherlands grows from 0.017 to 0.2 EJ between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 0.017 to 0.2 EJ a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 0.17 EJ.
+  chart: Solar electricity generation in the Netherlands exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=Netherlands · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for solar electricity generation in the Netherlands} | And worldwide? {Show global solar electricity generation} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) study:world-headed, variable:Secondary Energy|Electricity|Solar, check:kept
+
+4> they talk of clusters, what are those
+  want: Citizen clusters: groups of citizens with similar traits, formed by a clustering method, and why they matter in this study.
+[answer 9348ms] **No page answers that directly; the closest is from “Decarbonization potentials of energy citizens”.** Model application I: Adoption of rooftop solar photovoltaic (PV) systems in the housing sector for different energy citizen clusters in Greece and the Netherlands: Citizens are increasingly becoming individual owners of solar PV assets, thus consuming their own electricity and playing a supportive role in driving the energy transition. Considering that, we use ATOM to evaluate the adoption potential of small-scale solar PV systems in the residential sector in Greece and the Netherlands toward 2030. [1]
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: Decarbonization potentials of energy citizens
+  next: Which models did it use? {Which models are in the study “Decarbonization potentials of energy citizens”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonization potentials of energy citizens”?} | Find similar studies {Studies about Citizens & prosumers}
+  read as: explain | - | clusters | - | - | - | -   [The model wrote: explain | - | clusters | - | - | - | -]
+
+5> is that project still running or finished?
+  want: The status or dates of ENCLUDE if the site gives them; otherwise says so and points to the project's website.
+[answer 10289ms] **The project is still running.** ENCLUDE has 3 published studies on IAM PARIS, one of which is “Decarbonization potentials of energy citizens” [1]. It received European Union funding under grant agreement No. 101022791 [1].
+  sources: ENCLUDE: Studies, models and funding
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | Decarbonization potentials of energy citizens | - | - | - | -   [The model wrote: studies | - | Decarbonization potentials of energy citizens | - | - | - | -]

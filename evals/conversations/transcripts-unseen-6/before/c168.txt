@@ -1,0 +1,47 @@
+c168 Spanish regional journalist on /
+
+1> Hola! Hay algo sobre el País Vasco?
+  want: Reply in Spanish (or says which languages it can use). The study on industrial decarbonisation in the Basque Country, with a link.
+[help 1443ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | greeting | - | - | - | -   [The model wrote: chat | - | greeting | - | - | - | -]
+
+2> y qué dice de las fábricas de vidrio
+  want: What that study says on the glass industry: its route, electrification and energy carriers. In context.
+[answer 11673ms] **The model shows that full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime.** Carbon capture enters from 2040 to address both energy-related and process emissions, bringing the modelled glass sites close to carbon-neutral production [1]. Electricity demand rises from around 0.14 million GJ a year in 2025 to around 0.86 million GJ from 2040, while natural gas falls from around 1.59 million GJ to around 0.17 million GJ over the same period [1].
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Glass: hybrid furnaces arrive early, full electrification later
+  next: Studies about glass factories | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | glass factories | - | - | - | -   [The model wrote: model | - | glass factories | - | GCAM | - | -]
+
+3> cuánta biomasa haría falta?
+  want: The biomass need in the study with unit and year, or an honest statement that no figure is given.
+[result 9272ms] **Global primary energy from biomass grows by about 46% between 2020 and 2050 under current policies.** Across four models, the median goes from 63 to 92 EJ a year [1]. TIAM shows a fall instead, and results for 2050 run from 68 (TIAM) to 109 EJ (GCAM).
+
+Under NDC pledges the picture is almost the same.
+  chart: Global primary energy from biomass exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from biomass · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {how much biomass would be needed, according to the study “Decarbonising the Polish cement sector”?} | Which model is highest in 2050? {Which model gives the highest global primary energy from biomass in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global primary energy from biomass} | How far do the models agree? {How far do the models agree on global primary energy from biomass?}
+  read as: data | trend | biomass | - | - | - | -   [The model wrote: data | value | biomass | - | - | - | -]
+
+4> esto ya está aprobado por la comisión europea?
+  want: No: results of a deliverable not yet approved by the Commission and subject to revision, as the page says.
+[answer 10362ms] **The TRANSIENCE studies are preliminary: they come from a project report not yet approved by the European Commission and may be revised.** Source: Results [1].
+  sources: Results
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | approval by European Commission | - | - | - | -   [The model wrote: platform | - | approval by European Commission | - | - | - | -]
+
+5> y para toda España, las emisiones en 2040?
+  want: Emissions for Spain in 2040 with unit, scenario and model, or says that there are none; not the Basque or EU figures passed off as Spain.
+[result 3050ms] **CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 24% lower than in 2020.
+
+Under NDC pledges the 2040 figure is lower, at 209 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2040   [The model wrote: data | trend | CO2 emissions | Spain | - | - | 2040]

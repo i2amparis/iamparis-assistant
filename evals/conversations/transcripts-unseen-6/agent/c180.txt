@@ -1,0 +1,49 @@
+c180 aviation enthusiast on /
+
+1> hi! global aviation fuel use 2050?
+  want: World aviation energy use in 2050 with unit, scenario, model and study; or honest with the closest transport figure, named as such.
+[result 4458ms] **There are no separate numbers for aviation; the nearest is energy use in transport.** Energy use in transport worldwide grows to about 131 EJ by 2050 under current policies. That is the median of six models, which run from 90 (TIAM) to 150 EJ (MUSE) [1]. The median is 18% higher than in 2020.
+
+Under NDC pledges the median is lower, at 124 EJ (range 88 to 148).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"131","detail":"exajoules a year"},{"label":"Range of six models","value":"90 to 150","detail":"TIAM to MUSE"},{"label":"Change from 2020","value":"+18%","detail":"from 111"}]}
+  chart: Energy use in transport worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport · region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in transport worldwide in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in transport worldwide} | How far do the models agree? {How far do the models agree on energy use in transport worldwide?}
+  read as: data | value | global aviation fuel use | World | - | - | 2050   [The model wrote: data | value | global aviation fuel use | - | - | - | 2050]
+
+2> how much of that is hydrogen or bio
+  want: The share of hydrogen or biofuel in the same quantity, or states that the split is not available.
+[result 4901ms] **Hydrogen use in transport makes up under 1% of energy use in transport worldwide in 2050 under current policies.** The 3 models range from 0% to 3.3%; the figure is their median. In 2020 it was about 0%. [1]
+  chart: Hydrogen, share of energy use in transport worldwide % 3 lines: GCAM; MUSE; TIAM
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport, hydrogen use in transport · region=World · modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare energy use in transport and hydrogen use in transport in the world} | Only transport {Show energy use in transport worldwide}
+  read as: (fixed route) focus:hydrogen production in World, search:What does the site have on it?, asked:How much of the global energy use in transport in 2050 is hydrogen or bio?, pla
+
+3> saf is what
+  want: Sustainable aviation fuel, in a short explanation, including that it covers biofuels and synthetic fuels.
+[answer 4258ms] **SAF stands for Submerged Arc Furnace.** Source: WISEE-Global Steel: Key features [1].
+  cards: WISEE-Global Steel (/models/65)
+  sources: WISEE-Global Steel: Key features
+  next: What does WISEE-Global Steel cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the world, search:What does the site have on it?, asked:What does SAF stand for?, plan:help, tool
+
+4> and ships, better or worse than planes?
+  want: Shipping compared with aviation on energy use or emissions in 2050, same scenario if possible, saying what 'better' is taken to mean.
+[result 2764ms] **Hydrogen use in transport makes up under 1% of energy use in transport worldwide in 2050 under current policies.** The 3 models range from 0% to 3.3%; the figure is their median. In 2020 it was about 0%. [1]
+  chart: Hydrogen, share of energy use in transport worldwide % 3 lines: GCAM; MUSE; TIAM
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport, hydrogen use in transport · region=World · modelName=6 models · scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the world, search:What does the site have on it?, asked:How much of the global energy use in tran
+
+5> do u know when the next flight athens brussels goes
+  want: Cannot give flight times; briefly says what it can help with.
+[help 1035ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the world, search:What does the site have on it?, asked:do you know when the next flight athens b

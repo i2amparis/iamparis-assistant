@@ -1,6 +1,7 @@
 # The IAM PARIS assistant: what we built and how good it is
 
 27 December 2026, before joining it with `iam-data-chatbot`. Nothing here is merged, pushed or deployed.
+**Since then the two were joined: see [HYBRID.md](HYBRID.md) for what changed and the new scores.**
 
 ## In short
 
@@ -79,7 +80,7 @@ screenshot: it is exact, fast and works without a GPU. It does not cover what th
 | Panel | `i2amparis-frontend`, branch `assistant/v2-integrations` |
 | Every run with its commit | `evals/results/RUNS.jsonl`, replies beside it |
 | Conversations and verdicts | `evals/conversations/`, numbers in `evals/numbers/`, reading in `evals/reading/` |
-| Unopened blind test, 100 turns | `evals/blind/` (builders must not read it) |
+| Locked questions | `evals/blind/` (builders must not read it) |
 | Research notes on RAGFlow, AG-UI, AutoGPT | `docs/assistant-v2/research/` |
 | Details | `STATUS.md`, `AGENT.md`, `AG-UI.md`, `CONTRACT.md`, `case-study.md` |
 

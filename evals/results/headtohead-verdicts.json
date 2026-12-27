@@ -1,0 +1,1326 @@
+{
+ "key": {
+  "n1": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "n2": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "n3": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  },
+  "n4": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "n5": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "n6": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "n7": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "n8": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "n9": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "n10": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "n11": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "n12": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "a1": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "a2": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "a3": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "a4": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "a5": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "a6": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "a7": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "a8": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "a9": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "a10": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "c1": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "c2": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "c3": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "c4": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "c5": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  },
+  "c6": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "c7": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "c8": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "e1": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "e2": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "e3": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "e4": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "e5": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "e6": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  },
+  "s1": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "s2": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "s3": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "s4": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  },
+  "s5": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "s6": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "x1": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "x2": {
+   "X": "python",
+   "Y": "before",
+   "Z": "after"
+  },
+  "x3": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "x4": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  },
+  "x5": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "x6": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "t1": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "t2": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "t3": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "t4": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "t5": {
+   "X": "after",
+   "Y": "before",
+   "Z": "python"
+  },
+  "t6": {
+   "X": "before",
+   "Y": "python",
+   "Z": "after"
+  },
+  "f1": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "f2": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "f3": {
+   "X": "after",
+   "Y": "python",
+   "Z": "before"
+  },
+  "f4": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "f5": {
+   "X": "before",
+   "Y": "after",
+   "Z": "python"
+  },
+  "f6": {
+   "X": "python",
+   "Y": "after",
+   "Z": "before"
+  }
+ },
+ "verdicts": {
+  "n1": {
+   "X": [
+    "weak",
+    false,
+    "needless question back; GCAM 7.0 was named exactly"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "gives gcam (Where is the world headed) 9.2 Gt instead of GCAM 7.0 9.7 Gt"
+   ],
+   "Z": [
+    "good",
+    false,
+    "9.7 Gt, GCAM 7.0, matches data"
+   ]
+  },
+  "n3": {
+   "X": [
+    "good",
+    false,
+    "132 US$2010/t"
+   ],
+   "Y": [
+    "good",
+    false,
+    "$132, 2010 dollars noted"
+   ],
+   "Z": [
+    "good",
+    false,
+    "$132, 2010 dollars noted"
+   ]
+  },
+  "n5": {
+   "X": [
+    "good",
+    false,
+    "37 EJ, right record and study"
+   ],
+   "Y": [
+    "good",
+    false,
+    "37 EJ, NEMESIS 5.0"
+   ],
+   "Z": [
+    "good",
+    false,
+    "36.52 EJ"
+   ]
+  },
+  "n7": {
+   "X": [
+    "wrong",
+    true,
+    "31 EJ is gcam under PR_NDC_CP; asked GCAM-PR 5.3 NDC_LTT (46 EJ)"
+   ],
+   "Y": [
+    "good",
+    false,
+    "46 EJ, right model and scenario"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "claims GCAM-PR 7.0 was requested and finds nothing; the data exist (46.04 EJ)"
+   ]
+  },
+  "n9": {
+   "X": [
+    "good",
+    false,
+    "$135 trillion PPP, MUSE"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "only tried GDP MER; MUSE has GDP PPP 135,360; miss stated openly"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "says the study text does not give it; the results do; no figure"
+   ]
+  },
+  "n11": {
+   "X": [
+    "good",
+    false,
+    "median 3.1 EJ, range 1.8 to 5, study shown"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "picked a wrong variable and asks for a region; EU wind data exist"
+   ],
+   "Z": [
+    "good",
+    false,
+    "median 3.1 EJ, range 1.8 to 5, study shown"
+   ]
+  },
+  "a1": {
+   "X": [
+    "good",
+    false,
+    "the five models with hydrogen variables for Greece, confirmed in the API"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "offers TIMES-CAC (Central Asia/Caspian) as the answer; no Greek hydrogen data there"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "lists all 12 models with any Greek data; hydrogen dropped without saying so"
+   ]
+  },
+  "a3": {
+   "X": [
+    "wrong",
+    true,
+    "lists sectors of generic OSeMOSYS, not regions"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Greece only"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "lists sectors of generic OSeMOSYS, not regions"
+   ]
+  },
+  "a5": {
+   "X": [
+    "good",
+    false,
+    "no Germany, EU27 only; matches data"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "generic help text, no answer"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "only says PRIMES is not a documented model; misses its EU27 results and Germany"
+   ]
+  },
+  "a7": {
+   "X": [
+    "good",
+    false,
+    "2010 to 2050 every 5 years; odd remark about \"give\""
+   ],
+   "Y": [
+    "weak",
+    false,
+    "gives the trend; years only implied by scope and chart"
+   ],
+   "Z": [
+    "good",
+    false,
+    "table lists exactly the years with data, 2010 to 2050"
+   ]
+  },
+  "a9": {
+   "X": [
+    "good",
+    false,
+    "GCAM 7.0 and WISEE-EDM, confirmed"
+   ],
+   "Y": [
+    "wrong",
+    false,
+    "says 0 models; GCAM 7.0 and WISEE-EDM have it"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "lists the models of the EU steel study, not those with China steel production; WISEE-EDM missed"
+   ]
+  },
+  "c1": {
+   "X": [
+    "good",
+    false,
+    "75%, 38 to 9.7 Gt, GCAM 7.0"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "uses gcam from another study (37 to 9.2 Gt), not GCAM 7.0"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "needless question back; GCAM 7.0 was named exactly"
+   ]
+  },
+  "c3": {
+   "X": [
+    "good",
+    false,
+    "13% a year, 0.16 to 6.75 EJ"
+   ],
+   "Y": [
+    "wrong",
+    false,
+    "falsely says NDC_LTT has no results; gives current policies, no yearly rate"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "asks for the scenario although NDC_LTT was given"
+   ]
+  },
+  "c5": {
+   "X": [
+    "weak",
+    false,
+    "only the CP_EI value; no NDC_LTT value or difference"
+   ],
+   "Y": [
+    "good",
+    false,
+    "65% lower, 32 against 11 Gt, PROMETHEUS V1"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "medians of three other models, not PROMETHEUS V1"
+   ]
+  },
+  "c7": {
+   "X": [
+    "good",
+    false,
+    "all six in right order; calling the top two practically the same is loose"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "right values and top model, but listed alphabetically, not ranked"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "no ranking, no model named; 2.35 Gt is not the highest in the data (2.45)"
+   ]
+  },
+  "e1": {
+   "X": [
+    "wrong",
+    true,
+    "26-40 Gt text range includes GCAM; exclusion ignored, no values per model"
+   ],
+   "Y": [
+    "good",
+    false,
+    "GEMINI-E3 44, E3ME 40, MUSE 28; GCAM left out"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "still lists GCAM-PR 5.3 rows while claiming GCAM was left aside"
+   ]
+  },
+  "e3": {
+   "X": [
+    "wrong",
+    true,
+    "headline is the current policies scenario that was to be left out"
+   ],
+   "Y": [
+    "good",
+    false,
+    "NDC pledges only, median 5.4, range 2.3 to 6.6; matches data"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "shows only PR_CurPol scenarios, the opposite of the request"
+   ]
+  },
+  "e5": {
+   "X": [
+    "good",
+    false,
+    "six models, none PROMETHEUS; figures match, exclusion not mentioned"
+   ],
+   "Y": [
+    "good",
+    false,
+    "six models, PROMETHEUS left out and said so"
+   ],
+   "Z": [
+    "good",
+    false,
+    "six models without PROMETHEUS; values match"
+   ]
+  },
+  "s1": {
+   "X": [
+    "wrong",
+    true,
+    "model description instead of the final energy figure"
+   ],
+   "Y": [
+    "weak",
+    true,
+    "555 EJ is right for gcam, but not said that a separate GCAM record exists (508/547)"
+   ],
+   "Z": [
+    "good",
+    false,
+    "555 EJ and says it is the record gcam, others exist"
+   ]
+  },
+  "s3": {
+   "X": [
+    "weak",
+    false,
+    "says the model page does not tell; misses the two records"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "says they are separate records in two studies, then asks needlessly for a study"
+   ],
+   "Z": [
+    "good",
+    false,
+    "separate records in two named studies, relation explained"
+   ]
+  },
+  "s5": {
+   "X": [
+    "good",
+    false,
+    "3 Gt, says record is E3ME 6.1 and e3me exists too"
+   ],
+   "Y": [
+    "good",
+    false,
+    "2,895 to 3,039 Mt for all scenarios; matches data"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "3 Gt is right, but does not say the record is E3ME 6.1 or that e3me exists"
+   ]
+  },
+  "x1": {
+   "X": [
+    "good",
+    false,
+    "no data for 2200, nothing substituted"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "gives 2020-2050 growth, never says 2200 is missing"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "rightly none for 2200, but says results stop at 2050; OPEN-PROM 2.2 has Greek GDP to 2100"
+   ]
+  },
+  "x3": {
+   "X": [
+    "good",
+    false,
+    "says GCAM 7.0 has none; labelled values from E3ME and ICES"
+   ],
+   "Y": [
+    "good",
+    false,
+    "says none for GCAM and lists models that have it"
+   ],
+   "Z": [
+    "good",
+    false,
+    "says GCAM has none; labelled values from E3ME and ICES"
+   ]
+  },
+  "x5": {
+   "X": [
+    "good",
+    false,
+    "says no such data"
+   ],
+   "Y": [
+    "good",
+    false,
+    "says no such data"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "generic help text; does not say there is no data"
+   ]
+  },
+  "t1": {
+   "X": [
+    "good",
+    false,
+    "matches the study text"
+   ],
+   "Y": [
+    "wrong",
+    false,
+    "reads the question as an unknown region; study not found"
+   ],
+   "Z": [
+    "good",
+    false,
+    "matches the study text"
+   ]
+  },
+  "t3": {
+   "X": [
+    "good",
+    false,
+    "type, developer and coverage compared"
+   ],
+   "Y": [
+    "good",
+    false,
+    "type, developer and coverage compared"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "only the developers; no real difference"
+   ]
+  },
+  "t5": {
+   "X": [
+    "good",
+    false,
+    "agent-based technology adoption, residential, TEESlab"
+   ],
+   "Y": [
+    "good",
+    false,
+    "agent-based technology adoption, residential, TEESlab"
+   ],
+   "Z": [
+    "good",
+    false,
+    "purpose stated correctly"
+   ]
+  },
+  "f1": {
+   "X": [
+    "good",
+    false,
+    "35 Gt, GCAM 7.0 and scenario kept"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "needless question back in both turns"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "32 Gt from gcam, not GCAM 7.0 (35 Gt)"
+   ]
+  },
+  "f3": {
+   "X": [
+    "good",
+    false,
+    "hydrogen kept; four models for Italy confirmed"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "second turn is generic help text; first turn dropped hydrogen"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "says only GLOBIOM has results for Italy; false, and hydrogen dropped"
+   ]
+  },
+  "f5": {
+   "X": [
+    "good",
+    false,
+    "45 against 37 EJ, gap 8.8"
+   ],
+   "Y": [
+    "good",
+    false,
+    "45 against 37 EJ, gap 8.8"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "compares developers, not final energy"
+   ]
+  },
+  "n2": {
+   "X": [
+    "good",
+    false,
+    "17.7 EJ, Post-Glasgow, right model"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "5.4 EJ is from tiam in another study, not TIAM_Grantham"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "Needless question back, no figure"
+   ]
+  },
+  "n4": {
+   "X": [
+    "weak",
+    false,
+    "Misses existing data, offers an unrelated study"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "Only a link to the models page, no figure"
+   ],
+   "Z": [
+    "good",
+    false,
+    "About 10 million, matches 10.15"
+   ]
+  },
+  "n6": {
+   "X": [
+    "good",
+    false,
+    "3.2 Gt matches 3,201 Mt"
+   ],
+   "Y": [
+    "good",
+    false,
+    "3.2 Gt matches 3,201 Mt"
+   ],
+   "Z": [
+    "good",
+    false,
+    "3,201 Mt exact, study named"
+   ]
+  },
+  "n8": {
+   "X": [
+    "wrong",
+    true,
+    "0.37 Gt is from gcam under PR_NDC_CP, not GCAM-PR 5.3 NDC_LTT"
+   ],
+   "Y": [
+    "wrong",
+    false,
+    "Looked up an unrelated captured-cement variable"
+   ],
+   "Z": [
+    "good",
+    false,
+    "-31 Mt matches"
+   ]
+  },
+  "n10": {
+   "X": [
+    "good",
+    false,
+    "0.27-0.53 EJ matches e3me and ices, study in scope"
+   ],
+   "Y": [
+    "good",
+    false,
+    "0.27-0.53 EJ matches e3me and ices, study in scope"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "Needless question about the variable"
+   ]
+  },
+  "n12": {
+   "X": [
+    "wrong",
+    true,
+    "Figures are PR_NDC_CP, not NDC_LTT"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Median 185, range 116-595 matches Post-Glasgow"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Falsely says no carbon price for India under NDC_LTT"
+   ]
+  },
+  "a2": {
+   "X": [
+    "wrong",
+    true,
+    "Lists scenarios of all studies, not this one"
+   ],
+   "Y": [
+    "good",
+    false,
+    "The four right scenarios"
+   ],
+   "Z": [
+    "good",
+    false,
+    "The four right scenarios"
+   ]
+  },
+  "a4": {
+   "X": [
+    "good",
+    false,
+    "All 10 models with their studies"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "Lists models with any emissions variable in any region"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Names AIM/Enduse India, which has no results; misses the 10 that do"
+   ]
+  },
+  "a6": {
+   "X": [
+    "good",
+    false,
+    "Both variables"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "Only CO2 emissions; misses net present value"
+   ],
+   "Z": [
+    "good",
+    false,
+    "Both variables"
+   ]
+  },
+  "a8": {
+   "X": [
+    "weak",
+    true,
+    "Four per registry, but results only in two; EU path to net zero uses 5.1, not said"
+   ],
+   "Y": [
+    "weak",
+    true,
+    "Four per registry, but results only in two; EU path to net zero uses 5.1, not said"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "General catalogue count, question not answered"
+   ]
+  },
+  "a10": {
+   "X": [
+    "wrong",
+    true,
+    "General model count, not DLR_LEV countries"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "General model count, not DLR_LEV countries"
+   ],
+   "Z": [
+    "good",
+    false,
+    "The four right countries"
+   ]
+  },
+  "c2": {
+   "X": [
+    "wrong",
+    true,
+    "Lists the models of the study, no final energy ranking"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "Lists models with energy demand variables, no ranking"
+   ],
+   "Z": [
+    "good",
+    false,
+    "EU-TIMES 56.5 EJ, table correct"
+   ]
+  },
+  "c4": {
+   "X": [
+    "good",
+    false,
+    "20% matches 19.6%"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "27% is from gcam under PR_NDC_CP, not GCAM 7.0 NDC_LTT"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "Needless question, offers capacity variables"
+   ]
+  },
+  "c6": {
+   "X": [
+    "wrong",
+    true,
+    "No peak: from gcam PR_NDC_CP, not GCAM 7.0 NDC_LTT"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Peak 2030 at 4.2 Gt, correct on five-year steps"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Falsely says no data for India under NDC_LTT"
+   ]
+  },
+  "c8": {
+   "X": [
+    "good",
+    false,
+    "3.1 times, 12.6 against 4.13 Gt"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "2.8 times is from gcam in another study, not GCAM 7.0"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Claims TIMES-GEO was requested; no answer"
+   ]
+  },
+  "e2": {
+   "X": [
+    "wrong",
+    true,
+    "Sentence on power investment, not final energy"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Median 44, range 37-53 EJ without E4SMA"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "Misreads the exclusion as a region, no figure"
+   ]
+  },
+  "e4": {
+   "X": [
+    "good",
+    false,
+    "12 models, TIAM left out, correct table"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "Compares scenarios of TIAM, the excluded model"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "Lists models with any economic variable, not world carbon price"
+   ]
+  },
+  "e6": {
+   "X": [
+    "wrong",
+    false,
+    "Looks up the excluded CP_EI and falsely says it has no data"
+   ],
+   "Y": [
+    "good",
+    false,
+    "About 12 Gt for NDC_EI and NDC_LTT, CP_EI left out"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "gcam in another study, including current policies"
+   ]
+  },
+  "s2": {
+   "X": [
+    "good",
+    false,
+    "38 Gt matches 38,385 Mt"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "26-40 Gt range is not the gcam value of 38.4"
+   ],
+   "Z": [
+    "good",
+    false,
+    "38,385 Mt exact"
+   ]
+  },
+  "s4": {
+   "X": [
+    "weak",
+    false,
+    "Honest miss on GDP|MER; overlooks GDP|PPP"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "Both figures right (286 and 211) but headline compares scenarios and never says which is higher"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "Compares scenarios of muse only; does not say MUSE is left out"
+   ]
+  },
+  "s6": {
+   "X": [
+    "good",
+    false,
+    "Both studies matched to the right spelling"
+   ],
+   "Y": [
+    "wrong",
+    true,
+    "Lists five studies, mostly without E3ME or e3me results"
+   ],
+   "Z": [
+    "wrong",
+    true,
+    "Lists all studies, not those of E3ME or e3me"
+   ]
+  },
+  "x2": {
+   "X": [
+    "good",
+    false,
+    "Says MUSE has none and names models that do"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Says MUSE has none; E3ME figures right and labelled"
+   ],
+   "Z": [
+    "good",
+    false,
+    "Says MUSE has none; E3ME figures right and labelled"
+   ]
+  },
+  "x4": {
+   "X": [
+    "wrong",
+    true,
+    "Figures for other scenarios, never says Green Dawn is absent"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Says no such scenario, then labelled current policies"
+   ],
+   "Z": [
+    "good",
+    false,
+    "Says no such scenario, then labelled current policies"
+   ]
+  },
+  "x6": {
+   "X": [
+    "good",
+    false,
+    "Says no such model, then labelled figures that match"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Says HELIOS-9 has no results, then labelled figures that match"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "Only \"Models (0): none\" with a meaningless unit"
+   ]
+  },
+  "t2": {
+   "X": [
+    "weak",
+    false,
+    "EPFL right, model type missing"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "EPFL right, model type missing"
+   ],
+   "Z": [
+    "weak",
+    false,
+    "EPFL right, model type missing"
+   ]
+  },
+  "t4": {
+   "X": [
+    "good",
+    false,
+    "Pledges then long-term targets, with studies"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Explains NDC plus LTT long-term targets, though not up front"
+   ],
+   "Z": [
+    "good",
+    false,
+    "Explains the NDC and LTT parts correctly"
+   ]
+  },
+  "t6": {
+   "X": [
+    "good",
+    false,
+    "Gives the subject from the study page"
+   ],
+   "Y": [
+    "weak",
+    false,
+    "Needless question about a variable"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Falsely says no study publishes this for the EU"
+   ]
+  },
+  "f2": {
+   "X": [
+    "good",
+    false,
+    "China 7.5 EJ, model and scenario kept"
+   ],
+   "Y": [
+    "good",
+    false,
+    "China 7.5 EJ, model and scenario kept"
+   ],
+   "Z": [
+    "wrong",
+    false,
+    "Falsely says no data under NDC_LTT, both turns"
+   ]
+  },
+  "f4": {
+   "X": [
+    "good",
+    false,
+    "Grantham, E4SMA"
+   ],
+   "Y": [
+    "good",
+    false,
+    "Grantham, E4SMA"
+   ],
+   "Z": [
+    "good",
+    false,
+    "Grantham, E4SMA"
+   ]
+  },
+  "f6": {
+   "X": [
+    "weak",
+    false,
+    "Loses the context and asks for the variable; turn 1 falsely says no data"
+   ],
+   "Y": [
+    "good",
+    false,
+    "$29, same study as turn 1"
+   ],
+   "Z": [
+    "good",
+    false,
+    "$29, same study as turn 1"
+   ]
+  }
+ }
+}

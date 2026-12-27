@@ -784,7 +784,7 @@ async function turn(conversation: Conversation, input: TurnInput, tools: TurnToo
     const flat = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim();
     const title = own.codes?.length === 1 ? studyByCode(own.codes[0])?.title : undefined;
     const { side, by, ms } =
-      follows || chart || (strict && (request.act === "data" || candidatePaths(text).length > 0) && !/\b(find|found|findings?|say|says|said|conclu\w+|according to the study|explain\w*|why)\b/i.test(text))
+      follows || chart || (strict && (request.act === "data" || candidatePaths(text).length > 0) && !/\b(find|found|findings?|say|says|said|conclu\w+|according to the study|explain\w*|why)\b|\bstud(?:y|ies)\b.*\babout\b/i.test(text))
         ? { side: request.act === "data" || strict ? ("numbers" as const) : ("text" as const), by: "rules", ms: 0 }
         : await sideOf(text, {
             act: request.act as "data" | "study",

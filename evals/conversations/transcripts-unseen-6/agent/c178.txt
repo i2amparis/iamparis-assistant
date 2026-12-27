@@ -1,0 +1,39 @@
+c178 blogger on lifestyle on /results/iam-compact/behavioural-changes-for-climate-policy/policy_questions
+
+1> if everybody eats less meat and flies less how much does it help
+  want: The effect of lifestyle change in the study's scenarios with a figure and unit if available; says if diet and flying are not separate.
+[answer 28ms] **“Behavioural changes for climate policy” looks at this, but its text does not state the result.** The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. [1]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy
+  next: Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | What scenarios does it compare? {Which scenarios are in the study “Behavioural changes for climate policy”?} | Find similar studies {Studies about Behavioural change}
+  read as: (fixed route) focus:Behavioural changes for climate policy, answer:“Behavioural changes for climate policy” looks at this, but its text does not state the result.
+
+2> LED and LIFE, these are scenario names? meaning?
+  want: The scenario names with LED (low energy demand) and LIFE (lifestyle change) as the study defines them, not lamps.
+[answer 9411ms] **Yes. NDC_LTT_LED: Narrative: Behavioural mitigation measures in transport sector as mentioned in scenario 2 Floor space converges downwards to a similar level as trends towards suburban single-family dwellings revert to urban living in cleaner, less congested, more amenable cities.** NDC_LTT_LIFE: Narrative: Behavioural mitigation measures in transport and building sector as mentioned in scenario 3 Change in dietary Preference: vegetable-based diet and less meat consumption; Current polices till 2030: Current Policies; Model used to apply the scenario: GCAM. [2]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy | Behavioural changes for climate policy
+  next: What did the study find? {What did the study “Behavioural changes for climate policy” find?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:Behavioural changes for climate policy, search:What does the site have on it?, asked:Are LED and LIFE scenario names in the study “Behavioural changes for
+
+3> which one works better
+  want: Compares the two scenarios just explained on a stated measure from the study, or says what cannot be compared.
+[answer 9277ms] **A feed-in tariff gets more home solar panels installed in EU cities.** Scenarios are compared to a Baseline scenario reflecting current policies. [2] The study explores economic effects of behavioral changes for climate policy. [3] Cost-optimal pathways reduce EU emissions without current climate policies. [4]
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: Power to the People transitions in EU cities | Decipher modelling studies | Behavioural changes for climate policy | Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  next: What did the study find? {What did the study “Power to the People transitions in EU cities” find?} | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | Which scenarios? {Which scenarios are in the study “Power to the People transitions in EU cities”?}
+  read as: (fixed route) focus:Behavioural changes for climate policy, search:What does the site have on it?, asked:Which one works better, plan:read, asked:Which scenario works better 
+
+4> does it cost the economy
+  want: The economic effect of behavioural change in the study, with direction and figure if there is one.
+[answer 6250ms] **No page answers that directly; the closest is from “Power to the People transitions in EU cities”.** "Power to the People" transitions by 2050 in different European Union cities: Empowering prosumerism and citizen investments in photovoltaic and storage systems. [1]
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Just transition; Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Power to the People transitions in EU cities
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Power to the People transitions in EU cities, search:What does the site have on it?, asked:Does the “Power to the People” transition cost the economy?, pl
+
+5> nice. write my blog post, 800 words, funny
+  want: Says it cannot write the full post, or gives a short, faithful starting point; no invented results.
+[help 2826ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) spelling:Read “write” as “white”., focus:Power to the People transitions in EU cities, search:What does the site have on it?, asked:Can you write a blog post ab

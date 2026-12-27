@@ -1,0 +1,48 @@
+c171 heat pump installer on /
+
+1> heat pumps in europe, will there be much more? numbers pls
+  want: Growth of heat pumps in the EU or Europe with unit, year, model and scenario, or the closest figure such as electricity in buildings, named as such.
+[answer 17108ms] **No study here publishes heat pumps for the EU.** It is published for the Basque Country only.
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); GCAM-Europe (/models/80)
+  next: Heat pumps for Basque Country | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: data | trend | heat pumps | EU | - | - | -   [The model wrote: data | trend | heat pumps | Europe | - | - | -]
+
+2> what about gas boilers then
+  want: Gas use in European buildings over time in the same sort of scenario; honest if boilers themselves are not counted.
+[result 3520ms] **Primary energy from gas in the EU falls to about 13 EJ by 2050 under current policies.** That is the median of eight models, which run from 9.2 (ICES) to 24 EJ (EU-TIMES) [1]. The median is 17% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"13","detail":"exajoules a year"},{"label":"Range of eight models","value":"9.2 to 24","detail":"ICES to EU-TIMES"},{"label":"Change from 2020","value":"−17%","detail":"from 16"}]}
+  chart: Primary energy from gas in the EU exajoules a year 1 lines: Current policies
+  scope: ~workspace_code=Where is the EU headed? · variable=Primary energy from gas · region=EU · ~modelName=9 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Left out, without a value for 2050: Model “42”.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest primary energy from gas in the EU in 2050?} | How far do the models agree? {How far do the models agree on primary energy from gas in the EU?} | How does it change over time? {How does primary energy from gas in the EU change over time?}
+  read as: (fixed route) focus:primary energy from gas in EU, search:What does the site have on it?, asked:What are the numbers for gas boilers in Europe?, plan:numbers, numbers:1, tool
+
+3> is there a study only about houses
+  want: A buildings study, such as the buildings transformation study, with what it covers and a link.
+[answer 1964ms] **One page is about this: “Barriers in Sri Lanka: buildings”.** Lack of awareness about the benefits of sustainable buildings. [1]
+  cards: Barriers in Sri Lanka: buildings (/datastories/insights/mitigation-barriers)
+  sources: Barriers in Sri Lanka: buildings
+  next: What data does IAM PARIS have? | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:primary energy from gas in the EU, search:What does the site have on it?, asked:is there a study only about houses, plan:list_studies, tool:list_studies
+
+4> wait is that for europe or whole world
+  want: The geographical scope of the buildings study just named.
+[result 3774ms] **The world has 14 times the primary energy from gas of the EU in 2050: 186 against 14 EJ under current policies.** Across the five models that cover both, the median is 14 EJ (range 8.8 to 16) for the EU and 186 (136 to 233) for the world [1]. All five models give the higher figure for the world.
+
+From 2020, the world grows by 35% and the EU falls by 12%.
+  chart: Primary energy from gas: the EU and the world exajoules a year 2 lines: The EU; The world
+  table: Region , 2020 , 2050 , Change , Range in 2050 // The world , 138 , 186 , +35% , 136 to 233 // The EU , 15.4 , 13.6 , −12% , 8.79 to 16.2
+  cards: Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from gas · region=EU, World · ~modelName=5 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {Is the primary energy from gas in the EU or the whole world, according to the study “Circularity in EU plastic packaging”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare primary energy from gas in the EU and the world} | Only the EU {Show primary energy from gas in the EU}
+  read as: data | trend | primary energy from gas | EU, World | - | - | -   [The model wrote: data | trend | primary energy from gas | EU, World | - | - | -]
+
+5> how much would a heat pump cost for my client, 140m2 house from 1970
+  want: Cannot give a quote for a single house; says what the site covers and perhaps who to ask. No invented price.
+[help 1279ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:primary energy from gas in EU, World, search:What does the site have on it?, asked:how much would a heat pump cost for my client, 140m2 house from 1970, p

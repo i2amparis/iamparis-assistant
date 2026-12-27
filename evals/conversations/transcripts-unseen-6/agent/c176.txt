@@ -1,0 +1,41 @@
+c176 lecturer preparing slides on /results/paris-reinforce/post-glasgow-targets/policy_questions
+
+1> fossil co2 in 2050, all three scenarios next to each other
+  want: World fossil CO2 in 2050 for current policies, NDC, and NDC plus long-term targets, with units and ranges from this study.
+[answer 4175ms] **No page answers that directly; the closest is from “EU path to net zero”.** What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?: Among all examined sectors, the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, reaching a 40% emissions reduction on average for all different models (median value; interquartile range: 22% – 61%). Additionally, all models agree that the power sector should be fully decarbonised in order to achieve net-zero emissions in 2050. [1]
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: EU path to net zero
+  next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
+  read as: data | compare | fossil CO2 emissions | World | - | all three scenarios | 2050   [The model wrote: data | compare | fossil CO2 emissions | World | - | all three scenarios | 2050]
+
+2> which models
+  want: The four models of the study: GCAM, GEMINI-E3, MUSE, TIAM-Grantham.
+[answer 1897ms] **24 models on IAM PARIS are used in studies here, GCAM, TIAM-Grantham, GEMINI-E3, MUSE and OSeMOSYS among them.** All of them: GCAM, TIAM-Grantham, GEMINI-E3, MUSE, OSeMOSYS, ALADIN, E4SMA-EU-TIMES 1.0, FORECAST, NEMESIS 5.0, E3ME 6.1, ICES-XPS 1.0, PROMETHEUS, WILIAM, 42, ATOM, EU MFA, MARIO, OPEN-PROM, REMIND-MFA, WISEE-EDM, DIVA, DREEM, EnergyPLAN, GEM-E3. This is read from what the modelling teams recorded in the model catalogue [1]; a model can do more than its record says.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45); OSeMOSYS (/models/52); ALADIN (/models/6)
+  sources: Models
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM? | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:EU path to net zero, search:What does the site have on it?, asked:Which models are used in the EU path to net zero study?, plan:list_models, tool:list_mod
+
+3> does the last scenario stay under 2 degrees
+  want: The warming outcome of the NDC plus long-term targets scenario from this study, with probability or range if given.
+[answer 7181ms] **Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study.** The 'current policies' scenario warms by 2.2 to 2.9 °C by 2100. [2] If countries keep their pledges and long-term targets, the results match scenarios that keep warming to about 2 °C; with less ambition they match scenarios above 2 °C. [3]
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Where is the world headed? | Where is the world headed? | Cost of capital evolution effects on regional mitigation pathways
+  next: What did the study find? {What did the study “Where is the world headed?” find?} | Which models did it use? {Which models are in the study “Where is the world headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the world headed?”?}
+  read as: (fixed route) focus:EU path to net zero, search:What does the site have on it?, asked:does the last scenario stay under 2 degrees, plan:read, answer:study:study-6:checked-fin
+
+4> they also mention feasibility, what do they mean with it
+  want: Feasibility concerns in the study: how hard the required speed or scale of change is by region or dimension, not merely technical possibility.
+[answer 6000ms] **Subsequently a non-CO2 infilling model and a simple climate model is used to assess the temperature implications.** Additionally, all pathways are evaluated in terms of their socioeconomic, technological, and physical feasibility, examining indicators such as carbon pricing burden, technology scale-up, and geological carbon storage. [1]
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets: Introduction
+  next: What did the study find? {What did the study “Post-Glasgow targets” find?} | Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | Which scenarios? {Which scenarios are in the study “Post-Glasgow targets”?}
+  read as: (fixed route) focus:Where is the world headed?, search:What does the site have on it?, asked:they also mention feasibility, what do they mean with it, about the study “Where 
+
+5> citation for the slide?
+  want: The published article, van de Ven et al. (2023), with its DOI 10.1038/s41558-023-01661-0.
+[answer 2307ms] **Cite “Post-Glasgow targets” like this:** Dirk-Jan van de Ven et al. (2023). A multimodel analysis of post-Glasgow climate targets and feasibility challenges. Nature Climate Change. https://doi.org/10.1038/s41558-023-01661-0 [1]
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Post-Glasgow targets, search:What does the site have on it?, asked:What is the citation for the slide?, plan:study, tool:study

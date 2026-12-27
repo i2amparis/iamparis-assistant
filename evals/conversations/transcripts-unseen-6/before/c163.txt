@@ -1,0 +1,49 @@
+c163 forestry student on /results/ndc-aspects/afolu-transformation/policy_questions
+
+1> AFOLU??
+  want: Agriculture, forestry and other land use, in a short definition.
+[answer 7346ms] **AFOLU (agriculture, forestry and other land use) covers emissions and removals from farming, forests and land-use change.** In IAM PARIS it appears in variables such as “CO2 emissions from agriculture and land use” [1]. [2] confirms this definition. [3] is a study about how constraints on land use might affect forests-based mitigation potential [3].
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: AFOLU | AFOLU: afolu, agriculture forestry and other land use, land use emissions, lulucf | AFOLU transformation: About this study
+  next: Studies about AFOLU | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | AFOLU | - | - | - | -   [The model wrote: explain | - | AFOLU | - | - | - | -]
+
+2> How much co2 can new forests take up by 2050 acording to this
+  want: The forest-based mitigation potential in this study with unit, period or year and scenario; or states what is published instead.
+[result 2812ms] **Global CO2 emissions from agriculture and land use fall by about 58% between 2020 and 2050 in the “Cons All” scenario, according to GCAM.** It is the only model in this study that covers this, going from 3.4 to 1.4 billion tonnes a year [1]. The high point comes earlier, around 2025.
+
+In the “Cons NoBiomass” scenario the 2050 figure is lower, at 1.1 billion tonnes.
+  chart: Global CO2 emissions from agriculture and land use billion tonnes of CO2 a year 4 lines: Cons All; Cons NoBiomass; Cons NoFallow; Cons NoForest
+  scope: ~workspace_code=AFOLU transformation · variable=CO2 emissions from agriculture and land use · ~region=World · ~modelName=GCAM · ~scenario=4 scenarios · years=2050
+  sources: AFOLU transformation
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for global CO2 emissions from agriculture and land use?} | Compare cons All and cons NoBiomass {Compare cons All and cons NoBiomass for global CO2 emissions from agriculture and land use} | And in the United States? {Show CO2 emissions from agriculture and land use in the United States}
+  read as: data | trend | CO2 uptake by forests | - | - | - | 2050   [The model wrote: data | trend | CO2 uptake by forests | - | - | - | 2050]
+
+3> and if there is less free land
+  want: The effect of the constraint on unused arable land in this study, compared with the unconstrained case, with a figure if there is one.
+[result 9173ms] **These results do not answer that; this is what they do show.** Global CO2 emissions from agriculture and land use fall by about 58% between 2020 and 2050 in the “Cons All” scenario, according to GCAM. It is the only model in this study that covers this, going from 3.4 to 1.4 billion tonnes a year [1]. The high point comes earlier, around 2025.
+
+In the “Cons NoBiomass” scenario the 2050 figure is lower, at 1.1 billion tonnes.
+  chart: Global CO2 emissions from agriculture and land use billion tonnes of CO2 a year 4 lines: Cons All; Cons NoBiomass; Cons NoFallow; Cons NoForest
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  scope: ~workspace_code=AFOLU transformation · variable=CO2 emissions from agriculture and land use · ~region=World · ~modelName=GCAM · ~scenario=4 scenarios · years=2050
+  sources: AFOLU transformation
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have?
+  read as: data | trend | CO2 uptake by forests | - | - | - | 2050   [The model wrote: data | trend | CO2 uptake by forests | - | - | - | 2050]
+
+4> only one model was used right? isnt that weak
+  want: That the study uses GCAM only, and a fair remark that one model shows less of the uncertainty than several.
+[answer 4547ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | AFOLU transformation | - | GCAM | - | -   [The model wrote: model | - | AFOLU transformation | - | GCAM | - | -]
+
+5> who wrote it, i want to read the paper
+  want: The authors named on the study page and a link to the publication if there is one; nothing invented.
+[answer 3183ms] **“AFOLU transformation” does not say this in its published text.** An analysis of opportunities and constraints for decarbonisation in the AFOLU sector. [1]
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: AFOLU transformation
+  next: Which models did it use? {Which models are in the study “AFOLU transformation”?} | What scenarios does it compare? {Which scenarios are in the study “AFOLU transformation”?} | Find similar studies {Studies about Land use & forests}
+  read as: (fixed route) answer:study:afolu:conclusions-and-more-details, answer:Write an answer from these passages only., answer:Write an answer from these passages only.

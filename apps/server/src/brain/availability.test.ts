@@ -83,3 +83,7 @@ describe("follow-ups", () => {
     expect(await ask("and why?", first.held)).toBeUndefined();
   });
 });
+
+it("reads the places of one named record from the results", async () => {
+  expect((await ask("Which countries does the FORECAST model cover?"))!.reply.headline).toMatch(/^1 place .*FORECAST: Spain\.$/);
+});

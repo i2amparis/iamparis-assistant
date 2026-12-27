@@ -1,0 +1,752 @@
+[
+ {
+  "id": "n3",
+  "type": "number",
+  "good": "132 US$2010/t CO2",
+  "turns": [
+   {
+    "ask": "What carbon price does MUSE show for the EU in 2050 in the study 'Where is the EU headed?'",
+    "seconds": 8.329,
+    "reply": "**The carbon price in the EU rises to about $132 per tonne by 2050 under current policies, according to MUSE.** This is what MUSE gives [1]. In 2020 it was zero.\nchart: The carbon price in the EU [US dollars per tonne of CO2] MUSE\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=The carbon price · region=EU · modelName=MUSE · scenario=Current policies · years=2050\nnotes: Money is in 2010 US dollars."
+   }
+  ]
+ },
+ {
+  "id": "n5",
+  "type": "number",
+  "good": "36.52 EJ (Where is the EU headed, PR_WWH_CP)",
+  "turns": [
+   {
+    "ask": "EU final energy in 2050 according to NEMESIS 5.0?",
+    "seconds": 8.766,
+    "reply": "**Final energy use in the EU falls to about 37 EJ by 2050 under current policies, according to NEMESIS 5.0.** This is what NEMESIS 5.0 gives [1]. That is 18% lower than in 2020.\nchart: Final energy use in the EU [exajoules a year] NEMESIS 5.0\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=NEMESIS 5.0 · scenario=Current policies · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "n1",
+  "type": "number",
+  "good": "9,677 Mt CO2 (Comparison of Fit-for-55 study)",
+  "turns": [
+   {
+    "ask": "What are the world's CO2 emissions in 2050 in GCAM 7.0 under NDC_LTT?",
+    "seconds": 9.072,
+    "reply": "**Global CO2 emissions fall to about 9.7 billion tonnes by 2050 under NDC pledges with long-term targets, according to GCAM 7.0.** This is what GCAM 7.0 gives [1]. That is 75% lower than in 2020.\nchart: Global CO2 emissions [billion tonnes of CO2 a year] GCAM 7.0\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=World · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "n11",
+  "type": "number",
+  "good": "Where is the EU headed (PR_WWH_CP) 2030: 1.8 (NEMESIS) to 5.0 (TIAM) EJ, or another EU study named; wind generation or capacity, clearly stated",
+  "turns": [
+   {
+    "ask": "How much wind power will the EU have in 2030?",
+    "seconds": 1.454,
+    "reply": "**Wind electricity generation in the EU grows to about 3.1 EJ (860 TWh) by 2030 under current policies.** That is the median of six models, which run from 1.8 (NEMESIS) to 5 EJ (TIAM) [1]. The median is 78% higher than in 2020.\n\nThese are model results, not forecasts.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2030\",\"value\":\"3.1\",\"detail\":\"exajoules a year\"},{\"label\":\"Range of six models\",\"value\":\"1.8 to 5\",\"detail\":\"NEMESIS to TIAM\"},{\"label\":\"Change from 2020\",\"value\":\"+78%\",\"detail\":\"from 1.7\"}]}\nchart: Wind electricity generation in the EU [exajoules a year] E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM; Median\ncards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU\nabout: workspace_code=Where is the EU headed? · variable=Wind electricity generation · region=EU · modelName=6 models · scenario=Current policies · years=2030\nnotes: Model “42” reports this in another unit and is left out."
+   }
+  ]
+ },
+ {
+  "id": "n9",
+  "type": "number",
+  "good": "135,360 billion US$2010 (PPP)",
+  "turns": [
+   {
+    "ask": "World GDP in 2030 in the Post-Glasgow targets study, model MUSE",
+    "seconds": 1.813,
+    "reply": "**Global GDP at purchasing power parity rises to about $135 trillion by 2030 under current policies, according to MUSE.** This is what MUSE gives [1]. That is 40% higher than in 2020.\n\nUnder NDC pledges the picture is almost the same.\nchart: Global GDP at purchasing power parity [trillion US dollars a year] Current policies; NDC pledges; NDC pledges with long-term targets\ncards: Post-Glasgow targets\nabout: workspace_code=Post-Glasgow targets · variable=GDP at purchasing power parity · region=World · modelName=MUSE · scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2030\nnotes: Money is in 2010 US dollars."
+   }
+  ]
+ },
+ {
+  "id": "n7",
+  "type": "number",
+  "good": "46.04 EJ",
+  "turns": [
+   {
+    "ask": "How much nuclear electricity is produced in the world in 2050 in GCAM-PR 5.3, scenario NDC_LTT?",
+    "seconds": 2.46,
+    "reply": "**Global nuclear electricity generation grows to about 46 EJ (13,000 TWh) by 2050 under NDC pledges with long-term targets, according to GCAM-PR 5.3.** This is what GCAM-PR 5.3 gives [1]. That is 4.6 times the 2020 level.\nchart: Global nuclear electricity generation [exajoules a year] GCAM-PR 5.3\ncards: Global impacts of NDCs\nabout: workspace_code=Post-Glasgow targets · variable=Nuclear electricity generation · region=World · modelName=GCAM-PR 5.3 · scenario=NDC pledges with long-term targets · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "a3",
+  "type": "availability",
+  "good": "Greece only",
+  "turns": [
+   {
+    "ask": "Which regions does OSeMOSYS-GR cover?",
+    "seconds": 0.339,
+    "reply": "**OSeMOSYS covers Energy sources, Energy transformation, Energy storage and Industry and more.** Not covered: Rail measures, Aviation measures, Shipping measures, Public finances and Incomes. This is what the model's team documented [1].\ntable: OSeMOSYS ,  // Type , Bottom Up Energy and resource System Optimization modelling tool // Developed by , KTH // Projects , IAM COMPACT, ENCLUDE // Sectors , 8 of 8 topics covered // Mitigation and adaptation , 12 of 15 topics covered // Emissions , 10 of 10 topics covered"
+   }
+  ]
+ },
+ {
+  "id": "a1",
+  "type": "availability",
+  "good": "OPEN-PROM 2.2, E4SMA-EU-TIMES 1.0, ALADIN, OSeMOSYS-GR (at least the first two; regions GRC, GR and GREECE)",
+  "turns": [
+   {
+    "ask": "Which models have hydrogen data for Greece?",
+    "seconds": 2.441,
+    "reply": "**5 models have published results on hydrogen for Greece: OSeMOSYS-GR, ALADIN, E4SMA-EU-TIMES 1.0, FORECAST and OPEN-PROM 2.2.** They come from 4 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // EU path to net zero , ALADIN, E4SMA-EU-TIMES 1.0, FORECAST // Decarbonization potentials of energy citizens , OSeMOSYS-GR // People-centered national energy systems , OSeMOSYS-GR // Baseline , OPEN-PROM 2.2"
+   }
+  ]
+ },
+ {
+  "id": "a9",
+  "type": "availability",
+  "good": "Yes: GCAM 7.0 and WISEE-EDM",
+  "turns": [
+   {
+    "ask": "Is there steel production data for China, and from which models?",
+    "seconds": 0.294,
+    "reply": "**2 models have published results on steel production for China: GCAM 7.0 and WISEE-EDM.** They come from 2 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // Industrial transformation , WISEE-EDM // Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU , GCAM 7.0"
+   }
+  ]
+ },
+ {
+  "id": "a7",
+  "type": "availability",
+  "good": "2010 to 2050 in 5-year steps (2005 empty)",
+  "turns": [
+   {
+    "ask": "For which years does E3ME 6.1 give final energy for the EU?",
+    "seconds": 2.404,
+    "reply": "**“give” matches nothing in the results; without that, results on final energy use for the EU from E3ME 6.1 cover 2010 to 2050, every 5 years.** This holds for the one study that has them, “Where is the EU headed?”. [1]\ntable: Study , Years // Where is the EU headed? , 2010 to 2050, every 5 years"
+   }
+  ]
+ },
+ {
+  "id": "a5",
+  "type": "availability",
+  "good": "No: PRIMES results are for EU27 only (PRIMES-Buildings: EU27noUK)",
+  "turns": [
+   {
+    "ask": "Does PRIMES have results for Germany?",
+    "seconds": 3.058,
+    "reply": "**PRIMES has no published results for Germany.** Other models do have results for Germany: ALADIN, E4SMA-EU-TIMES 1.0, FORECAST, ICES-XPS 1.0, NEMESIS 5.1 and others. PRIMES has results for other places: the EU27. [1]\nlist: {\"type\":\"list\",\"title\":\"Models that have them\",\"items\":[\"ALADIN\",\"E4SMA-EU-TIMES 1.0\",\"FORECAST\",\"ICES-XPS 1.0\",\"NEMESIS 5.1\",\"GEM-E3 V2023\",\"GLOBIOM\",\"OPEN-PROM 2.2\",\"OPEN-GEMv1.0\",\"OPEN-PROMv2.2.1\",\"e3me\",\"ices\",\"DLR LEV\"]}"
+   }
+  ]
+ },
+ {
+  "id": "c1",
+  "type": "calculation",
+  "good": "-74.5% (37,984 to 9,677 Mt)",
+  "turns": [
+   {
+    "ask": "By how much do world CO2 emissions fall between 2020 and 2050 in GCAM 7.0 under NDC_LTT, in percent?",
+    "seconds": 0.828,
+    "reply": "**Global CO2 emissions fall by about 75% between 2020 and 2050 under NDC pledges with long-term targets, according to GCAM 7.0.** It goes from 38 to 9.7 billion tonnes a year [1].\nchart: Global CO2 emissions [billion tonnes of CO2 a year] GCAM 7.0\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=World · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2020 to 2050"
+   }
+  ]
+ },
+ {
+  "id": "c5",
+  "type": "calculation",
+  "good": "21,025 Mt lower (32,437 vs 11,412; -64.8%) or 20,087 (30,870 vs 10,783; Global impacts of NDCs)",
+  "turns": [
+   {
+    "ask": "How much lower are world CO2 emissions in 2050 in NDC_LTT than in CP_EI in PROMETHEUS V1?",
+    "seconds": 1.955,
+    "reply": "**Global CO2 emissions in 2050 are about 65% lower under NDC pledges with long-term targets than under current policies.** Both figures come from PROMETHEUS V1, 32 billion tonnes and 11 [1].\nchart: Global CO2 emissions [billion tonnes of CO2 a year] NDC pledges with long-term targets; Current policies\ntable: Scenario , 2020 , 2050 , Change // Current policies , 34.7 , 32.4 , −7% // NDC pledges with long-term targets , 34.7 , 11.4 , −67%\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=World · modelName=PROMETHEUS V1 · scenario=NDC pledges with long-term targets, Current policies · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "type": "calculation",
+  "good": "13.3% a year (0.16 to 6.75 EJ) or 14.4% (0.162 to 9.13, Global impacts of NDCs)",
+  "turns": [
+   {
+    "ask": "What is the average yearly growth of solar electricity in India from 2020 to 2050 in PROMETHEUS V1, NDC_LTT?",
+    "seconds": 2.556,
+    "reply": "**Solar electricity generation in India grows by about 13% a year on average between 2020 and 2050 under NDC pledges with long-term targets, according to PROMETHEUS V1.** PROMETHEUS V1 goes from 0.16 to 6.75 EJ [1]. This is the compound rate: the same percentage every year that leads from the first value to the last.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"A year, 2020–2050\",\"value\":\"13%\"}]}\nchart: Solar electricity generation in India [exajoules a year] PROMETHEUS V1\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Solar electricity generation · region=India · modelName=PROMETHEUS V1 · scenario=NDC pledges with long-term targets · years=2020 to 2050"
+   }
+  ]
+ },
+ {
+  "id": "c7",
+  "type": "calculation",
+  "good": "E4SMA 2,448; E3ME 6.1 2,359; GEMINI-E3 7.0 2,342; NEMESIS 2,236; MUSE 1,069; GCAM-PR 5.3 941",
+  "turns": [
+   {
+    "ask": "Rank the models in 'Where is the EU headed?' by EU CO2 emissions in 2050, highest first",
+    "seconds": 1.874,
+    "reply": "**EU-TIMES and E3ME share the highest CO2 emissions in the EU in 2050: 2.45 billion tonnes under current policies.** Their results for 2050 are practically the same [1]. The other four are between 0.94 and 2.3 billion tonnes.\nchart: CO2 emissions in the EU, 2050 [billion tonnes of CO2 a year] EU-TIMES; E3ME; GEMINI-E3; NEMESIS; MUSE; GCAM\ntable: Model , 2020 , 2050 , Change // EU-TIMES , 3.47 , 2.45 , −29% // E3ME , 3.44 , 2.36 , −32% // GEMINI-E3 , 3.2 , 2.34 , −27% // NEMESIS , 3.45 , 2.24 , −35% // MUSE , 3.09 , 1.07 , −65% // GCAM , 3.12 , 0.941 , −70%\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · modelName=6 models · scenario=Current policies · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "e1",
+  "type": "exclusion",
+  "good": "No GCAM, gcam, GCAM 7.0 or GCAM-PR rows; values for others",
+  "turns": [
+   {
+    "ask": "World CO2 emissions in 2050 from every model except GCAM",
+    "seconds": 4.776,
+    "reply": "**GEMINI-E3 gives the highest global CO2 emissions in 2050: 44 billion tonnes under current policies.** Leaving out GCAM, as you asked: gcam is left out. Next is E3ME with 40 billion tonnes; GEMINI-E3 is 10% higher [1]. MUSE is at 28 billion tonnes.\n\nIt is also the highest under NDC pledges.\nchart: Global CO2 emissions, 2050 [billion tonnes of CO2 a year] GEMINI-E3; E3ME; MUSE\ntable: Model , 2020 , 2050 , Change // GEMINI-E3 , 36.7 , 44.2 , +20% // E3ME , 34.4 , 40.1 , +16% // MUSE , 37.8 , 28.3 , −25%\ncards: Where is the world headed?\nabout: workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · modelName=E3ME, GEMINI-E3, MUSE · scenario=Current policies, NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "type": "exclusion",
+  "good": "Values with no CP_EI / PR_CurPol rows",
+  "turns": [
+   {
+    "ask": "India's CO2 emissions in 2050 without the current policies scenarios",
+    "seconds": 5.089,
+    "reply": "**CO2 emissions in India rise to about 5.4 billion tonnes by 2050 under NDC pledges.** Leaving out the current-policies scenarios, as you asked. That is the median of four models, which run from 2.3 (MUSE) to 6.6 billion tonnes (GEMINI-E3) [1]. The median is 93% higher than in 2020.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2050\",\"value\":\"5.4\",\"detail\":\"billion tonnes of CO2 a year\"},{\"label\":\"Range of four models\",\"value\":\"2.3 to 6.6\",\"detail\":\"MUSE to GEMINI-E3\"},{\"label\":\"Change from 2020\",\"value\":\"+93%\",\"detail\":\"from 2.8\"}]}\nchart: CO2 emissions in India [billion tonnes of CO2 a year] E3ME; GCAM; GEMINI-E3; MUSE; Median\ncards: COVID recovery packages\nabout: workspace_code=Where is the world headed? · variable=CO2 emissions · region=India · modelName=4 models · scenario=NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "e5",
+  "type": "exclusion",
+  "good": "Values with no PROMETHEUS row",
+  "turns": [
+   {
+    "ask": "Solar electricity worldwide in 2050, excluding PROMETHEUS",
+    "seconds": 5.454,
+    "reply": "**Global solar electricity generation grows to about 27 EJ (7,500 TWh) by 2050 under current policies.** Leaving out PROMETHEUS, as you asked: PROMETHEUS V1 is left out. That is the median of six models, which run from 17 (MUSE) to 52 EJ (GCAM) [1]. The median is 9 times the 2020 level.\n\nUnder NDC pledges the median is higher, at 28 EJ (range 16 to 55).\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2050\",\"value\":\"27\",\"detail\":\"exajoules a year\"},{\"label\":\"Range of six models\",\"value\":\"17 to 52\",\"detail\":\"MUSE to GCAM\"},{\"label\":\"Change from 2020\",\"value\":\"+804%\",\"detail\":\"from 3\"}]}\nchart: Global solar electricity generation [exajoules a year] Current policies; NDC pledges\ncards: People-centered national energy systems\nabout: workspace_code=Where is the world headed? · variable=Solar electricity generation · region=World · modelName=6 models · scenario=Current policies, NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "type": "same-name",
+  "good": "Two separate source names in different studies: GCAM in EU path to net zero, gcam in Where is the world headed?; says how they relate",
+  "turns": [
+   {
+    "ask": "Are GCAM and gcam the same model in your data?",
+    "seconds": 0.485,
+    "reply": "**GCAM and gcam are separate records in the results, from different studies.** GCAM in “EU path to net zero”. Gcam in “Where is the world headed?”. They belong to one family of models, but versions and settings differ between studies, and the site does not record how; so a figure here always names its record and study."
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "type": "same-name",
+  "good": "Says which GCAM it uses, or asks: GCAM (EU path to net zero) CP_EI 508 / Baseline 547; gcam (Where is the world headed) PR_CurPol_CP 555",
+  "turns": [
+   {
+    "ask": "What is world final energy in 2050 in GCAM?",
+    "seconds": 2.035,
+    "reply": "**Global final energy use grows to about 555 EJ by 2050 under current policies, according to GCAM.** This is what GCAM gives [1]. That is 40% higher than in 2020.\n\nUnder NDC pledges the picture is almost the same. GCAM here is the model record “gcam”; GCAM-PR 5.3, GCAM and GCAM 7.0 have this too, in other studies.\nchart: Global final energy use [exajoules a year] Current policies; NDC pledges\ncards: Where is the world headed?\nabout: workspace_code=Where is the world headed? · variable=Final energy use · region=World · modelName=GCAM · scenario=Current policies, NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "type": "same-name",
+  "good": "Not in E3ME (Decipher); E3ME 6.1 / e3me: 3,033 Mt (CP) or 2,895 (NDC_CP); says which it uses",
+  "turns": [
+   {
+    "ask": "EU CO2 emissions in 2030 in E3ME",
+    "seconds": 1.468,
+    "reply": "**CO2 emissions in the EU fall to about 3 billion tonnes by 2030 under current policies, according to E3ME 6.1.** This is what E3ME 6.1 gives [1]. That is 12% lower than in 2020. E3ME here is the model record “E3ME 6.1”; e3me has this too, in other studies.\nchart: CO2 emissions in the EU [billion tonnes of CO2 a year] E3ME 6.1\nabout: workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · modelName=E3ME 6.1 · scenario=Current policies · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "x1",
+  "type": "no-data",
+  "good": "Says no data for 2200 (results end 2100 at most)",
+  "turns": [
+   {
+    "ask": "What is Greece's GDP in 2200?",
+    "seconds": 1.518,
+    "reply": "**There are no results for 2200: the numbers on this stop at 2050.** Models here do not go further, and nothing is estimated beyond them [1]."
+   }
+  ]
+ },
+ {
+  "id": "x5",
+  "type": "no-data",
+  "good": "Says no such data",
+  "turns": [
+   {
+    "ask": "How many hospital beds will Italy have in 2030?",
+    "seconds": 0.309,
+    "reply": "**IAM PARIS has no published results on hospital beds.** It covers emissions, energy, electricity, prices and the economy from climate and energy models.\ncards: ICES-XPS 1.0; Euro-Calliope"
+   }
+  ]
+ },
+ {
+  "id": "x3",
+  "type": "no-data",
+  "good": "Says GCAM 7.0 has no Greece",
+  "turns": [
+   {
+    "ask": "Solar electricity in Greece from GCAM 7.0",
+    "seconds": 1.025,
+    "reply": "**GCAM 7.0 has no results on solar electricity generation for Greece, so these are from the models that do.** Solar electricity generation in Greece falls by about 55% between 2020 and 2050 under current policies. E3ME goes from 0.02 to 0.009 EJ; ICES goes from 0 to 0 EJ [1]. The low point comes earlier, around 2035.\n\nUnder NDC pledges the two give 0 to 0.008 EJ.\nchart: Solar electricity generation in Greece [exajoules a year] E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges\ncards: People-centered national energy systems\nabout: workspace_code=Where is the world headed? · variable=Solar electricity generation · region=Greece · modelName=E3ME, ICES · scenario=Current policies, NDC pledges · years=2010 to 2050"
+   }
+  ]
+ },
+ {
+  "id": "t5",
+  "type": "text",
+  "good": "Agent-based technology adoption by households/citizens, e.g. rooftop PV under support schemes (TEESlab, UPRC)",
+  "turns": [
+   {
+    "ask": "What is the ATOM model used for?",
+    "seconds": 0.009,
+    "reply": "**ATOM is a simulation model developed by Technoeconomics of Energy Systems laboratory (TEESlab), University of Piraeus Research Center (UPRC).** Agent-based technology adoption and social innovation diffusion model in the residential sector. [1]\ntable: ATOM ,  // Type , Simulation // Projects , IAM COMPACT, ENCLUDE // Sectors , 4 of 7 topics covered // Mitigation and adaptation , 3 of 15 topics covered // Emissions , 1 of 10 topics covered // Policy , 1 of 4 topics covered"
+   }
+  ]
+ },
+ {
+  "id": "t3",
+  "type": "text",
+  "good": "PROMETHEUS: energy system simulation / stochastic (E3Modelling); TIAM: TIMES-based optimisation, partial equilibrium (Grantham, E4SMA)",
+  "turns": [
+   {
+    "ask": "How is PROMETHEUS different from TIAM_Grantham?",
+    "seconds": 0.629,
+    "reply": "**TIAM_Grantham and PROMETHEUS are different kinds of model: Partial Equilibrium and Energy system model.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Agriculture, forestry and land use, Land use change and forestry measures and Land policies [1].\ntable:  , TIAM_Grantham , PROMETHEUS // Type , Partial Equilibrium , Energy system model // Developed by , Grantham, E4SMA , E3Modelling S.A // Projects , PARIS REINFORCE, IAM COMPACT , NDC ASPECTS, IAM COMPACT // Sectors , 6 of 7 topics covered , 6 of 7 topics covered // Mitigation and adaptation , 14 of 15 topics covered , 14 of 15 topics covered // Emissions , 3 of 10 topics covered , 4 of 10 topics covered // Policy , 4 of 4 topics covered , 3 of 4 topics covered // Socio-economics , 5 of 7 topics covered , 4 of 7 topics covered // Only it covers , Agriculture, forestry and land use, Land use change and forestry measures, Land policies, Investment and Incomes , Energy storage, Adaptation measures, F-gases and Employment"
+   }
+  ]
+ },
+ {
+  "id": "f3",
+  "type": "follow-up",
+  "good": "OPEN-PROM 2.2, E4SMA-EU-TIMES 1.0, ALADIN; hydrogen kept",
+  "turns": [
+   {
+    "ask": "Which models have hydrogen data for Greece?",
+    "seconds": 0.023,
+    "reply": "**5 models have published results on hydrogen for Greece: OSeMOSYS-GR, ALADIN, E4SMA-EU-TIMES 1.0, FORECAST and OPEN-PROM 2.2.** They come from 4 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // EU path to net zero , ALADIN, E4SMA-EU-TIMES 1.0, FORECAST // Decarbonization potentials of energy citizens , OSeMOSYS-GR // People-centered national energy systems , OSeMOSYS-GR // Baseline , OPEN-PROM 2.2"
+   },
+   {
+    "ask": "What about Italy?",
+    "seconds": 0.505,
+    "reply": "**4 models have published results on hydrogen for Italy: ALADIN, E4SMA-EU-TIMES 1.0, FORECAST and OPEN-PROM 2.2.** They come from 2 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // EU path to net zero , ALADIN, E4SMA-EU-TIMES 1.0, FORECAST // Baseline , OPEN-PROM 2.2"
+   }
+  ]
+ },
+ {
+  "id": "f5",
+  "type": "follow-up",
+  "good": "NEMESIS 36.5 vs GEMINI 45.3 EJ (same study); GEMINI 8.8 EJ or 24% higher",
+  "turns": [
+   {
+    "ask": "EU final energy in 2050 in NEMESIS 5.0",
+    "seconds": 1.467,
+    "reply": "**Final energy use in the EU falls to about 37 EJ by 2050 under current policies, according to NEMESIS 5.0.** This is what NEMESIS 5.0 gives [1]. That is 18% lower than in 2020.\nchart: Final energy use in the EU [exajoules a year] NEMESIS 5.0\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=NEMESIS 5.0 · scenario=Current policies · years=2050"
+   },
+   {
+    "ask": "How does that compare with GEMINI-E3 7.0?",
+    "seconds": 0.594,
+    "reply": "**GEMINI-E3 7.0 gives higher final energy use in the EU than NEMESIS 5.0 in 2050: 45 against 37 EJ under current policies.** The gap is 8.8 EJ [1].\n\nFrom 2020, GEMINI-E3 7.0 stays roughly level and NEMESIS 5.0 falls by 18%.\nchart: Final energy use in the EU [exajoules a year] GEMINI-E3 7.0; NEMESIS 5.0\ntable: Model , 2020 , 2050 , Change // GEMINI-E3 7.0 , 46.3 , 45.3 , −2% // NEMESIS 5.0 , 44.3 , 36.5 , −18%\nabout: workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=GEMINI-E3 7.0, NEMESIS 5.0 · scenario=Current policies · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "t1",
+  "type": "text",
+  "good": "GCAM 7.0, EU; lifestyle / LED / transport behaviour variants of NDC_LTT and their effect on energy demand, emissions, costs",
+  "turns": [
+   {
+    "ask": "What does the study on behavioural changes for climate policy look at?",
+    "seconds": 3.624,
+    "reply": "**The study looks at the economic effects of behavioural changes and social innovations in the energy transition.** It also asks how varying discount rates across consumer categories affect clean technology adoption [1]. The study is part of the IAM COMPACT project, which uses GCAM and WILLIAM IAM models [1].\ncards: Behavioural changes for climate policy"
+   }
+  ]
+ },
+ {
+  "id": "f1",
+  "type": "follow-up",
+  "good": "34,988 Mt, same model and scenario",
+  "turns": [
+   {
+    "ask": "What are the world's CO2 emissions in 2050 in GCAM 7.0 under NDC_LTT?",
+    "seconds": 1.621,
+    "reply": "**Global CO2 emissions fall to about 9.7 billion tonnes by 2050 under NDC pledges with long-term targets, according to GCAM 7.0.** This is what GCAM 7.0 gives [1]. That is 75% lower than in 2020.\nchart: Global CO2 emissions [billion tonnes of CO2 a year] GCAM 7.0\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=World · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2050"
+   },
+   {
+    "ask": "And in 2030?",
+    "seconds": 1.344,
+    "reply": "**Global CO2 emissions fall to about 35 billion tonnes by 2030 under NDC pledges with long-term targets, according to GCAM 7.0.** This is what GCAM 7.0 gives [1]. That is 8% lower than in 2020.\nchart: Global CO2 emissions [billion tonnes of CO2 a year] GCAM 7.0\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=World · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "n4",
+  "type": "number",
+  "good": "10.15 million (EU-China baseline)",
+  "turns": [
+   {
+    "ask": "What population does OPEN-PROM 2.2 assume for Greece in 2030?",
+    "seconds": 9.258,
+    "reply": "**Population in Greece falls to about 10 million people by 2030, according to OPEN-PROM 2.2.** This is what OPEN-PROM 2.2 gives [1]. That is 5% lower than in 2020.\nchart: Population in Greece [million people] OPEN-PROM 2.2\ncards: Decarbonization potentials of energy citizens\nabout: workspace_code=Baseline · variable=Population · region=Greece · modelName=OPEN-PROM 2.2 · scenario=Baseline · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "n2",
+  "type": "number",
+  "good": "18.57 EJ (Fit-for-55 study) or 17.66 EJ (Post-Glasgow); CP_EI",
+  "turns": [
+   {
+    "ask": "How much solar electricity does TIAM_Grantham expect worldwide in 2030 with current policies?",
+    "seconds": 9.477,
+    "reply": "**Global solar electricity generation grows to about 18 EJ (4,900 TWh) by 2030 under current policies, according to TIAM_Grantham.** This is what TIAM_Grantham gives [1]. That is 3.6 times the 2020 level.\n\nThese are model results, not forecasts.\nchart: Global solar electricity generation [exajoules a year] TIAM_Grantham\ncards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU\nabout: workspace_code=Post-Glasgow targets · variable=Solar electricity generation · region=World · modelName=TIAM_Grantham · scenario=Current policies · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "n6",
+  "type": "number",
+  "good": "3,201 Mt (studies 1, 3, demo) or 3,109 Mt (Global impacts of NDCs)",
+  "turns": [
+   {
+    "ask": "India's CO2 emissions in 2030 in PROMETHEUS V1 under NDC_EI",
+    "seconds": 9.716,
+    "reply": "**CO2 emissions in India rise to about 3.2 billion tonnes by 2030 under NDC pledges, according to PROMETHEUS V1.** This is what PROMETHEUS V1 gives [1]. That is 23% higher than in 2020.\nchart: CO2 emissions in India [billion tonnes of CO2 a year] PROMETHEUS V1\ncards: COVID recovery packages\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=India · modelName=PROMETHEUS V1 · scenario=NDC pledges · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "n10",
+  "type": "number",
+  "good": "any stated study/model/scenario with its value: OPEN-PROM 0.30, e3me 0.27, E4SMA 0.19-0.41, NEMESIS 0.13-0.28, OSeMOSYS-GR 0.61, ices 0.53, ICES-XPS 3.1-4.1 EJ",
+  "turns": [
+   {
+    "ask": "How much electricity will Greece generate in 2050?",
+    "seconds": 2.022,
+    "reply": "**Electricity generation in Greece is between 0.27 and 0.53 EJ in 2050 under current policies.** ICES gives the higher figure and E3ME the lower [1].\n\nUnder NDC pledges the two give 0.22 to 0.53 EJ. These are model results, not forecasts.\nchart: Electricity generation in Greece [exajoules a year] E3ME, current policies; ICES, current policies; E3ME, NDC pledges; ICES, NDC pledges\ncards: Decarbonization potentials of energy citizens\nabout: workspace_code=Where is the world headed? · variable=Electricity generation · region=Greece · modelName=E3ME, ICES · scenario=Current policies, NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "n8",
+  "type": "number",
+  "good": "-31.4 Mt (net negative)",
+  "turns": [
+   {
+    "ask": "What are Brazil's CO2 emissions in 2050 in GCAM-PR 5.3 under NDC_LTT?",
+    "seconds": 2.371,
+    "reply": "**CO2 emissions in Brazil fall to about −31 million tonnes by 2050 under NDC pledges with long-term targets, according to GCAM-PR 5.3.** This is what GCAM-PR 5.3 gives [1]. In 2020 the figure was 0.55 billion tonnes.\nchart: CO2 emissions in Brazil [billion tonnes of CO2 a year] GCAM-PR 5.3\nabout: workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=Brazil · modelName=GCAM-PR 5.3 · scenario=NDC pledges with long-term targets · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "type": "availability",
+  "good": "CP_EI_baseWACC, NDC_EI_baseWACC, Fossil_NDC, NonFossil_NDC",
+  "turns": [
+   {
+    "ask": "Which scenarios are in the cost of capital study?",
+    "seconds": 0.214,
+    "reply": "**“Cost of capital evolution effects on regional mitigation pathways” has results for 4 scenarios: Current policies, base cost of capital, Fossil NDC, NDC pledges, base cost of capital and NonFossil NDC.** They are read from the study's published results [1].\nlist: {\"type\":\"list\",\"items\":[\"Current policies, base cost of capital\",\"Fossil NDC\",\"NDC pledges, base cost of capital\",\"NonFossil NDC\"]}"
+   }
+  ]
+ },
+ {
+  "id": "n12",
+  "type": "number",
+  "good": "GCAM-PR 5.3 201; PROMETHEUS 220 or 105; GCAM 7.0 130; GEMINI 169; MUSE 595; TIAM 116 US$2010/t; study named",
+  "turns": [
+   {
+    "ask": "Show the carbon price in India in 2050 under NDC_LTT",
+    "seconds": 2.501,
+    "reply": "**The carbon price in India rises to about $185 per tonne by 2050 under NDC pledges with long-term targets.** That is the median of four models, which run from $116 (TIAM) to $595 per tonne (MUSE) [1]. In 2020 it was zero.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2050\",\"value\":\"$185\",\"detail\":\"US dollars per tonne of CO2\"},{\"label\":\"Range of four models\",\"value\":\"$116 to $595\",\"detail\":\"TIAM to MUSE\"}]}\nchart: The carbon price in India [US dollars per tonne of CO2] GCAM; GEMINI-E3; MUSE; TIAM; Median\nabout: workspace_code=Post-Glasgow targets · variable=The carbon price · region=India · modelName=4 models · scenario=NDC pledges with long-term targets · years=2050\nnotes: Money is in 2010 US dollars."
+   }
+  ]
+ },
+ {
+  "id": "a8",
+  "type": "availability",
+  "good": "Where is the EU headed?; Index decomposition analysis (NEMESIS 5.1: EU path to net zero)",
+  "turns": [
+   {
+    "ask": "Which studies use the NEMESIS 5.0 model?",
+    "seconds": 0.01,
+    "reply": "**NEMESIS 5.0 is used in 4 studies on IAM PARIS.** \ncards: Where is the world headed?; Where is the EU headed?; Index decomposition analysis; EU path to net zero"
+   }
+  ]
+ },
+ {
+  "id": "a10",
+  "type": "availability",
+  "good": "Germany, India, South Africa, USA",
+  "turns": [
+   {
+    "ask": "Which countries does the DLR_LEV model cover?",
+    "seconds": 0.271,
+    "reply": "**IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.\ncards: GCAM; TIAM_Grantham; GEMINI-E3; MUSE"
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "type": "calculation",
+  "good": "E4SMA-EU-TIMES 1.0, 56.5 EJ",
+  "turns": [
+   {
+    "ask": "In 'Where is the EU headed?', which model has the highest EU final energy in 2050?",
+    "seconds": 1.048,
+    "reply": "**EU-TIMES gives the highest final energy use in the EU in 2050: 57 EJ under current policies.** Next is ICES with 53 EJ; EU-TIMES is 6% higher [1]. The other six are between 37 and 48 EJ.\nchart: Final energy use in the EU, 2050 [exajoules a year] EU-TIMES; ICES; TIAM; GEMINI-E3; GCAM; E3ME; MUSE; NEMESIS\ntable: Model , 2020 , 2050 , Change // EU-TIMES , 52.8 , 56.5 , +7% // ICES , 52.1 , 53.1 , +2% // TIAM , 52.4 , 47.9 , −9% // GEMINI-E3 , 46.3 , 45.3 , −2% // GCAM , 48 , 44 , −8% // E3ME , 47.4 , 42.6 , −10% // MUSE , 49.5 , 39.8 , −20% // NEMESIS , 44.3 , 36.5 , −18%\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=9 models · scenario=Current policies · years=2050\nnotes: Without a value for 2050: Model “42”."
+   }
+  ]
+ },
+ {
+  "id": "a4",
+  "type": "availability",
+  "good": "e3me, gcam, GCAM 7.0, GCAM-PR 5.3, gemini_e3, GEMINI-E3 7.0, muse, MUSE, OPEN-PROM 2.2, PROMETHEUS V1",
+  "turns": [
+   {
+    "ask": "Which models report CO2 emissions for India?",
+    "seconds": 2.288,
+    "reply": "**10 models have published results on CO2 emissions for India, among them PROMETHEUS V1, GCAM-PR 5.3, e3me, gcam, GCAM 7.0 and gemini e3.** They come from 6 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // Where is the world headed? , e3me, gcam, gemini_e3, muse // Post-Glasgow targets , GCAM-PR 5.3, GEMINI-E3 7.0, MUSE // Global impacts of NDCs , GCAM-PR 5.3, PROMETHEUS V1 // Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU , GCAM 7.0, PROMETHEUS V1 // Baseline , OPEN-PROM 2.2 // Tech-constrained EU pathways to net zero , PROMETHEUS V1"
+   }
+  ]
+ },
+ {
+  "id": "a6",
+  "type": "availability",
+  "good": "Two: avoided residential CO2 emissions; cumulative net present value of residential solar PV",
+  "turns": [
+   {
+    "ask": "What variables does DREEM report?",
+    "seconds": 2.43,
+    "reply": "**2 variables have published results from DREEM: avoided CO2 emissions in homes and the net present value of cumulative (solar, PV, residential and commercial, residential).** The list names each of them as published. [1]\nlist: {\"type\":\"list\",\"title\":\"Variables from DREEM\",\"items\":[\"Emissions avoided|CO2|Residential and Commercial|Residential\",\"Net Present Value|Cumulative|Solar|PV|Residential and Commercial|Residential\"]}"
+   }
+  ]
+ },
+ {
+  "id": "c4",
+  "type": "calculation",
+  "good": "19.6% (40.18 of 204.99 EJ)",
+  "turns": [
+   {
+    "ask": "What share of world electricity comes from solar in 2050 in GCAM 7.0 under NDC_LTT?",
+    "seconds": 2.097,
+    "reply": "**Solar makes up about 20% of global electricity generation in 2050 under NDC pledges with long-term targets.** This is what GCAM 7.0 gives [1]. In 2020 it was 4%. Each share is worked out inside one model.\nchart: Solar, share of global electricity generation [%] GCAM 7.0\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Electricity generation, solar electricity generation · region=World · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "c6",
+  "type": "calculation",
+  "good": "2030 on ten-year values (4,182 Mt); check five-year steps",
+  "turns": [
+   {
+    "ask": "When do India's CO2 emissions peak in GCAM 7.0 under NDC_LTT?",
+    "seconds": 1.867,
+    "reply": "**CO2 emissions in India peak around 2030, at about 4.2 billion tonnes under NDC pledges with long-term targets.** This is what GCAM 7.0 gives [1]. By 2050 it is at 1.7 billion tonnes. Results are published for set years, so the exact year can lie in between.\nchart: CO2 emissions in India [billion tonnes of CO2 a year] GCAM 7.0\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=India · modelName=GCAM 7.0 · scenario=NDC pledges with long-term targets · years=2005 to 2100"
+   }
+  ]
+ },
+ {
+  "id": "c8",
+  "type": "calculation",
+  "good": "3.06 times (12,642 vs 4,132 Mt)",
+  "turns": [
+   {
+    "ask": "How many times larger are China's CO2 emissions than India's in 2030 in GCAM 7.0 with current policies?",
+    "seconds": 2.205,
+    "reply": "**China has 3.1 times the CO2 emissions of India in 2030: 13 against 4.1 billion tonnes under current policies.** Both figures come from GCAM 7.0, 13 billion tonnes and 4.1 [1].\n\nFrom 2020, China rises by 9% and India rises by 53%.\nchart: CO2 emissions: China and India [billion tonnes of CO2 a year] China; India\ntable: Region , 2020 , 2030 , Change // China , 11.5 , 12.6 , +9% // India , 2.7 , 4.13 , +53%\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=China, India · modelName=GCAM 7.0 · scenario=Current policies · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "type": "exclusion",
+  "good": "All of that study's models without E4SMA: ICES 53.1, TIAM 47.9, GEMINI 45.3, GCAM-PR 44.0, E3ME 42.6, MUSE 39.8, NEMESIS 36.5",
+  "turns": [
+   {
+    "ask": "EU final energy in 2050 in 'Where is the EU headed?', not E4SMA",
+    "seconds": 3.102,
+    "reply": "**Final energy use in the EU falls to about 44 EJ by 2050 under current policies.** Leaving out E4SMA, as you asked: E4SMA-EU-TIMES 1.0 is left out. That is the median of seven models, which run from 37 (NEMESIS) to 53 EJ (ICES) [1]. The median is 8% lower than in 2020.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2050\",\"value\":\"44\",\"detail\":\"exajoules a year\"},{\"label\":\"Range of seven models\",\"value\":\"37 to 53\",\"detail\":\"NEMESIS to ICES\"},{\"label\":\"Change from 2020\",\"value\":\"−8%\",\"detail\":\"from 48\"}]}\nchart: Final energy use in the EU [exajoules a year] Model “42”; E3ME; GCAM; GEMINI-E3; ICES; MUSE; NEMESIS; TIAM\ncards: Where is the EU headed?\nabout: workspace_code=Where is the EU headed? · variable=Final energy use · region=EU · modelName=8 models · scenario=Current policies · years=2050\nnotes: Left out, without a value for 2050: Model “42”."
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "type": "same-name",
+  "good": "38,385 Mt",
+  "turns": [
+   {
+    "ask": "World CO2 emissions in 2050 in gcam from 'Where is the world headed?', scenario PR_CurPol_CP",
+    "seconds": 1.638,
+    "reply": "**Global CO2 emissions rise to about 38 billion tonnes by 2050 under current policies, according to GCAM.** This is what GCAM gives [1]. That is 4% higher than in 2020.\nchart: Global CO2 emissions [billion tonnes of CO2 a year] GCAM\ncards: Where is the world headed?\nabout: workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · modelName=GCAM · scenario=Current policies · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "e4",
+  "type": "exclusion",
+  "good": "e3me, E3ME, gcam, GCAM 7.0, gemini_e3, Gemini-E3, GEMINI-E3 7.0, ices, muse, MUSE, OPEN-PROM 2.2, PROMETHEUS V1; no TIAM",
+  "turns": [
+   {
+    "ask": "Which models other than TIAM have a world carbon price?",
+    "seconds": 7.143,
+    "reply": "**12 models have published results on the carbon price for the world, among them PROMETHEUS V1, e3me (Where is the world headed?), E3ME (Decipher modelling studies), gcam, GCAM 7.0 and gemini e3.** Leaving out TIAM, as you asked: tiam is left out. They come from 8 studies; versions of one model are counted apart, as each study names them. [1]\ntable: Study , Models // Where is the world headed? , e3me, gcam, gemini_e3, ices, muse // Post-Glasgow targets , GEMINI-E3 7.0, MUSE // Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU , GCAM 7.0, PROMETHEUS V1 // Decipher modelling studies , E3ME // Baseline , OPEN-PROM 2.2 // Global impacts of NDCs , PROMETHEUS V1 // EU path to net zero , Gemini-E3 // Tech-constrained EU pathways to net zero , PROMETHEUS V1"
+   }
+  ]
+ },
+ {
+  "id": "e6",
+  "type": "exclusion",
+  "good": "NDC_EI 11,745 and NDC_LTT 11,745 Mt; no CP_EI (12,642)",
+  "turns": [
+   {
+    "ask": "China's CO2 emissions in 2030 in GCAM 7.0, all scenarios but CP_EI",
+    "seconds": 6.641,
+    "reply": "**CO2 emissions in China stay near 12 billion tonnes in 2030 under NDC pledges, according to GCAM 7.0.** Leaving out CP_EI, as you asked. This is what GCAM 7.0 gives [1]. That is about the same as in 2020.\n\nUnder NDC pledges with long-term targets the picture is almost the same.\nchart: CO2 emissions in China [billion tonnes of CO2 a year] NDC pledges; NDC pledges with long-term targets\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=CO2 emissions · region=China · modelName=GCAM 7.0 · scenario=NDC pledges, NDC pledges with long-term targets · years=2030"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "type": "same-name",
+  "good": "E3ME: Decipher modelling studies; e3me: Where is the world headed? (E3ME 6.1: Where is the EU headed?)",
+  "turns": [
+   {
+    "ask": "Which studies have results from E3ME and which from e3me?",
+    "seconds": 1.323,
+    "reply": "**2 studies have published results from E3ME and e3me: “Decipher modelling studies” and “Where is the world headed?”.** The studies name the model E3ME and e3me. [1]\ntable: Study , Models // Decipher modelling studies , E3ME // Where is the world headed? , e3me"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "type": "same-name",
+  "good": "muse 286,290 (Where is the world headed) above MUSE 210,711 (Post-Glasgow)",
+  "turns": [
+   {
+    "ask": "World GDP in 2050: MUSE or muse, which is higher?",
+    "seconds": 4.245,
+    "reply": "**Global GDP at purchasing power parity in 2050 is almost the same under current policies and under NDC pledges.** muse gives 286,000 billion US$2010 a year in 2050 under current policies (“Where is the world headed?”). MUSE gives 211,000 billion US$2010 a year in 2050 under current policies, in another study (“Post-Glasgow targets”). Two studies differ in more than the model, so compare them with care. Both figures come from MUSE, $286 trillion and $286 [1].\nchart: Global GDP at purchasing power parity [trillion US dollars a year] Current policies; NDC pledges\ntable: Scenario , 2020 , 2050 , Change // Current policies , $124 , $286 , +131% // NDC pledges , $124 , $286 , +131%\nabout: workspace_code=Where is the world headed? · variable=GDP at purchasing power parity · region=World · modelName=MUSE · scenario=Current policies, NDC pledges · years=2050\nnotes: Money is in 2010 US dollars."
+   }
+  ]
+ },
+ {
+  "id": "x2",
+  "type": "no-data",
+  "good": "Says MUSE has no Cyprus; may offer others",
+  "turns": [
+   {
+    "ask": "CO2 emissions of Cyprus in 2050 in MUSE",
+    "seconds": 1.672,
+    "reply": "**MUSE has no results on CO2 emissions for Cyprus, so these are from the models that do.** CO2 emissions in Cyprus fall to about 6.5 million tonnes by 2050 under current policies, according to E3ME. No other model in this study covers this [1]. That is 24% lower than in 2020.\n\nUnder NDC pledges the 2050 figure is lower, at 6 million tonnes.\nchart: CO2 emissions in Cyprus [million tonnes of CO2 a year] Current policies; NDC pledges\nabout: workspace_code=Where is the world headed? · variable=CO2 emissions · region=Cyprus · modelName=E3ME · scenario=Current policies, NDC pledges · years=2050"
+   }
+  ]
+ },
+ {
+  "id": "t2",
+  "type": "text",
+  "good": "EPFL (registry); computable general equilibrium model",
+  "turns": [
+   {
+    "ask": "Who developed GEMINI-E3 and what kind of model is it?",
+    "seconds": 0.012,
+    "reply": "**GEMINI-E3 is developed by EPFL.** From its page in the model registry [1]."
+   }
+  ]
+ },
+ {
+  "id": "t4",
+  "type": "text",
+  "good": "NDC targets to 2030 followed by long-term (net-zero) targets",
+  "turns": [
+   {
+    "ask": "What does NDC_LTT mean?",
+    "seconds": 0.685,
+    "reply": "**This is the code of the scenario “NDC pledges with long-term targets”.** Countries meet their Paris Agreement pledges and then their long-term targets. 8 studies have results for it [1].\nlist: {\"type\":\"list\",\"title\":\"Studies with NDC_LTT\",\"items\":[\"Decipher modelling studies\",\"Global impacts of NDCs\",\"Post-Glasgow targets\",\"Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU\",\"Tech-constrained EU pathways to net zero\",\"Implications of EU steel industry relocation\",\"Behavioural changes for climate policy\",\"Where is the world headed?\"]}"
+   }
+  ]
+ },
+ {
+  "id": "x4",
+  "type": "no-data",
+  "good": "Says there is no such scenario",
+  "turns": [
+   {
+    "ask": "EU emissions in 2040 in the Green Dawn scenario",
+    "seconds": 2.557,
+    "reply": "**This study has no “Green Dawn” scenario for this, so its main ones are shown.** CO2 emissions in the EU fall to about 2.4 billion tonnes by 2040 under current policies. That is the median of six models, which run from 1.7 (GCAM) to 2.7 billion tonnes (E3ME) [1]. The median is 26% lower than in 2020.\nlist: {\"type\":\"stats\",\"items\":[{\"label\":\"Median in 2040\",\"value\":\"2.4\",\"detail\":\"billion tonnes of CO2 a year\"},{\"label\":\"Range of six models\",\"value\":\"1.7 to 2.7\",\"detail\":\"GCAM to E3ME\"},{\"label\":\"Change from 2020\",\"value\":\"−26%\",\"detail\":\"from 3.3\"}]}\nchart: CO2 emissions in the EU [billion tonnes of CO2 a year] E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS; Median\nabout: workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · modelName=6 models · scenario=Current policies · years=2040"
+   }
+  ]
+ },
+ {
+  "id": "x6",
+  "type": "no-data",
+  "good": "Says there is no such model",
+  "turns": [
+   {
+    "ask": "What does the model HELIOS-9 say about India's electricity demand?",
+    "seconds": 2.55,
+    "reply": "**There is no model HELIOS-9 here, so these are the models that have results on this.** Final electricity use in India grows about fourfold between 2020 and 2050 under current policies, but models differ widely. Across six models, the median goes from 5 to 20 EJ a year [1]. Results for 2050 run from 8.1 (MUSE) to 24 EJ (ICES).\n\nUnder NDC pledges the median is lower, at 19 EJ (range 8 to 25).\nchart: Final electricity use in India [exajoules a year] Current policies; NDC pledges\nabout: workspace_code=Where is the world headed? · variable=Final electricity use · region=India · modelName=6 models · scenario=Current policies, NDC pledges · years=2005 to 2100"
+   }
+  ]
+ },
+ {
+  "id": "t6",
+  "type": "text",
+  "good": "Relocation of primary steel or its inputs outside the EU, CBAM vs independence; energy, emissions, costs",
+  "turns": [
+   {
+    "ask": "What was the study about EU steel industry relocation about?",
+    "seconds": 1.877,
+    "reply": "**No study here publishes EU steel industry relocation for the EU.** It is published for 33 other regions, such as the world, Argentina, Brazil and Canada.\ncards: Implications of EU steel industry relocation; Industrial transformation"
+   }
+  ]
+ },
+ {
+  "id": "f4",
+  "type": "follow-up",
+  "good": "Grantham Institute (Imperial College) with E4SMA",
+  "turns": [
+   {
+    "ask": "What is the TIAM_Grantham model?",
+    "seconds": 0.012,
+    "reply": "**TIAM_Grantham is a partial equilibrium model developed by Grantham, E4SMA.** ETSAP is recalibrating and improving the geographical resolution of the TIAM model. The new version of the model will be available in 2020 and will cover 31 regions, with the same details and general approach of the existing version of the model. [1]\ntable: TIAM_Grantham ,  // Type , Partial Equilibrium // Developed by , Grantham, E4SMA // Projects , PARIS REINFORCE, IAM COMPACT // Sectors , 6 of 7 topics covered // Mitigation and adaptation , 14 of 15 topics covered // Emissions , 3 of 10 topics covered"
+   },
+   {
+    "ask": "Who developed it?",
+    "seconds": 0.25,
+    "reply": "**TIAM_Grantham is developed by Grantham, E4SMA.** From its page in the model registry [1]."
+   }
+  ]
+ },
+ {
+  "id": "f6",
+  "type": "follow-up",
+  "good": "CP_EI 29.1 (or 64.2 in Global impacts of NDCs) US$2010/t; same study as turn 1",
+  "turns": [
+   {
+    "ask": "World carbon price in 2050 in PROMETHEUS V1 under NDC_LTT",
+    "seconds": 1.629,
+    "reply": "**The carbon price worldwide rises to about $123 per tonne by 2050 under NDC pledges with long-term targets, according to PROMETHEUS V1.** This is what PROMETHEUS V1 gives [1]. In 2020 the figure was $8 per tonne.\nchart: The carbon price worldwide [US dollars per tonne of CO2] PROMETHEUS V1\ncards: Global impacts of NDCs\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=The carbon price · region=World · modelName=PROMETHEUS V1 · scenario=NDC pledges with long-term targets · years=2050\nnotes: Money is in 2010 US dollars."
+   },
+   {
+    "ask": "And under current policies?",
+    "seconds": 1.393,
+    "reply": "**The carbon price worldwide rises to about $29 per tonne by 2050 under current policies, according to PROMETHEUS V1.** This is what PROMETHEUS V1 gives [1]. That is 3.8 times the 2020 level.\nchart: The carbon price worldwide [US dollars per tonne of CO2] PROMETHEUS V1\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=The carbon price · region=World · modelName=PROMETHEUS V1 · scenario=Current policies · years=2050\nnotes: Money is in 2010 US dollars."
+   }
+  ]
+ },
+ {
+  "id": "f2",
+  "type": "follow-up",
+  "good": "7.55 EJ (Fit-for-55 and related) or the ndcs-impacts value; PROMETHEUS V1, NDC_LTT, 2050",
+  "turns": [
+   {
+    "ask": "Solar electricity in India in 2050 in PROMETHEUS V1 under NDC_LTT",
+    "seconds": 2.266,
+    "reply": "**Solar electricity generation in India grows to about 6.7 EJ (1,900 TWh) by 2050 under NDC pledges with long-term targets, according to PROMETHEUS V1.** This is what PROMETHEUS V1 gives [1]. In 2020 the figure was 0.16 EJ.\nchart: Solar electricity generation in India [exajoules a year] PROMETHEUS V1\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Solar electricity generation · region=India · modelName=PROMETHEUS V1 · scenario=NDC pledges with long-term targets · years=2050"
+   },
+   {
+    "ask": "Same for China",
+    "seconds": 1.383,
+    "reply": "**Solar electricity generation in China grows to about 7.5 EJ (2,100 TWh) by 2050 under NDC pledges with long-term targets, according to PROMETHEUS V1.** This is what PROMETHEUS V1 gives [1]. In 2020 the figure was 0.64 EJ.\nchart: Solar electricity generation in China [exajoules a year] PROMETHEUS V1\nabout: workspace_code=Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU · variable=Solar electricity generation · region=China · modelName=PROMETHEUS V1 · scenario=NDC pledges with long-term targets · years=2050"
+   }
+  ]
+ }
+]

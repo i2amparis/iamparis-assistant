@@ -1,0 +1,48 @@
+c170 high school debater on /application_library
+
+1> where can i check if countries keep there climate promises
+  want: A suitable tracker from the library, such as Climate Action Tracker or Climate Watch, with a link.
+[apps 2052ms] **8 tools fit; PBL Global Stocktake Tool is the closest match.** The Global Stocktake tool presents several indicators to track progress in implementing the Paris Climate Agreement.
+  cards: PBL Global Stocktake Tool (/application_library/589); UNEP Emissions Gap Report (/application_library/621); HectorUI for climate model simulation (/application_library/552); IRI Climate and Society Map Room (/application_library/565); Global Stocktake Indicator Tool (/application_library/546)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about checking if countries keep climate promises} | Studies about checking if countries keep climate promises
+  read as: tool | - | checking if countries keep climate promises | - | - | - | -   [The model wrote: tool | - | checking if countries keep climate promises | - | - | - | -]
+
+2> whats the diffrence between this and the CCPI thing
+  want: Compares the tool just named with the Climate Change Performance Index: what each rates or shows.
+[answer 2519ms] **The library's entry for PBL Global Stocktake Tool does not say.** The Global Stocktake tool presents several indicators to track progress in implementing the Paris Climate Agreement. Its own site is the place to check [1].
+  sources: PBL Global Stocktake Tool
+  actions: Open its page /application_library/589
+  next: How do I use it? | Find similar tools {Is there a tool about mitigation?}
+  read as: (fixed route) spelling:Read “diffrence” as “differences”., answer:Write an answer from these passages only., rewrite:full, answer:Write an answer from these passages only.
+
+3> who is the best country then
+  want: Says that the assistant does not hold the current ranking unless the site does, and points to the index or tracker.
+[answer 6792ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  actions: Contact the team /contact
+  next: Studies about country performance | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: study | - | country performance | - | - | - | -   [The model wrote: study | - | country performance | - | - | - | -]
+
+4> my opponent says rich countries should do more because history. is that a real concept?
+  want: Yes: historical responsibility and equity, or common but differentiated responsibilities; may point to an equity tool in the library.
+[answer 5102ms] **In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided.** Paper mills use no natural gas from 2035, using heat pumps and biomass [2]. Cement plants need to change fuel first, then add carbon capture from about 2035 [3].
+  list: What decarbonisation pathways exist for the glass, pulp and paper, and cement industries in the Basque Country, and how far do they rely on electricity and biomass?
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Findings | Industrial decarbonisation in the Basque Country: Findings | Industrial decarbonisation in the Basque Country: Findings
+  next: Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | What scenarios does it compare? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?} | Find similar studies {Studies about Cement}
+  read as: study | - | country performance | - | - | - | -   [The model wrote: study | - | country performance | - | - | - | -]
+
+5> how much did the us emit until now in total
+  want: US cumulative historical emissions if the site has them; otherwise honest, with a library data tool. Future scenario data must not be given as history.
+[result 3335ms] **CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies.** Across four models, the median goes from 4.8 to 3.9 billion tonnes a year [1]. MUSE falls most, by 38%, and GCAM least, by 10%.
+
+Under NDC pledges the median is lower, at 2.5 billion tonnes (range 2 to 3.4).
+
+“Industrial decarbonisation in the Basque Country” does not publish this, so the numbers come from another study.
+  chart: CO2 emissions in the United States billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=United States · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in the United States?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the United States in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in the United States}
+  read as: data | trend | CO2 emissions | the United States | - | - | -   [The model wrote: data | value | CO2 emissions | United States | - | - | -]

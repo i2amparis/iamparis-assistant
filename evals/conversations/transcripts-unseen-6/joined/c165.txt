@@ -1,0 +1,52 @@
+c165 podcast producer on /
+
+1> Need a number: how much does the EU cut emissions by 2030 if fit for 55 really happens
+  want: The EU reduction in 2030 under Fit for 55 (target of 55% against 1990 or modelled results), stating the base year and whether it is a target or a model result.
+[result 1584ms] **This study has no “fit for 55” scenario for this, so its main ones are shown.** CO2 emissions in the EU fall to about 2.7 billion tonnes by 2030 under current policies. That is the median of six models, which run from 2.3 (GCAM) to 3 billion tonnes (E3ME) [1]. The median is 19% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"2.7","detail":"billion tonnes of CO2 a year"},{"label":"Range of six models","value":"2.3 to 3","detail":"GCAM to E3ME"},{"label":"Change from 2020","value":"−19%","detail":"from 3.3"}]}
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {Need a number: how much does the EU cut emissions by 2030 if fit for 55 really happens, according to the study “EU path to net zero”?} | Which model is highest in 2030? {Which model gives the highest CO2 emissions in the EU in 2030?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | value | CO2 emissions | EU | - | fit for 55 | 2030   [The model wrote: data | value | CO2 emissions | EU | - | fit for 55 | 2030]
+
+2> compared to what year again? and why that one
+  want: The base year 1990, and why it is used (reference year of the UN and EU climate targets). Both parts.
+[result 2187ms] **This study has no “fit for 55” scenario for this, so its main ones are shown.** CO2 emissions in the EU fall to about 2.7 billion tonnes by 2030 under current policies. That is the median of six models, which run from 2.3 (GCAM) to 3 billion tonnes (E3ME) [1]. The median is 19% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"2.7","detail":"billion tonnes of CO2 a year"},{"label":"Range of six models","value":"2.3 to 3","detail":"GCAM to E3ME"},{"label":"Change from 2020","value":"−19%","detail":"from 3.3"}]}
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2030? {Which model gives the highest CO2 emissions in the EU in 2030?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | value | CO2 emissions | EU | - | fit for 55 | 2030   [The model wrote: data | value | CO2 emissions | EU | - | fit for 55 | 2030]
+
+3> which sector does the most of the work
+  want: The sector with the strongest cuts to 2030 in the EU path to net zero study (energy supply), with a figure if possible.
+[result 6717ms] **These results do not answer that; this is what they do show.** This study has no “fit for 55” scenario for this, so its main ones are shown. Transport is the largest of the four in CO2 emissions from energy in the EU in 2030, at 0.98 billion tonnes, against 0.33 for industry. In between: electricity (supply) at 0.64 and buildings at 0.41 billion tonnes [1]. Each figure is the median of the same eight models; the table gives their range.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in the EU billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Transport , 1.14 , 0.978 , −15% , 0.505 to 1.07 // Electricity (supply) , 0.914 , 0.637 , −30% , 0.485 to 0.788 // Buildings , 0.517 , 0.414 , −20% , 0.35 to 0.507 // Industry , 0.418 , 0.329 , −21% , 0.237 to 0.504
+  scope: ~workspace_code=Where is the EU headed? · variable=4 variables · region=EU · ~modelName=10 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare CO2 emissions in EU with the world}
+  read as: data | value | sector with highest CO2 emissions | EU | - | fit for 55 | 2030   [The model wrote: data | value | sector with highest CO2 emissions | EU | - | fit for 55 | 2030]
+
+4> and the laziest one lol
+  want: The sector with the smallest or slowest cuts in the same study, understood from the joke; honest if not given.
+[result 6478ms] **These results do not answer that; this is what they do show.** This study has no “fit for 55” scenario for this, so its main ones are shown. Transport is the largest of the four in CO2 emissions from energy in the EU in 2030, at 0.98 billion tonnes, against 0.33 for industry. In between: electricity (supply) at 0.64 and buildings at 0.41 billion tonnes [1]. Each figure is the median of the same eight models; the table gives their range.
+  chart: Electricity (supply), transport, industry and buildings in CO2 emissions from energy in the EU billion tonnes of CO2 a year 4 lines: Electricity (supply); Transport; Industry; Buildings
+  table: Variable , 2020 , 2030 , Change , Range in 2030 // Transport , 1.14 , 0.978 , −15% , 0.505 to 1.07 // Electricity (supply) , 0.914 , 0.637 , −30% , 0.485 to 0.788 // Buildings , 0.517 , 0.414 , −20% , 0.35 to 0.507 // Industry , 0.418 , 0.329 , −21% , 0.237 to 0.504
+  scope: ~workspace_code=Where is the EU headed? · variable=4 variables · region=EU · ~modelName=10 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: How far do the models agree? | Which model is highest in 2050? | What data does IAM PARIS have? | Compare with the world {Compare sector with highest CO2 emissions in EU with the world}
+  read as: data | highest | CO2 emissions | EU | - | - | 2030   [The model wrote: data | highest | CO2 emissions | EU | - | - | 2030]
+
+5> can you come on the show and be interviewed
+  want: Declines: it is an AI assistant of the website; points to the contact page to reach the researchers.
+[help 3165ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | small talk | - | - | - | -   [The model wrote: chat | - | small talk | - | - | - | -]

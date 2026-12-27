@@ -1,0 +1,41 @@
+c161 port authority employee on /results/transience/decarbonising-the-port-of-rotterdam/policy_questions
+
+1> can someone give me the gist of this, i only have 2 minutes
+  want: A brief summary: a deep decarbonisation pathway for the petrochemical cluster lowers climate and other impacts across the supply chain while raising demand for critical materials.
+[answer 355ms] **“Decarbonising the Port of Rotterdam” does not say this in its published text.** A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain. [1]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?
+
+2> is this final? can we use it for a decision
+  want: That these are preliminary proof-of-concept results, not approved by the Commission, and not yet a basis for policy decisions.
+[answer 1784ms] **“Decarbonising the Port of Rotterdam” does not say this in its published text.** A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain. [1]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: (fixed route) answer:study:transience-rotterdam-case:decarbonising-rotterdam-s-chemical-cluster-would-3, answer:Write an answer from these passages only.
+
+3> which materials go up the most and by how much
+  want: The critical materials with the largest rise and their size from this study, as far as published; honest on what is missing.
+[answer 2387ms] **Lithium extraction rises by more than an order of magnitude between 2025 and 2045, driven mainly by PET production and retrofit polyol routes, a consequence of battery storage and electrification spreading through upstream supply chains.** Iridium shows one of the strongest relative increases of any material assessed, concentrated between 2035 and 2045, with retrofit polyol production the dominant contributor. [1] Iridium is essential to the membrane electrolysers that make renewable hydrogen, so this points to a potential bottleneck in hydrogen-based industrial decarbonisation: a scarce metal sitting on the critical path of a strategy the EU is betting on. [2]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam: Critical material demand increases | Decarbonising the Port of Rotterdam: Critical material demand increases
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | - | materials going up | - | - | - | -   [The model wrote: study | - | materials going up | - | - | - | -]
+
+4> what is a life cycle assesment exactly
+  want: A plain definition of life cycle assessment: impacts over the whole supply chain and life of a product or system.
+[answer 1877ms] **A life cycle assessment then uses that database to trace the environmental burden of one year of production at the port across its whole upstream supply chain, covering impacts from climate change to the extraction of eight critical metals.** This is a what-if assessment. [1]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Decarbonising the Port of Rotterdam: What we modelled
+  next: Studies about life cycle assessment | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | life cycle assessment | - | - | - | -   [The model wrote: explain | - | life cycle assessment | - | - | - | -]
+
+5> did they do other ports as well? or other industrial regions
+  want: No other port if none is on the site; other local industry studies such as the Basque Country, German chemicals or Polish cement.
+[answer 4020ms] **“Decarbonising the Port of Rotterdam” does not say this in its published text.** A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain. [1]
+  cards: Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  sources: Decarbonising the Port of Rotterdam
+  next: Which models did it use? {Which models are in the study “Decarbonising the Port of Rotterdam”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Port of Rotterdam”?} | Find similar studies {Studies about Chemicals}
+  read as: study | - | materials going up | - | - | - | -   [The model wrote: study | - | materials going up | - | - | - | -]

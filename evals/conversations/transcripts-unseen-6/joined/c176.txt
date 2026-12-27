@@ -1,0 +1,45 @@
+c176 lecturer preparing slides on /results/paris-reinforce/post-glasgow-targets/policy_questions
+
+1> fossil co2 in 2050, all three scenarios next to each other
+  want: World fossil CO2 in 2050 for current policies, NDC, and NDC plus long-term targets, with units and ranges from this study.
+[answer 3269ms] **No page answers that directly; the closest is from “EU path to net zero”.** What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?: Among all examined sectors, the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, reaching a 40% emissions reduction on average for all different models (median value; interquartile range: 22% – 61%). Additionally, all models agree that the power sector should be fully decarbonised in order to achieve net-zero emissions in 2050. [1]
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: EU path to net zero
+  next: Which models did it use? {Which models are in the study “EU path to net zero”?} | What scenarios does it compare? {Which scenarios are in the study “EU path to net zero”?} | Find similar studies {Studies about Net zero}
+  read as: data | compare | CO2 emissions | World | - | all three scenarios | 2050   [The model wrote: data | compare | CO2 emissions | World | - | all three scenarios | 2050]
+
+2> which models
+  want: The four models of the study: GCAM, GEMINI-E3, MUSE, TIAM-Grantham.
+[answer 137ms] **“EU path to net zero” has results for 9 models.** They are ALADIN, E4SMA-EU-TIMES 1.0, FORECAST, GCAM, GCAM-PR 5.3, GEMINI-E3 7.0, Gemini-E3, ICES-XPS 1.0 and NEMESIS 5.1. They are read from the study's published results [1].
+  list: ALADIN; E4SMA-EU-TIMES 1.0; FORECAST; GCAM; GCAM-PR 5.3; GEMINI-E3 7.0; Gemini-E3; ICES-XPS 1.0; NEMESIS 5.1
+  sources: EU path to net zero
+  next: What did the study find? {What did the study “EU path to net zero” find?} | What does it measure? {Which variables are in the study “EU path to net zero”?} | Which scenarios? {Which scenarios are in the study “EU path to net zero”?}
+  read as: (fixed route) 
+
+3> does the last scenario stay under 2 degrees
+  want: The warming outcome of the NDC plus long-term targets scenario from this study, with probability or range if given.
+[result 3371ms] **None of the four models reaches net zero CO2 emissions worldwide by 2100 under current policies (harmonised).** The closest, TIAM, still emits 12 billion tonnes in 2100 [1]. MUSE is furthest away, at 21 billion tonnes.
+
+Under NDC pledges (harmonised) none gets there either.
+  chart: Global CO2 emissions billion tonnes of CO2 a year 3 lines: Current policies (harmonised); NDC pledges (harmonised); NDCs with long-term strategies (harmonised)
+  table: Model , Net zero , Last result, Gt CO2/yr // TIAM , Not by 2100 , 12 in 2100 // GCAM , Not by 2100 , 12 in 2100 // GEMINI-E3 , Not by 2100 , 15 in 2100 // MUSE , Not by 2100 , 21 in 2100
+  cards: Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies (harmonised), NDC pledges (harmonised), NDCs with long-term strategies (harmonised) · ~years=2010 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What does the study say? {does the last scenario stay under 2 degrees, according to the study “Circularity in EU plastic packaging”?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies (harmonised) and NDC pledges (harmonised) {Compare current policies (harmonised) and NDC pledges (harmonised) for global CO2 emissions} | How far do the models agree? {How far do the models agree on global CO2 emissions?}
+  read as: data | when | CO2 emissions | World | - | - | -   [The model wrote: data | when | CO2 emissions | World | - | - | -]
+
+4> they also mention feasibility, what do they mean with it
+  want: Feasibility concerns in the study: how hard the required speed or scale of change is by region or dimension, not merely technical possibility.
+[answer 9565ms] **The models show that none of the four models reaches net zero CO2 emissions worldwide by 2100 under current policies (harmonised).** The closest, TIAM, still emits 12 billion tonnes in 2100 [1]. Under NDC pledges (harmonised) none gets there either [1].
+  sources: Post-Glasgow targets
+  next: What does the study say? {does the last scenario stay under 2 degrees, according to the study “Circularity in EU plastic packaging”?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies (harmonised) and NDC pledges (harmonised) {Compare current policies (harmonised) and NDC pledges (harmonised) for global CO2 emissions}
+  read as: (fixed route) answer:study:post-glasgow:introduction, answer:Write an answer from these passages only., answer:screen
+
+5> citation for the slide?
+  want: The published article, van de Ven et al. (2023), with its DOI 10.1038/s41558-023-01661-0.
+[answer 1384ms] **Open the study's Documents page and copy the reference under “Cite this study”.** A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.
+  sources: Results | IAM PARIS Scenario Database on Zenodo
+  next: How do I cite the EU path to net zero study? | Under what licence is the data?
+  read as: platform | - | citing the data | - | - | - | -   [The model wrote: platform | - | citing the data | - | - | - | -]

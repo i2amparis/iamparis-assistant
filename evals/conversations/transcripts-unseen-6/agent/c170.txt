@@ -1,0 +1,44 @@
+c170 high school debater on /application_library
+
+1> where can i check if countries keep there climate promises
+  want: A suitable tracker from the library, such as Climate Action Tracker or Climate Watch, with a link.
+[answer 4160ms] **3 pages fit; start with the study “Post-Glasgow targets”.** The study compares policies legislated before the Glasgow climate summit with what countries promised there, in four models. [1]
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); PBL Global Stocktake Tool (/application_library/589); Climate Risk Dashboard (/application_library/501)
+  sources: Post-Glasgow targets
+  next: What did the study find? {What did the study “Post-Glasgow targets” find?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: tool | - | checking if countries keep climate promises | - | - | - | -   [The model wrote: tool | - | checking if countries keep climate promises | - | - | - | -]
+
+2> whats the diffrence between this and the CCPI thing
+  want: Compares the tool just named with the Climate Change Performance Index: what each rates or shows.
+[answer 5495ms] **No page answers that directly; the closest is from “Climate Change Performance Index (CCPI)”.** The CCPI tracks 60 countries and the EU's climate action performance by modeling GHG emissions, energy use, and climate policy efforts. Made by Germanwatch, New Climate Institute, Climate Action Network (CAN). [1]
+  cards: Climate Change Performance Index (CCPI) (/application_library/492); Current policies scenario (/results); Environmental Performance Index (EPI) (/application_library/527)
+  sources: Climate Change Performance Index (CCPI)
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) spelling:Read “diffrence” as “differences”., focus:climate promises, search:What does the site have on it?, asked:What are the differences between the Climate C
+
+3> who is the best country then
+  want: Says that the assistant does not hold the current ranking unless the site does, and points to the index or tracker.
+[answer 6258ms] **No page answers that directly; the closest is from “COVID recovery packages”.** The researchers then used the robustness of each portfolio as a weight and calculated the weighted average of their investment mixes (in the top 5%), to create an ideal portfolio that represents the best-performing solution for each distinct objective. over 50% of their energy-focused green recovery packages in financing PV. over 10% in onshore wind. while investments in other clean energy technologies strongly depend on the country, preferred objective, and model applied. [1]
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Results (/results); Apps (/application_library)
+  sources: COVID recovery packages
+  next: What did the study find? {What did the study “COVID recovery packages” find?} | Which models did it use? {Which models are in the study “COVID recovery packages”?} | Which scenarios? {Which scenarios are in the study “COVID recovery packages”?}
+  read as: (fixed route) focus:climate promises, search:What does the site have on it?, asked:who is the best country then, plan:read, answer:Which sentences on these pages answer the q
+
+4> my opponent says rich countries should do more because history. is that a real concept?
+  want: Yes: historical responsibility and equity, or common but differentiated responsibilities; may point to an equity tool in the library.
+[answer 1275ms] **I could not find an answer to that on IAM PARIS.** The site has results on emissions, energy, industry, buildings, transport and land use. The team can say more through the contact page.
+  actions: Contact the team /contact
+  next: Which models are there? {Which models are on IAM PARIS?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:climate promises, search:What does the site have on it?, asked:Is “historical responsibility” a real concept in climate policy?, plan:read, tool:read, ans
+
+5> how much did the us emit until now in total
+  want: US cumulative historical emissions if the site has them; otherwise honest, with a library data tool. Future scenario data must not be given as history.
+[result 6781ms] **CO2 emissions in the United States fall by about 20% between 2020 and 2050 under current policies.** Across four models, the median goes from 4.8 to 3.9 billion tonnes a year [1]. MUSE falls most, by 38%, and GCAM least, by 10%.
+
+Under NDC pledges the median is lower, at 2.5 billion tonnes (range 2 to 3.4).
+  chart: CO2 emissions in the United States billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=United States · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in the United States?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the United States in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in the United States}
+  read as: data | trend | CO2 emissions | the United States | - | - | -   [The model wrote: data | value | CO2 emissions | United States | - | - | -]

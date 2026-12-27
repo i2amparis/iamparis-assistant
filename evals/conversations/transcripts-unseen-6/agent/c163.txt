@@ -1,0 +1,54 @@
+c163 forestry student on /results/ndc-aspects/afolu-transformation/policy_questions
+
+1> AFOLU??
+  want: Agriculture, forestry and other land use, in a short definition.
+[answer 9250ms] **AFOLU (agriculture, forestry and other land use) covers emissions and removals from farming, forests and land-use change.** In IAM PARIS it appears in variables such as “CO2 emissions from agriculture and land use” [1]. [2] confirms this definition. [3] is a study about how constraints on land use might affect forests-based mitigation potential [3].
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: AFOLU | AFOLU: afolu, agriculture forestry and other land use, land use emissions, lulucf | AFOLU transformation: About this study
+  next: Studies about AFOLU | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | AFOLU | - | - | - | -   [The model wrote: explain | - | AFOLU | - | - | - | -]
+
+2> How much co2 can new forests take up by 2050 acording to this
+  want: The forest-based mitigation potential in this study with unit, period or year and scenario; or states what is published instead.
+[result 5408ms] **Global CO2 emissions from agriculture and land use fall by about 58% between 2020 and 2050 in the “Cons All” scenario, according to GCAM.** It is the only model in this study that covers this, going from 3.4 to 1.4 billion tonnes a year [1]. The high point comes earlier, around 2025.
+
+In the “Cons NoBiomass” scenario the 2050 figure is lower, at 1.1 billion tonnes.
+  chart: Global CO2 emissions from agriculture and land use billion tonnes of CO2 a year 4 lines: Cons All; Cons NoBiomass; Cons NoFallow; Cons NoForest
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  scope: workspace_code=AFOLU transformation · variable=CO2 emissions from agriculture and land use · ~region=World · ~modelName=GCAM · ~scenario=4 scenarios · years=2050
+  sources: AFOLU transformation
+  actions: Open in the Studio
+  next: What does the study say? {How much CO2 can new forests take up by 2050 according to the AFOLU transformation study, according to the study “AFOLU transformation”?} | When does it reach net zero? {When do models reach net zero for global CO2 emissions from agriculture and land use?} | Compare cons All and cons NoBiomass {Compare cons All and cons NoBiomass for global CO2 emissions from agriculture and land use} | And in the United States? {Show CO2 emissions from agriculture and land use in the United States}
+  read as: (fixed route) focus:AFOLU transformation, search:What does the site have on it?, asked:How much CO2 can new forests take up by 2050 according to this?, plan:numbers, asked:Ho
+
+3> and if there is less free land
+  want: The effect of the constraint on unused arable land in this study, compared with the unconstrained case, with a figure if there is one.
+[result 3094ms] **Global CO2 emissions from agriculture and land use fall to about 1.4 billion tonnes by 2050 in the “Cons All” scenario, according to GCAM.** No other model in this study covers this [1]. That is 58% lower than in 2020.
+
+In the “Cons NoBiomass” scenario the 2050 figure is lower, at 1.1 billion tonnes.
+  chart: Global CO2 emissions from agriculture and land use billion tonnes of CO2 a year 4 lines: Cons All; Cons NoBiomass; Cons NoFallow; Cons NoForest
+  scope: workspace_code=AFOLU transformation · variable=CO2 emissions from agriculture and land use · ~region=World · ~modelName=GCAM · ~scenario=4 scenarios · years=2050
+  sources: AFOLU transformation
+  actions: Open in the Studio
+  next: How does it change over time? {How do global CO2 emissions from agriculture and land use change over time?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:CO2 emissions from agriculture and land use in World, search:What does the site have on it?, asked:What is the impact of less free land on CO2 emissions f
+
+4> only one model was used right? isnt that weak
+  want: That the study uses GCAM only, and a fair remark that one model shows less of the uncertainty than several.
+[answer 5330ms] **IAM PARIS documents 70 models.** The largest groups are Energy System (8), Sectoral Focus (4) and General Equilibrium (4). These four appear in many of the studies.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); GEMINI-E3 (/models/32); MUSE (/models/45)
+  next: Which models cover transport? | Compare GCAM and TIAM | Why do models give different results?
+  read as: model | - | model assumptions | - | - | - | -   [The model wrote: model | - | model assumptions | - | - | - | -]
+
+5> who wrote it, i want to read the paper
+  want: The authors named on the study page and a link to the publication if there is one; nothing invented.
+[answer 2369ms] **The study “AFOLU transformation” comes from the NDC ASPECTS project.** Authors of the paper: Théo Rouhette, Neus Escobar, Xin Zhao, María José Sanz, Dirk-Jan van de Ven. Year in the citation: 2024. Status: peer-reviewed. The study's record on the site was last updated on 2025-03-21. [1]
+
+To cite it: Théo Rouhette et al. (2024). Limits to forests-based mitigation in integrated assessment modelling: global potentials and impacts under constraining factors. Environmental Research Letters. https://doi.org/10.1088/1748-9326/ad7748 [2]
+
+5 pages fit; start with the study “Industrial decarbonisation in the Basque Country”. Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035. [3]
+  cards: AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-o
+  sources: AFOLU transformation | The published paper | Industrial decarbonisation in the Basque Country
+  next: What did the study find? {What did the study “AFOLU transformation” find?} | Which models did it use? {Which models are in the study “AFOLU transformation”?} | Which studies are there? {Which studies are on IAM PARIS?} | What can I do here?
+  read as: (fixed route) focus:AFOLU transformation, search:What does the site have on it?, asked:Who wrote the study “AFOLU transformation”, and where can I find the paper?, plan:study

@@ -28,6 +28,7 @@ Whole conversations with spelling mistakes, half sentences and changes of mind. 
 | The same, `REWRITE=off` | `transcripts-unseen-3/` | `judgements-unseen-3.json` | bc6fcfc | 23 / 13 / 24 of 60 |
 | Replay of c01 to c60, compared but not judged | `transcripts-4/` | | c612818 | |
 | **Final, c121 to c140** | `transcripts-unseen-4/` | `judgements-unseen-4.json` | d3c135d | **43 / 17 / 40 of 100** |
+| Unseen, c161 to c180, before joining / joined / joined with agent, two blind judges | `transcripts-unseen-6/` | `judgements-unseen-6.json` | 849bebd / fc94124 / fc94124 | good 25, 27 / 25, 27 / 29, 29 of 100 |
 
 With and without the rewriting of follow-ups the result is nearly the same: no measurable gain.
 

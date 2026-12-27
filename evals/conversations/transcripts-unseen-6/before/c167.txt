@@ -1,0 +1,41 @@
+c167 junior economist on /results/paris-reinforce/index-decomposition-analysis/policy_questions
+
+1> i dont get this method, explain with an easy example
+  want: Index decomposition in simple words: splitting an emission change into drivers such as activity, energy intensity and fuel mix, with a small example.
+[answer 6974ms] **No page answers that directly; the closest is from “Index decomposition analysis”.** Methods: Comparison of the results of different energy-system and integrated assessment models available in the project with the sector models, FORECAST and ALADIN. Based on selected indicators such as electrification rate and CO2 intensity. WWH and NZE scenarios. [1]
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis
+  next: Which models did it use? {Which models are in the study “Index decomposition analysis”?} | What scenarios does it compare? {Which scenarios are in the study “Index decomposition analysis”?} | Find similar studies {Studies about Net zero}
+  read as: (fixed route) answer:study:index-decomp:methods, answer:Write an answer from these passages only.
+
+2> what contributes most in the power sector
+  want: The main driver(s) of emission reduction in electricity supply in this study, renewables, with the range between models.
+[answer 4157ms] **Renewables are employed with varying magnitude for decarbonisation: their contributions range from -31% relative emission reduction in NEMESIS to -74% in GCAM.** Source: Index decomposition analysis: What levers are employed by the models to achieve emission reductions? [1].
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: What levers are employed by the models to achieve emission reductions?
+  next: Which models did it use? {Which models are in the study “Index decomposition analysis”?} | What scenarios does it compare? {Which scenarios are in the study “Index decomposition analysis”?} | Find similar studies {Studies about Net zero}
+  read as: study | - | power sector emissions | - | - | - | -   [The model wrote: study | - | power sector emissions | - | - | - | -]
+
+3> GCAM has a lot of ccs no? how much
+  want: The contribution of CCS in GCAM in this study with the right scenario, naming how it is expressed.
+[answer 8613ms] **GCAM shows CCS contributing -58% to emission reduction.** This is the largest contribution from CCS among the models [1].
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: What levers are employed by the models to achieve emission reductions?
+  next: Which models did it use? {Which models are in the study “Index decomposition analysis”?} | What scenarios does it compare? {Which scenarios are in the study “Index decomposition analysis”?} | Find similar studies {Studies about Net zero}
+  read as: study | - | GCAM | - | - | - | -   [The model wrote: study | - | GCAM | - | - | - | -]
+
+4> do the others also
+  want: CCS in the other models of the study: starts in 2035 with a smaller share in EU-TIMES, not used in the other two.
+[answer 3620ms] **No page answers that directly; the closest is from “Index decomposition analysis”.** Main findings: In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES, and nothing in the other two models. Nuclear power's share shrinks in every model except GCAM. [1]
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis
+  next: Which models did it use? {Which models are in the study “Index decomposition analysis”?} | What scenarios does it compare? {Which scenarios are in the study “Index decomposition analysis”?} | Find similar studies {Studies about Net zero}
+  read as: study | - | GCAM | - | - | - | -   [The model wrote: study | - | GCAM | - | - | - | -]
+
+5> WWH stands for?
+  want: The scenario name: 'Where is the World Headed' / where the EU or world is headed under current policies, as the study defines it. If unsure says so.
+[answer 4174ms] **No page answers that directly; the closest is from “GCAM”.** Socioeconomic dimensions: Economic growth: The macro-economic module takes both of these to produce overall GDP in each GCAM energy-economic region, where the regional GDP is calculated using a simple one-equation model.: Where r stands for region, t for period, t Step = number of years in the time step (5 for GCAM v), 〖GDP〗_(r,t) for GDP in region r… [1]
+  cards: GCAM (/models/30); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: GCAM
+  next: What does GCAM cover? | Which studies use GCAM? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: explain | - | what does WWH stand for | - | - | - | -   [The model wrote: explain | - | what does WWH stand for | - | - | - | -]

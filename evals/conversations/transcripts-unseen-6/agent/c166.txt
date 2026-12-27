@@ -1,0 +1,45 @@
+c166 modeller, Brazil on /models
+
+1> is there any model from brazil here
+  want: Brazilian model(s) on the site, such as SISGEMA, with a link.
+[answer 3131ms] **SISGEMA is developed by a team in Brazil.** This is read from what the modelling teams recorded in the model catalogue [1]; a model can do more than its record says.
+  cards: SISGEMA (/models/57)
+  sources: Models
+  next: What is SISGEMA? | Which models are there? {Which models are on IAM PARIS?}
+  read as: model | - | models from Brazil | - | - | - | -   [The model wrote: model | - | models from Brazil | - | - | - | -]
+
+2> brazil emissions in 2050, NDC scenario
+  want: Brazil's emissions for 2050 in an NDC scenario with gas, unit, model and study, or honest about what there is.
+[result 3089ms] **There is no model NDC scenario here, so these are the models that have results on this.** CO2 emissions in Brazil fall to about 0.41 billion tonnes by 2050 under current policies. That is the median of four models, which run from 0.28 (MUSE) to 0.81 billion tonnes (E3ME) [1]. The median is 20% lower than in 2020.
+
+Under NDC pledges the median is lower, at 0.37 billion tonnes (range 0.18 to 0.39).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"0.41","detail":"billion tonnes of CO2 a year"},{"label":"Range of four models","value":"0.28 to 0.81","detail":"MUSE to E3ME"},{"label":"Change from 2020","value":"−20%","detail":"from 0.51"}]}
+  chart: CO2 emissions in Brazil billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Brazil · ~modelName=4 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest CO2 emissions in Brazil in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Brazil} | How far do the models agree? {How far do the models agree on CO2 emissions in Brazil?}
+  read as: data | value | CO2 emissions | Brazil | NDC scenario | - | 2050   [The model wrote: data | value | CO2 emissions | Brazil | NDC scenario | - | 2050]
+
+3> does it include deforestation or only energy
+  want: Whether the figure just given includes land-use emissions or only energy and industry. Refers to that figure.
+[answer 8820ms] **The model includes deforestation as it addresses sugarcane production, deforestation and fossil fuel resource exploitation in Brazil.** Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. [2] Deforestation is a key factor in land-based mitigation potential estimates. [3]
+  cards: MUSE (/models/45); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: MUSE | AFOLU transformation | AFOLU transformation
+  next: What does MUSE cover? | Which studies use MUSE?
+  read as: (fixed route) focus:CO2 emissions in Brazil, search:What does the site have on it?, asked:Does the model include deforestation or only energy?, plan:read, answer:Write an ans
+
+4> then give me the other one too if exists
+  want: The other kind of Brazil's emissions (with or without land use), or says that it is not available.
+[answer 15900ms] **No page here answers that directly; this is the closest.** MUSE is developed by Grantham and belongs to PARIS REINFORCE and IAM COMPACT. [1] MUSE-Global covers 28 regions from 2010 to 2100. [2] MUSE simulates a microeconomic equilibrium on the energy system. [3]
+  cards: MUSE (/models/45)
+  sources: MUSE | MUSE | MUSE
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: model | - | MUSE | - | MUSE | - | -   [The model wrote: model | - | MUSE | - | MUSE | - | -]
+
+5> I would like to join your network with my institute, whom do I write
+  want: The contact page or address for the team. No invented membership procedure.
+[answer 7172ms] **Institute that develops the models linked to IAM COMPACT on IAM PARIS: Tsinghua University; CUP; University of Valladolid; E3Modelling S.A; University of Liege, Universidad Mayor de San Simón, Politecnico di Milano; Grantham; KTH Royal Institute of Technology,.** Source: IAM COMPACT [1].
+  sources: IAM COMPACT
+  next: Tools with interactive maps | Why do models give different results?
+  read as: (fixed route) spelling:Read “write” as “white”., focus:MUSE, search:What does the site have on it?, asked:I would like to join your network with my institute, whom do I white

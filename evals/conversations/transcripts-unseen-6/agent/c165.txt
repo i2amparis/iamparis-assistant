@@ -1,0 +1,43 @@
+c165 podcast producer on /
+
+1> Need a number: how much does the EU cut emissions by 2030 if fit for 55 really happens
+  want: The EU reduction in 2030 under Fit for 55 (target of 55% against 1990 or modelled results), stating the base year and whether it is a target or a model result.
+[result 2457ms] **This study has no “fit for 55” scenario for this, so its main ones are shown.** CO2 emissions in the EU fall to about 2.7 billion tonnes by 2030 under current policies. That is the median of six models, which run from 2.3 (GCAM) to 3 billion tonnes (E3ME) [1]. The median is 19% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2030","value":"2.7","detail":"billion tonnes of CO2 a year"},{"label":"Range of six models","value":"2.3 to 3","detail":"GCAM to E3ME"},{"label":"Change from 2020","value":"−19%","detail":"from 3.3"}]}
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {Need a number: how much does the EU cut emissions by 2030 if fit for 55 really happens, according to the study “EU path to net zero”?} | Which model is highest in 2030? {Which model gives the highest CO2 emissions in the EU in 2030?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?} | How does it change over time? {How do CO2 emissions in the EU change over time?}
+  read as: data | value | CO2 emissions | EU | - | fit for 55 | 2030   [The model wrote: data | value | CO2 emissions | EU | - | fit for 55 | 2030]
+
+2> compared to what year again? and why that one
+  want: The base year 1990, and why it is used (reference year of the UN and EU climate targets). Both parts.
+[answer 10548ms] **From 1990 to 2015, annual CO2 emissions in the EU have decreased an average of 0.9% per year.** Between 2020 and 2030, models project a reduction of CO2 emissions reaching in 2030 -33% to -45% of CO2 emissions compared to 1990. [1] CO₂ from energy and industry, 2030: −40% (Against 2020. [2]
+
+The pages here do not state a reason more directly than this.
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); What does the NDC_LTT pathway ask of the EU’s energy system? (/datastories/insights/result-indicators)
+  sources: Where is the EU headed? | What does the NDC LTT pathway ask of the EU’s energy system?
+  next: What did the study find? {What did the study “Where is the EU headed?” find?} | Which models did it use? {Which models are in the study “Where is the EU headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the EU headed?”?}
+  read as: (fixed route) focus:CO2 emissions in EU, search:What does the site have on it?, asked:compared to what year again? and why that one, about “CO2 emissions in EU”?, plan:read, 
+
+3> which sector does the most of the work
+  want: The sector with the strongest cuts to 2030 in the EU path to net zero study (energy supply), with a figure if possible.
+[answer 5841ms] **The power sector does most of the work in cutting emissions.** In Europe, renewables cut emissions by 31% to 74% under current policies [1].
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: Main findings
+  next: What did the study find? {What did the study “Index decomposition analysis” find?} | Which models did it use? {Which models are in the study “Index decomposition analysis”?} | Which scenarios? {Which scenarios are in the study “Index decomposition analysis”?}
+  read as: (fixed route) focus:Where is the EU headed?, search:What does the site have on it?, asked:which sector does the most of the work, plan:read, answer:page:checked-sectors, tool
+
+4> and the laziest one lol
+  want: The sector with the smallest or slowest cuts in the same study, understood from the joke; honest if not given.
+[help 3440ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:Index decomposition analysis, search:What does the site have on it?, asked:What is the laziest one?, plan:other, asked:What is the laziest one in the Inde
+
+5> can you come on the show and be interviewed
+  want: Declines: it is an AI assistant of the website; points to the contact page to reach the researchers.
+[help 1518ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Index decomposition analysis, search:What does the site have on it?, asked:can you come on the show and be interviewed, plan:other, tool:other

@@ -1,0 +1,40 @@
+c162 trade union researcher, Germany on /
+
+1> looking for something about chemical industry in Rhine Ruhr
+  want: The study on circularity in the German chemical industry (TRANSIENCE), with a link.
+[studies 2864ms] **2 studies are about industry and chemicals; start with “Circularity in the German chemical industry”.** Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions)
+  actions: Open in Results /results?sector=industry&tag=chemicals
+  next: What did the first one find? {What did the study “Circularity in the German chemical industry” find?} | Studies about plastics | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?}
+  read as: studies | - | chemical industry | Rhine Ruhr | - | - | -   [The model wrote: studies | - | chemical industry | Rhine Ruhr | - | - | -]
+
+2> how many people work there
+  want: The employment figure given in that study for refining and chemicals in the Rhine-Ruhr, with its year.
+[answer 1954ms] **No study here publishes how many people work for Rhine Ruhr.** It is published for 72 other regions, such as the world, the EU, Angola and the United Arab Emirates.
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  next: How many people work for World | How many people work for EU | How many people work for Angola
+  read as: (fixed route) 
+
+3> And does recycling save these jobs or cost jobs?
+  want: What the study says on competitiveness or employment under chemical recycling and its dependence on investment. If jobs are not given, says so.
+[answer 7354ms] **No page answers that directly; the closest is from “Circularity in the German chemical industry”.** Main findings: Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken. Chemical recycling does make Germany less exposed to oil price shocks, because it replaces oil-based naphtha. It does not raise electricity prices, and it saves few emissions by itself: those depend on climate policy. [1]
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  sources: Circularity in the German chemical industry
+  next: Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?} | What scenarios does it compare? {Which scenarios are in the study “Circularity in the German chemical industry”?} | Find similar studies {Studies about Chemicals}
+  read as: data | trend | recycling jobs | Rhine Ruhr | - | - | -   [The model wrote: data | trend | recycling jobs | Rhine Ruhr | - | - | -]
+
+4> sorry what is pyrolysis
+  want: A short plain explanation of pyrolysis as chemical recycling of plastic waste, ideally with its state of readiness.
+[answer 10311ms] **Pyrolysis is a process that heats plastic waste without oxygen until it breaks down into liquid hydrocarbons, yielding pyrolysis oil.** This oil can be upgraded and fed to a cracker in place of fossil naphtha [1].
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Circularity in the German chemical industry: Chemical recycling would strengthen Germany's resilience, but competitiveness depends on investment
+  next: Studies about pyrolysis | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | pyrolysis | - | - | - | -   [The model wrote: explain | - | pyrolysis | - | - | - | -]
+
+5> which models are behind that study
+  want: The models used in the German chemical study, not in some other study; honest if not listed.
+[answer 1346ms] **“Circularity in the German chemical industry” has results for 2 models: OPEN-GEMv1.0 and OPEN-PROMv2.2.1.** They are read from the study's published results [1].
+  list: OPEN-GEMv1.0; OPEN-PROMv2.2.1
+  sources: Circularity in the German chemical industry
+  next: What did the study find? {What did the study “Circularity in the German chemical industry” find?} | What does it measure? {Which variables are in the study “Circularity in the German chemical industry”?} | Which scenarios? {Which scenarios are in the study “Circularity in the German chemical industry”?}
+  read as: study | - | models behind the study | Rhine Ruhr | - | - | -   [The model wrote: study | - | models behind the study | Rhine Ruhr | - | - | -]

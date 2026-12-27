@@ -1,0 +1,47 @@
+c169 investor relations person on /results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions
+
+1> WACC and cost of capital, same thing here?
+  want: How the two terms relate: the weighted average cost of capital is a usual measure of it, and how this study uses it if stated.
+[answer 1027ms] **No page answers that directly; the closest is from “Cost of capital evolution effects on regional mitigation pathways”.** Scenario design: For high-income countries (incl. China), WACC values converge to the 25th percentile of the average baseline empirical WACC per technology. For middle- and low-income countries, WACC values converge to the 75th percentile of the average baseline empirical WACC per technology. Values between 2018 & 2050 change linearly (see ANNEX G). [1]
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?
+
+2> what rate do they assume for africa versus europe
+  want: The financing rates assumed for the two regions, or an honest statement that they are not found with where to look.
+[answer 6767ms] **For Africa, the WACC rate is the 75th percentile of the average baseline empirical WACC per technology.** Source: Cost of capital evolution effects on regional mitigation pathways [1].
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: (fixed route) answer:Which sentences on these pages answer the question?, answer:Write an answer from these passages only., answer:screen
+
+3> so what happens to renewables in poor countries if financing gets cheaper
+  want: The study's result on the effect of converging or lower financing costs on renewables or mitigation in developing regions.
+[answer 3185ms] **No page answers that directly; the closest is from “Cost of capital evolution effects on regional mitigation pathways”.** Main findings: The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive. [1]
+  cards: China is the highest of the six on electricity generation from renewables other than biomass in 2050, at 16 EJ (4,300 TWh) under current policies. (/results/paris-reinforce/where-is-the-world-headed/graphs)
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways
+  next: Show the numbers {Show a chart of electricity generation from renewables other than biomass} | Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: study | - | renewables in poor countries | - | - | - | -   [The model wrote: study | - | renewables in poor countries | - | - | - | -]
+
+4> How much investment is that per year, worldwide
+  want: Global annual investment figure with currency, unit, scenario and what it includes; honest if this study does not give it.
+[result 1955ms] **Investment in renewables other than biomass power worldwide grows by about 33% in E3ME but about fourfold in GCAM between 2020 and 2050.** E3ME goes from $0.46 to $0.61 trillion; GCAM goes from $0.68 to $2.5 trillion [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Investment in renewables other than biomass power worldwide trillion US dollars a year 4 lines: E3ME, current policies; GCAM, current policies; E3ME, NDC pledges; GCAM, NDC pledges
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Investment in renewables other than biomass power · region=World · ~modelName=E3ME, GCAM · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  notes: Money is in 2010 US dollars.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {How much investment is that per year, worldwide, according to the study “People-centered national energy systems”?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for investment in renewables other than biomass power worldwide} | And in the EU? {Show investment in renewables other than biomass power in the EU} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | trend | investment in renewables | World | - | - | -   [The model wrote: data | trend | investment in renewables | World | - | - | -]
+
+5> ok. which solar company has the best outlook?
+  want: No stock or company advice; the site has scenarios by technology and region, not firms.
+[answer 5064ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: POLES (/models/53); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); ALADIN (/models/6)
+  actions: Contact the team /contact
+  next: Studies about best solar company outlook | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | best solar company outlook | - | - | - | -   [The model wrote: model | - | best solar company outlook | - | - | - | -]

@@ -1,0 +1,42 @@
+c172 PhD candidate, adaptation on /results/decipher/decipher-modelling-studies/policy_questions
+
+1> How many scenarios are there in DECIPHER and how do they differ
+  want: The number of scenarios as on the page (nine alternatives and a baseline) and their dimensions: damage, adaptation, mitigation, biodiversity.
+[answer 149ms] **“Decipher modelling studies” has results for 14 scenarios.** They are Baseline, Baseline, high adaptation compared with baseline, Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation, Baseline, low adaptation compared with baseline, Current policies, NDC pledges with long-term strategies compared with baseline, NDC pledges with long-term strategies, high adaptation compared with NDC pledges with long-term strategies, NDC pledges with long-term strategies, high adaptation with biodiversity protection compared with NDC pledges with long-term strategies, high adaptation, NDC pledges with long-term strategies, low adaptation compared with NDC pledges with long-term strategies, NDC pledges with long-term targets, NDC pledges with long-term targets, no Russian imports, NDC pledges with long-term targets, limited bioenergy, NDC pledges with long-term targets, limited CCS and NDC pledges with long-term targets, limited renewables. They are read from the study's published results [1].
+  list: Baseline; Baseline, high adaptation compared with baseline; Baseline, high adaptation with biodiversity protection compared with baseline, high adaptation; Baseline, low adaptation compared with baseline; Current policies; NDC pledges with long-term strategies compared with baseline; NDC pledges with long-term strategies, high adaptation compared with NDC pledges with long-term strategies; NDC pledges with long-term strategies, high adaptation with biodiversity protection compared with NDC pledges with long-term st
+  sources: Decipher modelling studies
+  next: What did the study find? {What did the study “Decipher modelling studies” find?} | What does it measure? {Which variables are in the study “Decipher modelling studies”?} | Which models are in it? {Which models are in the study “Decipher modelling studies”?}
+  read as: (fixed route) 
+
+2> what kind of damage is meant, storms? heat?
+  want: The damages covered: coastal and river flooding, according to the study.
+[answer 3351ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions); DICE (/models/15)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | what kind of damage | - | - | - | -   [The model wrote: explain | - | what kind of damage | - | - | - | -]
+
+3> GDP loss in the high damage one
+  want: GDP effect in the high-damage scenario compared to the baseline, with region, year and model; honest if not found.
+[answer 3620ms] **No page answers that directly; the closest is from “Decipher modelling studies”.** Main findings: The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME. Their pages do not state a cost in words; the figures are on the study's Data page. [1]
+  cards: Global GDP grows by about 84% between 2025 and 2050 in the baseline scenario, according to E3ME. (/results/decipher/decipher-modelling-studies/graphs)
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: Decipher modelling studies
+  next: Show the numbers {Show a chart of GDP} | Which models did it use? {Which models are in the study “Decipher modelling studies”?} | What scenarios does it compare? {Which scenarios are in the study “Decipher modelling studies”?} | Find similar studies {Studies about Multi-model}
+  read as: study | - | GDP loss | - | - | high damage | -   [The model wrote: study | - | GDP loss | - | - | high damage | -]
+
+4> and with adaptation does that get smaller
+  want: Compares the same GDP effect with adaptation, in line with the previous turn, in direction and size if available.
+[answer 2546ms] **“Decipher modelling studies” does not say this in its published text.** Scenario analysis results from the DECIPHER modelling studies. [1]
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: Decipher modelling studies
+  next: Which models did it use? {Which models are in the study “Decipher modelling studies”?} | What scenarios does it compare? {Which scenarios are in the study “Decipher modelling studies”?} | Find similar studies {Studies about Multi-model}
+  read as: study | - | GDP loss with adaptation | - | - | high damage | -   [The model wrote: study | - | GDP loss with adaptation | - | - | high damage | -]
+
+5> is there a way to see both in one graph
+  want: How to show both scenarios in one chart in the data explorer or Analysis page, or a chart with both.
+[answer 972ms] **“Decipher modelling studies” looks at this, but its text does not state the result.** The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME. Their pages do not state a cost in words; the figures are on the study's Data page. [1]
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: Decipher modelling studies
+  next: Which models did it use? {Which models are in the study “Decipher modelling studies”?} | What scenarios does it compare? {Which scenarios are in the study “Decipher modelling studies”?} | Find similar studies {Studies about Multi-model}
+  read as: study | - | graph of multiple variables | - | - | - | -   [The model wrote: tool | - | graph of multiple variables | - | - | - | -]

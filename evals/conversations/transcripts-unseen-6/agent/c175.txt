@@ -1,0 +1,38 @@
+c175 developer at a research institute on /
+
+1> where do i register for an account
+  want: Registration: the contact page's 'Register here' link or the way described on the site.
+[answer 7ms] **Create one on the registration page, then confirm your address with the link sent by email.** After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.
+  sources: Create an account | Sign in | Contact
+  next: What can I do with an account? {Why should I create an account?} | How do I contact you?
+  read as: (fixed route) focus:What is it about?, answer:create-account
+
+2> what can you do with an account that u cant without
+  want: What access adds, such as uploading or managing results, as far as the site says; honest if not described.
+[answer 3440ms] **Reading, charting and downloading need no account.** An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit.
+  sources: Create an account
+  next: How do I create an account? | How do I save a chart?
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, asked:What can you do with an account that you can't do without it?, plan:help, asked:What can y
+
+3> there was a tool to validate files before sending, name?
+  want: The validation tool from the library, 'IAM results online validation', for results in IAMC format, with a link.
+[apps 1964ms] **One tool fits: IAM results online validation.** User interface for validation and vetting of results in IAMC format. [1]
+  cards: IAM results online validation (/application_library/627)
+  sources: IAM results online validation
+  actions: Open its page /application_library/627
+  next: Tell me more about IAM results online validation | Tools with interactive maps
+  read as: (fixed route) focus:Register, search:What does the site have on it?, asked:What is the name of the tool that validates files before sending?, plan:list_tools, tool:list_tools
+
+4> Does it change my data or only show the errors, and is my file kept
+  want: Both parts, only as far as documented; otherwise says that this is not stated and to ask the team.
+[answer 7142ms] **The validation tool shows errors but does not change your data.** Your file is kept after validation. [1]
+  sources: Uploading results
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:IAM results online validation, search:What does the site have on it?, asked:Does the IAM results online validation tool change my data or only show the er
+
+5> found a wrong label on a chart btw, where to report
+  want: The feedback form on the contact page (bug report or data quality issue).
+[answer 9268ms] **Send it from the contact page as a bug report or data quality issue.** Name the page, and for data the study, model, scenario and year [1]. If an answer here looks wrong, open its source and compare [1].
+  sources: Contact
+  next: Which models are there? {Which models are on IAM PARIS?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:IAM results online validation, search:What does the site have on it?, asked:found a wrong label on a chart btw, where to report, plan:help, answer:page:ch

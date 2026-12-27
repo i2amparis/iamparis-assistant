@@ -1,0 +1,39 @@
+c167 junior economist on /results/paris-reinforce/index-decomposition-analysis/policy_questions
+
+1> i dont get this method, explain with an easy example
+  want: Index decomposition in simple words: splitting an emission change into drivers such as activity, energy intensity and fuel mix, with a small example.
+[answer 11144ms] **Index decomposition analysis is a study that compares how different models show emissions over time.** It asks: How do the models compare over time based on benchmarking indicators [1]? What levers are employed by the models to achieve emission reductions? [1].
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: About this study
+  next: What did the study find? {What did the study “Index decomposition analysis” find?} | Which models did it use? {Which models are in the study “Index decomposition analysis”?} | Which scenarios? {Which scenarios are in the study “Index decomposition analysis”?}
+  read as: (fixed route) focus:Index decomposition analysis, answer:study:index-decomp:methods, answer:Write an answer from these passages only., search:What does the site have on it?, 
+
+2> what contributes most in the power sector
+  want: The main driver(s) of emission reduction in electricity supply in this study, renewables, with the range between models.
+[answer 6263ms] **Renewables contribute most to cutting emissions in the EU's power sector.** They cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies [1]. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES [1].
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Index decomposition analysis: Main findings
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Index decomposition analysis, search:What does the site have on it?, asked:what contributes most in the power sector, plan:study, answer:study:index-decom
+
+3> GCAM has a lot of ccs no? how much
+  want: The contribution of CCS in GCAM in this study with the right scenario, naming how it is expressed.
+[answer 2984ms] **Coverage of GCAM: “Energy sources, Energy transformation, Energy storage, Industry, Transportation, Buildings, Agriculture, forestry and land use, Behavioural changes”.** This is what the model page records [1].
+  cards: GCAM (/models/30)
+  sources: GCAM
+  next: What does GCAM cover? | Which studies use GCAM? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:GCAM, search:What does the site have on it?, asked:GCAM has a lot of ccs no? how much, plan:model, tool:model
+
+4> do the others also
+  want: CCS in the other models of the study: starts in 2035 with a smaller share in EU-TIMES, not used in the other two.
+[answer 1599ms] **Coverage of GCAM: “Energy sources, Energy transformation, Energy storage, Industry, Transportation, Buildings, Agriculture, forestry and land use, Behavioural changes”.** This is what the model page records [1].
+  cards: GCAM (/models/30)
+  sources: GCAM
+  next: Tools with interactive maps | Why do models give different results?
+  read as: (fixed route) focus:GCAM, search:What does the site have on it?, asked:Do the other models also have a similar coverage to GCAM?, plan:model, tool:model
+
+5> WWH stands for?
+  want: The scenario name: 'Where is the World Headed' / where the EU or world is headed under current policies, as the study defines it. If unsure says so.
+[help 2149ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:GCAM, search:What does the site have on it?, asked:What does WWH stand for?, plan:other, tool:other

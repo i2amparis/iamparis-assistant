@@ -1,0 +1,44 @@
+c174 doubtful farmer on /
+
+1> another website that blames farmers?
+  want: A calm answer: the site publishes model results on emissions by sector, does not assign blame; agriculture is one sector of several.
+[help 1047ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: off | - | blaming farmers | - | - | - | -   [The model wrote: off | - | blaming farmers | - | - | - | -]
+
+2> ok so how much of the emissions comes from farming then
+  want: Agriculture's emissions or share with region, gas, year and unit; honest about scope (methane, CO2, land use).
+[result 2702ms] **CO2 emissions from agriculture and land use make up about -1% of global CO2 emissions in 2050 under current policies.** This is what GCAM gives [1]. In 2020 it was 2%. Each share is worked out inside one model.
+  chart: CO2 emissions from agriculture and land use, share of global CO2 emissions % 1 lines: GCAM
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions, CO2 emissions from agriculture and land use · region=World · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare CO2 emissions and CO2 emissions from agriculture and land use in the world} | Only CO2 {Show global CO2 emissions}
+  read as: data | trend | agriculture emissions | World | - | - | -   [The model wrote: data | trend | agriculture emissions | World | - | - | -]
+
+3> is methane from cows counted the same as co2
+  want: How methane is compared with CO2 through CO2-equivalents and that it is stronger but shorter-lived; or shown separately.
+[answer 6931ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions); Decarbonising the Port of Rotterdam (/results/transience/decarbonising-the-port-of-rotterdam/policy_questions); OPEN-PROM (/models/82)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | methane from cows vs CO2 | - | - | - | -   [The model wrote: explain | - | methane from cows vs CO2 | - | - | - | -]
+
+4> and will i have to have less cows in 2050 according to your computers
+  want: What scenarios give on livestock or agricultural emissions in 2050; says that they do not decide on a single farm. Honest if livestock is not in the data.
+[result 1479ms] **Global CO2 emissions from agriculture and land use fall to about −0.26 billion tonnes by 2050 under current policies, according to GCAM.** No other model in this study covers this [1]. In 2020 the figure was 0.73 billion tonnes.
+
+Under NDC pledges the 2050 figure is lower, at −0.33 billion tonnes. These are model results, not forecasts.
+  chart: Global CO2 emissions from agriculture and land use billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions from agriculture and land use · region=World · ~modelName=GCAM · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions from agriculture and land use} | How does it change over time? {How do global CO2 emissions from agriculture and land use change over time?} | And in the EU? {Show CO2 emissions from agriculture and land use in the EU}
+  read as: data | when | agriculture emissions | World | - | - | 2050   [The model wrote: data | when | agriculture emissions | World | - | - | 2050]
+
+5> who gets money for making this
+  want: The projects are funded by the EU research programmes, carried out by universities and institutes. Straight answer.
+[answer 5691ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: platform | - | funding | - | - | - | -   [The model wrote: platform | - | funding | - | - | - | -]

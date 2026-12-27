@@ -1,0 +1,42 @@
+c177 intern at an energy ministry, Kenya on /
+
+1> my boss wants to know which models can plan electricity access in rural areas
+  want: Suitable models for electrification planning, such as OnSSET, MicroGridsPy or OSeMOSYS, with links.
+[answer 879ms] **OnSSET comes closest to electricity and areas.** The energy demand targets can be defined from a top-down approach based on the Tiers of access, or from a bottom-up approach based on gis information of poverty and GDP. [1]
+  cards: OnSSET (/models/49); MicroGridsPy (/models/44); E3ME-FTT (/models/19); EXPANSE (/models/26)
+  sources: OnSSET
+  next: Studies about electricity access in rural areas | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: model | - | electricity access in rural areas | - | - | - | -   [The model wrote: model | - | electricity access in rural areas | - | - | - | -]
+
+2> the first one, is it free and which countries did they use it
+  want: For the first model named: openness or licence, and countries where it was applied, as documented. Both parts.
+[answer 9ms] **Everything here is free to read, chart and download, without paying or signing in.** The site has no paid plan. An account is only for teams that save charts in folders, upload results or publish studies.
+  sources: Create an account | Results
+  next: Do I need an account? | Under what licence is the data? | How do I download the data?
+  read as: (fixed route) answer:free
+
+3> least cost electrification = ?
+  want: A short definition: the cheapest mix of grid extension, mini-grids and stand-alone systems to supply people.
+[answer 3461ms] **OnSSET covers least cost electrification.** The Models page shows the full coverage of each.
+  cards: OnSSET (/models/49)
+  next: What is OnSSET? | Studies about least cost electrification
+  read as: model | - | least cost electrification | - | - | - | -   [The model wrote: model | - | least cost electrification | - | - | - | -]
+
+4> actually forget it, he wants climate finance now. who gives money to who
+  want: A finance tool from the library, such as Climate Funds Update or the CPI climate finance landscape, with a link.
+[help 945ms] **Sorry, that answer missed.** Tell me the place, topic and year you need, for example “coal use in India in 2040”, and I will try again. You can also write to the team from the contact page.
+  cards: Where did the world’s recovery money go? (/datastories/insights/recovery-spending); What stands in the way of mitigation in Kenya, Ethiopia, Ukraine and Sri Lanka? (/datastories/insights/mitigation-barriers)
+  next: How do CO2 emissions change in India? | What can you do? | How do I contact the team?
+  read as: chat | - | complaint | - | - | - | -   [The model wrote: chat | - | complaint | - | - | - | -]
+
+5> total for africa last year?
+  want: No invented total; says that the site itself does not hold it, if so, and points to the tool just named.
+[result 3324ms] **Electricity generation in Africa more than doubles between 2020 and 2050 under current policies.** GEMINI-E3 goes from 3.7 to 9.7 EJ; TIAM goes from 2.9 to 6.5 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation in Africa} | And worldwide? {Show global electricity generation} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: data | trend | total electricity generation | Africa | - | - | -   [The model wrote: data | value | total electricity generation | Africa | - | - | 2023]

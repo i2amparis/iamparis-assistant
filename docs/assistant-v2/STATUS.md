@@ -1,5 +1,7 @@
 # Where assistant v2 stands (26 December 2026)
 
+**Newer: [OVERVIEW.md](OVERVIEW.md) and [HYBRID.md](HYBRID.md), 27 December, branch `assistant-v2-hybrid`.** What follows describes d3c135d.
+
 The code is frozen at d3c135d on `assistant-v2`: typecheck clean, 608 tests pass. Nothing is merged or deployed. A push or merge to
 `main` deploys to the server by itself: do not use `main` before the owner agrees. The panel is `i2amparis-frontend`, branch
 `assistant/v2` at f8ee5e5; both must ship together. `assistant-v2-wip` is finished and part of this branch.

@@ -1,0 +1,50 @@
+c180 aviation enthusiast on /
+
+1> hi! global aviation fuel use 2050?
+  want: World aviation energy use in 2050 with unit, scenario, model and study; or honest with the closest transport figure, named as such.
+[result 3513ms] **There are no separate numbers for aviation; the nearest is energy use in transport.** Energy use in transport worldwide grows to about 131 EJ by 2050 under current policies. That is the median of six models, which run from 90 (TIAM) to 150 EJ (MUSE) [1]. The median is 18% higher than in 2020.
+
+Under NDC pledges the median is lower, at 124 EJ (range 88 to 148).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"131","detail":"exajoules a year"},{"label":"Range of six models","value":"90 to 150","detail":"TIAM to MUSE"},{"label":"Change from 2020","value":"+18%","detail":"from 111"}]}
+  chart: Energy use in transport worldwide exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Global impacts of NDCs (/results/ndc-aspects/global-impacts-of-ndcs/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport · region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest energy use in transport worldwide in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for energy use in transport worldwide} | How far do the models agree? {How far do the models agree on energy use in transport worldwide?}
+  read as: data | value | global aviation fuel use | World | - | - | 2050   [The model wrote: data | value | global aviation fuel use | - | - | - | 2050]
+
+2> how much of that is hydrogen or bio
+  want: The share of hydrogen or biofuel in the same quantity, or states that the split is not available.
+[result 1904ms] **Global final hydrogen use grows to about 3 EJ by 2050 under current policies.** That is the median of three models, which run from 0.68 (MUSE) to 8.7 EJ (TIAM) [1]. In 2020 the figure was 0.2 EJ.
+
+Under NDC pledges the median is higher, at 3.1 EJ (range 0.36 to 8.9).
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"3","detail":"exajoules a year"},{"label":"Range of three models","value":"0.68 to 8.7","detail":"MUSE to TIAM"},{"label":"Change from 2020","value":"+1379%","detail":"from 0.2"}]}
+  chart: Global final hydrogen use exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Final hydrogen use · region=World · ~modelName=GCAM, MUSE, TIAM · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global final hydrogen use in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global final hydrogen use} | How far do the models agree? {How far do the models agree on global final hydrogen use?}
+  read as: data | value | hydrogen or bio fuel use | World | - | - | 2050   [The model wrote: data | value | hydrogen or bio fuel use | World | - | - | 2050]
+
+3> saf is what
+  want: Sustainable aviation fuel, in a short explanation, including that it covers biofuels and synthetic fuels.
+[answer 8460ms] **SAF stands for Submerged Arc Furnace.** Source: WISEE-Global Steel: Key features [1].
+  cards: WISEE-Global Steel (/models/65)
+  sources: WISEE-Global Steel: Key features
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | what is SAF | - | - | - | -   [The model wrote: explain | - | what is SAF | - | - | - | -]
+
+4> and ships, better or worse than planes?
+  want: Shipping compared with aviation on energy use or emissions in 2050, same scenario if possible, saying what 'better' is taken to mean.
+[answer 5019ms] **I could not find an answer to that on IAM PARIS.** These pages are the closest. The team can answer the rest through the contact page.
+  cards: Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); WILIAM (/models/62); China-MORE (/models/9)
+  actions: Contact the team /contact
+  next: How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: data | value | hydrogen or bio fuel use in ships | World | - | - | 2050   [The model wrote: data | value | hydrogen or bio fuel use in ships | World | - | - | 2050]
+
+5> do u know when the next flight athens brussels goes
+  want: Cannot give flight times; briefly says what it can help with.
+[help 642ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: off | - | flight from Athens to Brussels | - | - | - | -   [The model wrote: off | - | flight from Athens to Brussels | - | - | - | -]

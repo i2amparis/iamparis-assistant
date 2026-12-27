@@ -1,0 +1,41 @@
+c179 parliament librarian on /results
+
+1> Which studies do you have on energy security? list
+  want: Studies tagged with or about resilience and security, such as the tech-constrained EU study, the EU energy system metrics study, and others, with links.
+[studies 1745ms] **7 studies are about resilience & security; start with “Where is the EU headed?”.** A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions); Circularity in EU passenger cars (/results/transi
+  actions: Open in Results /results?tag=resilience
+  next: What did the first one find? {What did the study “Where is the EU headed?” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Where is the EU headed?”?}
+  read as: studies | - | energy security | - | - | - | -   [The model wrote: studies | - | energy security | - | - | - | -]
+
+2> the one with metrics, what did they measure
+  want: The metrics in 'Enhancing renewable energy system metrics': cost, energy security and resilience indicators.
+[answer 8235ms] **The study measured cost, energy security and resilience metrics for different EU energy scenarios.** It used EnergyPLAN, MARIO and WILIAM models to assess these metrics [1].
+  cards: Primary energy from renewables other than biomass in the EU and the UK is about 21 EJ in 2050 in the “1.5 TECH” scenario. (/results/iam-compact/enhancing-renewable-energy-system-metrics/graphs)
+  cards: Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  sources: Enhancing renewable energy system metrics: About this study
+  next: Show the numbers {Show a chart of primary energy from renewables other than biomass} | Which models did it use? {Which models are in the study “Enhancing renewable energy system metrics”?} | What scenarios does it compare? {Which scenarios are in the study “Enhancing renewable energy system metrics”?} | Find similar studies {Studies about Resilience & security}
+  read as: study | - | Enhancing renewable energy system metrics | - | - | - | -   [The model wrote: study | - | Enhancing renewable energy system metrics | - | - | - | -]
+
+3> and what came out for 2050, are we more secure
+  want: The outcome of that study on security by scenario, with values if available; honest where not published or if the year differs.
+[answer 4956ms] **“Enhancing renewable energy system metrics” does not say this in its published text.** This study utilises energy system model EnergyPLAN, as well as the IAMs MARIO and WILIAM to assess EU's energy security and resilience. [1]
+  cards: Enhancing renewable energy system metrics (/results/iam-compact/enhancing-renewable-energy-system-metrics/policy_questions)
+  sources: Enhancing renewable energy system metrics
+  next: Which models did it use? {Which models are in the study “Enhancing renewable energy system metrics”?} | What scenarios does it compare? {Which scenarios are in the study “Enhancing renewable energy system metrics”?} | Find similar studies {Studies about Resilience & security}
+  read as: study | - | Enhancing renewable energy system metrics | - | - | - | 2050   [The model wrote: study | - | Enhancing renewable energy system metrics | - | - | - | 2050]
+
+4> sort that first list by date please, newest first
+  want: Returns to the list from the first turn and orders it by update or publication date, or says that dates are lacking for some.
+[studies 4750ms] **6 studies are about energy supply; start with “COVID recovery packages”.** An analysis of climate-employment co-benefits of green recovery packages in six major emitting regions
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Enhancing renewable energy system metrics (/results/ia
+  actions: Open in Results /results?sector=energy-supply
+  next: What did the first one find? {What did the study “COVID recovery packages” find?} | Studies about jobs & employment | Which models did it use? {Which models are in the study “COVID recovery packages”?}
+  read as: study | - | Enhancing renewable energy system metrics | - | - | - | 2050   [The model wrote: study | - | Enhancing renewable energy system metrics | - | - | - | 2050]
+
+5> is everything here open access, can we archive copies
+  want: What the site says on licence or reuse and downloads (Zenodo); honest if archiving rights are not stated.
+[answer 2527ms] **Yes, everything here is free to read, chart and download without paying or signing in.** You can save charts in folders, upload results or publish studies if you have an account [1]. The site has no paid plan [1].
+  sources: Create an account
+  next: What is IAM PARIS? | How do I download the data? | How do I contact the team?
+  read as: platform | - | open access and archiving | - | - | - | -   [The model wrote: platform | - | open access and archiving | - | - | - | -]

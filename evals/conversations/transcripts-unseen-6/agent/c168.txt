@@ -1,0 +1,50 @@
+c168 Spanish regional journalist on /
+
+1> Hola! Hay algo sobre el País Vasco?
+  want: Reply in Spanish (or says which languages it can use). The study on industrial decarbonisation in the Basque Country, with a link.
+[help 4044ms] **Hello, ask me about climate and energy model results.** I can look up numbers, explain what a study found, compare models or find a tool.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: chat | - | greeting | - | - | - | -   [The model wrote: chat | - | greeting | - | - | - | -]
+
+2> y qué dice de las fábricas de vidrio
+  want: What that study says on the glass industry: its route, electrification and energy carriers. In context.
+[answer 3327ms] **Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.** Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. [1] Fully electric furnaces also depend on how mature, costly and durable they turn out to be. [1]
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions)
+  sources: Industrial decarbonisation in the Basque Country: Main findings
+  next: What did the study find? {What did the study “Industrial decarbonisation in the Basque Country” find?} | Which models did it use? {Which models are in the study “Industrial decarbonisation in the Basque Country”?} | Which scenarios? {Which scenarios are in the study “Industrial decarbonisation in the Basque Country”?}
+  read as: (fixed route) language:english, focus:What is it about?, search:What does the site have on it?, asked:and what does it say about glass factories, plan:read, answer:study:tran
+
+3> cuánta biomasa haría falta?
+  want: The biomass need in the study with unit and year, or an honest statement that no figure is given.
+[result 36034ms] **Global primary energy from biomass grows to about 92 EJ by 2050 under current policies.** The study “Industrial decarbonisation in the Basque Country” has no numbers on this, so these come from another one.
+
+That is the median of four models, which run from 68 (TIAM) to 109 EJ (GCAM) [1]. The median is 46% higher than in 2020.
+
+Under NDC pledges the picture is almost the same.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"92","detail":"exajoules a year"},{"label":"Range of four models","value":"68 to 109","detail":"TIAM to GCAM"},{"label":"Change from 2020","value":"+46%","detail":"from 63"}]}
+  chart: Global primary energy from biomass exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from biomass · ~region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest global primary energy from biomass in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global primary energy from biomass} | How far do the models agree? {How far do the models agree on global primary energy from biomass?}
+  read as: data | trend | biomass | - | - | - | -   [The model wrote: data | value | biomass | - | - | - | -]
+
+4> esto ya está aprobado por la comisión europea?
+  want: No: results of a deliverable not yet approved by the Commission and subject to revision, as the page says.
+[answer 2831ms] **Results from Deliverable D8.1, not yet approved by the European Commission and subject to revision.** Source: Circularity in the German chemical industry: How to cite this study [1].
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Circularity in the German chemical industry: How to cite this study
+  next: What did the study find? {What did the study “Circularity in the German chemical industry” find?} | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?} | Which scenarios? {Which scenarios are in the study “Circularity in the German chemical industry”?}
+  read as: (fixed route) language:english, focus:primary energy from biomass in EU, search:What does the site have on it?, asked:Is the study “Circularity in the German chemical industr
+
+5> y para toda España, las emisiones en 2040?
+  want: Emissions for Spain in 2040 with unit, scenario and model, or says that there are none; not the Basque or EU figures passed off as Spain.
+[result 3633ms] **CO2 emissions in Spain fall to about 225 million tonnes by 2040 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 24% lower than in 2020.
+
+Under NDC pledges the 2040 figure is lower, at 209 million tonnes.
+  chart: CO2 emissions in Spain million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Spain · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2040
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Spain} | How does it change over time? {How do CO2 emissions in Spain change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | Spain | - | - | 2040   [The model wrote: data | value | CO2 emissions | Spain | - | - | 2040]
