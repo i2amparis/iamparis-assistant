@@ -60,8 +60,16 @@ export class Left extends Error {
   }
 }
 
+/** The site's panel from before version 2 shows `title` above the text and does not know `headline`. */
+const titled = (conversation: Conversation): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((m) =>
+    m.reply?.headline && !m.reply.title ? { ...m, reply: { ...m.reply, title: m.reply.headline } } : m,
+  ),
+});
 /** What a browser gets: how a reply came about and whose chat it is stay here, unless ASSISTANT_DEBUG=1. */
-function outward(conversation: Conversation) {
+function outward(stored: Conversation) {
+  const conversation = titled(stored);
   if (process.env.ASSISTANT_DEBUG === "1") return conversation;
   const { session: _session, ...rest } = conversation;
   return {

@@ -254,3 +254,12 @@ describe("what stays on the server", () => {
     expect((await post(app, c.id, "hello")).status).toBe(200);
   });
 });
+
+it("gives the first sentence as a title too, for the panel from before version 2", async () => {
+  const app = setup();
+  const { id } = await create(app);
+  const reply = ((await (await post(app, id, "What is a carbon budget?")).json()) as Conversation).messages.at(-1)!.reply!;
+  expect(reply.headline).toBeTruthy();
+  expect(reply.title).toBe(reply.headline);
+  expect((await read(app, id)).messages.at(-1)!.reply!.title).toBe(reply.headline);
+});
