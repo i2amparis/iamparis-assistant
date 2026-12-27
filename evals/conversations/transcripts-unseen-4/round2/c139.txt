@@ -1,0 +1,42 @@
+c139 PhD student in economics on /
+
+1> What discount rate do your models use?
+  want: Honest about there being no one rate: differs by model; points to model pages, or to the studies on cost of capital and on discount rates across consumers.
+[answer 5491ms] **The models on IAM PARIS use different discount rates, as each model has its own approach.** The discount rate is the rate at which future values are discounted to compare with present values [1]. For models aiming for a temperature target, a lower rate brings emission cuts forward and leads to less overshoot [1].
+  sources: Discount rate: Definition
+  next: Studies about E4SMA-EU-TIMES 1.0 | What data does IAM PARIS have?
+  read as: model | - | discount rate | - | - | - | -   [The model wrote: model | - | discount rate | - | - | - | -]
+
+2> does DICE include damages from climate change
+  want: About DICE: a globally aggregated cost-benefit style model weighing the costs of cutting emissions against climate damages; from its page, with a link.
+[answer 932ms] **Coverage of DICE: “Behavioural changes, Carbon dioxide, Land-use CO₂, Emissions mitigation policies, Land policies, Demography, GDP, Employment”.** This is what the model page records [1].
+  cards: DICE (/models/15)
+  sources: DICE
+  next: What does DICE cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:DICE, search:What does the site have on it?, asked:Does the DICE model include damages from climate change?, plan:model, tool:model
+
+3> and GEM-E3?
+  want: Whether GEM-E3 includes climate damages as far as its page says, or says the page does not say; describes it as a computable general equilibrium model.
+[answer 7549ms] **I could not find a discount rate for this question; this is the nearest there is.** How GEM-E3 (type: Recursive Dynamic Computable General Equilibrium) reaches its results, in the words of its page: “The model solves for equilibrium in each time period sequentially given the recursive dynamic nature.” This is what the site records about GEM-E3 [1].
+  cards: GEM-E3 (/models/75)
+  sources: GEM-E3
+  next: What does GEM-E3 cover? | Which studies use GEM-E3?
+  read as: (fixed route) focus:GEM-E3, search:What does the site have on it?, asked:What discount rate do GEM-E3 models use?, plan:model, answer:Write an answer from these passages only
+
+4> what is the difference between a CGE model and a partial equilibrium one
+  want: CGE covers all markets of the economy with feedback; partial equilibrium covers one part such as energy in detail, taking the rest as given. An example of each is welcome.
+[answer 2385ms] **GEM-E3 is recorded as: Recursive Dynamic Computable General Equilibrium.** Coverage of GEM-E3: “Energy sources, Energy transformation, Industry, Transportation, Buildings, Services, Behavioural changes, Buildings measures”.
+
+This is what the model page records [1].
+  cards: GEM-E3 (/models/75)
+  sources: GEM-E3
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:GEM-E3, search:What does the site have on it?, asked:What is the difference between a CGE model and a partial equilibrium model?, plan:model, tool:model
+
+5> is there a study here that uses both types so I can compare the results
+  want: A study with both, for example Post-Glasgow targets (GEMINI-E3 is CGE, GCAM/TIAM/MUSE partial or energy system) or EU path to net zero, with a link.
+[studies 2544ms] **1 study here uses GEM-E3: “Circularity in the German chemical industry”.** This is read from the results each study published [1].
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  sources: Results
+  next: What did the study find? {What did the study “Circularity in the German chemical industry” find?} | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?} | Which scenarios? {Which scenarios are in the study “Circularity in the German chemical industry”?}
+  read as: (fixed route) focus:GEM-E3, search:What does the site have on it?, asked:Is there a study here that uses both CGE and partial equilibrium models so I can compare the results?

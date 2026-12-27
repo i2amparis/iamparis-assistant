@@ -1,0 +1,40 @@
+c122 pupil, 14 on /
+
+1> what is a climate model for school
+  want: A short definition in plain words, about the sort of model on this site (energy, economy and climate together), without jargon left unexplained.
+[answer 1872ms] **A climate model is a computer program that imitates how the air, the oceans, the land and the ice work together.** Scientists feed it different amounts of greenhouse gases and see how warm the world gets. It is a way to try things out that nobody can try on the real planet. [1]
+  sources: Climate model
+  next: Which models are on IAM PARIS? | What data does IAM PARIS have?
+  read as: explain | - | climate model for school | - | - | - | -   [The model wrote: explain | - | climate model for school | - | - | - | -]
+
+2> can you say it easier
+  want: The same idea, shorter and simpler, perhaps with an example; not the same text again.
+[answer 2855ms] **In one sentence: a climate model is a computer program that imitates how the air, the oceans, the land and the ice work together.** From “Climate model” [1].
+  sources: Climate model
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Climate model, search:What does the site have on it?, asked:can you say it easier, about “Climate model”?, plan:reshape, asked:can you say it easier, abou
+
+3> who makes them
+  want: Universities, research institutes and similar, with one or two true examples from the site.
+[answer 3144ms] **Climate models are made by institutes such as Cambridge Econometrics; Global Climate Forum; CLIMAFIN; and PBL Netherlands Environmental Assessment Agency.** These institutes work with various partners to develop the models [1].
+  cards: STITCHES emulator (/application_library/611)
+  sources: DECIPHER: Teams behind its models
+  next: Why do models give different results? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Climate model, search:What does the site have on it?, asked:Who makes climate models?, plan:read, answer:concept:climate-model, tool:read
+
+4> do they know the future
+  want: No: they explore 'what if' scenarios under assumptions, not forecasts.
+[answer 1376ms] **The DECIPHER project has 1 published study on IAM PARIS: “Decipher modelling studies”.** Open the Results page and filter by project to read them. [1]
+  cards: Decipher modelling studies (/results/decipher/decipher-modelling-studies/policy_questions)
+  sources: DECIPHER
+  next: Which studies has it published? {Which studies did the DECIPHER project publish?} | Which models does it use? {Which models does the DECIPHER project use?} | Who funds it? {Who funds the DECIPHER project?}
+  read as: (fixed route) focus:DECIPHER, search:What does the site have on it?, asked:Do climate models know the future?, plan:study, tool:study
+
+5> is there a game or something about this
+  want: Names a game or playable tool from the library: Shortfall (power grid game), or C-ROADS/En-ROADS as simulators, with a link.
+[apps 2609ms] **One tool fits: Shortfall - Power Grid Optimisation Game.** You are an energy planner. Build a portfolio of power plants across 3 years that meets rising electricity demand at the lowest possible total cost. Cost includes capital, operating, shortfall penalties, and carbon tax (or bonus). [1]
+  cards: Shortfall - Power Grid Optimisation Game (/application_library/630)
+  sources: Shortfall - Power Grid Optimisation Game
+  actions: Open its page /application_library/630
+  next: Tell me more about Shortfall - Power Grid Optimisation Game | Studies about game about DECIPHER
+  read as: (fixed route) focus:DECIPHER, search:What does the site have on it?, asked:Is there a game or something about DECIPHER?, plan:list_tools, asked:Is there a game or something a

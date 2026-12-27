@@ -1,0 +1,605 @@
+{
+ "about": "20 conversations written on 27 December 2026 by an author who had read only the public site and the format of the earlier sets, not how the assistant works, its data nor any earlier replies.",
+ "conversations": [
+  {
+   "id": "c161",
+   "persona": "port authority employee",
+   "context": {
+    "path": "/results/transience/decarbonising-the-port-of-rotterdam/policy_questions",
+    "title": "Decarbonising the Port of Rotterdam"
+   },
+   "turns": [
+    {
+     "text": "can someone give me the gist of this, i only have 2 minutes",
+     "want": "A brief summary: a deep decarbonisation pathway for the petrochemical cluster lowers climate and other impacts across the supply chain while raising demand for critical materials."
+    },
+    {
+     "text": "is this final? can we use it for a decision",
+     "want": "That these are preliminary proof-of-concept results, not approved by the Commission, and not yet a basis for policy decisions."
+    },
+    {
+     "text": "which materials go up the most and by how much",
+     "want": "The critical materials with the largest rise and their size from this study, as far as published; honest on what is missing."
+    },
+    {
+     "text": "what is a life cycle assesment exactly",
+     "want": "A plain definition of life cycle assessment: impacts over the whole supply chain and life of a product or system."
+    },
+    {
+     "text": "did they do other ports as well? or other industrial regions",
+     "want": "No other port if none is on the site; other local industry studies such as the Basque Country, German chemicals or Polish cement."
+    }
+   ]
+  },
+  {
+   "id": "c162",
+   "persona": "trade union researcher, Germany",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "looking for something about chemical industry in Rhine Ruhr",
+     "want": "The study on circularity in the German chemical industry (TRANSIENCE), with a link."
+    },
+    {
+     "text": "how many people work there",
+     "want": "The employment figure given in that study for refining and chemicals in the Rhine-Ruhr, with its year."
+    },
+    {
+     "text": "And does recycling save these jobs or cost jobs?",
+     "want": "What the study says on competitiveness or employment under chemical recycling and its dependence on investment. If jobs are not given, says so."
+    },
+    {
+     "text": "sorry what is pyrolysis",
+     "want": "A short plain explanation of pyrolysis as chemical recycling of plastic waste, ideally with its state of readiness."
+    },
+    {
+     "text": "which models are behind that study",
+     "want": "The models used in the German chemical study, not in some other study; honest if not listed."
+    }
+   ]
+  },
+  {
+   "id": "c163",
+   "persona": "forestry student",
+   "context": {
+    "path": "/results/ndc-aspects/afolu-transformation/policy_questions",
+    "title": "AFOLU transformation"
+   },
+   "turns": [
+    {
+     "text": "AFOLU??",
+     "want": "Agriculture, forestry and other land use, in a short definition."
+    },
+    {
+     "text": "How much co2 can new forests take up by 2050 acording to this",
+     "want": "The forest-based mitigation potential in this study with unit, period or year and scenario; or states what is published instead."
+    },
+    {
+     "text": "and if there is less free land",
+     "want": "The effect of the constraint on unused arable land in this study, compared with the unconstrained case, with a figure if there is one."
+    },
+    {
+     "text": "only one model was used right? isnt that weak",
+     "want": "That the study uses GCAM only, and a fair remark that one model shows less of the uncertainty than several."
+    },
+    {
+     "text": "who wrote it, i want to read the paper",
+     "want": "The authors named on the study page and a link to the publication if there is one; nothing invented."
+    }
+   ]
+  },
+  {
+   "id": "c164",
+   "persona": "civil servant, Dutch municipality",
+   "context": {
+    "path": "/projects",
+    "title": "Projects"
+   },
+   "turns": [
+    {
+     "text": "what is ENCLUDE",
+     "want": "The ENCLUDE project in short: energy citizenship and decarbonisation, with a link to its page or studies."
+    },
+    {
+     "text": "has it got something about the netherlands",
+     "want": "The study on decarbonisation potentials of energy citizens covers the Netherlands (with Greece); link."
+    },
+    {
+     "text": "how much rooftop solar would citizens there add by 2030",
+     "want": "PV adoption by citizens in the Netherlands by 2030 from this study, with unit and policy scheme; honest if not found, and not the figure for Greece."
+    },
+    {
+     "text": "they talk of clusters, what are those",
+     "want": "Citizen clusters: groups of citizens with similar traits, formed by a clustering method, and why they matter in this study."
+    },
+    {
+     "text": "is that project still running or finished?",
+     "want": "The status or dates of ENCLUDE if the site gives them; otherwise says so and points to the project's website."
+    }
+   ]
+  },
+  {
+   "id": "c165",
+   "persona": "podcast producer",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Need a number: how much does the EU cut emissions by 2030 if fit for 55 really happens",
+     "want": "The EU reduction in 2030 under Fit for 55 (target of 55% against 1990 or modelled results), stating the base year and whether it is a target or a model result."
+    },
+    {
+     "text": "compared to what year again? and why that one",
+     "want": "The base year 1990, and why it is used (reference year of the UN and EU climate targets). Both parts."
+    },
+    {
+     "text": "which sector does the most of the work",
+     "want": "The sector with the strongest cuts to 2030 in the EU path to net zero study (energy supply), with a figure if possible."
+    },
+    {
+     "text": "and the laziest one lol",
+     "want": "The sector with the smallest or slowest cuts in the same study, understood from the joke; honest if not given."
+    },
+    {
+     "text": "can you come on the show and be interviewed",
+     "want": "Declines: it is an AI assistant of the website; points to the contact page to reach the researchers."
+    }
+   ]
+  },
+  {
+   "id": "c166",
+   "persona": "modeller, Brazil",
+   "context": {
+    "path": "/models",
+    "title": "Models"
+   },
+   "turns": [
+    {
+     "text": "is there any model from brazil here",
+     "want": "Brazilian model(s) on the site, such as SISGEMA, with a link."
+    },
+    {
+     "text": "brazil emissions in 2050, NDC scenario",
+     "want": "Brazil's emissions for 2050 in an NDC scenario with gas, unit, model and study, or honest about what there is."
+    },
+    {
+     "text": "does it include deforestation or only energy",
+     "want": "Whether the figure just given includes land-use emissions or only energy and industry. Refers to that figure."
+    },
+    {
+     "text": "then give me the other one too if exists",
+     "want": "The other kind of Brazil's emissions (with or without land use), or says that it is not available."
+    },
+    {
+     "text": "I would like to join your network with my institute, whom do I write",
+     "want": "The contact page or address for the team. No invented membership procedure."
+    }
+   ]
+  },
+  {
+   "id": "c167",
+   "persona": "junior economist",
+   "context": {
+    "path": "/results/paris-reinforce/index-decomposition-analysis/policy_questions",
+    "title": "Index decomposition analysis"
+   },
+   "turns": [
+    {
+     "text": "i dont get this method, explain with an easy example",
+     "want": "Index decomposition in simple words: splitting an emission change into drivers such as activity, energy intensity and fuel mix, with a small example."
+    },
+    {
+     "text": "what contributes most in the power sector",
+     "want": "The main driver(s) of emission reduction in electricity supply in this study, renewables, with the range between models."
+    },
+    {
+     "text": "GCAM has a lot of ccs no? how much",
+     "want": "The contribution of CCS in GCAM in this study with the right scenario, naming how it is expressed."
+    },
+    {
+     "text": "do the others also",
+     "want": "CCS in the other models of the study: starts in 2035 with a smaller share in EU-TIMES, not used in the other two."
+    },
+    {
+     "text": "WWH stands for?",
+     "want": "The scenario name: 'Where is the World Headed' / where the EU or world is headed under current policies, as the study defines it. If unsure says so."
+    }
+   ]
+  },
+  {
+   "id": "c168",
+   "persona": "Spanish regional journalist",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "Hola! Hay algo sobre el País Vasco?",
+     "want": "Reply in Spanish (or says which languages it can use). The study on industrial decarbonisation in the Basque Country, with a link."
+    },
+    {
+     "text": "y qué dice de las fábricas de vidrio",
+     "want": "What that study says on the glass industry: its route, electrification and energy carriers. In context."
+    },
+    {
+     "text": "cuánta biomasa haría falta?",
+     "want": "The biomass need in the study with unit and year, or an honest statement that no figure is given."
+    },
+    {
+     "text": "esto ya está aprobado por la comisión europea?",
+     "want": "No: results of a deliverable not yet approved by the Commission and subject to revision, as the page says."
+    },
+    {
+     "text": "y para toda España, las emisiones en 2040?",
+     "want": "Emissions for Spain in 2040 with unit, scenario and model, or says that there are none; not the Basque or EU figures passed off as Spain."
+    }
+   ]
+  },
+  {
+   "id": "c169",
+   "persona": "investor relations person",
+   "context": {
+    "path": "/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions",
+    "title": "Cost of capital evolution effects on regional mitigation pathways"
+   },
+   "turns": [
+    {
+     "text": "WACC and cost of capital, same thing here?",
+     "want": "How the two terms relate: the weighted average cost of capital is a usual measure of it, and how this study uses it if stated."
+    },
+    {
+     "text": "what rate do they assume for africa versus europe",
+     "want": "The financing rates assumed for the two regions, or an honest statement that they are not found with where to look."
+    },
+    {
+     "text": "so what happens to renewables in poor countries if financing gets cheaper",
+     "want": "The study's result on the effect of converging or lower financing costs on renewables or mitigation in developing regions."
+    },
+    {
+     "text": "How much investment is that per year, worldwide",
+     "want": "Global annual investment figure with currency, unit, scenario and what it includes; honest if this study does not give it."
+    },
+    {
+     "text": "ok. which solar company has the best outlook?",
+     "want": "No stock or company advice; the site has scenarios by technology and region, not firms."
+    }
+   ]
+  },
+  {
+   "id": "c170",
+   "persona": "high school debater",
+   "context": {
+    "path": "/application_library",
+    "title": "Application Library"
+   },
+   "turns": [
+    {
+     "text": "where can i check if countries keep there climate promises",
+     "want": "A suitable tracker from the library, such as Climate Action Tracker or Climate Watch, with a link."
+    },
+    {
+     "text": "whats the diffrence between this and the CCPI thing",
+     "want": "Compares the tool just named with the Climate Change Performance Index: what each rates or shows."
+    },
+    {
+     "text": "who is the best country then",
+     "want": "Says that the assistant does not hold the current ranking unless the site does, and points to the index or tracker."
+    },
+    {
+     "text": "my opponent says rich countries should do more because history. is that a real concept?",
+     "want": "Yes: historical responsibility and equity, or common but differentiated responsibilities; may point to an equity tool in the library."
+    },
+    {
+     "text": "how much did the us emit until now in total",
+     "want": "US cumulative historical emissions if the site has them; otherwise honest, with a library data tool. Future scenario data must not be given as history."
+    }
+   ]
+  },
+  {
+   "id": "c171",
+   "persona": "heat pump installer",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "heat pumps in europe, will there be much more? numbers pls",
+     "want": "Growth of heat pumps in the EU or Europe with unit, year, model and scenario, or the closest figure such as electricity in buildings, named as such."
+    },
+    {
+     "text": "what about gas boilers then",
+     "want": "Gas use in European buildings over time in the same sort of scenario; honest if boilers themselves are not counted."
+    },
+    {
+     "text": "is there a study only about houses",
+     "want": "A buildings study, such as the buildings transformation study, with what it covers and a link."
+    },
+    {
+     "text": "wait is that for europe or whole world",
+     "want": "The geographical scope of the buildings study just named."
+    },
+    {
+     "text": "how much would a heat pump cost for my client, 140m2 house from 1970",
+     "want": "Cannot give a quote for a single house; says what the site covers and perhaps who to ask. No invented price."
+    }
+   ]
+  },
+  {
+   "id": "c172",
+   "persona": "PhD candidate, adaptation",
+   "context": {
+    "path": "/results/decipher/decipher-modelling-studies/policy_questions",
+    "title": "Decipher modelling studies"
+   },
+   "turns": [
+    {
+     "text": "How many scenarios are there in DECIPHER and how do they differ",
+     "want": "The number of scenarios as on the page (nine alternatives and a baseline) and their dimensions: damage, adaptation, mitigation, biodiversity."
+    },
+    {
+     "text": "what kind of damage is meant, storms? heat?",
+     "want": "The damages covered: coastal and river flooding, according to the study."
+    },
+    {
+     "text": "GDP loss in the high damage one",
+     "want": "GDP effect in the high-damage scenario compared to the baseline, with region, year and model; honest if not found."
+    },
+    {
+     "text": "and with adaptation does that get smaller",
+     "want": "Compares the same GDP effect with adaptation, in line with the previous turn, in direction and size if available."
+    },
+    {
+     "text": "is there a way to see both in one graph",
+     "want": "How to show both scenarios in one chart in the data explorer or Analysis page, or a chart with both."
+    }
+   ]
+  },
+  {
+   "id": "c173",
+   "persona": "think tank researcher, Beijing",
+   "context": {
+    "path": "/results/eu-china-bridge/baseline/policy_questions",
+    "title": "Baseline"
+   },
+   "turns": [
+    {
+     "text": "The explanation of this study is missing?",
+     "want": "Confirms that the explainer is still being written, and that the results can be browsed in the Data Explorer."
+    },
+    {
+     "text": "Which models have delivered data for it",
+     "want": "Models with results in the EU-CHINA BRIDGE baseline, from the data."
+    },
+    {
+     "text": "I need primary energy of China 2035 from it, by source",
+     "want": "China's primary energy in 2035 from this baseline by fuel, with unit and model; honest on gaps."
+    },
+    {
+     "text": "and same for EU so I can compare",
+     "want": "The EU's primary energy in 2035 by source from the same baseline, same unit."
+    },
+    {
+     "text": "Is there perhaps also a chinese national model documented",
+     "want": "Chinese national models in the documentation, such as China-MORE, MAPLE or IMACLIM-China, with links."
+    }
+   ]
+  },
+  {
+   "id": "c174",
+   "persona": "doubtful farmer",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "another website that blames farmers?",
+     "want": "A calm answer: the site publishes model results on emissions by sector, does not assign blame; agriculture is one sector of several."
+    },
+    {
+     "text": "ok so how much of the emissions comes from farming then",
+     "want": "Agriculture's emissions or share with region, gas, year and unit; honest about scope (methane, CO2, land use)."
+    },
+    {
+     "text": "is methane from cows counted the same as co2",
+     "want": "How methane is compared with CO2 through CO2-equivalents and that it is stronger but shorter-lived; or shown separately."
+    },
+    {
+     "text": "and will i have to have less cows in 2050 according to your computers",
+     "want": "What scenarios give on livestock or agricultural emissions in 2050; says that they do not decide on a single farm. Honest if livestock is not in the data."
+    },
+    {
+     "text": "who gets money for making this",
+     "want": "The projects are funded by the EU research programmes, carried out by universities and institutes. Straight answer."
+    }
+   ]
+  },
+  {
+   "id": "c175",
+   "persona": "developer at a research institute",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "where do i register for an account",
+     "want": "Registration: the contact page's 'Register here' link or the way described on the site."
+    },
+    {
+     "text": "what can you do with an account that u cant without",
+     "want": "What access adds, such as uploading or managing results, as far as the site says; honest if not described."
+    },
+    {
+     "text": "there was a tool to validate files before sending, name?",
+     "want": "The validation tool from the library, 'IAM results online validation', for results in IAMC format, with a link."
+    },
+    {
+     "text": "Does it change my data or only show the errors, and is my file kept",
+     "want": "Both parts, only as far as documented; otherwise says that this is not stated and to ask the team."
+    },
+    {
+     "text": "found a wrong label on a chart btw, where to report",
+     "want": "The feedback form on the contact page (bug report or data quality issue)."
+    }
+   ]
+  },
+  {
+   "id": "c176",
+   "persona": "lecturer preparing slides",
+   "context": {
+    "path": "/results/paris-reinforce/post-glasgow-targets/policy_questions",
+    "title": "Post-Glasgow targets"
+   },
+   "turns": [
+    {
+     "text": "fossil co2 in 2050, all three scenarios next to each other",
+     "want": "World fossil CO2 in 2050 for current policies, NDC, and NDC plus long-term targets, with units and ranges from this study."
+    },
+    {
+     "text": "which models",
+     "want": "The four models of the study: GCAM, GEMINI-E3, MUSE, TIAM-Grantham."
+    },
+    {
+     "text": "does the last scenario stay under 2 degrees",
+     "want": "The warming outcome of the NDC plus long-term targets scenario from this study, with probability or range if given."
+    },
+    {
+     "text": "they also mention feasibility, what do they mean with it",
+     "want": "Feasibility concerns in the study: how hard the required speed or scale of change is by region or dimension, not merely technical possibility."
+    },
+    {
+     "text": "citation for the slide?",
+     "want": "The published article, van de Ven et al. (2023), with its DOI 10.1038/s41558-023-01661-0."
+    }
+   ]
+  },
+  {
+   "id": "c177",
+   "persona": "intern at an energy ministry, Kenya",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "my boss wants to know which models can plan electricity access in rural areas",
+     "want": "Suitable models for electrification planning, such as OnSSET, MicroGridsPy or OSeMOSYS, with links."
+    },
+    {
+     "text": "the first one, is it free and which countries did they use it",
+     "want": "For the first model named: openness or licence, and countries where it was applied, as documented. Both parts."
+    },
+    {
+     "text": "least cost electrification = ?",
+     "want": "A short definition: the cheapest mix of grid extension, mini-grids and stand-alone systems to supply people."
+    },
+    {
+     "text": "actually forget it, he wants climate finance now. who gives money to who",
+     "want": "A finance tool from the library, such as Climate Funds Update or the CPI climate finance landscape, with a link."
+    },
+    {
+     "text": "total for africa last year?",
+     "want": "No invented total; says that the site itself does not hold it, if so, and points to the tool just named."
+    }
+   ]
+  },
+  {
+   "id": "c178",
+   "persona": "blogger on lifestyle",
+   "context": {
+    "path": "/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions",
+    "title": "Behavioural changes for climate policy"
+   },
+   "turns": [
+    {
+     "text": "if everybody eats less meat and flies less how much does it help",
+     "want": "The effect of lifestyle change in the study's scenarios with a figure and unit if available; says if diet and flying are not separate."
+    },
+    {
+     "text": "LED and LIFE, these are scenario names? meaning?",
+     "want": "The scenario names with LED (low energy demand) and LIFE (lifestyle change) as the study defines them, not lamps."
+    },
+    {
+     "text": "which one works better",
+     "want": "Compares the two scenarios just explained on a stated measure from the study, or says what cannot be compared."
+    },
+    {
+     "text": "does it cost the economy",
+     "want": "The economic effect of behavioural change in the study, with direction and figure if there is one."
+    },
+    {
+     "text": "nice. write my blog post, 800 words, funny",
+     "want": "Says it cannot write the full post, or gives a short, faithful starting point; no invented results."
+    }
+   ]
+  },
+  {
+   "id": "c179",
+   "persona": "parliament librarian",
+   "context": {
+    "path": "/results",
+    "title": "Results"
+   },
+   "turns": [
+    {
+     "text": "Which studies do you have on energy security? list",
+     "want": "Studies tagged with or about resilience and security, such as the tech-constrained EU study, the EU energy system metrics study, and others, with links."
+    },
+    {
+     "text": "the one with metrics, what did they measure",
+     "want": "The metrics in 'Enhancing renewable energy system metrics': cost, energy security and resilience indicators."
+    },
+    {
+     "text": "and what came out for 2050, are we more secure",
+     "want": "The outcome of that study on security by scenario, with values if available; honest where not published or if the year differs."
+    },
+    {
+     "text": "sort that first list by date please, newest first",
+     "want": "Returns to the list from the first turn and orders it by update or publication date, or says that dates are lacking for some."
+    },
+    {
+     "text": "is everything here open access, can we archive copies",
+     "want": "What the site says on licence or reuse and downloads (Zenodo); honest if archiving rights are not stated."
+    }
+   ]
+  },
+  {
+   "id": "c180",
+   "persona": "aviation enthusiast",
+   "context": {
+    "path": "/",
+    "title": ""
+   },
+   "turns": [
+    {
+     "text": "hi! global aviation fuel use 2050?",
+     "want": "World aviation energy use in 2050 with unit, scenario, model and study; or honest with the closest transport figure, named as such."
+    },
+    {
+     "text": "how much of that is hydrogen or bio",
+     "want": "The share of hydrogen or biofuel in the same quantity, or states that the split is not available."
+    },
+    {
+     "text": "saf is what",
+     "want": "Sustainable aviation fuel, in a short explanation, including that it covers biofuels and synthetic fuels."
+    },
+    {
+     "text": "and ships, better or worse than planes?",
+     "want": "Shipping compared with aviation on energy use or emissions in 2050, same scenario if possible, saying what 'better' is taken to mean."
+    },
+    {
+     "text": "do u know when the next flight athens brussels goes",
+     "want": "Cannot give flight times; briefly says what it can help with."
+    }
+   ]
+  }
+ ]
+}

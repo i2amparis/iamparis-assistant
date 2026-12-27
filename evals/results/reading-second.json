@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "h.02.1",
+  "q": "Is it better for Greece to plan its energy centrally?",
+  "read": {
+   "status": "ok",
+   "answer": "**In total the study finds the national plan €4.8 billion cheaper.** A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. [2] Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. [3]",
+   "quotes": [
+    "People-centered national energy systems: In total the study finds the national plan €4.8 billion cheaper.",
+    "People-centered national energy systems: A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power.",
+    "Decarbonization potentials of energy citizens: Greece will not reach its 2030 target for solar panels on homes with one support scheme alone."
+   ],
+   "ms": 14758,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 955,
+    "output": 147
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 4119
+  },
+  "passages": [
+   "study:energy-systems:checked-on-greece-solar-wind (1.00): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:energy-systems:checked-findings (0.86): For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan. A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. People who put solar panels on their roof early gain the most.",
+   "study:decarb-potentials:model-application-ii-power-sector-capacity-build (0.51): Citizens’ adoption rate of electrification technologies and their energy use patterns will significantly impact the future energy system’s design in terms of capacity and flexibility requirements. Drawing from the need for better understanding of the potential impacts wielded by citizen groups with different profiles in terms of their sociodemographic characteristics, energy consumption levels, etc., we integrated different citizen groups’ energy consumption patterns into OSeMOSYS-GR. This allowed us to assess their electricity consumption patterns alongside other aspects like technical feasibility and cost to explore decarbonization pathways in the Greek power system by 2050.",
+   "study:power-people:checked-on-pv-support (0.50): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:energy-systems:checked-method (0.78): The study uses the energy system model OSeMOSYS for Greece. It compares ways to plan the power system, such as national plans, a decentralised system and a centralised one, in three possible futures: a Familiar, a Unified and a Fragmented World.",
+   "study:decarb-potentials:checked-greece-2030-pv (0.62): Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. The target is 1 GW and homes had about 435 MW. A feed-in tariff of €87 per MWh works best in Greece but is not enough by itself, so the study suggests combining schemes."
+  ]
+ },
+ {
+  "id": "h.07.1",
+  "q": "Did recovery money after the pandemic help the climate in India?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. Recovery packages in the United States and India would contribute much less to their climate targets, 0% to 3%.** Packages in the United States and India are measured to contribute significantly less, with contributions in the range of 0%–3%. [2]",
+   "quotes": [
+    "COVID recovery packages: Recovery packages in the United States and India would contribute much less to their climate targets, 0% to 3%.",
+    "COVID recovery packages: Packages in the United States and India are measured to contribute significantly less, with contributions in the range of 0%–3%."
+   ],
+   "ms": 9393,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1004,
+    "output": 116
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 5778
+  },
+  "passages": [
+   "study:covid-rec:checked-findings (0.78): In the EU, recovery money spent in the best way on clean power would close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic. The best packages put over half of their clean energy money into solar power and over a tenth into onshore wind. Recovery packages in the United States and India would contribute much less to their climate targets, 0% to 3%.",
+   "study:covid-rec:checked-on-stimulus (0.57): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+   "story:where-did-the-world-s-recovery-money-go:price-relief-arrived-in-2022-and-by-2023-it-was (0.41): Low-carbon categories took 62% of 2020–21. Price relief took 44% of 2022, a year US climate laws also made the largest for low-carbon money, and 72% of 2023. By year announced. 2024–26 are grouped because few measures are recorded for them, so read their shares with care.",
+   "story:where-did-the-world-s-recovery-money-go:recovery-policy-db (0.42): Governments announced $2.47tn across 2,838 measures. In 2020 and 2021 most of it went to low-carbon transport, power, buildings and industry. Then energy prices spiked and price relief became the largest category of all: 35% of the total, 91% of it announced in 2022 and 2023.",
+   "study:covid-rec:what-are-the-impacts-of-the-optimal-allocation-o-2 (0.53): For the EU, and depending on the three models’ emissions trajectories, optimal recovery spending could help approach the ‘‘Fit for 55’’ CO2 emissions target (i.e., reduce CO2 emissions by at least 55% by 2030, against 1990 levels) by 7%–48%, while mitigating the pandemic-related job losses by up to around 9% by the end of the decade. Packages in the United States and India are measured to contribute significantly less, with contributions in the range of 0%–3%. The expected impact of packages in Canada lies in between, while results for Japan are inconclusive due to stronger model variation.",
+   "study:covid-rec:introduction-context (0.52): To meet the Paris temperature targets and recover from the effects of the pandemic, many countries have launched economic recovery plans, including specific elements to promote clean energy technologies and green jobs. However, how to successfully manage investment portfolios of green recovery packages to optimize both climate mitigation and employment benefits remains unclear."
+  ]
+ },
+ {
+  "id": "h.08.1",
+  "q": "How much of our power sector progress is due to renewables rather than nuclear?",
+  "read": {
+   "status": "ok",
+   "answer": "**Renewables do most to cut CO2 from the EU's power sector: between 31% (NEMESIS) and 74% (GCAM), depending on the model.** In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies. [2] Nuclear power's share shrinks in every model except GCAM. [1]",
+   "quotes": [
+    "Index decomposition analysis: Renewables do most to cut CO2 from the EU's power sector: between 31% (NEMESIS) and 74% (GCAM), depending on the model. Nuclear power's share shrinks in every model except GCAM, where it stays at about 27%.",
+    "Index decomposition analysis: In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies."
+   ],
+   "ms": 13825,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1087,
+    "output": 145
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies.** Source: Index decomposition analysis: Main findings [1].",
+   "ms": 5663
+  },
+  "passages": [
+   "study:index-decomp:checked-findings (0.67): Renewables do most to cut CO2 from the EU's power sector: between 31% (NEMESIS) and 74% (GCAM), depending on the model. Carbon capture helps only from 2035 and only in two models, GCAM and EU-TIMES. Nuclear power's share shrinks in every model except GCAM, where it stays at about 27%.",
+   "study:ndcs-impacts:impacts-of-ndcs-and-ltts-power-sector-2 (0.53): Looking ahead to 2050, the widespread adoption of low- and zero-carbon technologies—driven by a fast ramp-up of solar PV and wind power with smaller contributions by biomass, hydro, and nuclear—combined with the closure of high emission power plants would lead to reduction in CO2 electricity-related emissions that range from 37–51% in the NDC scenario. The combination of NDCs and LTTs, though, would further accelerate decarbonization efforts and lead to a transformative shift in electricity generation, with electricity-related CO2emissions reaching reductions of 90–94% by 2050 due to widespread uptake of renewable energy technologies, the deployment of advanced carbon capture and storage (CCS) technologies—including Biomass combined with CCS (BECCS) leading to net negative emissions–and comprehensive policy frameworks that create a conductive environment for sustainable energy practices, especially in the form of high carbon pricing.",
+   "study:index-decomp:checked-power-levers (0.67): In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies. Carbon capture contributes 58% in GCAM and 13% in EU-TIMES, and nothing in the other two models. Nuclear power's share shrinks in every model except GCAM.",
+   "study:decarb-potentials:rq3-how-do-different-citizen-groups-energy-consu-8 (0.38): In this scenario, 89.5% of the power generation in 2050 comes from RES and hydrogen. While lignite and oil are phased out by 2028 and 2040, respectively, natural gas remains part of the energy mix in 2050 due to CCS deployment. Natural gas contributes between 8.4% and 9.4% of total generation, with the lowest share in “Cluster 2” scenario and the highest in “Cluster 3” scenario.",
+   "study:ndcs-impacts:impacts-of-ndcs-and-ltts-power-sector (0.55): The increased renewable energy uptake in 2030 (in the NDC and NTC_LTT scenarios compared to CP) combined with the phase out of carbon-intensive technologies (in particular coal and gas-fired power plants) would lead to a 13% and 20% reduction in CO2emissions from electricity generation according to GCAM and PROMETHEUS, respectively. The adoption of high carbon pricing that penalizes the use of fossil fuels is the major driver for emissions reductions achieved in energy supply.",
+   "study:power-people:how-could-different-policy-schemes-empower-prosu-5 (0.35): Overall, in a dystopian scenario, citizens appear less motivated to invest in small-scale solar due to low climate sensitivity, limited awareness, and a government focus on large-scale renewables rather than small-scale projects. Explore the results of forward-looking simulations for the “future-world” narratives providing projections on PV capacity additions by 2030 under the three policy frameworks in Denmark below. To evaluate the decarbonization impact of policy options in Denmark, we have analyzed key properties of the Danish energy landscape, such as carbon intensity and PV generation. This allows us to project how small-scale solar PV adoption could reduce CO₂ emissions in the residential sector by 2030."
+  ]
+ },
+ {
+  "id": "h.09.1",
+  "q": "Can Europe live without imported energy?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. A fully renewable European energy system without energy imports is feasible, one study finds.** It requires flexible demand, storage and plants that can run on call. [1] The EU can become less reliant on fossil fuel imports through emissions reduction and renewable transition. [2]",
+   "quotes": [
+    "Enhancing renewable energy system metrics: A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. They do need enough flexible demand, storage and plants that can run on call.",
+    "Where is the EU headed?: Currently the EU is a net importer of fossil fuels, but reducing emissions and a transition to renewables will allow the EU to become less reliant on import dependency."
+   ],
+   "ms": 13381,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 865,
+    "output": 126
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 3741
+  },
+  "passages": [
+   "study:study-2:checked-on-eu-independence (1.00): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study:eu-headed:what-is-the-role-of-import-dependency-in-europe (0.70): Currently the EU is a net importer of fossil fuels, but reducing emissions and a transition to renewables will allow the EU to become less reliant on import dependency. Some Member States have acknowledged the importance of improving energy efficiency, reducing overall gross inland consumption while also targeting more ambitious policies toward increasing domestic renewables.",
+   "study:circularity-in-eu-plastic-packaging:checked-on-recycled-content (0.56): Targets for recycled content in packaging replace imports of new PET plastic with imports of recycled PET, so they do not make Europe independent. From the mid-2030s Europe would need more recycled PET than it can produce, by about 0.7 to 0.8 million tonnes a year in 2050. Reuse and lighter packaging go further, because less material has to be made. Dependence falls only if Europe also protects its own production.",
+   "study:industrial-transf:checked-on-green-iron (0.55): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:study-3:checked-tech-limits (0.60): The study tests what happens if Europe cannot get enough clean technology: one scenario limits solar panels and other renewables, batteries and electric vehicles because of geopolitical trouble and material shortages. In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity.",
+   "study:net-zero:checked-on-clean-power-date (0.51): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power."
+  ]
+ },
+ {
+  "id": "h.10.1",
+  "q": "What did the study on energy citizens in Greece and the Netherlands do?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study 'Decarbonization potentials of energy citizens' (ENCLUDE) explores decarbonization potentials of energy citizens by coupling clustering algorithms with energy simulation models.** Considering that, we use ATOM to evaluate the adoption potential of small-scale solar PV systems in the residential sector in Greece and the Netherlands toward 2030. [2] The study “Decarbonization potentials of energy citizens” uses these models: ATOM, OSeMOSYS. It covers: Greece and Netherlands. [3]",
+   "quotes": [
+    "Decarbonization potentials of energy citizens: The study “Decarbonization potentials of energy citizens” (ENCLUDE) is about this: Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens.",
+    "Decarbonization potentials of energy citizens: Considering that, we use ATOM to evaluate the adoption potential of small-scale solar PV systems in the residential sector in Greece and the Netherlands toward 2030.",
+    "Decarbonization potentials of energy citizens: The study “Decarbonization potentials of energy citizens” uses these models: ATOM, OSeMOSYS. It covers: Greece and Netherlands."
+   ],
+   "ms": 13752,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1048,
+    "output": 168
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study looked at how different policy schemes could empower prosumerism in Greece and the Netherlands by 2030 for the different citizen clusters that have been defined.** It found that the most effective policy scheme for avoiding emissions was the FiT, followed by Net Metering and Net Metering with BESS [2].",
+   "ms": 24070
+  },
+  "passages": [
+   "study:decarb-potentials:rq2-what-are-the-carbon-emissions-that-could-be-3 (0.93): Take a closer look at the projected decarbonization potential of the Greek residential sector though the installation of small-scale PV systems for the three (3) policy schemes in the figures below. The Netherlands. Our analysis results in similar to the Greek case study findings with regards to the estimations of the avoided CO2 emissions from the projected adoption of small-scale solar PV systems under the three (3) policy schemes for the Netherlands. More specifically, the most effective policy scheme seems to be the FiT, followed by Net Metering and Net Metering with BESS. Specifically, prosumerism in the Dutch residential sector is capable to reduce the total carbon emissions of the country by 1% on average.",
+   "study-facts:decarb-potentials:about (0.90): The study “Decarbonization potentials of energy citizens” (ENCLUDE) is about this: Coupling clustering algorithms with energy simulation models to explore the decarbonization potentials of energy citizens. Sectors: energy supply. It asks: How could different policy schemes empower prosumerism and further citizen adoption of small-scale PV systems in Greece and the Netherlands by 2030 for the different citizen clusters that have been defined? What are the carbon emissions that could be avoided through the further empowering of prosumerism in Greece and the Netherlands by 2030 for the different citizen clusters that have been defined?",
+   "study-facts:energy-systems:about (0.73): The study “People-centered national energy systems” (ENCLUDE) is about this: A study on people-centered and 100% renewable-based national energy systems in Greece. Sectors: energy supply. It asks: How does citizen participation in the power sector's planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future? What are the potential socioeconomic benefits derived from citizen-led investments and how do these benefits compare among different policy mixes and potential future evolutions of the surrounding environment?",
+   "study:decarb-potentials:model-application-i-adoption-of-rooftop-solar-ph (0.82): Citizens are increasingly becoming individual owners of solar PV assets, thus consuming their own electricity and playing a supportive role in driving the energy transition. Considering that, we use ATOM to evaluate the adoption potential of small-scale solar PV systems in the residential sector in Greece and the Netherlands toward 2030. Specifically, we explore how different policy schemes can empower prosumerism and further citizen adoption of small-scale PV systems for different citizen clusters as well as their decarbonization potential. Using the clustering data provided by machine learning algorithms as well as historical data, we created scenarios of energy consumption patterns and carbon footprint for citizens of Greece and the Netherlands.",
+   "study-facts:decarb-potentials:models-and-regions (0.87): The study “Decarbonization potentials of energy citizens” uses these models: ATOM, OSeMOSYS. It covers: Greece and Netherlands. Regions as named in its data: GREECE, THE_NETHERLANDS. Years in the data: 2025–2050.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.63): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper."
+  ]
+ },
+ {
+  "id": "h.11.1",
+  "q": "What is the main result of EU path to net zero?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study asks what is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero.** The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. [2] This is a research result, not a legal target for 2040. [3]",
+   "quotes": [
+    "EU path to net zero: It asks: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?",
+    "EU path to net zero: The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes.",
+    "EU path to net zero: That is a research result, not a target in law."
+   ],
+   "ms": 11071,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1114,
+    "output": 139
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The main result is that the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, reaching a 40% average emissions reduction (median value; interquartile range: 22%, 61%).** All models agree that the power sector must be fully decarbonised by 2050 to achieve net-zero emissions [1]. The study also shows that an economy-wide reduction of fossil fuels is needed to reach net-zero targets [1].",
+   "ms": 34726
+  },
+  "passages": [
+   "study:net-zero:what-is-the-reduction-of-co2-emissions-from-ener (0.73): Among all examined sectors, the energy-supply sector shows the strongest emissions reductions between 2020 and 2030, reaching a 40% emissions reduction on average for all different models (median value; interquartile range: 22% – 61%). Additionally, all models agree that the power sector should be fully decarbonised in order to achieve net-zero emissions in 2050. Modelling results converge less for other sectors, emphasising different priorities and policy options. However, all modelled pathways indicate that an economy-wide reduction of fossil fuels is needed to achieve the net-zero targets of the EU. NZE_Bench_H: Net-Zero Emissions Benchmark scenario with high contribution of non-CO2 and/or LULUCF emissions to mitigation.",
+   "study:net-zero:about-this-study (0.69): EU path to net zero is a study of the PARIS REINFORCE and DIAMOND projects: A multi-model analysis of EU's transition from \"Fit for 55\" in 2030 to net zero by 2050. It asks: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?",
+   "study:net-zero:checked-on-clean-power-date (0.71): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "page:checked-eu-2040-target (0.67): The study pages here do not describe an EU climate target for 2040. The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+   "study-facts:net-zero:who-and-when (0.63): The study “EU path to net zero” comes from the projects PARIS REINFORCE and DIAMOND. Authors of the paper: Baptiste Boitier, Alexandros Nikas, Ajay Gambhir, Konstantinos Koasidis, Alessia Elia, Khaled Al-Dabbas, Şirin Alibaş, Lorenza Campagnolo, Alessandro Chiodi, Elisa Delpiazzo, Haris Doukas, Arnaud Fougeyrollas, Maurizio Gargiulo, Pierre Le Mouël, Felix Neuner, Sigit Perdana, Dirk-Jan van de Ven, Marc Vielle, Paul Zagamé, Shivika Mittal. Year in the citation: 2023. Status: peer-reviewed. The study's record on the site was last updated on 2025-03-21.",
+   "study:net-zero:introduction-2 (0.67): The study uses an ensemble of five climate-economy models from different modelling paradigms and theories, including partial equilibrium models (GCAM, EU-TIMES), CGE models (GEMINI-E3, ICES-XPS), and a macroeconometric model (NEMESIS). Additionally, the study used two sectoral models that can represent the transport sector (ALADIN) as well as the buildings and industry sector (FORECAST) to explore more sectoral impacts. The results of the study emphasise that the EU should phase out unabated coal power plants and fully decarbonise its power sector by 2040 in order to achieve its climate policy goals. However, the diverse modelling ensemble led to a variety of policy and technology pathways for other technologies or sectors."
+  ]
+ },
+ {
+  "id": "h.14.1",
+  "q": "What question does Where is the EU headed? answer?",
+  "read": {
+   "status": "partial",
+   "answer": "**No page answers that directly; the closest is from “Where is the EU headed?”.** The study “Where is the EU headed?” (PARIS REINFORCE) is about this: A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. Sectors: economy-wide. It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? [1]",
+   "quotes": [
+    "Where is the EU headed?: The study “Where is the EU headed?” (PARIS REINFORCE) is about this: A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. Sectors: economy-wide. It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)?"
+   ],
+   "ms": 8912,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: It says what happens to someone, which no single sentence of its source does. “The study answers: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector? What is the future of hydrogen in the EU? What are the costs and gains?”"
+   ],
+   "tokens": {
+    "input": 919,
+    "output": 105
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study answers: What is the role of import dependency in Europe?** What is the role of Carbon Capture and Storage (CCS) [1]? What will the role of electrification be in the transport sector [1]? What is the future of hydrogen in the EU [1]?",
+   "ms": 34870
+  },
+  "passages": [
+   "study-facts:eu-headed:about (1.00): The study “Where is the EU headed?” (PARIS REINFORCE) is about this: A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. Sectors: economy-wide. It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector? What is the future of hydrogen in the EU? What are the costs and gains of current policies? Where is Europe headed towards in 2050?",
+   "study-facts:eu-headed:models-and-regions (0.82): The study “Where is the EU headed?” uses these models: 42, ALADIN, E3ME 6.1, E4SMA-EU-TIMES 1.0, FORECAST, GCAM, GEMINI-E3, ICES-XPS 1.0, MUSE, NEMESIS 5.0, TIAM_Grantham. It covers: EU. Regions as named in its data: EU. Years in the data: 2005–2050.",
+   "page:checked-eu-2040-target (0.84): The study pages here do not describe an EU climate target for 2040. The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+   "study:eu-headed:checked-eu-2030-target (0.51): With the climate laws and policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.",
+   "study-facts:eu-headed:who-and-when (0.79): The study “Where is the EU headed?” comes from the PARIS REINFORCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2025. The site gives no review status. The study's record on the site was last updated on 2025-03-21.",
+   "page:checked-advice (0.67): The studies compare what policies lead to; they do not decide which one is right. Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise."
+  ]
+ },
+ {
+  "id": "h.18.1",
+  "q": "Do I have to pay for any of this?",
+  "read": {
+   "status": "ok",
+   "answer": "**You don't have to pay for anything here.** Source: Create an account [1].",
+   "quotes": [
+    "Create an account: Everything here is free to read, chart and download, without paying or signing in."
+   ],
+   "ms": 12469,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 883,
+    "output": 57
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**No, everything on IAM PARIS is free to read, chart and download.** An account is only for teams that save charts in folders, upload results or publish studies [1].",
+   "ms": 18558
+  },
+  "passages": [
+   "page:checked-free (1.00): Everything here is free to read, chart and download, without paying or signing in. The site has no paid plan. An account is only for teams that save charts in folders, upload results or publish studies.",
+   "page:checked-funding (0.65): European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS. The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.",
+   "study:power-people:checked-on-pv-payback (0.62): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:transience-basque-case:checked-on-glass-electric (0.64): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:transience-germany-case:checked-on-chemical-recycling (0.63): Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken. Chemical recycling does make Germany less exposed to oil price shocks, because it replaces oil-based naphtha. It does not raise electricity prices, and it saves few emissions by itself: those depend on climate policy.",
+   "concept:social-cost-of-carbon:plain (0.59): The social cost of carbon is the damage caused by one more tonne of carbon dioxide, expressed in money. It adds up harm now and in the future. It is a different thing from the carbon price that companies pay."
+  ]
+ },
+ {
+  "id": "h.21.1",
+  "q": "Is my upload visible to everyone straight away?",
+  "read": {
+   "status": "ok",
+   "answer": "**With a study picked, the batch is assigned to it straight after the upload.** Without one, it waits in Results as Not in a study. [1]",
+   "quotes": [
+    "Uploading results: With a study picked, the batch is assigned to it straight after the upload, so it is on the site in one go. Without one, it waits in Results as Not in a study."
+   ],
+   "ms": 13066,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 779,
+    "output": 100
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**No, your upload is only visible to administrators and the people who uploaded it themselves.** Source: Troubleshooting: My Results list is empty, but I know there are batches [1].",
+   "ms": 10910
+  },
+  "passages": [
+   "page:checked-upload-visible (1.00): A new study starts as a draft: only editors and administrators see its results until you publish it. Its pages are not on the site until then. To make it public, open the study in the dashboard and publish it from the Visibility panel.",
+   "page:checked-data-missing (0.79): New data can take up to 30 minutes to appear in a study's filters. If it is still missing, open the batch in the dashboard: its Study panel should name the study. If it says no study has this workspace code, assign it again. Errors marked as server or configuration problems are not caused by your file; try again and report the code if they return.",
+   "docs:troubleshooting:my-results-list-is-empty-but-i-know-there-are-ba (0.49): Only administrators see every batch. Everyone else sees the batches they uploaded themselves: a colleague’s upload won’t be in your list.",
+   "docs:uploading-results:step-by-step (0.37): Choose the file. Drop it on the page or click to browse. Excel (.xlsx, .xls) or CSV, up to 50 MB. Choose the study (optional). With a study picked, the batch is assigned to it straight after the upload, so it is on the site in one go. Without one, it waits in Results as Not in a study. Upload. The file is validated first, then uploaded with a progress bar, then assigned. When it finishes you land on the new batch’s page.",
+   "page:checked-iamc-format (0.42): One row for each model, scenario, region and variable with its unit, and one column for each year. The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
+   "page:checked-private-charts (0.46): Only you and the site's administrators can see a private folder and the charts in it. Folders start private. Anyone with the link can open a folder once you make it public. Without signing in, your folders stay in your own browser."
+  ]
+ },
+ {
+  "id": "h.23.1",
+  "q": "Is the site available in Greek?",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 6383,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 876,
+    "output": 54
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 4587
+  },
+  "passages": [
+   "page:checked-language (0.84): The site is in English only. It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when you search.",
+   "study:power-people:checked-on-pv-payback (0.49): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.46): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "page:checked-funding (0.43): European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS. The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.",
+   "page:checked-old-platform (0.34): The previous version is still online at old.i2am-paris.eu. The footer of this site links to it. If something you used there is missing here, tell the team.",
+   "page:checked-what-is-iam-paris (0.35): IAM PARIS is an open platform with the results of climate and energy modelling studies, and the models behind them. It holds 28 studies from 9 research projects, documentation of 70 models, and 152 climate policy tools. You can read a study's findings, explore and download its data, compare models, or make your own chart in the Studio."
+  ]
+ },
+ {
+  "id": "h.24.1",
+  "q": "Are these figures up to date?",
+  "read": {
+   "status": "ok",
+   "answer": "**The site says results depend on the study's data and policies when models ran.** The dataset on Zenodo is dated May 2026, but the site was last read in December 2026. [1]",
+   "quotes": [
+    "Results: It depends on the study: each one reflects the policies and data known when its models ran. New results appear when teams publish them, and the site gives no update schedule. The dataset on Zenodo is dated May 2026, and I last read the site's pages in December 2026."
+   ],
+   "ms": 10097,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 849,
+    "output": 114
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The figures are not up to date.** The dataset on Zenodo is dated May 2026, and the site was last updated in December 2026 [1].",
+   "ms": 12645
+  },
+  "passages": [
+   "page:checked-current (1.00): It depends on the study: each one reflects the policies and data known when its models ran. New results appear when teams publish them, and the site gives no update schedule. For example, one study models the policies in place before the Glasgow climate summit of 2021. The dataset on Zenodo is dated May 2026, and I last read the site's pages in December 2026.",
+   "concept:uncertainty:plain (0.77): Uncertainty means that we do not know something completely. In climate studies it comes from missing knowledge, from rough data and from not knowing what people will do. That is why studies show ranges and several scenarios instead of one number.",
+   "concept:uncertainty (0.77): Uncertainty is a state of incomplete knowledge. It can come from a lack of information, from imprecise data, from processes that are not fully understood, or from human behaviour that cannot be foreseen. It can be expressed in numbers, such as a range or a probability, or in words. Studies deal with it by comparing scenarios, by running several models, and by changing one assumption at a time to see how much the result moves.",
+   "page:checked-licence (0.49): The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own. The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
+   "page:checked-trust (0.83): Trust them as careful “what if” calculations, not as measurements or forecasts. Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+   "page:checked-median (0.60): The median is the middle value when the models are put in order, so one extreme model does not pull it. Range charts and number tiles on the platform use it when several models ran a scenario. Look at the lowest and highest values too, because the median alone hides how far the models are apart."
+  ]
+ },
+ {
+  "id": "h.25.1",
+  "q": "What is a scenario?",
+  "read": {
+   "status": "ok",
+   "answer": "**A scenario is a plausible, internally consistent description of how the future may develop, based on assumptions about drivers such as population, economic growth, technology and policy.** Scenarios are neither predictions nor forecasts, but a plausible description of how the future may develop, built on consistent assumptions about driving forces like technology and prices. [2]",
+   "quotes": [
+    "Scenario: A scenario is a plausible, internally consistent description of how the future may develop, based on assumptions about drivers such as population, economic growth, technology and policy.",
+    "Scenario, projection and forecast: A scenario is a plausible description of how the future may develop, built on a consistent set of assumptions about driving forces such as technology and prices. Scenarios are neither predictions nor forecasts."
+   ],
+   "ms": 9052,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 839,
+    "output": 126
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**A scenario is a plausible, internally consistent description of how the examples may develop, based on assumptions about drivers such as population, economic growth, technology and policy.** It is not a prediction, because nobody knows which assumptions will come true [2]. Scenarios are stories in numbers that show what a choice changes [2].",
+   "ms": 15190
+  },
+  "passages": [
+   "glossary:scenario:scenario-a-scenario-pathway-emission-pathway (0.87): A scenario is a plausible, internally consistent description of how the future may develop, based on assumptions about drivers such as population, economic growth, technology and policy. In IAM PARIS each result belongs to a model, a scenario and a study; values from different scenarios answer different 'what if' questions.",
+   "concept:scenario-vs-forecast:plain (1.00): A scenario is a story in numbers: if these things happen, this is what follows. It is not a prediction, because nobody knows which assumptions will come true. Comparing scenarios shows what a choice changes.",
+   "concept:scenario-vs-forecast (1.00): A scenario is a plausible description of how the future may develop, built on a consistent set of assumptions about driving forces such as technology and prices. Scenarios are neither predictions nor forecasts. A projection is a possible future course of a quantity, often calculated with a model, and depends on assumptions that may or may not come true. So results on IAM PARIS should be read as what happens if the assumptions hold.",
+   "page:checked-assistant-cannot (0.85): I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS. If no study covers your question, the answer is not here, however good the question is. I also cannot say which policy is right or how likely a scenario is. Some apps in the library do let you try your own assumptions.",
+   "glossary:baseline-scenario:baseline-baseline-scenario-reference-scenario-re (0.69): A baseline (or reference) scenario describes a future without additional climate policy beyond a base year. It is the point of comparison for policy scenarios: the difference between a policy scenario and the baseline shows the effect of the policy. Definitions vary between studies, so check whether a study's baseline includes policies already in force.",
+   "page:checked-do-nothing (0.82): The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones. In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place."
+  ]
+ },
+ {
+  "id": "k.s01.1",
+  "q": "How much would a carbon border charge protect European steelmakers?",
+  "read": {
+   "status": "empty",
+   "missing": [
+    "the amount of protection"
+   ],
+   "answer": "(nothing)",
+   "ms": 3685,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 1041,
+    "output": 79
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 11491
+  },
+  "passages": [
+   "study:study-4:checked-steel-leakage (0.68): The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page.",
+   "study:study-4:scenario-design-3 (0.66): CBAM: Short description: The CBAM scenario is identical to the NDC_LTT scenario except that it adds some core features of the carbon border adjustment mechanism (CBAM) that is currently introduced by the EU (European Union 2023). In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025. This allows the EU to apply the ETS price to carbon emissions from steel imports and signal a preference for low-carbon steel imports. The scenario therefore limits carbon leakage related to steel imports but does not put constraints on the renewables pull effect.",
+   "study:net-zero:checked-on-clean-power-date (0.32): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "study:transience-silesia-case:checked-findings (0.36): Without CO2 pipelines, Poland's cement industry would spend more on decarbonisation, not less: €820 million by 2040 instead of €510 million. For the European cement industry as a whole, net CO2 emissions fall from 97 million tonnes in 2025 to 16 million tonnes below zero by 2050, if pipelines and storage arrive on time. The cost of making cement rises from around €80 a tonne in 2025 to a peak near €220 in 2035, because the carbon price climbs faster than carbon capture can be installed.",
+   "study:industrial-transf:checked-on-green-iron (0.40): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "model:71:recent-use-cases (0.39): https://doi.org/10.1088/1748-9326/ad5bf1: Paper Title: Assessing environmental and market implications of steel decarbonisation strategies: a hybrid input-output model for the European Union; Key findings: Innovative steel technologies have the potential to reduce emissions significantly, with reductions of up to 26% by 2030 and 60% by 2050, though these results depend heavily on decarbonizing the electricity supply. However, this progress comes with economic challenges, as steel prices are expected to rise by 25% by 2030 and 40% by 2050 in EU, potentially impacting global competitiveness. Hydrogen- and charcoal-based methods, alongside carbon capture and storage (CCUS), offer promising pathways, though hydrogen technologies face cost and scalability hurdles. Policies like the Carbon Border Adjustment Mechanism (CBAM) and Emission Trading System (ETS) are crucial to balancing economic and environmental goals while fostering global cooperation. Although European steel is already cleaner than its global competitors, maintaining leadership will require strategic investments to address rising costs and technological advancement."
+  ]
+ },
+ {
+  "id": "k.s04.1",
+  "q": "How was Decarbonising the Polish cement sector done?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study “Decarbonising the Polish cement sector” (TRANSIENCE) is about this: Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure.** The study “Decarbonising the Polish cement sector” uses one model: ITOMv2.0. [2]",
+   "quotes": [
+    "Decarbonising the Polish cement sector: The study “Decarbonising the Polish cement sector” (TRANSIENCE) is about this: Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure.",
+    "Decarbonising the Polish cement sector: The study “Decarbonising the Polish cement sector” uses one model: ITOMv2.0."
+   ],
+   "ms": 12550,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 987,
+    "output": 138
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study used new site-level modelling to find that the European cement sector could reach net-negative emissions by 2050 with carbon capture at every kiln.** Without CO₂ pipelines and storage, Poland's cement industry would spend more on decarbonisation, not less: €820 million by 2040 instead of €510 million [2]. Cement is hard to decarbonise because kilns release process emissions from calcination, heating limestone to drive CO₂ out of the rock [1].",
+   "ms": 23313
+  },
+  "passages": [
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w-2 (1.00): That leaves it unusually dependent on infrastructure it does not own: a plant can switch fuels on its own account, but it cannot build a CO₂ pipeline network or license a geological storage site. Poland is a useful place to examine what that dependence means. Decarbonising Polish industry has become a national priority, but remains largely reactive to EU mandates rather than driven by domestic strategy. Power sector emissions fell 24% between 2019 and 2024 while industrial emissions fell only 6% — and that came primarily from production cutbacks during recent energy crises rather than planned investment. Cement is roughly 13% of Poland's industrial emissions.",
+   "study:transience-silesia-case:checked-findings (0.97): Without CO2 pipelines, Poland's cement industry would spend more on decarbonisation, not less: €820 million by 2040 instead of €510 million. For the European cement industry as a whole, net CO2 emissions fall from 97 million tonnes in 2025 to 16 million tonnes below zero by 2050, if pipelines and storage arrive on time. The cost of making cement rises from around €80 a tonne in 2025 to a peak near €220 in 2035, because the carbon price climbs faster than carbon capture can be installed.",
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w (0.96): New site-level modelling finds the European cement sector can reach net-negative emissions by 2050, with carbon capture at every kiln. A closer view of Poland shows that without CO₂ pipelines and storage, the same transformation would cost more rather than less. Cement is among the hardest industrial materials to decarbonise, for a reason that has nothing to do with fuel. Alongside combustion emissions, a kiln releases process emissions from calcination itself — heating limestone drives CO₂ out of the rock. No change of energy carrier removes those, and the sector has no other mitigation option, which makes carbon capture and storage a prerequisite rather than one choice among several.",
+   "study-facts:transience-silesia-case:models-and-regions (0.99): The study “Decarbonising the Polish cement sector” uses one model: ITOMv2.0. It covers: EU and Poland. Regions as named in its data: EU27, Poland. Years in the data: 2025–2050.",
+   "study-facts:transience-silesia-case:about (0.89): The study “Decarbonising the Polish cement sector” (TRANSIENCE) is about this: Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure. Sectors: industry. It asks: How does carbon transport and storage infrastructure shape the decarbonisation of the cement sector in the EU27 and Poland?",
+   "study-facts:transience-silesia-case:who-and-when (0.89): The study “Decarbonising the Polish cement sector” comes from the TRANSIENCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2026. Status: preliminary. The study's record on the site was last updated on 2026-08-17."
+  ]
+ },
+ {
+  "id": "k.s06.1",
+  "q": "Does heating homes with heat pumps save money for families?",
+  "read": {
+   "status": "ok",
+   "answer": "**Heat pumps save money for families in several countries.** Source: DREEM [1].",
+   "quotes": [
+    "DREEM: Sustainable Energy Transitions Laboratory (SENTINEL) project\"; Key findings: Section 3.1.6.2: When it comes to energy efficiency measures in the European residential building sector, heat pumps display high energy saving potential and competitive cost-effectiveness in several countries."
+   ],
+   "ms": 10594,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 974,
+    "output": 57
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 5182
+  },
+  "passages": [
+   "study:transience-silesia-case:checked-on-co2-pipelines (0.39): Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million. Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
+   "study:transience-basque-case:checked-on-paper-mills (0.40): Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035. Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. Heat pumps supply the low-temperature steam, with biomass boilers behind them. The study does not limit how much biomass is available, so it may count on too much.",
+   "model:16:recent-use-cases (0.50): https://doi.org/10.5281/zenodo.7085526: Topic: \"Report on model application in the case studies: challenges and lessons learnt: Deliverable 7.2. Sustainable Energy Transitions Laboratory (SENTINEL) project\"; Key findings: Section 3.1.6.2: When it comes to energy efficiency measures in the European residential building sector, heat pumps display high energy saving potential and competitive cost-effectiveness in several countries. Modelling results showed that the energy saving potential of the EEMs under study is commonly higher for building typologies constructed before 1981 and that the replacement of a traditional diesel heating system with a heat pump system is among the most cost-effective measures for all countries, while also illustrating high energy saving potential. In addition,",
+   "study:power-people:checked-on-pv-support (0.27): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:covid-rec:checked-on-stimulus (0.28): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.23): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050."
+  ]
+ },
+ {
+  "id": "k.s07.1",
+  "q": "How much do climate pledges cut emissions from industry?",
+  "read": {
+   "status": "ok",
+   "answer": "**In industry, pledges cut emissions by 3% to 7% in 2030, and by more than 25% in 2050 once long-term targets are added.** Source: Global impacts of NDCs [1].",
+   "quotes": [
+    "Global impacts of NDCs: In industry, pledges cut emissions by 3% to 7% in 2030, and by more than 25% in 2050 once long-term targets are added."
+   ],
+   "ms": 12207,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1039,
+    "output": 105
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**In industry, pledges cut emissions by 3% to 7% in 2030, and by more than 25% in 2050 once long-term targets are added.** Source: Global impacts of NDCs: Main findings [1].",
+   "ms": 2006
+  },
+  "passages": [
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.73): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+   "study:ndcs-impacts:checked-findings (0.75): National pledges and long-term targets cut CO2 emissions from power generation by 90% to 94% by 2050 compared with current policies. In industry, pledges cut emissions by 3% to 7% in 2030, and by more than 25% in 2050 once long-term targets are added. In buildings the cut is 31% to 39% by 2050; in transport it is 8% to 67%, depending on the model.",
+   "study:transience-basque-case:checked-on-glass-electric (0.49): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:post-glasgow:checked-on-pledge-gap (0.47): Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept. In 2030 the gap is smaller: 33 to 38 Gt with existing policies and 30 to 33 Gt if countries meet their 2030 targets. The study compares policies legislated before the Glasgow climate summit with what countries promised there, in four models.",
+   "study:study-4:checked-on-steel-share (0.47): Making steel in blast furnaces causes about 7% of the world's CO2 emissions. The figure is from the IPCC and quoted in a study on European steel. Making more steel from scrap, using hydrogen instead of coal, and capturing the CO2 could each lower it a lot.",
+   "study:transience-germany-case:the-energy-penalty-the-sector-feared-does-not-ap-2 (0.50): Chemical recycling leaves electricity prices untouched. Electricity price in German chemical industry, 2025–2050, reference and alternative scenarios. The emissions ledger is correspondingly thin. Under current policies, German greenhouse gas emissions fall from roughly 600 MtCO₂e a year in 2025 to around 200 Mt by 2050; the net-zero pathway reaches about 100 Mt in 2045 and turns net-negative by 2050. The chemical recycling scenarios overlap their reference pathways closely. The deepest cuts come from ambitious climate policy and high oil prices, not from recycling. The reason is structural. Chemical recycling contributes by reducing fossil feedstock requirements rather than by abating emissions directly. The deep industrial cuts in these results come from electrification, fuel switching, bioenergy and hydrogen."
+  ]
+ },
+ {
+  "id": "k.s13.1",
+  "q": "What share of cars' steel could be saved?",
+  "read": {
+   "status": "ok",
+   "answer": "**Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%.** Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040. [2]",
+   "quotes": [
+    "Circularity in EU passenger cars: Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%.",
+    "Circularity in EU passenger cars: Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040."
+   ],
+   "ms": 4405,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1015,
+    "output": 100
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040.** Source: Circularity in EU passenger cars: Circular measures take up to 13% of the steel out of Europe's cars [1].",
+   "ms": 927
+  },
+  "passages": [
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.81): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "study:circularity-in-eu-passenger-cars:circular-measures-take-up-to-13-of-the-steel-out (0.79): What each measure can plausibly deliver is bounded by technical reality, and those bounds are tight. Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040. Stronger steel and smaller cars are consistently the largest contributors. Downsizing performs well partly because Europe already leans towards smaller, more fuel-efficient segments compared with other regions, so the shift builds on an existing preference. Stronger steel performs well as advanced steel grades have been progressively displacing mild steel in car manufacturing for years. Remanufacturing behaves differently.",
+   "study:study-4:checked-on-steel-share (0.55): Making steel in blast furnaces causes about 7% of the world's CO2 emissions. The figure is from the IPCC and quoted in a study on European steel. Making more steel from scrap, using hydrogen instead of coal, and capturing the CO2 could each lower it a lot.",
+   "study:industrial-transf:what-are-the-impacts-on-the-co2-emissions-of-the (0.49): The synthesis of regional technology pathways for CS production implies a significant technology shift in global CS production by 2050, with a similar technology split in all three scenarios. The share of secondary production increases from 400 Mt/a in 2020 to 900 Mt/a in 2050, indicating an increase of the scrap share in CS production from 39 % in 2020 to 60 % in 2050. CS production from the BF-BOF route decreases from 1350 Mt/a in 2020 to 350 Mt/a in 2050 with only 10 Mt/a left producing without CCS.",
+   "study:circularity-in-eu-passenger-cars:cutting-a-tenth-of-the-steel-demand-for-europe-s (0.74): New material flow modelling finds that circular economy measures would cut steel demand for Europe's passenger cars by up to 13%. In trade terms, the saving would mostly mean less steel in imported car parts, while net import dependence for upstream steel products (sheets, coils and bars) would stay effectively unchanged at about 17%. Europe's industry depends on what it can buy from the rest of the world. Many sectors rely on materials or products sourced internationally, so a disruption far away feeds through into production stability and costs at home. The closure of the Strait of Hormuz in the first half of 2026 is the most recent reminder of how quickly that can happen.",
+   "study:circularity-in-eu-plastic-packaging:europe-s-pet-packaging-can-become-more-circular-2 (0.39): This is the argument we explore in this study by asking a specific question: what effect can circularity strategies actually have on EU trade flows and industrial resilience? We tested that question on PET — the plastic in drinks bottles and food trays. It is an unusually clean test, because in Europe PET is essentially a packaging polymer: packaging accounts for around 99% of EU PET demand. Circular measures here act on almost the entire system, not a corner of it. That matters, because the companion study on steel in passenger cars found the opposite: cars were too small a share of steel demand for even ambitious circularity to shift Europe's import position. PET is not subject to that limitation."
+  ]
+ },
+ {
+  "id": "k.s14.1",
+  "q": "How do heat pumps help paper mills?",
+  "read": {
+   "status": "ok",
+   "answer": "**Heat pumps are the most competitive technology for low-temperature steam in paper mills.** Biomass boilers become more cost-effective than biomass CHP after 2035. [1] Heat pumps serve low-temperature steam while biomass covers higher-temperature demand. [1]",
+   "quotes": [
+    "Industrial decarbonisation in the Basque Country: Screening and optimisation both identify heat pumps as the most competitive technology for low-temperature steam, with biomass boilers becoming more cost-effective than biomass combined heat and power after 2035 — a ranking that can change with the electricity price. The model concentrates investment in two waves, around 2030 and 2035, with heat pumps serving low-temperature steam while biomass CHP or boilers cover higher-temperature demand."
+   ],
+   "ms": 2688,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 966,
+    "output": 129
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Heat pumps can be cost-attractive while remaining hard to deploy, because performance depends on achievable coefficients of performance, integration into existing process heat systems, technology readiness at higher temperatures, and a skilled workforce to install them.** These local conditions could in principle be modelled; the information needed is scarce. [1]",
+   "ms": 292
+  },
+  "passages": [
+   "study:transience-basque-case:checked-on-paper-mills (1.00): Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035. Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. Heat pumps supply the low-temperature steam, with biomass boilers behind them. The study does not limit how much biomass is available, so it may count on too much.",
+   "study:transience-basque-case:pulp-and-paper-decarbonisation-is-a-steam-questi-3 (0.60): Heat pumps can be cost-attractive while remaining hard to deploy, because performance depends on achievable coefficients of performance, integration into existing process heat systems, technology readiness at higher temperatures, and a skilled workforce to install them. These local conditions could in principle be modelled; the information needed is scarce.",
+   "study:transience-basque-case:pulp-and-paper-decarbonisation-is-a-steam-questi (0.57): Because paper production is defined by steam demand, the technology question is how that steam is raised. Screening and optimisation both identify heat pumps as the most competitive technology for low-temperature steam, with biomass boilers becoming more cost-effective than biomass combined heat and power after 2035 — a ranking that can change with the electricity price. The model concentrates investment in two waves, around 2030 and 2035, with heat pumps serving low-temperature steam while biomass CHP or boilers cover higher-temperature demand. Emissions fall primarily through the phase-out of natural gas in favour of electricity and biomass, reaching an overall carbon-neutral balance from 2030 once biogenic CO₂ is accounted as previously captured.",
+   "study:transience-basque-case:checked-findings (0.59): In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100 per tonne. Paper mills use no natural gas from 2035: heat pumps and biomass replace it. In cement no single technology is enough: plants first change fuel, then add carbon capture in steps from about 2035.",
+   "model:46:recent-publications-2 (0.31): Vaillancourt et al. (2018c): Focus: The role of new fossil fuels projects in a decarbonising energy system: A case study for Quebec; Key findings: Results indicate the 2050 GHG emission levels would increase by nearly 7% in the reference case. Greater total GHG reductions would thus be required from the baseline at a significantly higher marginal cost. Astudillo et al. (2017): Focus: Can the household sector reduce global warming mitigation costs? Sensitivity to key parameters in a TIMES techno-economic energy model; Key findings: Results indicate that peak demand would rise by 30% due to global mitigation efforts, but it can be effectively reduced by interventions in the residential sector. Heat pumps are the most cost-effective heating technology, despite their lower efficiencies in cold climates. Better-insulated building envelopes have an important uptake in new houses, reducing by 14% the mitigation costs.",
+   "concept:bottom-up-top-down:plain (0.24): Bottom-up models start from single technologies, such as heat pumps or wind turbines, and add them up. Top-down models start from the whole economy and look at the big links in it. Bottom-up shows more technical detail, top-down shows more of the wider picture."
+  ]
+ },
+ {
+  "id": "k.s15.1",
+  "q": "Does the Greek energy study recommend central planning?",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1801,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 933,
+    "output": 100
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 926
+  },
+  "passages": [
+   "study:energy-systems:checked-on-greece-solar-wind (0.86): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:energy-systems:checked-method (0.75): The study uses the energy system model OSeMOSYS for Greece. It compares ways to plan the power system, such as national plans, a decentralised system and a centralised one, in three possible futures: a Familiar, a Unified and a Fragmented World.",
+   "study:decarb-potentials:checked-greece-2030-pv (0.58): Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. The target is 1 GW and homes had about 435 MW. A feed-in tariff of €87 per MWh works best in Greece but is not enough by itself, so the study suggests combining schemes.",
+   "study:energy-systems:checked-findings (0.72): For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan. A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. People who put solar panels on their roof early gain the most.",
+   "study:decarb-potentials:model-application-ii-power-sector-capacity-build-2 (0.41): Using the clustering data from machine learning algorithms, we generated electricity demand projections for each one of the three clusters identified within the Greek residential and mobility sectors. These scenarios allowed for a more granular understanding of sector-specific electricity demands, facilitating a more informed approach to future energy planning and sectoral decarbonization efforts. The scenario design for this case study also includes a business-as-usual (“BAU”) scenario, serving as a reference point against which the emissions and electricity demand trajectories of the scenarios based on the different energy citizen clusters are compared. The “BAU” scenario for this case study was constructed using projections by 2050 from the revised draft Greek NECP.",
+   "barriers:kenya:transport:policy:9 (0.27): Policy in Kenya, transport sector (information instrument). What it does: A study on the electrification of 2 and 3-wheelers was conducted, and recommendations were implemented to enable the switch to electricity. Fifteen climate change focal points from the transport agencies trained on climate change planning, budgeting, and advancing transport and climate strategies. Three hundred people participated in webinars on fuel economy and electric mobility options."
+  ]
+ },
+ {
+  "id": "n.s01.1",
+  "q": "Do electric cars alone get transport to net zero?",
+  "read": {
+   "status": "ok",
+   "answer": "**Electrification replaces fossil fuels in transport with electricity, like electric vehicles.** In the transportation sector, the models show that the NDC constrained scenarios will lead to CO2 emissions reduction in 2030 (relative to CP levels), but the magnitude ranges from 2% in the GCAM model to 10% in PROMETHEUS. [2] Sectoral models, delving deeper into the energy system, indicate that a 39% decrease in CO2 emissions is expected compared to 1990 values due to the electrification in the transport sector. [3]",
+   "quotes": [
+    "Electrification: Electrification means replacing the direct use of fossil fuels in transport, buildings and industry with electricity, for example electric vehicles and heat pumps.",
+    "Global impacts of NDCs: In the transportation sector, the models show that the NDC constrained scenarios will lead to CO2 emissions reduction in 2030 (relative to CP levels), but the magnitude ranges from 2% in the GCAM model to 10% in PROMETHEUS.",
+    "Where is the EU headed?: Sectoral models, delving deeper into the energy system, indicate that a 39% decrease in CO2 emissions is expected compared to 1990 values due to the electrification in the transport sector."
+   ],
+   "ms": 3414,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (absent): “The EU needs rapid fossil fuel phase-out and tech deployment for net zero by 2050.”"
+   ],
+   "tokens": {
+    "input": 959,
+    "output": 183
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 711
+  },
+  "passages": [
+   "glossary:electrification:electrification-electrification-of-end-uses-elec (0.64): Electrification means replacing the direct use of fossil fuels in transport, buildings and industry with electricity, for example electric vehicles and heat pumps. Net-zero pathways usually raise the electricity share of final energy because low-carbon electricity can decarbonise these end uses, so total electricity demand typically rises even when total final energy falls.",
+   "concept:net-zero:plain (0.32): Net zero means that people take as much greenhouse gas out of the air as they still put in. Emissions do not have to be exactly zero, but whatever is left must be balanced. Net zero CO2 counts only carbon dioxide, while net zero greenhouse gases counts the other gases too.",
+   "concept:net-zero (0.32): Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, converted with a common measure. The two are not the same target, so check which one a study or a country means. At global scale, carbon neutrality means the same as net zero CO2.",
+   "study:ndcs-impacts:impacts-of-ndcs-and-ltts-transport-sector (0.41): In the transportation sector, the models show that the NDC constrained scenarios will lead to CO2 emissions reduction in 2030 (relative to CP levels), but the magnitude ranges from 2% in the GCAM model to 10% in PROMETHEUS. This is due to the higher potential both for efficiency improvements (e.g., uptake of more efficient cars, trucks, and planes) and for an accelerated uptake of electric vehicles. The variance in these results arises from the different assumptions about the pace of technological advancements, policy support for electric vehicles, and consumer preferences in the two models.",
+   "barriers:ukraine:transport:barriers:environmental-ecological (0.38): Barriers to climate action in Ukraine, transport sector, as recorded in the database. Environmental-ecological: Potential environmental impacts of new infrastructure construction, reconstruction. Increased In-land water transport may have negative impacts on aquatic ecosystems and water quality. Electric vehicles (EVs) require decarbonized electricity supply to maximise environmental benefits.",
+   "study:study-3:background (0.39): The European Union (EU) has committed to achieving net-zero greenhouse gas (GHG) emissions by 2050, in line with its Nationally Determined Contributions (NDCs) and Long-Term Targets (LTTs) under the Paris Agreement. To achieve these ambitious targets, a rapid phase-out of fossil fuels is required, combined with an accelerated deployment of key decarbonisation technologies. However, the scalability of these technologies is increasingly constrained by geopolitical risks, supply chain disruptions, environmental considerations, and resource limitations. These challenges can delay the deployment of key technologies such as solar panels, wind turbines, electric vehicles, battery storage systems, Carbon Capture and Storage (CCS), biomass and underpin the EU’s climate ambitions."
+  ]
+ },
+ {
+  "id": "n.s03.1",
+  "q": "What did the plastic packaging study say about collection rates?",
+  "read": {
+   "status": "ok",
+   "answer": "**The analysis links two harmonised material flow models, which trace a material from production to the products it ends up in and the waste that comes back.** A European model (EU MFA) covers plastics, tracking PET through packaging, collection and recycling. [1] At that point no packaging category can supply itself: trays are short by 0.5 Mt even assuming tray-to-tray recycling improves dramatically from a 2022 base where it barely existed, and even beverage bottles run a small deficit. [2]",
+   "quotes": [
+    "Circularity in EU plastic packaging: The analysis links two harmonised material flow models, which trace a material from production to the products it ends up in and the waste that comes back. A European model (EU MFA) covers plastics, tracking PET through packaging, collection and recycling.",
+    "Circularity in EU plastic packaging: At that point no packaging category can supply itself: trays are short by 0.5 Mt even assuming tray-to-tray recycling improves dramatically from a 2022 base where it barely existed, and even beverage bottles run a small deficit."
+   ],
+   "ms": 3273,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 946,
+    "output": 180
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study models collection rates for single-use packaging, with EU packaging law's collection and sorting targets met for recycling (R1, baseline).** Collection rates are a key part of the baseline scenario, but the study does not explicitly state how fast they improve [1].",
+   "ms": 2313
+  },
+  "passages": [
+   "study:circularity-in-eu-plastic-packaging:what-we-modelled (0.56): The analysis links two harmonised material flow models, which trace a material from production to the products it ends up in and the waste that comes back. A European model (EU MFA) covers plastics, tracking PET through packaging, collection and recycling. A global model of 12 world regions (REMIND-MFA) sets Europe within world trade. Recycling (R1, baseline): Single-use packaging only, with EU packaging law's collection, sorting and recycled-content targets met. Recycled content in beverage bottles rises from 30% in 2030 to 65% in 2040, while overall recycling yields plateau at about 66% for beverage bottles and around 30% for trays.",
+   "study:circularity-in-eu-plastic-packaging:recycled-content-targets-run-out-of-domestic-mat-2 (0.52): At that point no packaging category can supply itself: trays are short by 0.5 Mt even assuming tray-to-tray recycling improves dramatically from a 2022 base where it barely existed, and even beverage bottles run a small deficit. Closing that gap means importing recyclate, investing well beyond what these scenarios assume in tray collection and sorting, developing chemical recycling — or falling back on virgin PET. Chart 2 — \"Recyclate demand outruns domestic supply from the mid-2030s\" Balance between supply of and demand for recycled PET (recyclate) in the EU27, UK, Norway and Switzerland, 2020–2050, under three scenarios (kilotonnes). Negative values mean demand exceeds domestic supply and must be met by imports.",
+   "study:circularity-in-eu-plastic-packaging:what-we-modelled-2 (0.49): Recycling and reuse (R2): Adds reusable packaging. Reusable beverage bottles rise from 1% of the market in 2022 to 50% by 2050, supported by deposit return schemes, with trays and non-beverage bottles following at lower rates. Recycling, reuse and reduce (R3): Adds lightweighting, making the lighter designs of the early 2020s the norm by 2030. All three assume demand for packaging grows by 1% a year and differ only in how that demand is met. Two trade variants examine how the lower need for PET polymer is absorbed. In the primary demand-following case, Europe's historical import shares persist, so imports and domestic production shrink in proportion.",
+   "study-facts:circularity-in-eu-plastic-packaging:who-and-when (0.38): The study “Circularity in EU plastic packaging” comes from the TRANSIENCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2026. Status: preliminary. The study's record on the site was last updated on 2026-08-28.",
+   "study:circularity-in-eu-plastic-packaging:about-this-study (0.41): Circularity in EU plastic packaging is a study of the TRANSIENCE project: Circular economy measures in PET packaging and their effects on EU polymer demand, trade flows, and import dependence. It asks: How do circular economy measures in PET packaging affect EU polymer demand, trade flows and import dependence?",
+   "study:circularity-in-eu-passenger-cars:cutting-a-tenth-of-the-steel-demand-for-europe-s-3 (0.26): This explainer covers the first half of the answer: steel in passenger cars. A companion piece covers plastics packaging. The short version for cars is that circularity works, the trade effect is real, but it is far too small to matter — and the reason why is the interesting part."
+  ]
+ },
+ {
+  "id": "n.s04.1",
+  "q": "Who pays for household solar in the Dutch case?",
+  "read": {
+   "status": "ok",
+   "answer": "**In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering.** The Netherlands. Our analysis results in similar to the Greek case study findings with regards to the estimations of the avoided CO2 emissions from the projected adoption of small-scale solar PV systems under the three (3) policy schemes for the Netherlands. [2] According to modeling results, the projected PV capacity additions are approximately 2.5 GW over the 2030 target. [3] Citizens that belong to “Cluster 3” appear to have the most prominent role in the decarbonization of the residential sector since they contribute the most to the adoption of PV systems and thus to the reduction of carbon emissions. [4]",
+   "quotes": [
+    "Power to the People transitions in EU cities: In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering.",
+    "Decarbonization potentials of energy citizens: Our analysis results in similar to the Greek case study findings with regards to the estimations of the avoided CO2 emissions from the projected adoption of small-scale solar PV systems under the three (3) policy schemes for the Netherlands.",
+    "Decarbonization potentials of energy citizens: According to modeling results, the projected PV capacity additions are approximately 2.5 GW over the 2030 target.",
+    "Decarbonization potentials of energy citizens: When it comes to the Dutch citizen clusters, citizens that belong to “Cluster 3” appear to have the most prominent role in the decarbonization of the residential sector since they contribute the most to the adoption of PV systems and thus to the reduction of carbon emissions."
+   ],
+   "ms": 4158,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1159,
+    "output": 246
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1042
+  },
+  "passages": [
+   "study:power-people:checked-on-pv-support (0.52): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:decarb-potentials:rq2-what-are-the-carbon-emissions-that-could-be-3 (0.58): Take a closer look at the projected decarbonization potential of the Greek residential sector though the installation of small-scale PV systems for the three (3) policy schemes in the figures below. The Netherlands. Our analysis results in similar to the Greek case study findings with regards to the estimations of the avoided CO2 emissions from the projected adoption of small-scale solar PV systems under the three (3) policy schemes for the Netherlands. More specifically, the most effective policy scheme seems to be the FiT, followed by Net Metering and Net Metering with BESS. Specifically, prosumerism in the Dutch residential sector is capable to reduce the total carbon emissions of the country by 1% on average.",
+   "study:decarb-potentials:rq1-how-could-different-policy-schemes-empower-p-5 (0.55): According to modeling results, the projected PV capacity additions are approximately 2.5 GW over the 2030 target. However, the 2030 target could possibly be achieved even if the Netherlands continues to apply only the existing net metering scheme for small-scale solar PV systems. This means that in contrast to the Greek case study, there is no need to combine policy schemes to achieve the 2030 target. The uncertainty gaps for the PV capacity additions of the Dutch citizen clusters are calculated to be higher when compared to the Greek case study, with “Cluster 3” having the largest uncertainty among all the clusters.",
+   "study:decarb-potentials:rq2-what-are-the-carbon-emissions-that-could-be-4 (0.58): When it comes to the Dutch citizen clusters, citizens that belong to “Cluster 3” appear to have the most prominent role in the decarbonization of the residential sector since they contribute the most to the adoption of PV systems and thus to the reduction of carbon emissions. “Cluster 3” citizens are characterized by the lowest electricity demand among all clusters under analysis while their population is the largest. Explore in more detail the projected decarbonization potential of the Dutch residential sector though the installation of small-scale PV systems for the three (3) policy schemes in the figures below.",
+   "study:power-people:checked-on-pv-payback (0.37): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:energy-systems:what-are-the-potential-socioeconomic-benefits-de (0.31): Under the “Familiar World” narrative, the Decentralized case shows higher profitability compared to the BAU case, driven by greater capacity expansion of solar rooftop PV systems. In the “Unified World” narrative, the Decentralized case delivers 2-3 times higher profitability than the Centralized case, due to the more substantial growth in solar rooftop PV capacity. In the “Fragmented World” narrative, citizens benefit more than in the BAU case, primarily due to higher wholesale and retail electricity prices. This is particularly evident in the Gas-dependency case, where the rising cost of natural gas imports significantly increases system costs, driving up electricity prices and, consequently, the profitability of solar rooftop PV investments."
+  ]
+ },
+ {
+  "id": "n.s06.1",
+  "q": "What happens to European steelmaking if there is no border tax?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy.** Source: Implications of EU steel industry relocation [1].",
+   "quotes": [
+    "Implications of EU steel industry relocation: The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy."
+   ],
+   "ms": 2812,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 953,
+    "output": 92
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**If there is no border tax, steel plants may move out of Europe to regions with lower CO2 prices or cheaper renewable energy.** Source: Implications of EU steel industry relocation: Main findings [1].",
+   "ms": 1457
+  },
+  "passages": [
+   "study:study-4:checked-steel-leakage (0.81): The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page.",
+   "study:circularity-in-eu-passenger-cars:what-would-have-to-change-for-this-to-happen-2 (0.39): On the industry side, high-strength steel has become cheaper and the trade-offs between strength, cost and recyclability have been resolved. Reuse requires a different set of changes: harmonised standards allowing car components to cross borders, digital product passports to make their history legible, and an end-of-life system that keeps vehicles in Europe rather than exporting them. Electric vehicles have been folded into the same system, with new reuse markets emerging for specific components. Whether that Europe arrives is a political question, not a modelling one. What the model can say is what it would be worth in tonnes.",
+   "study:study-4:scenario-design-3 (0.63): CBAM: Short description: The CBAM scenario is identical to the NDC_LTT scenario except that it adds some core features of the carbon border adjustment mechanism (CBAM) that is currently introduced by the EU (European Union 2023). In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025. This allows the EU to apply the ETS price to carbon emissions from steel imports and signal a preference for low-carbon steel imports. The scenario therefore limits carbon leakage related to steel imports but does not put constraints on the renewables pull effect.",
+   "study:eu-headed:checked-on-hydrogen-eu (0.30): Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here. Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050.",
+   "model:47:recent-publications-2 (0.38): Muller, et al., (Forthcoming): Topic: Carbon footprint of the French economy and scenarios of carbon border adjustment in EU; Key findings: Based on the calculation of the carbon footprint embodied in the EU imports (done in the first parts of the report), the last part of the report presents the macroeconomic effects (on GDP and employment) in the European Union and in France of adopting carbon border adjustment mechanisms. The results show that the implementation of a tax on the carbon content of EU importations can reduce the negative impacts of stringent GHG mitigation policies, within the EU, on competitiveness and furthermore with more positive effects when incomes from this tax are redistributed to European economic agents; Linkage with other modelling tools: No.",
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.57): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary."
+  ]
+ },
+ {
+  "id": "n.s07.1",
+  "q": "Does the Rotterdam study look at hydrogen imports?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study says iridium, used to make green hydrogen, rises strongly and could become a bottleneck.** The study assesses critical material demand across the global supply chain for the Rotterdam petrochemical cluster. [2]",
+   "quotes": [
+    "Decarbonising the Port of Rotterdam: Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck.",
+    "Decarbonising the Port of Rotterdam: The study “Decarbonising the Port of Rotterdam” (TRANSIENCE) is about this: A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain."
+   ],
+   "ms": 2515,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 910,
+    "output": 104
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 257
+  },
+  "passages": [
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.80): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "study-facts:transience-rotterdam-case:about (0.70): The study “Decarbonising the Port of Rotterdam” (TRANSIENCE) is about this: A deep decarbonisation pathway for the Rotterdam petrochemical cluster and its impacts on climate, human toxicity, and critical material demand across the global supply chain. Sectors: industry. It asks: What are the climate, human toxicity and critical material impacts of deeply decarbonising the Rotterdam petrochemical cluster, across the global supply chain?",
+   "study:transience-rotterdam-case:how-this-was-modelled-2 (0.77): Intermediates and by-products are not treated as separate functional units but are used to build upstream supply chains, avoiding double counting. Imports are included in the market mix of intermediates; no credits are taken for exported intermediates. Use phase and end-of-life are excluded. Five scenario packages were combined into the prospective database: the REMIND SSP2-NDC global pathway as the overarching background; OPEN-PROM for worldwide electricity and hydrogen mixes; ITOM for the European steel sector; FORECAST for country-specific ammonia and methanol markets in Europe; and the ITOM Port of Rotterdam module for the chemical cluster itself, including precursor market mixes and final energy demand.",
+   "study-facts:eu-headed:about (0.45): The study “Where is the EU headed?” (PARIS REINFORCE) is about this: A stakeholder-driven model inter-comparison assessing where the EU is headed given its current climate policy. Sectors: economy-wide. It asks: What is the role of import dependency in Europe? What is the role of Carbon Capture and Storage (CCS)? What will the role of electrification be in the transport sector? What is the future of hydrogen in the EU? What are the costs and gains of current policies? Where is Europe headed towards in 2050?",
+   "study:study-2:checked-on-eu-independence (0.43): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study-facts:transience-rotterdam-case:who-and-when (0.61): The study “Decarbonising the Port of Rotterdam” comes from the TRANSIENCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2026. Status: preliminary. The study's record on the site was last updated on 2026-08-28."
+  ]
+ },
+ {
+  "id": "n.s08.1",
+  "q": "What makes glass factories hard to clean up?",
+  "read": {
+   "status": "ok",
+   "answer": "**Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.** Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime. [2]",
+   "quotes": [
+    "Industrial decarbonisation in the Basque Country: Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.",
+    "Industrial decarbonisation in the Basque Country: Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime."
+   ],
+   "ms": 3716,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 965,
+    "output": 178
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided.** Fully electric furnaces need a carbon price of about €100 to be cost-effective [1]. The study models glass plants in the Basque Country [1].",
+   "ms": 2631
+  },
+  "passages": [
+   "study:transience-basque-case:checked-on-glass-electric (0.95): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:transience-basque-case:glass-hybrid-furnaces-arrive-early-full-electrif-2 (0.39): Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime. Carbon capture enters from 2040 to address both energy-related and process emissions, bringing the modelled glass sites close to carbon-neutral production. The energy mix shifts accordingly. Electricity demand rises from around 0.14 million GJ a year in 2025 to around 0.86 million GJ from 2040, while natural gas falls from around 1.59 million GJ to around 0.17 million GJ over the same period. Glass: investment follows the furnace reinvestment cycle. Investments, emissions, and energy demand to 2050 in the glass sector in the Basque Country.",
+   "study:covid-rec:checked-on-stimulus (0.39): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+   "study:transience-rotterdam-case:checked-on-relocated-chemicals (0.31): In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly.",
+   "barriers:sri-lanka:industry:barriers:environmental-ecological (0.24): Barriers to climate action in Sri Lanka, industry sector, as recorded in the database. Environmental-ecological: There is potential for unsustainable biomass sourcing if not managed properly leading to deforestation and land degradation. Some RECP practices and circular economy practices may require trade-offs with other environmental goals. Substitutions for clinker production can create a trade-off between clinker reduction and cement quality.",
+   "study:transience-basque-case:checked-findings (0.43): In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100 per tonne. Paper mills use no natural gas from 2035: heat pumps and biomass replace it. In cement no single technology is enough: plants first change fuel, then add carbon capture in steps from about 2035."
+  ]
+ },
+ {
+  "id": "n.s09.1",
+  "q": "Which is cheaper for Greece, a people-led or a central energy system?",
+  "read": {
+   "status": "ok",
+   "answer": "**In Greece, more solar on roofs costs the power system more, but the people who own the panels gain.** A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. [2]",
+   "quotes": [
+    "People-centered national energy systems: In Greece, more solar on roofs costs the power system more, but the people who own the panels gain.",
+    "People-centered national energy systems: A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power."
+   ],
+   "ms": 3576,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (absent): “The model covers Greece from 2021 to 2050.”"
+   ],
+   "tokens": {
+    "input": 1031,
+    "output": 154
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan.** Source: People-centered national energy systems: Main findings [1].",
+   "ms": 1113
+  },
+  "passages": [
+   "study:energy-systems:checked-on-greece-solar-wind (0.97): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:energy-systems:checked-findings (0.93): For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan. A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. People who put solar panels on their roof early gain the most.",
+   "study:decarb-potentials:rq3-how-do-different-citizen-groups-energy-consu-6 (0.61): By 2050, Greece’s total annual power generation will rely heavily on RES, particularly VRE sources, and hydrogen across all scenarios. In the “BAU” scenario, RES and hydrogen make up around 89.6% of the total generation, led by wind energy. Wind alone accounts for 42.7% of electricity generation, with offshore wind farms producing approximately 178.2 PJ and onshore wind farms contributing around 83.2 PJ. Solar energy also plays a key role, delivering a combined 168.9 PJ from rooftop, utility-scale, and commercial PV, underscoring the critical role of wind and solar in Greece’s energy future. “Cluster 1” scenario, which has the lowest electricity demand, results in 560.3 PJ of total power generation in 2050.",
+   "study:energy-systems:introduction-3 (0.89): By voicing opposition to large-scale renewable projects like onshore wind farms that may not align with the priorities of local communities, they can advocate for a more democratized energy system. Supporting the development of a 100% renewable-based energy mix, energy transition in Greece can not only be environmentally sustainable but also socially just and aligned with citizens’ values. By embracing decentralization, advocating for local renewable solutions, and demanding policies that prioritize people over corporations, Greece can transition to a 100% renewable-based energy system that's built by, and for its people. So far, energy models have been increasingly used to support decision-making and explore the implications of energy policies.",
+   "study:power-people:how-could-different-policy-schemes-empower-prosu-13 (0.47): As far as the decarbonization potential of small-scale solar PV systems in Greece’s residential sector by 2030 is concerned, across the three policy options and “future-world” narratives, our analysis yielded the following results. Notably, a FiT policy achieves more than double the emission reduction compared to either net metering or net metering with BESS. For the first time, however, in a “Unified World” narrative, net metering with BESS surpasses net metering in terms of emissions reductions. Under the “Familiar World” narrative, the existing FiT scheme (fixed at 87 €/MWh) has the greatest decarbonization potential, achieving over twice the impact of net metering approaches. In the “Fragmented World” scenario, FiT once again leads in emissions cuts, underscoring its powerful role in Greece’s decarbonization.",
+   "study-facts:energy-systems:models-and-regions (0.70): The study “People-centered national energy systems” uses one model: OSeMOSYS. It covers: Greece. Regions as named in its data: GREECE. Years in the data: 2021–2050."
+  ]
+ },
+ {
+  "id": "n.s11.1",
+  "q": "How much land would carbon-free fuels from biomass take?",
+  "read": {
+   "status": "ok",
+   "answer": "**Bioenergy demand leads to an increase of dedicated biomass crop area of 128 Mha by 2050.** Source: AFOLU transformation [1].",
+   "quotes": [
+    "AFOLU transformation: Bioenergy demand leads to an increase of dedicated biomass crop area of 128 Mha by 2050."
+   ],
+   "ms": 2143,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 945,
+    "output": 79
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Carbon-free fuels from biomass would take 128 Mha of cropland by 2050.** This is the increase in dedicated biomass crop area driven by bioenergy demand [1].",
+   "ms": 5265
+  },
+  "passages": [
+   "study:net-zero:checked-on-clean-power-date (0.34): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "study:afolu:results-on-land-allocation (0.49): In the reference scenario, global food demand increases by 2739 Pcal.yr−1, driving an increase of 174 Mha of cropland between 2020 and 2050. Bioenergy demand leads to an increase of dedicated biomass crop area of 128 Mha by 2050. Forestland areas decrease by 11 Mha, UAL by 75 Mha, pasture by 24 Mha, and grassland and shrubland by 192 Mha between 2020 and 2050. The climate policy affects land allocation by increasing the profitability of the land uses with relatively large carbon stocks at the expense of other uses.",
+   "study:study-3:checked-limits (0.50): In the study's limited scenarios, biomass use in the EU stays at 5 to 6 EJ by 2050, and carbon capture (CCS) at 10 to 20 million tonnes of CO2 by 2050.",
+   "study:transience-basque-case:checked-on-paper-mills (0.39): Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035. Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. Heat pumps supply the low-temperature steam, with biomass boilers behind them. The study does not limit how much biomass is available, so it may count on too much.",
+   "concept:beccs (0.35): BECCS is carbon capture and storage applied to a plant that runs on bioenergy. The biomass has taken up carbon dioxide while growing, so storing the gas can remove carbon dioxide from the atmosphere. Whether it does depends on the total emissions of the whole supply chain. In many scenarios it is one of the options that makes net-negative emissions possible, and the amount used differs strongly between models and assumptions about land and biomass.",
+   "study:afolu:introduction-3 (0.46): A global cap on CO2 emissions from energy and industrial processes (EIP) is added to ensure a relevant mitigation context. We define one scenario with constraints for each of the major uses of the AFOLU sector (agriculture, forestry and bioenergy) to represent potential limits to forests-based mitigation. Table 1. Scenario design. Carbon price up to $100/tCO2eq by 2050 with 5% annual growth rate for land use CO2 and agriculture CH4 and N2O + High mitigation target with 9.8 Gt CO2 from EIP globally emitted per year by 2050 (NDCs + LTTs): Climate policy: Unused arable land conversion—Maximum rate of unused arable land conversion (determined from historic rates from 1990 to 2015 for the 384 LUTs); Constraints: Forestland expansion—Maximum rate of A/R (0.38% relative to agricultural land in each of the 384 LUTs); Biomass demand—Biomass consumption of 113.9 EJ in 2050 (+49% compared to historic trend)."
+  ]
+ },
+ {
+  "id": "n.s12.1",
+  "q": "What did stakeholders ask for in the EU workshop?",
+  "read": {
+   "status": "ok",
+   "answer": "**Stakeholders were invited to a workshop in Brussels in November 2019 to co-produce research for new climate policy in Europe.** The workshop helped evaluate policy issues and refine research questions for European decarbonisation. [2] Stakeholders helped scope 69 policy questions for models to address. [3] Stakeholders provided feedback on scenario design and metrics for renewable energy systems. [4]",
+   "quotes": [
+    "Where is the EU headed?: As part of the PARIS REINFORCE research project, a regional workshop took place on November 21, 2019, in Brussels, Belgium For the co-production of research underpinning new climate policy in Europe. Stakeholders were invited based on their displayed participation or interest in previous European climate policy events, resulting in a sample of over 800 invitations.",
+    "Cost of capital evolution effects on regional mitigation pathways: The consultative process helped us evaluate the relevance of policy issues, refine the scope of research questions, and establish a balanced group of stakeholders to participate.",
+    "Which policy questions did the models actually take on?: Modelling teams met stakeholders to scope 69 policy questions.",
+    "Enhancing renewable energy system metrics: During the workshop conducted under this theme, we sought feedback on the scenario design, inputs, and projections of two proposed modelling studies. The participating stakeholders, including representatives from the DG ENER, the Agency for the Cooperation of Energy Regulators (ACER), and the renewable energy industry, provided insights on the most policy relevant aspects of energy system security, resilience and flexibility."
+   ],
+   "ms": 4440,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 986,
+    "output": 170
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The consultation, along with an open crowd-sourcing process carried out via an online polling platform 24 h before the event, resulted in a list of 22 topics.** Given the range of proposed questions, participants were given the option to vote (via sli.do1) on and prioritise which questions they would be most interested in discussing. [1] After topic selection, the floor was open for discussion between chairs and audience. [1]",
+   "ms": 1018
+  },
+  "passages": [
+   "study:circularity-in-eu-passenger-cars:what-would-have-to-change-for-this-to-happen (0.71): The scenarios were not invented at a desk. Their narrative came out of a stakeholder workshop in Brussels in December 2025, where participants worked through the technical, economic, policy, cultural and social barriers to material efficiency and reuse. The highly ambitious case describes a Europe where quite a lot has shifted. Incentives that once rewarded heavier vehicles have been redirected: policy, standards and public procurement now favour material-efficient design, and safety concerns about lighter cars have been settled through regulation and engineering. Cultural norms have moved too — status is no longer tied to vehicle size, and climate-conscious buyers actively choose smaller cars.",
+   "study:eu-headed:co-creation-process (0.65): As part of the PARIS REINFORCE research project, a regional workshop took place on November 21, 2019, in Brussels, Belgium For the co-production of research underpinning new climate policy in Europe. Stakeholders were invited based on their displayed participation or interest in previous European climate policy events, resulting in a sample of over 800 invitations. During the workshop, high-level staff of the EC directorates-general (DGs) for energy, climate and research, ministries and climate-related governmental bodies from EU Member States, international organisations, business representatives, and scientists participated.",
+   "study:study-6:background-2 (0.60): The consultative process helped us evaluate the relevance of policy issues, refine the scope of research questions, and establish a balanced group of stakeholders to participate. We conducted one workshop under each theme alongside the corresponding core working group to consult stakeholders on our scenario design and co-define desired outputs as well as a key set of joint input assumptions. This study is part of the theme Global Effects, which considers trade and macroeconomic issues and their effects on European decarbonisation. During the workshop conducted under this theme, we sought feedback on the scenario design, inputs, and projections of two proposed modelling studies.",
+   "page:checked-stakeholder-questions (0.54): Modelling teams met stakeholders to scope 69 policy questions. At least two models have worked on 55 of them, so those answers can be compared. The data story shows which models took on which question.",
+   "study:study-2:introduction-4 (0.55): During the workshop conducted under this theme, we sought feedback on the scenario design, inputs, and projections of two proposed modelling studies. The participating stakeholders, including representatives from the DG ENER, the Agency for the Cooperation of Energy Regulators (ACER), and the renewable energy industry, provided insights on the most policy relevant aspects of energy system security, resilience and flexibility. Suggestions were also offered to IAM COMPACT partners on specific metrics that could be used to assess model results along these criteria.",
+   "study:circularity-in-eu-plastic-packaging:what-would-have-to-change-for-this-to-happen (0.55): The scenario narratives came out of a stakeholder workshop in Brussels in December 2025. R2 assumes deposit return systems for reusable bottles develop alongside those for single-use, and that refill-at-home and refill-on-the-go schemes keep expanding. Reusable trays appear only where plausible — mono-material trays that need no glue seal, such as berry punnets and takeaway containers. Flexible packaging and film never become meaningfully reusable. R3 is deliberately modest. Packaging has been getting lighter for twenty years, driven by manufacturers' costs rather than policy, and that trend appears to have plateaued in the late 2010s — higher recycled content and reusability both work against further weight reduction. So R3 assumes no breakthrough, only that today's lighter designs become standard."
+  ]
+ },
+ {
+  "id": "n.s14.1",
+  "q": "How sure are the studies that coal has to go by 2040?",
+  "read": {
+   "status": "ok",
+   "answer": "**The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes.** The study’s guide cites about −50% for 1.5°C.); The same by 2050: −116% (Past −100% means net negative: more removed than emitted.); Coal by 2030: −86% (Oil by then: −18%. [2]",
+   "quotes": [
+    "EU path to net zero: The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes.",
+    "What does the NDC LTT pathway ask of the EU’s energy system?: The study’s guide cites about −50% for 1.5°C.); The same by 2050: −116% (Past −100% means net negative: more removed than emitted.); Coal by 2030: −86% (Oil by then: −18%."
+   ],
+   "ms": 5303,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (other): “This is a research result, not a legal target.”"
+   ],
+   "tokens": {
+    "input": 1016,
+    "output": 135
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 3796
+  },
+  "passages": [
+   "study:net-zero:checked-on-clean-power-date (0.67): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "page:checked-eu-2040-target (0.56): The study pages here do not describe an EU climate target for 2040. The nearest finding is about electricity: one study concludes that the EU should make its power sector carbon-free by 2040 to reach its climate goals. That is a research result, not a target in law. For a year such as 2040, ask for the EU's emissions and I can show what the models give.",
+   "page:checked-years (0.27): Most results run to 2050 and some to 2100. Several studies start from 2005 or 2010. The early years are there to anchor the models, so for past emissions use an official statistic. A study's page gives its own span.",
+   "concept:stranded-assets (0.33): Stranded assets lose value, or turn into liabilities, because the income expected from them changes unexpectedly. Causes include innovation, changes in the business environment, and new public rules at home or abroad. In climate studies the term often refers to fossil fuel plants, mines or reserves that close or stay unused before the end of their planned life. Models can show this when plants retire early or run far less than planned.",
+   "story:what-does-the-ndc-ltt-pathway-ask-of-the-eu-s-en:iam-compact-behavioural-change-2 (0.48): CO₂ from energy and industry, 2030: −40% (Against 2020. The study’s guide cites about −50% for 1.5°C.); The same by 2050: −116% (Past −100% means net negative: more removed than emitted.); Coal by 2030: −86% (Oil by then: −18%. Gas: −35%.); Of transport energy is electric in 2050: 24% (From 1.6% in 2020.)",
+   "study:decarb-potentials:rq3-how-do-different-citizen-groups-energy-consu-3 (0.36): Fossil fuels like lignite and oil are set to be completely phased out by 2028 and 2040, although natural gas will still contribute approximately 5.2 GW, supported by Carbon Capture and Storage (CCS) technology. In the “Cluster 1” scenario, which represents citizens with the lowest energy expenditures in both the housing and mobility sectors and higher climate awareness, total capacity additions by 2050 are projected to be the smallest, reaching only 94.3 GW. Here, RES capacity is the lowest among all scenarios, totaling 56.6 GW by 2050."
+  ]
+ },
+ {
+  "id": "n.s16.1",
+  "q": "Why does the Polish cement study talk about pipelines?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study says pipelines would let Poland become a net exporter of low-carbon clinker.** Without pipelines, Poland's cement industry would spend more on decarbonisation. [2] The study used a workshop in Silesia to model Poland's cement sector. [3]",
+   "quotes": [
+    "Decarbonising the Polish cement sector: With pipelines, Poland can become a net exporter of low-carbon clinker.",
+    "Decarbonising the Polish cement sector: A closer view of Poland shows that without CO₂ pipelines and storage, the same transformation would cost more rather than less. Cement is among the hardest industrial materials to decarbonise, for a reason that has nothing to do with fuel.",
+    "Decarbonising the Polish cement sector: This study draws its regional grounding from Silesia, where a TRANSIENCE stakeholder workshop was held in March 2026. Silesia hosts only one integrated cement plant, with others in adjacent regions, but the sector works as a proxy for decentralised heavy industry: unavoidable process emissions, high capital costs, and dependence on national transport and feedstock networks."
+   ],
+   "ms": 5739,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: Its number belongs to another place. “Poland's cement output drops to 4.8 Mt by 2040 without pipelines.”"
+   ],
+   "tokens": {
+    "input": 1064,
+    "output": 165
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study calls carbon transport and storage, not fuel, the real bottleneck.** Source: Decarbonising the Polish cement sector: Main findings [1].",
+   "ms": 1794
+  },
+  "passages": [
+   "study:transience-silesia-case:checked-on-co2-pipelines (0.90): Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million. Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w (0.74): New site-level modelling finds the European cement sector can reach net-negative emissions by 2050, with carbon capture at every kiln. A closer view of Poland shows that without CO₂ pipelines and storage, the same transformation would cost more rather than less. Cement is among the hardest industrial materials to decarbonise, for a reason that has nothing to do with fuel. Alongside combustion emissions, a kiln releases process emissions from calcination itself — heating limestone drives CO₂ out of the rock. No change of energy carrier removes those, and the sector has no other mitigation option, which makes carbon capture and storage a prerequisite rather than one choice among several.",
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w-3 (0.69): This study draws its regional grounding from Silesia, where a TRANSIENCE stakeholder workshop was held in March 2026. Silesia hosts only one integrated cement plant, with others in adjacent regions, but the sector works as a proxy for decentralised heavy industry: unavoidable process emissions, high capital costs, and dependence on national transport and feedstock networks. The workshop's conclusions shaped the analysis. Participants judged that business as usual would rapidly undermine regional competitiveness as EU Emissions Trading System costs escalate, and recommended a systemic modernisation pathway as the baseline.",
+   "study-facts:transience-silesia-case:who-and-when (0.65): The study “Decarbonising the Polish cement sector” comes from the TRANSIENCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2026. Status: preliminary. The study's record on the site was last updated on 2026-08-17.",
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce-2 (0.77): Polish output holds near 9 Mt through 2035 against stable cement demand of 13 Mt. Under the baseline it then drops to 4.8 Mt in 2040 while domestic clinker use stays at 7.3 Mt — the model prefers importing from other European regions to continuing carbon-exposed domestic production while local capture infrastructure is still being built. Under delayed infrastructure that option is less attractive. Because rail and barge logistics make carbon management expensive in Poland, integrating the region into the wider low-carbon supply chain costs more, and the model sustains higher domestic output — 6 Mt in 2040 — despite the carbon exposure.",
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce-3 (0.76): Poland keeps producing because importing became the more expensive of two expensive options. This is where the investment result inverts expectation. By 2040, cumulative capital investment under delayed infrastructure reaches €820 million against €510 million in the baseline — 60% higher, and the premium persists to 2045, at nearly €1,400 million against roughly €1,050 million. Lacking pipelines and onshore storage, the sector cannot substitute local production with cheaper imports, so it front-loads capital into retrofitting kilns with post-combustion capture while depending on sub-optimal logistics. Then it stops."
+  ]
+ },
+ {
+  "id": "n.s18.1",
+  "q": "Which cities could avoid the most CO2 with rooftop solar?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study shows carbon emissions reductions for Aalborg and Copenhagen.** Source: Power to the People transitions in EU cities [1].",
+   "quotes": [
+    "Power to the People transitions in EU cities: We also examined the potential of prosumerism to reduce emissions in Denmark’s residential sector, focusing once more on Aalborg and Copenhagen."
+   ],
+   "ms": 3995,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: It uses a number that its source does not have: 2. “Greece avoids more CO2 with rooftop solar than net metering.” Too little of it is in its source. “Athens has the shortest payback period with net metering.”"
+   ],
+   "tokens": {
+    "input": 1219,
+    "output": 119
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 2925
+  },
+  "passages": [
+   "study:power-people:checked-on-pv-support (0.72): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:power-people:checked-on-pv-payback (0.64): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.41): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:power-people:what-are-the-potential-economic-and-environmenta-5 (0.64): Fragmented World: Net metering payback period (years): 1.9; FiT payback period (years): 4.5. Look at the future NPV of the investment under the different “future-world” narratives in the following figures. We also examined the potential of prosumerism to reduce emissions in Denmark’s residential sector, focusing once more on Aalborg and Copenhagen. Our analysis sheds light on how much carbon emissions a 3 kWp rooftop PV system could prevent by 2050, and its results reveal notable differences between the two cities. Variations in solar productivity and Denmark’s unique energy mix, shape each city’s decarbonization potential, highlighting the role of local factors and the impact of different future scenarios on emission reductions. Marseille and Paris in France.",
+   "study:decarb-potentials:rq3-how-do-different-citizen-groups-energy-consu-2 (0.42): Solar commercial PV and offshore wind see the greatest growth, each adding about 14 GW by 2050, while electrolyzers and fuel cells are projected to surge with 15.1 GW and 5.6 GW additions, respectively. Utility-scale and rooftop BESS as well as pumped hydro, are also expected to rise substantially, reaching a combined total of 17.1 GW by 2050. Specifically, capacity additions of 12.7 GW of utility-scale BESS, 1.1 GW of rooftop BESS, and 2.3 GW of pumped hydro are expected to take place by 2050 compared to 2025.",
+   "study:energy-systems:what-are-the-potential-socioeconomic-benefits-de-2 (0.39): A key distinction between the “Familiar World” and “Unified World” narratives lies in the profitability of the Decentralized case, which is higher in the “Unified World” due to the faster adoption rate of solar rooftop PV. In the Unified World, the solar rooftop PV adoption follows a logarithmic trend, while in the Familiar World it follows an S-curve trend. This underscores the importance of early citizen action, i.e., those who invest in solar rooftop PV sooner can reap greater socioeconomic benefits. The following figure illustrates the net present value of rooftop solar PV investments over the period 2024-2050 for the “Familiar World”, “Unified World”, and “Fragmented World” narratives."
+  ]
+ },
+ {
+  "id": "n.m03.1",
+  "q": "What is REMIND used for?",
+  "read": {
+   "status": "ok",
+   "answer": "**REMIND-MFA is a model by PIK that provides material demands and flows for the integrated assessment model REMIND.** Source: REMIND-MFA [1].",
+   "quotes": [
+    "REMIND-MFA: It is designed to provide material demands and flows for the integrated assessment model REMIND."
+   ],
+   "ms": 3015,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 804,
+    "output": 72
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**REMIND-MFA is used for studies on circularity in EU passenger cars and circularity in EU plastic packaging.** It is a global dynamic MFA model that covers 12 world regions, including the EU, up to 2100 [2].",
+   "ms": 6091
+  },
+  "passages": [
+   "model-facts:87:who (0.83): REMIND-MFA (Global dynamic MFA model) is developed by PIK. The site gives no model type for it. On IAM PARIS it belongs to TRANSIENCE. Studies here that use it: Circularity in EU passenger cars and Circularity in EU plastic packaging.",
+   "model-facts:87:documentation (0.82): The documentation of REMIND-MFA is on its IAM PARIS page, under the Documentation tab (https://iamparis.eu/models/87?tab=docs). Its parts are: General modelling paradigm.",
+   "model-facts:87:geography (0.76): What the page of REMIND-MFA says about the countries and regions it covers: “REMIND-MFA is a global dynamic MFA model covering 12 world regions – one of them being the EU region - through the year 2100.” The full detail is on that page.",
+   "model:87:overview (0.77): REMIND-MFA (Global dynamic MFA model) is a model by PIK. It is used in TRANSIENCE. Its results are in Circularity in EU passenger cars, Circularity in EU plastic packaging. REMIND-MFA includes top-down prospective material flow analysis (MFA) models for the basic materials cement, plastics, and steel. It is designed to provide material demands and flows for the integrated assessment model REMIND.",
+   "model-facts:87:source-code (0.74): The record of REMIND-MFA on IAM PARIS has no link to source code. The record states no licence, so ask the developers (PIK) for the terms of use.",
+   "study:circularity-in-eu-passenger-cars:how-this-was-modelled-2 (0.61): REMIND-MFA is a global dynamic material flow model covering 12 world regions to 2100. Historical in-use stocks are reconstructed from production and trade statistics; future stocks for non-EU regions are projected from the relationship between per-capita material stocks and GDP per capita. Trade is represented at several life-cycle stages, with import and export shares held at recent historical levels and a global market-clearing step ensuring worldwide imports match exports. Population and GDP follow SSP2; steel history runs to 2022."
+  ]
+ },
+ {
+  "id": "n.m04.1",
+  "q": "How does EnergyPLAN work?",
+  "read": {
+   "status": "ok",
+   "answer": "**EnergyPLAN reaches results by modeling fuel efficient technical systems to lower short term marginal costs.** It simulates the entire energy system in hourly time steps for electricity, heating, cooling, transport, industry and desalination. [2] It models renewable sources like VRES, biomass, and biogas, and includes P2X for heating, liquids and gas. [3]",
+   "quotes": [
+    "EnergyPLAN: How EnergyPLAN (type: Simulation model) reaches its results, in the words of its page: “Can model technical based on reaching fuel efficient results, and can operate market based with the goal of lowering short term marginal costs.”",
+    "EnergyPLAN: EnergyPLAN is an input-output model that simulates the annual operation of the entire energy system in hourly time steps. It includes electricity, heating, cooling, transport, industry and desalination demands.",
+    "EnergyPLAN: Modelling of various types of renewable sources including VRES, biomass and biogas. Models P2X, both for heating, liquids and gas."
+   ],
+   "ms": 3878,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 834,
+    "output": 149
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**EnergyPLAN is a simulation model that operates in hourly time steps to simulate the entire energy system.** It can reach fuel efficient results and lower short term marginal costs [2]. It covers electricity, heating, cooling, transport, industry and desalination [1].",
+   "ms": 6049
+  },
+  "passages": [
+   "model-facts:22:solution (1.00): How EnergyPLAN (type: Simulation model) reaches its results, in the words of its page: “Can model technical based on reaching fuel efficient results, and can operate market based with the goal of lowering short term marginal costs.”",
+   "model:22:overview (0.93): EnergyPLAN is a model of the type “Simulation model” by Sustainable Energy Planning Group, Aalborg University. It is used in IAM COMPACT. Its results are in Enhancing renewable energy system metrics. EnergyPLAN is an input-output model that simulates the annual operation of the entire energy system in hourly time steps. It includes electricity, heating, cooling, transport, industry and desalination demands. For production it includes various types of power plants, variable renewable energy sources and combined heat and power plants. The main focus is to be able to simulate smart energy systems, and therefore includes modelling of electricity, district heating and gas grids. It allows for many types of P2X applications both for heating, gas and liquid fuels.",
+   "model-facts:22:time (0.86): What the page of EnergyPLAN says about its time steps and the years it covers: “EnergyPLAN is an input-output model that simulates the annual operation of the entire energy system in hourly time steps.”",
+   "model:22:key-features (0.88): Hourly modelling of the entire energy system in a year. Keeps track of storages, and makes sure that it can be used. Modelling of various types of renewable sources including VRES, biomass and biogas. Models P2X, both for heating, liquids and gas. Graphical user interface. Large modelling community on energyplan.eu. Models district heating at various levels. Models the links between electricity, heating, transport and industry.",
+   "study:study-2:methods-and-key-findings (0.65): To address the research question, the European energy system is modelled with the EnergyPLAN tool, a deterministic hourly simulation model for modelling of complete energy systems i.e., heating and cooling (including district energy solutions), electricity and gas grids, transportation, and infrastructure. Three scenarios for the EU are analysed and compared; the European Commission’s “Baseline 2050” and “1.5 Tech” scenarios based on PRIMES modelling, in addition to a 100% renewable “Smart Energy Europe” scenario. The scenario outputs from EnergyPLAN are then utilized, through the integrated assessment models MARIO and WILIAM, to further assess energy security and resilience, primary energy consumption and electricity generation, alongside upstream supply chain commodity linkages.",
+   "model-facts:22:who (0.85): EnergyPLAN is developed by Sustainable Energy Planning Group, Aalborg University. The site gives its type as: Simulation model. On IAM PARIS it belongs to IAM COMPACT. Studies here that use it: Enhancing renewable energy system metrics."
+  ]
+ },
+ {
+  "id": "n.g04.1",
+  "q": "How do researchers check that models agree?",
+  "read": {
+   "status": "ok",
+   "answer": "**Several models get the same question and assumptions, and if they agree, we can be more confident in the result.** Check if several models agree on the same scenario, as a wide spread means the answer depends on the model. [2] Compare like with like: same variable, region, unit, year, and scenarios with comparable definitions. [3] Check that scenarios mean the same, as differences often come from scenario design rather than model behaviour. [4]",
+   "quotes": [
+    "Model comparison: In a model comparison, several models get the same question and the same main assumptions. If they agree, we can be more confident in the result.",
+    "Results: Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status.",
+    "Comparing results across studies: To compare results from different studies, compare like with like: the same variable, region, unit and year, and scenarios with comparable definitions.",
+    "Results: Check first that the scenarios mean the same: differences between studies often come from how a scenario was designed rather than from the models."
+   ],
+   "ms": 4533,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 827,
+    "output": 179
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Researchers check that models agree by running several models on the same scenario and seeing if they give similar results.** If they agree, the result is more reliable; if not, it shows which assumptions matter [2].",
+   "ms": 4798
+  },
+  "passages": [
+   "page:checked-disagree (0.91): Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers. Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+   "concept:model-comparison:plain (0.91): In a model comparison, several models get the same question and the same main assumptions. If they agree, we can be more confident in the result. If they do not agree, we learn which assumptions matter.",
+   "page:checked-trust (0.59): Trust them as careful “what if” calculations, not as measurements or forecasts. Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+   "concept:why-models-differ:plain (0.84): Models are built in different ways, so the same question can have different answers. They may assume other costs, include other technologies or decide in another way. A wide range is not a mistake: it shows what we do not know for sure.",
+   "glossary:comparing-results-across-studies:comparing-studies-compare-studies-comparing-resu (0.65): To compare results from different studies, compare like with like: the same variable, region, unit and year, and scenarios with comparable definitions. Check whether results are harmonised, which model versions were used and how each study defines its scenarios; differences between studies often reflect scenario design rather than model behaviour.",
+   "page:checked-compare-studies (0.65): Two studies can differ and both be sound, so compare like with like: the same variable, region, unit and year. Check first that the scenarios mean the same: differences between studies often come from how a scenario was designed rather than from the models. Then check which model versions ran and whether the results were harmonised to common historical data."
+  ]
+ },
+ {
+  "id": "n.g05.1",
+  "q": "What is the difference between current policies and pledges?",
+  "read": {
+   "status": "ok",
+   "answer": "**Current policies scenario assumes only climate policies already implemented are in place and no further policies are added.** Pledges that have not been turned into policy are left out of current policies scenarios. [2] Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept. [3]",
+   "quotes": [
+    "Current policies scenario: A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added.",
+    "Current policies scenario: A current policies scenario follows climate policies that are already in force and shows where they lead. Pledges that have not been turned into policy are left out, or appear in a separate scenario.",
+    "Post-Glasgow targets: Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept."
+   ],
+   "ms": 4752,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 954,
+    "output": 155
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**A current policies scenario uses only climate policies that are already in force.** Pledges are promises made by countries that have not yet been turned into law [1]. The difference is that current policies are laws that are active now, while pledges are promises that are not yet laws [1].",
+   "ms": 6471
+  },
+  "passages": [
+   "glossary:current-policies-scenario:current-policies-current-policy-current-policies (0.92): A current policies scenario assumes that only climate policies already implemented are in place and that no further policies are added. It differs from an NDC scenario, which also includes pledged but not yet implemented targets, and from a baseline, which assumes no (or no new) climate policy.",
+   "concept:current-policies-scenario (0.86): A current policies scenario follows climate policies that are already in force and shows where they lead. Pledges that have not been turned into policy are left out, or appear in a separate scenario. The cut-off date matters: a study from an earlier year does not know later laws. Studies also differ in how they continue policies after their end date. On IAM PARIS, scenario names with CP or CurPol usually stand for current policies.",
+   "study:post-glasgow:checked-on-pledge-gap (0.91): Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept. In 2030 the gap is smaller: 33 to 38 Gt with existing policies and 30 to 33 Gt if countries meet their 2030 targets. The study compares policies legislated before the Glasgow climate summit with what countries promised there, in four models.",
+   "concept:current-policies-scenario:plain (0.68): A current policies scenario asks where we end up if countries keep the climate rules they already have and add little or nothing. It leaves out promises that are not yet law. It is useful to see how far away the targets still are.",
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.74): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+   "study:world-headed:checked-on-warming (0.71): Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study. That is the middle result for each case, from a study that ran several models. Keeping national pledges gives lower temperatures than current policies, but the Paris Agreement asks for well below 2 °C. These are model results for given assumptions, not forecasts."
+  ]
+ },
+ {
+  "id": "r.s04.1",
+  "q": "Is green hydrogen cheaper than blue in the studies?",
+  "read": {
+   "status": "ok",
+   "answer": "**Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here.** Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. [2] Most hydrogen production in 2030 is expected to be grey. [3] Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. [4]",
+   "quotes": [
+    "Where is the EU headed?: Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here.",
+    "Industrial transformation: Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds.",
+    "Where is the EU headed?: Most hydrogen production in 2030 is expected to be grey.",
+    "Decarbonising the Port of Rotterdam: Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045."
+   ],
+   "ms": 5527,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 976,
+    "output": 189
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 2634
+  },
+  "passages": [
+   "study:eu-headed:checked-on-hydrogen-eu (0.64): Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here. Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050.",
+   "study:industrial-transf:checked-on-green-iron (0.55): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:eu-headed:what-is-the-future-of-hydrogen-in-the-eu-2 (0.51): Brown hydrogen is produced via coal gasification, grey hydrogen is from natural gas, blue hydrogen uses CCS technologies for the greenhouse gases produced via grey hydrogen and green hydrogen production uses renewable energy. For a more detailed analysis on Hydrogen Production see the European Commission's communication. Most hydrogen production in 2030 is expected to be grey. By 2050, models show conversion to blue hydrogen, underpinning the increase of natural gas in the energy system with reliance on CCS technologies. These findings indicate that current policies are not enough to drive a complete change from grey to green hydrogen in EU by 2050.",
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.71): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "study:study-6:checked-cheap-finance (0.33): The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive. Its text does not say how much it helps; the figures are on its Data page.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.39): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper."
+  ]
+ },
+ {
+  "id": "r.s06.1",
+  "q": "Who loses if the EU puts limits on steel trade?",
+  "read": {
+   "status": "ok",
+   "answer": "**The EU steel industry may not fall below 2019 levels under the independence scenario.** Defending domestic production changes who absorbs the cut, not how big it is. [2] Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. [3] In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025. [4]",
+   "quotes": [
+    "Implications of EU steel industry relocation: This is reflected by the assumption that the steel production levels of the EU may not fall below its 2019 levels.",
+    "Circularity in EU passenger cars: Defending domestic production changes who absorbs the cut, not how big it is.",
+    "Industrial transformation: Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds.",
+    "Implications of EU steel industry relocation: In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025."
+   ],
+   "ms": 4799,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1062,
+    "output": 181
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1061
+  },
+  "passages": [
+   "study:study-4:scenario-design-4 (0.56): Independence: Short description: Similar to the other two scenarios, the Strategic independence scenario also builds on the NDC_LTT scenario developed in Study 1. It reflects a world in which considerations of resilience and national security are high on the agenda of the EU. This is reflected by the assumption that the steel production levels of the EU may not fall below its 2019 levels. There are no limits to imports or exports, but whereas total domestic production declines in the NDC_LTT scenario as a response to ETS pricing, in this scenario it remains constant. The scenario therefore puts limits to both carbon leakage and the renewables pull effect.",
+   "study:circularity-in-eu-passenger-cars:the-saving-is-absorbed-before-it-reaches-the-ste-3 (0.65): Against normal year-to-year variation in EU steel trade, that is indistinguishable from noise. Defending domestic production changes who absorbs the cut, not how big it is. We also ran a protective variant in which EU production of intermediate steel is held on its baseline path and the whole demand reduction is pushed onto trade instead. It helps in relative terms: net imports fall by around 0.40 Mt instead of 0.03 Mt. But that is a tenfold improvement on a very small number, and it stays well under 1% of demand. Within that variant, the choice between cutting imports and expanding exports changes the composition of trade but leaves net imports identical.",
+   "study:industrial-transf:checked-on-green-iron (0.60): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:study-4:scenario-design-3 (0.61): CBAM: Short description: The CBAM scenario is identical to the NDC_LTT scenario except that it adds some core features of the carbon border adjustment mechanism (CBAM) that is currently introduced by the EU (European Union 2023). In this scenario, steel imports to the EU are penalised based on their CO2 footprint starting in 2025. This allows the EU to apply the ETS price to carbon emissions from steel imports and signal a preference for low-carbon steel imports. The scenario therefore limits carbon leakage related to steel imports but does not put constraints on the renewables pull effect.",
+   "study:circularity-in-eu-passenger-cars:europe-s-steel-dependence-sits-upstream-and-it-i-2 (0.65): The EU has been a persistent net importer since 2014, taking in 47.2 Mt in 2022 against exports of 20.7 Mt. And the gap widens: total EU steel demand rises from 118.7 Mt in 2022 to 150.9 Mt in 2050, driven mainly by construction, machinery and appliances rather than by cars. Imports rise to 56.4 Mt, exports to 29.9 Mt, leaving net imports steady at 24–26 Mt. So Europe's real exposure is upstream, in the raw material rather than the finished car. That contrast is what makes the trade results turn out the way they do. Chart 3 — \"Europe's steel import gap is upstream, not in finished goods\" Sankey diagram of EU27+1 steel flows in 2022.",
+   "study:circularity-in-eu-plastic-packaging:europe-s-pet-packaging-can-become-more-circular-2 (0.42): This is the argument we explore in this study by asking a specific question: what effect can circularity strategies actually have on EU trade flows and industrial resilience? We tested that question on PET — the plastic in drinks bottles and food trays. It is an unusually clean test, because in Europe PET is essentially a packaging polymer: packaging accounts for around 99% of EU PET demand. Circular measures here act on almost the entire system, not a corner of it. That matters, because the companion study on steel in passenger cars found the opposite: cars were too small a share of steel demand for even ambitious circularity to shift Europe's import position. PET is not subject to that limitation."
+  ]
+ },
+ {
+  "id": "r.s10.1",
+  "q": "Can carbon capture save the cement industry?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. In the Basque Country, carbon capture outperforms other methods for cement.** Without pipelines, carbon capture costs more for Poland's cement industry. [2]",
+   "quotes": [
+    "Industrial decarbonisation in the Basque Country: What it does show is a clear ranking between two capture strategies: separating calcination so that process CO₂ is captured as a nearly pure stream — the Leilac calciner with carbon capture — outperforms post-combustion capture on a conventional cyclone calciner, regardless of the electricity and CO₂ price.",
+    "Decarbonising the Polish cement sector: New site-level modelling finds the European cement sector can reach net-negative emissions by 2050, with carbon capture at every kiln. A closer view of Poland shows that without CO₂ pipelines and storage, the same transformation would cost more rather than less."
+   ],
+   "ms": 4918,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: Its number belongs to another place. “Yes, carbon capture can reduce Poland's cement emissions to negative levels by 2050.”"
+   ],
+   "tokens": {
+    "input": 978,
+    "output": 128
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1457
+  },
+  "passages": [
+   "study:transience-silesia-case:checked-on-co2-pipelines (0.88): Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million. Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck.",
+   "study:transience-silesia-case:checked-on-cement-zero (0.95): Europe's cement industry can go below zero: in one study its net CO2 emissions fall from 97 million tonnes in 2025 to minus 16 million by 2050. That needs carbon capture at every kiln, and CO2 pipelines and storage built on time. The balance drops below zero because CO2 from waste biomass is captured too. The industry would use about 15% more energy.",
+   "study:transience-basque-case:cement-no-single-technology-is-sufficient (0.68): Cement is where the screening step is least able to answer on its own, because fuel switching alone cannot eliminate process emissions and the necessary technology combinations are hard to represent in a marginal cost comparison. What it does show is a clear ranking between two capture strategies: separating calcination so that process CO₂ is captured as a nearly pure stream — the Leilac calciner with carbon capture — outperforms post-combustion capture on a conventional cyclone calciner, regardless of the electricity and CO₂ price. The optimisation sets out a staged pathway. Around 2030 the model invests in a new burner and switches the fuel mix towards biomass and natural gas.",
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w (0.83): New site-level modelling finds the European cement sector can reach net-negative emissions by 2050, with carbon capture at every kiln. A closer view of Poland shows that without CO₂ pipelines and storage, the same transformation would cost more rather than less. Cement is among the hardest industrial materials to decarbonise, for a reason that has nothing to do with fuel. Alongside combustion emissions, a kiln releases process emissions from calcination itself — heating limestone drives CO₂ out of the rock. No change of energy carrier removes those, and the sector has no other mitigation option, which makes carbon capture and storage a prerequisite rather than one choice among several.",
+   "concept:ccs:plain (0.38): Carbon capture and storage means catching carbon dioxide at a factory or power plant before it reaches the air. The gas is then transported and stored for the long term. It stops new emissions, but it does not clean up what is already in the air.",
+   "concept:ccs (0.38): Carbon capture and storage separates carbon dioxide from industrial or energy-related sources, treats and compresses it, and transports it to a place where it is stored for the long term. On its own it lowers emissions and does not remove carbon dioxide from the atmosphere. Removal is possible when it is combined with bioenergy (BECCS) or with capture directly from the air (DACCS). Some scenarios on IAM PARIS limit CCS to test how much a pathway depends on it."
+  ]
+ },
+ {
+  "id": "r.s13.1",
+  "q": "Will China's emissions peak before 2030?",
+  "read": {
+   "status": "ok",
+   "answer": "**China's emissions peak before 2030 as it is on the critical stage of energy transformation reform and meeting its NDC target for 2030.** The model classifies end-use energy demand into four sectors for analysis. [2] The model simulates renewable energy storage and peaking demand. [3] Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030. [4]",
+   "quotes": [
+    "China-MORE: China is on the critical stage of its energy transformation reform and meeting its NDC target for 2030.",
+    "China-MORE: The demand for end-use energy services pertaining to the Chinese regional model is classified into four major sectors, namely the industrial sector, the transportation sector, the building sector (commercial/residential sector), and the agricultural sector and others, according to segments.",
+    "China-MORE: Construct a power supply and demand module to simulate the future energy storage and peaking demand of large-scale deployment of renewable energy by portraying the power output curve and power demand curve of wind and other renewable energy sources.",
+    "Post-Glasgow targets: Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030."
+   ],
+   "ms": 4936,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1006,
+    "output": 180
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 800
+  },
+  "passages": [
+   "model:9:mitigation-and-adaptation-measures-and-technolog (0.55): China is on the critical stage of its energy transformation reform and meeting its NDC target for 2030. As a technology-rich model, and like other bottom-up models, mitigation/adaptation measures and technologies can be reflected by constraints for commodities and processes. Referring to the “five-year plan” series, detailed emission standard and mitigation technologies are reported for each sector, especially for final demand sectors. Demand for end-use energy services is the basis of analysis of the bottom-up energy model. Useful energy provided by end-use energy equipment satisfying demand for end-use energy for the current year is a prerequisite for analysis of energy system optimisation.",
+   "model:9:key-features-2 (0.48): Construct a power supply and demand module to simulate the future energy storage and peaking demand of large-scale deployment of renewable energy by portraying the power output curve and power demand curve of wind and other renewable energy sources. Based on the data base of CHINA-MORE model, we build a module for non-CO2 greenhouse gas emissions such as methane, nitrous oxide, and fluorinated gases, and update the simulation of non-CO2 greenhouse gas emission mechanisms based on the latest literature to expand the CO2 greenhouse gas emission reduction technology library and establish a multi-greenhouse gas emission reduction Optimization module. Establish an uncertainty analysis module to facilitate the analysis of the impact of key parameters of key technologies on the achievement of climate policy goals.",
+   "study:post-glasgow:what-is-the-trajectory-of-global-fossil-co2-emis (0.47): Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030. If this trend is followed beyond 2030, emissions are further reduced to 24-30 Gt by 2050. Emission reductions are much stronger if countries follow the targets of their NDCs, reaching 30-33 Gt by 2030 and 19-23 Gt by 2050. Alternatively, if countries follow their Glasgow pledges post-2030 after reaching their NDC goals, the global emissions for 2050 will be further reduced to a range of 10-13 Gt. CP_EI: Current Policy until 2030 (before Glasgow), extrapolated with the same average emissions intensity of GDP to 2050.",
+   "model:40:drivers-of-energy-and-other-ghg-emitting-service-2 (0.65): Based on various sources (Zeng et al., 2013), the model assumes that the total population of China will gradually increase from 1.36 billion in 2010 to 1.433 billion by 2020, peak by 2025-2030, and thereafter decrease to 1.385 billion by 2050. The urbanisation rate of China reached 54.77% in 2014; the rate will reach 58.2% in 2020, 67.1% in 2030, and 75.2% in 2050. These assumptions can be varied in light of updated socioeconomic projection information.",
+   "model:9:key-policies-that-can-be-addressed (0.41): Through different scenario combination design, the problems of China's energy consumption, GHG emission and emission reduction cost are studied. China-MORE model provides an important research tool for China's medium and long-term low emission development strategy, and also helps to analyze the gap between China's current emission reduction efforts and the goal of carbon neutrality.",
+   "study:decarb-potentials:rq4-how-do-different-citizen-groups-energy-consu-5 (0.43): However, in the short term (i.e., 2025-2030) when the power generation from gas is at its peak, the amount of electricity required from the mobility sector is much less than the amount required from the housing sector due to the exponential patterns of mobility demand by 2050. Thus, this scenario leads to lower short-term consumption of gas in the short-term and thus a lower total carbon footprint in the power sector. Regarding “Cluster 3” scenario, its total cumulative carbon emissions between 2025 and 2050 are projected to be the closest to those of the“BAU” scenario among all examined scenarios."
+  ]
+ },
+ {
+  "id": "r.s15.1",
+  "q": "How expensive is it to electrify glass furnaces?",
+  "read": {
+   "status": "ok",
+   "answer": "**Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.** Hybrid electrification is the most competitive option, at abatement costs below 50 €/t CO₂ — and under the assumed prices, combining it with natural gas can produce negative abatement costs, meaning it is cheaper than the conventional furnace. [2] Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime. [3]",
+   "quotes": [
+    "Industrial decarbonisation in the Basque Country: Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100.",
+    "Industrial decarbonisation in the Basque Country: Hybrid electrification is the most competitive option, at abatement costs below 50 €/t CO₂ — and under the assumed prices, combining it with natural gas can produce negative abatement costs, meaning it is cheaper than the conventional furnace.",
+    "Industrial decarbonisation in the Basque Country: Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime."
+   ],
+   "ms": 3814,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 951,
+    "output": 153
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Hybrid electrification is the most competitive option, at abatement costs below 50 €/t CO₂ — and under the assumed prices, combining it with natural gas can produce negative abatement costs, meaning it is cheaper than the conventional furnace.** Source: Industrial decarbonisation in the Basque Country: Glass: hybrid furnaces arrive early, full electrification later [1].",
+   "ms": 1213
+  },
+  "passages": [
+   "study:transience-basque-case:checked-on-glass-electric (1.00): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:transience-basque-case:glass-hybrid-furnaces-arrive-early-full-electrif (0.69): The screening step is unambiguous for glass. Hybrid electrification is the most competitive option, at abatement costs below 50 €/t CO₂ — and under the assumed prices, combining it with natural gas can produce negative abatement costs, meaning it is cheaper than the conventional furnace. The advantage comes not only from substituting electricity for gas but from the efficiency gain of the hybrid furnace design itself. The optimisation agrees, and adds timing. Furnace lifetimes are short at 15 years, so the model captures reinvestment in 2030 and 2035 and again in 2045 and 2050.",
+   "study:transience-basque-case:glass-hybrid-furnaces-arrive-early-full-electrif-2 (0.58): Full electrification becomes more attractive in the long run, but only above a CO₂ price of roughly 100 €/t, and depends on assumed technology maturity, capital cost and lifetime. Carbon capture enters from 2040 to address both energy-related and process emissions, bringing the modelled glass sites close to carbon-neutral production. The energy mix shifts accordingly. Electricity demand rises from around 0.14 million GJ a year in 2025 to around 0.86 million GJ from 2040, while natural gas falls from around 1.59 million GJ to around 0.17 million GJ over the same period. Glass: investment follows the furnace reinvestment cycle. Investments, emissions, and energy demand to 2050 in the glass sector in the Basque Country.",
+   "study:transience-basque-case:checked-findings (0.51): In glass making, furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100 per tonne. Paper mills use no natural gas from 2035: heat pumps and biomass replace it. In cement no single technology is enough: plants first change fuel, then add carbon capture in steps from about 2035.",
+   "study:transience-germany-case:checked-electricity-prices (0.22): Chemical recycling does not raise electricity prices in Germany: the extra demand is too small for the German power system, and electricity prices fall in every scenario as cheap solar and wind power grow.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.19): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper."
+  ]
+ },
+ {
+  "id": "r.s16.1",
+  "q": "Do richer countries borrow more cheaply for clean energy?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive.** Source: Cost of capital evolution effects on regional mitigation pathways [1].",
+   "quotes": [
+    "Cost of capital evolution effects on regional mitigation pathways: The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive."
+   ],
+   "ms": 4542,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 969,
+    "output": 99
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1560
+  },
+  "passages": [
+   "study:study-6:checked-cheap-finance (0.85): The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive. Its text does not say how much it helps; the figures are on its Data page.",
+   "study:covid-rec:checked-on-stimulus (0.55): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic.",
+   "study:transience-rotterdam-case:checked-on-relocated-chemicals (0.32): In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly.",
+   "study:study-2:checked-on-eu-independence (0.39): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study:net-zero:checked-on-clean-power-date (0.38): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "study:energy-systems:how-does-citizen-participation-in-the-power-sect-4 (0.44): The difference in solar and wind capacity growth between the two cases is also influenced by varying levels of electricity imports, which are higher in the Centralized case. Additionally, supply-side flexibility reaches 28 GW in the Centralized case (including 8.4 GW utility BESS, 0.4 GW rooftop BESS, 3 GW pumped hydro, and 16.2 GW electrolyzers), and 45.9 GW in the Decentralized case (28 GW utility BESS, 2.7 GW rooftop BESS, 3.1 GW pumped hydro, and 12.1 GW electrolyzers). These results show that the Centralized case requires lower short-term flexibility and higher long-term flexibility compared to the Decentralized case."
+  ]
+ },
+ {
+  "id": "k.m10.1",
+  "q": "Does WILIAM look at health?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. WILIAM has indicators for SDG 3 Good health and well-being: PM2.5 emissions, Annual premature deaths, Years of life lost.** The module considers health impacts, including how energy transitions affect migration and health. [2]",
+   "quotes": [
+    "WILIAM: WILIAM has indicators or outputs for 11 of the 17 Sustainable Development Goals: SDG 2 Zero hunger (Land for food, Food availability, Food requiremets and 3 more); SDG 3 Good health and well-being (PM2.5 emissions, Annual premature deaths, Years of life lost); SDG 5 Gender equality (Labour force participation rates, Gender wage gap); SDG 6 Clean water and sanitation (Water…",
+    "WILIAM: It considers how transitions in the energy system impact society in terms of inequality, migration and health, differentiating between gender and age cohorts, but also how demographic change alters energy demand."
+   ],
+   "ms": 4629,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 905,
+    "output": 109
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**WILIAM covers health indicators as part of SDG 3 Good health and well-being.** It includes PM2.5 emissions, annual premature deaths, and years of life lost [1].",
+   "ms": 3023
+  },
+  "passages": [
+   "model:62:sustainable-development-goals (0.66): WILIAM has indicators or outputs for 11 of the 17 Sustainable Development Goals: SDG 2 Zero hunger (Land for food, Food availability, Food requiremets and 3 more); SDG 3 Good health and well-being (PM2.5 emissions, Annual premature deaths, Years of life lost); SDG 5 Gender equality (Labour force participation rates, Gender wage gap); SDG 6 Clean water and sanitation (Water scarcity, Water exploitation, Proportion of population using safely managed drinkng water services and 5 more); SDG 7 Affordable and clean energy (%renewable energy in the total energy consumption, Energy intensity, Share of electrified Final Energy and 1 more); SDG 8 Decent work and economic growth (Labour force participation rates, Unemployment rates,",
+   "model-facts:62:does-not-cover (0.76): Topics that WILIAM does not cover according to its record in the model catalogue of IAM PARIS: Sulphur oxides, Nitrogen oxides, Ammonia, CO and VOCs. Its page also shows gaps inside the topics it does cover.",
+   "model-facts:62:covers-socio-economics (0.72): Of the socio-economic topics listed in the model catalogue of IAM PARIS, WILIAM covers 7 of 7: Demography, GDP, Employment, Investment, Public finances, Economic activity, Incomes. This is what the modelling team recorded.",
+   "model:62:socioeconomic-dimensions (0.56): The module that covers \"population and society\" focuses on the various feedbacks between energy, environment, climate change and human society and well-being. It considers how transitions in the energy system impact society in terms of inequality, migration and health, differentiating between gender and age cohorts, but also how demographic change alters energy demand. Several UN Sustainable Development Goals (SDGs) are modelled to assess the attainment of the SDGs under different scenarios. In addition, population is modelled dynamically in WILIAM and will evolve in line with key endogenous socioeconomic and environmental variables. WILIAM will consider inequality and health, migration, planetary boundaries, and climate and gender.",
+   "model-facts:62:documentation (0.71): The documentation of WILIAM is on its IAM PARIS page, under the Documentation tab (https://iamparis.eu/models/62?tab=docs). Its parts are: Key features, Climate module and emissions granularity, Socioeconomic dimensions and Economic rationale and model solution.",
+   "model-facts:62:who (0.70): WILIAM (\"Within limits\" Integrated Assessment Model) is developed by LOCOMOTION Project consortium. The site gives its type as: IAM, Simulation, System Dynamics, Input Output tables. On IAM PARIS it belongs to IAM COMPACT. Studies here that use it: Enhancing renewable energy system metrics, Implications of EU steel industry relocation and Behavioural changes for climate policy."
+  ]
+ }
+]

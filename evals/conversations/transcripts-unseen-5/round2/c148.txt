@@ -1,0 +1,52 @@
+c148 energy consultant on /analysis
+
+1> how do i make a chart here with 3 scenarios for EU electricity
+  want: Steps for making a chart on the Analysis page: choose data or study, region, variable and scenarios.
+[answer 12999ms] **Open the Studio, choose New chart, then pick a study and a variable.** In the builder, select the EU as the headline geography and the Member States as regions. [2] Choose Range for the chart type to show one line per scenario with median models. [3]
+  sources: Studio | Building an insight page | Studio chart guide
+  next: CO2 emissions in EU | What data does IAM PARIS have?
+  read as: data | trend | charting electricity | EU | - | - | -   [The model wrote: tool | - | charting electricity | EU | - | - | -]
+
+2> just tell me then, electricity generation from solar in EU 2040
+  want: Solar electricity generation in the EU in 2040 with unit, scenario, model(s) and study.
+[result 1975ms] **Solar electricity generation in the EU grows about fivefold between 2020 and 2040 under current policies, but models differ widely.** Across six models, the median goes from 0.52 to 2.6 EJ a year [1]. Results for 2040 run from 0.98 (NEMESIS) to 5.1 EJ (ICES).
+  chart: Solar electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Solar electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the electricity generation from solar in EU 2040, according to the study “Power to the People transitions in EU cities”?} | Which model is highest in 2040? {Which model gives the highest solar electricity generation in the EU in 2040?} | How far do the models agree? {How far do the models agree on solar electricity generation in the EU?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | trend | solar electricity generation | EU | - | - | 2040   [The model wrote: data | trend | solar electricity generation | EU | - | - | 2040]
+
+3> sorry i meant wind. and 2030 also
+  want: Wind (not solar) generation in the EU for both 2040 and 2030, with unit and scenario.
+[result 2333ms] **Wind electricity generation in the EU grows by about 26% between 2030 and 2040 under current policies, but models differ widely.** Secondary energy is energy produced by converting primary energy, such as electricity, refined fuels, hydrogen or district heat. Across six models, the median goes from 3.1 to 3.9 EJ a year [1]. Results for 2040 run from 1.9 (NEMESIS) to 8.4 EJ (TIAM).
+  chart: Wind electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Wind electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030 to 2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the electricity generation from wind in EU in 2030 and 2040, according to the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”?} | Which model is highest in 2040? {Which model gives the highest wind electricity generation in the EU in 2040?} | How far do the models agree? {How far do the models agree on wind electricity generation in the EU?}
+  read as: data | trend | wind electricity generation | EU | - | - | 2030-2040   [The model wrote: data | trend | wind electricity generation | EU | - | - | 2030-2040]
+
+4> in TWh please
+  want: The same wind figures in TWh; if converted from EJ, correct (1 EJ is about 277.8 TWh).
+[result 6750ms] **Wind electricity generation in the EU grows by about 26% between 2030 and 2040 under current policies, but models differ widely.** This is not measured in energy, so it cannot be given in TWh.
+
+Across six models, the median goes from 3.1 to 3.9 EJ a year [1]. Results for 2040 run from 1.9 (NEMESIS) to 8.4 EJ (TIAM).
+  chart: Wind electricity generation in the EU exajoules a year 7 lines: E3ME; EU-TIMES; GCAM; ICES; NEMESIS; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Wind electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2030 to 2040
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:wind electricity generation in EU, search:What does the site have on it?, asked:What is the electricity generation from wind in EU in 2030 and 2040 in TWh
+
+5> can i put this chart in a client report, commercial use
+  want: Terms of reuse as the site or the dataset states them (licence, citation), or that the terms are not stated and to ask the team. No invented licence.
+[answer 9855ms] **No page here answers that directly; this is the closest.** The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it. [1] Most study pages state no licence and have no terms page. [1] Ask the team before you republish those. [1]
+  sources: Contact
+  next: Tools with interactive maps | Why do models give different results?
+  read as: (fixed route) focus:wind electricity generation in the EU, search:What does the site have on it?, asked:Can you put this chart in a client report for commercial use?, plan:he

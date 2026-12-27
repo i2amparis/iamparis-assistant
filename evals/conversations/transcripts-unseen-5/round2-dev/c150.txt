@@ -1,0 +1,41 @@
+c150 PhD student, circular economy on /results/transience/circularity-in-eu-passenger-cars/policy_questions
+
+1> which circular measures did they look at
+  want: The circular economy measures for passenger cars modelled in this study.
+[answer 2138ms] **The TRANSIENCE project has 6 published studies on IAM PARIS: “Circularity in EU passenger cars”, “Circularity in EU plastic packaging”, “Circularity in the German chemical industry”, “Industrial decarbonisation in the Basque Country”, “Decarbonising the Polish cement sector”, “Decarbonising the Port of Rotterdam”.** Open the Results page and filter by project to read them. [1]
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Decarbonising the Polish cement sect
+  sources: TRANSIENCE
+  next: Which studies has it published? {Which studies did the TRANSIENCE project publish?} | Which models does it use? {Which models does the TRANSIENCE project use?} | Who funds it? {Who funds the TRANSIENCE project?}
+  read as: (fixed route) focus:Circularity in EU passenger cars, search:What does the site have on it?, asked:Which circular measures did TRANSIENCE look at in EU passenger cars?, plan:
+
+2> how much less steel is needed then in 2050
+  want: Effect of the measures on steel demand or trade by 2050 from the study, with unit or percentage; or says which outcome is published instead.
+[answer 11878ms] **In the trade scenarios, 12-21% of global crude steel is produced from traded green iron in 2050.** Smaller cars would cut steel use in cars by at most 5.5%. [2]
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Industrial transformation | Circularity in EU passenger cars
+  next: What did the study find? {What did the study “Industrial transformation” find?} | Which models did it use? {Which models are in the study “Industrial transformation”?} | Which scenarios? {Which scenarios are in the study “Industrial transformation”?}
+  read as: (fixed route) focus:TRANSIENCE, search:What does the site have on it?, asked:how much less steel is needed then in 2050, plan:numbers, numbers:none, tool:numbers, answer:stud
+
+3> is there the same but for plastic
+  want: The PET plastic packaging study (and possibly the German chemical industry one), with a link.
+[studies 7203ms] **2 studies are about industry, transport, circular economy, plastics and EU; start with “Circularity in EU passenger cars”.** Circular economy measures in passenger cars and their effect on EU steel trade and import dependence.
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions)
+  actions: Open in Results /results?sector=industry,transport&region=eu&tag=circular-economy,plastics
+  next: What did the first one find? {What did the study “Circularity in EU passenger cars” find?} | Studies about steel | Which models did it use? {Which models are in the study “Circularity in EU passenger cars”?}
+  read as: (fixed route) focus:Industrial transformation, search:What does the site have on it?, asked:Is there a study that looks at circular measures for plastic in EU passenger cars?
+
+4> does it use the same models as the cars one?
+  want: Compares models used in the car study and the plastic packaging study; honest if not documented.
+[answer 14414ms] **The study 'Industrial transformation' uses one model: WISEE-EDM.** The study 'Circularity in EU passenger cars' (TRANSIENCE) uses two models: EU MFA and REMIND-MFA. [2] The analysis links two harmonised material flow models for steel. [3]
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  sources: Industrial transformation | Circularity in EU passenger cars | Circularity in EU passenger cars
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Industrial transformation, search:What does the site have on it?, asked:Does the study “Industrial transformation” use the same models as the study “Circu
+
+5> how should I cite the first one in my thesis
+  want: How to cite the passenger cars study (not the plastic one): citation, DOI or where to find it. No invented DOI or authors.
+[answer 2779ms] **Cite “Industrial transformation” like this:** Süheyb Bilici et al. (2024). Global trade of green iron as a game changer for a near-zero global steel industry? A scenario-based assessment of regionalized impacts. Energy and Climate Change. https://doi.org/10.1016/j.egycc.2024.100161 [1]
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: Industrial transformation
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Industrial transformation, search:What does the site have on it?, asked:How should I cite the first study “Industrial transformation” in my thesis?, plan:

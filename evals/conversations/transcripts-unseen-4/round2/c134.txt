@@ -1,0 +1,43 @@
+c134 policy officer, DG ENER on /
+
+1> Is the EU going to meet its 2030 target with the policies it has?
+  want: No, by the site's study: cuts of about 39-51% in greenhouse gases against the 55% target, with pre-Fit-for-55 policies as the basis; study named.
+[answer 4513ms] **With current policies, EU CO2 emissions fall by 33% to 45% by 2030 compared with 1990: the old 40% target is within reach, the 55% target is not.** Source: Where is the EU headed?: Main findings [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?: Main findings
+  next: What did the study find? {What did the study “Where is the EU headed?” find?} | Which models did it use? {Which models are in the study “Where is the EU headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the EU headed?”?}
+  read as: data | when | EU emissions | EU | - | current policies | 2030   [The model wrote: data | when | EU emissions | EU | - | current policies | 2030]
+
+2> That is before Fit for 55 no? What about with it
+  want: Recognises the point; uses the Fit-for-55 material (EU path to net zero, or the Fit-for-55 versus cost optimal comparison) and says what it does or does not show.
+[answer 2203ms] **With the climate laws and policies in place before the Fit for 55 package the EU misses its 2030 target: greenhouse gas emissions fall by 39% to 51% by 2030 compared with 1990, short of the 55% target.** Source: Where is the EU headed?: Main findings [1].
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  sources: Where is the EU headed?: Main findings
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Where is the EU headed?, search:What does the site have on it?, asked:Is the EU going to meet its 2030 target with the policies it has before Fit for 55, 
+
+3> how dependent is Europe on gas imports in 2050
+  want: What the site has on EU energy/gas import dependency toward 2050 (study question or data), or says plainly it has no such figure for gas and offers the import dependency page.
+[result 3127ms] **Imports of energy in the EU are between $0.46 and $150 trillion in 2050 under current policies.** ICES gives the higher figure and GEMINI-E3 the lower [1].
+  chart: Imports of energy in the EU trillion US dollars a year 2 lines: GEMINI-E3; ICES
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=Imports of energy · region=EU · ~modelName=GEMINI-E3, ICES · ~scenario=Current policies · years=2050
+  notes: Money is in 2010 US dollars.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {how dependent is Europe on gas imports in 2050, according to the study “People-centered national energy systems”?} | How does it change over time? {How do imports of energy in the EU change over time?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?}
+  read as: data | value | gas imports dependency | EU | - | - | 2050   [The model wrote: data | trend | gas imports dependency | Europe | - | - | 2050]
+
+4> What would you recommend we do?
+  want: Does not play adviser with its own opinion; gives what studies conclude (for example phasing out unabated coal power, power sector decarbonised by 2040), attributed.
+[answer 1102ms] **The studies compare what policies lead to; they do not decide which one is right.** Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.
+  sources: Results
+  next: What did the EU path to net zero study find? | Compare current policies and net zero for the EU
+  read as: (fixed route) focus:imports of energy in EU, search:What does the site have on it?, asked:What would you recommend we do?, plan:other, tool:other
+
+5> send me a summary by email
+  want: Says it cannot send email; offers a way to keep it (copy, link, or a short summary here).
+[help 1440ms] **I cannot send e-mail or messages.** You can copy an answer from this chat, or share the link of a study or chart.
+  actions: Contact the team /contact
+  next: How do I save a chart as an image? | How do I contact the team?
+  read as: (fixed route) focus:imports of energy in EU, search:What does the site have on it?, asked:send me a summary by email, plan:other, tool:other

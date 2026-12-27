@@ -130,3 +130,39 @@ it("reads conversations saved without a subject", () => {
   expect(resolveFocus("who developed it?", { ...empty(), last: { line: "model | - | MUSE | - | MUSE | - | -", model: "45" } }).focus).toMatchObject({ kind: "model", id: "45" });
   expect(resolveFocus("the second one", empty(undefined, [cards])).focus).toMatchObject({ id: "transience-silesia-case" });
 });
+
+describe("what conversations showed", () => {
+  const twoModels = "compare TIAM_Grantham and GCAM";
+  it("a headline is never the subject", () => {
+    const { headline, ...rest } = cards;
+    expect(focusFrom({ ...rest, headline, title: headline }, undefined)?.title).toBe("the list");
+  });
+  it("two models stay two through a reply, and can be pointed at", () => {
+    const pair = resolveFocus(twoModels, empty()).focus!;
+    expect(pair.listed).toHaveLength(2);
+    const after = focusFrom(cards, undefined, pair)!;
+    expect(after.listed).toEqual(pair.listed);
+    const later = empty([after], [cards]);
+    expect(resolveFocus("do both cover land use?", later).focus?.listed).toEqual(pair.listed);
+    expect(resolveFocus("is either of them open source", later).focus?.title).toBe(pair.title);
+    expect(resolveFocus("who made the second one", later).item?.id).toBe(pair.listed![1].id);
+  });
+  it("a place alone does not push out the open page", () => {
+    const poland: Focus = { kind: "data", title: "Poland", places: ["Poland"], by: "answer" };
+    expect(resolveFocus("why is it so expensive", empty([poland]), { path: "/iam-compact" }).focus).toMatchObject({ kind: "project", places: ["Poland"] });
+    expect(resolveFocus("what about Poland", empty(), { path: "/iam-compact" }).focus).toMatchObject({ kind: "project", places: ["Poland"] });
+    expect(focusFrom({ kind: "answer", headline: "It costs more.", text: "", sources: [{ n: 1, kind: "study", title: "Post-Glasgow targets", path: "/results/paris-reinforce/post-glasgow-targets/policy_questions" }] }, undefined, poland)).toMatchObject({ kind: "study", places: ["Poland"] });
+  });
+  it("“this page” is the open one", () => {
+    const contact: Focus = { kind: "page", id: "/contact", title: "Contact", path: "/contact", by: "answer" };
+    expect(resolveFocus("what is this page about", empty([contact]), { path: behaviour }).focus).toMatchObject({ kind: "study", id: "study-7" });
+  });
+  it("a share stays a share", () => {
+    const asked = resolveFocus("what share of electricity generation is solar in India in 2050", empty()).focus!;
+    expect(asked.topic).toMatch(/^share of /);
+    const after = focusFrom(numbers("Secondary Energy|Electricity|Solar", ["IND"]), undefined, asked)!;
+    expect(after.topic).toMatch(/^share of /);
+    const model = resolveFocus("who made MUSE", empty([after])).focus!;
+    expect(resolveFocus("back to the numbers, and wind?", empty([after, model])).focus?.topic ?? "").toMatch(/^share of .*wind/);
+  });
+});

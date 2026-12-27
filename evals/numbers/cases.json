@@ -1,0 +1,1962 @@
+{
+ "about": "Number questions from questions/dev.json (n-) and from turns of the used conversations, written out in full (h-). variables: one list per quantity that must be shown, any of the list will do; /…/ is a pattern. The final half was not looked at before its first run. The fresh questions (f-) were written after both halves had been used, and run once.",
+ "cases": [
+  {
+   "id": "n-number-01",
+   "half": "tuning",
+   "q": "how much CO2 will the EU emit in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-02",
+   "half": "final",
+   "q": "What are global CO2 emissions going to be in 2030 under current policies?",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2030
+   ],
+   "scenario": [
+    "/cur_?pol|_cp$|^cp_|current pol|wwh/"
+   ]
+  },
+  {
+   "id": "n-number-03",
+   "half": "tuning",
+   "q": "co2 greece 2030",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "n-number-04",
+   "half": "final",
+   "q": "how much electricity will europe produce from wind in 2040",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Wind",
+     "Capacity|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-number-05",
+   "half": "tuning",
+   "q": "solar capacity EU 2030 GW",
+   "op": "value",
+   "variables": [
+    [
+     "Capacity|Electricity|Solar",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "n-number-06",
+   "half": "final",
+   "q": "What carbon price do the models assume for the EU in 2030?",
+   "op": "value",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "n-number-08",
+   "half": "tuning",
+   "q": "How many people will live on Earth in 2050 according to these models?",
+   "op": "value",
+   "variables": [
+    [
+     "Population"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-10",
+   "half": "final",
+   "q": "how hot will it get by 2100",
+   "op": "value",
+   "variables": [
+    [
+     "Temperature|Global Mean"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2100
+   ]
+  },
+  {
+   "id": "n-number-11",
+   "half": "tuning",
+   "q": "how much coal power is left in India in 2040?",
+   "op": "value",
+   "variables": [
+    [
+     "Primary Energy|Coal",
+     "Capacity|Electricity|Coal",
+     "Secondary Energy|Electricity|Coal",
+     "Final Energy|Solids|Coal"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-number-13",
+   "half": "final",
+   "q": "methane emissions worldwide in 2030, please",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CH4"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "n-number-14",
+   "half": "tuning",
+   "q": "hydrogen production in the EU by 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Hydrogen",
+     "Final Energy|Hydrogen"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-15",
+   "half": "final",
+   "q": "nuclear generation EU 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Nuclear",
+     "Capacity|Electricity|Nuclear"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-16",
+   "half": "tuning",
+   "q": "How much carbon is captured and stored in the EU in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Carbon Sequestration|CCS"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-19",
+   "half": "final",
+   "q": "global steel production 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Production|Steel"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-20",
+   "half": "tuning",
+   "q": "electricity generation in greece 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-number-21",
+   "half": "final",
+   "q": "how much forest is there in the world in 2030",
+   "op": "value",
+   "variables": [
+    [
+     "Land Cover|Forest"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "n-number-22",
+   "half": "tuning",
+   "q": "EU GDP 2040",
+   "op": "value",
+   "variables": [
+    [
+     "GDP|PPP",
+     "GDP|MER"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-trend-01",
+   "half": "final",
+   "q": "how do EU emissions change until 2050?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|Kyoto Gases",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-03",
+   "half": "tuning",
+   "q": "show me solar power growth",
+   "op": "trend",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-06",
+   "half": "final",
+   "q": "gas demand europe outlook",
+   "op": "trend",
+   "variables": [
+    [
+     "Primary Energy|Gas",
+     "Capacity|Electricity|Gas",
+     "Secondary Energy|Electricity|Gas",
+     "Final Energy|Gases"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-07",
+   "half": "tuning",
+   "q": "How does the EU carbon price develop up to 2050?",
+   "op": "trend",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-08",
+   "half": "final",
+   "q": "Will we use more or less energy in the future?",
+   "op": "trend",
+   "variables": [
+    [
+     "Final Energy",
+     "Primary Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-09",
+   "half": "tuning",
+   "q": "Plot final energy in transport for the EU from 2020 to 2050",
+   "op": "trend",
+   "variables": [
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-12",
+   "half": "final",
+   "q": "by how much do transport emissions fall in the EU by 2050",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2|Energy|Demand|Transportation"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-13",
+   "half": "tuning",
+   "q": "By how much do the EU's industrial CO2 emissions drop between 2020 and 2040?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2|Energy|Demand|Industry"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-trend-14",
+   "half": "final",
+   "q": "graph of oil use worldwide",
+   "op": "trend",
+   "variables": [
+    [
+     "Primary Energy|Oil",
+     "Final Energy|Liquids|Oil"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-17",
+   "half": "tuning",
+   "q": "What happens to employment in the EU?",
+   "op": "trend",
+   "variables": [
+    [
+     "Employment"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-trend-18",
+   "half": "final",
+   "q": "forest area globally until 2050",
+   "op": "trend",
+   "variables": [
+    [
+     "Land Cover|Forest"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-target-01",
+   "half": "tuning",
+   "q": "will the EU reach net zero by 2050",
+   "op": "when",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|Kyoto Gases",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-target-04",
+   "half": "final",
+   "q": "does the world stay under 2°C with current policies",
+   "op": "when",
+   "variables": [
+    [
+     "Temperature|Global Mean"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2100
+   ],
+   "scenario": [
+    "/cur_?pol|_cp$|^cp_|current pol|wwh/"
+   ]
+  },
+  {
+   "id": "n-target-05",
+   "half": "tuning",
+   "q": "When does coal disappear from the EU power mix?",
+   "op": "when",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Coal",
+     "Primary Energy|Coal",
+     "Capacity|Electricity|Coal"
+    ]
+   ],
+   "places": [
+    "EU"
+   ]
+  },
+  {
+   "id": "n-target-09",
+   "half": "final",
+   "q": "do emissions in China go below 5 Gt by 2050 under current policies",
+   "op": "when",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China"
+   ],
+   "years": [
+    2050
+   ],
+   "scenario": [
+    "/cur_?pol|_cp$|^cp_|current pol|wwh/"
+   ]
+  },
+  {
+   "id": "n-rank-01",
+   "half": "tuning",
+   "q": "which country emits the most CO2 in 2050?",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "years": [
+    2050
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  {
+   "id": "n-rank-02",
+   "half": "final",
+   "q": "Which model gives the lowest EU emissions in 2050?",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "modelName",
+   "dir": "min"
+  },
+  {
+   "id": "n-rank-03",
+   "half": "tuning",
+   "q": "highest carbon price for EU in 2050: which model",
+   "op": "rank",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "modelName",
+   "dir": "max"
+  },
+  {
+   "id": "n-rank-04",
+   "half": "final",
+   "q": "what's the biggest source of electricity in the EU in 2050",
+   "op": "rank",
+   "variables": [
+    [
+     "/^Secondary Energy\\|Electricity\\|/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "variable",
+   "dir": "max"
+  },
+  {
+   "id": "n-rank-05",
+   "half": "tuning",
+   "q": "Who pollutes more in 2030, China or the USA?",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "United States"
+   ],
+   "years": [
+    2030
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  {
+   "id": "n-rank-07",
+   "half": "final",
+   "q": "model with most solar in the world by 2050",
+   "op": "rank",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "modelName",
+   "dir": "max"
+  },
+  {
+   "id": "n-rank-08",
+   "half": "tuning",
+   "q": "top 3 emitters in 2030",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "years": [
+    2030
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  {
+   "id": "n-compare-models-01",
+   "half": "final",
+   "q": "Compare GCAM and TIAM on global CO2 emissions",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-models-02",
+   "half": "tuning",
+   "q": "how far apart are the models on EU hydrogen in 2050",
+   "op": "agreement",
+   "variables": [
+    [
+     "Secondary Energy|Hydrogen",
+     "Final Energy|Hydrogen"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-models-05",
+   "half": "final",
+   "q": "muse gcam tiam solar world",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-scenarios-01",
+   "half": "tuning",
+   "q": "current policies vs NDC pledges global emissions 2050",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-scenarios-05",
+   "half": "final",
+   "q": "baseline vs current policies world CO2",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-regions-01",
+   "half": "tuning",
+   "q": "China vs USA CO2 emissions",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "United States"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-regions-02",
+   "half": "final",
+   "q": "compare germany france and italy emissions",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|Kyoto Gases",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Germany",
+    "France",
+    "Italy"
+   ]
+  },
+  {
+   "id": "n-compare-regions-03",
+   "half": "tuning",
+   "q": "Where will solar grow faster, India or China?",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "India",
+    "China"
+   ]
+  },
+  {
+   "id": "n-compare-years-01",
+   "half": "final",
+   "q": "EU CO2 2030 vs 2050",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030,
+    2050
+   ]
+  },
+  {
+   "id": "n-compare-years-03",
+   "half": "tuning",
+   "q": "how does transport energy in germany look now and in 2040",
+   "op": "trend",
+   "variables": [
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-messy-01",
+   "half": "final",
+   "q": "ok so um I'm preparing a lesson for tomorrow and I'd like to know, like, roughly how much of our electricity will come from the sun in, say, 2050, for europe I guess",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "n-messy-02",
+   "half": "tuning",
+   "q": "emissions Germany 2040 co2",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "n-messy-08",
+   "half": "final",
+   "q": "windmills in europe??",
+   "op": "trend",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Wind",
+     "Capacity|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "EU"
+   ]
+  },
+  {
+   "id": "h-h2-transport",
+   "half": "tuning",
+   "q": "What share of transport energy in the EU is hydrogen in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Final Energy|Transportation|Hydrogen"
+    ],
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "eu-headed",
+    "title": "Where is the EU headed?",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-h2-industry",
+   "half": "final",
+   "q": "What share of industry's final energy in the EU is hydrogen in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Final Energy|Industry|Hydrogen"
+    ],
+    [
+     "Final Energy|Industry"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "eu-headed",
+    "title": "Where is the EU headed?",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-cement-pl",
+   "half": "tuning",
+   "q": "How much CO2 is captured in Polish cement plants by 2050?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Poland"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transience-silesia-case",
+    "title": "Decarbonising the Polish cement sector",
+    "by": "page"
+   },
+   "note": "Published for the EU27 only: the reply must say so."
+  },
+  {
+   "id": "h-cement-eu",
+   "half": "final",
+   "q": "How much CO2 is captured in cement plants in the whole EU27 by 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Carbon Capture|Industry|Cement",
+     "Carbon Sequestration|Industry|Cement"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transience-silesia-case",
+    "title": "Decarbonising the Polish cement sector",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-chn-ind",
+   "half": "tuning",
+   "q": "Which of the two falls more in percent between 2030 and 2050, CO2 emissions in China or in India?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "India"
+   ],
+   "years": [
+    2030,
+    2050
+   ],
+   "focus": {
+    "kind": "data",
+    "id": "world-headed",
+    "title": "CO2 emissions",
+    "topic": "CO2 emissions",
+    "by": "answer",
+    "places": [
+     "China",
+     "India"
+    ],
+    "scenarios": [
+     "PR_CurPol_CP"
+    ]
+   }
+  },
+  {
+   "id": "h-usa-chn-pct",
+   "half": "final",
+   "q": "By how many percent do CO2 emissions change in China and in the United States between 2020 and 2050?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "United States"
+   ],
+   "years": [
+    2020,
+    2050
+   ]
+  },
+  {
+   "id": "h-jobs-eu",
+   "half": "tuning",
+   "q": "How many jobs do the recovery packages create in the EU?",
+   "op": "value",
+   "variables": [
+    [
+     "/Energy Jobs/",
+     "/Employment/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [],
+   "focus": {
+    "kind": "study",
+    "id": "covid-rec",
+    "title": "COVID recovery packages",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-jobs-usa",
+   "half": "final",
+   "q": "How many energy jobs do the recovery packages create in the USA?",
+   "op": "value",
+   "variables": [
+    [
+     "/Energy Jobs/"
+    ]
+   ],
+   "places": [
+    "United States"
+   ],
+   "years": [],
+   "focus": {
+    "kind": "study",
+    "id": "covid-rec",
+    "title": "COVID recovery packages",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-wind-twh",
+   "half": "tuning",
+   "q": "How much electricity does wind generate in the EU in 2030 and 2040, in TWh?",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030,
+    2040
+   ],
+   "unit": "TWh"
+  },
+  {
+   "id": "h-solar-twh",
+   "half": "final",
+   "q": "Solar electricity generation in India in 2050, in TWh please",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2050
+   ],
+   "unit": "TWh"
+  },
+  {
+   "id": "h-france-co2",
+   "half": "tuning",
+   "q": "What are the CO2 emissions of France in 2030?",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "France"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "h-spain-co2",
+   "half": "final",
+   "q": "What are the CO2 emissions of Spain in 2030 and 2040?",
+   "op": "trend",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Spain"
+   ],
+   "years": [
+    2030,
+    2040
+   ]
+  },
+  {
+   "id": "h-solar-gr",
+   "half": "tuning",
+   "q": "How many GW of solar would Greece need for the 100% renewable scenario?",
+   "op": "value",
+   "variables": [
+    [
+     "/Capacity\\|Electricity\\|Solar/"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [],
+   "focus": {
+    "kind": "study",
+    "id": "energy-systems",
+    "title": "People-centered national energy systems",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-battery-gr",
+   "half": "final",
+   "q": "How many GW of batteries would Greece have in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Capacity\\|Electricity\\|Battery/"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "energy-systems",
+    "title": "People-centered national energy systems",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-ev-de",
+   "half": "tuning",
+   "q": "How much do people in Germany drive in battery electric cars in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Battery electric car/i"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transp-transf",
+    "title": "Transportation Transformation",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-ev-in",
+   "half": "final",
+   "q": "What is the demand for travel by battery electric car in India in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Battery electric car/i"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transp-transf",
+    "title": "Transportation Transformation",
+    "by": "page"
+   }
+  },
+  {
+   "id": "h-nuc-fr",
+   "half": "tuning",
+   "q": "What share of the electricity in France is nuclear in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Nuclear"
+    ],
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "France"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-nuc-eu",
+   "half": "final",
+   "q": "What is the share of nuclear in EU electricity in 2030?",
+   "op": "share",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Nuclear"
+    ],
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "h-chn-world",
+   "half": "tuning",
+   "q": "What share of global CO2 emissions comes from China in 2030?",
+   "op": "share",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World",
+    "China"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "h-ind-world",
+   "half": "final",
+   "q": "How much of the world's CO2 emissions is India responsible for in 2050, in percent?",
+   "op": "share",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World",
+    "India"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-gt",
+   "half": "tuning",
+   "q": "World CO2 emissions in 2050 in million tonnes",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-coal-pj",
+   "half": "final",
+   "q": "Primary energy from coal in China in 2030, in PJ",
+   "op": "value",
+   "variables": [
+    [
+     "Primary Energy|Coal"
+    ]
+   ],
+   "places": [
+    "China"
+   ],
+   "years": [
+    2030
+   ],
+   "unit": "PJ"
+  },
+  {
+   "id": "h-gas-imports",
+   "half": "tuning",
+   "q": "How much gas does the EU import in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/(Import|Trade).*Gas/i"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-gas-eu-fe",
+   "half": "final",
+   "q": "How much gas is burned in buildings in the EU in 2040?",
+   "op": "value",
+   "variables": [
+    [
+     "Final Energy|Residential and Commercial|Gases",
+     "Final Energy|Residential & Commercial|Gases",
+     "/^Final Energy.Resid.*Gas/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "h-more-solar-wind",
+   "half": "tuning",
+   "q": "Which is larger in the world in 2050, electricity from solar or from wind?",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar"
+    ],
+    [
+     "Secondary Energy|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-coal-gas-in",
+   "half": "final",
+   "q": "Compare electricity from coal and gas in India in 2030",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Coal"
+    ],
+    [
+     "Secondary Energy|Electricity|Gas"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "h-none-ferry",
+   "half": "tuning",
+   "q": "How many ferry passengers will Greece have in 2040?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "h-none-whales",
+   "half": "final",
+   "q": "How many electric aircraft will fly in Canada in 2050?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Canada"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "h-iceland",
+   "half": "tuning",
+   "q": "CO2 emissions of Iceland in 2030",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Iceland"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "h-none-madagascar",
+   "half": "final",
+   "q": "electricity generation in Mongolia in 2040",
+   "op": "none",
+   "variables": [],
+   "places": [],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "f-01",
+   "half": "fresh",
+   "q": "How much oil will Japan use in 2040?",
+   "op": "value",
+   "variables": [
+    [
+     "Primary Energy|Oil",
+     "Final Energy|Liquids|Oil",
+     "Final Energy|Liquids"
+    ]
+   ],
+   "places": [
+    "Japan"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "f-02",
+   "half": "fresh",
+   "q": "Which country produces the most wind power in 2030?",
+   "op": "rank",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Wind",
+     "Capacity|Electricity|Wind"
+    ]
+   ],
+   "years": [
+    2030
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  {
+   "id": "f-03",
+   "half": "fresh",
+   "q": "What percentage of India's electricity comes from coal in 2030?",
+   "op": "share",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Coal"
+    ],
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "f-04",
+   "half": "fresh",
+   "q": "Does nuclear power grow in China up to 2050?",
+   "op": "trend",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Nuclear",
+     "Capacity|Electricity|Nuclear"
+    ]
+   ],
+   "places": [
+    "China"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "f-05",
+   "half": "fresh",
+   "q": "Final energy used by industry worldwide in 2050, in TWh",
+   "op": "value",
+   "variables": [
+    [
+     "Final Energy|Industry"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ],
+   "unit": "TWh"
+  },
+  {
+   "id": "f-06",
+   "half": "fresh",
+   "q": "Which model expects the highest carbon price worldwide in 2050?",
+   "op": "rank",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "modelName",
+   "dir": "max"
+  },
+  {
+   "id": "f-07",
+   "half": "fresh",
+   "q": "Compare CO2 emissions of Brazil, Russia and Japan in 2050",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Brazil",
+    "Russia",
+    "Japan"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "f-08",
+   "half": "fresh",
+   "q": "By what percentage do emissions from buildings in the EU change between 2020 and 2050?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2|Energy|Demand|Residential and Commercial",
+     "/^Emissions.CO2.*Residential/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2020,
+    2050
+   ]
+  },
+  {
+   "id": "f-09",
+   "half": "fresh",
+   "q": "How much biomass does the world use for energy in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Primary Energy|Biomass"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "f-10",
+   "half": "fresh",
+   "q": "And what about 2040?",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2040
+   ],
+   "focus": {
+    "kind": "data",
+    "id": "world-headed",
+    "title": "solar electricity generation",
+    "topic": "solar electricity generation",
+    "by": "answer",
+    "places": [
+     "India"
+    ],
+    "years": [
+     "2030"
+    ],
+    "scenarios": [
+     "PR_CurPol_CP"
+    ]
+   }
+  },
+  {
+   "id": "f-11",
+   "half": "fresh",
+   "q": "How much energy do homes in the EU use for space heating in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Residential.*Space Heating/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "buildings-transf",
+    "title": "Buildings Transformation",
+    "by": "page"
+   }
+  },
+  {
+   "id": "f-12",
+   "half": "fresh",
+   "q": "What is the GDP of the United States in 2030?",
+   "op": "value",
+   "variables": [
+    [
+     "GDP|PPP",
+     "GDP|MER",
+     "GDP"
+    ]
+   ],
+   "places": [
+    "United States"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "f-13",
+   "half": "fresh",
+   "q": "How many lions live in Kenya in 2030?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Kenya"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  {
+   "id": "f-14",
+   "half": "fresh",
+   "q": "What is the average rent of a flat in Germany in 2040?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  {
+   "id": "f-15",
+   "half": "fresh",
+   "q": "When do China's CO2 emissions peak?",
+   "op": "when",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China"
+   ],
+   "years": []
+  },
+  {
+   "id": "f-16",
+   "half": "fresh",
+   "q": "How much steel does the EU export under the steel relocation study in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Exports.Steel/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "study-4",
+    "title": "Implications of EU steel industry relocation",
+    "by": "page"
+   }
+  },
+  {
+   "id": "f-17",
+   "half": "fresh",
+   "q": "What share of the EU's final energy is electricity in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Final Energy|Electricity"
+    ],
+    [
+     "Final Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  {
+   "id": "f-18",
+   "half": "fresh",
+   "q": "Which fuel supplies the most primary energy in the world in 2030?",
+   "op": "rank",
+   "variables": [
+    [
+     "/^Primary Energy\\|/"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2030
+   ],
+   "over": "variable",
+   "dir": "max"
+  },
+  {
+   "id": "f-19",
+   "half": "fresh",
+   "q": "Do NDC pledges lower global temperature in 2100 compared with current policies?",
+   "op": "compare",
+   "variables": [
+    [
+     "Temperature|Global Mean"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2100
+   ]
+  },
+  {
+   "id": "f-20",
+   "half": "fresh",
+   "q": "Spanish solar capacity in 2030 in GW",
+   "op": "value",
+   "variables": [
+    [
+     "Capacity|Electricity|Solar",
+     "/^Capacity.Electricity.Solar/"
+    ]
+   ],
+   "places": [
+    "Spain"
+   ],
+   "years": [
+    2030
+   ]
+  }
+ ]
+}

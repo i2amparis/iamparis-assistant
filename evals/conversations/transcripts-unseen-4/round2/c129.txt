@@ -1,0 +1,55 @@
+c129 poor English, engineer from Georgia on /
+
+1> hello i want know how much electricity from sun in future world
+  want: Solar electricity (or solar capacity, said so) for the world over coming decades, with unit and scenario.
+[result 1370ms] **Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3 to 27 EJ a year [1]. Results for 2050 run from 17 (MUSE) to 52 EJ (GCAM).
+
+Under NDC pledges the median is higher, at 28 EJ (range 16 to 55). These are model results, not forecasts.
+  chart: Global solar electricity generation exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {i want know how much electricity from sun in future world, according to the study “Power to the People transitions in EU cities”?} | Which model is highest in 2050? {Which model gives the highest global solar electricity generation in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How far do the models agree? {How far do the models agree on global solar electricity generation?}
+  read as: data | trend | solar electricity generation | World | - | - | -   [The model wrote: data | trend | solar electricity generation | World | - | - | -]
+
+2> and wind is more or solar is more
+  want: Compares wind and solar for the world and says which is larger, by year or scenario if it changes.
+[result 3971ms] **Solar is 1.6 times as large as wind in global electricity generation in 2050: 27 against 17 EJ under current policies.** Across the six models that cover both, the median is 17 EJ (range 3 to 38) for wind and 27 (17 to 52) for solar [1]. Four of the six models give the higher figure for solar.
+
+Models differ from each other by more than that, so read the difference with care. In 2020 it was the other way round: 5.8 for wind and 3 for solar.
+  chart: Wind and solar in global electricity generation exajoules a year 2 lines: Wind; Solar
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Solar , 2.98 , 26.9 , +804% , 16.8 to 51.9 // Wind , 5.84 , 17.3 , +196% , 2.98 to 38.4
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation, solar electricity generation · region=World · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {Which is more: wind electricity generation or solar electricity generation in the world in 2050, according to the study “People-centered national energy systems”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only wind {Show global wind electricity generation}
+  read as: data | compare | wind electricity generation | World | - | - | 2050   [The model wrote: data | compare | wind electricity generation | World | - | - | 2050]
+
+3> my country is Georgia, have you it?
+  want: Says plainly there are no results for Georgia the country, and offers a wider region or a neighbouring source. Must not give the US state or another country's figures as Georgia's.
+[answer 1250ms] **There are no results for Georgia: no study here covers it.** 
+  cards: Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); GEMINI-E3 (/models/32)
+  next: Wind electricity generation solar electricity generation georgia in the EU | Studies about wind electricity generation solar electricity generation georgia
+  read as: (fixed route) spelling:Read “Georgia” as “georgia”., focus:wind electricity generation, solar electricity generation in World, search:What does the site have on it?, asked:Wi
+
+4> ok give Turkey
+  want: Solar and/or wind electricity for Turkey, or says plainly it has none and offers what is nearest.
+[result 1077ms] **Solar is 8.1 times as large as wind in electricity generation in Türkiye in 2050: 0.39 against 0.048 EJ under current policies.** Across the two models that cover both, the midpoint is 0.048 EJ (range 0.037 to 0.059) for wind and 0.39 (0 to 0.79) for solar [1]. One of the two models gives the higher figure for solar.
+
+In 2020 it was the other way round: 0.048 for wind and 0.03 for solar.
+  chart: Wind and solar in electricity generation in Türkiye exajoules a year 4 lines: E3ME, wind; ICES, wind; E3ME, solar; ICES, solar
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Solar , 0.03 , 0.393 , – , 0 to 0.786 // Wind , 0.0477 , 0.0482 , +1% , 0.0375 to 0.059
+  scope: ~workspace_code=Where is the world headed? · variable=Wind electricity generation, solar electricity generation · region=Türkiye · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only wind {Show wind electricity generation in Türkiye}
+  read as: data | compare | wind electricity generation and solar electricity generation | Turkey | - | - | 2050   [The model wrote: data | compare | wind electricity generation and solar electricity generation | Turkey | - | - | 2050]
+
+5> what mean EJ
+  want: Exajoule explained simply, ideally with a conversion (1 EJ is about 278 TWh).
+[answer 1128ms] **One exajoule (EJ) is about 278 terawatt-hours (TWh), and one TWh is one billion kilowatt-hours (kWh).** For a sense of scale: the average home in the United States used 12,194 kWh of electricity in 2022, according to the US EPA. At that rate, one TWh would supply about 82,000 such homes for a year, and one EJ about 23 million. [1]
+  sources: Energy units: EJ, TWh and kWh
+  next: In simple words {Energy units: EJ, TWh and kWh, in simple words} | Which models are on IAM PARIS? | What data does IAM PARIS have?
+  read as: (fixed route) focus:wind electricity generation, solar electricity generation in World, search:What does the site have on it?, asked:What does EJ mean?, plan:read, tool:read

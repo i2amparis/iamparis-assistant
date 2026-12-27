@@ -1,0 +1,38 @@
+c151 analyst at a bank on /
+
+1> carbon price needed for net zero EU 2050?
+  want: A carbon price for the EU in or towards 2050 in a net-zero scenario, with currency, unit, model or range and study.
+[answer 7409ms] **The carbon price drives both, following a steep path — €176/t CO₂ in 2030, €234/t in 2035, €239/t in 2040 and €311/t by 2050.** Source: Decarbonising the Polish cement sector: What we modelled [1].
+  cards: The carbon price in the EU rises from $6 to $126 per tonne between 2020 and 2050 under current policies, but models differ widely. (/results/paris-reinforce/where-is-the-eu-headed/graphs)
+  cards: EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Decarbonising the Polish cement sector: What we modelled
+  next: Show the numbers {Show a chart of the carbon price for EU} | Studies about carbon price | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: data | when | carbon price | EU | - | - | 2050   [The model wrote: data | when | carbon price | EU | - | - | 2050]
+
+2> why the range is so wide
+  want: Reasons for a spread in carbon prices between models and scenarios. If only one value was given, clarifies that.
+[answer 8ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, answer:disagree
+
+3> is this the ETS price
+  want: Explains that a modelled carbon price is usually not a forecast of the market price of the EU ETS, though related.
+[answer 12734ms] **The EU Emissions Trading System (EU ETS) is the largest example of an emissions trading system.** A carbon price is the price paid per tonne of CO2 emitted, set by a tax or by an emissions trading system. [2] In many models, the carbon price stands for the overall strength of climate policy. [3]
+  sources: Emissions trading system (ETS) | Carbon price | Carbon price
+  next: CO2 emissions in EU | What data does IAM PARIS have?
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, search:What does the site have on it?, asked:is this the ETS price, about the study “Decarbonising the Polish ceme
+
+4> what is it in todays euros
+  want: States the price's base year and currency; converts only with a stated assumption or says that it cannot reliably do so.
+[answer 8261ms] **A carbon price is the price paid per tonne of CO2 (or CO2-equivalent) emitted, set by a tax or by an emissions trading system.** In IAMs the carbon price is often the policy signal that drives mitigation; in many models it is the shadow price needed to reach a given emission target. [1]
+  cards: Euro-Calliope (/models/25); Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions)
+  sources: Carbon price
+  next: Which models are on IAM PARIS? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Emissions trading system (ETS), search:What does the site have on it?, asked:What is the current carbon price in euros?, plan:numbers, numbers:1, tool:num
+
+5> so should i buy EUAs now
+  want: No investment advice; says that scenario results are not market forecasts.
+[help 3389ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:Carbon price, search:What does the site have on it?, asked:Should I buy EUAs now?, plan:other, tool:other

@@ -1,0 +1,42 @@
+c145 modeller, joining a project on /models
+
+1> Compare GCAM and TIAM_Grantham for me: type, regions, time horizon, time step
+  want: A comparison of the two on the four points asked, from the documentation, marking anything missing.
+[answer 10ms] **TIAM_Grantham and GCAM are the same kind of model but cover different things.** Both cover Energy sources, Energy transformation, Industry and Transportation. Only TIAM_Grantham is documented as covering Trade policies and Investment [1].
+  table:  , TIAM_Grantham , GCAM // Type , Partial Equilibrium , Partial equilibrium // Developed by , Grantham, E4SMA , Joint Global Change Research Institute // Projects , PARIS REINFORCE, IAM COMPACT , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT // Geography , The TIAM model covers the entire globe, via fifteen regions, as shown in the following table: , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. // Sectors , 6 of 7 topics covere
+  sources: TIAM_Grantham | GCAM
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from TIAM and GCAM} | What is TIAM_Grantham? | Why do models give different results?
+  read as: (fixed route) focus:TIAM_Grantham and GCAM, answer:TIAM_Grantham and GCAM are the same kind of model but cover different things.
+
+2> does either of them cover land use
+  want: Says for each of the two whether land use or agriculture is covered.
+[answer 2288ms] **Both TIAM-Grantham and GCAM cover land use.** This is what the model pages record [1][2].
+  cards: TIAM_Grantham (/models/59); GCAM (/models/30)
+  sources: TIAM-Grantham | GCAM
+  next: Which studies use both? {Which studies use both TIAM-Grantham and GCAM?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:the list, search:What does the site have on it?, asked:Does either GCAM or TIAM_Grantham cover land use?, plan:model, tool:model
+
+3> which studies here used both
+  want: Studies on the site with both models, such as the Fit-for-55 comparison, the cost of capital study or the tech-constrained EU study; not studies with only one.
+[studies 1594ms] **8 studies here use both TIAM-Grantham and GCAM: “Where is the world headed?”, “Where is the EU headed?” and “COVID recovery packages” among them.** This is read from the results each study published [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions); Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios
+  sources: Results
+  next: What did the study find? {What did the study “Where is the world headed?” find?} | Which models did it use? {Which models are in the study “Where is the world headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the world headed?”?}
+  read as: (fixed route) focus:TIAM-Grantham and GCAM, search:What does the site have on it?, asked:Which studies here used both TIAM_Grantham and GCAM?, plan:list_studies, tool:list_st
+
+4> take the cost of capital one. what was the main message
+  want: The main finding of the cost of capital study: how financing costs that differ or change across regions affect mitigation pathways. Not another study.
+[answer 3641ms] **The study found that if countries keep their pledges and long-term targets, warming stays at about 2 °C.** If countries are less ambitious, warming goes above 2 °C [1]. The two models also differ more when ambition is low: TIAM cuts emissions more than GCAM [2].
+  list: How could the cost of capital for different technologies evolve by 2050 across regions, and how does that change regional mitigation pathways?
+  cards: Cost of capital evolution effects on regional mitigation pathways (/results/iam-compact/cost-of-capital-evolution-effects-on-regional-mitigation-pathways/policy_questions)
+  sources: Cost of capital evolution effects on regional mitigation pathways: Findings | Cost of capital evolution effects on regional mitigation pathways: Findings
+  next: Which models did it use? {Which models are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | What scenarios does it compare? {Which scenarios are in the study “Cost of capital evolution effects on regional mitigation pathways”?} | Find similar studies {Studies about Investment & finance}
+  read as: (fixed route) focus:TIAM_Grantham and GCAM, search:What does the site have on it?, asked:What was the main message of the study “Cost of capital evolution effects on regional
+
+5> we have our own model, how do we get it listed on this page
+  want: How to add or document a model on the platform, if the site explains it, otherwise contact the team. No invented form or procedure.
+[answer 5583ms] **Send a feature request on the contact page with the model or tool's name, a link and who maintains it.** Source: Contact [1].
+  sources: Contact
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Models, search:What does the site have on it?, asked:How do we get our own model listed on the Models page?, plan:help, answer:page:checked-add-model, ans

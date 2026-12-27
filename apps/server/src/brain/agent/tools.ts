@@ -13,8 +13,11 @@ import { smallTalk } from "../talk.ts";
 import { byRules, modelsNamed, placesIn, yearsIn, type Act, type Request } from "../understand.ts";
 import { excerpt, writeAnswer } from "../write.ts";
 import { around } from "../retrieve/index.ts";
-import { appToCard, bare, cardOf, cardsBlock, faqIdOf, faqReply, joined, lastOf, modelToCard, nextFor, passageOf, plural, say, shown, sourceOf, studyByCode, studyToCard, uniqueCards, upper, type Draft } from "./cards.ts";
-import { charged, type ToolName } from "./plan.ts";
+import { appToCard, bare, cardOf, cardsBlock, faqIdOf, faqReply, joined, lastOf, modelsShown, modelToCard, nextFor, passageOf, plural, say, shown, sourceOf, studyByCode, studyToCard, uniqueCards, upper, type Draft } from "./cards.ts";
+import { covers, coversTopic, homeOf, nameOf, ofModels, recorded, toldOf, type FactName, type Told } from "./attributes.ts";
+import { numbers as looked } from "./numbers.ts";
+import { read as reading } from "./read.ts";
+import { charged, type ToolName, unitWord } from "./plan.ts";
 import type { AgentInput, Evidence, ToolResult } from "./types.ts";
 
 /** One thing to do, with all that is known about it. */
@@ -25,6 +28,8 @@ export type Call = {
   text: string;
   /** The subject in a few words; may be empty. */
   about: string;
+  /** What is asked about a model or a study. */
+  facts?: FactName[];
   /** The candidate the model chose. */
   item?: Evidence;
   focus?: Focus;
@@ -72,27 +77,60 @@ const factReply = (list: Evidence[], blocks: Block[] = [], topic = ""): Draft =>
 const heldStudy = (call: Call) =>
   call.focus?.kind === "study" && /\b(this|that|the|in|according to) (study|paper|report)\b|\bthe study\b/i.test(call.text) ? studyByCode(call.focus.id) : undefined;
 
-/** "What is more: wind electricity or solar electricity in 2050". */
 const either = (question: string): string[] | undefined => {
-  const m = /\b(?:more|higher|bigger|larger|greater|less|lower)\b[:,]?\s+(.+?) or (.+?)(?= (?:in|by|for|under|until)\b|[?.!]|$)/i.exec(question);
+  const m = /\b(?:more|higher|bigger|larger|greater|less|lower)\b(?: (?:in|by) \d{4})?[:,]?\s+(.+?) or (.+?)(?= (?:in|by|for|under|until)\b|[?.!]|$)/i.exec(question);
   return m && candidatePaths(m[1])[0] && candidatePaths(m[2])[0] && candidatePaths(m[1])[0] !== candidatePaths(m[2])[0] ? [m[1], m[2]] : undefined;
 };
-const numbers: Run = async (call, input) => {
-  const study = heldStudy(call);
-  const question = study && !call.question.includes(study.title) ? `${bare(call.question)}, in the study “${study.title}”` : call.question;
+/** A question for numbers that leans on what is held (the numbers shown, the open study) or asks for another unit: only then does the agent's own lookup do better than the pipeline from before. */
+const leans = (call: Call, input: AgentInput) =>
+  !either(call.question) && !pairOf(call.question) && (
+  unitWord.test(call.text) || Boolean(heldStudy(call)) || (call.focus?.kind === "study" && call.focus.by === "page") || (call.focus?.kind === "data" && input.conversation.messages.length > 0 && !(candidatePaths(call.text).length > 0 && (placesIn(call.text).length > 0 || yearsIn(call.text).length > 0))));
+/** The pipeline from before, asked the full question. Where it says itself that it has no numbers for a thing, what it shows instead has to be about the same subject. */
+async function byPipeline(question: string, input: AgentInput) {
+  const got = await askPipeline(question, input);
+  return got && /\bno separate numbers for\b/i.test(got.reply.text) && !sharesSubject(question, got.reply.headline ?? "", placesIn(question)) ? undefined : got;
+}
+async function askPipeline(question: string, input: AgentInput) {
   const first = await input.native(question);
   // "Wind or solar" with only one of them in the answer: once more, with the two spelled out.
-  const pair = pairOf(call.question) ?? either(call.question);
+  const pair = pairOf(question) ?? either(question);
   if (first?.reply.kind === "result" && pair && (first.reply.filters?.variable?.length ?? 0) < 2) {
-    const both = await input.native(question, { ...asRequest("data", call.question, pair.join(" and ")), ask: "compare" });
-    if (both?.reply.kind === "result" && (both.reply.filters?.variable?.length ?? 0) > 1) return { status: "ok", reply: both };
+    const both = await input.native(question, { ...asRequest("data", question, pair.join(" and ")), ask: "compare" });
+    if (both?.reply.kind === "result" && (both.reply.filters?.variable?.length ?? 0) > 1) return both;
   }
-  if (first?.reply.kind === "result") return { status: "ok", reply: first };
-  const topic = candidatePaths(call.about).length ? call.about : byRules(call.question).topic;
-  if (!candidatePaths(topic).length && !candidatePaths(call.question).length) return first ? { status: "partial", reply: first } : { status: "empty" };
-  const second = await input.native(question, asRequest("data", call.question, topic));
-  const best = second?.reply.kind === "result" ? second : (first ?? second);
-  return best ? { status: best.reply.kind === "result" ? "ok" : "partial", reply: best } : { status: "empty" };
+  if (first?.reply.kind === "result") return first;
+  const topic = byRules(question).topic;
+  if (!candidatePaths(topic).length && !candidatePaths(question).length) return undefined;
+  const second = await input.native(question, asRequest("data", question, topic));
+  return second?.reply.kind === "result" ? second : undefined;
+}
+const numbers: Run = async (call, input) => {
+  if (!leans(call, input)) {
+    // The visitor's own words may be read where the longer question is not.
+    const native = (await byPipeline(call.question, input)) ?? (placesIn(call.question).some((p) => !placesIn(call.text).includes(p)) ? undefined : candidatePaths(call.text).length || yearsIn(call.text).length || !input.conversation.messages.length || call.text.split(/\s+/).length > 4 ? await input.native(call.text).then((n) => (n?.reply.kind === "result" ? n : undefined)) : undefined);
+    if (native) return { status: "ok", reply: native };
+  }
+  const study = heldStudy(call);
+  const question = study && !call.question.includes(study.title) ? `${bare(call.question)}, in the study “${study.title}”` : call.question;
+  // "Remove the scenario filter": what was taken off is not held on to.
+  const off = /\b(?:remove|drop|clear|without|take off|take away|undo)\b.{0,14}?\b(scenario|model|year)s?\b/i.exec(call.text)?.[1]?.toLowerCase();
+  const focus = off && call.focus ? { ...call.focus, [`${off}s`]: [] } : call.focus;
+  const found = await looked({ question, text: call.text, focus }, input);
+  if (found.reply) return found;
+  if (found.status === "error") {
+    // The rows could not be read this way: the pipeline from before may still have them.
+    const native = await input.native(question);
+    return native?.reply.kind === "result" ? { status: "ok", reply: native } : { ...found, status: "error" };
+  }
+  // What there is not, and what comes nearest, in the module's own words.
+  const [why, ...more] = found.missing ?? [];
+  if (!why) return { status: "empty" };
+  const topic = byRules(call.question).topic;
+  return {
+    status: "empty",
+    missing: found.missing,
+    reply: { reply: { kind: "answer", headline: why, text: more.join(" "), blocks: [], followups: [...(candidatePaths(topic).length ? [say(`${upper(topic)} in the EU`), say(`Studies about ${topic}`)] : [say("What data does IAM PARIS have?"), say("Which studies are there?", "Which studies are on IAM PARIS?")])] } },
+  };
 };
 
 /* ── What the texts say ─────────────────────────────────────────────────── */
@@ -135,21 +173,32 @@ function explained(call: Call, found: Evidence[], not = ""): Draft | undefined {
 const asksPapers = /\b(papers?|reports?|publi\w+|documents?|cit\w+)\b/i;
 const onPapers = (e: Evidence) => /^study-facts:.*:(papers|citation)$/.test(e.id);
 /** The best that can be written from these passages, or nothing. */
+/** What a written answer says itself that it lacks. */
+const lacking = new WeakMap<Draft, string[]>();
 async function written(call: Call, input: AgentInput, list: Evidence[]): Promise<Draft | undefined> {
   // A list of papers explains nothing.
   if (!asksPapers.test(call.question)) list = list.filter((e) => !onPapers(e));
   if (!list.length) return undefined;
   // The reason often stands in the sentence after the one that was found.
   const wide = around(list[0], 180);
-  const passages = merge([list[0]], wide.map((e) => ({ ...e, cover: list[0].cover })), list).slice(0, 7).map(passageOf);
+  const evidence = merge([list[0]], wide.map((e) => ({ ...e, cover: list[0].cover })), list).slice(0, 7);
   input.status("Reading what the site says");
-  const out = await writeAnswer(call.question, passages, input.write, input.trace, call.stream ? input.delta : undefined, "never");
-  if (!out || !yesHolds(call.question, out.headline, passages)) return undefined;
-  const from = out.sources[0];
-  const headline = from?.kind === "study" ? out.headline.replace(/^(The|This) study\b/, `“${from.title.split(": ")[0]}”`) : out.headline;
-  const used = list.filter((e) => out.sources.some((s) => s.path === e.path));
-  const cards = uniqueCards(used.filter((e) => e.study || e.model || e.app || e.kind === "story").map((e) => cardOf(e))).slice(0, 2);
-  return { kind: "answer", ...out, headline, blocks: cardsBlock(cards, "Related"), followups: nextFor(used[0] ?? list[0], call.about, call.question) };
+  // The shorter way first: one call, and right as often. The careful reading is for what it cannot answer.
+  const passages = evidence.map(passageOf);
+  const quick = await writeAnswer(call.question, passages, input.write, input.trace, call.stream ? input.delta : undefined, "never");
+  // A sentence that names nothing of what was asked is about something else.
+  const speaks = quick && (!subjectOf(call.question).length || subjectShare(call.question, `${quick.headline} ${quick.text}`, []) >= 0.34);
+  if (quick && speaks && yesHolds(call.question, quick.headline, passages)) {
+    const from = quick.sources[0];
+    const headline = from?.kind === "study" ? quick.headline.replace(/^(The|This) study\b(?!\W*[“"])/, `“${from.title.split(": ")[0]}”`) : quick.headline;
+    const used = list.filter((e) => quick.sources.some((x) => x.path === e.path));
+    const cards = uniqueCards(used.filter((e) => e.study || e.model || e.app || e.kind === "story").map((e) => cardOf(e))).slice(0, 2);
+    return { kind: "answer", ...quick, headline, blocks: cardsBlock(cards, "Related"), followups: nextFor(used[0] ?? list[0], call.about, call.question) };
+  }
+  const out = await reading({ question: call.question, text: call.text, evidence, focus: call.focus, simple: plainWords.test(`${call.text} ${call.question}`), stream: call.stream }, input);
+  const reply = out.reply?.reply;
+  if (reply && out.status === "partial" && out.missing?.length) lacking.set(reply, out.missing);
+  return reply && !/^No page answers that directly/.test(reply.headline ?? "") ? reply : undefined;
 }
 /** The closest passage in its own words, said to be no more than that. */
 function closest(call: Call, list: Evidence[]): Draft | undefined {
@@ -234,7 +283,8 @@ const read: Run = async (call, input) => {
     const from = best.find((e) => e.path === said.sources?.[0]?.path);
     // A tool that does what was asked is worth naming beside the text.
     if (tool && !said.blocks?.length) said.blocks = cardsBlock(uniqueCards([cardOf(tool)]), "Related");
-    return ok(said, { evidence: best, last: lastFor(call, from) });
+    const missing = lacking.get(said);
+    return { ...ok(said, { evidence: best, last: lastFor(call, from) }), ...(missing ? { status: "partial" as const, missing } : {}) };
   }
   const fact = best.find((e) => isFact(e) && e.cover >= 0.7 && isNamed(e, call));
   if (fact) return ok(factReply([fact], cardsBlock(uniqueCards([cardOf(fact)]))), { evidence: best, last: lastFor(call, fact) });
@@ -243,6 +293,65 @@ const read: Run = async (call, input) => {
 };
 
 /* ── One model, or two ──────────────────────────────────────────────────── */
+
+/** The facts a question names outright, beside those the planner chose. */
+const factWords: [RegExp, FactName][] = [
+  [/\b(what (type|kind)|type of model|\btypes?\b)/i, "type"],
+  [/\b(who (made|makes|built|builds|wrote|develop\w*|runs?|owns?|maintains?)|developers?|institute)\b/i, "maker"],
+  [/\bregions?\b|\bcountries\b/i, "regions"],
+  [/\btime[- ]?(steps?|horizon|resolution)\b|\bhorizon\b/i, "time"],
+  [/\bcover\w*|\binclude\w*/i, "covers"],
+  [/\bcode\b|\bgithub\b|\bopen[- ]source\b/i, "code"],
+  [/\blicen[cs]e\b/i, "licence"],
+];
+const factsOf = (call: Call, allowed: FactName[]) => {
+  const words = `${call.text} ${call.question}`;
+  const named = factWords.filter(([re]) => re.test(words)).map(([, f]) => f);
+  // The planner's choice counts; words only add to it.
+  return [...new Set([...(call.facts ?? []), ...named])].filter((f) => allowed.includes(f));
+};
+const short = (value: string, words = 32) => excerpt(value.replace(/\s+/g, " "), words);
+/** Exactly what was asked about one or more models, each gap said by name. */
+function modelFacts(call: Call, ids: string[], facts: FactName[]): Draft | undefined {
+  const words = `${call.text} ${call.question} ${call.about}`;
+  const all = ids.map((id) => ({ id, name: nameOf(id), told: facts.flatMap((f) => toldOf(id, f, words)) }));
+  const labels = [...new Set(all.flatMap((m) => m.told.map((t) => t.label)))];
+  if (!labels.length) return undefined;
+  const at = (id: string, label: string): Told | undefined => all.find((m) => m.id === id)!.told.find((t) => t.label === label);
+  const line = (label: string): string => {
+    const [with_, without] = [all.filter((m) => at(m.id, label)?.value), all.filter((m) => !at(m.id, label)?.value)];
+    const topic = at(all[0].id, label)?.topic;
+    if (topic) {
+      const [yes, no] = [with_.filter((m) => at(m.id, label)!.yes), with_.filter((m) => !at(m.id, label)!.yes)];
+      const verb = (list: typeof all, one: string, many: string) => `${list.length === all.length && list.length === 2 ? "Both " : ""}${joined(list.map((m) => m.name))} ${list.length === 1 ? one : many} ${topic}`;
+      return [yes.length && `${verb(yes, "covers", "cover")}.`, no.length && `${verb(no, "does not cover", "do not cover")} according to its record.`.replace("its record", no.length > 1 ? "their records" : "its record"), without.length && `For ${joined(without.map((m) => m.name))} the site records no coverage.`].filter(Boolean).join(" ");
+    }
+    const alike = with_.length > 1 && label === "type" && new Set(with_.map((m) => at(m.id, label)!.value!.toLowerCase())).size === 1;
+    if (alike) return `${with_.length === 2 ? "Both " : ""}${joined(with_.map((m) => m.name))} are recorded as the same type: ${at(with_[0].id, label)!.value!.toLowerCase()}.`;
+    const said = with_.map((m) => {
+      const value = at(m.id, label)!.value!;
+      if (label === "type") return `${m.name} is recorded as: ${value}`;
+      if (label === "developer") return `${m.name} is developed by ${value}`;
+      if (label === "source code") return `the source code of ${m.name} is at ${value}`;
+      if (label === "studies here") return `${m.name} is used in ${value}`;
+      return `${label} of ${m.name}: “${short(value).replace(/[.]$/, "")}”`;
+    });
+    return [said.length && upper(`${said.join("; ")}.`), without.length && `The ${label} of ${joined(without.map((m) => m.name))} is not recorded on the site.`].filter(Boolean).join(" ");
+  };
+  const lines = labels.map(line);
+  const table: Block[] = ids.length > 1 && labels.length > 1 ? [{ type: "table", columns: [{ label: "" }, ...all.map((m) => ({ label: m.name }))], rows: labels.map((l) => [upper(l), ...all.map((m) => { const v = at(m.id, l)?.value; return v ? short(v, 26) : "not recorded"; })]) }] : [];
+  const [first, ...more] = lines;
+  const [headline, rest] = splitHeadline(first);
+  const code = all.flatMap((m) => { const v = m.told.find((t) => t.label === "source code")?.value; return v ? [{ title: `${m.name} source code`, url: v }] : []; });
+  return {
+    kind: "answer",
+    headline: headline || first,
+    text: [rest, ...(table.length ? lines.slice(1).filter((l) => / is not recorded /.test(l)).map((l) => l.replace(/^.*?(The [a-z ]+ of .* is not recorded)/, "$1")) : more), `This is what the model ${ids.length > 1 ? "pages record" : "page records"} [1]${ids.length > 1 ? "[2]" : ""}.`].filter(Boolean).join("\n\n"),
+    sources: [...all.map((m) => ({ title: m.name, path: `/models/${m.id}` })), ...code].map((x, i) => ({ n: i + 1, kind: "model" as const, ...x })),
+    blocks: [...table, ...cardsBlock(uniqueCards(ids.slice(0, 4).map((id) => modelToCard(id))))],
+    followups: ids.length > 1 ? [say(`Which studies use both?`, `Which studies use both ${joined(all.slice(0, 2).map((m) => m.name))}?`), say(`What is ${all[0].name}?`)] : nextFor({ model: ids[0], kind: "model" }),
+  };
+}
 
 const modelAspects: [RegExp, string][] = [
   [/\b(code|github|gitlab|repositor\w+|open[- ]source|run it (myself|ourselves)|licen[cs]e)\b/i, "source-code"],
@@ -255,17 +364,34 @@ const modelAspects: [RegExp, string][] = [
   [/\b(not cover|limitations?|missing|lacks?|weakness\w*)\b/i, "does-not-cover"],
 ];
 /** The models a question names; the one under discussion when it names none. */
-function modelsOf(call: Call): string[] {
+function modelsOf(call: Call, conversation?: AgentInput["conversation"]): string[] {
   const { focus } = resolveFocus(call.question, { id: "", title: "", messages: [] });
   const named = focus?.kind === "model" ? (focus.id ? [focus.id] : (focus.listed ?? []).flatMap((l) => l.id ?? [])) : [];
   if (named.length) return named;
+  // "Do both cover land use" after two models were compared.
+  if (call.focus?.kind === "model" && call.focus.listed?.length && /\b(both|either|neither|each|they|them|these)\b/i.test(call.text)) return call.focus.listed.flatMap((l) => l.id ?? []);
   if (call.item?.model) return [call.item.model];
-  return call.focus?.kind === "model" && call.focus.id ? [call.focus.id] : [];
+  if (call.focus?.kind === "model" && call.focus.id) return [call.focus.id];
+  return modelsShown(conversation?.messages.findLast((m) => m.role === "assistant")?.reply).slice(0, 4);
 }
 const model: Run = async (call, input) => {
-  const ids = modelsOf(call);
+  const ids = modelsOf(call, input.conversation);
   if (!ids.length) return read(call, input);
   const names = ids.map((id) => modelSheet(id)!.name);
+  // What a model does not do is worked out from its whole record.
+  if (ids.length === 1 && /\b(can(?:no|')?t|cannot|not cover|limit(?:s|ations?)|lacks?|weak\w*|missing)\b/i.test(call.text)) {
+    const native = await input.native(`What can't ${names[0]} do?`);
+    if (native) return { status: "ok", reply: native };
+  }
+  const asked = factsOf(call, ofModels);
+  const told = asked.length ? modelFacts(call, ids.slice(0, 4), asked) : undefined;
+  if (told) {
+    const [one] = ids;
+    return ok(told, {
+      last: lastOf("model", call.about, { model: one }),
+      focus: ids.length > 1 ? { kind: "model", title: joined(names.map(shown)), listed: ids.map((id) => ({ kind: "model" as const, id, title: nameOf(id) })), by: "answer" } : { kind: "model", id: one, title: names[0], path: `/models/${one}`, by: "answer" },
+    });
+  }
   if (ids.length > 1) {
     const pair = await input.native(call.question, { ...asRequest("model", call.question, ""), models: names });
     return pair ? { status: "ok", reply: pair } : { status: "empty" };
@@ -337,18 +463,25 @@ async function project(call: Call, input: AgentInput, id: string): Promise<ToolR
 const study: Run = async (call, input) => {
   const { focus: named } = resolveFocus(call.question, { id: "", title: "", messages: [] });
   const subject = named?.kind === "study" || named?.kind === "project" ? named : call.item?.study ? undefined : call.focus;
-  if (subject?.kind === "project" && subject.id) return project(call, input, subject.id);
+  // A study of the project that is open is meant before the project itself.
+  const open = call.focus?.kind === "study" && subject?.kind === "project" && subject.id && !/\bprojects?\b/i.test(call.text) && studyByCode(call.focus.id)?.project.includes(subject.id);
+  if (!open && subject?.kind === "project" && subject.id) return project(call, input, subject.id);
   // Numbers come from a study too: "who did this study" after a chart.
   const code = (subject?.kind === "study" || subject?.kind === "data" ? subject.id : undefined) ?? call.item?.study ?? (call.focus?.kind === "study" ? call.focus.id : undefined);
-  const own = studyByCode(code);
+  // "Which study is that from", after numbers: the one the rows came from.
+  const rows = call.focus?.kind === "data" && /\b(which|what) (study|paper|report|source)\b/i.test(call.text) ? input.conversation.messages.findLast((m) => m.role === "assistant" && m.reply?.kind === "result" && m.reply.filters?.workspace_code?.length)?.reply?.filters?.workspace_code?.[0] : undefined;
+  const own = studyByCode(rows ?? code);
   if (!own) return call.item?.project ? project(call, input, call.item.project) : read(call, input);
   const said = `${call.text} ${call.question.replace(own.title, " ")}`;
   const focus: Focus = { kind: "study", id: own.code, title: own.title, path: own.path, by: "answer" };
+  if (rows === own.code)
+    return ok({ kind: "answer", headline: `These numbers come from the study “${own.title}”.`, text: `${excerpt(studyBrief(own.code)?.summary ?? own.summary, 45).replace(/\.?$/, ".")} [1]`, sources: [{ n: 1, title: own.title, kind: "study", path: own.path }], blocks: cardsBlock(uniqueCards([studyToCard(own.code)])), followups: nextFor({ study: own.code, kind: "study" }) }, { last: lastOf("study", "", { study: own.code }), focus });
   const last = lastOf("study", call.about, { study: own.code });
   const card = cardsBlock(uniqueCards([studyToCard(own.code)]));
   const followups = nextFor({ study: own.code, kind: "study" });
   const brief = studyBrief(own.code);
-  const aspects = [...new Set(studyAspects.filter(([re]) => re.test(said)).map(([, a]) => a))];
+  const wants = (f: FactName) => call.facts?.includes(f) ?? false;
+  const aspects = [...new Set([...studyAspects.filter(([re]) => re.test(said)).map(([, a]) => a), ...(wants("citation") || wants("licence") ? ["citation"] : []), ...(wants("authors") || wants("maker") ? ["who-and-when"] : [])])];
   if (aspects.length) {
     const mine = await input.retrieve(`how to cite, authors, who made it and when: ${own.title}`, { limit: 30, study: own.code });
     const facts = aspects.sort((a, b) => Number(a === "citation") - Number(b === "citation")).flatMap((a) => mine.find((e) => e.id === `study-facts:${own.code}:${a}`) ?? []);
@@ -379,13 +512,13 @@ const study: Run = async (call, input) => {
     if (listed) return { status: "ok", reply: { ...listed, last: listed.last ?? last }, focus };
   }
   const rest = subjectOf(call.question.replace(own.title, " ").replace(/[“”]/g, " ")).filter((w) => !/^(summar|sentence|overview|descri|explain|conclu|paper|report|message|bottom|line|takeaw|simple|short|words?|two|three)/.test(w));
-  if (asksFound.test(said) && !rest.length && !(asksAbout.test(call.text) && !asksFound.test(call.text))) {
+  if ((asksFound.test(said) || (wants("findings") && !/\b(on|about|for|does|did|is|are|how|why)\b/i.test(call.text))) && !rest.length && !(asksAbout.test(call.text) && !asksFound.test(call.text))) {
     const found = await input.native(`What did the study “${own.title}” find?`);
     if (found) return { status: "ok", reply: { ...found, last: found.last ?? last }, focus };
   }
-  if (asksAbout.test(said) && !rest.length && brief) {
+  if ((asksAbout.test(call.text) || ((asksAbout.test(said) || wants("about")) && !wants("findings"))) && rest.length < 2 && brief) {
     const asks = brief.questions.slice(0, 4).map((q) => q.text);
-    return ok({ kind: "answer", headline: /^(an?|the) /i.test(brief.summary) ? `“${own.title}” is ${brief.summary.charAt(0).toLowerCase()}${brief.summary.slice(1).replace(/\.?$/, ".")}` : splitHeadline(brief.summary)[0], text: `${brief.findings[0] ? `Its first main finding: ${brief.findings[0].text}` : "Its page does not state its results in words yet."} [1]`, sources: [{ n: 1, title: own.title, kind: "study", path: own.path }], blocks: [...(asks.length ? [{ type: "list" as const, title: "Questions the study answers", items: asks }] : []), ...card], followups }, { last, focus });
+    return ok({ kind: "answer", headline: /^(an?|the) /i.test(brief.summary) ? `“${own.title}” is ${brief.summary.charAt(0).toLowerCase()}${brief.summary.slice(1).replace(/\.?$/, ".")}` : splitHeadline(brief.summary)[0], text: `${brief.findings[0] ? `Its first main finding: ${brief.findings[0].text}` : "Its page does not state its results in words yet."} [1]`, sources: [{ n: 1, title: own.title, kind: "study", path: own.path }], blocks: [...(brief.findings.length > 1 ? [{ type: "list" as const, title: "What it found", items: brief.findings.slice(0, 3).map((x) => x.text) }] : asks.length ? [{ type: "list" as const, title: "Questions the study answers", items: asks }] : []), ...card], followups }, { last, focus });
   }
   const mine = await input.retrieve(call.question.replace(own.title, " "), { limit: 8, study: own.code });
   const reply = await written({ ...call, question: call.question.replace(new RegExp(`,? (according to|in|of|about) the study “${own.title.replace(/[^\w\s]/g, ".")}”`), "") }, input, mine.filter((e) => e.cover >= 0.3));
@@ -397,7 +530,31 @@ const study: Run = async (call, input) => {
 /* ── Lists ──────────────────────────────────────────────────────────────── */
 
 const LABELS: Record<string, string> = { study: "study", story: "data story", tool: "tool", model: "model", project: "project" };
+/** Studies that used every model named, in the places and sectors named. */
+function studiesWith(call: Call): Draft | undefined {
+  const ids = modelsOf(call);
+  if (!ids.length) return undefined;
+  const places = placesIn(call.question).filter((p) => p !== "World");
+  const near = (code: string) => { const s = studyByCode(code); return s && (!places.length || places.some((p) => `${s.title} ${s.search}`.toLowerCase().includes(p.toLowerCase()))); };
+  const lists = ids.map((id) => modelSheet(id)!.studies);
+  const shared = lists[0].filter((c) => lists.every((l) => l.includes(c)) && near(c));
+  const names = joined(ids.map(nameOf));
+  const titles = shared.flatMap((c) => studyByCode(c)?.title ?? []);
+  const both = ids.length === 2 ? "both " : ids.length > 2 ? "all of " : "";
+  const where = places.length ? ` and ${places.length > 1 ? "are" : "is"} about ${joined(places)}` : "";
+  const other = shared.length ? [] : [...new Set(lists.flat())];
+  return {
+    kind: "studies",
+    headline: titles.length ? `${upper(plural(titles.length, "study", "studies"))} here ${titles.length === 1 ? "uses" : "use"} ${both}${names}${titles.length === 1 ? where : where.replace(" is ", " are ")}: ${joined(titles.slice(0, 3).map((t) => `“${t}”`))}${titles.length > 3 ? " among them" : ""}.` : `No published study here uses ${both}${names}${where}.`,
+    text: `${other.length ? "These use one of them. " : ""}This is read from the results each study published [1].`,
+    sources: [{ n: 1, title: "Results", kind: "page", path: "/results" }],
+    blocks: cardsBlock(uniqueCards((shared.length ? shared : other).slice(0, 6).map((c) => studyToCard(c)))),
+    followups: titles.length ? nextFor({ study: shared[0], kind: "study" }) : ids.map((id) => say(`What does ${nameOf(id)} cover?`)),
+  };
+}
 const listStudies: Run = async (call, input) => {
+  const using = studiesWith(call);
+  if (using) return ok(using, { last: lastOf("studies", call.about) });
   const words = `${call.question} ${call.about}`;
   const places = placesIn(call.question).filter((p) => !/^(World|EU)$/.test(p));
   const selection: StudySelection = {};
@@ -432,29 +589,6 @@ const listStudies: Run = async (call, input) => {
   );
 };
 
-const covers: [RegExp, RegExp, string][] = [
-  [/\bland[- ]use\b|\bforest\w*|\bagricultur\w*|\bfarm\w*|\bfood\b/i, /land use$|^Land-use|^Land use/i, "land use"],
-  [/\b(transport\w*|cars?|vehicles?|mobility)\b/i, /^Transportation/, "transport"],
-  [/\b(aviation|flights?|flying|planes?)\b/i, /^Aviation/, "aviation"],
-  [/\b(shipping|ships?|maritime)\b/i, /^Shipping/, "shipping"],
-  [/\b(rail\w*|trains?)\b/i, /^Rail/, "rail"],
-  [/\bbuildings?\b|\bhouseholds?\b|\bhomes?\b/i, /^Buildings$/, "buildings"],
-  [/\b(industr\w+|steel|cement)\b/i, /^Industry$/, "industry"],
-  [/\bhydrogen\b/i, /^Hydrogen production/, "hydrogen production"],
-  [/\bsynthetic fuels?\b|\be-?fuels?\b/i, /^Synthetic fuel/, "synthetic fuels"],
-  [/\b(jobs?|employment|workers?)\b/i, /^Employment/, "employment"],
-  [/\b(GDP|economic growth)\b/i, /^GDP/, "GDP"],
-  [/\bmethane\b/i, /^Methane/, "methane"],
-  [/\bnitrous\b/i, /^Nitrous/, "nitrous oxide"],
-  [/\bair pollut\w*|\bparticulate\w*|\bsulphur\b/i, /^(Particulates|Sulphur)/, "air pollutants"],
-  [/\badapt(ation|ing)\b/i, /^Adaptation/, "adaptation"],
-  [/\b(behaviou?r\w*|lifestyles?)\b/i, /^Behavioural/, "behavioural changes"],
-  [/\bstorage\b|\bbatter(y|ies)\b/i, /^Energy storage/, "energy storage"],
-  [/\btrade\b/i, /^Trade/, "trade policies"],
-  [/\bbiodiversity\b/i, /^Biodiversity/, "biodiversity"],
-  [/\bincomes?\b|\bpoverty\b|\bdistribution\b/i, /^Incomes/, "incomes"],
-  [/\bpublic (finances?|budgets?)\b/i, /^Public finances/, "public finances"],
-];
 const types: [RegExp, RegExp, string][] = [
   [/\b(CGE|(computable )?general equilibrium)\b/i, /general equil/i, "of the general equilibrium kind"],
   [/\bpartial[- ]equilibrium\b/i, /partial equil/i, "of the partial equilibrium kind"],
@@ -464,12 +598,23 @@ const types: [RegExp, RegExp, string][] = [
   [/\bmacro-?econom\w*/i, /macro-?econom/i, "macroeconomic models"],
 ];
 /** Models that meet every fact asked for: "open source and covering land use". */
+/** The teams a question names, by a word that belongs to one institute's name and not to every institute's. */
+const everyTeam = /^(university|institute|national|technical|technology|research|energy|environment\w*|climate|global|group|planning|systems|royal|international|economic|management|change|studies|with|models?|open|central|joint|school|project|from|european|development|agency)$/i;
+const teamsIn = (question: string): string[] => {
+  const words = new Set((question.replace(/\bimperial( college)?\b/gi, "Grantham Imperial").match(/\p{L}[\p{L}\d]{2,}/gu) ?? []).filter((x) => !everyTeam.test(x) && !placesIn(x).length).map((x) => x.toLowerCase()));
+  const named = (institute = "") => (institute.match(/\p{Lu}[\p{L}\d]{2,}/gu) ?? []).filter((x) => words.has(x.toLowerCase()));
+  return [...new Set(modelIndex().flatMap((m) => named(m.institute)))];
+};
 const listModels: Run = async (call, input) => {
   const q = `${call.question} ${call.about}`;
   type Test = { say: string; of: (id: string) => boolean };
+  // "Models from Germany": by the seat of the institute, which the catalogue does name.
+  const from = placesIn(q).filter((p) => modelIndex().some((m) => homeOf(m.institute).includes(p)) && !/\bcover\w*|\bresults? for\b/i.test(call.text));
   const tests: Test[] = [
     ...(/\b(open[- ]?source|source code|public code|github|gitlab|open models?)\b/i.test(q) ? [{ say: "have a link to their source code", of: (id: string) => modelSheet(id)!.facts.some((f) => f.label === "Source code") }] : []),
-    ...covers.flatMap(([ask, label, name]) => (ask.test(q) ? [{ say: `cover ${name}`, of: (id: string) => modelSheet(id)!.covers.some((c) => label.test(c)) }] : [])),
+    ...covers.flatMap(([ask, label, name]) => (ask.test(q) ? [{ say: `cover ${name}`, of: (id: string) => coversTopic(modelSheet(id)!, [ask, label, name]) }] : [])),
+    ...from.map((p) => ({ say: `are developed by a team in ${p}`, of: (id: string) => homeOf(modelSheet(id)!.institute).includes(p) })),
+    ...(/\b(from|by|of|at|made|develop\w*|team)\b/i.test(call.question) && teamsIn(call.question).length ? [{ say: `are developed at ${joined(teamsIn(call.question).filter((t) => t !== "Grantham" || !/imperial/i.test(call.question)).concat(/imperial/i.test(call.question) && !teamsIn(call.question).includes("Imperial") ? ["Imperial College"] : []))}`, of: (id: string) => teamsIn(call.question).some((t) => modelSheet(id)!.institute?.includes(t)) }] : []),
     ...types.flatMap(([ask, type, name]) => (ask.test(q) ? [{ say: `are ${name}`, of: (id: string) => type.test(modelSheet(id)!.type ?? "") }] : [])),
     ...namedFacets("project", q).map(({ id: p }) => ({ say: `belong to ${projectLabel(p)}`, of: (id: string) => modelIndex().find((m) => m.id === id)!.projects.includes(p) })),
     ...(/\b(used|results?|stud(y|ies))\b/i.test(call.question) && /\bmodels?\b.*\b(used in|with results|have results|in stud)/i.test(call.question) ? [{ say: "are used in studies here", of: (id: string) => modelSheet(id)!.studies.length > 0 }] : []),
@@ -483,6 +628,8 @@ const listModels: Run = async (call, input) => {
       { last: lastOf("model", topic) },
     );
   }
+  // "An example of one", said of models as such.
+  if (!tests.length && !/\bmodels?\b/i.test(call.question)) tests.push({ say: "are described here", of: () => true });
   if (!tests.length) {
     const native = await input.native(call.question, asRequest("model", call.question, topic));
     const plain = native && !/^IAM PARIS documents \d+ models/.test(native.reply.headline ?? "");
@@ -590,6 +737,10 @@ const reshape: Run = async (call, input) => {
     const table = tableOf(held.blocks, [...yearsIn(call.text), ...(call.focus?.years ?? []), ...(held.years && held.years.length < 6 ? held.years : [])]);
     return table ? ok({ ...reply, headline: `As a table: ${reply.headline ?? reply.title ?? "the last answer"}`, blocks: [table, ...(held.blocks ?? []).filter((b) => b.type !== "cards" || held.kind === "result")] }, same) : { status: "empty" };
   }
+  if (/\b(chart|graph|plot)\b/i.test(call.text)) {
+    const drawn = held.blocks?.find((b) => b.type === "chart");
+    return drawn ? ok({ ...reply, blocks: [drawn, ...held.blocks!.filter((b) => b !== drawn)] }, same) : { status: "empty" };
+  }
   if (plainWords.test(call.text) || /\b(understand|mean)\b/i.test(call.text)) {
     if (held.kind === "result") return { status: "empty" };
     const about = call.focus?.kind === "concept" ? call.focus.title : "";
@@ -639,4 +790,12 @@ const other: Run = async (call, input) => {
   return ok(smallTalk("off topic")!, { focus: call.focus });
 };
 
-export const tools: Record<ToolName, Run> = { numbers, read, model, study, list_studies: listStudies, list_models: listModels, list_tools: listTools, reshape, other };
+/** How to do something on the site: its documentation and stored answers before anything else. */
+const help: Run = async (call, input) => {
+  const stored = matchFaq(call.question) ?? matchFaq(call.text);
+  if (stored && stored.score >= 0.7) return ok(faqReply(stored.faq.id)!);
+  const own = await input.retrieve(call.question, { limit: 8, kinds: ["docs", "page"] });
+  return read({ ...call, item: undefined, found: merge(own, call.found.filter((e) => /^(docs|page)$/.test(e.kind))) }, input);
+};
+
+export const tools: Record<ToolName, Run> = { numbers, read, model, study, list_studies: listStudies, list_models: listModels, list_tools: listTools, help, reshape, other };

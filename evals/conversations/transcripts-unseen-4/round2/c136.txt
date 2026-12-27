@@ -1,0 +1,52 @@
+c136 small business owner, Greece on /
+
+1> I want to put solar panels on the roof of my shop in Volos, is it worth it?
+  want: Says the site cannot judge one roof or give a payback; offers what is near: ENCLUDE studies on small-scale PV in Greece, or a tool such as Global Solar Atlas or Renewables Ninja.
+[answer 13788ms] **No page here answers that directly; this is the closest.** Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. [1] More solar on roofs costs the power system more but people gain. [2] In Athens, solar panels pay back in 3 to 5.5 years with net metering. [3] Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. [4]
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions); People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: Decarbonization potentials of energy citizens | People-centered national energy systems | Power to the People transitions in EU cities | Power to the People transitions in EU cities
+  next: What did the study find? {What did the study “Decarbonization potentials of energy citizens” find?} | Which models did it use? {Which models are in the study “Decarbonization potentials of energy citizens”?} | Which scenarios? {Which scenarios are in the study “Decarbonization potentials of energy citizens”?}
+  read as: data | trend | solar panels on roofs | Volos, Greece | - | - | -   [The model wrote: study | - | solar panels on roofs | Volos, Greece | - | - | -]
+
+2> how much sun do we get there
+  want: Points to Global Solar Atlas (or similar) for the local figure; does not make one up as if from the site.
+[result 1861ms] **Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely.** Across six models, the median goes from 3 to 27 EJ a year [1]. Results for 2050 run from 17 (MUSE) to 52 EJ (GCAM).
+
+Under NDC pledges the median is higher, at 28 EJ (range 16 to 55).
+  chart: Global solar electricity generation exajoules a year 2 lines: Current policies; NDC pledges
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=Solar electricity generation · ~region=World · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {How much solar electricity generation do we get in Volos, according to the study “Decarbonization potentials of energy citizens”?} | Which model is highest in 2050? {Which model gives the highest global solar electricity generation in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global solar electricity generation} | How far do the models agree? {How far do the models agree on global solar electricity generation?}
+  read as: data | trend | solar electricity generation | Volos | - | - | -   [The model wrote: data | trend | solar electricity generation | Volos | - | - | -]
+
+3> what does the study say for greece
+  want: The ENCLUDE finding(s) for Greece, such as a feed-in tariff of 87 €/MWh giving the greatest uptake of small-scale solar.
+[answer 5265ms] **“Decarbonization potentials of energy citizens” says that Greece will not reach its 2030 solar panel target of 1 GW with one support scheme alone.** The current installed capacity is about 435 MW [1]. A feed-in tariff of €87 per MWh works best but is not enough by itself [1].
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: Decarbonization potentials of energy citizens: Main findings
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Decarbonization potentials of energy citizens, search:What does the site have on it?, asked:what does the study say for greece, plan:study, answer:study:d
+
+4> is that tariff available now?
+  want: Says it is a tariff assumed in a modelling study, not a statement of current Greek policy, and that the visitor should check with the national authority.
+[answer 10886ms] **I could not find buildings for this question; this is the nearest there is.** No page here answers that directly; this is the closest. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. [1] A feed-in tariff of €87 per MWh works best in Greece but is not enough by itself, so the study suggests combining schemes. [2] With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. [3]
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions); Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  sources: Power to the People transitions in EU cities | Decarbonization potentials of energy citizens | Power to the People transitions in EU cities
+  next: What did the study find? {What did the study “Power to the People transitions in EU cities” find?} | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | Which scenarios? {Which scenarios are in the study “Power to the People transitions in EU cities”?}
+  read as: data | trend | feed-in tariff for home solar panels | Greece | - | - | -   [The model wrote: data | trend | feed-in tariff for home solar panels | Greece | - | - | -]
+
+5> ok. what will electricity cost in greece in 2030
+  want: Greek electricity price or supply cost for 2030 if the site has one, with its scenario; otherwise says plainly it has none and offers the nearest thing.
+[result 3622ms] **The wholesale price of electricity in Greece rises to about $41 per GJ by 2030 in the “Where is the world headed, 2021” scenario.** NEMESIS is the only model in this study that covers this [1]. That is 30% higher than in 2020.
+
+In the “Net zero with EU policies” scenario the 2030 figure is higher, at $50 per GJ. These are model results, not forecasts.
+  chart: The wholesale price of electricity in Greece US dollars per GJ 2 lines: Where is the world headed, 2021; Net zero with EU policies
+  cards: Decarbonization potentials of energy citizens (/results/enclude/decarbonization-potentials-of-energy-citizens/policy_questions)
+  scope: ~workspace_code=EU path to net zero · variable=The wholesale price of electricity · region=Greece · ~modelName=NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2030
+  notes: Money is in 2010 US dollars.
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: What does the study say? {what will electricity cost in greece in 2030, according to the study “Decarbonization potentials of energy citizens”?} | Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for the wholesale price of electricity in Greece} | How does it change over time? {How does the wholesale price of electricity in Greece change over time?} | And worldwide? {Show the wholesale price of electricity worldwide}
+  read as: data | value | electricity price | Greece | - | - | 2030   [The model wrote: data | trend | electricity price | Greece | - | - | 2030]

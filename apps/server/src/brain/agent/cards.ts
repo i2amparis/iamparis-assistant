@@ -45,6 +45,9 @@ export const cardsBlock = (items: Card[], title?: string, more?: { label: string
 export const passageOf = (e: Evidence): Passage => ({ id: e.id, kind: e.kind, title: e.title, heading: e.heading, text: e.text, path: e.path, url: e.url, study: e.study, model: e.model, project: e.project });
 export const sourceOf = (e: Evidence, n = 1): Source => ({ n, title: e.title.replace(/_/g, " "), kind: e.kind, path: e.path, url: e.path ? undefined : e.url });
 
+/** Ids of the models the last answer showed. */
+export const modelsShown = (reply?: Partial<Reply>): string[] =>
+  (reply?.blocks ?? []).flatMap((b) => (b.type === "cards" ? b.items : [])).flatMap((c) => /^\/models\/([^/?#]+)$/.exec(c.path ?? "")?.[1] ?? []);
 /** A stored answer, when a passage is one. */
 export function faqReply(id: string | undefined): Draft | undefined {
   const faq = id ? faqById(id) : undefined;

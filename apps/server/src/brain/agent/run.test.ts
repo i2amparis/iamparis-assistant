@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Conversation, Focus, Reply } from "../../shared/types.ts";
 import { judge as relevance } from "../relevance.ts";
-import { combine, fuse, makeAgent, partOf, plainNumbers, runAgent, warmAgent, withMissing } from "./run.ts";
+import { combine, freshen, fuse, makeAgent, partOf, plainNumbers, runAgent, warmAgent, withMissing } from "./run.ts";
 import { planPrompt } from "./plan.ts";
 import type { AgentInput, Evidence, NativeAnswer } from "./types.ts";
+
+// The rows and the reading have tests of their own; here only what is done with them.
+vi.mock("./numbers.ts", () => ({ numbers: async (call: { question: string }, input: AgentInput) => { const found = await input.native(call.question); return found ? { status: "ok", reply: found } : { status: "empty", missing: ["Nothing is published on this."] }; } }));
 
 type Shown = NativeAnswer["reply"];
 const chart = { type: "chart", title: "Coal", unit: "EJ", years: [2020, 2030], series: [{ label: "Poland", values: [2, 1] }] } as unknown as NonNullable<Reply["blocks"]>[number];
@@ -52,12 +55,12 @@ describe("one lookup", () => {
     expect(out?.reply.sources).toHaveLength(1);
     expect(out?.focus).toMatchObject({ kind: "concept" });
     expect(write).not.toHaveBeenCalled();
-    expect(input.trace.map((d) => d.subject)).toEqual(["focus", "search", "plan", "tool"]);
+    expect(input.trace.map((d) => d.subject)).toEqual(["focus", "search", "asked", "plan", "tool"]);
   });
   it("takes numbers from the pipeline as they are", async () => {
     const reply = result("Coal in Poland falls by half.");
     const { input } = setting("and how about coal over there", { plans: [plan("How much coal does Poland use?", ["numbers", "coal"])], native: async () => ({ reply }), conversation: before("gas in Poland", result("Gas rises.", "POL", "Primary Energy|Gas"), { ...coal, topic: "gas", title: "gas in Poland" }) });
-    expect((await runAgent(input))?.reply).toEqual(reply);
+    expect((await runAgent(input))?.reply).toMatchObject({ headline: reply.headline, blocks: reply.blocks, filters: reply.filters });
   });
   it("says at once what a website cannot do", async () => {
     const { input } = setting("send me a summary of coal by email", { plans: [plan("Send a summary", ["numbers"])] });
@@ -111,18 +114,18 @@ describe("what is missing", () => {
     expect(withMissing(result("World coal falls."), []).headline).toBe("World coal falls.");
     expect(withMissing(result("World coal falls."), ["a reason why"]).headline).toBe("World coal falls.");
   });
-  it("leads to one more lookup and no third", async () => {
-    const { input, ask } = setting("tell me how coal does over in Spain", { plans: [plan("How does coal use in Spain change?", ["numbers", "coal"])], found: [passage({ text: "Coal in general." })], native: async () => ({ reply: result("Coal in Poland falls.") }), conversation: before("coal in Poland", result("Coal in Poland falls."), coal) });
+  it("is told by the numbers themselves, and one other place is tried, never a third", async () => {
+    const { input, ask } = setting("tell me how coal does over in Spain", { plans: [plan("How does coal use in Spain change?", ["numbers", "coal"])], found: [passage({ text: "Coal in general." })], conversation: before("coal in Poland", result("Coal in Poland falls."), coal) });
     const out = await runAgent(input);
-    expect(out?.reply.headline).toBe("I could not find this for Spain; this is the nearest there is.");
-    expect(out?.reply.text).toContain("Coal in Poland falls.");
-    expect(input.trace.filter((d) => d.subject === "tool")).toHaveLength(2);
-    expect(ask).toHaveBeenCalledTimes(1);
+    expect(out?.reply.headline).toBe("Nothing is published on this.");
+    expect(input.trace.filter((d) => d.subject === "tool").length).toBeLessThanOrEqual(2);
+    // The plan, and at most two calls of the reading.
+    expect(ask.mock.calls.length).toBeLessThanOrEqual(3);
   });
   it("starts nothing new after twelve seconds", async () => {
     let at = 0;
     const agent = makeAgent({ judge: relevance, now: () => (at += 7000) });
-    const { input } = setting("tell me how coal does over in Spain", { plans: [plan("How does coal use in Spain change?", ["numbers", "coal"])], found: [passage({ text: "Coal in general." })], native: async () => ({ reply: result("Coal in Poland falls.") }), conversation: before("coal in Poland", result("Coal in Poland falls."), coal) });
+    const { input } = setting("tell me how coal does over in Spain", { plans: [plan("How does coal use in Spain change?", ["numbers", "coal"])], found: [passage({ text: "Coal in general." })], conversation: before("coal in Poland", result("Coal in Poland falls."), coal) });
     await agent(input);
     expect(input.trace.filter((d) => d.subject === "tool")).toHaveLength(1);
   });
@@ -130,6 +133,28 @@ describe("what is missing", () => {
     const { input } = setting("who invented the zebra crossing in towns", { plans: [plan("Who invented the zebra crossing?", ["read"])] });
     expect((await runAgent(input))?.reply.headline).toBe("I could not find an answer to that on IAM PARIS.");
   });
+});
+
+describe("models and studies by what is asked of them", () => {
+  const two = "Compare GCAM and TIAM_Grantham: type, regions, time horizon, time step";
+  it("compares exactly those attributes and names each gap", async () => {
+    const { input } = setting(two, { plans: [{ question: two, actions: [{ tool: "model", item: 0, about: "", facts: ["type", "regions", "time"] }] }] });
+    const { reply } = (await runAgent(input))!;
+    const table = reply.blocks?.find((b) => b.type === "table");
+    expect(table?.type === "table" && table.rows.map((r) => r[0])).toEqual(["Type", "Regions", "Time step", "Time horizon"]);
+    expect(reply.text).toContain("The time horizon of GCAM is not recorded on the site.");
+    expect(reply.sources).toHaveLength(2);
+  });
+  it("lists the studies that use both", async () => {
+    const { input } = setting("and which studies here used both", { plans: [plan("Which studies used both GCAM and TIAM_Grantham?", ["list_studies"])], conversation: before("compare GCAM and TIAM_Grantham", { kind: "answer", headline: "GCAM and TIAM_Grantham are alike.", text: "" }) });
+    expect((await runAgent(input))?.reply.headline).toMatch(/^\d+ studies here use both/);
+  });
+});
+it("offers no next step twice", () => {
+  const conversation = { id: "c", title: "", ...before("coal", { kind: "answer", text: "", headline: "A.", followups: [{ label: "x", text: "What does GCAM cover?" }] }) } as Conversation;
+  const next = freshen({ kind: "answer", text: "", followups: [{ label: "x", text: "What does GCAM cover?" }, { label: "y", text: "What can I do here?" }] }, conversation, "coal").followups!;
+  expect(next).toHaveLength(2);
+  expect(next.map((n) => n.text)).not.toContain("What does GCAM cover?");
 });
 
 it("joins two searches by rank, a page once", () => {

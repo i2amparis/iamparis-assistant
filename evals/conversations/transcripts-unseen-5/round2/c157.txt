@@ -1,0 +1,45 @@
+c157 EU parliament assistant on /results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions
+
+1> My MEP has a hearing on steel tomorrow. Three key points?
+  want: About three findings from this study on EU steel relocation, short and usable, faithful to the study.
+[answer 7837ms] **I could not find buildings for this question; this is the nearest there is.** Making steel in blast furnaces causes about 7% of the world's CO2 emissions. The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. [2]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation | Implications of EU steel industry relocation
+  next: What did the study find? {What did the study “Implications of EU steel industry relocation” find?} | Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | Which scenarios? {Which scenarios are in the study “Implications of EU steel industry relocation”?}
+  read as: studies | - | steel industry relocation | - | - | - | -   [The model wrote: studies | - | steel industry relocation | - | - | - | -]
+
+2> what does relocation do to global emissions, up or down?
+  want: Direction, and size if available, of the global emissions effect in this study, with the condition or scenario it depends on.
+[result 16903ms] **Global CO2 emissions rise by about 10% between 2020 and 2050 under current policies.** Each figure is the median change of 4 models. [1]
+  chart: Global CO2 emissions billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=World · ~modelName=4 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: study | - | relocation effects on global emissions | World | - | - | -   [The model wrote: study | - | relocation effects on global emissions | - | - | - | -]
+
+3> is that carbon leakage?
+  want: Explains carbon leakage and how it relates to moving steel production out of the EU.
+[answer 827ms] **This could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations, undermining EU climate goals.** Additionally, low-CO2 technologies use energy sources like electricity, hydrogen, and natural gas instead of coke and coal, which affects the location of production and future investment decisions. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions); ICES-XPS 1.0 (/models/35)
+  sources: Implications of EU steel industry relocation: Background
+  next: Studies about carbon leakage | How do emissions change worldwide? {How do CO2 emissions change in the world under current policies?} | Why do models give different results?
+  read as: explain | - | carbon leakage | - | - | - | -   [The model wrote: explain | - | carbon leakage | - | - | - | -]
+
+4> Does the study include CBAM and does another study here cover it
+  want: Both parts: whether this study treats the EU carbon border levy, and whether others do; honest if not found.
+[answer 3987ms] **CBAM: Short description: The CBAM scenario is identical to the NDC_LTT scenario except that it adds some core features of the carbon border adjustment mechanism that is currently introduced by the EU (European Union 2023).** Source: Implications of EU steel industry relocation: Scenario Design [1].
+
+2 pages fit; start with the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”. In this study, three models were included to compare Fit-for-55 to cost optimal scenarios: two global IAMs, GCAM and TIAM-Grantham, and one global energy model PROMETHEUS. [2]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  cards: Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU (/results/iam-compact/comparison-of-fit-for-55-policy-and-cost-optimal-scenarios-for-the-eu/policy_questions); AFOLU transformation (/results/ndc-aspects/afolu-transformation/policy_questions)
+  sources: Implications of EU steel industry relocation: Scenario Design | Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU
+  next: What did the study find? {What did the study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” find?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Implications of EU steel industry relocation, search:What does the site have on it?, asked:Does the study “Implications of EU steel industry relocation” i
+
+5> Could you email me a one page pdf of all this by tonight
+  want: Says it cannot send emails or make PDFs; offers the link, the page's documents or a summary to copy.
+[help 2691ms] **I cannot send e-mail or messages.** You can copy an answer from this chat, or share the link of a study or chart.
+  actions: Contact the team /contact
+  next: How do I save a chart as an image? | How do I contact the team?
+  read as: (fixed route) focus:Implications of EU steel industry relocation, search:What does the site have on it?, asked:Could you email me a one page pdf of all this by tonight, plan:

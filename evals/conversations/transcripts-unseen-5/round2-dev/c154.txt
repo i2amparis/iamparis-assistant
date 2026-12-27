@@ -1,0 +1,51 @@
+c154 research assistant, transport on /results/ndc-aspects/transportation-transformation/policy_questions
+
+1> summarise this study pls
+  want: A short summary of the transport transformation study of NDC ASPECTS: aim, scope, main findings.
+[answer 9925ms] **The study compares policies that lead to different outcomes like emissions, cost or jobs, but does not decide which policy is right.** Source: Results [1].
+  sources: Results
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Transportation Transformation, search:What does the site have on it?, asked:What does the study “Transportation Transformation” conclude?, plan:study, too
+
+2> share of EVs in 2050 worldwide
+  want: Global share of electric vehicles or electricity in transport in 2050, naming clearly which it is, with scenario and model.
+[result 6768ms] **Global power generation capacity is between 11,900 and 24,600 GW in 2050 under current policies.** The total this would be a share of is not published, so this shows the amount. The study “Transportation Transformation” has no numbers on this, so these come from another one.
+
+GCAM gives the higher figure and TIAM the lower [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Global power generation capacity gigawatts 4 lines: GCAM, current policies; TIAM, current policies; GCAM, NDC pledges; TIAM, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Power generation capacity · region=World · ~modelName=GCAM, TIAM · ~scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for global power generation capacity} | How does it change over time? {How does global power generation capacity change over time?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: (fixed route) focus:Transportation Transformation, search:What does the site have on it?, asked:What is the share of EVs in the world's transportation in 2050?, plan:numbers,
+
+3> what about trucks
+  want: Freight or trucks within the same question (electrification, share or energy use), or states that this split is not available.
+[result 5550ms] **Global power generation capacity is between 11,900 and 24,600 GW in 2050 under current policies.** GCAM gives the higher figure and TIAM the lower [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Global power generation capacity gigawatts 4 lines: GCAM, current policies; TIAM, current policies; GCAM, NDC pledges; TIAM, NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Power generation capacity · region=World · ~modelName=GCAM, TIAM · scenario=Current policies, NDC pledges · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:power generation capacity in the world, search:What does the site have on it?, asked:what about trucks, about “power generation capacity in the world”?, p
+
+4> which apps have historical transport data
+  want: The iTEM Open Database from the library, or another transport data tool, with what years it covers and a link.
+[apps 3589ms] **4 tools fit; iTEM Open Database is the closest match.** International Transport Energy Modeling , or iTEM , is an open group of people and organizations interested in the role of energy in the world’s transport system. [1]
+  cards: iTEM Open Database (/application_library/567); Climate Watch (/application_library/504); Climate Change Knowledge Portal (CCKP) (/application_library/491); En-ROADS (/application_library/520)
+  sources: iTEM Open Database
+  actions: Open its page /application_library/567
+  next: Tell me more about iTEM Open Database | Why do models give different results?
+  read as: (fixed route) focus:power generation capacity in the world, search:What does the site have on it?, asked:which apps have historical transport data, plan:list_tools, tool:list
+
+5> ok and going back to the study, is there one like this for buildings
+  want: The buildings transformation study in NDC ASPECTS, with a link.
+[studies 8032ms] **3 studies are about buildings and transport; start with “Buildings Transformation”.** An analysis of opportunities and constraints for decarbonisation in the Buildings sector
+  cards: Buildings Transformation (/results/ndc-aspects/buildings-transformation/policy_questions); Transportation Transformation (/results/ndc-aspects/transportation-transformation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  actions: Open in Results /results?sector=buildings,transport
+  next: What did the first one find? {What did the study “Buildings Transformation” find?} | Studies about heat pumps | Which models did it use? {Which models are in the study “Buildings Transformation”?}
+  read as: (fixed route) focus:Transportation Transformation, search:What does the site have on it?, asked:Is there a study like “Transportation Transformation” for buildings?, plan:lis

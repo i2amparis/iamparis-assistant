@@ -1,0 +1,50 @@
+c152 local councillor, Greece on /results/enclude/people-centered-national-energy-systems/policy_questions
+
+1> Is this about Greece only?
+  want: Yes, a study of the national energy system of Greece, or as the page states.
+[answer 4452ms] **“People-centered national energy systems” is a study on people-centered and 100% renewable-based national energy systems in Greece.** Its first main finding: For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan. [1]
+  list: How does citizen participation in the power sector's planning and decision-making affect the capacity requirements and the resulting electricity mix of decarbonization pathways under different potential evolutions of the future?; What are the potential socioeconomic benefits derived from citizen-led investments and how do these benefits compare among different policy mixes and potential future evolutions of the surrounding environment?
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems
+  next: What did the study find? {What did the study “People-centered national energy systems” find?} | Which models did it use? {Which models are in the study “People-centered national energy systems”?} | Which scenarios? {Which scenarios are in the study “People-centered national energy systems”?}
+  read as: (fixed route) focus:People-centered national energy systems, search:What does the site have on it?, asked:Is this about Greece only, about the study “People-centered national
+
+2> what do they mean by people centered
+  want: What people-centred means in this study: citizens as active participants, prosumers, energy communities.
+[answer 13625ms] **The study looks at how citizen participation in power sector planning affects electricity mix and capacity needs for decarbonization.** It also asks about socioeconomic benefits from citizen-led investments and how they compare across different policies and future scenarios. [1]
+  cards: People-centered national energy systems (/results/enclude/people-centered-national-energy-systems/policy_questions)
+  sources: People-centered national energy systems
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:People-centered national energy systems, search:What does the site have on it?, asked:what do they mean by people centered, about the study “People-center
+
+3> how many GW solar would we need for the 100% renewable
+  want: Solar capacity for Greece in the 100% renewable scenario(s) with unit and year, or what the study gives; honest if not found.
+[result 6440ms] **Solar capacity in Greece is between 3.8 and 15 GW in 2050 in the “Where is the world headed, 2021” scenario.** The study “People-centered national energy systems” has no numbers on this, so these come from another one.
+
+EU-TIMES gives the higher figure and NEMESIS the lower [1].
+
+In the “Net zero with EU policies” scenario the two give 17 to 20 GW.
+  chart: Solar capacity in Greece gigawatts 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=Solar capacity · ~region=Greece · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · ~years=2010 to 2050
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for solar capacity in Greece} | How does it change over time? {How does solar capacity in Greece change over time?} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: (fixed route) focus:People-centered national energy systems, search:What does the site have on it?, asked:how many GW solar would we need for the 100% renewable, plan:numbers
+
+4> and batteries
+  want: Storage capacity in the same Greek scenarios, with unit; not a general text on batteries.
+[result 6234ms] **Utility-scale batteries capacity makes up about 14% of power generation capacity in Greece in 2050 under business as usual.** This is the result of one model. In 2025 it was about less than 1%. [1]
+  chart: Utility-scale batteries capacity, share of power generation capacity in Greece % 1 lines: OSeMOSYS-GR
+  scope: ~workspace_code=Decarbonization potentials of energy citizens · variable=Power generation capacity, utility-scale batteries capacity · region=Greece · ~modelName=OSeMOSYS-GR · ~scenario=Business as usual · years=2050
+  sources: Decarbonization potentials of energy citizens
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Decarbonization potentials of energy citizens” conclude?} | Compare them over time {Compare power generation capacity and utility-scale batteries capacity in Greece} | Only electricity {Show power generation capacity in Greece}
+  read as: (fixed route) focus:solar capacity in Greece, search:What does the site have on it?, asked:What is the share of batteries in Greece's electricity in 2050?, plan:numbers, numb
+
+5> is there something for cities? im from a small town actually
+  want: The study on power-to-the-people transitions in EU cities (prosumers, PV and storage), saying which places it covers and that a small town is not necessarily covered.
+[answer 10307ms] **The Power to the People study examines how policy schemes can empower prosumerism and citizen adoption of small-scale PV systems in EU cities by 2030.** Source: Power to the People transitions in EU cities [1].
+  cards: Power to the People transitions in EU cities (/results/enclude/power-to-the-people-transitions-in-eu-cities/policy_questions)
+  sources: Power to the People transitions in EU cities
+  next: What did the study find? {What did the study “Power to the People transitions in EU cities” find?} | Which models did it use? {Which models are in the study “Power to the People transitions in EU cities”?} | Which scenarios? {Which scenarios are in the study “Power to the People transitions in EU cities”?}
+  read as: (fixed route) focus:power generation capacity and utility-scale batteries capacity in Greece, search:What does the site have on it?, asked:is there something for cities? im f

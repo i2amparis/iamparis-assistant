@@ -1,0 +1,49 @@
+c160 policy adviser, energy security on /results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions
+
+1> what exactly is constrained here
+  want: Which technologies or resources are limited in the scenarios, such as renewables, biomass and CCS, in clear words.
+[answer 11842ms] **Limited renewable energy sources (RES) scenario (NDC-LTT-LimRES) envisions challenges in adopting renewable energy, batteries, and electric vehicles due to geopolitical issues and material shortages.** Limited biomass scenario (NDC-LTT-LimBio) assumes a reduction in biomass usage in the energy mix due to environmental concerns and resource competition. [1] This study investigates how supply chain constraints and geopolitical uncertainties may hinder the EU’s decarbonisation efforts. [2] This study assesses low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations in existing IAM COMPACT scenarios. [3]
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero | Tech-constrained EU pathways to net zero | Tech-constrained EU pathways to net zero
+  next: What did the study find? {What did the study “Tech-constrained EU pathways to net zero” find?} | Which models did it use? {Which models are in the study “Tech-constrained EU pathways to net zero”?} | Which scenarios? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?}
+  read as: (fixed route) focus:Tech-constrained EU pathways to net zero, search:What does the site have on it?, asked:What exactly is constrained in the tech-constrained EU pathways to 
+
+2> does the EU still reach net zero in 2050 if ccs is limited, and at what cost
+  want: Both parts: whether the target is met with limited CCS, and the cost or carbon price effect with unit and model; honest on what is not published.
+[result 8067ms] **CO2 captured with CCS in the EU27 is between 340 and 475 million tonnes in 2050 in the “Net zero with EU policies” scenario.** EU-TIMES gives the higher figure and NEMESIS the lower [1].
+  chart: CO2 captured with CCS in the EU27 million tonnes of CO2 a year 2 lines: EU-TIMES; NEMESIS
+  scope: ~workspace_code=EU path to net zero · variable=CO2 captured with CCS · region=EU27 · ~modelName=EU-TIMES, NEMESIS · scenario=Net zero with EU policies · years=2050
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare net zero with EU policies and where is the world headed, 2021 {Compare net zero with EU policies and where is the world headed, 2021 for CO2 captured with CCS in the EU27} | How does it change over time? {How does CO2 captured with CCS in the EU27 change over time?} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: (fixed route) focus:CO2 captured with CCS in EU, search:What does the site have on it?, asked:does the EU still reach net zero in 2050 if ccs is limited, and at what cost, pl
+
+3> There is another page with nearly the same name, DEMO. which one should I use
+  want: Explains that the DEMO is a showcase copy of the same study and that the original is the one to use or cite.
+[studies 3213ms] **3 studies are about net zero and EU; start with “Index decomposition analysis”.** An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  actions: Open in Results /results?region=eu&tag=net-zero
+  next: What did the first one find? {What did the study “Index decomposition analysis” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Index decomposition analysis”?}
+  read as: (fixed route) focus:CO2 captured with CCS in the EU27, search:What does the site have on it?, asked:Which page should I use for the tech-constrained EU pathways to net zero s
+
+4> gas imports in that case?
+  want: EU gas imports or gas use in the limited-CCS (or tech-constrained) scenarios with year and unit, or an honest statement that imports are not there with the closest thing.
+[result 6621ms] **Net trade in gas in the EU27 grows to about −2.7 EJ by 2050 under NDC pledges with long-term targets, according to GCAM.** This study has no “net zero” scenario for this, so its main one is shown.
+
+No other model in this study covers this [1]. In 2020 the figure was −8.2 EJ.
+
+Under NDC pledges with long-term targets, no Russian imports the 2050 figure is higher, at 0 EJ.
+  chart: Net trade in gas in the EU27 exajoules a year 4 lines: NDC pledges with long-term targets; NDC pledges with long-term targets, no Russian imports; NDC pledges with long-term targets, limited bioenergy; NDC pledges with long-term targets, limited CCS
+  scope: workspace_code=Tech-constrained EU pathways to net zero · variable=Net trade in gas · region=EU27 · ~modelName=GCAM · ~scenario=4 scenarios · ~years=2005 to 2050
+  sources: Tech-constrained EU pathways to net zero
+  actions: Open in the Studio
+  next: Compare NDC pledges with long-term targets and NDC pledges with long-term targets, no Russian imports {Compare NDC pledges with long-term targets and NDC pledges with long-term targets, no Russian imports for net trade in gas in the EU27} | How does it change over time? {How does net trade in gas in the EU27 change over time?} | What does the study conclude? {What does the study “Tech-constrained EU pathways to net zero” conclude?}
+  read as: (fixed route) focus:tech-constrained EU pathways to net zero, search:What does the site have on it?, asked:What is the gas import in the EU27 for the tech-constrained EU path
+
+5> how sure can i be about this, only three models no?
+  want: The three models (GCAM, PROMETHEUS, TIAM), and a sober view on uncertainty: agreement and spread, scenarios not forecasts.
+[answer 5274ms] **I could not find gas for this question; this is the nearest there is.** The study “Tech-constrained EU pathways to net zero” uses these models: GCAM, PROMETHEUS, TIAM_Grantham. It covers: EU. Regions as named in its data: AFR, AUS, CAN, CHI, CHN, CIS, CSA, EEU, EMRG, EPROD, EU-12, EU-15 and 15 more. Years in the data: 2005–2050. [1]
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:net trade in gas in the EU27, search:What does the site have on it?, asked:How sure can I be about net trade in gas in the EU27 for the tech-constrained E

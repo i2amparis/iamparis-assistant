@@ -1,0 +1,50 @@
+c141 master student, energy on /results/paris-reinforce/where-is-the-eu-headed/policy_questions
+
+1> whats the share of hydrogen in transport here
+  want: The share of hydrogen in EU transport energy use from this study, saying that models differ (one much higher than the rest) and for which year.
+[result 6294ms] **Hydrogen use in transport makes up about less than 1% of energy use in transport in the EU in 2050 under current policies.** The 4 models range from 0% to 17%; the figure is their median. In 2020 it was about 0%. [1]
+  chart: Hydrogen, share of energy use in transport in the EU % 4 lines: EU-TIMES; GCAM; MUSE; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in transport, hydrogen use in transport · region=EU · ~modelName=7 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare energy use in transport and hydrogen use in transport in the EU} | Only transport {Show energy use in transport in the EU}
+  read as: (fixed route) focus:Where is the EU headed?, search:What does the site have on it?, asked:What is the share of hydrogen in transport in the EU?, plan:numbers, numbers:1, tool
+
+2> which model is that high one
+  want: Names the model that shows much more hydrogen in transport than the others (TIAM on the study page). A follow-up to the previous turn, not a general model list.
+[answer 7530ms] **No page answers that directly; the closest is from “Models”.** Running several models on one scenario shows which results hold whatever the model, and which depend on it. Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers. Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. [1]
+  cards: Models (/models); Why models give different results (/models/comparison); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Models
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the EU, search:What does the site have on it?, asked:which model is that high one, about “energy 
+
+3> why would it be so different from the others tho
+  want: A reason for differences between models (structure, technology assumptions, costs), or an honest statement that the site does not explain this specific gap. Must not invent a specific cause as fact.
+[result 10151ms] **TIAM is the highest of the four on hydrogen use in transport in 2050, at 1.3 EJ, against 0 for MUSE under current policies.** In between: EU-TIMES at 0.19 and GCAM at 0.0091 EJ [1].
+  chart: Hydrogen use in transport in the EU exajoules a year 4 lines: EU-TIMES; GCAM; MUSE; TIAM
+  table: Model , 2020 , 2050 , Change // TIAM , 0 , 1.31 , – // EU-TIMES , 0 , 0.191 , – // GCAM , 0.0000268 , 0.00911 , – // MUSE , 0 , 0 , –
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen use in transport · region=EU · ~modelName=5 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2050
+  notes: Without a value for 2050: ALADIN.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest hydrogen use in transport in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen use in transport in the EU?}
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the EU, search:What does the site have on it?, asked:Why would the EU's hydrogen use in transport
+
+4> and industry?
+  want: Hydrogen's share in EU industry in the same study (small, compared with electricity), not a general text on industry.
+[result 3335ms] **GCAM is the highest of the four on hydrogen use in industry in 2050, at 0.96 EJ, against 0.052 for TIAM under current policies.** In between: EU-TIMES at 0.69 and FORECAST at 0.44 EJ [1].
+  chart: Hydrogen use in industry in the EU exajoules a year 4 lines: EU-TIMES; FORECAST; GCAM; TIAM
+  table: Model , 2020 , 2050 , Change // GCAM , 0.0887 , 0.964 , +987% // EU-TIMES , 0 , 0.688 , – // FORECAST , 0 , 0.436 , – // TIAM , 0 , 0.052 , –
+  scope: ~workspace_code=Where is the EU headed? · variable=Hydrogen use in industry · region=EU · ~modelName=4 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest hydrogen use in industry in the EU in 2050?} | How far do the models agree? {How far do the models agree on hydrogen use in industry in the EU?}
+  read as: (fixed route) focus:hydrogen use in transport in the EU, search:What does the site have on it?, asked:Why would the EU's hydrogen use in industry be so different from other m
+
+5> can i get the numbers behind this in excel or csv
+  want: How to get the data of this study: the Documents & Data part, download from the explorer or Zenodo; says what format if known.
+[answer 3000ms] **Open a study and choose Download data for its results as a CSV file; no account is needed.** For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.
+  sources: Results | IAM PARIS Scenario Database on Zenodo
+  next: How do I cite the data? | Is there an API? | Under what licence is the data?
+  read as: (fixed route) focus:hydrogen use in industry in the EU, search:What does the site have on it?, asked:Can I get the numbers behind this in Excel or CSV?, plan:help, asked:Can 

@@ -1,0 +1,43 @@
+c132 master's student, steel and cement on /results/transience/decarbonising-the-polish-cement-sector/policy_questions
+
+1> why does poland spend more without the pipelines?? seems backwards
+  want: The study's reason: without CO2 pipelines and storage it cannot rely on cheaper imports or cheap transport, so it puts money early into retrofitting kilns with capture; 2040 investment about €820m against €510m.
+[answer 11310ms] **Poland spends more and produces less without pipelines because importing became the more expensive option.** By 2040, cumulative capital investment under delayed infrastructure reaches €820 million against €510 million in the baseline — 60% higher, and the premium persists to 2045, at nearly €1,400 million against roughly €1,050 million. [1]
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector
+  next: What did the study find? {What did the study “Decarbonising the Polish cement sector” find?} | Which models did it use? {Which models are in the study “Decarbonising the Polish cement sector”?} | Which scenarios? {Which scenarios are in the study “Decarbonising the Polish cement sector”?}
+  read as: explain | - | why Poland speeds more without pipelines | - | - | - | -   [The model wrote: explain | - | why Poland speeds more without pipelines | - | - | - | -]
+
+2> what do they mean by clinker
+  want: Clinker explained: the kilned intermediate ground into cement, whose making releases process CO2.
+[answer 1853ms] **Clinker is the substance formed when raw materials react in a cement kiln.** After cooling, it is ground to make cement. Heating limestone drives carbon dioxide out of the rock, so these process emissions remain even with clean fuel. The clinker factor is the share of clinker in finished cement. The study on the Polish cement sector on IAM PARIS lowers it with other materials, and uses carbon capture for the process emissions. [1]
+  sources: Clinker
+  next: Which models are on IAM PARIS? | What data does IAM PARIS have?
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, search:What does the site have on it?, asked:what do they mean by clinker, about the study “Decarbonising the Poli
+
+3> is there the same thing for steel
+  want: Steel studies on the site: Industrial transformation, EU steel industry relocation, or steel in passenger cars; says they are not the same kind of Polish study.
+[studies 3139ms] **3 studies are about industry and steel; start with “Industrial transformation”.** An analysis of opportunities and constraints for decarbonisation in the Industry sector
+  cards: Industrial transformation (/results/ndc-aspects/industrial-transformation/policy_questions); Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions); Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions)
+  actions: Open in Results /results?sector=industry&tag=steel
+  next: What did the first one find? {What did the study “Industrial transformation” find?} | Studies about cement | Which models did it use? {Which models are in the study “Industrial transformation”?}
+  read as: (fixed route) focus:Clinker, search:What does the site have on it?, asked:Is there the same thing for steel?, plan:list_studies, asked:Is there the same thing for steel?, pla
+
+4> the second one, what did it conclude
+  want: About the second item of the list it just gave: its findings, or says plainly that the site has no written findings for it and links it. If only one was listed, says so or asks.
+[answer 1348ms] **The page of “Implications of EU steel industry relocation” does not state its results in words yet.** It says that preliminary results were presented in December 2023; the figures are on its Data page. [1]
+  cards: Implications of EU steel industry relocation (/results/iam-compact/implications-of-eu-steel-industry-relocation/policy_questions)
+  sources: Implications of EU steel industry relocation
+  actions: Open its data /results/iam-compact/implications-of-eu-steel-industry-relocation/graphs
+  next: Which models did it use? {Which models are in the study “Implications of EU steel industry relocation”?} | What scenarios does it compare? {Which scenarios are in the study “Implications of EU steel industry relocation”?} | Find similar studies {Studies about Steel}
+  read as: (fixed route) focus:Implications of EU steel industry relocation, search:What does the site have on it?, asked:What did the study “Implications of EU steel industry relocatio
+
+5> thx. how do i cite the poland one
+  want: How to cite the Polish cement study, or where its citation is, plus that it rests on a project deliverable; no invented journal or DOI.
+[answer 1733ms] **Cite “Decarbonising the Polish cement sector” like this:** TRANSIENCE project (2026). Decarbonising the Polish cement sector. IAM PARIS. https://iamparis.eu/results/transience/decarbonising-the-polish-cement-sector/policy_questions [1]
+
+Status: Preliminary.
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, search:What does the site have on it?, asked:how do i cite the poland one, about the study “Decarbonising the Poli

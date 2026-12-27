@@ -1,0 +1,36 @@
+c155 data scientist on /
+
+1> is there an API
+  want: Whether there is a public API; if the site does not document one, says so and points to downloads or Zenodo.
+[answer 2285ms] **The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.** Both load directly in Python or R, in the IAMC layout that packages such as pyam read. If you need live access, ask the team.
+  sources: IAM PARIS Scenario Database on Zenodo | Contact
+  next: How do I download the data? | What is the IAMC format?
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, asked:Is there an API for IAM PARIS?, plan:help, tool:help
+
+2> ok the zenodo thing then, how big and what format
+  want: What is known on the full dataset on Zenodo: link, format, size only if known; otherwise tells to look at the Zenodo page.
+[answer 9027ms] **An uploaded file can be up to 50 MB.** One row for each model, scenario, region and variable with its unit, and one column for each year. [2]
+  sources: Upload results | File format
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Contact, search:What does the site have on it?, asked:ok the zenodo thing then, how big and what format, plan:read, answer:page:checked-file-size, tool:re
+
+3> What does the IAMC format look like
+  want: The standard layout with model, scenario, region, variable, unit and years in columns.
+[answer 2573ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:What does the IAMC format look like, plan:help, tool:help
+
+4> i have results in that format, how do i upload + do you check them automatically
+  want: Both parts: how to upload or submit results, and what validation there is. Honest if access requires an account or contacting the team.
+[answer 11900ms] **Drop an IAMC file on the page: Excel or CSV, one sheet, up to 50 MB.** Pick its study while uploading, or assign it later. [2] An uploaded file can be up to 50 MB. Excel (.xlsx, .xls) and CSV files work, with one sheet in the IAMC layout. [3] The page names the problem and how to fix it. Unrecognized columns are not IAMC columns. [4]
+  sources: Tutorial | Uploading results | Upload results | Tutorial
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:How do I upload results in the IAMC format and does the system automatically check them?, plan
+
+5> it says variable not recognised, what now
+  want: Practical help: check the variable name against the template or variable list, units and spelling; where to ask for help. Does not claim to see the user's file.
+[answer 8197ms] **If the system says 'variable not recognised', check the file for unrecognized columns like Year 2050 or Notes.** Source: Tutorial [1].
+  sources: Tutorial
+  next: Why do models give different results? | What can I do here?
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:What should I do if the system says “variable not recognised” when uploading IAMC format resul

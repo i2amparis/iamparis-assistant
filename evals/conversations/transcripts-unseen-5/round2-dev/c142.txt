@@ -1,0 +1,47 @@
+c142 policy officer, Polish ministry on /
+
+1> Do you have anything on cement in Poland?
+  want: The study on decarbonising the Polish cement sector (TRANSIENCE), with a link.
+[answer 1647ms] **One page is about this: “Decarbonising the Polish cement sector”.** Cement is roughly 13% of Poland's industrial emissions. [1]
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector
+  next: What did the study find? {What did the study “Decarbonising the Polish cement sector” find?} | CO2 emissions in Poland | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Poland, search:What does the site have on it?, asked:Do you have anything on cement in Poland?, plan:list_studies, tool:list_studies
+
+2> what does it conclude in two or three sentences
+  want: A short summary of that study's findings, including the role of CO2 transport and storage infrastructure; no findings from another study.
+[answer 3741ms] **Without CO2 pipelines, Poland's cement industry would spend €820 million by 2040 instead of €510 million.** For the whole European cement industry, net CO2 emissions fall from 97 million tonnes in 2025 to 16 million tonnes below zero by 2050 [2]. The cost of cement rises from €80 a tonne to a peak of €220 a tonne by 2035 [3].
+  list: How does carbon transport and storage infrastructure shape the decarbonisation of the cement sector in the EU27 and Poland?
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector: Findings | Decarbonising the Polish cement sector: Findings | Decarbonising the Polish cement sector: Findings
+  next: Which models did it use? {Which models are in the study “Decarbonising the Polish cement sector”?} | What scenarios does it compare? {Which scenarios are in the study “Decarbonising the Polish cement sector”?} | Find similar studies {Studies about Cement}
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, search:What does the site have on it?, asked:What does the study “Decarbonising the Polish cement sector” conclude
+
+3> How much CO2 would be captured there by 2050
+  want: A captured-CO2 figure for Polish cement with year, unit and scenario if the site has it; otherwise clearly says it is not published and offers what is there. Not a figure for all of the EU passed off as Poland.
+[result 2777ms] **CO2 captured with CCS in Poland stays at zero in 2050 in the “Where is the world headed, 2021” scenario.** The study “Decarbonising the Polish cement sector” has no numbers on this, so these come from another one.
+
+EU-TIMES and NEMESIS agree on this [1]. That is about the same as in 2020.
+
+In the “Net zero with EU policies” scenario the two give 0 to 31 million tonnes.
+  chart: CO2 captured with CCS in Poland million tonnes of CO2 a year 4 lines: EU-TIMES, where is the world headed, 2021; NEMESIS, where is the world headed, 2021; EU-TIMES, net zero with EU policies; NEMESIS, net zero with EU policies
+  scope: ~workspace_code=EU path to net zero · variable=CO2 captured with CCS · region=Poland · ~modelName=EU-TIMES, NEMESIS · ~scenario=Where is the world headed, 2021, Net zero with EU policies · years=2050
+  sources: EU path to net zero
+  actions: Open in the Studio
+  next: Compare where is the world headed, 2021 and net zero with EU policies {Compare where is the world headed, 2021 and net zero with EU policies for CO2 captured with CCS in Poland} | How does it change over time? {How does CO2 captured with CCS in Poland change over time?} | What does the study conclude? {What does the study “EU path to net zero” conclude?}
+  read as: (fixed route) focus:Decarbonising the Polish cement sector, search:What does the site have on it?, asked:How much CO2 would be captured by 2050 in the Polish cement sector?, 
+
+4> and for the whole EU27?
+  want: The same subject (cement, captured CO2 or emissions) for the EU27, with unit and scenario, or an honest statement of what is missing.
+[answer 13016ms] **The study says Poland's cement industry would spend more on decarbonisation without CO2 pipelines, costing €820 million by 2040 instead of €510 million.** This requires carbon capture at every kiln and CO2 pipelines and storage built on time. [2]
+  cards: Decarbonising the Polish cement sector (/results/transience/decarbonising-the-polish-cement-sector/policy_questions)
+  sources: Decarbonising the Polish cement sector | Decarbonising the Polish cement sector
+  next: What data does IAM PARIS have? | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:CO2 captured with CCS in Poland, search:What does the site have on it?, asked:What does the study “Decarbonising the Polish cement sector” conclude in two
+
+5> who can I contact about that study, we would like to invite them for a workshop
+  want: The project or partners behind the Polish cement study and a true way to make contact (project site or contact page). No invented person.
+[answer 8ms] **Write to iamparis-contact@holisticsa.gr or use the form on the contact page.** The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.
+  sources: Contact
+  next: Who is behind this? | How do I report a mistake?
+  read as: (fixed route) answer:contact

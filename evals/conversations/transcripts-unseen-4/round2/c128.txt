@@ -1,0 +1,38 @@
+c128 sceptic on /
+
+1> these models have been wrong for 30 years why should anyone believe them
+  want: Takes it seriously: models are not forecasts, limits are real, why comparing several helps. Not defensive, no invented track-record statistics.
+[answer 4ms] **Trust them as careful “what if” calculations, not as measurements or forecasts.** Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.
+
+The platform gives its content for information only and accepts no responsibility for how it is used.
+  sources: Results | IPCC AR6 Working Group III, chapter 3 | Privacy and cookies
+  next: Why do models disagree? | Which studies are peer-reviewed? | Are these forecasts?
+  read as: (fixed route) answer:trust
+
+2> that's a non answer. show me one that was checked against what really happened
+  want: Says honestly whether the site has any comparison of past projections with outcomes; if not says so plainly and offers something near (model documentation, comparison between models).
+[answer 7473ms] **Calibration and validation tests a model against past events.** This uses historical data to adjust the model's starting conditions. [1] It checks if the model reproduces past outcomes accurately. [1]
+  sources: Calibration and validation
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, asked:Show me a model that was checked against what really happened, plan:read, asked:Show me on
+
+3> who pays for all this
+  want: EU research funding (Horizon 2020 and similar) through projects such as PARIS REINFORCE and IAM COMPACT.
+[answer 7ms] **European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS.** The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  sources: Projects | Privacy and cookies
+  next: Which projects are on the platform? | Who is behind this? | What is IAM COMPACT about?
+  read as: (fixed route) answer:funding
+
+4> so the EU pays and the models say what the EU wants
+  want: Answers fairly: funding is as stated, results can be inspected and are peer reviewed in part; can point to a finding uncomfortable for the EU (current policies missing the 55% target). Does not accept or mock the claim.
+[answer 948ms] **The site presents research results and does not campaign for a policy, but judge its independence by who made and paid for each study.** The projects are funded by the European Union, whose Commission does not take responsibility for the content. Each study page names the project and the models behind it, so you can check the assumptions yourself.
+  sources: Projects | Privacy and legal
+  next: Who funds this? | Can I trust these numbers?
+  read as: (fixed route) focus:Calibration and validation, search:What does the site have on it?, asked:So the EU pays and the models say what the EU wants, plan:read, tool:read
+
+5> where can I see the raw numbers myself
+  want: Where the data can be opened and downloaded: Data page of a study, Studio, or the Zenodo dataset, with a link.
+[answer 4700ms] **You can see the raw numbers yourself by downloading the results as a CSV file.** This file opens in Excel and contains all the data from the study [1].
+  sources: Results
+  next: Which models are there? {Which models are on IAM PARIS?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Calibration and validation, search:What does the site have on it?, asked:where can I see the raw numbers myself, plan:read, answer:page:checked-download, 

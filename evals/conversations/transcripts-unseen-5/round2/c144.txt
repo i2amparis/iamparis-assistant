@@ -1,0 +1,38 @@
+c144 secondary school teacher on /application_library
+
+1> I need an online tool where my class (16 yrs) can play with emission cuts and see the temperature
+  want: One or two suitable tools from the library, such as C-ROADS or En-ROADS, with what they do and a link.
+[apps 18ms] **9 tools fit; Climate Risk Dashboard is the closest match.** The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on different future global warming scenarios and their expected impacts on the climate, natural, and human systems.
+  cards: Climate Risk Dashboard (/application_library/501); IPCC climate-assessment Python package (/application_library/564); PBL Climate Pledge NDC tool (/application_library/588); Spine Toolbox (/application_library/607); CoCO2 Hot spot emission detection (/application_library/508)
+  actions: Open the app library /application_library
+  next: Only maps {Interactive maps about class (16 yrs) play with emission cuts and temperature} | Studies about class (16 yrs) play with emission cuts and temperature | What do models say about class (16 yrs) play with emission cuts and temperature?
+  read as: (fixed route) focus:Application library, answer:9 tools fit; Climate Risk Dashboard is the closest match.
+
+2> is it free? do they need an account
+  want: Answers for the tool just named as far as the site says; if the site does not state it, says so and points to the tool's own page.
+[answer 2176ms] **Reading, charting and downloading need no account.** An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit.
+  sources: Create an account
+  next: How do I create an account? | How do I save a chart?
+  read as: (fixed route) focus:class (16 yrs) play with emission cuts and the temperature, search:What does the site have on it?, asked:Is Climate Risk Dashboard free? Do they need an a
+
+3> and something about water? droughts, floods
+  want: A water risk tool from the library, such as Aqueduct, with a link.
+[answer 5430ms] **3 pages fit; start with the tool “Climate Risk Dashboard”.** The PROVIDE climate risk dashboard is an interactive online platform providing detailed information on different future global warming scenarios and their expected impacts on the climate, natural, and human systems. [1]
+  cards: Climate Risk Dashboard (/application_library/501); Aqueduct (/application_library/474); PROVIDE Climate Risk Dashboard (/application_library/596)
+  sources: Climate Risk Dashboard
+  next: Which studies are there? {Which studies are on IAM PARIS?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:Register, search:What does the site have on it?, asked:What does the Climate Risk Dashboard show about water, droughts, and floods?, plan:read, answer:Whi
+
+4> can you make me a lesson plan of 45 minutes with both
+  want: Either says it cannot write lesson plans here or gives a modest outline from the two tools; must not claim that the site has a ready lesson plan. Both tools are the ones named earlier.
+[help 1460ms] **I cannot write that for you.** I can answer from the results, studies, models and tools on this site, and you can use those answers in your own text. This is what we were looking at.
+  cards: Climate Risk Dashboard (/application_library/501); Aqueduct (/application_library/474); PROVIDE Climate Risk Dashboard (/application_library/596)
+  next: How do I save a chart as an image? | How do I contact the team?
+  read as: (fixed route) focus:water droughts and floods, search:What does the site have on it?, asked:can you make me a lesson plan of 45 minutes with both, plan:other, tool:other
+
+5> one pupil always asks what is the difference between weather model and the models you have here. short answer pls
+  want: A short plain distinction: weather models forecast the atmosphere for days; the models here explore long-term energy, economy and emissions under assumptions.
+[answer 1637ms] **IAM PARIS has no page that compares weather models with climate models.** The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.
+  sources: En-ROADS | Models
+  next: What is an integrated assessment model? | What is En-ROADS?
+  read as: (fixed route) focus:water droughts and floods, search:What does the site have on it?, asked:What is the difference between weather models and the models you have here?, plan:

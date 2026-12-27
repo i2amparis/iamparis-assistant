@@ -1,0 +1,39 @@
+c135 student asking about projects on /iam-compact
+
+1> who is in this project
+  want: The partners of IAM COMPACT if known, or says plainly it has no list to hand and links to the project page or iam-compact.eu.
+[answer 9ms] **9 research projects share IAM PARIS.** They include PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER. Each has a page with its aims, models and studies.
+  sources: Projects
+  next: What is IAM COMPACT about? | Which studies come from TRANSIENCE? | Who funds IAM PARIS?
+  read as: (fixed route) focus:IAM COMPACT, answer:projects, answer:9 research projects share IAM PARIS., answer:projects
+
+2> is it still running
+  want: The project's dates or status if known, otherwise says it does not know and gives the project site. No invented end date.
+[answer 3428ms] **IAM PARIS does not state when TRANSIENCE started or ends, whether it is still running, or its full list of partners.** For the latest information, check the project website: https://www.transience.eu [1].
+  sources: TRANSIENCE: Start, end and partners
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Projects, search:What does the site have on it?, asked:is it still running, plan:read, answer:project-facts:transience:period-and-partners, tool:read
+
+3> what did it study?
+  want: IAM COMPACT's studies on the site, several named (Fit-for-55 comparison, steel relocation, cost of capital, behavioural change, tech-constrained pathways and so on).
+[answer 1187ms] **The TRANSIENCE project has 6 published studies on IAM PARIS: “Circularity in EU passenger cars”, “Circularity in EU plastic packaging”, “Circularity in the German chemical industry”, “Industrial decarbonisation in the Basque Country”, “Decarbonising the Polish cement sector”, “Decarbonising the Port of Rotterdam”.** Open the Results page and filter by project to read them. [1]
+  cards: Circularity in EU passenger cars (/results/transience/circularity-in-eu-passenger-cars/policy_questions); Circularity in EU plastic packaging (/results/transience/circularity-in-eu-plastic-packaging/policy_questions); Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions); Industrial decarbonisation in the Basque Country (/results/transience/industrial-decarbonisation-in-the-basque-country/policy_questions); Decarbonising the Polish cement sect
+  sources: TRANSIENCE
+  next: Which studies has it published? {Which studies did the TRANSIENCE project publish?} | Which models does it use? {Which models does the TRANSIENCE project use?} | Who funds it? {Who funds the TRANSIENCE project?}
+  read as: (fixed route) focus:TRANSIENCE, search:What does the site have on it?, asked:What did TRANSIENCE study?, plan:study, tool:study
+
+4> behaviour one sounds interesting. is meat in there?
+  want: Yes: the behavioural changes study has a lifestyle scenario with less meat and more plant-based diets (in GCAM), with a link.
+[answer 1979ms] **I could not find TRANSIENCE for this question; this is the nearest there is.** “Behavioural changes for climate policy” models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat. Source: Behavioural changes for climate policy: Main findings [1].
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy: Main findings
+  next: What did the study find? {What did the study “Behavioural changes for climate policy” find?} | Which models did it use? {Which models are in the study “Behavioural changes for climate policy”?} | Which scenarios? {Which scenarios are in the study “Behavioural changes for climate policy”?}
+  read as: (fixed route) focus:TRANSIENCE, search:What does the site have on it?, asked:Is meat included in the study “Behavioural changes for climate policy”?, plan:read, answer:study:
+
+5> and how is that different from ENCLUDE
+  want: ENCLUDE is a project on energy citizenship and citizens' part in the energy transition, whereas the behaviour study/IAM COMPACT is on economy-wide modelling of changed behaviour.
+[answer 8622ms] **The study 'Behavioural changes for climate policy' examines economic impacts of behavioral shifts and social innovations for climate change mitigation.** ENCLUDE is funded by the EU under Horizon 2020 and focuses on sharing knowledge to bring diverse citizens into the energy transition. [2]
+  cards: Behavioural changes for climate policy (/results/iam-compact/behavioural-changes-for-climate-policy/policy_questions)
+  sources: Behavioural changes for climate policy | ENCLUDE
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Behavioural changes for climate policy, search:What does the site have on it?, asked:How is the study “Behavioural changes for climate policy” different f

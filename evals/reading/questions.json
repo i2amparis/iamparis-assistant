@@ -1,0 +1,872 @@
+{
+ "note": "Text questions from the used sets. `tuning` was read while tuning; `final`, `second` and `third` were each measured once before being read, one after the other: what an earlier one showed was repaired before the next.",
+ "questions": [
+  {
+   "id": "c122.1",
+   "half": "tuning",
+   "q": "what is a climate model for school",
+   "simple": true
+  },
+  {
+   "id": "c122.3",
+   "half": "final",
+   "q": "Who makes integrated assessment models?"
+  },
+  {
+   "id": "c124.1",
+   "half": "tuning",
+   "q": "which models on here are open source?"
+  },
+  {
+   "id": "c124.5",
+   "half": "final",
+   "q": "Where do I get the code of MUSE?"
+  },
+  {
+   "id": "c125.1",
+   "half": "tuning",
+   "q": "we work with communities in Kenya and Ethiopia on energy access, anything useful here?"
+  },
+  {
+   "id": "c125.2",
+   "half": "final",
+   "q": "what are the main barriers in Kenya"
+  },
+  {
+   "id": "c126.2",
+   "half": "tuning",
+   "q": "why is the range of the carbon price so wide between models"
+  },
+  {
+   "id": "c127.2",
+   "half": "final",
+   "q": "what format must my results file have"
+  },
+  {
+   "id": "c127.3",
+   "half": "tuning",
+   "q": "it keeps failing validation, says something about the unit"
+  },
+  {
+   "id": "c127.4",
+   "half": "final",
+   "q": "can I check my file somewhere before uploading"
+  },
+  {
+   "id": "c127.5",
+   "half": "tuning",
+   "q": "And who can see the results once they're in?"
+  },
+  {
+   "id": "c128.1",
+   "half": "final",
+   "q": "these models have been wrong for 30 years why should anyone believe them"
+  },
+  {
+   "id": "c129.5",
+   "half": "tuning",
+   "q": "what mean EJ"
+  },
+  {
+   "id": "c130.4",
+   "half": "final",
+   "q": "Gibt es auch etwas zur chemischen Industrie in Deutschland?"
+  },
+  {
+   "id": "c131.4",
+   "half": "tuning",
+   "q": "where is the Post-Glasgow targets study published"
+  },
+  {
+   "id": "c132.1",
+   "half": "final",
+   "q": "why does poland spend more without the pipelines"
+  },
+  {
+   "id": "c132.2",
+   "half": "tuning",
+   "q": "what do they mean by clinker"
+  },
+  {
+   "id": "c132.3",
+   "half": "final",
+   "q": "is there something about decarbonising steel"
+  },
+  {
+   "id": "c134.1",
+   "half": "tuning",
+   "q": "Is the EU going to meet its 2030 target with the policies it has?"
+  },
+  {
+   "id": "c134.3",
+   "half": "final",
+   "q": "how dependent is Europe on gas imports in 2050"
+  },
+  {
+   "id": "c135.2",
+   "half": "tuning",
+   "q": "is IAM COMPACT still running"
+  },
+  {
+   "id": "c135.3",
+   "half": "final",
+   "q": "what did IAM COMPACT study?"
+  },
+  {
+   "id": "c135.4",
+   "half": "tuning",
+   "q": "behaviour one sounds interesting. is meat in there?"
+  },
+  {
+   "id": "c136.2",
+   "half": "final",
+   "q": "how much sun do we get in Greece"
+  },
+  {
+   "id": "c137.3",
+   "half": "tuning",
+   "q": "pourquoi les modèles ne sont pas d'accord ?"
+  },
+  {
+   "id": "c139.1",
+   "half": "final",
+   "q": "What discount rate do your models use?"
+  },
+  {
+   "id": "c139.2",
+   "half": "tuning",
+   "q": "does DICE include damages from climate change"
+  },
+  {
+   "id": "c139.4",
+   "half": "final",
+   "q": "what is the difference between a CGE model and a partial equilibrium one"
+  },
+  {
+   "id": "c65.2",
+   "half": "tuning",
+   "q": "how do you know the models are any good?"
+  },
+  {
+   "id": "c68.1",
+   "half": "final",
+   "q": "do you have an API"
+  },
+  {
+   "id": "c71.3",
+   "half": "tuning",
+   "q": "who pays for all this"
+  },
+  {
+   "id": "c71.4",
+   "half": "final",
+   "q": "anything fun? a game maybe"
+  },
+  {
+   "id": "c75.5",
+   "half": "tuning",
+   "q": "which model is the odd one out and how do I read the band"
+  },
+  {
+   "id": "c77.5",
+   "half": "final",
+   "q": "what can i do myself to help the climate"
+  },
+  {
+   "id": "c78.1",
+   "half": "tuning",
+   "q": "I want to add my model to the platform"
+  },
+  {
+   "id": "c84.1",
+   "half": "final",
+   "q": "explain the difference between NDC and long term targets"
+  },
+  {
+   "id": "c85.2",
+   "half": "tuning",
+   "q": "how expensive is decarbonising Polish cement"
+  },
+  {
+   "id": "c88.4",
+   "half": "final",
+   "q": "is money a barrier for climate action in Kenya"
+  },
+  {
+   "id": "c91.1",
+   "half": "tuning",
+   "q": "studies about critical materials"
+  },
+  {
+   "id": "c97.3",
+   "half": "final",
+   "q": "did rooftop solar for citizens in Danish homes pay off"
+  },
+  {
+   "id": "c100.5",
+   "half": "tuning",
+   "q": "can I get everything in one file"
+  },
+  {
+   "id": "c101.1",
+   "half": "final",
+   "q": "is climate change bad for health, any study"
+  },
+  {
+   "id": "c109.4",
+   "half": "tuning",
+   "q": "quel scénario politiques actuelles, c'est quoi"
+  },
+  {
+   "id": "c94.w",
+   "half": "final",
+   "q": "Wie viel Stahl kann in Autos eingespart werden?"
+  },
+  {
+   "id": "c102.1",
+   "half": "tuning",
+   "q": "which of these is about jobs"
+  },
+  {
+   "id": "f.05",
+   "half": "final",
+   "q": "Could Europe's steel industry move abroad?"
+  },
+  {
+   "id": "f.07",
+   "half": "tuning",
+   "q": "Does a carbon price make glass factories switch to electricity?"
+  },
+  {
+   "id": "f.18",
+   "half": "final",
+   "q": "How warm does it get according to Where is the world headed?"
+  },
+  {
+   "id": "f.27",
+   "half": "tuning",
+   "q": "What does the light coloured zone around a line mean?"
+  },
+  {
+   "id": "f.29",
+   "half": "final",
+   "q": "Are my questions to you kept somewhere?"
+  },
+  {
+   "id": "g.01",
+   "half": "tuning",
+   "q": "Is going vegetarian good for the climate?"
+  },
+  {
+   "id": "g.09",
+   "half": "final",
+   "q": "Can the paper industry live without gas?"
+  },
+  {
+   "id": "g.10",
+   "half": "tuning",
+   "q": "Do reusable bottles save plastic?"
+  },
+  {
+   "id": "g.24",
+   "half": "final",
+   "q": "Can you send me updates by email?"
+  },
+  {
+   "id": "h.01",
+   "half": "tuning",
+   "q": "Would a national pledge be enough to clean up the world's power stations?"
+  },
+  {
+   "id": "h.05",
+   "half": "final",
+   "q": "Is a circular car industry worth the effort?"
+  },
+  {
+   "id": "h.16",
+   "half": "tuning",
+   "q": "Does expensive borrowing hold back green energy?"
+  },
+  {
+   "id": "h.17",
+   "half": "final",
+   "q": "My login does not work any more"
+  },
+  {
+   "id": "k.m04",
+   "half": "tuning",
+   "q": "Which model should I look at for farming and land?"
+  },
+  {
+   "id": "k.s02",
+   "half": "final",
+   "q": "How many hectares of new forest does the forest study need?"
+  },
+  {
+   "id": "k.s12",
+   "half": "tuning",
+   "q": "What does Where is the EU headed say about jobs?"
+  },
+  {
+   "id": "n.g01",
+   "half": "final",
+   "q": "What does carbon neutral mean?"
+  },
+  {
+   "id": "n.g02",
+   "half": "tuning",
+   "q": "Why do scenarios assume negative emissions?"
+  },
+  {
+   "id": "n.m02",
+   "half": "final",
+   "q": "Can GCAM model water use?"
+  },
+  {
+   "id": "n.m07",
+   "half": "tuning",
+   "q": "Does FORECAST assume that people behave rationally?"
+  },
+  {
+   "id": "n.t02",
+   "half": "final",
+   "q": "Is there something that shows live CO2 of electricity?"
+  },
+  {
+   "id": "n.s10",
+   "half": "tuning",
+   "q": "Is nuclear needed for a climate neutral Europe?"
+  },
+  {
+   "id": "n.s17",
+   "half": "final",
+   "q": "What does cheaper finance do for solar power in Africa?"
+  },
+  {
+   "id": "r.s02",
+   "half": "tuning",
+   "q": "Why would Poland export clinker?"
+  },
+  {
+   "id": "r.s14",
+   "half": "final",
+   "q": "What do the studies say about flood damage?"
+  },
+  {
+   "id": "r.m03",
+   "half": "tuning",
+   "q": "Does MUSE model how investors behave?"
+  },
+  {
+   "id": "p.24",
+   "half": "final",
+   "q": "How do I get a chart into PowerPoint?"
+  },
+  {
+   "id": "p.37",
+   "half": "tuning",
+   "q": "Two studies give me different numbers, which one is right?"
+  },
+  {
+   "id": "h.03.1",
+   "half": "final",
+   "q": "What makes solar panels pay off faster in Paris?"
+  },
+  {
+   "id": "h.04.1",
+   "half": "tuning",
+   "q": "Can planting trees solve climate change?"
+  },
+  {
+   "id": "h.06.1",
+   "half": "final",
+   "q": "What happens to the port of Rotterdam when chemicals go green?"
+  },
+  {
+   "id": "h.12.1",
+   "half": "tuning",
+   "q": "How was the glass industry studied?"
+  },
+  {
+   "id": "k.s08.1",
+   "half": "final",
+   "q": "Do circular economy measures reduce steel imports?"
+  },
+  {
+   "id": "k.s09.1",
+   "half": "tuning",
+   "q": "Is hydrogen in Europe going to be green by 2050?"
+  },
+  {
+   "id": "n.s02.1",
+   "half": "final",
+   "q": "Why do land limits matter for forests as a climate solution?"
+  },
+  {
+   "id": "n.s13.1",
+   "half": "tuning",
+   "q": "Does recycling chemicals protect Germany from oil prices?"
+  },
+  {
+   "id": "r.s07.1",
+   "half": "final",
+   "q": "Does less meat in our diet cut emissions?"
+  },
+  {
+   "id": "r.s12.1",
+   "half": "tuning",
+   "q": "Why is lithium a problem for the port of Rotterdam?"
+  },
+  {
+   "id": "r.g03.1",
+   "half": "final",
+   "q": "What does net zero mean?"
+  },
+  {
+   "id": "n.g03.1",
+   "half": "tuning",
+   "q": "What is a soft link between models?"
+  },
+  {
+   "id": "x.1",
+   "half": "final",
+   "q": "explain integrated assessment models to a 16 year old",
+   "simple": true
+  },
+  {
+   "id": "x.2",
+   "half": "tuning",
+   "q": "ok the zenodo thing then, how big and what format"
+  },
+  {
+   "id": "x.3",
+   "half": "final",
+   "q": "can i put this chart in a client report, commercial use"
+  },
+  {
+   "id": "x.4",
+   "half": "tuning",
+   "q": "what does relocation of steelmaking do to global emissions, up or down?"
+  },
+  {
+   "id": "x.5",
+   "half": "final",
+   "q": "how can I buy emission allowances"
+  },
+  {
+   "id": "x.6",
+   "half": "tuning",
+   "q": "what is the weather in Paris tomorrow"
+  },
+  {
+   "id": "h.02.1",
+   "half": "second",
+   "q": "Is it better for Greece to plan its energy centrally?"
+  },
+  {
+   "id": "h.07.1",
+   "half": "second",
+   "q": "Did recovery money after the pandemic help the climate in India?"
+  },
+  {
+   "id": "h.08.1",
+   "half": "second",
+   "q": "How much of our power sector progress is due to renewables rather than nuclear?"
+  },
+  {
+   "id": "h.09.1",
+   "half": "second",
+   "q": "Can Europe live without imported energy?"
+  },
+  {
+   "id": "h.10.1",
+   "half": "second",
+   "q": "What did the study on energy citizens in Greece and the Netherlands do?"
+  },
+  {
+   "id": "h.11.1",
+   "half": "second",
+   "q": "What is the main result of EU path to net zero?"
+  },
+  {
+   "id": "h.14.1",
+   "half": "second",
+   "q": "What question does Where is the EU headed? answer?"
+  },
+  {
+   "id": "h.18.1",
+   "half": "second",
+   "q": "Do I have to pay for any of this?"
+  },
+  {
+   "id": "h.21.1",
+   "half": "second",
+   "q": "Is my upload visible to everyone straight away?"
+  },
+  {
+   "id": "h.23.1",
+   "half": "second",
+   "q": "Is the site available in Greek?"
+  },
+  {
+   "id": "h.24.1",
+   "half": "second",
+   "q": "Are these figures up to date?"
+  },
+  {
+   "id": "h.25.1",
+   "half": "second",
+   "q": "What is a scenario?"
+  },
+  {
+   "id": "k.s01.1",
+   "half": "second",
+   "q": "How much would a carbon border charge protect European steelmakers?"
+  },
+  {
+   "id": "k.s04.1",
+   "half": "second",
+   "q": "How was Decarbonising the Polish cement sector done?"
+  },
+  {
+   "id": "k.s06.1",
+   "half": "second",
+   "q": "Does heating homes with heat pumps save money for families?"
+  },
+  {
+   "id": "k.s07.1",
+   "half": "second",
+   "q": "How much do climate pledges cut emissions from industry?"
+  },
+  {
+   "id": "k.s13.1",
+   "half": "second",
+   "q": "What share of cars' steel could be saved?"
+  },
+  {
+   "id": "k.s14.1",
+   "half": "second",
+   "q": "How do heat pumps help paper mills?"
+  },
+  {
+   "id": "k.s15.1",
+   "half": "second",
+   "q": "Does the Greek energy study recommend central planning?"
+  },
+  {
+   "id": "n.s01.1",
+   "half": "second",
+   "q": "Do electric cars alone get transport to net zero?"
+  },
+  {
+   "id": "n.s03.1",
+   "half": "second",
+   "q": "What did the plastic packaging study say about collection rates?"
+  },
+  {
+   "id": "n.s04.1",
+   "half": "second",
+   "q": "Who pays for household solar in the Dutch case?"
+  },
+  {
+   "id": "n.s06.1",
+   "half": "second",
+   "q": "What happens to European steelmaking if there is no border tax?"
+  },
+  {
+   "id": "n.s07.1",
+   "half": "second",
+   "q": "Does the Rotterdam study look at hydrogen imports?"
+  },
+  {
+   "id": "n.s08.1",
+   "half": "second",
+   "q": "What makes glass factories hard to clean up?"
+  },
+  {
+   "id": "n.s09.1",
+   "half": "second",
+   "q": "Which is cheaper for Greece, a people-led or a central energy system?"
+  },
+  {
+   "id": "n.s11.1",
+   "half": "second",
+   "q": "How much land would carbon-free fuels from biomass take?"
+  },
+  {
+   "id": "n.s12.1",
+   "half": "second",
+   "q": "What did stakeholders ask for in the EU workshop?"
+  },
+  {
+   "id": "n.s14.1",
+   "half": "second",
+   "q": "How sure are the studies that coal has to go by 2040?"
+  },
+  {
+   "id": "n.s16.1",
+   "half": "second",
+   "q": "Why does the Polish cement study talk about pipelines?"
+  },
+  {
+   "id": "n.s18.1",
+   "half": "second",
+   "q": "Which cities could avoid the most CO2 with rooftop solar?"
+  },
+  {
+   "id": "n.m03.1",
+   "half": "second",
+   "q": "What is REMIND used for?"
+  },
+  {
+   "id": "n.m04.1",
+   "half": "second",
+   "q": "How does EnergyPLAN work?"
+  },
+  {
+   "id": "n.g04.1",
+   "half": "second",
+   "q": "How do researchers check that models agree?"
+  },
+  {
+   "id": "n.g05.1",
+   "half": "second",
+   "q": "What is the difference between current policies and pledges?"
+  },
+  {
+   "id": "r.s04.1",
+   "half": "second",
+   "q": "Is green hydrogen cheaper than blue in the studies?"
+  },
+  {
+   "id": "r.s06.1",
+   "half": "second",
+   "q": "Who loses if the EU puts limits on steel trade?"
+  },
+  {
+   "id": "r.s10.1",
+   "half": "second",
+   "q": "Can carbon capture save the cement industry?"
+  },
+  {
+   "id": "r.s13.1",
+   "half": "second",
+   "q": "Will China's emissions peak before 2030?"
+  },
+  {
+   "id": "r.s15.1",
+   "half": "second",
+   "q": "How expensive is it to electrify glass furnaces?"
+  },
+  {
+   "id": "r.s16.1",
+   "half": "second",
+   "q": "Do richer countries borrow more cheaply for clean energy?"
+  },
+  {
+   "id": "k.m10.1",
+   "half": "second",
+   "q": "Does WILIAM look at health?"
+  },
+  {
+   "id": "f.01",
+   "half": "third",
+   "q": "How much garbage does the EU burn?"
+  },
+  {
+   "id": "f.03",
+   "half": "third",
+   "q": "Our minister wants to know if climate action costs jobs. What do you have?"
+  },
+  {
+   "id": "f.06",
+   "half": "third",
+   "q": "What would happen if we stopped cutting down forests?"
+  },
+  {
+   "id": "f.08",
+   "half": "third",
+   "q": "Who loses if plastic recycling becomes mandatory?"
+  },
+  {
+   "id": "f.09",
+   "half": "third",
+   "q": "Is hydrogen a realistic option for European industry?"
+  },
+  {
+   "id": "f.12",
+   "half": "third",
+   "q": "How did they do the study on forests?"
+  },
+  {
+   "id": "f.15",
+   "half": "third",
+   "q": "What did Buildings Transformation find?"
+  },
+  {
+   "id": "f.19",
+   "half": "third",
+   "q": "Password reset please"
+  },
+  {
+   "id": "f.20",
+   "half": "third",
+   "q": "Can I put your graph on my blog?"
+  },
+  {
+   "id": "f.21",
+   "half": "third",
+   "q": "Could I use my own spreadsheet for a graph?"
+  },
+  {
+   "id": "f.22",
+   "half": "third",
+   "q": "Who else can look at the charts I saved?"
+  },
+  {
+   "id": "f.23",
+   "half": "third",
+   "q": "Do you have a telephone line for questions?"
+  },
+  {
+   "id": "f.24",
+   "half": "third",
+   "q": "Is there bias in what you publish?"
+  },
+  {
+   "id": "f.25",
+   "half": "third",
+   "q": "Did experts review the numbers?"
+  },
+  {
+   "id": "f.26",
+   "half": "third",
+   "q": "Why did my file get refused?"
+  },
+  {
+   "id": "f.28",
+   "half": "third",
+   "q": "Would one of your researchers speak at our event?"
+  },
+  {
+   "id": "g.02",
+   "half": "third",
+   "q": "Do we need new forests to reach net zero?"
+  },
+  {
+   "id": "g.03",
+   "half": "third",
+   "q": "Who benefits if Greek households install their own solar panels?"
+  },
+  {
+   "id": "g.04",
+   "half": "third",
+   "q": "Will clean steel cost more?"
+  },
+  {
+   "id": "g.06",
+   "half": "third",
+   "q": "What happens to European factories if climate rules get stricter?"
+  },
+  {
+   "id": "g.07",
+   "half": "third",
+   "q": "Are the EU's climate laws strong enough?"
+  },
+  {
+   "id": "g.08",
+   "half": "third",
+   "q": "How should a government spend a green recovery budget?"
+  },
+  {
+   "id": "g.11",
+   "half": "third",
+   "q": "Does the energy transition need rare metals?"
+  },
+  {
+   "id": "g.16",
+   "half": "third",
+   "q": "What did Implications of EU steel industry relocation find?"
+  },
+  {
+   "id": "g.18",
+   "half": "third",
+   "q": "Which experts were asked in the cost of capital study?"
+  },
+  {
+   "id": "g.20",
+   "half": "third",
+   "q": "What does the Danish solar study say?"
+  },
+  {
+   "id": "g.22",
+   "half": "third",
+   "q": "Is there a mobile version?"
+  },
+  {
+   "id": "g.23",
+   "half": "third",
+   "q": "May my students use these graphs in their theses?"
+  },
+  {
+   "id": "g.26",
+   "half": "third",
+   "q": "How do I know a number here is right?"
+  },
+  {
+   "id": "g.29",
+   "half": "third",
+   "q": "What does Gt stand for?"
+  },
+  {
+   "id": "s.world-headed.policy",
+   "half": "third",
+   "q": "Do the climate policies we already have stop global warming?"
+  },
+  {
+   "id": "s.eu-headed.how",
+   "half": "third",
+   "q": "Who was consulted for the Where is the EU headed study?"
+  },
+  {
+   "id": "s.index-decomp.policy",
+   "half": "third",
+   "q": "Which measures do most of the work in cutting power sector emissions in Europe?"
+  },
+  {
+   "id": "s.buildings-transf.policy",
+   "half": "third",
+   "q": "How fast do we need to renovate homes to meet climate goals?"
+  },
+  {
+   "id": "s.transp-transf.policy",
+   "half": "third",
+   "q": "What would it take to clean up road transport worldwide?"
+  },
+  {
+   "id": "s.energy-systems.policy",
+   "half": "third",
+   "q": "Should Greece bet on rooftop solar or on big wind farms?"
+  },
+  {
+   "id": "s.power-people.policy",
+   "half": "third",
+   "q": "Is net metering or a feed-in tariff better to get households to install solar panels?"
+  },
+  {
+   "id": "s.study-3.policy",
+   "half": "third",
+   "q": "What if Europe cannot get enough solar panels and batteries from abroad?"
+  },
+  {
+   "id": "s.study-7.policy",
+   "half": "third",
+   "q": "Does it help the climate if people eat less meat and take the bus?"
+  },
+  {
+   "id": "s.eu_china.policy",
+   "half": "third",
+   "q": "What does research here say about climate cooperation between the EU and China?"
+  }
+ ]
+}

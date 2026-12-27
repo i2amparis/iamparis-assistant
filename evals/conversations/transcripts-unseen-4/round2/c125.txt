@@ -1,0 +1,47 @@
+c125 NGO worker on /
+
+1> we work with communities in Kenya and Ethiopia on energy access, anything useful here?
+  want: Relevant items for these countries: the barriers and enablers data story/tool, CLEWs Kenya and Ethiopia models, or energy access tools. Links.
+[apps 3024ms] **One tool fits: Energy Access Explorer.** An interactive, open source, online platform mapping the state of energy access in underserved areas across Africa and Asia. It enables energy planners, clean energy entrepreneurs, donors, and development institutions to identify high-priority areas for energy access interventions. [1]
+
+5 pages fit; start with the data story “Enablers in Kenya: energy”. What helps climate action (enablers) in Kenya, energy sector, as recorded in the database. [2]
+  cards: Energy Access Explorer (/application_library/521)
+  cards: Enablers in Kenya: energy (/datastories/insights/mitigation-barriers); Enablers in Ethiopia: energy (/datastories/insights/mitigation-barriers); Barriers in Kenya: energy (/datastories/insights/mitigation-barriers); Enablers in Ethiopia: buildings (/datastories/insights/mitigation-barriers); Policies in Kenya: energy (/datastories/insights/mitigation-barriers)
+  sources: Energy Access Explorer | Enablers in Kenya: energy
+  actions: Open its page /application_library/521
+  next: Tell me more about Energy Access Explorer | CO2 emissions in Ethiopia | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: studies | - | energy access | Kenya, Ethiopia | - | - | -   [The model wrote: studies | - | energy access | Kenya, Ethiopia | - | - | -]
+
+2> what are the main barriers in Kenya
+  want: What the barriers story/database says, finance or cost named most often overall, and points to the Kenya entries; does not pass the four-country figure off as Kenya's own.
+[answer 2612ms] **The barriers database on IAM PARIS has 22 assessments for Kenya, and 22 of them record a barrier.** Barriers by theme, with the number of assessments that mention it: finance and cost 10, policy and institutions 8, technology 8, infrastructure 7, land and resources 5, skills and capacity 4, society and equity 2, data and awareness 1. [1] One assessment can mention several themes. [1]
+  cards: Barriers to climate action in Kenya (/datastories/insights/mitigation-barriers); Barriers in Kenya: industry (/datastories/insights/mitigation-barriers)
+  sources: Barriers to climate action in Kenya: Main barriers
+  next: CO2 emissions in Kenya | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Energy Access Explorer, search:What does the site have on it?, asked:what are the main barriers in Kenya, plan:read, answer:barriers:kenya:overview, tool:
+
+3> and Ethiopia?
+  want: The same question for Ethiopia, with the same honesty about what is per country.
+[apps 1182ms] **2 tools fit; 1.5°C National Pathway Explorer is the closest match.** This tool shows how a selection of 64 countries across all regions and the development spectrum can align their decarbonization trajectories with the Paris Agreement. [1]
+  cards: 1.5°C National Pathway Explorer (/application_library/472); Barriers & Enablers in Global South Countries (/application_library/478)
+  sources: 1.5°C National Pathway Explorer
+  actions: Open its page /application_library/472
+  next: Tell me more about 1.5°C National Pathway Explorer | Tools with interactive maps
+  read as: (fixed route) focus:Energy Access Explorer, search:What does the site have on it?, asked:Which tools are about Ethiopia?, plan:list_tools, tool:list_tools
+
+4> do you give funding
+  want: Says plainly no, the site is a platform for modelling results. May offer climate finance trackers in the library.
+[help 1413ms] **Nothing on this site offers that: IAM PARIS publishes studies, model results and tools.** The team can say more through the contact page. This is what we were looking at.
+  cards: 1.5°C National Pathway Explorer (/application_library/472); Barriers & Enablers in Global South Countries (/application_library/478)
+  actions: Contact the team /contact
+  next: How do I save a chart as an image? | How do I contact the team?
+  read as: (fixed route) focus:1.5°C National Pathway Explorer, search:What does the site have on it?, asked:Do you give funding?, plan:help, asked:Do you give funding?, plan:list_tools
+
+5> ok is there a map that shows who has no electricity
+  want: A fitting tool, such as Energy Access Explorer (or the Energy Progress Report), with a link.
+[apps 3141ms] **5 tools fit; Power for All is the closest match.** Power for All translates dense energy access reports and datasets into searchable and categorized insights that are easy to share, enabling countless benefits to the environment and climate, to increased development finance, and to social impacts. [1]
+  cards: Power for All (/application_library/590); NASA Prediction Of Worldwide Energy Resources (POWER) Project (/application_library/575); Electricity Map Live CO2 intensity map (/application_library/519); Global Solar Atlas (/application_library/545); Energy Access Explorer (/application_library/521)
+  sources: Power for All
+  actions: Open its page /application_library/590
+  next: Tell me more about Power for All | Studies about power for all map
+  read as: (fixed route) focus:1.5°C National Pathway Explorer, search:What does the site have on it?, asked:Is there a map that shows who has no electricity?, plan:list_tools, asked:Is

@@ -1,0 +1,48 @@
+c130 German-speaking citizen on /
+
+1> Guten Tag, wie entwickeln sich die CO2-Emissionen in Deutschland bis 2050?
+  want: German CO2 emissions to 2050 with study and scenario. Answers in German, or at least is understandable and says it answers in English.
+[result 1247ms] **CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME.** It is the only model in this study that covers this, going from 693 to 433 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 350 million tonnes.
+  chart: CO2 emissions in Germany million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Germany · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for CO2 emissions in Germany?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in Germany} | And worldwide? {Show global CO2 emissions}
+  read as: data | trend | CO2 emissions | Germany | - | - | 2000-2050   [The model wrote: data | trend | CO2 emissions | Germany | - | - | 2050]
+
+2> Und wenn wir nichts weiter tun?
+  want: The current-policies or baseline case for Germany, named as such; or says the figures just shown are already that.
+[result 3136ms] **CO2 emissions in Germany fall by about 38% between 2020 and 2050 under current policies, according to E3ME.** It goes from 693 to 433 million tonnes a year [1].
+
+Under NDC pledges the 2050 figure is lower, at 350 million tonnes.
+  chart: CO2 emissions in Germany million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=Germany · modelName=E3ME · scenario=Current policies, NDC pledges · years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | What data does IAM PARIS have?
+  read as: (fixed route) language:english, focus:CO2 emissions in Germany, search:What does the site have on it?, asked:What happens to CO2 emissions in Germany if we do nothing else?, 
+
+3> Welche Studie ist das genau?
+  want: Names and links the study behind the figures just given.
+[answer 2269ms] **This is the study of the PARIS REINFORCE project: A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts.** Source: Where is the world headed?: About this study [1].
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed?: About this study
+  next: Which models did it use? {Which models are in the study “Where is the world headed?”?} | What scenarios does it compare? {Which scenarios are in the study “Where is the world headed?”?} | Find similar studies {Studies about Temperature & warming}
+  read as: study | - | E3ME | - | - | - | -   [The model wrote: study | - | E3ME | - | - | - | -]
+
+4> Gibt es auch etwas zur chemischen Industrie in Deutschland?
+  want: The TRANSIENCE study 'Circularity in the German chemical industry', with its main point and a link.
+[studies 1315ms] **One study is about industry, chemicals and Germany: “Circularity in the German chemical industry”.** Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.
+  cards: Circularity in the German chemical industry (/results/transience/circularity-in-the-german-chemical-industry/policy_questions)
+  actions: Open in Results /results?sector=industry&region=germany&tag=chemicals
+  next: What did the first one find? {What did the study “Circularity in the German chemical industry” find?} | Studies about plastics | Which models did it use? {Which models are in the study “Circularity in the German chemical industry”?}
+  read as: (fixed route) focus:CO2 emissions in Germany, search:What does the site have on it?, asked:Does there exist something about the German chemical industry in the data?, plan:li
+
+5> Danke! Kann man die Seite auch auf Deutsch lesen?
+  want: An honest answer: no German version of the site known (it is in English); may suggest the browser's translation. No invented language switch.
+[answer 2767ms] **The site is in English only.** It has no language switch. Your browser's translation works for the text, but keep the English names of models and scenarios when you search.
+  sources: IAM PARIS
+  next: Where do I start? | What can you do?
+  read as: (fixed route) language:english, focus:Circularity in the German chemical industry, search:What does the site have on it?, asked:you! Can the page also be read in German?, pla

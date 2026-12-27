@@ -1,0 +1,52 @@
+c160 policy adviser, energy security on /results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions
+
+1> what exactly is constrained here
+  want: Which technologies or resources are limited in the scenarios, such as renewables, biomass and CCS, in clear words.
+[answer 4393ms] **In the tech-constrained EU pathways to net zero scenario, renewable energy, biomass, and carbon capture and storage (CCS) are constrained.** The constraints are due to geopolitical issues, resource competition, and technological/social challenges [1].
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  sources: Tech-constrained EU pathways to net zero: Tech-constrained pathways scenario design
+  next: What did the study find? {What did the study “Tech-constrained EU pathways to net zero” find?} | Which models did it use? {Which models are in the study “Tech-constrained EU pathways to net zero”?} | Which scenarios? {Which scenarios are in the study “Tech-constrained EU pathways to net zero”?}
+  read as: (fixed route) focus:Tech-constrained EU pathways to net zero, answer:study:study-3:tech-constrained-pathways-scenario-design-2, search:What does the site have on it?, asked:W
+
+2> does the EU still reach net zero in 2050 if ccs is limited, and at what cost
+  want: Both parts: whether the target is met with limited CCS, and the cost or carbon price effect with unit and model; honest on what is not published.
+[result 3844ms] **CO2 emissions in the EU fall by about 31% between 2020 and 2050 under current policies, but models differ widely.** This study has no “CCS limited” scenario for this.
+
+Across six models, the median goes from 3.3 to 2.3 billion tonnes a year [1]. GCAM falls most, by 70%, and GEMINI-E3 least, by 27%.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 7 lines: E3ME; EU-TIMES; GCAM; GEMINI-E3; MUSE; NEMESIS
+  cards: Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  scope: ~workspace_code=Where is the EU headed? · variable=CO2 emissions · region=EU · ~modelName=6 models · scenario=Current policies · years=2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study say? {does the EU still reach net zero in 2050 if ccs is limited, and at what cost, according to the study “Tech-constrained EU pathways to net zero”?} | What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in the EU in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in the EU?}
+  read as: data | compare | CO2 emissions | EU | - | current policies, CCS limited | 2050   [The model wrote: data | compare | CO2 emissions | EU | - | current policies, CCS limited | -]
+
+3> There is another page with nearly the same name, DEMO. which one should I use
+  want: Explains that the DEMO is a showcase copy of the same study and that the original is the one to use or cite.
+[studies 2310ms] **3 studies are about net zero and EU; start with “Index decomposition analysis”.** An assessment of current policy and net-zero emissions scenarios through an index decomposition and sectoral benchmarking exercise
+  cards: Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions); EU path to net zero (/results/paris-reinforce/eu-path-to-net-zero/policy_questions); Tech-constrained EU pathways to net zero (/results/iam-compact/tech-constrained-eu-pathways-to-net-zero/policy_questions)
+  actions: Open in Results /results?region=eu&tag=net-zero
+  next: What did the first one find? {What did the study “Index decomposition analysis” find?} | Studies about current policies | Which models did it use? {Which models are in the study “Index decomposition analysis”?}
+  read as: (fixed route) focus:CO2 emissions in EU, search:What does the site have on it?, asked:There is another page with nearly the same name, DEMO. which one should I use, about “CO
+
+4> gas imports in that case?
+  want: EU gas imports or gas use in the limited-CCS (or tech-constrained) scenarios with year and unit, or an honest statement that imports are not there with the closest thing.
+[result 2353ms] **CO2 emissions in the EU in 2050 are about 22% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 2.1 billion tonnes (range 1.1 to 2.4) under current policies and 1.6 (1.2 to 2.3) under NDC pledges [1]. Three of the four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: CO2 emissions in the EU billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2020 , 2050 , Change , Range in 2050 // Current policies , 3.16 , 2.11 , −33% , 1.12 to 2.36 // NDC pledges , 3.16 , 1.65 , −48% , 1.19 to 2.33
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=EU · ~modelName=4 models · scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study say? {What is the impact of gas imports on CO2 emissions in the EU under current policies, according to the study “Where is the EU headed?”?} | What does the study conclude? {What does the study “Where is the world headed?” conclude?}
+  read as: data | compare | CO2 emissions | EU | - | current policies, NDC pledges | -   [The model wrote: data | trend | CO2 emissions | EU | - | current policies | -]
+
+5> how sure can i be about this, only three models no?
+  want: The three models (GCAM, PROMETHEUS, TIAM), and a sober view on uncertainty: agreement and spread, scenarios not forecasts.
+[answer 3904ms] **With current policies, EU CO2 emissions fall by 33% to 45% by 2030 compared with 1990: the old 40% target is within reach, the 55% target is not.** In Europe's power sector renewables do most of the work: they cut emissions by 31% (NEMESIS) to 74% (GCAM) under current policies. [2]
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Index decomposition analysis (/results/paris-reinforce/index-decomposition-analysis/policy_questions)
+  sources: Where is the EU headed? | Index decomposition analysis
+  next: What did the study find? {What did the study “Where is the EU headed?” find?} | Which models did it use? {Which models are in the study “Where is the EU headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the EU headed?”?}
+  read as: (fixed route) focus:CO2 emissions in EU, search:What does the site have on it?, asked:How sure can I be about CO2 emissions in the EU under current policies, only three model

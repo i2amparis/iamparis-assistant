@@ -1,0 +1,58 @@
+c123 civil servant, Spanish ministry on /results
+
+1> I need projected greenhouse gas emissions for Spain up to 2050
+  want: Spanish greenhouse gas (or, said plainly, CO2) emissions over time with unit, study and scenario; or says plainly it has none for Spain and offers the EU.
+[result 1233ms] **Greenhouse gas emissions in Spain fall by about 61% between 2020 and 2050 in the baseline scenario, according to OPEN-PROM.** It is the only model in this study that covers this, going from 275 to 106 million tonnes of CO2 equivalent a year [1].
+  chart: Greenhouse gas emissions in Spain million tonnes of CO2 equivalent a year 1 lines: OPEN-PROM
+  scope: ~workspace_code=Baseline · variable=Greenhouse gas emissions · region=Spain · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2010 to 2050
+  sources: Baseline
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for greenhouse gas emissions in Spain?} | And worldwide? {Show global greenhouse gas emissions} | What does the study conclude? {What does the study “Baseline” conclude?}
+  read as: data | trend | greenhouse gas emissions | Spain | - | - | 2000-2050   [The model wrote: data | trend | greenhouse gas emissions | Spain | - | - | 2050]
+
+2> only 2030 and 2040 please
+  want: The same series cut to 2030 and 2040.
+[result 533ms] **Greenhouse gas emissions in Spain fall by about 35% between 2030 and 2040 in the baseline scenario, according to OPEN-PROM.** It is the only model in this study that covers this, going from 235 to 154 million tonnes of CO2 equivalent a year [1].
+  chart: Greenhouse gas emissions in Spain million tonnes of CO2 equivalent a year 1 lines: OPEN-PROM
+  scope: ~workspace_code=Baseline · variable=Greenhouse gas emissions · region=Spain · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2030 to 2040
+  sources: Baseline
+  actions: Open in the Studio
+  next: When does it reach net zero? {When do models reach net zero for greenhouse gas emissions in Spain?} | And worldwide? {Show global greenhouse gas emissions} | What does the study conclude? {What does the study “Baseline” conclude?}
+  read as: data | trend | greenhouse gas emissions | Spain | - | - | 2030-2040   [The model wrote: data | trend | greenhouse gas emissions | Spain | - | - | 2030-2040]
+
+3> in a table
+  want: The same numbers as a table: same region, quantity and years.
+[result 1405ms] **As a table: Greenhouse gas emissions in Spain fall by about 35% between 2030 and 2040 in the baseline scenario, according to OPEN-PROM.** It is the only model in this study that covers this, going from 235 to 154 million tonnes of CO2 equivalent a year [1].
+  table:  , 2030 , 2035 , 2040 // OPEN-PROM , 235 , 182 , 154
+  chart: Greenhouse gas emissions in Spain million tonnes of CO2 equivalent a year 1 lines: OPEN-PROM
+  scope: ~workspace_code=Baseline · variable=Greenhouse gas emissions · region=Spain · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2030 to 2040
+  sources: Baseline
+  actions: Open in the Studio
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:greenhouse gas emissions in Spain, search:What does the site have on it?, asked:What is the table for greenhouse gas emissions in Spain for 2030 to 2040 i
+
+4> compare with Portugal
+  want: Spain beside Portugal on the same quantity and years, or says which of the two is missing.
+[result 210ms] **Spain has 6.4 times the greenhouse gas emissions of Portugal in 2040: 154 against 24 million tonnes of CO2 equivalent in the baseline scenario.** Both figures come from OPEN-PROM, 154 million tonnes of CO2 equivalent and 24 [1].
+
+From 2030, Spain falls by 35% and Portugal falls by 37%.
+  chart: Greenhouse gas emissions: Spain and Portugal million tonnes of CO2 equivalent a year 2 lines: Spain; Portugal
+  table: Region , 2030 , 2040 , Change // Spain , 235 , 154 , −35% // Portugal , 38 , 23.9 , −37%
+  scope: ~workspace_code=Baseline · variable=Greenhouse gas emissions · region=Spain, Portugal · ~modelName=OPEN-PROM · ~scenario=Baseline · years=2030 to 2040
+  sources: Baseline
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Baseline” conclude?} | Only Spain {Show greenhouse gas emissions in Spain}
+  read as: (fixed route) focus:greenhouse gas emissions in Spain, Portugal, study:eu_china_baseline, variable:Emissions|Kyoto Gases
+
+5> Which policies are assumed in these numbers?
+  want: Explains the scenario(s) behind the numbers just shown and what policies they contain, or links to the study's scenario description. No invented Spanish laws.
+[result 5154ms] **Spain has 6.4 times the greenhouse gas emissions of Portugal in 2040: 154 against 24 million tonnes of CO2 equivalent in the baseline scenario.** Both figures come from OPEN-PROM, 154 million tonnes of CO2 equivalent and 24 [1].
+
+From 2030, Spain falls by 35% and Portugal falls by 37%.
+  chart: Greenhouse gas emissions: Spain and Portugal million tonnes of CO2 equivalent a year 2 lines: Spain; Portugal
+  table: Region , 2030 , 2040 , Change // Spain , 235 , 154 , −35% // Portugal , 38 , 23.9 , −37%
+  scope: ~workspace_code=Baseline · variable=Greenhouse gas emissions · region=Spain, Portugal · modelName=OPEN-PROM · scenario=Baseline · years=2030 to 2040
+  sources: Baseline
+  actions: Open in the Studio
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:greenhouse gas emissions in Spain, search:What does the site have on it?, asked:Which policies are assumed in these numbers, about “greenhouse gas emissio

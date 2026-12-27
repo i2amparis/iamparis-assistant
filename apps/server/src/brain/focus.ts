@@ -118,6 +118,18 @@ function numbers(filters: NonNullable<Reply["filters"]>, years: string[], by: Fo
   };
 }
 
+/** "What share of …", "per person": part of what the numbers are, though no variable has it in its name. */
+const SHARE = /\b(?:shares?|percent(?:age)?|proportion|what part)\b|%/i;
+const EACH = /\bper (?:person|capita|head)\b/i;
+const measured = (topic: string, said: string) => {
+  const plain = topic.replace(/^share of /, "").replace(/ per person$/, "");
+  return SHARE.test(said) ? `share of ${plain}` : EACH.test(said) ? `${plain} per person` : topic;
+};
+/** Only a place, as after "what do you have for Kenya?": a limit for what comes next, no subject. */
+const onlyPlace = (f?: Focus) => Boolean(f && f.kind === "data" && !f.topic && !f.id);
+/** Two or more things held at once, "TIAM_Grantham and GCAM". */
+const several = (f?: Focus) => Boolean(f && f.kind === "model" && !f.id && (f.listed?.length ?? 0) > 1);
+
 const kindOf = (card: Card): Focus["kind"] => (card.kind === "story" ? "page" : card.kind);
 const cardItem = (card: Card): Item => {
   const found = atPath(card.path, "answer", card.title);
@@ -176,8 +188,13 @@ export function focusFrom(reply: Omit<Reply, "trace">, native: { last?: Conversa
     const near = previous || reply.kind === "help" ? undefined : reply.sources?.find((s) => flat(reply.headline ?? "").includes(flat(s.title.split(": ")[0])));
     return previous ?? atPath(near?.path, "answer", near?.title);
   }
+  // A place alone gives way to whatever the reply is about, and stays as its limit.
+  if (onlyPlace(previous)) {
+    const next = focusFrom(reply, native);
+    return next ? { ...next, places: next.places ?? previous!.places } : previous;
+  }
   const list = listedIn(reply);
-  const listed = list.length > 1 ? list : previous?.listed;
+  const listed = several(previous) ? previous!.listed : list.length > 1 ? list : previous?.listed;
   const keep = (f: Focus): Focus => (listed ? { ...f, listed } : f);
 
   const filters = reply.filters ?? reply.plan?.filters;
@@ -189,7 +206,9 @@ export function focusFrom(reply: Omit<Reply, "trace">, native: { last?: Conversa
     const years = asked?.years.length ? asked.years : covered.length < 4 ? covered : [];
     // What a change is made of explains the numbers under discussion, it does not replace them.
     if (previous?.kind === "data" && previous.topic && /^Most of the change comes from/.test(reply.headline ?? "")) return keep(previous);
-    return keep(numbers({ ...native?.draft?.filters, ...filters }, years, "answer"));
+    const found = numbers({ ...native?.draft?.filters, ...filters }, years, "answer");
+    const topic = previous?.kind === "data" && previous.topic ? measured(found.topic!, previous.topic) : found.topic!;
+    return keep(topic === found.topic ? found : { ...found, topic, title: dataTitle({ ...found, topic }, found.places) });
   }
   const last = native?.last;
   const read = parseLine(last?.line ?? "");
@@ -204,7 +223,8 @@ export function focusFrom(reply: Omit<Reply, "trace">, native: { last?: Conversa
   if (listedIn(reply, false).length > 1 && reply.kind !== "result" && !sources.some((s) => ofOneThing(s) && !list.some((i) => same(i, s)))) {
     // A list is not one thing: what it is a list of is the subject.
     if (previous?.kind === "data" && (!read?.topic || read.topic === previous.topic)) return keep(previous);
-    const topic = read?.topic || previous?.topic || reply.title || reply.headline || "";
+    // Never the headline: it is the site's sentence, not a subject anybody named.
+    const topic = read?.topic || previous?.topic || "";
     if (previous && ofOneThing(previous) && previous.kind !== "data") return keep(previous);
     return { kind: "page", title: topic || "the list", topic: topic || undefined, places: read?.places.length ? read.places : undefined, listed: list, by: "answer" };
   }
@@ -355,7 +375,7 @@ function limited(held: Focus, text: string): Focus {
   const places = said.length ? (both ? unique([...(held.places ?? []), ...said]) : said) : held.places;
   const next: Focus = { ...held, places, years: years.length ? (both ? unique([...(held.years ?? []), ...years]) : years) : held.years, by: "visitor" };
   if (models.length && held.kind === "data") next.models = both ? unique([...(held.models ?? []), ...models]) : models;
-  if (topic) next.topic = topic;
+  if (topic) next.topic = held.topic ? measured(measured(topic, held.topic), text) : measured(topic, text);
   if (held.kind === "data") next.title = dataTitle(next, places);
   return next;
 }
@@ -364,14 +384,14 @@ function topicIn(text: string): string | undefined {
   // "Energy access" or "energy policy" is no quantity, though a variable has the word "energy".
   if (!SOURCE.test(text) && !/\b(emissions?|emits?|co2|ghg|methane|prices?|costs?|capacity|demand|generation|generated|consum\w+|production|produced?|electricity use|energy use|gdp|population|investments?|temperature|warming|warmer|imports|exports|sequestration|capture|ccs|removals?|power|steel|cement)\b/i.test(text)) return undefined;
   const [path] = candidatePaths(text);
-  return path && variableName(path);
+  return path && measured(variableName(path), text);
 }
 
 export function resolveFocus(text: string, conversation: Readonly<Conversation>, context?: PageContext): Resolved {
   const history: Focus[] = [];
   for (const f of conversation.focus?.length ? conversation.focus : derived(conversation)) remember(history, f);
-  const held = history.at(-1);
   const page = atPath(context?.path, "page", context?.title);
+  const held = history.at(-1);
   const chart = chartFocus(context);
   const known = page && history.some((f) => equal(f, page));
   // Opened since: another page was open before. Without a record of any page, the talk goes on.
@@ -387,22 +407,23 @@ export function resolveFocus(text: string, conversation: Readonly<Conversation>,
 
   // The list a word such as "second" counts in: the latest answer that had one.
   const replies = conversation.messages.flatMap((m) => (m.role === "assistant" && m.reply ? [m.reply] : [])).slice(-3).reverse();
-  const shown = replies.map((r) => listedIn(r)).find((l) => l.length > 1) ?? [...history].reverse().find((f) => f.listed?.length)?.listed ?? [];
+  const shown = (several(held) ? held!.listed : undefined) ?? replies.map((r) => listedIn(r)).find((l) => l.length > 1) ?? [...history].reverse().find((f) => f.listed?.length)?.listed ?? [];
   const returns = RETURNS.test(text);
   const wanted = kindSaid(text);
 
   if (returns) {
     const name = namedIn(text);
     if (name) return done({ ...(history.find((f) => equal(f, name)) ?? name), by: "visitor" });
-    const kind = /\b(study|paper|report|model|project|tool)\b/i.exec(text)?.[1].toLowerCase();
-    const want = kind && ({ paper: "study", report: "study" }[kind] ?? kind);
+    const kind = /\b(study|paper|report|model|project|tool|numbers|figures|results|chart)\b/i.exec(text)?.[1].toLowerCase();
+    const want = kind && ({ paper: "study", report: "study", numbers: "data", figures: "data", results: "data", chart: "data" }[kind] ?? kind);
     const n = ORDINAL.exec(text);
     // Numbers have a study too, but one the visitor was shown as such comes first.
     const pool = want ? history.filter((f) => f.kind === want) : n ? history : history.filter((f) => f !== held);
     const words = topicIn(text) || placesIn(text).length || yearsIn(text).length;
-    if (n || !words) {
+    if (n || !words || (want && pool.length)) {
       const f = n ? pool.at(COUNT[(n[1] ?? n[2]).toLowerCase()]) : (pool.filter((x) => x !== held).at(-1) ?? pool.at(-1));
-      if (f) return done({ ...f, by: "visitor" });
+      // "Back to the numbers, and wind?" keeps what they measure and changes the rest.
+      if (f) return done({ ...limited(f, text), by: "visitor" });
     }
   }
   const ranking = held?.kind === "data" && RANKED.test(text) && !/\b(stud(?:y|ies)|models?|tools?)\b/i.test(text);
@@ -415,6 +436,9 @@ export function resolveFocus(text: string, conversation: Readonly<Conversation>,
     return done({ ...fromItem(item, "visitor"), ...(shown.length && { listed: shown }) }, item);
   }
   const name = namedIn(text);
+  // "This page" is the open one, whatever was talked about.
+  if (page && !name && /\bthis (?:web ?)?page\b/i.test(text)) return done(page);
+  if (onlyPlace(held) && ofOneThing(page) && !name) return done(limited({ ...page!, places: held!.places }, text));
   const base = held && (!opened || /\b(?:previous|earlier)\b/i.test(text)) ? held : ofOneThing(page) ? page : (held ?? chart ?? page);
   if (name) {
     // "How is that different from ENCLUDE?" is still about "that". A model named beside numbers narrows them.

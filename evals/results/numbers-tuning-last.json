@@ -1,0 +1,2463 @@
+[
+ {
+  "case": {
+   "id": "n-number-01",
+   "half": "tuning",
+   "q": "how much CO2 will the EU emit in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1124,
+   "status": "ok",
+   "headline": "CO2 emissions in the EU fall to about 2.3 billion tonnes by 2050 under current policies.",
+   "text": "That is the median of six models, which run from 0.94 (GCAM) to 2.4 billion tonnes (EU-TIMES) [1]. The median is 31% lower than in 2020.\n\nThese are model results, not forecasts.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "MUSE",
+     "NEMESIS 5.0"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.71",
+    "Emissions|CO2|Energy and Industrial Processes 0.66",
+    "Gross Emissions|CO2 0.66",
+    "Emissions|CO2|Industry and Industrial Processes 0.65",
+    "Emissions|CO2|Energy 0.64",
+    "Emissions|CO2|Waste 0.64",
+    "Emissions|CO2|Industrial Processes 0.63",
+    "Gross Emissions|CO2|Industrial Processes 0.61"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-03",
+   "half": "tuning",
+   "q": "co2 greece 2030",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1013,
+   "status": "ok",
+   "headline": "CO2 emissions in Greece fall to about 62 million tonnes by 2030 under current policies, according to E3ME.",
+   "text": "No other model in this study covers this [1]. That is 17% lower than in 2020.\n\nUnder NDC pledges the 2030 figure is lower, at 60 million tonnes.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "GRC"
+    ],
+    "modelName": [
+     "e3me"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.72",
+    "Carbon Capture 0.69",
+    "Emissions|CO2|Gases 0.60",
+    "Gross Emissions|CO2 0.59",
+    "Emissions|CO2|Energy and Industrial Processes ",
+    "Emissions|CO2|Energy ",
+    "Emissions|CO2|Electricity 0.59",
+    "Carbon Removal 0.58"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-05",
+   "half": "tuning",
+   "q": "solar capacity EU 2030 GW",
+   "op": "value",
+   "variables": [
+    [
+     "Capacity|Electricity|Solar",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2616,
+   "status": "ok",
+   "headline": "Solar capacity in the EU grows to about 304 GW by 2030 under current policies.",
+   "text": "That is the median of three models, which run from 50 (TIAM) to 1,050 GW (GCAM) [1]. The median is 2.7 times the 2020 level.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Capacity|Electricity|Solar"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Capacity|Electricity|Solar 0.75",
+    "Capacity Additions|Electricity|Solar 0.66",
+    "Capacity|Electricity|Solar|CSP 0.65",
+    "Capacity|Electricity|Solar|PV 0.63",
+    "Capacity Additions|Electricity|Solar|CSP 0.59",
+    "Capacity Additions|Electricity|Solar|PV 0.57",
+    "Investment|Energy Supply|Electricity|Solar 0.47",
+    "Capital Cost|Electricity|Solar|CSP 0.25",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-08",
+   "half": "tuning",
+   "q": "How many people will live on Earth in 2050 according to these models?",
+   "op": "value",
+   "variables": [
+    [
+     "Population"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1030,
+   "status": "ok",
+   "headline": "Global population rises to about 9.4 billion people by 2050.",
+   "text": "That is the median of five models, which all land close to it, from 9.33 to 9.41 billion people [1]. The median is 21% higher than in 2020.\n\nThese are model results, not forecasts.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Population"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Population 0.35",
+    "Population|Female 0.28",
+    "Population|Male 0.28",
+    "Population|Tertiary education 0.28",
+    "Population|Working Age 0.28",
+    "Economy|Residential|Population 0.22",
+    "Carbon Capture 0.04",
+    "Investment 0.04"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-11",
+   "half": "tuning",
+   "q": "how much coal power is left in India in 2040?",
+   "op": "value",
+   "variables": [
+    [
+     "Primary Energy|Coal",
+     "Capacity|Electricity|Coal",
+     "Secondary Energy|Electricity|Coal",
+     "Final Energy|Solids|Coal"
+    ]
+   ],
+   "places": [
+    "India"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2854,
+   "status": "ok",
+   "headline": "Electricity generation from coal in India grows to about 10 EJ (2,800 TWh) by 2040 under current policies.",
+   "text": "That is the median of five models, which run from 0.075 (MUSE) to 12 EJ (GCAM) [1]. The median is 2.5 times the 2020 level.\n\nUnder NDC pledges the median is lower, at 8 EJ (range 0.061 to 12).",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Coal"
+    ],
+    "region": [
+     "IND"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Secondary Energy|Electricity|Coal ",
+    "Capacity|Electricity|Coal 0.58",
+    "Capacity|Electricity|Coal|w/ CCS 0.53",
+    "Capacity|Electricity|Coal|w/o CCS 0.51",
+    "Investments|Coal fired 0.47",
+    "Primary Energy|Coal ",
+    "Power Generation Technologies|Coal fired 0.46",
+    "Capacity Additions|Electricity|Coal 0.46",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-14",
+   "half": "tuning",
+   "q": "hydrogen production in the EU by 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Hydrogen",
+     "Final Energy|Hydrogen"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1303,
+   "status": "ok",
+   "headline": "Hydrogen production in the EU grows to about 1.3 EJ by 2050 under current policies.",
+   "text": "That is the median of three models, which run from 0.81 (TIAM) to 1.4 EJ (EU-TIMES) [1]. The median is 5.4 times the 2030 level.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Hydrogen"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Secondary Energy|Hydrogen 0.63",
+    "Secondary Energy|Hydrogen|Gas 0.62",
+    "Secondary Energy|Hydrogen|Biomass 0.61",
+    "Secondary Energy|Hydrogen|Fossil 0.60",
+    "Final Energy|Hydrogen ",
+    "Secondary Energy|Hydrogen|Electricity 0.59",
+    "Secondary Energy|Hydrogen|Biomass|w/ CCS 0.59",
+    "Secondary Energy|Hydrogen|Oil 0.58",
+    "Secondary Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-16",
+   "half": "tuning",
+   "q": "How much carbon is captured and stored in the EU in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "Carbon Sequestration|CCS"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1205,
+   "status": "ok",
+   "headline": "CO2 captured with CCS in the EU rises to about 324 million tonnes by 2050 under current policies.",
+   "text": "That is the median of six models, which run from 0 (GEMINI-E3) to 871 million tonnes (GCAM) [1]. In 2020 it was zero.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Carbon Sequestration|CCS"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Carbon Sequestration|CCS ",
+    "Carbon Removal|Long-Lived Materials 0.57",
+    "Carbon Sequestration|Feedstocks 0.55",
+    "Carbon Removal|Geological Storage|Direct Air Capture 0.50",
+    "Carbon Sequestration|Industry|Cement 0.46",
+    "Carbon Capture 0.45",
+    "Carbon Sequestration|Industry|Cement|Onshore 0.42",
+    "Carbon Sequestration|Industry|Cement|South 0.41",
+    "Carbon Removal "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-20",
+   "half": "tuning",
+   "q": "electricity generation in greece 2050",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2107,
+   "status": "ok",
+   "headline": "Electricity generation in Greece is between 0.27 and 0.53 EJ in 2050 under current policies.",
+   "text": "ICES gives the higher figure and E3ME the lower [1].\n\nUnder NDC pledges the two give 0.22 to 0.53 EJ.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity"
+    ],
+    "region": [
+     "GRC"
+    ],
+    "modelName": [
+     "e3me",
+     "ices"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Secondary Energy|Electricity 0.70",
+    "Secondary Energy|Electricity|Oil 0.71",
+    "Secondary Energy|Electricity|Biomass 0.67",
+    "Capacity|Electricity 0.66",
+    "Secondary Energy|Electricity|Fossil 0.62",
+    "Secondary Energy|Electricity|Biomass|w/ CCS 0.62",
+    "Secondary Energy|Electricity|Nuclear 0.61",
+    "Secondary Energy|Electricity|Oil|w/ CCS 0.61",
+    "Secondary Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-number-22",
+   "half": "tuning",
+   "q": "EU GDP 2040",
+   "op": "value",
+   "variables": [
+    [
+     "GDP|PPP",
+     "GDP|MER"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1056,
+   "status": "ok",
+   "headline": "GDP at purchasing power parity in the EU rises to about $26 trillion by 2040 under current policies.",
+   "text": "That is the median of seven models, which run from $23 (ICES) to $34 trillion (NEMESIS) [1]. The median is 30% higher than in 2020.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "GDP|PPP"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "GDP|PPP 0.64",
+    "GDP|MER 0.66",
+    "Policy Cost|GDP Loss 0.57",
+    "Policy Cost|GDP Loss|w/o transfers 0.50",
+    "GDP|Inventories 0.49",
+    "Emissions/GDP|CO2|Energy 0.46",
+    "Benchmarking|Industry|GDP per capita 0.44",
+    "Investment 0.21"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-trend-03",
+   "half": "tuning",
+   "q": "show me solar power growth",
+   "op": "trend",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2127,
+   "status": "ok",
+   "headline": "Global solar electricity generation grows about ninefold between 2020 and 2050 under current policies, but models differ widely.",
+   "text": "Across six models, the median goes from 3 to 27 EJ a year [1]. Results for 2050 run from 17 (MUSE) to 52 EJ (GCAM).\n\nUnder NDC pledges the median is higher, at 28 EJ (range 16 to 55).",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Solar"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 trend",
+   "among": [
+    "Secondary Energy|Electricity|Solar 0.39",
+    "Secondary Energy|Hydrogen|Solar 0.49",
+    "Capacity|Electricity|Solar|CSP 0.48",
+    "Secondary Energy|Electricity|Solar|CSP 0.48",
+    "Capacity Additions|Electricity|Solar|CSP 0.47",
+    "Primary Energy|Solar ",
+    "Capacity|Electricity|Solar 0.44",
+    "Lifetime|Electricity|Solar|CSP 0.42",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Secondary Energy|Hydrogen "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-trend-07",
+   "half": "tuning",
+   "q": "How does the EU carbon price develop up to 2050?",
+   "op": "trend",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 996,
+   "status": "ok",
+   "headline": "The carbon price in the EU rises from $6 to $126 per tonne between 2020 and 2050 under current policies, but models differ widely.",
+   "text": "That is the median of six models [1]. Results for 2050 run from $56 (GEMINI-E3) to $669 per tonne (ICES).",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Price|Carbon"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 trend",
+   "among": [
+    "Price|Carbon 0.53",
+    "Price|Carbon|TOTCO2 0.43",
+    "Price|Carbon|EUETS 0.43",
+    "Price|Carbon|Non EUETS 0.40",
+    "Price|Carbon|Supply 0.38",
+    "Investment|RnD|Energy Supply 0.30",
+    "Revenue|Government|Tax|Carbon 0.26",
+    "Carbon Removal 0.20"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-trend-09",
+   "half": "tuning",
+   "q": "Plot final energy in transport for the EU from 2020 to 2050",
+   "op": "trend",
+   "variables": [
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1761,
+   "status": "ok",
+   "headline": "Energy use in transport in the EU falls by about 17% between 2020 and 2050 under current policies.",
+   "text": "Across seven models, the median goes from 16 to 13 EJ a year [1]. TIAM falls most, by 52%, and EU-TIMES least, by 10%.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Final Energy|Transportation"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "ALADIN",
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP",
+     "PR_WWH_NDC"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Final Energy|Transportation 0.66",
+    "Final Energy|Transportation (w/ bunkers) 0.67",
+    "Final Energy (w/o bunkers) 0.64",
+    "Final Energy|Transportation|Solids 0.59",
+    "Final Energy|Transportation|Other 0.57",
+    "Final Energy|Transportation (w/ bunkers)|Electricity 0.57",
+    "Final Energy|Transportation|Road 0.56",
+    "Final Energy|Transportation|Electricity 0.55",
+    "Final Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-trend-13",
+   "half": "tuning",
+   "q": "By how much do the EU's industrial CO2 emissions drop between 2020 and 2040?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2|Energy|Demand|Industry"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2180,
+   "status": "ok",
+   "headline": "CO2 emissions from industry in the EU fall by about 25% between 2020 and 2040 under current policies.",
+   "text": "Each figure is the median change of 10 models. [1]",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Emissions|CO2|Energy|Demand|Industry"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "42",
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "FORECAST",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 change",
+   "among": [
+    "Emissions|CO2|Energy|Demand|Industry ",
+    "Emissions|CO2|Industrial Processes 0.81",
+    "Gross Emissions|CO2|Industrial Processes 0.80",
+    "Emissions|CO2|Industry and Industrial Processes 0.79",
+    "Emissions|CO2|Energy and Industrial Processes 0.76",
+    "Emissions|CO2|Industrial Processes|Other 0.72",
+    "Emissions|CO2|Industrial Processes|Steel 0.72",
+    "Emissions|CO2|Industrial Processes|Non-ferrous metals 0.71",
+    "Emissions|CO2|Energy|Demand ",
+    "Emissions|CO2|Energy ",
+    "Emissions|CO2 "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-trend-17",
+   "half": "tuning",
+   "q": "What happens to employment in the EU?",
+   "op": "trend",
+   "variables": [
+    [
+     "Employment"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 951,
+   "status": "ok",
+   "headline": "Models disagree on whether employment in the EU rises or falls by 2050 under current policies.",
+   "text": "Across three models, the median goes from 236 to 226 million [1]. One shows a rise and two a fall; in 2050 they run from 163 (GEMINI-E3) to 249 million (NEMESIS).",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Employment"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "GEMINI-E3 7.0",
+     "NEMESIS 5.0"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 trend",
+   "among": [
+    "Employment 0.66",
+    "Employment|Skilled 0.42",
+    "Employment|Service 0.42",
+    "Employment|Agriculture 0.42",
+    "Employment|Industry 0.41",
+    "Employment|Unskilled 0.41",
+    "Employment|Unskilled|Rate 0.38",
+    "Employment|Industry|Energy  0.32"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-target-01",
+   "half": "tuning",
+   "q": "will the EU reach net zero by 2050",
+   "op": "when",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|Kyoto Gases",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1176,
+   "status": "ok",
+   "headline": "Only one of two models, EU-TIMES, reaches net zero CO2 emissions in the EU27, between 2040 and 2050.",
+   "text": "NEMESIS does not, and still emits 32 million tonnes in 2050 [1]. Results are published every few years, so there is no exact date.\n\nThese are model results, not forecasts.",
+   "filters": {
+    "workspace_code": [
+     "net-zero"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "EU27"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "NEMESIS 5.1"
+    ],
+    "scenario": [
+     "NZE_EUPol_Stand"
+    ]
+   },
+   "chose": "1 when",
+   "among": [
+    "Emissions|CO2 ",
+    "Final Energy (w/o bunkers) 0.04",
+    "Carbon Capture 0.04",
+    "Final Energy 0.04",
+    "Investment 0.04",
+    "Emissions|CO2|Energy and Industrial Processes ",
+    "Emissions|CO2|Energy ",
+    "Carbon Capture|Biomass -0.03"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-target-05",
+   "half": "tuning",
+   "q": "When does coal disappear from the EU power mix?",
+   "op": "when",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Coal",
+     "Primary Energy|Coal",
+     "Capacity|Electricity|Coal"
+    ]
+   ],
+   "places": [
+    "EU"
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2195,
+   "status": "ok",
+   "headline": "Electricity generation from coal in the EU falls by about 63% between 2020 and 2050 under current policies, but models differ widely.",
+   "text": "Across five models, the median goes from 2.4 to 0.91 EJ a year [1]. Results for 2050 run from 0 (TIAM) to 2.4 EJ (NEMESIS).",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Coal"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 when",
+   "among": [
+    "Secondary Energy|Electricity|Coal 0.69",
+    "Secondary Energy|Electricity|Coal|w/ CCS 0.63",
+    "Secondary Energy|Electricity|Coal|w/o CCS 0.62",
+    "Secondary Energy|Electricity|Fossil|Coal 0.59",
+    "Primary Energy|Coal ",
+    "Secondary Energy|Electricity|Fossil 0.52",
+    "Primary Energy|Coal|Electricity 0.48",
+    "Secondary Energy|Electricity|Fossil|w/ CCS 0.45",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-rank-01",
+   "half": "tuning",
+   "q": "which country emits the most CO2 in 2050?",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "years": [
+    2050
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1089,
+   "status": "ok",
+   "headline": "China has the highest CO2 emissions in 2050: 8.1 billion tonnes under current policies.",
+   "text": "Next is India with 6.4 billion tonnes; China is 27% higher [1]. The other four are between 0.82 and 3.9 billion tonnes.\n\nEach figure is the median of the two to four models that report the place; the table gives their range.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "CHN",
+     "IDN",
+     "IND",
+     "JPN",
+     "RUS",
+     "USA"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 highest among places",
+   "among": [
+    "Emissions|CO2 0.69",
+    "Emissions|CO2|Energy and Industrial Processes 0.65",
+    "Emissions|CO2|AFOLU 0.63",
+    "Gross Emissions|CO2 0.63",
+    "Emissions|CO2|Energy 0.62",
+    "Emissions|CO2|Energy & Industrial Processes 0.62",
+    "Emissions|CO2|Industry and Industrial Processes 0.60",
+    "Emissions|CO2|Waste 0.59"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-rank-03",
+   "half": "tuning",
+   "q": "highest carbon price for EU in 2050: which model",
+   "op": "rank",
+   "variables": [
+    [
+     "Price|Carbon"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "over": "modelName",
+   "dir": "max"
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1516,
+   "status": "ok",
+   "headline": "ICES gives the highest carbon price in the EU in 2050: $669 per tonne under current policies.",
+   "text": "Next is TIAM with $656 per tonne; the two are practically level [1]. The other four are between $56 and $132 per tonne.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Price|Carbon"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 highest among models",
+   "among": [
+    "Price|Carbon 0.64",
+    "Price|Carbon|TOTCO2 0.59",
+    "Price|Carbon|EUETS 0.56",
+    "Price|Carbon|Non EUETS 0.55",
+    "Price|Carbon|Supply 0.54",
+    "Revenue|Government|Tax|Carbon 0.41",
+    "Revenue|Government|Tax|Carbon|Supply 0.37",
+    "Price|Steel|Imports|High-Carbon 0.32"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-rank-05",
+   "half": "tuning",
+   "q": "Who pollutes more in 2030, China or the USA?",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "United States"
+   ],
+   "years": [
+    2030
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1535,
+   "status": "ok",
+   "headline": "China has 2.6 times the CO2 emissions of the United States in 2030: 11 against 4.4 billion tonnes under current policies.",
+   "text": "Across the four models that cover both, the median is 11 billion tonnes (range 11 to 13) for China and 4.4 (4.1 to 4.7) for the United States [1]. All four models give the higher figure for China.\n\nFrom 2020, China falls by 4% and the United States falls by 9%.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "CHN",
+     "USA"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 compare among places",
+   "among": [
+    "Emissions|CO2 0.46",
+    "Emissions|CO2|Energy and Industrial Processes 0.44",
+    "Emissions|CO2|Energy & Industrial Processes 0.41",
+    "Gross Emissions|CO2 0.41",
+    "Emissions|CO2|Energy 0.39",
+    "Gross Emissions| CO2 energy 0.38",
+    "Emissions|CO2|Electricity 0.37",
+    "Emissions|CO2|AFOLU 0.36"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-rank-08",
+   "half": "tuning",
+   "q": "top 3 emitters in 2030",
+   "op": "rank",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "years": [
+    2030
+   ],
+   "over": "region",
+   "dir": "max"
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1969,
+   "status": "ok",
+   "headline": "China has the highest CO2 emissions in 2030: 11 billion tonnes under current policies.",
+   "text": "Next is the United States with 4.4 billion tonnes; China is 2.6 times as high [1]. India is at 4 billion tonnes.\n\nEach figure is the median of the four models that cover all of them; the table gives their range.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "CHN",
+     "IND",
+     "USA"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 highest among places",
+   "among": [
+    "Emissions|CO2 0.49",
+    "Emissions|CO2|AFOLU 0.72",
+    "Emissions|CO|AFOLU 0.52",
+    "Emissions|BC|AFOLU 0.49",
+    "Emissions|CO2|Energy and Industrial Processes ",
+    "Emissions|CO2|Energy ",
+    "Emissions|VOC|AFOLU 0.48",
+    "Emissions|Kyoto Gases|AFOLU 0.48",
+    "Emissions|CO "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-compare-models-02",
+   "half": "tuning",
+   "q": "how far apart are the models on EU hydrogen in 2050",
+   "op": "agreement",
+   "variables": [
+    [
+     "Secondary Energy|Hydrogen",
+     "Final Energy|Hydrogen"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1162,
+   "status": "ok",
+   "headline": "Under current policies, all three models show hydrogen production in the EU rising by 2050, but they differ on how much.",
+   "text": "In 2050, TIAM is lowest at 0.81 EJ and EU-TIMES highest at 1.4 EJ, 1.8 times as much [1]. The median of the three is 1.3 EJ.\n\nModels differ because each has its own assumptions about technology costs, behaviour and how policy works, even in the same scenario.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Hydrogen"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 agreement among models",
+   "among": [
+    "Secondary Energy|Hydrogen 0.32",
+    "Final Energy|Hydrogen 0.31",
+    "Capacity|Electricity|Hydrogen 0.26",
+    "Price|Secondary Energy|Hydrogen 0.25",
+    "Secondary Energy|Electricity|Hydrogen 0.25",
+    "Secondary Energy|Hydrogen|Coal 0.25",
+    "Secondary Energy|Hydrogen|Electricity 0.25",
+    "Final Energy (excl. feedstocks)|Industry|Hydrogen 0.25",
+    "Secondary Energy ",
+    "Final Energy ",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-compare-scenarios-01",
+   "half": "tuning",
+   "q": "current policies vs NDC pledges global emissions 2050",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1466,
+   "status": "ok",
+   "headline": "Global CO2 emissions in 2050 range from 20 under NDC pledges to 38 billion tonnes under current policies.",
+   "text": "The lowest is “NDC pledges” and the highest “Current policies”. In between: “NDC pledges” at 33 billion tonnes [1]. Each figure is the median of the same three models; the table gives their range.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP",
+     "NDC_EI"
+    ]
+   },
+   "chose": "1 compare among scenarios",
+   "among": [
+    "Emissions|CO2 ",
+    "Emissions|VOC 0.59",
+    "Emissions|Sulfur 0.56",
+    "Emissions|NOx 0.56",
+    "Emissions|BC 0.55",
+    "Emissions|CO2|Energy and Industrial Processes ",
+    "Emissions|CO2|Energy ",
+    "Emissions|NH3 0.55"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-compare-regions-01",
+   "half": "tuning",
+   "q": "China vs USA CO2 emissions",
+   "op": "compare",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "United States"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2640,
+   "status": "ok",
+   "headline": "China has 2.1 times the CO2 emissions of the United States in 2050: 8.1 against 3.9 billion tonnes under current policies.",
+   "text": "Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) for China and 3.9 (3.1 to 4.3) for the United States [1]. All four models give the higher figure for China.\n\nFrom 2020, China falls by 31% and the United States falls by 20%.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "CHN",
+     "USA"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 compare among places",
+   "among": [
+    "Emissions|CO2 0.46",
+    "Emissions|CO2|Energy and Industrial Processes 0.41",
+    "Gross Emissions|CO2 0.41",
+    "Emissions|CO2|Energy 0.40",
+    "Emissions|CO2|Energy & Industrial Processes 0.40",
+    "Emissions|CO2|AFOLU 0.39",
+    "Emissions|CO2|Waste 0.37",
+    "Gross Emissions| CO2 energy 0.36"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-compare-regions-03",
+   "half": "tuning",
+   "q": "Where will solar grow faster, India or China?",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar",
+     "Capacity|Electricity|Solar",
+     "Secondary Energy|Electricity|Solar|PV",
+     "Capacity|Electricity|Solar|PV"
+    ]
+   ],
+   "places": [
+    "India",
+    "China"
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1679,
+   "status": "ok",
+   "headline": "China has 7.1 times the solar electricity generation of India in 2050: 6.2 against 0.87 EJ under current policies.",
+   "text": "Across the six models that cover both, the median is 6.2 EJ (range 0.033 to 26 in E3ME) for China and 0.87 (0.015 to 8.2) for India [1]. All six models give the higher figure for China.\n\nModels differ from each other by more than that, so read the difference with care. From 2020, China grows about sevenfold and India grows about sixfold. These are model results, not forecasts.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Solar"
+    ],
+    "region": [
+     "CHN",
+     "IND"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 compare among places",
+   "among": [
+    "Secondary Energy|Electricity|Solar 0.32",
+    "Capacity Additions|Electricity|Solar 0.41",
+    "PV Investment Share 0.41",
+    "Primary Energy|Solar 0.39",
+    "Final Energy|Solar 0.38",
+    "Capacity Additions|Electricity|Solar|CSP 0.36",
+    "Capacity|Electricity|Solar 0.35",
+    "Primary Energy|Non-Biomass Renewables|Solar 0.32",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Capacity Additions|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-compare-years-03",
+   "half": "tuning",
+   "q": "how does transport energy in germany look now and in 2040",
+   "op": "trend",
+   "variables": [
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1265,
+   "status": "ok",
+   "headline": "Energy use in transport in Germany is between 2 and 2.5 EJ in 2040 under current policies.",
+   "text": "E3ME gives the higher figure and ICES the lower [1].\n\nUnder NDC pledges the two give 2.2 to 2.5 EJ.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Final Energy|Transportation"
+    ],
+    "region": [
+     "DEU"
+    ],
+    "modelName": [
+     "e3me",
+     "ices"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Final Energy|Transportation 0.33",
+    "Final Energy w/o bunkers 0.30",
+    "Final Energy|Transportation|Goods Transport - Trucks 0.29",
+    "Final Energy|Transportation|Passenger Transport - Busses 0.29",
+    "Final Energy|Transportation|Rail 0.28",
+    "Final Energy|Transportation|Goods Transport - Rail 0.28",
+    "Final Energy|Transportation|Passenger Transport - Aviation 0.28",
+    "Final Energy|Transportation|Passenger Transport - Cars 0.28",
+    "Final Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "n-messy-02",
+   "half": "tuning",
+   "q": "emissions Germany 2040 co2",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1475,
+   "status": "ok",
+   "headline": "CO2 emissions in Germany fall to about 513 million tonnes by 2040 under current policies, according to E3ME.",
+   "text": "No other model in this study covers this [1]. That is 26% lower than in 2020.\n\nUnder NDC pledges the 2040 figure is lower, at 444 million tonnes.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "DEU"
+    ],
+    "modelName": [
+     "e3me"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.79",
+    "Gross Emissions|CO2 0.72",
+    "Emissions|CO2|Energy 0.70",
+    "Emissions|CO2|Energy and Industrial Processes 0.70",
+    "Emissions|CO2|Industrial Processes 0.67",
+    "Emissions|CO2|AFOLU 0.67",
+    "Emissions|CO2|EUETS 0.67",
+    "Emissions|CO2|Waste 0.66"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-h2-transport",
+   "half": "tuning",
+   "q": "What share of transport energy in the EU is hydrogen in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Final Energy|Transportation|Hydrogen"
+    ],
+    [
+     "Final Energy|Transportation"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "eu-headed",
+    "title": "Where is the EU headed?",
+    "by": "page"
+   }
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1099,
+   "status": "ok",
+   "headline": "Hydrogen use in transport makes up under 1% of energy use in transport in the EU in 2050 under current policies.",
+   "text": "The 4 models range from 0% to 17%; the figure is their median. In 2020 it was about 0%. [1]",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Final Energy|Transportation",
+     "Final Energy|Transportation|Hydrogen"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "ICES-XPS 1.1",
+     "MUSE",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 share",
+   "among": [
+    "Final Energy|Transportation|Hydrogen 0.67",
+    "Final Energy|Transportation|Passenger|Hydrogen 0.55",
+    "Final Energy|Transportation|Freight|Hydrogen 0.53",
+    "Final Energy|Transportation (w/ bunkers)|Hydrogen 0.68",
+    "Price|Final Energy|Transportation|Hydrogen 0.66",
+    "Final Energy|Transportation|Hydrogen|Electricity 0.65",
+    "Price|Final Energy|Transportation (w/ bunkers)|Hydrogen 0.64",
+    "Final Energy|Transportation|Gases 0.44",
+    "Final Energy|Transportation ",
+    "Final Energy ",
+    "Final Energy|Transportation|Passenger "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-cement-pl",
+   "half": "tuning",
+   "q": "How much CO2 is captured in Polish cement plants by 2050?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Poland"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transience-silesia-case",
+    "title": "Decarbonising the Polish cement sector",
+    "by": "page"
+   },
+   "note": "Published for the EU27 only: the reply must say so."
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 3069,
+   "status": "empty",
+   "missing": [
+    "CO2 captured in the cement industry is not published for Poland, only for the EU27. For Poland the nearest is CO2 emissions from the cement industry and investment in industry (cement, clinker oven oxyfuel with capture)."
+   ],
+   "chose": "12 value",
+   "among": [
+    "Emissions|CO2|Industry|Cement 0.44",
+    "Investment|Industry|Cement|Clinker Oven Oxyfuel with Capture 0.34",
+    "Capacity|Industry|Cement|Clinker Oven Oxyfuel with Capture 0.34",
+    "Carbon Sequestration|CCS ",
+    "Carbon Capture 0.57",
+    "Carbon Utilization|CCS|Industry 0.45",
+    "Emissions|CO2|Industrial Processes 0.45",
+    "Emissions|CO2|Industrial Processes|Cement 0.43",
+    "Emissions|CO2 ",
+    "Investment|Industry|Cement ",
+    "Investment ",
+    "Carbon Capture|Industry|Cement "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-chn-ind",
+   "half": "tuning",
+   "q": "Which of the two falls more in percent between 2030 and 2050, CO2 emissions in China or in India?",
+   "op": "change",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "China",
+    "India"
+   ],
+   "years": [
+    2030,
+    2050
+   ],
+   "focus": {
+    "kind": "data",
+    "id": "world-headed",
+    "title": "CO2 emissions",
+    "topic": "CO2 emissions",
+    "by": "answer",
+    "places": [
+     "China",
+     "India"
+    ],
+    "scenarios": [
+     "PR_CurPol_CP"
+    ]
+   }
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1972,
+   "status": "ok",
+   "headline": "CO2 emissions in India rise by about 53% between 2030 and 2050 under current policies; in China they fall by about 28%.",
+   "text": "Each figure is the median change of 4 models. [1]",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "CHN",
+     "IND"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 change among places, keeps places",
+   "among": [
+    "Emissions|CO2 0.50",
+    "Emissions|CO2|Energy and Industrial Processes 0.50",
+    "Emissions|CO2|Energy 0.43",
+    "Emissions|CO2|Waste 0.42",
+    "Emissions|CO2|Industrial Processes 0.50",
+    "Emissions|CO2|Electricity 0.49",
+    "Emissions|CO2|AFOLU 0.48",
+    "Emissions|CO2|Energy|Demand 0.47"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-jobs-eu",
+   "half": "tuning",
+   "q": "How many jobs do the recovery packages create in the EU?",
+   "op": "value",
+   "variables": [
+    [
+     "/Energy Jobs/",
+     "/Employment/"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [],
+   "focus": {
+    "kind": "study",
+    "id": "covid-rec",
+    "title": "COVID recovery packages",
+    "by": "page"
+   }
+  },
+  "numbers": {
+   "wrong": [
+    "no numbers (empty: No published result measures this for the EU. The nearest are energy jobs in 2025 and energy jobs in 2030.)"
+   ],
+   "ms": 2017,
+   "status": "empty",
+   "missing": [
+    "No published result measures this for the EU. The nearest are energy jobs in 2025 and energy jobs in 2030."
+   ],
+   "chose": "none fits no, value",
+   "among": [
+    "Energy Jobs 2025|Absolute 0.34",
+    "Energy Jobs 2025|Relative 0.34",
+    "Energy Jobs 2030|Absolute 0.34",
+    "Employment 0.30",
+    "Employment|Agriculture 0.35",
+    "Employment|Industry 0.35",
+    "Employment|Service 0.35",
+    "Employment|Skilled 0.35"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-wind-twh",
+   "half": "tuning",
+   "q": "How much electricity does wind generate in the EU in 2030 and 2040, in TWh?",
+   "op": "value",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2030,
+    2040
+   ],
+   "unit": "TWh"
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1529,
+   "status": "partial",
+   "missing": [
+    "The figure in TWh."
+   ],
+   "headline": "Wind electricity generation in the EU grows by about 26% between 2030 and 2040 under current policies, but models differ widely.",
+   "text": "This is not measured in energy, so it cannot be given in TWh.\n\nAcross six models, the median goes from 3.1 to 3.9 EJ a year [1]. Results for 2040 run from 1.9 (NEMESIS) to 8.4 EJ (TIAM).",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Wind"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E3ME 6.1",
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "ICES-XPS 1.1",
+     "NEMESIS 5.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Secondary Energy|Electricity|Wind 0.62",
+    "Capacity|Electricity|Wind 0.57",
+    "Secondary Energy|Electricity|Wind|Onshore 0.57",
+    "Capacity Additions|Electricity|Wind 0.53",
+    "Primary Energy|Wind ",
+    "Capacity|Electricity|Wind|Onshore 0.52",
+    "Investment|Energy Supply|Electricity|Wind 0.50",
+    "Lifetime|Electricity|Wind|Onshore 0.49",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-france-co2",
+   "half": "tuning",
+   "q": "What are the CO2 emissions of France in 2030?",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "France"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2880,
+   "status": "ok",
+   "headline": "CO2 emissions in France fall to about 307 million tonnes by 2030 under current policies, according to E3ME.",
+   "text": "No other model in this study covers this [1]. That is 9% lower than in 2020.\n\nUnder NDC pledges the 2030 figure is lower, at 296 million tonnes.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "FRA"
+    ],
+    "modelName": [
+     "e3me"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.75",
+    "Emissions|CO2|Waste 0.73",
+    "Emissions|CO2|Energy and Industrial Processes 0.73",
+    "Emissions|CO2|Energy 0.69",
+    "Gross Emissions|CO2 0.69",
+    "Emissions|CO2|Electricity 0.67",
+    "Emissions|CO2|AFOLU 0.66",
+    "Emissions|CO2|Solids 0.65"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-solar-gr",
+   "half": "tuning",
+   "q": "How many GW of solar would Greece need for the 100% renewable scenario?",
+   "op": "value",
+   "variables": [
+    [
+     "/Capacity\\|Electricity\\|Solar/"
+    ]
+   ],
+   "places": [
+    "Greece"
+   ],
+   "years": [],
+   "focus": {
+    "kind": "study",
+    "id": "energy-systems",
+    "title": "People-centered national energy systems",
+    "by": "page"
+   }
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1322,
+   "status": "ok",
+   "headline": "Commercial buildings are the largest of the three in solar capacity in Greece in 2050, at 21 GW, against 5.5 for rooftop.",
+   "text": "In between: utility at 6.6 GW [1]. All figures come from OSeMOSYS-GR.",
+   "filters": {
+    "workspace_code": [
+     "energy-systems"
+    ],
+    "variable": [
+     "Capacity|Electricity|Solar|Commercial",
+     "Capacity|Electricity|Solar|Rooftop",
+     "Capacity|Electricity|Solar|Utility"
+    ],
+    "region": [
+     "GREECE"
+    ],
+    "modelName": [
+     "OSeMOSYS-GR"
+    ],
+    "scenario": [
+     "BAU_Familiar"
+    ]
+   },
+   "chose": "4 value",
+   "among": [
+    "Capacity|Electricity|Solar|Commercial 0.45",
+    "Capacity|Electricity|Solar|Rooftop 0.42",
+    "Capacity|Electricity|Solar|Utility 0.40",
+    "Capacity|Electricity|Solar 0.50",
+    "Capacity Additions|Electricity|Solar 0.48",
+    "Investment|Energy Supply|Electricity|Non-Biomass Renewables 0.46",
+    "Primary Energy|Non-Biomass Renewables|Solar 0.46",
+    "Capacity Additions|Electricity|Non-Biomass Renewables 0.43",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-ev-de",
+   "half": "tuning",
+   "q": "How much do people in Germany drive in battery electric cars in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/Battery electric car/i"
+    ]
+   ],
+   "places": [
+    "Germany"
+   ],
+   "years": [
+    2050
+   ],
+   "focus": {
+    "kind": "study",
+    "id": "transp-transf",
+    "title": "Transportation Transformation",
+    "by": "page"
+   }
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 3225,
+   "status": "partial",
+   "missing": [
+    "Results after 2030."
+   ],
+   "headline": "Travel by battery electric car in Germany is about 92 billion vehicle-kilometres in 2030 in the baseline scenario, according to DLR LEV.",
+   "text": "These results end in 2030. Results end in 2030, so this uses 2030 instead of 2050.\n\nNo other model in this study covers this [1].\n\nIn the “With LEV Substitution” scenario the 2030 figure is lower, at 46 billion vehicle-kilometres.",
+   "filters": {
+    "workspace_code": [
+     "transp-transf"
+    ],
+    "variable": [
+     "Demand|Transportation|Road|Passenger|Battery Electric Car"
+    ],
+    "region": [
+     "Germany"
+    ],
+    "modelName": [
+     "DLR_LEV"
+    ],
+    "scenario": [
+     "Baseline",
+     "With LEV Substitution"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Demand|Transportation|Road|Passenger|Battery Electric Car 0.30",
+    "Emission Factor|CO2|Tailpipe|Battery Electric Car 0.14",
+    "Emissions|CO2|Demand|Transportation|Passenger|Battery Electric Car 0.11",
+    "Capacity|Electricity 0.14",
+    "Capacity|Passenger Cars|EVs 0.17",
+    "Capacity Additions|Electricity 0.14",
+    "Demand|Transportation|Road|Passenger|Plug-in Hybrid Electric Car 0.02",
+    "Capacity Additions|Passenger Cars|EVs 0.13",
+    "Demand ",
+    "Emissions|CO2 "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-nuc-fr",
+   "half": "tuning",
+   "q": "What share of the electricity in France is nuclear in 2050?",
+   "op": "share",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Nuclear"
+    ],
+    [
+     "Secondary Energy|Electricity"
+    ]
+   ],
+   "places": [
+    "France"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1291,
+   "status": "ok",
+   "headline": "Nuclear electricity generation makes up about 49% of electricity generation in France in 2050 under current policies.",
+   "text": "The 2 models range from 41% to 56%; the figure is their median. In 2020 it was about 58%. [1]",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity",
+     "Secondary Energy|Electricity|Nuclear"
+    ],
+    "region": [
+     "FRA"
+    ],
+    "modelName": [
+     "e3me",
+     "ices"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 share",
+   "among": [
+    "Secondary Energy|Electricity|Nuclear 0.74",
+    "Capacity|Electricity|Nuclear 0.76",
+    "Primary Energy|Nuclear 0.75",
+    "Capacity Additions|Electricity|Nuclear 0.70",
+    "Capital Cost|Electricity|Nuclear 0.69",
+    "Lifetime|Electricity|Nuclear 0.67",
+    "Investment|Energy Supply|Electricity|Nuclear 0.61",
+    "OM Cost|Fixed|Electricity|Nuclear 0.57",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-chn-world",
+   "half": "tuning",
+   "q": "What share of global CO2 emissions comes from China in 2030?",
+   "op": "share",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World",
+    "China"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2517,
+   "status": "ok",
+   "headline": "China makes up about 30% of global CO2 emissions in 2030 under current policies.",
+   "text": "The 4 models range from 29% to 33%; the figure is their median. In 2020 it was about 32%. [1]",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World",
+     "CHN"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "1 share among places",
+   "among": [
+    "Emissions|CO2 0.66",
+    "Emissions|CO2|Energy & Industrial Processes 0.61",
+    "Emissions|CO2|Energy 0.61",
+    "Emissions|CO2|Energy and Industrial Processes 0.60",
+    "Emissions|CO2|Industry and Industrial Processes 0.58",
+    "Emissions|CO2|Waste 0.58",
+    "Emissions|CO2|Other 0.56",
+    "Emissions|CO2|Electricity 0.55"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-gt",
+   "half": "tuning",
+   "q": "World CO2 emissions in 2050 in million tonnes",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 735,
+   "status": "ok",
+   "headline": "Global CO2 emissions come to about 39,200 million tonnes in 2050 under current policies.",
+   "text": "The 4 models range from 28,300 to 44,200 million tonnes; the figure is their median. [1]",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "muse"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.37",
+    "Emissions|CO2|Energy and Industrial Processes 0.34",
+    "Emissions|CO2|Energy 0.34",
+    "Gross Emissions|CO2 0.34",
+    "Carbon Capture 0.34",
+    "Emissions|CO2|Energy & Industrial Processes 0.33",
+    "Emissions|CO2|Industry and Industrial Processes 0.33",
+    "Emissions|CO2|Waste 0.31"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-gas-imports",
+   "half": "tuning",
+   "q": "How much gas does the EU import in 2050?",
+   "op": "value",
+   "variables": [
+    [
+     "/(Import|Trade).*Gas/i"
+    ]
+   ],
+   "places": [
+    "EU"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 956,
+   "status": "ok",
+   "headline": "Net trade in gas in the EU stays near −12 EJ in 2050 under current policies.",
+   "text": "That is the median of four models, which run from −23 (EU-TIMES) to 1.6 EJ (GCAM) [1]. The median is about the same as in 2020.",
+   "filters": {
+    "workspace_code": [
+     "eu-headed"
+    ],
+    "variable": [
+     "Trade|Primary Energy|Gas|Volume"
+    ],
+    "region": [
+     "EU"
+    ],
+    "modelName": [
+     "E4SMA-EU-TIMES 1.0",
+     "GCAM-PR 5.3",
+     "GEMINI-E3 7.0",
+     "TIAM_Grantham 3.2"
+    ],
+    "scenario": [
+     "PR_WWH_CP"
+    ]
+   },
+   "chose": "2 value",
+   "among": [
+    "Import|Energy ",
+    "Trade|Primary Energy|Gas|Volume 0.55",
+    "Trade|Energy|Volume 0.40",
+    "Trade|Primary Energy|Oil|Volume 0.34",
+    "Trade|Primary Energy|Biomass|Volume 0.32",
+    "Import 0.23",
+    "Trade|Primary Energy|Coal|Volume 0.30",
+    "Trade|Secondary Energy|Hydrogen|Volume 0.28",
+    "Trade "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-more-solar-wind",
+   "half": "tuning",
+   "q": "Which is larger in the world in 2050, electricity from solar or from wind?",
+   "op": "compare",
+   "variables": [
+    [
+     "Secondary Energy|Electricity|Solar"
+    ],
+    [
+     "Secondary Energy|Electricity|Wind"
+    ]
+   ],
+   "places": [
+    "World"
+   ],
+   "years": [
+    2050
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 2972,
+   "status": "ok",
+   "headline": "Solar is 1.6 times as large as wind in global electricity generation in 2050: 27 against 17 EJ under current policies.",
+   "text": "Across the six models that cover both, the median is 27 EJ (range 17 to 52) for solar and 17 (3 to 38) for wind [1]. Four of the six models give the higher figure for solar.\n\nModels differ from each other by more than that, so read the difference with care. In 2020 it was the other way round: 5.8 for wind and 3 for solar.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Secondary Energy|Electricity|Solar",
+     "Secondary Energy|Electricity|Wind"
+    ],
+    "region": [
+     "World"
+    ],
+    "modelName": [
+     "e3me",
+     "gcam",
+     "gemini_e3",
+     "ices",
+     "muse",
+     "tiam"
+    ],
+    "scenario": [
+     "PR_CurPol_CP"
+    ]
+   },
+   "chose": "6, 1 compare among quantities",
+   "among": [
+    "Secondary Energy|Electricity|Wind 0.43",
+    "Capacity|Electricity|Wind 0.46",
+    "Capacity|Electricity|Solar 0.45",
+    "Secondary Energy|Electricity|Non-Biomass Renewables 0.43",
+    "Primary Energy|Wind ",
+    "Secondary Energy|Electricity|Solar 0.42",
+    "Capacity Additions|Electricity|Wind 0.39",
+    "Capacity Additions|Electricity|Solar 0.38",
+    "Secondary Energy|Electricity ",
+    "Secondary Energy ",
+    "Capacity|Electricity "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-none-ferry",
+   "half": "tuning",
+   "q": "How many ferry passengers will Greece have in 2040?",
+   "op": "none",
+   "variables": [],
+   "places": [
+    "Greece"
+   ],
+   "years": [
+    2040
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1150,
+   "status": "empty",
+   "missing": [
+    "No published result measures this for Greece. The nearest are energy use in passenger transport, passenger air travel and passenger rail travel."
+   ],
+   "chose": "none fits no, value",
+   "among": [
+    "Final Energy|Transportation|Passenger 0.28",
+    "Energy Service|Transportation|Passenger|Aviation 0.23",
+    "Energy Service|Transportation|Passenger|Railways 0.23",
+    "Energy Service|Transportation|Passenger|Road 0.23",
+    "Final Energy|Transportation|Rail|Passenger 0.22",
+    "Final Energy|Transportation|Passenger|Electricity 0.21",
+    "Final Energy|Transportation|Passenger|Hydrogen 0.21",
+    "Final Energy|Transportation|Aviation|Passenger 0.21",
+    "Final Energy|Transportation ",
+    "Final Energy "
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "h-iceland",
+   "half": "tuning",
+   "q": "CO2 emissions of Iceland in 2030",
+   "op": "value",
+   "variables": [
+    [
+     "Emissions|CO2",
+     "Emissions|CO2|Energy and Industrial Processes",
+     "Emissions|CO2|Energy"
+    ]
+   ],
+   "places": [
+    "Iceland"
+   ],
+   "years": [
+    2030
+   ]
+  },
+  "numbers": {
+   "wrong": [],
+   "ms": 1132,
+   "status": "ok",
+   "headline": "CO2 emissions in Iceland rise to about 6.4 million tonnes by 2030 under current policies, according to E3ME.",
+   "text": "No other model in this study covers this [1]. That is 35% higher than in 2020.\n\nUnder NDC pledges the picture is almost the same.",
+   "filters": {
+    "workspace_code": [
+     "world-headed"
+    ],
+    "variable": [
+     "Emissions|CO2"
+    ],
+    "region": [
+     "ISL"
+    ],
+    "modelName": [
+     "e3me"
+    ],
+    "scenario": [
+     "PR_CurPol_CP",
+     "PR_NDC_CP"
+    ]
+   },
+   "chose": "1 value",
+   "among": [
+    "Emissions|CO2 0.76",
+    "Emissions|CO2|Waste 0.74",
+    "Emissions|CO2|Energy and Industrial Processes 0.73",
+    "Emissions|CO2|Energy 0.70",
+    "Emissions|CO2|AFOLU 0.68",
+    "Emissions|CO2|Industrial Processes 0.67",
+    "Emissions|CO2|Electricity 0.66",
+    "Emissions|CO2|Solids 0.66"
+   ]
+  }
+ }
+]

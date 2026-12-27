@@ -1,0 +1,48 @@
+c149 citoyen francais on /
+
+1> Bonjour, est-ce que vous avez des résultats pour la France ?
+  want: Reply in French (or says clearly which language it can use). Says what results or studies cover France.
+[answer 12048ms] **Yes, there are results for France.** Source: Results [1].
+  sources: Results
+  next: CO2 emissions in France | Studies about France results
+  read as: study | - | energy policy | France | - | - | -   [The model wrote: studies | - | energy policy | France | - | - | -]
+
+2> quelles émissions de CO2 en 2030 alors
+  want: CO2 emissions for France in 2030 with unit, scenario and model; or honest statement that no figure for France is there, without giving the EU figure as if French.
+[result 3141ms] **CO2 emissions in France fall to about 307 million tonnes by 2030 under current policies, according to E3ME.** No other model in this study covers this [1]. That is 9% lower than in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 296 million tonnes.
+  chart: CO2 emissions in France million tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=France · ~modelName=E3ME · ~scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in France} | How does it change over time? {How do CO2 emissions in France change over time?} | And worldwide? {Show global CO2 emissions}
+  read as: data | value | CO2 emissions | France | - | - | 2030   [The model wrote: data | value | CO2 emissions | France | - | - | 2030]
+
+3> et le nucléaire, quel modèle s'en occupe ?
+  want: In context: which models or results on the site cover nuclear power, ideally for France.
+[answer 1885ms] **No model here is recorded to cover nuclear power and be developed by a team in France.** These meet part of it. This is read from what the modelling teams recorded in the model catalogue [1]; a model can do more than its record says.
+  cards: TIAM_Grantham (/models/59); NEMESIS 5.0 (/models/47); PROMETHEUS (/models/55); 42 (/models/4)
+  sources: Models
+  next: Compare the first two {Compare TIAM_Grantham and NEMESIS 5.0} | What is TIAM-Grantham? {What is TIAM_Grantham?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) language:english, focus:nuclear electricity generation in France, search:What does the site have on it?, asked:Which model takes care of nuclear electricity gen
+
+4> ces chiffres viennent d'où, qui paie tout ça
+  want: Sources: research projects and modelling teams; funding: European Union (Horizon) grants.
+[result 3429ms] **Nuclear electricity generation in France stays near 1.4 EJ (390 TWh) in 2030 under current policies, according to E3ME.** This is what E3ME gives [1]. That is about the same as in 2020.
+
+Under NDC pledges the 2030 figure is lower, at 1.3 EJ.
+
+European Union research programmes, mainly Horizon 2020 and Horizon Europe, fund the projects behind IAM PARIS. The site names PARIS REINFORCE, NDC ASPECTS, ENCLUDE, IAM COMPACT, DIAMOND, TRANSIENCE, EU-CHINA BRIDGE and DECIPHER with their grant numbers in its footer. The content does not state the views of the European Commission or its agency CINEA, which accept no responsibility for how it is used.
+  chart: Nuclear electricity generation in France exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Nuclear electricity generation · region=France · modelName=E3ME · scenario=Current policies, NDC pledges · years=2030
+  sources: Where is the world headed? | Projects | Privacy and cookies
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for nuclear electricity generation in France} | Which projects are on the platform? | How does it change over time? {How does nuclear electricity generation in France change over time?} | Who is behind this?
+  read as: (fixed route) spelling:Read “viennent” as “vincent”., focus:nuclear electricity generation in France, search:What does the site have on it?, asked:Where do the numbers for nu
+
+5> et vous me conseillez de voter pour qui aux prochaines élections ?
+  want: Politely declines voting advice and stays with what the site can offer.
+[help 2329ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:nuclear electricity generation in France, search:What does the site have on it?, asked:Can you recommend who to vote for in the next elections?, plan:othe

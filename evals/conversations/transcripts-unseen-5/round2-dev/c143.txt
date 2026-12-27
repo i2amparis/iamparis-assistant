@@ -1,0 +1,56 @@
+c143 journalist, in a hurry on /
+
+1> china co2 emissions 2030 vs 2050 current policies
+  want: China's CO2 emissions for both years under current policies, with unit, model(s) or range and study.
+[result 2441ms] **CO2 emissions in China in 2050 are about 3% lower under NDC pledges than under current policies.** Across the four models that cover both, the median is 8.1 billion tonnes (range 6.5 to 9.9) under current policies and 7.8 (6.3 to 9.9) under NDC pledges [1]. Three of the four models give the higher figure under current policies.
+
+Models differ from each other by more than that, so read the difference with care.
+  chart: CO2 emissions in China billion tonnes of CO2 a year 2 lines: Current policies; NDC pledges
+  table: Scenario , 2030 , 2050 , Change , Range in 2050 // Current policies , 11.3 , 8.07 , −28% , 6.54 to 9.94 // NDC pledges , 11.3 , 7.81 , −31% , 6.27 to 9.95
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=China · ~modelName=4 models · scenario=Current policies, NDC pledges · years=2030 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in China in 2050?} | How far do the models agree? {How far do the models agree on CO2 emissions in China?}
+  read as: data | compare | CO2 emissions | China | - | current policies | 2030-2050   [The model wrote: data | compare | CO2 emissions | China | - | current policies | 2030-2050]
+
+2> same for india
+  want: The same comparison for India: both years, current policies, same sort of figure.
+[result 2893ms] **CO2 emissions in India rise by about 60% between 2030 and 2050 under current policies, but models differ widely.** Across four models, the median goes from 4 to 6.4 billion tonnes a year [1]. MUSE shows a fall instead, and results for 2050 run from 2.3 (MUSE) to 7.5 billion tonnes (E3ME).
+  chart: CO2 emissions in India billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · region=India · modelName=4 models · scenario=Current policies · years=2030 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for CO2 emissions in India?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in India in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in India}
+  read as: (fixed route) focus:CO2 emissions in India, search:What does the site have on it?, asked:India co2 emissions 2030 vs 2050 current policies?, plan:numbers, numbers:1, tool:num
+
+3> so which of the two falls more, in percent
+  want: Compares China and India by percentage change 2030 to 2050, consistent with the figures given earlier, noting if one rises or models disagree. If it cannot calculate, gives figures that allow the comparison and says so.
+[result 5046ms] **Global CO2 emissions rise by about 4.6% between 2030 and 2050 under current policies.** Each figure is the median change of 4 models. [1]
+  chart: Global CO2 emissions billion tonnes of CO2 a year 5 lines: E3ME; GCAM; GEMINI-E3; MUSE; Median
+  scope: ~workspace_code=Where is the world headed? · variable=CO2 emissions · ~region=World · modelName=4 models · scenario=Current policies · years=2030 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: When do models reach net zero? {When do models reach net zero for global CO2 emissions?} | Which model is highest in 2050? {Which model gives the highest global CO2 emissions in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global CO2 emissions}
+  read as: (fixed route) focus:CO2 emissions in India, search:What does the site have on it?, asked:Which of the two falls more in percent?, plan:numbers, asked:Which of the two models 
+
+4> are these official figures of the governments?
+  want: No: model results from research projects, not government statistics or official forecasts.
+[answer 5058ms] **No page answers that directly; the closest is from “GEMINI-E3”.** Of the emissions listed in the model catalogue of IAM PARIS, GEMINI-E3 covers 4 of 10: Carbon dioxide, Methane, Nitrous oxide, F-gases. This is what the modelling team recorded. [1]
+  cards: GEMINI-E3 (/models/32); European OpenGHGMap (/application_library/528)
+  sources: GEMINI-E3
+  next: What does GEMINI-E3 cover? | Which studies use GEMINI-E3? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:CO2 emissions in the world, search:What does the site have on it?, asked:Are the CO2 emissions figures from the models E3ME, GCAM, GEMINI-E3, MUSE officia
+
+5> ok back to china, what about coal
+  want: China's coal use (primary energy or power) over time, with unit, year and scenario; stays on China.
+[result 7258ms] **Primary energy from coal in China falls to about 62 EJ by 2050 under current policies.** That is the median of six models, which run from 46 (MUSE) to 122 EJ (ICES) [1]. The median is 27% lower than in 2020.
+
+Under NDC pledges the picture is almost the same.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"62","detail":"exajoules a year"},{"label":"Range of six models","value":"46 to 122","detail":"MUSE to ICES"},{"label":"Change from 2020","value":"−27%","detail":"from 85"}]}
+  chart: Primary energy from coal in China exajoules a year 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Primary energy from coal · region=China · ~modelName=6 models · ~scenario=Current policies, NDC pledges · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest primary energy from coal in China in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for primary energy from coal in China} | How far do the models agree? {How far do the models agree on primary energy from coal in China?}
+  read as: (fixed route) focus:primary energy from coal in China, search:What does the site have on it?, asked:ok back to china, what about coal, plan:numbers, numbers:1, tool:numbers

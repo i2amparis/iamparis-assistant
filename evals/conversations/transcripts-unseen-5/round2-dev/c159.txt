@@ -1,0 +1,50 @@
+c159 researcher, South Africa on /results
+
+1> anything on south africa? or africa in general
+  want: Studies or results covering South Africa or Africa, and possibly models for Kenya or Ethiopia, with links.
+[answer 11339ms] **Most results are for the world, the EU and large economies; a smaller number of studies look at single countries.** GEMINI-E3 covers South Africa in Africa. [2]
+  cards: GEMINI-E3 (/models/32)
+  sources: Results | GEMINI-E3
+  next: CO2 emissions in Africa | What data does IAM PARIS have?
+  read as: (fixed route) focus:Results, search:What does the site have on it?, asked:What is the most relevant result for South Africa or Africa in general?, plan:read, answer:page:chec
+
+2> coal in electricity there 2030 and 2050
+  want: Coal power for South Africa (or the African region, clearly named) for both years, with unit and scenario; honest if only a wider region is there.
+[result 7246ms] **Electricity generation from coal in Africa falls by 18 to 85% between 2030 and 2050 under current policies.** GEMINI-E3 goes from 0.44 to 0.36 EJ; TIAM goes from 0.95 to 0.14 EJ [1].
+
+Under NDC pledges the picture is almost the same.
+  chart: Electricity generation from coal in Africa exajoules a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · years=2030 to 2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: Compare current policies and NDC pledges {Compare current policies and NDC pledges for electricity generation from coal in Africa} | What does the study conclude? {What does the study “Post-Glasgow targets” conclude?}
+  read as: (fixed route) focus:Results, search:What does the site have on it?, asked:What is the coal in electricity for South Africa or Africa in 2030 and 2050?, plan:numbers, numbers:
+
+3> Which model is the most optimistic on that
+  want: Names the model with the fastest fall in coal for the same region, from the values, or says how it can be compared; says how it reads 'optimistic'.
+[result 7210ms] **GEMINI-E3 gives the highest electricity generation from coal in Africa in 2050: 0.36 EJ (100 TWh) under current policies.** Next is TIAM with 0.14 EJ; GEMINI-E3 is 2.5 times as high [1].
+  chart: Electricity generation from coal in Africa, 2050 exajoules a year 2 lines: GEMINI-E3; TIAM
+  table: Model , 2030 , 2050 , Change // GEMINI-E3 , 0.443 , 0.364 , −18% // TIAM , 0.952 , 0.144 , −85%
+  scope: ~workspace_code=Post-Glasgow targets · variable=Electricity generation from coal · region=Africa · ~modelName=GEMINI-E3, TIAM · scenario=Current policies · years=2030 to 2050
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: How does it change over time? {How does electricity generation from coal in Africa change over time?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation from coal in Africa, search:What does the site have on it?, asked:Which model is the most optimistic on electricity generation from
+
+4> tell me more about the kenya model
+  want: The CLEWs - Kenya model: what it covers and who develops it (Technical University of Mombasa).
+[answer 9089ms] **The CLEWs model covers two socio-economic topics in Kenya: investment and economic activity.** The model includes scenarios for climate mitigation, like electrifying agricultural mechanization, and adaptation, like forest restoration. [2]
+  cards: CLEWs - Kenya (/models/11)
+  sources: CLEWs - Kenya | CLEWs - Kenya
+  next: What does CLEWs - Kenya cover? | Which other models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation from coal in Kenya, search:What does the site have on it?, asked:tell me more about the kenya model, plan:read, answer:model-facts:
+
+5> what does that name stand for and why put these four together
+  want: Climate, Land, Energy and Water systems, and why they are linked (for example water for power, land for biofuels).
+[answer 7943ms] **How CLEWs reaches its results, in the words of its page: “The model computes dynamically (year-by-year over the whole time domain) the investment and operation mix across the energy, land use and water sectors that minimizes the Net Present Cost of all sectors together while meeting commodity demands and other user-definedconstraints.” “The rationale is the same as for any energy system optimization model, but here land and water are included.”** This is what the site records about CLEWs [1].
+
+The pages here do not state a reason more directly than this.
+  cards: CLEWs (/models/13)
+  sources: CLEWs
+  next: What does CLEWs cover? | Tools with interactive maps
+  read as: (fixed route) focus:CLEWs - Kenya, search:What does the site have on it?, asked:What does the name CLEWs stand for and why are these four things put together?, plan:model, an

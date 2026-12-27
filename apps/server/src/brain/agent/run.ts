@@ -2,12 +2,13 @@ import type { Decision, Focus, Source } from "../../shared/types.ts";
 import { focusFrom, resolveFocus } from "../focus.ts";
 import { matchFaq, modelSheet } from "../knowledge.ts";
 import type { CompleteJson } from "../llm.ts";
+import { noAnswer } from "../rewrite.ts";
 import { judge as relevance } from "../relevance.ts";
 import { smallTalk } from "../talk.ts";
 import { onlyScope, parseLine, placesIn, unknownPlace, yearsIn } from "../understand.ts";
 import { candidatePaths } from "../variables.ts";
-import { faqReply, joined, say, studyByCode, type Draft } from "./cards.ts";
-import { isToolWord, plan, planPrompt, planSchema, type Action, type ToolName } from "./plan.ts";
+import { faqReply, modelsShown, joined, say, studyByCode, type Draft } from "./cards.ts";
+import { isToolWord, plan, planPrompt, planSchema, unitWord, type Action, type ToolName } from "./plan.ts";
 import { beyond, GATE, miss, tools, type Call } from "./tools.ts";
 import type { AgentInput, AgentOutcome, Evidence, RunAgent, ToolResult, Verdict } from "./types.ts";
 
@@ -16,8 +17,10 @@ const LIMITS = { runs: 3, noNewActionAfter: 12_000 };
 
 /* ── What stays with the rules ──────────────────────────────────────────── */
 
-const inWords = /\b(why|how come|reasons?|barriers?|obstacles?|stud(y|ies)|papers?|reports?|tools?|apps?|maps?|games?|explain|mean(s|ing)?|difference between|cover\w*|dependen\w*|worth|recommend|should|target|on track|meet|anything|something)\b/i;
+const inWords = /\b(how (?:do|can|could) i|why|how come|reasons?|barriers?|obstacles?|stud(y|ies)|papers?|reports?|tools?|apps?|maps?|games?|explain|mean(s|ing)?|difference between|cover\w*|dependen\w*|worth|recommend|should|target|on track|meet|anything|something)\b/i;
 const halvesOf = (question: string) => question.replace(/[?!.\s]+$/, "").split(/\s*(?:[?;]|,? and (?=(?:is|are|was|were|do|does|did|can|could|will|which|what|who|where|when|why|how)\b))\s*/i).filter((h) => h.split(/\s+/).length > 2);
+/** Who answers a first question that asks for plain numbers: the pipeline from before, or the agent's own lookup. */
+const FIRST_NUMBERS: "rules" | "agent" = "rules";
 /** Two questions of which only one is for numbers. */
 const mixed = (text: string) => {
   const halves = halvesOf(text);
@@ -25,23 +28,28 @@ const mixed = (text: string) => {
 };
 /** A first question for numbers about a place or a year: the pipeline from before is measured on these. */
 export const plainNumbers = (text: string) => candidatePaths(text).length > 0 && (placesIn(text).length > 0 || yearsIn(text).length > 0) && !inWords.test(text) && !mixed(text);
-/** A sum or a small change on the numbers just shown, which the rules do on the rows themselves. */
-const onNumbers =
-  /^\W*(?:(?:and|ok|okay|so|now|then|but|no|sorry|please|fine|just|same|only)[, ]+)*(?:per (?:person|capita|head)|(?:in|as) (?:percent\w*|%|shares?|euros?|dollars?|tonnes|million|absolute)|(?:add|include|plus|only|drop|remove|without|leave out|back to|go back|same|versus|vs)\b|which (?:model|scenario|study)\b|(?:what|which) (?:unit|source)|sources?\W*$|(?:show|give) (?:me )?(?:a |the )?(?:chart|graph|plot|numbers?)\W*$|(?:the )?(?:highest|lowest)\b|by how much|how (?:far|much) do the models)/i;
 const onThis = /\b(this|that|the|its?|they|them)\b/i;
 
+/** A sum or a small change on the numbers just shown, which the rules do on the rows themselves. */
+const onNumbers =
+  /^\W*(?:(?:and|ok|okay|so|now|then|but|no|sorry|please|fine|just|same|only)[, ]+)*(?:per (?:person|capita|head)|(?:in|as) (?:percent\w*|%|shares?|euros?|dollars?|tonnes|million|absolute)|(?:add|include|plus|only|drop|remove|without|leave out|back to|go back|same|versus|vs)\b|(?:what|which) (?:unit|source)|sources?\W*$|(?:show|give) (?:me )?(?:a |the )?(?:chart|graph|plot|numbers?)\W*$|(?:the )?(?:highest|lowest)\b|by how much|how (?:far|much) do the models)/i;
+/** Where the visitor wants to be, or stands. */
+const place = /^\W*(?:i want to |i'd like to |can i |let me |please )*(?:see|open|visit|go to|take me to|bring me to) (?:the |your )?[\w ]{0,20}(?:pages?|stories|library)\W*$|\bwhat am i looking at\b|\bwhich models (?:were|are) used here\b/i;
 function leaveToRules(input: AgentInput, focus: Focus | undefined, pointed: boolean): string | undefined {
   const { text, conversation, chart, context } = input;
   const words = text.split(/\s+/).length;
   const first = !conversation.messages.some((m) => m.role === "assistant");
   if (chart && (/\b(chart|graph|plot|figure|looking at|lines?|bars?)\b/i.test(text) || (first && words <= 6))) return "It is about the open chart.";
-  if (first && plainNumbers(text)) return "A plain first question for numbers.";
+  if (first && FIRST_NUMBERS === "rules" && plainNumbers(text)) return "A plain first question for numbers.";
+  if (first && words <= 3) return "Too short to read without the rules' word lists.";
+  if (place.test(text) && (first || context?.path)) return "It asks for a page, or about the open one.";
+  if (/^\W*(?:ok |no |oh )?(?:never ?mind|forget (?:it|that|about it)|cancel(?: that)?|start (?:over|again)|reset)\W*$/i.test(text)) return "It drops the subject.";
   if (pointed) return undefined;
   const before = parseLine(conversation.last?.line ?? "");
-  if (focus?.kind === "data" && before?.act === "data" && words <= 9 && (onlyScope(text) || onNumbers.test(text)) && !/\btable\b/i.test(text)) return "A small change of the numbers shown.";
+  if (focus?.kind === "data" && before?.act === "data" && words <= 9 && !/\btable\b/i.test(text) && !(unitWord.test(text) && !/per ?(cent|son|cap|head)|%/i.test(text)) && (onlyScope(text) || onNumbers.test(text) || (words <= 4 && candidatePaths(text).length > 0 && !inWords.test(text)))) return "A small change of the numbers shown.";
+  if (/^\W*(?:ok |please |and )*(?:open|go to|take me to|bring me to) (?:it|that|this|the)\b/i.test(text)) return "It opens a page.";
   // One thing about the tool on screen: its page and the library entry are read by the rules.
   if (focus?.kind === "tool" && words <= 9 && /\b(it|this|its)\b/i.test(text) && !/\b(like|similar|other|another|else)\b/i.test(text)) return "It is about the tool on screen.";
-  if (first && /^\/(models|results|application_library|library)\/?$/.test(context?.path ?? "") && words <= 3) return "Too short to read.";
   return undefined;
 }
 
@@ -133,6 +141,7 @@ const instead: Record<ToolName, ToolName[]> = {
   list_studies: ["read", "list_tools", "numbers"],
   list_models: ["read"],
   list_tools: ["read", "list_studies"],
+  help: ["read"],
   reshape: [],
   other: [],
 };
@@ -164,6 +173,16 @@ export const makeAgent =
       return { reply: faqReply(stored.faq.id)!, focus };
     }
 
+    // A first question the site has one fixed place for (a page, a tool by name, a checked answer) needs no reading.
+    if (!conversation.messages.length && !stored && !beyond(text) && !mixed(text)) {
+      const from = trace.length;
+      const fixed = await input.native(text);
+      const read = trace.slice(from).some((d) => d.subject === "request" || d.source === "ollama");
+      if (fixed && !read && fixed.reply.headline && !noAnswer(fixed.reply)) {
+        note("answer", "Is there one fixed place for this?", { choice: fixed.reply.headline, reason: "Found by its name or its wording, without a model." });
+        return undefined;
+      }
+    }
     if (/^(?:.*[.!?]\s+)?(?:so |and )?what (?:can|could|do) (?:i|you) do(?: here| on (?:here|this (?:site|website)))?\W*$/i.test(text)) {
       const reply = smallTalk("what can you do");
       note("answer", "Is it about the site itself?", { choice: "what can you do" });
@@ -178,7 +197,7 @@ export const makeAgent =
     note("search", "What does the site have on it?", { options: candidates.map((e, i) => ({ id: String(i + 1), label: e.title, detail: e.heading })), reason: candidates.length ? `${candidates.length} candidates, the best covers ${Math.round(Math.max(...candidates.map((e) => e.cover)) * 100)}% of the question.` : "Nothing found." });
 
     input.status("Reading your question");
-    const planned = await plan({ text, conversation, context, chart: input.chart, focus, item, candidates }, input.ask, trace);
+    const planned = await plan({ text, conversation, context, chart: input.chart, focus, item, candidates, models: modelsShown(conversation.messages.findLast((m) => m.role === "assistant")?.reply) }, input.ask, trace);
     if (!planned) return undefined;
     const { question } = planned;
     // What a website cannot do is said at once, whatever the model would look up for it.
@@ -189,7 +208,7 @@ export const makeAgent =
     const attempt = async (action: Action, whole: string, stream: boolean): Promise<Attempt> => {
       runs++;
       done.add(action.tool);
-      const call: Call = { question: whole, text, about: action.about, item: candidates[action.item - 1], focus, found: candidates, stream };
+      const call: Call = { question: whole, text, about: action.about, facts: action.facts, item: candidates[action.item - 1], focus, found: candidates, stream };
       const from = now();
       let result: ToolResult;
       try {
@@ -200,7 +219,7 @@ export const makeAgent =
         return { tool: action.tool, result: { status: "error" }, verdict: { verdict: "none", missing: [], reason: "The tool failed." } };
       }
       const reply = result.reply?.reply;
-      const seen: Verdict = !reply || result.status === "empty" || result.status === "error" ? { verdict: "none", missing: result.missing ?? [], reason: "Nothing was found." } : /^(other|reshape)$/.test(action.tool) || reply.kind === "help" ? { verdict: "same", missing: [], reason: "Nothing was looked up." } : judge((siteHelp.test(text) ? text : whole).replace(/“[^”]{12,}”/g, " "), reply, result.focus ?? focus);
+      const seen: Verdict = !reply || result.status === "empty" || result.status === "error" ? { verdict: "none", missing: result.missing ?? [], reason: "Nothing was found." } : action.tool === "numbers" || (action.tool === "read" && result.status === "partial" && result.missing?.length) ? { verdict: result.status === "ok" ? "same" : "nearby", missing: result.status === "ok" ? [] : (result.missing ?? []), reason: result.missing?.join(" ") || "The rows answer it." } : /^(other|reshape)$/.test(action.tool) || reply.kind === "help" ? { verdict: "same", missing: [], reason: "Nothing was looked up." } : judge((siteHelp.test(text) ? text : whole).replace(/“[^”]{12,}”/g, " "), reply, result.focus ?? focus);
       // The library's tools are for the whole world; that a place is not in their names is no gap.
       const gaps = action.tool === "list_tools" ? seen.missing.filter((m) => !placesIn(m).length) : seen.missing;
       const verdict: Verdict = seen.verdict === "nearby" && !gaps.length ? { ...seen, verdict: "same", missing: [] } : { ...seen, missing: gaps };
@@ -210,10 +229,12 @@ export const makeAgent =
     const better = (a: Attempt, b: Attempt) => (worth[b.verdict.verdict] > worth[a.verdict.verdict] ? b : a);
     const outcome = ({ result, verdict }: Attempt, whole?: Draft): AgentOutcome => {
       const { reply, last, draft } = result.reply!;
-      const final = whole ?? (verdict.verdict === "nearby" ? withMissing(reply, verdict.missing) : reply);
+      // Numbers and written answers say themselves what they lack.
+      const own = result.missing !== undefined || Boolean(reply.plan);
+      const final = freshen(whole ?? (verdict.verdict === "nearby" && !own ? withMissing(reply, verdict.missing) : reply), conversation, text);
       // A new question about something else: what was held before is not its subject. Numbers stay in reach.
       const about = focus && (focus.kind === "data" || item || onThis.test(text) || text.split(/\s+/).length <= 3 || question.toLowerCase().includes(focus.title.toLowerCase())) ? focus : undefined;
-      return { reply: final, last, draft, focus: result.focus ?? focusFrom(reply, { last, draft }, about) ?? focus };
+      return { reply: final, last, draft, focus: focus?.kind === "data" && result.reply && !result.focus && reply.kind !== "result" && text.split(/\s+/).length <= 6 ? focus : result.focus ?? focusFrom(reply, { last, draft }, about) ?? focus };
     };
 
     // Two things asked: both are looked up, and what is found of them makes one reply.
@@ -239,23 +260,41 @@ export const makeAgent =
     // What is missing may stand somewhere else: one more look, never a loop.
     if (!best || best.verdict.verdict !== "same") {
       const covering = Math.max(0, ...[...(best?.result.evidence ?? []), ...candidates].filter((e) => e.kind !== "tool").map((e) => e.cover));
-      const tool = instead[action.tool].find((t) => !done.has(t) && (t === "read" ? covering >= GATE : t === "numbers" ? candidatePaths(question.replace(/“[^”]*”/g, " ")).length > 0 && (placesIn(question).length > 0 || yearsIn(question).length > 0) : t === "list_tools" ? isToolWord.test(text) && candidates.some((e) => e.kind === "tool" && e.cover >= 0.5) : /\b(anything|something|stud(y|ies)|is there|are there|useful)\b/i.test(text) && candidates.some((e) => /^(study|story)$/.test(e.kind) && e.cover >= 0.5)));
-      if (tool && runs < LIMITS.runs && now() - started < LIMITS.noNewActionAfter) {
+      const tool = instead[action.tool].find((t) => !done.has(t) && (t === "read" ? covering >= GATE : t === "numbers" ? !(focus?.kind === "data" && action.tool === "read") && candidatePaths(question.replace(/“[^”]*”/g, " ")).length > 0 && (placesIn(question).length > 0 || yearsIn(question).length > 0) : t === "list_tools" ? isToolWord.test(text) && candidates.some((e) => e.kind === "tool" && e.cover >= 0.5) : /\b(anything|something|stud(y|ies)|is there|are there|useful)\b/i.test(text) && candidates.some((e) => /^(study|story)$/.test(e.kind) && e.cover >= 0.5)));
+      // A list that fits in part is still what was asked for; a sentence from somewhere is not.
+      const listed = action.tool === "list_models" && best?.verdict.verdict === "nearby";
+      if (tool && !listed && runs < LIMITS.runs && now() - started < LIMITS.noNewActionAfter) {
         const next = await attempt({ tool, item: 0, about: action.about }, question, true);
         best = best ? better(best, next) : next;
       }
     }
     if (!best) return undefined;
+    // On a first message the rules have read nothing yet: they are asked before anything half right is said.
+    if (!conversation.messages.length && (best.verdict.verdict === "none" || /^No page (here )?answers that directly/.test(best.result.reply?.reply.headline ?? "")) && !beyond(text)) {
+      const other = await input.native(text);
+      if (other && !noAnswer(other.reply)) return { reply: other.reply, last: other.last, draft: other.draft, focus: focusFrom(other.reply, other, focus) };
+    }
     if (best.verdict.verdict !== "none" && best.result.reply) return outcome(best);
     // The form of the last answer, or a message nobody could read: the rules may still know.
-    if (action.tool === "reshape" || action.tool === "numbers") return undefined;
+    if (action.tool === "reshape" || !best.result.reply) return undefined;
     note("answer", "Nothing here answers it.", { outcome: "none", reason: "Said plainly, with the nearest pages." });
     const said = best.result.reply?.reply;
-    if (said?.headline && best.tool !== "numbers" && said.kind !== "result") return outcome(best);
+    if (said?.headline && said.kind !== "result") return outcome(best);
     const call: Call = { question, text, about: action.about, focus, found: candidates, stream: false };
-    return { reply: withSteps(miss(call, candidates)), focus };
+    return { reply: freshen(miss(call, candidates), conversation, text), focus };
   };
-const withSteps = (reply: Draft): Draft => ((reply.followups?.length ?? 0) >= 2 ? reply : { ...reply, followups: [...(reply.followups ?? []), say("What can I do here?"), say("Which studies are there?", "Which studies are on IAM PARIS?")] });
+const flat = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const general = [say("What data does IAM PARIS have?"), say("Which studies are there?", "Which studies are on IAM PARIS?"), say("Which models are there?", "Which models are on IAM PARIS?"), say("Tools with interactive maps"), say("Why do models give different results?"), say("What can I do here?")];
+const vague = new Set(general.slice(4).map((f) => flat(f.text)));
+/** Next steps that were neither asked nor offered before in this conversation. */
+export function freshen(reply: Draft, conversation: AgentInput["conversation"], text: string): Draft {
+  if (reply.options?.length) return reply;
+  const used = new Set([text, ...conversation.messages.flatMap((m) => (m.role === "user" ? [m.text] : (m.reply?.followups ?? []).map((f) => f.text)))].map(flat));
+  const own = (reply.followups ?? []).filter((f) => !used.has(flat(f.text)) && !vague.has(flat(f.text)));
+  const more = general.filter((f) => !used.has(flat(f.text)) && !own.some((o) => flat(o.text) === flat(f.text)));
+  const followups = own.length >= 2 ? own.slice(0, 4) : [...own, ...more].slice(0, 2);
+  return { ...reply, followups: followups.length >= 2 ? followups : (reply.followups ?? general.slice(0, 2)) };
+}
 
 /** The half of a question one of two lookups is for: "why does it fall, and is there a map" splits at the joint. */
 export function partOf(question: string, action: Action, all: Action[]): string {

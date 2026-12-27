@@ -1,0 +1,1466 @@
+[
+ {
+  "id": "c122.3",
+  "q": "Who makes integrated assessment models?",
+  "read": {
+   "status": "ok",
+   "answer": "**Integrated assessment models link the economy, energy, land use, emissions and climate in one framework to explore climate policy.** IAM PARIS documents 70 models, including energy-system and economic models that cover only part of that picture. [1]",
+   "quotes": [
+    "Models: An integrated assessment model links the economy, energy, land use, emissions and climate in one framework to explore climate policy. IAM PARIS documents 70 models, including energy-system and economic models that cover only part of that picture."
+   ],
+   "ms": 4073,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 821,
+    "output": 109
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1689
+  },
+  "passages": [
+   "concept:integrated-assessment-model:plain (0.82): An integrated assessment model is a computer model that puts several subjects together, such as energy, the economy, land and the climate. It helps to answer questions like: what would have to change to reach a climate target? It does not predict the future, it works out what follows from a set of assumptions.",
+   "glossary:integrated-assessment-model-iam:integrated-assessment-model-integrated-assessmen (0.80): An integrated assessment model combines knowledge from several domains, typically the economy, energy system, land use, emissions and climate, in one consistent framework. IAMs produce scenarios that are conditional on their assumptions, not predictions.",
+   "concept:integrated-assessment-model (0.82): An integrated assessment model combines knowledge from two or more fields in one framework. Models used for climate mitigation may represent sectors such as energy and land use, the links between them, the economy as a whole, the greenhouse gas emissions that result, and a simplified climate system. Detailed process models follow technologies and sectors closely. Cost-benefit models weigh the cost of cutting emissions against the damage avoided.",
+   "page:checked-what-is-iam (0.98): An integrated assessment model links the economy, energy, land use, emissions and climate in one framework to explore climate policy. It takes assumptions, such as population, costs and policies, and works out what follows for energy use, emissions or costs. IAM PARIS documents 70 models, including energy-system and economic models that cover only part of that picture.",
+   "concept:model-comparison (0.74): In a model intercomparison, several models run the same set of scenarios so that their results can be compared. It is one of the established ways of evaluating integrated assessment models. It helps to link the behaviour of a model to its results, and shows which findings hold across different kinds of model. Agreement between models is not proof, because models can share the same assumptions. Several studies on IAM PARIS are comparisons of this kind.",
+   "concept:harmonisation (0.71): Integrated assessment models may use different historical data sets. In harmonisation, their emission results are therefore adjusted to a common source of historical emissions. This makes it easier to compare scenarios and to use them in climate models. The adjusted values are not the original output of the model. On IAM PARIS, some studies have a Harmonisation page, and scenario names ending in Harmonized mark adjusted results."
+  ]
+ },
+ {
+  "id": "c124.5",
+  "q": "Where do I get the code of MUSE?",
+  "read": {
+   "status": "ok",
+   "answer": "**The source code of MUSE is at https://github.com/EnergySystemsModellingLab/MUSE_OS.** Source: MUSE [1].",
+   "quotes": [
+    "MUSE: The source code of MUSE is at https://github.com/EnergySystemsModellingLab/MUSE_OS according to its record on IAM PARIS."
+   ],
+   "ms": 4569,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 783,
+    "output": 69
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The source code of MUSE is at https://github.com/EnergySystemsModellingLab/MUSE_OS.** Source: MUSE: Source code and licence [1].",
+   "ms": 3486
+  },
+  "passages": [
+   "model-facts:45:source-code (0.94): The source code of MUSE is at https://github.com/EnergySystemsModellingLab/MUSE_OS according to its record on IAM PARIS. The record states no licence, so check the repository for the terms of use.",
+   "model-facts:45:documentation (0.79): The documentation of MUSE is on its IAM PARIS page, under the Documentation tab (https://iamparis.eu/models/45?tab=docs). Its parts are: Key features, Emissions granularity, Socioeconomic dimensions, Calibration, Mitigation and adaptation measures and technologies, Economic rationale and model solution, Key parameters, Policy questions and SDGs, Recent use cases and References.",
+   "model-facts:45:solution (0.72): How MUSE (type: Energy System) reaches its results, in the words of its page: “MUSE simulates a microeconomic equilibrium on the energy system.” “It consists of modular independent agent-based sector modules, joined together by a market clearing algorithm.”",
+   "model-facts:all:source-code (0.65): 21 of the 70 models on IAM PARIS have a source code link in their record. They include: ATOM, CLEWs - Ethiopia, CLEWs - Kenya, CLEWs - Sri Lanka, CLEWs, DREEM, DYNERIO, Euro-Calliope, GCAM, MicroGridsPy, MUSE. Each model's page has the link. For the other models the site has none.",
+   "page:checked-open-source (0.56): The team publishes code on GitHub under i2amparis, each repository with its own licence. Repositories there include tools for checking and displaying model results. The site does not say that every part of the platform is open source, so ask the team about a part you do not find.",
+   "model-facts:45:who (0.72): MUSE (Modular energy system Simulation Environment) is developed by Grantham. The site gives its type as: Energy System. On IAM PARIS it belongs to PARIS REINFORCE and IAM COMPACT. Studies here that use it: Where is the world headed, Where is the EU headed and Post-Glasgow targets."
+  ]
+ },
+ {
+  "id": "c125.2",
+  "q": "what are the main barriers in Kenya",
+  "read": {
+   "status": "ok",
+   "answer": "**The main barriers in Kenya are finance and cost, policy and institutions, technology, infrastructure, land and resources, skills and capacity, society and equity, and data and awareness.** Source: Barriers to climate action in Kenya [1].",
+   "quotes": [
+    "Barriers to climate action in Kenya: Barriers by theme, with the number of assessments that mention it: finance and cost 10, policy and institutions 8, technology 8, infrastructure 7, land and resources 5, skills and capacity 4, society and equity 2, data and awareness 1."
+   ],
+   "ms": 4036,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 855,
+    "output": 82
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The barriers database on IAM PARIS has 22 assessments for Kenya, and 22 of them record a barrier.** Barriers by theme, with the number of assessments that mention it: finance and cost 10, policy and institutions 8, technology 8, infrastructure 7, land and resources 5, skills and capacity 4, society and equity 2, data and awareness 1. [1] One assessment can mention several themes. [1]",
+   "ms": 1837
+  },
+  "passages": [
+   "barriers:kenya:overview (0.94): The barriers database on IAM PARIS has 22 assessments for Kenya, and 22 of them record a barrier. Barriers by theme, with the number of assessments that mention it: finance and cost 10, policy and institutions 8, technology 8, infrastructure 7, land and resources 5, skills and capacity 4, society and equity 2, data and awareness 1. One assessment can mention several themes. The themes are a keyword match on the text, not expert coding. Sectors assessed: industry, energy, transport, buildings and agriculture, forestry and land use (AFOLU).",
+   "barriers:kenya:transport:barriers:economic (0.99): Barriers to climate action in Kenya, transport sector, as recorded in the database. Economic: High cost to replace vehicles with those of low fuel efficiency. Sociocultural: Public resistance to change, economic inequality making sustainable transport options unaffordable, lack of skilled workforce. Institutional: Lack of coordination and resource limitations.",
+   "barriers:kenya:buildings:barriers:sociocultural (0.92): Barriers to climate action in Kenya, buildings sector, as recorded in the database. Sociocultural: The rapid growth of building stock, mainly derived from the growth in the number of hotel and institutional buildings (Ministry of Energy, 2020c) The use of cookstoves with low efficiency due to the preference and lack of knowledge of the improved cookstoves and fuels (Ministry of Energy, 2020c) The lack of awareness of distributors and customers regarding energy efficiency (Munene et al., 2019b) The inadequate knowledge of distributors and customers regarding energy label (Munene et al., 2019b).",
+   "barriers:kenya:industry:barriers:geophysical (0.90): Barriers to climate action in Kenya, industry sector, as recorded in the database. Geophysical: Availability and accessibility of renewable resources like solar, wind, hydropower, and geothermal energy. Additional challenges include inadequate infrastructure, high initial costs, limited access to financing, and a shortage of local technical expertise. Policy and regulatory uncertainties, land use conflicts, and market structure issues further complicate the adoption process.",
+   "barriers:kenya:industry:barriers:sociocultural (0.90): Barriers to climate action in Kenya, industry sector, as recorded in the database. Sociocultural: Kenya must ensure that benefits of economic growth are more widely shared and sustained long term; poor and rural households have not participated much in Kenya’s GDP growth (poverty rate: 38.6% of population in 2021) (World Bank Group, 2023b) Inequality of educational and other opportunities, weak job creation, and persistently low productivity growth; smaller share of women working in the industry sector.",
+   "barriers:kenya:transport:barriers:geophysical (0.85): Barriers to climate action in Kenya, transport sector, as recorded in the database. Geophysical: Uneven terrain, underdeveloped infrastructure, and susceptibility to climate impacts like flooding and droughts."
+  ]
+ },
+ {
+  "id": "c127.2",
+  "q": "what format must my results file have",
+  "read": {
+   "status": "ok",
+   "answer": "**Your results file must be in Excel or CSV format.** It must have one sheet with the IAMC layout. [2] The file must have one row per model, scenario, region and variable, and one column per year. [3]",
+   "quotes": [
+    "File format: The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone.",
+    "Uploading results: The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout.",
+    "File format: Result files follow the IAMC layout used across integrated-assessment modelling: one row per model, scenario, region and variable, one column per year."
+   ],
+   "ms": 4792,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 718,
+    "output": 128
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The results file must be in Excel or CSV format, with one sheet and columns named Model, Scenario, Region, Variable and Unit.** It must have years as columns, and no extra columns that the platform doesn't know [1]. The file size cannot exceed 50 MB [2].",
+   "ms": 6952
+  },
+  "passages": [
+   "page:checked-iamc-format (1.00): One row for each model, scenario, region and variable with its unit, and one column for each year. The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
+   "page:checked-upload (0.79): Sign in with an editor account, open Results in the dashboard and choose Upload results. The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+   "page:checked-download (0.76): Open a study and choose Download data for its results as a CSV file; no account is needed. For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.",
+   "docs:tutorial:upload-results-when-the-file-is-wrong (0.63): Nothing is written until the whole file passes. The page names the problem and how to fix it. Unrecognized columns Year 2050 and Notes are not IAMC columns. Nothing was written. Every check is listed in File format.",
+   "docs:file-format (0.67): The IAMC layout, the rules, and what each error means. Result files follow the IAMC layout used across integrated-assessment modelling: one row per model, scenario, region and variable, one column per year.",
+   "page:checked-upload-visible (0.69): A new study starts as a draft: only editors and administrators see its results until you publish it. Its pages are not on the site until then. To make it public, open the study in the dashboard and publish it from the Visibility panel."
+  ]
+ },
+ {
+  "id": "c127.4",
+  "q": "can I check my file somewhere before uploading",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. You can check your file before uploading by looking at the error messages on the upload page.** Source: Tutorial [1].",
+   "quotes": [
+    "Tutorial: Every check is listed in File format."
+   ],
+   "ms": 4039,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 732,
+    "output": 71
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Yes, you can check your file before uploading by using the upload page, which shows what is wrong and how to fix it.** The page names the problem and how to fix it for each error [2].",
+   "ms": 3868
+  },
+  "passages": [
+   "page:checked-iamc-format (0.79): One row for each model, scenario, region and variable with its unit, and one column for each year. The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
+   "page:checked-upload (0.68): Sign in with an editor account, open Results in the dashboard and choose Upload results. The file is Excel or CSV, up to 50 MB, with one sheet in the IAMC layout. Pick its study while uploading, or assign it later. A new account cannot upload until an administrator gives it the editor role, so contact the team first.",
+   "docs:tutorial:upload-results-when-the-file-is-wrong (0.49): Nothing is written until the whole file passes. The page names the problem and how to fix it. Unrecognized columns Year 2050 and Notes are not IAMC columns. Nothing was written. Every check is listed in File format.",
+   "page:checked-upload-visible (0.67): A new study starts as a draft: only editors and administrators see its results until you publish it. Its pages are not on the site until then. To make it public, open the study in the dashboard and publish it from the Visibility panel.",
+   "page:checked-data-missing (0.66): New data can take up to 30 minutes to appear in a study's filters. If it is still missing, open the batch in the dashboard: its Study panel should name the study. If it says no study has this workspace code, assign it again. Errors marked as server or configuration problems are not caused by your file; try again and report the code if they return.",
+   "page:checked-file-size (0.52): An uploaded file can be up to 50 MB. Excel (.xlsx, .xls) and CSV files work, with one sheet in the IAMC layout: a row per series and a column per year."
+  ]
+ },
+ {
+  "id": "c128.1",
+  "q": "these models have been wrong for 30 years why should anyone believe them",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 2350,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 823,
+    "output": 139
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The models are not wrong, but they are not perfect.** They are designed to be careful “what if” calculations, not measurements or forecasts [1]. The platform gives its content for information only and accepts no responsibility for how it is used [1].",
+   "ms": 4237
+  },
+  "passages": [
+   "page:checked-trust (0.86): Trust them as careful “what if” calculations, not as measurements or forecasts. Every number depends on a scenario's assumptions about policy, technology costs and growth. Two checks help: see whether several models agree on the same scenario, since a wide spread means the answer depends on the model, and look at the study's status. Some studies are peer-reviewed, others are marked preliminary and may still change.\n\nThe platform gives its content for information only and accepts no responsibility for how it is used.",
+   "page:checked-disagree (0.82): Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers. Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+   "concept:why-models-differ:plain (0.69): Models are built in different ways, so the same question can have different answers. They may assume other costs, include other technologies or decide in another way. A wide range is not a mistake: it shows what we do not know for sure.",
+   "page:checked-weather-model (0.66): IAM PARIS has no page that compares weather models with climate models. The models here are mostly of another kind: they combine the economy, energy, land use, emissions and climate, and show what follows from a set of assumptions, not what will happen. For a class, try En-ROADS in the app library. It is an online simulator, made for educators among others, in which you change climate policies and see the effect on temperature.",
+   "concept:why-models-differ (0.69): Integrated assessment models differ in their economic approach, in how much detail they give each sector, and in how the sectors are linked. The IPCC notes that this leads to different results for global totals as well as for sectors and regions. Input assumptions such as technology costs, demand and the starting data add to the spread. When results differ, look at the range and at what each model covers, rather than at one number only.",
+   "concept:damage-function:plain (0.54): A damage function turns warming into a loss of money: so many degrees, so much damage. It lets a model compare the cost of climate change with the cost of preventing it. The result depends strongly on which function is chosen."
+  ]
+ },
+ {
+  "id": "c130.4",
+  "q": "Gibt es auch etwas zur chemischen Industrie in Deutschland?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study 'Circularity in the German chemical industry' (TRANSIENCE) focuses on chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.** Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken. [2] Combined macroeconomic and energy system modelling finds that chemical recycling in Germany would reduce exposure to oil-price shocks by replacing fossil naphtha. [3]",
+   "quotes": [
+    "Circularity in the German chemical industry: The study “Circularity in the German chemical industry” (TRANSIENCE) is about this: Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany.",
+    "Circularity in the German chemical industry: Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken.",
+    "Circularity in the German chemical industry: Combined macroeconomic and energy system modelling finds that chemical recycling in Germany would reduce exposure to oil-price shocks by replacing fossil naphtha."
+   ],
+   "ms": 4176,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 952,
+    "output": 169
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 2458
+  },
+  "passages": [
+   "study-facts:transience-germany-case:about (0.64): The study “Circularity in the German chemical industry” (TRANSIENCE) is about this: Chemical recycling of plastic waste and its effects on fossil feedstock dependence, industrial resilience, and competitiveness in Germany. Sectors: industry. It asks: Which effect can circularity strategies have on the resilience and competitiveness of EU chemical industries?",
+   "study:transience-germany-case:checked-on-chemical-recycling (0.77): Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken. Chemical recycling does make Germany less exposed to oil price shocks, because it replaces oil-based naphtha. It does not raise electricity prices, and it saves few emissions by itself: those depend on climate policy.",
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.42): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "study-facts:transience-germany-case:papers (0.67): Papers and reports listed on the Documents page of the study “Circularity in the German chemical industry”: TRANSIENCE Deliverable D8.1 – Scenario analysis using the individual modules. https://zenodo.org/records/22714449 TRANSIENCE Deliverable D8.1 (PDF). https://www.transience.eu/sites/default/files/2026-09/D8.1%20Scenario%20analysis%20using%20the%20individual%20modules_v1.00_SUBMITTED.pdf",
+   "study:transience-germany-case:chemical-recycling-would-strengthen-germany-s-re (0.54): Combined macroeconomic and energy system modelling finds that chemical recycling in Germany would reduce exposure to oil-price shocks by replacing fossil naphtha. However, without additional investment, the higher demand for capital and inputs would raise production costs and weaken competitiveness. Either way, emissions would still depend mainly on climate policy. The Rhine-Ruhr hosts one of Europe's largest chemical clusters and the region's most important industrial employer: 79,000 people worked in refining and chemicals there in 2023. It is also under pressure. European chemical plants run at around 70% utilisation — below the long-term average, and too low to be profitable.",
+   "study:transience-rotterdam-case:checked-on-relocated-chemicals (0.46): In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly."
+  ]
+ },
+ {
+  "id": "c132.1",
+  "q": "why does poland spend more without the pipelines",
+  "read": {
+   "status": "ok",
+   "answer": "**Without pipelines, Poland spends more and produces less.** Polish output holds near 9 Mt through 2035 against stable cement demand of 13 Mt. [2] Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035. [3] Between 2045 and 2050 cumulative investment freezes at roughly €1,400 million. [4]",
+   "quotes": [
+    "Decarbonising the Polish cement sector: Poland keeps producing because importing became the more expensive of two expensive options.",
+    "Decarbonising the Polish cement sector: Polish output holds near 9 Mt through 2035 against stable cement demand of 13 Mt.",
+    "Decarbonising the Polish cement sector: Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035, as the carbon price penalises unabated emissions faster than capture can be installed.",
+    "Decarbonising the Polish cement sector: Between 2045 and 2050 cumulative investment freezes at roughly €1,400 million and domestic clinker production locks at 5.4 Mt."
+   ],
+   "ms": 4323,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1051,
+    "output": 187
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Poland keeps producing because importing became the more expensive of two expensive options.** This is where the investment result inverts expectation. [1]",
+   "ms": 1939
+  },
+  "passages": [
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce-3 (0.94): Poland keeps producing because importing became the more expensive of two expensive options. This is where the investment result inverts expectation. By 2040, cumulative capital investment under delayed infrastructure reaches €820 million against €510 million in the baseline — 60% higher, and the premium persists to 2045, at nearly €1,400 million against roughly €1,050 million. Lacking pipelines and onshore storage, the sector cannot substitute local production with cheaper imports, so it front-loads capital into retrofitting kilns with post-combustion capture while depending on sub-optimal logistics. Then it stops.",
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce-2 (0.82): Polish output holds near 9 Mt through 2035 against stable cement demand of 13 Mt. Under the baseline it then drops to 4.8 Mt in 2040 while domestic clinker use stays at 7.3 Mt — the model prefers importing from other European regions to continuing carbon-exposed domestic production while local capture infrastructure is still being built. Under delayed infrastructure that option is less attractive. Because rail and barge logistics make carbon management expensive in Poland, integrating the region into the wider low-carbon supply chain costs more, and the model sustains higher domestic output — 6 Mt in 2040 — despite the carbon exposure.",
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce (0.78): Until 2035 the two scenarios are indistinguishable. Marginal production costs rise from around €80/t in 2025 to a peak near €220/t in 2035, as the carbon price penalises unabated emissions faster than capture can be installed. Polish costs track the European average, so Poland enters the transition without a cost disadvantage. After 2035 the paths separate, and the mechanism is domestic clinker production.",
+   "study:transience-silesia-case:without-pipelines-poland-spends-more-and-produce-4 (0.79): Between 2045 and 2050 cumulative investment freezes at roughly €1,400 million and domestic clinker production locks at 5.4 Mt. At €311/t CO₂, with high rail and barge costs for captured emissions, further capture investment ceases to be viable and the sector hits an operational ceiling. The baseline does the opposite. Enabled by a mature pipeline network and onshore storage, Polish clinker production rebounds from 5.1 Mt in 2045 to 7.5 Mt in 2050, above domestic use of about 6.4 Mt. Poland ends the period as a net exporter of low-carbon clinker, with cumulative investment rising to about €1,950 million, financing integrated oxyfuel kilns rather than retrofits. Delayed infrastructure means more capital spent earlier, then none at all. Capital investment in kiln and post-combustion capture technology in Poland under both scenarios, 2025–2050.",
+   "study:transience-silesia-case:without-co2-pipelines-poland-s-cement-industry-w-2 (0.74): That leaves it unusually dependent on infrastructure it does not own: a plant can switch fuels on its own account, but it cannot build a CO₂ pipeline network or license a geological storage site. Poland is a useful place to examine what that dependence means. Decarbonising Polish industry has become a national priority, but remains largely reactive to EU mandates rather than driven by domestic strategy. Power sector emissions fell 24% between 2019 and 2024 while industrial emissions fell only 6% — and that came primarily from production cutbacks during recent energy crises rather than planned investment. Cement is roughly 13% of Poland's industrial emissions.",
+   "study:study-2:checked-on-eu-independence (0.29): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call."
+  ]
+ },
+ {
+  "id": "c132.3",
+  "q": "is there something about decarbonising steel",
+  "read": {
+   "status": "ok",
+   "answer": "**Trading green iron saves 2.2% to 3.9% of the world's yearly steel production costs in 2050.** Making steel in blast furnaces causes about 7% of the world's CO2 emissions. [2]",
+   "quotes": [
+    "Industrial transformation: Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds.",
+    "Implications of EU steel industry relocation: Making steel in blast furnaces causes about 7% of the world's CO2 emissions."
+   ],
+   "ms": 4280,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 859,
+    "output": 112
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds.** The saving comes from making the iron with hydrogen where renewable electricity is cheap. [1] In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. [1]",
+   "ms": 1089
+  },
+  "passages": [
+   "study:industrial-transf:checked-on-green-iron (0.98): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.77): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "study:study-4:checked-on-steel-share (0.78): Making steel in blast furnaces causes about 7% of the world's CO2 emissions. The figure is from the IPCC and quoted in a study on European steel. Making more steel from scrap, using hydrogen instead of coal, and capturing the CO2 could each lower it a lot.",
+   "study:transience-basque-case:checked-on-glass-electric (0.70): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:transience-silesia-case:about-this-study (0.62): Decarbonising the Polish cement sector is a study of the TRANSIENCE project: Modelled decarbonisation pathways for the cement sector in the EU27 and Poland, focusing on the impacts of carbon transport and storage infrastructure. It asks: How does carbon transport and storage infrastructure shape the decarbonisation of the cement sector in the EU27 and Poland?",
+   "study:industrial-transf:about-this-study (0.85): Industrial transformation is a study of the NDC ASPECTS project: An analysis of opportunities and constraints for decarbonisation in the Industry sector. It asks: What are the impacts of an increased global trade of green iron on global steel production? What are the impacts on the CO2 emissions of the steel sector?"
+  ]
+ },
+ {
+  "id": "c134.3",
+  "q": "how dependent is Europe on gas imports in 2050",
+  "read": {
+   "status": "ok",
+   "answer": "**The EU's gas import dependency decreases in 2050.** Source: Where is the EU headed? [1].",
+   "quotes": [
+    "Where is the EU headed?: In TIAM, import dependency decreases in time, in line with the higher decarbonisation efforts compared to the other two models, thereby attesting to future low-carbon energy systems relying less and less on imports, substituted primarily by energy savings and domestic energy resources."
+   ],
+   "ms": 3002,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 949,
+    "output": 65
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Gas imports increase in EU-TIMES and GEMINI-E3, while in TIAM tends to reduce in the long run but retain some important role in the transition.** In TIAM, import dependency decreases in time, in line with the higher decarbonisation efforts compared to the other two models, thereby attesting to future low-carbon energy systems relying less and less on imports, substituted primarily by energy savings and domestic energy resources. [1]",
+   "ms": 1371
+  },
+  "passages": [
+   "study:study-2:checked-on-eu-independence (0.75): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study:circularity-in-eu-plastic-packaging:checked-on-recycled-content (0.72): Targets for recycled content in packaging replace imports of new PET plastic with imports of recycled PET, so they do not make Europe independent. From the mid-2030s Europe would need more recycled PET than it can produce, by about 0.7 to 0.8 million tonnes a year in 2050. Reuse and lighter packaging go further, because less material has to be made. Dependence falls only if Europe also protects its own production.",
+   "study:eu-headed:what-are-the-costs-and-gains-of-current-policies-3 (0.62): A reduction in coal and oil imports is also expected in 2050, but model results differ regarding the future of gas imports. Gas imports increase in EU-TIMES and GEMINI-E3, while in TIAM tends to reduce in the long run but retain some important role in the transition. In TIAM, import dependency decreases in time, in line with the higher decarbonisation efforts compared to the other two models, thereby attesting to future low-carbon energy systems relying less and less on imports, substituted primarily by energy savings and domestic energy resources. Electric vehicles (EVs) are considered a valuable option to reduce direct emissions and energy intensity of road mode, and their deployment is steeply growing.",
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.56): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "study:industrial-transf:checked-on-green-iron (0.48): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:eu-headed:checked-on-hydrogen-eu (0.51): Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here. Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050."
+  ]
+ },
+ {
+  "id": "c135.3",
+  "q": "what did IAM COMPACT study?",
+  "read": {
+   "status": "ok",
+   "answer": "**IAM COMPACT is an EU-funded research project aimed at effectively supporting the assessment of global climate goals, progress, and feasibility space, as well as the design of the next round of NDCs and policy planning beyond 2030 for major emitters and non-hi.** Source: IAM COMPACT [1].",
+   "quotes": [
+    "IAM COMPACT: IAM COMPACT is an EU-funded research project aimed at effectively supporting the assessment of global climate goals, progress, and feasibility space, as well as the design of the next round of NDCs and policy planning beyond 2030 for major emitters and non-high-income countries."
+   ],
+   "ms": 3533,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1003,
+    "output": 104
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 2631
+  },
+  "passages": [
+   "project-facts:iam-compact:studies (1.00): The IAM COMPACT project has 7 published studies on IAM PARIS: “Post-Glasgow targets”, “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU”, “Enhancing renewable energy system metrics”, “Implications of EU steel industry relocation”, “Cost of capital evolution effects on regional mitigation pathways”, “Behavioural changes for climate policy”, “Tech-constrained EU pathways to net zero”. Open the Results page and filter by project to read them.",
+   "study-facts:study-3:about (0.91): The study “Tech-constrained EU pathways to net zero” (IAM COMPACT) is about this: The study assesses EU's low-carbon transition pathways by implementing disruptions from geopolitical events and technological limitations. Study uses the well-established IAMs GCAM, PROMETHEUS and TIAM. Sectors: economy-wide. It asks: How do disruptions from geopolitical events and technological limitations affect the EU’s low-carbon transition pathways?",
+   "project:iam-compact:what-it-is (0.87): IAM COMPACT is an EU-funded research project aimed at effectively supporting the assessment of global climate goals, progress, and feasibility space, as well as the design of the next round of NDCs and policy planning beyond 2030 for major emitters and non-high-income countries. IAM COMPACT: Supports the assessment of global climate goals and the design of the next round of NDCs and policy beyond 2030.",
+   "study-facts:study-6:about (0.89): The study “Cost of capital evolution effects on regional mitigation pathways” (IAM COMPACT) is about this: The study uses two well-established IAMs (GCAM, TIAM) and highlights the importance of examining how realistic financing costs and perceived investment risks might evolve over time. Sectors: energy supply. It asks: How could the cost of capital for different technologies evolve by 2050 across regions, and how does that change regional mitigation pathways?",
+   "study-facts:study-1:about (0.86): The study “Comparison of Fit-for-55 Policy and Cost Optimal Scenarios for the EU” (IAM COMPACT) is about this: Τhree models were included to compare Fit-for-55 to cost optimal scenarios: two global IAMs, GCAM and TIAM-Grantham, and one global energy model PROMETHEUS. Sectors: economy-wide. It asks: How does the implementation of the updated draft National Energy and Climate Plans compare to the cost optimal EU approach?",
+   "study-facts:study-4:about (0.82): The study “Implications of EU steel industry relocation” (IAM COMPACT) is about this: This study utilises three IAMs, one sectoral bottom-up model and one Input – Output (I/O) model to asses the implications of potential EU steel industry relocation to other world regions because of high energy and CO2 prices in the EU. Sectors: industry. It asks: What are the impacts of trade restrictions on steel for EU steel decarbonisation, costs, CO2 emissions, energy demand and labour in the transition to a carbon-neutral EU?"
+  ]
+ },
+ {
+  "id": "c136.2",
+  "q": "how much sun do we get in Greece",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1452,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 1021,
+    "output": 30
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1119
+  },
+  "passages": [
+   "study:energy-systems:checked-on-greece-solar-wind (0.66): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:power-people:checked-on-pv-payback (0.68): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:decarb-potentials:checked-greece-2030-pv (0.44): Greece will not reach its 2030 target for solar panels on homes with one support scheme alone. The target is 1 GW and homes had about 435 MW. A feed-in tariff of €87 per MWh works best in Greece but is not enough by itself, so the study suggests combining schemes.",
+   "study:study-2:checked-on-eu-independence (0.33): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study:decarb-potentials:rq1-how-could-different-policy-schemes-empower-p (0.42): Greece. Currently, there is a residential solar PV installed capacity of approximately 435 MW, while the target of the Greek National Energy Climate Plan by 2030, is 1 GW of installed residential solar PV capacity. Our results show that the application of a FiT scheme with a fixed price equal to 87 €/MWh has the greatest impact on the adoption of small-scale solar PV systems in the residential sector. However, it would not be enough to achieve the national target by 2030. This finding highlights the insufficiency of supportive policy schemes when applied individually.",
+   "study:energy-systems:checked-findings (0.41): For Greece, a decentralised power system with more rooftop solar costs €4.8 billion more by 2050 than the national plan. A decentralised system needs more capacity: it grows by 101.6 GW between 2025 and 2050, against 76.9 GW with national plans, and it has more solar power. People who put solar panels on their roof early gain the most."
+  ]
+ },
+ {
+  "id": "c139.1",
+  "q": "What discount rate do your models use?",
+  "read": {
+   "status": "partial",
+   "answer": "**No page answers that directly; the closest is from “Discount rate”.** Discounting makes amounts of money in different years comparable. With a positive discount rate, future values weigh less than those of today. In models that aim for a temperature target, a lower rate brings emission cuts forward and leads to less overshoot. [1]",
+   "quotes": [
+    "Discount rate: Discounting makes amounts of money in different years comparable. With a positive discount rate, future values weigh less than those of today. In models that aim for a temperature target, a lower rate brings emission cuts forward and leads to less overshoot."
+   ],
+   "ms": 1722,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 922,
+    "output": 57
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The models on IAM PARIS use different discount rates for different purposes.** There is no single rate for all models [1].",
+   "ms": 4161
+  },
+  "passages": [
+   "concept:discount-rate (1.00): Discounting makes amounts of money in different years comparable. With a positive discount rate, future values weigh less than those of today. In models that aim for a temperature target, a lower rate brings emission cuts forward and leads to less overshoot. Social discount rates describe the view of society, while private rates describe what investors require. There is no single rate for all models on IAM PARIS: look at the documentation of each model.",
+   "concept:discount-rate:plain (1.00): A discount rate says how much less we count money in the future than money today. With a high rate, costs and damage far in the future hardly matter in the calculation. With a low rate, they count more, so acting early looks more worthwhile.",
+   "model:20:economic-rationale-and-model-solution-4 (0.86): The higher the (perceived) risk is, the higher the discount rate. Technologically specific discount rates are used to balance planning approaches and include risks for specific technologies. The second determines when is the best timing to do investments reflecting the time preference for consuming as well as a decreasing marginal utility of future consumption. This discount rate is applied primarily to make intertemporal decisions based on Net Present Value (Nijs et al., 2019).",
+   "model-facts:15:discounting (0.80): What the page of DICE says about discounting, that is how it weighs costs and benefits in later years: “In this function, c(t) is the per capita consumption, L(t) is the population, and R(t) = (1 + ρ)-t is the discount factor of utility or welfare. ρ is the pure rate of social time preference or generational discount rate.”",
+   "model-facts:60:discounting (0.79): What the page of TIMES-GEO says about discounting, that is how it weighs costs and benefits in later years: “Techno-economic parameters: specifications of processes such as efficiency, utilization factors, lifetime, emissions, and the financial aspects of capital and operational expenses, alongside discount rates.” “The model describes the entire energy system with high technological detail (efficiency, investment and operational costs, utilization factor, discount rate) both for the base year and future mitigation options.” “The main parameters are efficiency, specific energy consumption, investment and operational costs, utilization factor, discount rate.”",
+   "model-facts:59:discounting (0.79): What the page of TIAM_Grantham says about discounting, that is how it weighs costs and benefits in later years: “The total energy system cost (including any losses to consumers’ welfare as a result of energy price rises) is calculated as a Net Present Value (NPV) cost of the energy system over the whole time period until 2100.”"
+  ]
+ },
+ {
+  "id": "c139.4",
+  "q": "what is the difference between a CGE model and a partial equilibrium one",
+  "read": {
+   "status": "ok",
+   "answer": "**General equilibrium models look at all markets together, so a carbon price changes wages, trade and income. Partial equilibrium models look at selected markets, like energy, and take the rest of the economy as fixed.** CGE models represent all sectors and income flows, with prices adjusting to match supply and demand in every market. [2] Partial equilibrium models focus on specific sectors, such as energy, and ignore feedback from the wider economy. [3]",
+   "quotes": [
+    "General against partial equilibrium: General equilibrium models do so for all markets together, so a carbon price also changes wages, trade and income. Partial equilibrium models do so for selected markets, such as energy, and take the rest of the economy as fixed.",
+    "General equilibrium (CGE) model: A computable general equilibrium (CGE) model represents all sectors of an economy and the flows of income and demand between them. Prices adjust until supply and demand match in every market.",
+    "Partial equilibrium model: A partial equilibrium model balances supply and demand in some sectors or markets, for example energy or agriculture, and treats the rest of the economy as given. Feedback from the wider economy, such as changes in wages or income, is left out."
+   ],
+   "ms": 2373,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 872,
+    "output": 162
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**A CGE model is a general equilibrium model that covers the whole economy, while a partial equilibrium model only looks at one part, such as energy.** CGE models show how a policy affects jobs, trade and income, but partial equilibrium models only show detail within the energy market [1]. Neither is better in general: it depends on the question [2].",
+   "ms": 1110
+  },
+  "passages": [
+   "concept:general-vs-partial-equilibrium:plain (1.00): A general equilibrium model covers the whole economy, a partial equilibrium model only a part of it, such as energy. The first shows how a policy spreads to jobs, trade and income. The second shows more detail inside the part it covers.",
+   "concept:general-vs-partial-equilibrium (1.00): Both kinds of model look for prices at which supply and demand match. General equilibrium models do so for all markets together, so a carbon price also changes wages, trade and income. Partial equilibrium models do so for selected markets, such as energy, and take the rest of the economy as fixed. The first suit questions about the wider economy, the second questions about technologies and sectors. Neither is better in general: it depends on the question.",
+   "concept:partial-equilibrium:plain (0.63): A partial equilibrium model looks at one part of the economy, such as the energy market, in detail. It takes the rest, for example how much the economy grows, as given. It can show clearly which technologies win, but not how the change affects all other parts of the economy.",
+   "concept:general-equilibrium (0.85): A computable general equilibrium (CGE) model represents all sectors of an economy and the flows of income and demand between them. Prices adjust until supply and demand match in every market. Companies usually minimise their costs and households maximise their benefit. This makes it suited to questions about GDP, trade or jobs. Many versions assume perfect markets, although unemployment and other imperfections can be included. GEMINI-E3 and GEM-E3 are examples on IAM PARIS.",
+   "concept:general-equilibrium:plain (0.76): A general equilibrium model describes the whole economy at once: companies, households, jobs and trade. If one price changes, for example the price of energy, the model works out how everything else reacts. It is good at showing effects on the wider economy, and usually has less detail about single machines or power plants.",
+   "model-facts:60:solution (0.70): How TIMES-GEO (type: Energy Systems Optimization Model (ESOM)) reaches its results, in the words of its page: “The TIMES-GEO model computes a dynamic inter-temporal partial equilibrium for multi-regional energy and emission markets, focusing on maximizing total surplus, defined as the sum of surplus from suppliers and consumers.” “Operating within this analytical framework, the model ensures that the multi-regional system evolves in adherence to intra and inter-temporal partial economic equilibrium, consistently maintaining alignment with the technical possibility frontier.”"
+  ]
+ },
+ {
+  "id": "c68.1",
+  "q": "do you have an API",
+  "read": {
+   "status": "ok",
+   "answer": "**The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.** Source: Contact [1].",
+   "quotes": [
+    "Contact: The site documents no public API, so use the CSV downloads or the full dataset on Zenodo."
+   ],
+   "ms": 1303,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 663,
+    "output": 67
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The site documents no public API, so use the CSV downloads or the full dataset on Zenodo.** Source: Contact [1].",
+   "ms": 414
+  },
+  "passages": [
+   "page:checked-api (0.98): The site documents no public API, so use the CSV downloads or the full dataset on Zenodo. Both load directly in Python or R, in the IAMC layout that packages such as pyam read. If you need live access, ask the team.",
+   "page:checked-free (0.38): Everything here is free to read, chart and download, without paying or signing in. The site has no paid plan. An account is only for teams that save charts in folders, upload results or publish studies.",
+   "page:checked-mobile (0.37): The site does not say, but it runs in a web browser, so you can open it on a phone and try. I know of no separate app to install. Large charts and tables are easier to read on a computer.",
+   "page:checked-variables (0.35): Mostly emissions, energy use and supply, electricity, prices, investment and economic output, by model, scenario, region and year. Each study reports its own set, and its Data page shows all of them as a tree. Ask here in ordinary words, for example for solar electricity in the EU in 2050.",
+   "page:checked-news (0.34): The site has no newsletter or events page. Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
+   "page:checked-open-models (0.33): Several documented models describe themselves as open source, among them OSeMOSYS, Euro-Calliope, OPEN-PROM and OMNIA. TIMES-GEO, OnSSET and CLEWs say so too. Each model's page describes its access and licence where its team gave them."
+  ]
+ },
+ {
+  "id": "c71.4",
+  "q": "anything fun? a game maybe",
+  "read": {
+   "status": "ok",
+   "answer": "**The site has no newsletter or events page.** I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages. [2]",
+   "quotes": [
+    "Projects: The site has no newsletter or events page.",
+    "Contact: I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages."
+   ],
+   "ms": 1912,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: Too little of it is in its source. “Each project's page links to the project's own website, where news and events usually are.”"
+   ],
+   "tokens": {
+    "input": 845,
+    "output": 129
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 136
+  },
+  "passages": [
+   "page:checked-news (0.52): The site has no newsletter or events page. Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
+   "page:checked-where-to-start (0.45): Start from a policy question: each study answers one with model results you can open, filter and download. Results lists the 28 studies, with filters for sector, region, topic and project. Models lets you find and compare 70 models by what they cover. The Studio draws a chart from any variable in the results, and Apps lists 152 tools you can use today.\n\nYou can also ask here for a number, a comparison or a study.",
+   "page:checked-assistant-what (0.39): I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages. A language model helps me understand your question and word the answer; the numbers come straight from the results database. For a person, use the contact page.",
+   "study:eu-headed:what-are-the-costs-and-gains-of-current-policies-4 (0.17): CCS is a critical factor and game-changing enabler of the deep decarbonisation foreseen, but it becomes so only upon hitting high decarbonisation levels (40–60%). Our results justify stakeholders’ concerns over the potential failure of CCS as a game changer in the EU energy system. We see that, without setting in motion actions to deliver on the EU’s increased climate ambitions, as reflected in its December 2020 NDC and broader mid-century vision for climate neutrality, CCS deployment is critical to achieving deep emissions cuts and eventually nearing climate targets. Our results should be interpreted alongside the adopted scenario framework; different policy efforts may completely change the role of CCS even in the longer run.",
+   "page:checked-assistant-can (0.41): I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool. Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
+   "page:checked-do-nothing (0.32): The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones. In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place."
+  ]
+ },
+ {
+  "id": "c77.5",
+  "q": "what can i do myself to help the climate",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 553,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 863,
+    "output": 30
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 165
+  },
+  "passages": [
+   "study:afolu:checked-on-forests (0.58): Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. Limits on land decide how much. The low figure means 86 million hectares more forest, the high one 146 million, with no limits on how fast forests grow, on turning unused farmland into forest or on land for bioenergy. The study warns that models often overlook these limits. For comparison, another study here has the world emitting 32 to 36 billion tonnes in 2030.",
+   "study:world-headed:checked-on-warming (0.51): Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study. That is the middle result for each case, from a study that ran several models. Keeping national pledges gives lower temperatures than current policies, but the Paris Agreement asks for well below 2 °C. These are model results for given assumptions, not forecasts.",
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.48): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+   "page:checked-open-models (0.41): Several documented models describe themselves as open source, among them OSeMOSYS, Euro-Calliope, OPEN-PROM and OMNIA. TIMES-GEO, OnSSET and CLEWs say so too. Each model's page describes its access and licence where its team gave them.",
+   "page:checked-advice (0.44): The studies compare what policies lead to; they do not decide which one is right. Pick an outcome you care about, such as emissions, cost or jobs, and compare scenarios on it. Many studies also draw their own conclusions for policy, which I can summarise.",
+   "page:checked-do-nothing (0.38): The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones. In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place."
+  ]
+ },
+ {
+  "id": "c84.1",
+  "q": "explain the difference between NDC and long term targets",
+  "read": {
+   "status": "ok",
+   "answer": "**Long-term strategies are countries' mid-century low-emission development plans under the Paris Agreement, often including net-zero targets.** NDCs are emission targets for 2030, while NDC_LTT includes long-term targets that decline from 2030 to mid-century. [2] An NDC is a country's climate pledge under the Paris Agreement, setting out emission-reduction targets and actions. [3] Long-term targets aim for net zero emissions by mid-century, but whether they count depends on being written into law. [4]",
+   "quotes": [
+    "Long-term strategy (LTS): Long-term strategies are countries' mid-century low-emission development plans under the Paris Agreement, often including net-zero targets.",
+    "Global impacts of NDCs: NDCs with Long-Term Targets (NDC_LTT): The scenario is based on the NDC assumptions until 2030 but, for regions that formulated an LTT, such as net-zero commitments or other targets for 2050 or later (either in law, policy documents, or only announced), emission constraints are applied that linearly decline from 2030 NDC emission levels towards the LTT.",
+    "Nationally Determined Contribution (NDC): A Nationally Determined Contribution (NDC) is a country's climate pledge under the Paris Agreement, setting out its emission-reduction targets and actions.",
+    "Long-term strategies and targets (LTS, LTT): Scenarios with LTS or LTT in their name on IAM PARIS add such long-term targets to the nearer-term pledges. Whether all targets count, or only those written into law, differs between studies."
+   ],
+   "ms": 2983,
+   "why": [
+    "The form says “partly”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 949,
+    "output": 210
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**NDCs are countries' climate pledges under the Paris Agreement, setting emission-reduction targets and actions.** Long-term targets are mid-century low-emission development plans, often including net-zero goals, that go beyond the NDC timeframe [2].",
+   "ms": 852
+  },
+  "passages": [
+   "glossary:long-term-strategy-lts:lts-long-term-strategy-long-term-strategy-long-t (0.80): Long-term strategies are countries' mid-century low-emission development plans under the Paris Agreement, often including net-zero targets. Scenarios labelled LTS or LTT in IAM PARIS model pathways consistent with these long-term targets, in contrast to the nearer-term NDC pledges.",
+   "study:ndcs-impacts:impacts-of-ndcs-and-ltts-global-co2-emissions-2 (0.92): Nationally Determined Contributions (NDC): The scenario assumes the implementation of stated 2030 emission targets captured in NDCs submitted or announced by June 2022, capturing all mitigation ambition updates during and after COP26. NDCs with Long-Term Targets (NDC_LTT): The scenario is based on the NDC assumptions until 2030 but, for regions that formulated an LTT, such as net-zero commitments or other targets for 2050 or later (either in law, policy documents, or only announced), emission constraints are applied that linearly decline from 2030 NDC emission levels towards the LTT.",
+   "glossary:nationally-determined-contribution-ndc:ndc-ndcs-nationally-determined-contribution-nati (0.59): A Nationally Determined Contribution (NDC) is a country's climate pledge under the Paris Agreement, setting out its emission-reduction targets and actions. In IAM studies, an NDC scenario models the emission pathway implied by these pledges, usually extended beyond the pledge year with assumptions about later effort.",
+   "concept:long-term-targets (0.73): Countries in the Paris Agreement were invited to submit long-term strategies for development with low greenhouse gas emissions. They look towards the middle of the century, and a growing number aim for net zero emissions. Scenarios with LTS or LTT in their name on IAM PARIS add such long-term targets to the nearer-term pledges. Whether all targets count, or only those written into law, differs between studies.",
+   "study:post-glasgow:what-is-the-trajectory-of-global-fossil-co2-emis-2 (0.76): NDC_EI: NDC targets until 2030, extrapolated with the same average emissions intensity of GDP to 2050. NDC_LTT: NDC targets until 2030, following then the long-term targets announced by the countries in Glasgow.",
+   "study-facts:ndcs-impacts:about (0.83): The study “Global impacts of NDCs” (NDC ASPECTS) is about this: An analysis of the transformative changes of Nationally Determined Contributions (NDCs) and Long-Term Targets. Sectors: economy-wide. It asks: To what extent can Nationally Determined Contributions (NDCs) and Long-Term Targets (LTTs) contribute to achieving ambitious climate goals?"
+  ]
+ },
+ {
+  "id": "c88.4",
+  "q": "is money a barrier for climate action in Kenya",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. High initial investment costs for renewable energy projects and limited access to affordable financing options.** High cost to replace vehicles with those of low fuel efficiency. [2] The lack of public sector support for green buildings (IEA, 2019b). [3]",
+   "quotes": [
+    "Barriers in Kenya: energy: Economic: high initial investment costs for renewable energy projects and limited access to affordable financing options.",
+    "Barriers in Kenya: transport: Economic: High cost to replace vehicles with those of low fuel efficiency.",
+    "Barriers in Kenya: buildings: Economic: The lack of public sector support for green buildings (IEA, 2019b) The lack of financial support for the development of local testing labs to support energy efficiency R&D activities (Munene et al., 2019b) The reluctance of homeowners to replace the inefficient devices with the efficient ones due to their high costs (Munene et al., 2019b) The lack of motivation of households to purchase energy efficiency technologies due to their low purchasing power (Munene et al., 2019b)."
+   ],
+   "ms": 2477,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 971,
+    "output": 159
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 370
+  },
+  "passages": [
+   "barriers:kenya:energy:barriers:economic (0.90): Barriers to climate action in Kenya, energy sector, as recorded in the database. Economic: high initial investment costs for renewable energy projects and limited access to affordable financing options. The economic viability of these projects is often constrained by the substantial capital required for technology, infrastructure, and grid integration. Additionally, the lack of sufficient financial incentives and supportive policies can deter private sector investment. Market uncertainties and competition from established energy sources further complicate the economic landscape. Overcoming these challenges necessitates innovative financing mechanisms, enhanced government support, and policies that make renewable energy investments more attractive and economically feasible.",
+   "barriers:kenya:transport:barriers:economic (0.86): Barriers to climate action in Kenya, transport sector, as recorded in the database. Economic: High cost to replace vehicles with those of low fuel efficiency. Sociocultural: Public resistance to change, economic inequality making sustainable transport options unaffordable, lack of skilled workforce. Institutional: Lack of coordination and resource limitations.",
+   "barriers:kenya:industry:barriers:economic (0.86): Barriers to climate action in Kenya, industry sector, as recorded in the database. Economic: High initial investment costs for renewable energy projects and limited access to affordable financing options pose significant challenges. The lack of financial incentives and supportive government policies further discourages investment. Additionally, market structure issues, such as the dominance of established energy providers, and uncertainty in future industrial energy demand affect the attractiveness and scalability of renewable energy projects.",
+   "barriers:kenya:buildings:barriers:economic (0.86): Barriers to climate action in Kenya, buildings sector, as recorded in the database. Economic: The lack of public sector support for green buildings (IEA, 2019b) The lack of financial support for the development of local testing labs to support energy efficiency R&D activities (Munene et al., 2019b) The reluctance of homeowners to replace the inefficient devices with the efficient ones due to their high costs (Munene et al., 2019b) The lack of motivation of households to purchase energy efficiency technologies due to their low purchasing power (Munene et al., 2019b).",
+   "model:11:mitigation-and-adaptation-measures-and-technolog (0.61): The Kenya CLEWs model represents both Mitigation and adaptation scenarios. The climate mitigation scenario involves the electrification of agricultural mechanization and transitioning from the current use of diesel for such purposes. Whereas the adaptation and resilience scenario focuses on restration of forests by curbing the use of traditional biomass.",
+   "barriers:kenya:overview (0.80): The barriers database on IAM PARIS has 22 assessments for Kenya, and 22 of them record a barrier. Barriers by theme, with the number of assessments that mention it: finance and cost 10, policy and institutions 8, technology 8, infrastructure 7, land and resources 5, skills and capacity 4, society and equity 2, data and awareness 1. One assessment can mention several themes. The themes are a keyword match on the text, not expert coding. Sectors assessed: industry, energy, transport, buildings and agriculture, forestry and land use (AFOLU)."
+  ]
+ },
+ {
+  "id": "c97.3",
+  "q": "did rooftop solar for citizens in Danish homes pay off",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. In Denmark, home solar panels pay for themselves in 1.6 to 3.4 years with net metering.** Source: Power to the People transitions in EU cities [1].",
+   "quotes": [
+    "Power to the People transitions in EU cities: Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3."
+   ],
+   "ms": 1916,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: It says what happens to someone, which no single sentence of its source does. “This shows that rooftop solar for citizens in Danish homes pays off quickly.”"
+   ],
+   "tokens": {
+    "input": 1156,
+    "output": 102
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 860
+  },
+  "passages": [
+   "study:power-people:checked-on-pv-support (0.62): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:power-people:checked-on-pv-payback (0.65): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:decarb-potentials:model-application-i-adoption-of-rooftop-solar-ph (0.49): Citizens are increasingly becoming individual owners of solar PV assets, thus consuming their own electricity and playing a supportive role in driving the energy transition. Considering that, we use ATOM to evaluate the adoption potential of small-scale solar PV systems in the residential sector in Greece and the Netherlands toward 2030. Specifically, we explore how different policy schemes can empower prosumerism and further citizen adoption of small-scale PV systems for different citizen clusters as well as their decarbonization potential. Using the clustering data provided by machine learning algorithms as well as historical data, we created scenarios of energy consumption patterns and carbon footprint for citizens of Greece and the Netherlands.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.46): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "study:power-people:how-could-different-policy-schemes-empower-prosu-5 (0.75): Overall, in a dystopian scenario, citizens appear less motivated to invest in small-scale solar due to low climate sensitivity, limited awareness, and a government focus on large-scale renewables rather than small-scale projects. Explore the results of forward-looking simulations for the “future-world” narratives providing projections on PV capacity additions by 2030 under the three policy frameworks in Denmark below. To evaluate the decarbonization impact of policy options in Denmark, we have analyzed key properties of the Danish energy landscape, such as carbon intensity and PV generation. This allows us to project how small-scale solar PV adoption could reduce CO₂ emissions in the residential sector by 2030.",
+   "study:decarb-potentials:model-application-i-adoption-of-rooftop-solar-ph-2 (0.45): To compare and validate findings, we also established baseline scenarios based on data retrieved from the Greek NECP and the Eurostat Energy Balances. The modeled housing electricity demand scenarios for Greece and the Netherlands by 2030 are depicted in the following figures. Using ATOM, we explore how FiT, net metering, and net metering with BESS support schemes can empower prosumerism and further citizen adoption of small-scale PV systems as well as estimate the related decarbonization potential, answering two (2) research questions (RQs)."
+  ]
+ },
+ {
+  "id": "c101.1",
+  "q": "is climate change bad for health, any study",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 664,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 907,
+    "output": 31
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 824
+  },
+  "passages": [
+   "study:world-headed:checked-on-warming (0.48): Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study. That is the middle result for each case, from a study that ran several models. Keeping national pledges gives lower temperatures than current policies, but the Paris Agreement asks for well below 2 °C. These are model results for given assumptions, not forecasts.",
+   "study:afolu:checked-on-forests (0.47): Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. Limits on land decide how much. The low figure means 86 million hectares more forest, the high one 146 million, with no limits on how fast forests grow, on turning unused farmland into forest or on land for bioenergy. The study warns that models often overlook these limits. For comparison, another study here has the world emitting 32 to 36 billion tonnes in 2030.",
+   "page:checked-do-nothing (0.46): The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones. In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place.",
+   "study:study-4:checked-on-steel-share (0.39): Making steel in blast furnaces causes about 7% of the world's CO2 emissions. The figure is from the IPCC and quoted in a study on European steel. Making more steel from scrap, using hydrogen instead of coal, and capturing the CO2 could each lower it a lot.",
+   "study:study-7:checked-behaviour (0.36): The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.",
+   "study:post-glasgow:checked-on-pledge-gap (0.35): Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept. In 2030 the gap is smaller: 33 to 38 Gt with existing policies and 30 to 33 Gt if countries meet their 2030 targets. The study compares policies legislated before the Glasgow climate summit with what countries promised there, in four models."
+  ]
+ },
+ {
+  "id": "c94.w",
+  "q": "Wie viel Stahl kann in Autos eingespart werden?",
+  "read": {
+   "status": "ok",
+   "answer": "**Smaller cars would cut steel use in cars by at most 5.5%.** Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040. [2]",
+   "quotes": [
+    "Circularity in EU passenger cars: Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%.",
+    "Circularity in EU passenger cars: Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040."
+   ],
+   "ms": 2611,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 996,
+    "output": 127
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Up to 13% of steel in cars can be saved through circular measures.** The site marks these results as preliminary [1].",
+   "ms": 6170
+  },
+  "passages": [
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.68): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "study:circularity-in-eu-passenger-cars:circular-measures-take-up-to-13-of-the-steel-out (0.57): What each measure can plausibly deliver is bounded by technical reality, and those bounds are tight. Even the strongest single measure, the highly ambitious shift to smaller cars, cuts total automotive steel demand by no more than 5.5% at full effect in 2040. Stronger steel and smaller cars are consistently the largest contributors. Downsizing performs well partly because Europe already leans towards smaller, more fuel-efficient segments compared with other regions, so the shift builds on an existing preference. Stronger steel performs well as advanced steel grades have been progressively displacing mild steel in car manufacturing for years. Remanufacturing behaves differently.",
+   "model:61:mitigation-and-adaptation-measures-and-technolog-4 (0.08): Gas replacing oil / coal Biomass Hydrogen Electricity: Gas replacing oil / coal Electricity. Steam: CHP. Gas replacing oil / coal Electricity: Gas replacing oil / coal Biomass. CCS: Other. CCS in iron and steel (for auto-producers only) CCS in cement (for auto-producers only) CCS in chemicals (for auto-producers only). Agriculture. Energy: Other. Biomass Electricity. Non-CO2. Enteric fermentation + Digester + Cogeneration (Agriculture): Flare gas recovery + on site use. Waste water processing with recovery + cogeneration (Industry): Flare gas recovery + compression + distribution.",
+   "study:industrial-transf:what-are-the-impacts-of-an-increased-global-trad (0.39): In the trade scenarios, 12-21% of global crude steel is produced from traded green iron in 2050. 15-26 Mt/a of hydrogen consumption is relocated to global “sweet spots”, resulting in cost savings of 2.2-3.9% of the global annual steel production costs, which can provide important support for the development of net zero steel production. The magnitude of green iron imports varies across scenarios. The volume of green iron imports into the EU 27, Japan and South Korea reaches 95 Mt/a by 2050 and is assumed to take place equally in both trade scenarios.",
+   "story:how-could-steel-cement-and-plastics-use-less-mat:slowing-the-loop-leads-for-every-material-cement (0.38): Narrow means using less, substitute swaps the material, slow keeps products in use, close recovers what’s left. Plastics lean furthest towards using less: 32% of their examples narrow the loop.",
+   "study:circularity-in-eu-passenger-cars:effects-on-the-availability-of-steel-scrap (0.55): A European car lasts about 15 years on average, with a standard deviation of 4 years. So a decision taken in 2027 to build cars with less steel only reaches the scrap yard around 2042. Every reduce scenario therefore shows no visible effect on Europe's supply of recycled steel until after 2035, and the full effect has still not arrived by 2050. Reuse runs on a shorter loop. Remanufacturing intercepts steel that is reaching end of life now, diverting it out of the scrap stream directly."
+  ]
+ },
+ {
+  "id": "f.05",
+  "q": "Could Europe's steel industry move abroad?",
+  "read": {
+   "status": "ok",
+   "answer": "**High CO2 prices could drive steel plants out of Europe.** Carbon-intensive steel production moves to regions with lower CO2 prices. [2]",
+   "quotes": [
+    "Implications of EU steel industry relocation: The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy.",
+    "Implications of EU steel industry relocation: However, this could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations, undermining EU climate goals (Yu et al., 2021)."
+   ],
+   "ms": 4724,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 923,
+    "output": 88
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy.** It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page. [1]",
+   "ms": 1666
+  },
+  "passages": [
+   "study:study-4:checked-steel-leakage (0.99): The study explains that high CO2 prices could drive steel plants out of Europe: steelmaking may move to regions with lower CO2 prices or cheaper renewable energy. It tests free trade, a carbon border charge on imported steel, and keeping EU output at its 2019 level. Its text does not state the results; they are on its Data page.",
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.78): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "study:industrial-transf:checked-on-green-iron (0.62): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:study-4:background-2 (0.79): However, this could lead to carbon leakage, where carbon-intensive steel production moves to regions with lower CO2 prices and fewer regulations, undermining EU climate goals (Yu et al., 2021). Additionally, low-CO2 technologies use energy sources like electricity, hydrogen, and natural gas instead of coke and coal, which affects the location of production and future investment decisions. Regions rich in renewable energy may attract these investments, a phenomenon known as the “renewables pull effect” (Samadi et al., 2023). Both carbon leakage and the renewables pull effect could lead to the offshoring of industrial production, which poses challenges for climate change mitigation, domestic economies, and the security of value chains. Policymakers must determine whether to address these issues through industrial, trade, and climate policies.",
+   "study:transience-rotterdam-case:checked-on-relocated-chemicals (0.53): In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly.",
+   "study:eu-headed:checked-on-hydrogen-eu (0.48): Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here. Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050."
+  ]
+ },
+ {
+  "id": "f.18",
+  "q": "How warm does it get according to Where is the world headed?",
+  "read": {
+   "status": "ok",
+   "answer": "**Under current policies, the world warms by about 2.2 to 2.9 °C by 2100.** Under current policies, the world emits 32 to 36 billion tonnes of CO2 a year in 2030. [2]",
+   "quotes": [
+    "Where is the world headed?: Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study.",
+    "Where is the world headed?: Under current policies the world still emits 32 to 36 billion tonnes of CO2 a year in 2030 and 26 to 40 billion tonnes in 2050."
+   ],
+   "ms": 5237,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1065,
+    "output": 163
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study.** That is the middle result for each case, from a study that ran several models. [1] Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. [2]",
+   "ms": 1831
+  },
+  "passages": [
+   "study:world-headed:checked-on-warming (0.74): Under the climate policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 in the models of one study. That is the middle result for each case, from a study that ran several models. Keeping national pledges gives lower temperatures than current policies, but the Paris Agreement asks for well below 2 °C. These are model results for given assumptions, not forecasts.",
+   "study:world-headed:about-this-study (0.72): Where is the world headed? is a study of the PARIS REINFORCE project: A multi-model analysis of long-term emissions and warming implications of current global mitigation efforts. It asks: What is the global final energy use by fuel type? Where is the world headed towards based on current policies? Where is the world headed towards based on Nationally Determined Contributions (NDCs) policies? What is the role of CCS in global emissions reduction?",
+   "page:checked-do-nothing (0.73): The closest scenario to doing nothing is “current policies”: only the climate policies already in place, and no new ones. In one study the world then warms by about 2.2 to 2.9 °C by 2100. Some studies also have a baseline, which leaves out climate policy or new climate policy; its meaning differs between studies. Ask for a result “under current policies” to see the numbers for a place.",
+   "study:world-headed:checked-findings (0.72): Under the policies already in place, the world warms by about 2.2 to 2.9 °C by 2100 (middle results of the models). Under current policies the world still emits 32 to 36 billion tonnes of CO2 a year in 2030 and 26 to 40 billion tonnes in 2050. If countries keep their national pledges (NDCs), emissions are slightly lower than under current policies, and so is the temperature in 2100.",
+   "study-facts:world-headed:models-and-regions (0.65): The study “Where is the world headed?” uses these models: 42, E3ME 6.1, ALADIN, E4SMA-EU-TIMES 1.0, FORECAST, GCAM, GEMINI-E3, ICES-XPS 1.0, MUSE, NEMESIS 5.0, TIAM_Grantham. It covers: Global. Regions as named in its data: Africa_Eastern, Africa_Northern, Africa_Southern, Africa_Western, AGO, ARE, ARG, Argentina, AUS, Australia_NZ, AUT, AZE and 111 more. Years in the data: 2005–2100.",
+   "study:world-headed:what-are-the-global-temperature-estimates-across (0.62): This figure shows global temperature estimates until the year 2100. (The bars show ranges including all scenarios runs.). Across the range of scenarios considered, median 2100 temperature results at around 2.2-2.9°C. NDC constrained scenarios give lower 2100 temperatures than current policy constrained scenarios, reflecting their greater ambition by 2030 and beyond at a global level. Intensity scenarios - based on greater optimism in terms of effort - also give lower 2100 temperature estimates than price scenarios. Note: Our temperature range considers all emissions intensity scenarios but only three (of six) carbon price scenarios. The low end of our temperature range is more robust than the high end."
+  ]
+ },
+ {
+  "id": "f.29",
+  "q": "Are my questions to you kept somewhere?",
+  "read": {
+   "status": "ok",
+   "answer": "**The assistant keeps messages of a conversation on its server.** Signed out, folders stay in the browser you used, so clearing its data removes them. [2]",
+   "quotes": [
+    "Privacy and cookies: The assistant keeps the messages of a conversation on its server so that it can continue it.",
+    "Studio: Signed out, they stay in the browser you used, so clearing its data removes them."
+   ],
+   "ms": 4717,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 686,
+    "output": 98
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Yes, the messages of a conversation are kept on the server.** Without signing in, your folders stay in your own browser [2].",
+   "ms": 7434
+  },
+  "passages": [
+   "page:checked-chat-privacy (1.00): The assistant keeps the messages of a conversation on its server so that it can continue it. The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept.",
+   "page:checked-assistant-can (0.48): I look up numbers in the studies, make charts, explain studies and models, and find the right page or tool. Ask in ordinary words, such as how much CO2 the EU emits in 2050, what a study found, or how two models differ. I say which study, model and scenario a number comes from, so you can check it.",
+   "page:checked-private-charts (0.48): Only you and the site's administrators can see a private folder and the charts in it. Folders start private. Anyone with the link can open a folder once you make it public. Without signing in, your folders stay in your own browser.",
+   "page:checked-save-chart (0.39): Click the chart's title to name it, then choose Save chart and pick a folder. Signed in, folders are kept in your account. Signed out, they stay in the browser you used, so clearing its data removes them.",
+   "page:checked-assistant-what (0.39): I am the IAM PARIS assistant, a program that answers from the platform's studies, models and pages. A language model helps me understand your question and word the answer; the numbers come straight from the results database. For a person, use the contact page.",
+   "page:checked-assistant-trust (0.47): Check anything important: I can misread a question or leave something out, so every answer links to its source. Numbers come straight from the results database, with the study, model and scenario named. Look at those first, because a wrong scenario or region is the most likely slip."
+  ]
+ },
+ {
+  "id": "g.09",
+  "q": "Can the paper industry live without gas?",
+  "read": {
+   "status": "ok",
+   "answer": "**Paper mills can stop using natural gas by 2035.** Heat pumps supply low-temperature steam, with biomass boilers becoming more cost-effective than biomass CHP after 2035. [2]",
+   "quotes": [
+    "Industrial decarbonisation in the Basque Country: Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035.",
+    "Industrial decarbonisation in the Basque Country: Screening and optimisation both identify heat pumps as the most competitive technology for low-temperature steam, with biomass boilers becoming more cost-effective than biomass combined heat and power after 2035 — a ranking that can change with the electricity price."
+   ],
+   "ms": 4731,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 951,
+    "output": 103
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035.** Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. [1] Heat pumps supply the low-temperature steam, with biomass boilers behind them. [1]",
+   "ms": 1933
+  },
+  "passages": [
+   "study:transience-basque-case:checked-on-paper-mills (1.00): Paper mills can stop using natural gas: in a study of the Basque Country they do so from 2035. Gas use falls from 7.21 million GJ in 2025 to 2.54 million in 2030 and then to zero. Heat pumps supply the low-temperature steam, with biomass boilers behind them. The study does not limit how much biomass is available, so it may count on too much.",
+   "study:study-2:checked-on-eu-independence (0.45): A fully renewable European energy system without energy imports is feasible, one study finds, if politicians make it a priority. The finding comes from a scenario called Smart Energy Europe, simulated hour by hour. The study also finds that renewable systems rely less on foreign supply chains than fossil ones. They do need enough flexible demand, storage and plants that can run on call.",
+   "study:eu-headed:checked-on-hydrogen-eu (0.40): Current policies are not enough to switch the EU from grey to green hydrogen by 2050, in the models used here. Most hydrogen in 2030 would still be grey, made from natural gas. By 2050 models move to blue hydrogen, which adds carbon capture and still needs gas. In industry, hydrogen covers only about 1% of energy use in 2030 and 3.5% in 2050.",
+   "study:transience-basque-case:pulp-and-paper-decarbonisation-is-a-steam-questi (0.39): Because paper production is defined by steam demand, the technology question is how that steam is raised. Screening and optimisation both identify heat pumps as the most competitive technology for low-temperature steam, with biomass boilers becoming more cost-effective than biomass combined heat and power after 2035 — a ranking that can change with the electricity price. The model concentrates investment in two waves, around 2030 and 2035, with heat pumps serving low-temperature steam while biomass CHP or boilers cover higher-temperature demand. Emissions fall primarily through the phase-out of natural gas in favour of electricity and biomass, reaching an overall carbon-neutral balance from 2030 once biogenic CO₂ is accounted as previously captured.",
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.38): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "barriers:kenya:industry:barriers:economic (0.37): Barriers to climate action in Kenya, industry sector, as recorded in the database. Economic: High initial investment costs for renewable energy projects and limited access to affordable financing options pose significant challenges. The lack of financial incentives and supportive government policies further discourages investment. Additionally, market structure issues, such as the dominance of established energy providers, and uncertainty in future industrial energy demand affect the attractiveness and scalability of renewable energy projects."
+  ]
+ },
+ {
+  "id": "g.24",
+  "q": "Can you send me updates by email?",
+  "read": {
+   "status": "ok",
+   "answer": "**You can ask the team to be told about new studies by email.** Source: Projects [1].",
+   "quotes": [
+    "Projects: You can also ask the team to be told about new studies."
+   ],
+   "ms": 4358,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 667,
+    "output": 67
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 3410
+  },
+  "passages": [
+   "page:checked-news (1.00): The site has no newsletter or events page. Each project's page links to the project's own website, where news and events usually are. You can also ask the team to be told about new studies.",
+   "page:checked-contact (0.67): Write to iamparis-contact@holisticsa.gr or use the form on the contact page. The team replies by email. You can choose a type of message, such as a bug report, a feature request or a data quality issue.",
+   "page:checked-privacy (0.44): The site uses Google Analytics and Microsoft Clarity to see how it is used, and you can change your choice at any time. Open Cookie settings on the privacy page to do so. IP addresses are recorded only in anonymised form. HOLISTIC S.A. is responsible for personal data on the site.",
+   "page:checked-share-chart (0.36): Make its folder public in the Studio, then send the link: anyone can open it without an account. Folders start private, seen only by you and the administrators. Copy link is in the menu of the board, and Present shows the board full screen. You need to be signed in for this.",
+   "page:checked-create-account (0.33): Create one on the registration page, then confirm your address with the link sent by email. After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.",
+   "page:checked-chat-privacy (0.38): The assistant keeps the messages of a conversation on its server so that it can continue it. The site's privacy policy does not yet describe the assistant, so leave out personal or confidential details. Ask the team if you need to know how long messages are kept."
+  ]
+ },
+ {
+  "id": "h.05",
+  "q": "Is a circular car industry worth the effort?",
+  "read": {
+   "status": "ok",
+   "answer": "**Smaller cars cut steel use by up to 5.5%.** Combined circular measures save 6.6% to 13.3% of steel demand. [2]",
+   "quotes": [
+    "Circularity in EU passenger cars: Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%.",
+    "Circularity in EU passenger cars: Stacked together, these three measures save between 6.6% and 13.3% of total automotive steel demand, sustained from 2040 through 2050."
+   ],
+   "ms": 5249,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (absent): “Circular measures in cars do not reduce import dependence significantly.”"
+   ],
+   "tokens": {
+    "input": 981,
+    "output": 130
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1757
+  },
+  "passages": [
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.78): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "concept:circular-economy (0.72): A circular economy is a system that keeps the input and loss of materials and energy small by reducing, reusing, recycling and recovering them. Strategies include refusing, repairing, refurbishing and remanufacturing products. Recycling is only one of them, and often not the first choice. The TRANSIENCE studies on IAM PARIS look at circularity in passenger cars, in plastic packaging and in the German chemical industry.",
+   "study:circularity-in-eu-passenger-cars:circular-measures-take-up-to-13-of-the-steel-out-2 (0.62): It does not directly reduce the steel demanded, because it operates on what comes out of the vehicle stock rather than what goes in. Its measured effect on demand is correspondingly modest, held down by the several constraints built into its parameters. Stacked together, these three measures save between 6.6% and 13.3% of total automotive steel demand, sustained from 2040 through 2050. Thus, no single measure moves much, but combining them roughly doubles the best one alone. Prioritising between measures matters, but adopting several of them matters more. Chart 1 — \"No single circular measure does much; combining them roughly doubles the best one\" Automotive steel final demand, EU27+1, 2027–2050. One band per measure spanning conservative to highly ambitious, plus the combined scenario.",
+   "study:circularity-in-eu-plastic-packaging:europe-s-pet-packaging-can-become-more-circular-2 (0.49): This is the argument we explore in this study by asking a specific question: what effect can circularity strategies actually have on EU trade flows and industrial resilience? We tested that question on PET — the plastic in drinks bottles and food trays. It is an unusually clean test, because in Europe PET is essentially a packaging polymer: packaging accounts for around 99% of EU PET demand. Circular measures here act on almost the entire system, not a corner of it. That matters, because the companion study on steel in passenger cars found the opposite: cars were too small a share of steel demand for even ambitious circularity to shift Europe's import position. PET is not subject to that limitation.",
+   "study:circularity-in-eu-passenger-cars:what-this-means (0.70): Our study illustrates that where a circularity measure sits in the value chain determines whether it reaches the dependency you are trying to reduce. Resilience assessment conventionally looks upstream, at imports of primary and intermediate materials. Circular economy policy conventionally acts downstream, on products. This study shows the two are not automatically connected. A downstream measure only relieves an upstream dependency if it touches a substantial share of total material demand — and cars do not. Breadth beats ambition. Doubling the ambition of car circularity changes little.",
+   "study:transience-germany-case:what-this-means-2 (0.47): It is a circularity and resilience measure whose contribution runs through reduced fossil feedstock dependence rather than direct abatement. Ambitious climate policy remains the primary driver of long-term emissions reductions in the sector. Chemical recycling is therefore best understood as a complementary strategy within a broader industrial transition: its economic benefits are maximised when supported by additional investment, and its climate contribution is most effective alongside ambitious decarbonisation policy and a rapidly evolving low-carbon energy system."
+  ]
+ },
+ {
+  "id": "h.17",
+  "q": "My login does not work any more",
+  "read": {
+   "status": "ok",
+   "answer": "**The site cannot reset a password by itself yet.** Create an account on the registration page to sign in. [2] Send a bug report from the contact page for help. [3]",
+   "quotes": [
+    "Sign in: The site cannot reset a password by itself yet.",
+    "Create an account: Create one on the registration page, then confirm your address with the link sent by email.",
+    "Contact: Send it from the contact page as a bug report or a data quality issue."
+   ],
+   "ms": 4833,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 686,
+    "output": 111
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Write to iamparis-contact@holisticsa.gr and the team will help you.** If the email does not come or you cannot get in, write to the team from the contact page [2].",
+   "ms": 5355
+  },
+  "passages": [
+   "page:checked-forgot-password (0.94): Write to iamparis-contact@holisticsa.gr and the team will help you back in. The site cannot reset a password by itself yet. You can still read, chart and download everything without signing in.",
+   "page:checked-create-account (0.77): Create one on the registration page, then confirm your address with the link sent by email. After that you can sign in. If the email does not come or you cannot get in, write to the team from the contact page.",
+   "page:checked-report-error (0.48): Send it from the contact page as a bug report or a data quality issue. Name the page, and for data the study, model, scenario and year, so the team can find it. If an answer here looks wrong, open its source and compare.",
+   "page:checked-data-missing (0.42): New data can take up to 30 minutes to appear in a study's filters. If it is still missing, open the batch in the dashboard: its Study panel should name the study. If it says no study has this workspace code, assign it again. Errors marked as server or configuration problems are not caused by your file; try again and report the code if they return.",
+   "page:checked-iamc-format (0.40): One row for each model, scenario, region and variable with its unit, and one column for each year. The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.",
+   "page:checked-need-account (0.38): Reading, charting and downloading need no account. An account lets a team save charts in folders, upload results and publish studies. An administrator decides what each account may edit."
+  ]
+ },
+ {
+  "id": "k.s02",
+  "q": "How many hectares of new forest does the forest study need?",
+  "read": {
+   "status": "empty",
+   "missing": [
+    "the specific number of hectares needed"
+   ],
+   "answer": "(nothing)",
+   "ms": 4708,
+   "why": [
+    "The form says “partly”, the second reading “partly”. Left out: On a second reading its source does not say this (other): “The low figure means 86 million hectares more forest, the high one 146 million.”"
+   ],
+   "tokens": {
+    "input": 1008,
+    "output": 114
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The low figure needs 86 million hectares more forest, the high one 146 million hectares.** Source: AFOLU transformation: Main findings [1].",
+   "ms": 2139
+  },
+  "passages": [
+   "study:afolu:checked-on-forests (0.68): Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. Limits on land decide how much. The low figure means 86 million hectares more forest, the high one 146 million, with no limits on how fast forests grow, on turning unused farmland into forest or on land for bioenergy. The study warns that models often overlook these limits. For comparison, another study here has the world emitting 32 to 36 billion tonnes in 2030.",
+   "study:afolu:checked-findings (0.50): Forests could remove or save 738 to 1,394 million tonnes of CO2 a year on average between 2020 and 2050, depending on how freely land use can change. The low figure needs 86 million hectares more forest, the high one 146 million hectares. In northern regions such as North America the gain comes from forests that can expand faster; in tropical regions such as Southeast Asia it comes from less deforestation, when unused farmland can become forest and little land is needed for bioenergy.",
+   "model:57:key-features-components-2 (0.43): The latest estimate is that an average amount of R$ 403/hectare/year (approximately EUR 102/hectare/year) could compensate the maintenance of ecosystem services provision in half of Brazil’s municipalities – but it is important to note that there are strong heterogeneities among regions. Cost of forest recovery is calculated by estimating costs of fencing, inputs and labour, also per município. Estimates show that the median of this cost is R$ 7,466/hectare/year (approximately EUR 1,892/hectare/year). These results show that maintaining ecosystem services provision is much cheaper than recovering forest areas. This cost is then added to the opportunity cost in areas where forest areas have been depleted.",
+   "study:study-3:checked-limits (0.34): In the study's limited scenarios, biomass use in the EU stays at 5 to 6 EJ by 2050, and carbon capture (CCS) at 10 to 20 million tonnes of CO2 by 2050.",
+   "barriers:sri-lanka:afolu:policy:101:3 (0.20): Policy in Sri Lanka, agriculture, forestry and land use (AFOLU) sector (governance and planning instrument). About: National Forest Policy (1995). Challenges: Despite the policy's objectives, deforestation and forest degradation continue to be significant challenges in Sri Lanka due to illegal logging, encroachment, and unsustainable land-use practices. Stronger enforcement and monitoring mechanisms are needed to address these issues. Unclear land tenure and ownership issues can create conflicts and hinder the implementation of sustainable forest management practices, especially in areas with overlapping claims and competing interests.",
+   "study:afolu:introduction-3 (0.32): A global cap on CO2 emissions from energy and industrial processes (EIP) is added to ensure a relevant mitigation context. We define one scenario with constraints for each of the major uses of the AFOLU sector (agriculture, forestry and bioenergy) to represent potential limits to forests-based mitigation. Table 1. Scenario design. Carbon price up to $100/tCO2eq by 2050 with 5% annual growth rate for land use CO2 and agriculture CH4 and N2O + High mitigation target with 9.8 Gt CO2 from EIP globally emitted per year by 2050 (NDCs + LTTs): Climate policy: Unused arable land conversion—Maximum rate of unused arable land conversion (determined from historic rates from 1990 to 2015 for the 384 LUTs); Constraints: Forestland expansion—Maximum rate of A/R (0.38% relative to agricultural land in each of the 384 LUTs); Biomass demand—Biomass consumption of 113.9 EJ in 2050 (+49% compared to historic trend)."
+  ]
+ },
+ {
+  "id": "n.g01",
+  "q": "What does carbon neutral mean?",
+  "read": {
+   "status": "ok",
+   "answer": "**Net zero CO2 emissions mean carbon dioxide emissions are balanced by removals over a period.** Net zero CO2 emissions are when remaining emissions are balanced by removals over a specified period. [2]",
+   "quotes": [
+    "Net zero: Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period.",
+    "Net zero emissions: Net zero CO2 emissions are reached when remaining anthropogenic CO2 emissions are balanced by anthropogenic CO2 removals over a specified period."
+   ],
+   "ms": 5083,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (absent): “Carbon budget limits warming by counting total emissions over time.”"
+   ],
+   "tokens": {
+    "input": 859,
+    "output": 127
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Carbon neutral means that the carbon dioxide emissions are balanced by removals over a period of time.** Source: Net zero: Definition [1].",
+   "ms": 5387
+  },
+  "passages": [
+   "concept:net-zero (0.75): Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, converted with a common measure. The two are not the same target, so check which one a study or a country means. At global scale, carbon neutrality means the same as net zero CO2.",
+   "concept:net-zero:plain (0.73): Net zero means that people take as much greenhouse gas out of the air as they still put in. Emissions do not have to be exactly zero, but whatever is left must be balanced. Net zero CO2 counts only carbon dioxide, while net zero greenhouse gases counts the other gases too.",
+   "glossary:net-zero-emissions:net-zero-net-zero-net-zero-emissions-net-zero-co (0.64): Net zero CO2 emissions are reached when remaining anthropogenic CO2 emissions are balanced by anthropogenic CO2 removals over a specified period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, weighted by a metric such as GWP100.",
+   "study:transience-silesia-case:checked-on-cement-zero (0.82): Europe's cement industry can go below zero: in one study its net CO2 emissions fall from 97 million tonnes in 2025 to minus 16 million by 2050. That needs carbon capture at every kiln, and CO2 pipelines and storage built on time. The balance drops below zero because CO2 from waste biomass is captured too. The industry would use about 15% more energy.",
+   "study:net-zero:checked-on-clean-power-date (0.72): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "concept:carbon-budget (0.66): A carbon budget is the largest amount of net carbon dioxide emissions, added up over time, that would limit global warming to a given level with a given probability. The effect of other greenhouse gases is taken into account. Counted from before industrialisation it is called the total budget, and counted from a recent date the remaining budget. Because it counts the sum over all years, the path matters as well as the year of net zero."
+  ]
+ },
+ {
+  "id": "n.m02",
+  "q": "Can GCAM model water use?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. GCAM model includes water demands and supplies for all agricultural, energy, and household uses.** Source: GCAM [1].",
+   "quotes": [
+    "GCAM: Key scenario assumptions for the GCAM core include socioeconomics (population, labour participation, and labour productivity); energy technology characteristics (e.g. costs, performance, water requirements); agricultural technology characteristics (e.g. crop yields, costs, carbon contents, water requirements, fertiliser requirements); energy and other resources, such as fossil fuels, wind, solar, uranium and groundwater; and policies, including emissions constraints, renewable portfolio standards, etc. Key scenario…"
+   ],
+   "ms": 3044,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1037,
+    "output": 67
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Yes, GCAM can model water use.** It includes water demands and supplies for all agricultural, energy, and household uses [2].",
+   "ms": 3399
+  },
+  "passages": [
+   "model:30:overview-2 (0.98): GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology. Regional population and labour productivity growth assumptions drive the energy, land-use and water systems employing numerous technology options to produce, transform and provide energy services, as well as to produce agriculture and forest products, and to determine land use and land use cover.",
+   "model-facts:30:foresight (0.92): What the page of GCAM says about foresight, that is how much of the future its decisions take into account: “GCAM is a dynamic-recursive model with technology-rich representations of the economy, energy sector, land use and water linked to a climate model that can be used to explore climate change mitigation policies including carbon taxes, carbon trading, regulations and accelerated deployment of energy technology.” “GCAM is a dynamic recursive model, meaning that decision-makers do not know the future when making a decision today, as opposed to other optimisation models, which assume that agents know the future with certainty when they make decisions.”",
+   "model:30:key-parameters (0.88): Key scenario assumptions for the GCAM core include socioeconomics (population, labour participation, and labour productivity); energy technology characteristics (e.g. costs, performance, water requirements); agricultural technology characteristics (e.g. crop yields, costs, carbon contents, water requirements, fertiliser requirements); energy and other resources, such as fossil fuels, wind, solar, uranium and groundwater; and policies, including emissions constraints, renewable portfolio standards, etc. Key scenario results (outputs) from the GCAM model include an analysis of the energy system (energy demands, flows, technology deployments, and prices throughout); prices and supplies of all agricultural and forest products, land use and land use change; water demands and supplies for all agricultural, energy, and household uses; and emissions for 24 greenhouse gases and short-lived species (CO2, CH4, N2O, halocarbons, carbonaceous aerosols, reactive gases, and sulphur dioxide).",
+   "model-facts:30:geography (0.89): What the page of GCAM says about the countries and regions it covers: “The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems.” “The energy-economy system operates at 32 geopolitical regions globally, water withdrawals are tracked for 235 hydrologic basins worldwide, and to avoid overlap between geopolitical regions and hydrologic basins, agriculture and land use is calibrated for 384 regions worldwide.” The full detail is on that page.",
+   "page:checked-disagree (0.69): Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers. Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.",
+   "study:ndcs-impacts:impacts-of-ndcs-and-ltts-transport-sector-3 (0.60): In contrast, GCAM, due to its structure, follows a more conservative estimate of emission reduction in the transport sector, including the representation of technological advancements, fuel transitions, and policy effectiveness, and assumes that most of the mitigation effort will be driven by the energy supply sector."
+  ]
+ },
+ {
+  "id": "n.t02",
+  "q": "Is there something that shows live CO2 of electricity?",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1394,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 831,
+    "output": 37
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 905
+  },
+  "passages": [
+   "page:checked-units (0.59): Emissions are in million tonnes of CO2 a year (Mt CO2/yr) and energy usually in exajoules a year (EJ/yr). 1,000 Mt is one gigatonne (Gt). One exajoule is about 278 terawatt hours. Studies can use other units, so check the one shown with each number.",
+   "study:transience-basque-case:checked-on-glass-electric (0.49): Glass furnaces that run partly on electricity are the cheapest way to cut CO2, at under €50 per tonne avoided; fully electric ones need a carbon price of about €100. Combined with natural gas, hybrid furnaces can even be cheaper than conventional ones under the study's prices. Fully electric furnaces also depend on how mature, costly and durable they turn out to be. The study models glass plants in the Basque Country.",
+   "study:net-zero:checked-on-clean-power-date (0.47): The EU should close coal plants without carbon capture and make its electricity carbon-free by 2040, a study with seven models concludes. All models agree on carbon-free power, but not on how to get there: some build far more renewables, others keep or even expand nuclear power.",
+   "concept:direct-air-capture (0.36): Direct air capture is a chemical process that takes carbon dioxide from the surrounding air and produces a pure stream of it. If that carbon dioxide is then stored for the long term, the combination is called direct air carbon capture and storage (DACCS), and it counts as carbon dioxide removal. Capture alone is not removal: if the gas is used in a product that soon releases it, it returns to the air.",
+   "concept:direct-air-capture:plain (0.36): Direct air capture machines pull carbon dioxide straight out of the ordinary air. If the gas is then stored for good, there is less of it in the air. The process needs energy, so where that energy comes from matters.",
+   "study:transience-silesia-case:checked-on-co2-pipelines (0.36): Late CO2 pipelines make clean cement dearer: Poland's cement industry would have to invest €820 million by 2040 instead of €510 million. Plants then have to rush into costly capture equipment. With pipelines, Poland can become a net exporter of low-carbon clinker. The study calls carbon transport and storage, not fuel, the real bottleneck."
+  ]
+ },
+ {
+  "id": "n.s17",
+  "q": "What does cheaper finance do for solar power in Africa?",
+  "read": {
+   "status": "ok",
+   "answer": "**Cheaper finance for clean energy in Africa is tested in the study.** Ethiopia's scaling solar program gets financial support from the World Bank. [2]",
+   "quotes": [
+    "Cost of capital evolution effects on regional mitigation pathways: The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive.",
+    "Enablers in Ethiopia: energy: Economic: Scaling Solar - World Bank financial and risk management support program for Sub-Saharan Africa; double-edged electricity tariff reform, for cost recovery in contrast to unaffordability and economic challenge for consumers (pushing to switch to other non-renewable sources)."
+   ],
+   "ms": 3187,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 1072,
+    "output": 92
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1199
+  },
+  "passages": [
+   "study:study-6:checked-cheap-finance (0.50): The study tests the effect of cheaper finance on clean energy, with scenarios in which borrowing for clean energy gets cheaper, the gap between rich and poor countries grows, or a subsidy of about $1,000 billion goes to countries where capital is expensive. Its text does not say how much it helps; the figures are on its Data page.",
+   "study:energy-systems:checked-on-greece-solar-wind (0.48): In Greece, more solar on roofs costs the power system more, but the people who own the panels gain. If citizens push for local energy, Greece has 50.5 GW of solar and 27.7 GW of wind by 2050, instead of 33 GW and 23.9 GW with national plans. That takes €22.5 billion more investment and saves €21.6 billion in running costs. In total the study finds the national plan €4.8 billion cheaper.",
+   "barriers:ethiopia:energy:enablers:economic (0.42): What helps climate action (enablers) in Ethiopia, energy sector, as recorded in the database. Economic: Scaling Solar - World Bank financial and risk management support program for Sub-Saharan Africa; double-edged electricity tariff reform, for cost recovery in contrast to unaffordability and economic challenge for consumers (pushing to switch to other non-renewable sources). Sociocultural: National improved cook-stove program, to reduce traditional biomass fuel use (NICSP); promoting energy saving, such as turning of lights, an initiative by the EPEA.",
+   "study:power-people:checked-on-pv-support (0.39): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:power-people:what-are-the-potential-economic-and-environmenta-6 (0.41): With France’s current FiT policy scheme, homeowners who produce excess electricity receive a fixed rate of 147.4 €/MWh, making solar energy not only an eco-friendly choice but a wise financial investment, that can pay off within a decade or less. Payback periods for small-scale solar PV investments in Marseille. Familiar World: Payback period (years): 8.2. Unified World: Payback period (years): 8.5. Fragmented World: Payback period (years): 7.9. Payback periods for small-scale solar investments in Paris. Familiar World: Payback period (years): 10.1. Unified World: Payback period (years): 10.5. Fragmented World: Payback period (years): 9.6. Look at the future NPV of the investment under the different “future-world” narratives in the following figures.",
+   "study:covid-rec:checked-on-stimulus (0.28): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic."
+  ]
+ },
+ {
+  "id": "r.s14",
+  "q": "What do the studies say about flood damage?",
+  "read": {
+   "status": "ok",
+   "answer": "**The DECIPHER studies model damage from coastal and river floods with low and high adaptation.** These studies examine different levels of adaptation efforts and damages for coastal and riverine floodings. [2]",
+   "quotes": [
+    "Decipher modelling studies: The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME.",
+    "Decipher modelling studies: Baseline + Adaptation: This scenario framework introduces different degrees of climate damage, specifically coastal and riverine floodings and adaptation actions. We examine different levels of adaptation efforts and damages (low and high) to treat with uncertainty while we formulate a final scenario which combines high adaptation + damages with biodiversity adaptation."
+   ],
+   "ms": 5356,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (other): “Damage functions link global warming to economic loss, but many models lack this function.”"
+   ],
+   "tokens": {
+    "input": 900,
+    "output": 136
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME.** Their pages do not state a cost in words; the figures are on the study's Data page. [1]",
+   "ms": 1803
+  },
+  "passages": [
+   "study:decipher:checked-flood-costs (0.71): The DECIPHER studies model damage from coastal and river floods with low and high adaptation, with the models DIVA and E3ME. Their pages do not state a cost in words; the figures are on the study's Data page.",
+   "concept:damage-function:plain (0.38): A damage function turns warming into a loss of money: so many degrees, so much damage. It lets a model compare the cost of climate change with the cost of preventing it. The result depends strongly on which function is chosen.",
+   "concept:damage-function (0.38): A damage function links global warming to economic loss. Cost-benefit models such as DICE use it to weigh the cost of cutting emissions against the damage avoided. The page of DICE on IAM PARIS describes its function as quadratic in temperature change, and notes that results are very sensitive to this choice, especially beyond 2°C. Many detailed process models have no damage function. Their mitigation costs then leave out the benefits of avoided climate change.",
+   "page:checked-compare-studies (0.29): Two studies can differ and both be sound, so compare like with like: the same variable, region, unit and year. Check first that the scenarios mean the same: differences between studies often come from how a scenario was designed rather than from the models. Then check which model versions ran and whether the results were harmonised to common historical data.",
+   "study:decipher:introduction-2 (0.50): These policies are linearly projected into the future. Baseline + Adaptation: This scenario framework introduces different degrees of climate damage, specifically coastal and riverine floodings and adaptation actions. We examine different levels of adaptation efforts and damages (low and high) to treat with uncertainty while we formulate a final scenario which combines high adaptation + damages with biodiversity adaptation. Baseline + Adaptation + Biodiversity: This scenario framework introduces on top of the Baseline+Adaptation expenditures required for the conservation of biodiversity. NDC/LTS: This scenario framework introduces different decarbonization groups in the world. Europe achieves the NETZERO targets by introducing the Fit-for-55 package, while the rest of the world commits to their National Determined Contributions.",
+   "model:72:references (0.45): Hinkel, J., Lincke, D., Vafeidis, A. T., Perrette, M., Nicholls, R. J., Tol, R. S., ... & Levermann, A. (2014). Coastal flood damage and adaptation costs under 21st century sea-level rise. Proceedings of the National Academy of Sciences, 111(9), 3292-3297. Lincke, D., & Hinkel, J. (2021). Coastal migration due to 21st century sea‐level rise. Earth's Future, 9(5), e2020EF001965."
+  ]
+ },
+ {
+  "id": "p.24",
+  "q": "How do I get a chart into PowerPoint?",
+  "read": {
+   "status": "ok",
+   "answer": "**Download the chart as a PNG, JPEG, or SVG file.** You can paste data directly into the Studio to create a chart. [2]",
+   "quotes": [
+    "Studio: In the Studio, choose Download figure and pick PNG, JPEG or SVG.",
+    "Studio: The Studio can draw charts from your own files or from pasted data."
+   ],
+   "ms": 4512,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 832,
+    "output": 89
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**In the Studio, choose Download figure and pick PNG, JPEG or SVG.** Source: Studio [1].",
+   "ms": 3768
+  },
+  "passages": [
+   "page:checked-chart-image (0.98): In the Studio, choose Download figure and pick PNG, JPEG or SVG. You can size it for a slide, a paper or a poster. SVG stays editable in Illustrator, Inkscape or Figma.",
+   "docs:tutorial:charts (0.67): Charts live in folders. In Charts, New folder asks for a name, description, cover, visibility, tags and projects. To add a folder’s charts to a study’s data page, tag it with the study’s address or workspace code and make it public. To build a chart, pick the project and the study as its source, then filter. Each choice narrows the others. Choose Line or Bar, and with Group by the field whose values become the lines. Name the chart and save it. A chart built on a study follows its data, so renames and new batches show up the next time it loads. More in Folders and Boards & charts.",
+   "page:checked-licence (0.65): The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own. The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
+   "page:checked-own-data-chart (0.75): The Studio can draw charts from your own files or from pasted data. Signed in, you can pick a file that you or your team uploaded. Without an upload, paste records as JSON in the site's data format. Each chart has one source, so to compare with a study, put two charts on the same board.",
+   "page:checked-cite (0.60): Open the study's Documents page and copy the reference under “Cite this study”. A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.",
+   "docs:boards-charts:building-a-chart-2 (0.57): Line: a line for each row of data. Area: values stacked over time. Bars: values next to each other or stacked. Click the title to name the chart, then Save chart and choose its folder. A chart built on a study reads that study’s data each time it opens, so it follows when files are assigned or corrected. Chart guide, in the builder’s menu with the three dots, explains every setting. Board files. Export board file, in the board’s menu with the three dots, saves the folder’s charts as a JSON file, without their arrangement. Import board file puts the charts of such a file on the board in place of the ones there, as new charts that are not saved yet."
+  ]
+ },
+ {
+  "id": "h.03.1",
+  "q": "What makes solar panels pay off faster in Paris?",
+  "read": {
+   "status": "ok",
+   "answer": "**With net metering, solar panels pay off in 1.9 to 4.3 years in Paris.** In Paris, the payback period is 10.1 years in the Familiar World and 10.5 years in the Unified World. [2]",
+   "quotes": [
+    "Power to the People transitions in EU cities: Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3.",
+    "Power to the People transitions in EU cities: Familiar World: Payback period (years): 10.1. Unified World: Payback period (years): 10.5."
+   ],
+   "ms": 4298,
+   "why": [
+    "The form says “yes”, the second reading “yes”. Left out: On a second reading its source does not say this (other): “In Athens, net metering pays back in 3 to 5.5 years, but with feed-in tariff it takes 5.8 to 9.2 years.”"
+   ],
+   "tokens": {
+    "input": 1156,
+    "output": 169
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1313
+  },
+  "passages": [
+   "study:power-people:checked-on-pv-payback (0.84): Home solar panels pay for themselves in about 2 to 10 years, depending on the city, the support scheme and electricity prices. With net metering: Athens 3 to 5.5 years, Thessaloniki 3.5 to 6.7, Aalborg 1.6 to 3.4 and Copenhagen 1.9 to 4.3. With a feed-in tariff it takes longer: Athens 5.8 to 9.2 years, Marseille 7.9 to 8.5 and Paris 9.6 to 10.5. The ranges cover three possible futures.",
+   "study:power-people:checked-on-pv-support (0.57): A feed-in tariff gets more home solar panels installed, while net metering pays households back sooner. In Greece a fixed price of €87 per MWh leads to the most rooftop solar by 2030 and avoids more than twice the emissions of net metering. Yet in Athens panels pay back in 3 to 5.5 years with net metering and in 5.8 to 9.2 years with the feed-in tariff. The study also covers Denmark and France.",
+   "study:energy-systems:what-are-the-potential-socioeconomic-benefits-de-2 (0.41): A key distinction between the “Familiar World” and “Unified World” narratives lies in the profitability of the Decentralized case, which is higher in the “Unified World” due to the faster adoption rate of solar rooftop PV. In the Unified World, the solar rooftop PV adoption follows a logarithmic trend, while in the Familiar World it follows an S-curve trend. This underscores the importance of early citizen action, i.e., those who invest in solar rooftop PV sooner can reap greater socioeconomic benefits. The following figure illustrates the net present value of rooftop solar PV investments over the period 2024-2050 for the “Familiar World”, “Unified World”, and “Fragmented World” narratives.",
+   "study:power-people:what-are-the-potential-economic-and-environmenta-6 (0.65): With France’s current FiT policy scheme, homeowners who produce excess electricity receive a fixed rate of 147.4 €/MWh, making solar energy not only an eco-friendly choice but a wise financial investment, that can pay off within a decade or less. Payback periods for small-scale solar PV investments in Marseille. Familiar World: Payback period (years): 8.2. Unified World: Payback period (years): 8.5. Fragmented World: Payback period (years): 7.9. Payback periods for small-scale solar investments in Paris. Familiar World: Payback period (years): 10.1. Unified World: Payback period (years): 10.5. Fragmented World: Payback period (years): 9.6. Look at the future NPV of the investment under the different “future-world” narratives in the following figures.",
+   "study:study-3:checked-tech-limits (0.27): The study tests what happens if Europe cannot get enough clean technology: one scenario limits solar panels and other renewables, batteries and electric vehicles because of geopolitical trouble and material shortages. In TIAM, a model that looks ahead, the answer is to invest early in other technologies, save energy and use more electricity.",
+   "study:decarb-potentials:rq1-how-could-different-policy-schemes-empower-p-6 (0.33): This highlights that despite the higher PV capacity additions achieved by “Cluster 3”, citizens who belong to this cluster have not a “clear” perspective about the profitability of the investment. This can be also attributed to the lower annual electricity consumption of “Cluster 3” citizens which results to higher ambiguity about the potential economic benefits of prosumerism. Another factor that affects the final PV capacity additions of the clusters is their population. “Cluster 3” has the larger population since around 44% of the total population belongs to this cluster. Explore in detail the results for solar PV capacity additions by 2030 based on the three (3) identified clusters and policy schemes in the Netherlands in the figures below."
+  ]
+ },
+ {
+  "id": "h.06.1",
+  "q": "What happens to the port of Rotterdam when chemicals go green?",
+  "read": {
+   "status": "ok",
+   "answer": "**When chemicals go green, polymer output falls by almost half from 1.5 million tonnes a year in 2025 to 0.8 million in 2050.** Lithium use rises more than tenfold between 2025 and 2045. [2] Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. [2]",
+   "quotes": [
+    "Decarbonising the Port of Rotterdam: In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity.",
+    "Decarbonising the Port of Rotterdam: Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck."
+   ],
+   "ms": 4308,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 946,
+    "output": 159
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**When chemicals go green, polymer output falls by almost half as production moves to other regions, and its pollution moves with it.** Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050 [1]. This happens because clean routes need cheap renewable electricity [1].",
+   "ms": 6547
+  },
+  "passages": [
+   "study:transience-rotterdam-case:decarbonising-rotterdam-s-chemical-cluster-would-2 (0.97): Every one of those requires metals, land and energy that come from somewhere else — often from outside Europe, and always with environmental consequences of their own. This case study asks what happens when you follow those consequences all the way through. We took a deep decarbonisation pathway for the chemical sector at the Port of Rotterdam and ran it through a full environmental life cycle assessment, tracking not just greenhouse gases but toxicity, air pollution, ecosystem damage and the extraction of eight critical metals — across the whole global supply chain, not just within the port.",
+   "study:transience-rotterdam-case:decarbonising-rotterdam-s-chemical-cluster-would-3 (1.00): The Port of Rotterdam is one of Europe's largest industrial and petrochemical clusters, central to the production, import, conversion and distribution of fuels, chemicals and materials. At a stakeholder workshop on 26 February 2026, the port authority and its partners identified a specific gap: plenty of studies examine the cluster's carbon emissions, but far less is known about the wider environmental consequences of decarbonising it. A word of caution before the results. This is a proof of concept. It tests one industrial pathway against one background scenario, using a model coupling that the teams involved are still refining. The numbers below demonstrate what the method can see; they are not yet a basis for policy decisions. That distinction matters, and we return to it at the end.",
+   "study:transience-rotterdam-case:checked-on-relocated-chemicals (1.00): In the pathway studied for the port of Rotterdam, polymer output falls by almost half as production moves to other regions, and its pollution moves with it. Output falls from about 1.5 million tonnes a year in 2025 to 0.8 million in 2050, because clean routes need cheap renewable electricity. The study says plainly that much of the improvement comes from producing less in Rotterdam, not from producing more cleanly.",
+   "study:transience-rotterdam-case:checked-on-critical-materials (0.94): Cleaner chemicals need far more critical materials: in a study of the port of Rotterdam, lithium use rises more than tenfold between 2025 and 2045. Iridium, used to make green hydrogen, also rises strongly and could become a bottleneck. Copper and nickel rise moderately. The study's lesson is to judge clean industry on more than greenhouse gases.",
+   "model:63:recent-use-cases (0.57): https://doi.org/10.1016/j.eist.2019.05.004: Paper Title: Risks and opportunities associated with decarbonising Rotterdam’s industrial cluster; Key findings: The Port of Rotterdam industrial cluster is heavily exposed to future decarbonisation policies, as most of its activities focus on trading, handling, converting and using fossil fuels. Using a mixture of qualitative and quantitative methods, the article explores three pathways whereby the port’s industry can maintain its strong position while significantly reducing its CO2 emissions and related risks by 2050. Depending on mitigation target and choice of mitigation strategies, future technologies and infrastructure may differ greatly. Almost full decarbonisation of the cluster can be achieved by 2050, possibly even without CCS.",
+   "study-facts:transience-rotterdam-case:who-and-when (0.69): The study “Decarbonising the Port of Rotterdam” comes from the TRANSIENCE project. The site credits the project and names no individual authors for the study. Year in the citation: 2026. Status: preliminary. The study's record on the site was last updated on 2026-08-28."
+  ]
+ },
+ {
+  "id": "k.s08.1",
+  "q": "Do circular economy measures reduce steel imports?",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. Circular economy measures save up to 13% of steel in cars.** Circular measures reduce EU steel import dependence by cutting imports of steel embodied in transport goods. [2] Circular economy measures cut steel demand for Europe's passenger cars by up to 13%. [3]",
+   "quotes": [
+    "Circularity in EU passenger cars: Even all circular measures together save up to 13% of the steel in cars.",
+    "Circularity in EU passenger cars: Put together: circular measures in the car fleet do reduce EU steel import dependence, and they do it almost entirely by cutting imports of steel embodied in transport goods rather than by shifting exports or domestic production.",
+    "Circularity in EU passenger cars: New material flow modelling finds that circular economy measures would cut steel demand for Europe's passenger cars by up to 13%."
+   ],
+   "ms": 4735,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 962,
+    "output": 135
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**New material flow modelling finds that circular economy measures would cut steel demand for Europe's passenger cars by up to 13%.** Source: Circularity in EU passenger cars: Cutting a tenth of the steel demand for Europe's cars would barely change its net steel imports [1].",
+   "ms": 1619
+  },
+  "passages": [
+   "study:circularity-in-eu-passenger-cars:checked-on-smaller-cars (0.99): Smaller cars would cut steel use in cars by at most 5.5%, and Europe's import dependence would stay at about 17%. Even all circular measures together save up to 13% of the steel in cars. The site marks these results as preliminary.",
+   "concept:circular-economy (0.53): A circular economy is a system that keeps the input and loss of materials and energy small by reducing, reusing, recycling and recovering them. Strategies include refusing, repairing, refurbishing and remanufacturing products. Recycling is only one of them, and often not the first choice. The TRANSIENCE studies on IAM PARIS look at circularity in passenger cars, in plastic packaging and in the German chemical industry.",
+   "study:circularity-in-eu-passenger-cars:the-saving-is-absorbed-before-it-reaches-the-ste-4 (0.94): Put together: circular measures in the car fleet do reduce EU steel import dependence, and they do it almost entirely by cutting imports of steel embodied in transport goods rather than by shifting exports or domestic production. But transport accounts for only about 12% of total EU steel demand, and passenger cars are a fraction of that. Chart 5 — \"Ambitious circularity leaves steel import dependence at 17%\" Net imports for intermediate steel products, EU27+1, 2022–2050. The lines should be more or less indistinguishable — that is the finding.",
+   "study:circularity-in-eu-plastic-packaging:europe-s-pet-packaging-can-become-more-circular (0.71): Reuse and lighter packaging could cut Europe's demand for virgin PET by a third. New material flow modelling finds this would substantially reduce net import dependence if domestic production were defended. Recycled-content targets, however, would shift dependence from virgin to recycled PET unless Europe collected and recycled more PET itself. European industry depends on what it can buy from the rest of the world, and disruption far away feeds through into production costs at home. Circular economy measures are increasingly proposed as an answer: if Europe used less material, and used it more than once, it would need to buy less from elsewhere.",
+   "study:industrial-transf:checked-on-green-iron (0.74): Trading green iron would save 2.2% to 3.9% of the world's yearly steel production costs in 2050, one study finds. The saving comes from making the iron with hydrogen where renewable electricity is cheap. In the trade scenarios 12% to 21% of the world's crude steel is made from traded green iron in 2050. Emissions are the same with or without trade, because the technologies stay the same.",
+   "study:circularity-in-eu-passenger-cars:cutting-a-tenth-of-the-steel-demand-for-europe-s (0.84): New material flow modelling finds that circular economy measures would cut steel demand for Europe's passenger cars by up to 13%. In trade terms, the saving would mostly mean less steel in imported car parts, while net import dependence for upstream steel products (sheets, coils and bars) would stay effectively unchanged at about 17%. Europe's industry depends on what it can buy from the rest of the world. Many sectors rely on materials or products sourced internationally, so a disruption far away feeds through into production stability and costs at home. The closure of the Strait of Hormuz in the first half of 2026 is the most recent reminder of how quickly that can happen."
+  ]
+ },
+ {
+  "id": "n.s02.1",
+  "q": "Why do land limits matter for forests as a climate solution?",
+  "read": {
+   "status": "ok",
+   "answer": "**Land limits affect how much forest can remove CO2 yearly.** The study says land use changes are constrained by factors that models often ignore. [2] Forests' climate benefits are limited by economic and biophysical factors that are uncertain. [3]",
+   "quotes": [
+    "AFOLU transformation: Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. Limits on land decide how much.",
+    "AFOLU transformation: This study shows that forests-based mitigation is limited by many factors that constrain the rates of land use change across regions.",
+    "AFOLU transformation: Forests-based measures such as afforestation/reforestation (A/R) and reducing deforestation (RDF) are considered promising options to mitigate climate change, yet their mitigation potentials are limited by economic and biophysical factors that are largely uncertain."
+   ],
+   "ms": 4902,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 970,
+    "output": 123
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**This study shows that forests-based mitigation is limited by many factors that constrain the rates of land use change across regions.** These factors, often overlooked in modelling exercises, should be carefully addressed for understanding the role of forests in global climate mitigation and defining pledges towards the Paris Agreement. [1]",
+   "ms": 1947
+  },
+  "passages": [
+   "study:afolu:checked-on-forests (0.64): Forests can do only part of the work: they could remove or save about 0.7 to 1.4 billion tonnes of CO2 a year between 2020 and 2050. Limits on land decide how much. The low figure means 86 million hectares more forest, the high one 146 million, with no limits on how fast forests grow, on turning unused farmland into forest or on land for bioenergy. The study warns that models often overlook these limits. For comparison, another study here has the world emitting 32 to 36 billion tonnes in 2030.",
+   "study:afolu:conclusions-and-more-details (0.70): This study shows that forests-based mitigation is limited by many factors that constrain the rates of land use change across regions. These factors, often overlooked in modelling exercises, should be carefully addressed for understanding the role of forests in global climate mitigation and defining pledges towards the Paris Agreement. For more details, read the open access article in Environmental Research Letters. Rouhette, T., Escobar, N., Zhao, X., Sanz, M. J., & Ven, D.-J. van de. Limits to forests-based mitigation in integrated assessment modelling: Global potentials and impacts under constraining factors. Environmental Research Letters, 19(11), 114017. https://doi.org/10.1088/1748-9326/ad7748.",
+   "barriers:sri-lanka:afolu:policy:104:3 (0.36): Policy in Sri Lanka, agriculture, forestry and land use (AFOLU) sector (regulatory instrument). Challenges: The FCMA does not explicitly address the impacts of climate change on forests, such as increased risk of forest fires, droughts, and pests. Integrating climate change adaptation strategies into forest management plans is crucial for ensuring the long-term resilience of forest ecosystems. While the Act recognizes the role of communities in forest conservation, their involvement in decision-making and management processes is often limited. Empowering local communities and ensuring their meaningful participation in forest management can enhance the effectiveness and sustainability of conservation efforts.",
+   "study:afolu:introduction (0.55): Forests-based measures such as afforestation/reforestation (A/R) and reducing deforestation (RDF) are considered promising options to mitigate climate change, yet their mitigation potentials are limited by economic and biophysical factors that are largely uncertain. The range of mitigation potential estimates from integrated assessment models raises concerns about the capacity of land systems to provide realistic, cost-effective and permanent land-based mitigation. We use the Global Change Analysis Model (GCAM) to quantify the economic mitigation potential of forests-based measures by simulating a climate policy including a tax on greenhouse gas emissions from agriculture, forestry, and other land uses.",
+   "model:32:emissions-granularity-2 (0.41): We use forest mitigation supply functions computed by Favero et al. (2018), which use the Global Timber Model (GTM) to simulate the optimal management of forest land for climate change mitigation under several carbon price paths. These supply curves allow to compute the carbon sequestered by forest in each region.",
+   "barriers:sri-lanka:afolu:barriers:institutional (0.37): Barriers to climate action in Sri Lanka, agriculture, forestry and land use (AFOLU) sector, as recorded in the database. Institutional: Weak enforcement of forestry regulations and illegal logging will be incapable of reducing deforestation. There is limited coordination and cooperation among different agencies involved in agriculture and land-use. The enforcement of environmental regulations in the agricultural sector remains weak so far."
+  ]
+ },
+ {
+  "id": "r.s07.1",
+  "q": "Does less meat in our diet cut emissions?",
+  "read": {
+   "status": "ok",
+   "answer": "**The study models a diet with less meat.** Substituting fish with meat or dairy costs trillions annually, implying less meat reduces emissions. [2] The scenario includes a vegetable-based diet and less meat consumption. [3]",
+   "quotes": [
+    "Behavioural changes for climate policy: It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.",
+    "WTMBT: It is found that the substitution of fish by meat or dairy entails several trillion US dollars of additional costs annually, corresponding to increased use of pastureland, cropland, water and other factor of production.",
+    "Behavioural changes for climate policy: NDC_LTT_LIFE: Narrative: Behavioural mitigation measures in transport and building sector as mentioned in scenario 3 Change in dietary Preference: vegetable-based diet and less meat consumption; Current polices till 2030: Current Policies; Model used to apply the scenario: GCAM."
+   ],
+   "ms": 5331,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 853,
+    "output": 125
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**The study models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.** Source: Behavioural changes for climate policy: Main findings [1].",
+   "ms": 829
+  },
+  "passages": [
+   "study:study-7:checked-behaviour (0.59): The study's text does not say whether or how much this helps; the results are on its Data page. It models changes in behaviour in the EU: more buses and trains, less energy demand through renovation, and a diet with less meat.",
+   "model:66:recent-use-cases-2 (0.51): https://doi.org/10.1111/jiec.12856: Paper Title: The global economic costs of substituting dietary protein from fish with meat, grains and legumes, and dairy; Key findings: The WTM is used to analyze alternative scenarios about protein content and sources in global diets. It is found that the substitution of fish by meat or dairy entails several trillion US dollars of additional costs annually, corresponding to increased use of pastureland, cropland, water and other factor of production.",
+   "study:study-7:scenario-protocol-3 (0.48): NDC_LTT_LIFE: Narrative: Behavioural mitigation measures in transport and building sector as mentioned in scenario 3 Change in dietary Preference: vegetable-based diet and less meat consumption; Current polices till 2030: Current Policies; Model used to apply the scenario: GCAM.",
+   "study:transience-germany-case:checked-on-chemical-recycling (0.35): Chemical recycling keeps German industry competitive only if companies invest in new capacity; without it, costs rise and exports weaken. Chemical recycling does make Germany less exposed to oil price shocks, because it replaces oil-based naphtha. It does not raise electricity prices, and it saves few emissions by itself: those depend on climate policy.",
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.25): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+   "study:covid-rec:checked-on-stimulus (0.22): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic."
+  ]
+ },
+ {
+  "id": "r.g03.1",
+  "q": "What does net zero mean?",
+  "read": {
+   "status": "ok",
+   "answer": "**Net zero CO2 emissions mean balancing emitted CO2 with removed CO2 over a period.** Net zero CO2 emissions balance remaining emissions with removals over a specified time. [2]",
+   "quotes": [
+    "Net zero: Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period.",
+    "Net zero emissions: Net zero CO2 emissions are reached when remaining anthropogenic CO2 emissions are balanced by anthropogenic CO2 removals over a specified period."
+   ],
+   "ms": 2239,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 907,
+    "output": 97
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**Net zero means that people take as much greenhouse gas out of the air as they still put in.** Emissions do not have to be exactly zero, but whatever is left must be balanced [1]. Net zero CO2 counts only carbon dioxide, while net zero greenhouse gases counts the other gases too [1].",
+   "ms": 2052
+  },
+  "passages": [
+   "concept:net-zero:plain (0.97): Net zero means that people take as much greenhouse gas out of the air as they still put in. Emissions do not have to be exactly zero, but whatever is left must be balanced. Net zero CO2 counts only carbon dioxide, while net zero greenhouse gases counts the other gases too.",
+   "concept:net-zero (0.92): Net zero CO2 emissions are reached when the carbon dioxide that people emit is balanced by the carbon dioxide that people remove over a given period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, converted with a common measure. The two are not the same target, so check which one a study or a country means. At global scale, carbon neutrality means the same as net zero CO2.",
+   "glossary:net-zero-emissions:net-zero-net-zero-net-zero-emissions-net-zero-co (0.87): Net zero CO2 emissions are reached when remaining anthropogenic CO2 emissions are balanced by anthropogenic CO2 removals over a specified period. Net zero greenhouse gas emissions apply the same balance to all greenhouse gases, weighted by a metric such as GWP100.",
+   "study:transience-silesia-case:checked-on-cement-zero (0.79): Europe's cement industry can go below zero: in one study its net CO2 emissions fall from 97 million tonnes in 2025 to minus 16 million by 2050. That needs carbon capture at every kiln, and CO2 pipelines and storage built on time. The balance drops below zero because CO2 from waste biomass is captured too. The industry would use about 15% more energy.",
+   "study:net-zero:about-this-study (0.70): EU path to net zero is a study of the PARIS REINFORCE and DIAMOND projects: A multi-model analysis of EU's transition from \"Fit for 55\" in 2030 to net zero by 2050. It asks: What is the reduction of CO2 emissions from energy and industrial processes in different EU pathways to net zero?",
+   "page:checked-common-scenarios (0.74): Current policies keeps only the climate policies already in place, NDC adds countries' pledges, and net zero reaches a set end point. A baseline is the reference to compare with, and studies differ on whether it includes policies already in force. NDC scenarios follow the pledges made under the Paris Agreement, mostly for 2030. Those with LTT or LTS in the name add countries' long-term targets, often net zero around mid-century. Each study defines its own versions, so check its page before comparing two studies."
+  ]
+ },
+ {
+  "id": "x.1",
+  "q": "explain integrated assessment models to a 16 year old",
+  "read": {
+   "status": "ok",
+   "answer": "**An integrated assessment model is a computer model that combines energy, the economy, land and climate to answer questions like what changes are needed for climate targets.** It uses knowledge from the economy, energy, land use, emissions and climate in one consistent framework. [2] It takes assumptions such as population, costs and policies to work out energy use, emissions or costs. [3] Different models can show different results because they represent the economy, technologies and behaviour in different ways. [4]",
+   "quotes": [
+    "Integrated assessment model (IAM): An integrated assessment model is a computer model that puts several subjects together, such as energy, the economy, land and the climate. It helps to answer questions like: what would have to change to reach a climate target?",
+    "Integrated assessment model (IAM): An integrated assessment model combines knowledge from several domains, typically the economy, energy system, land use, emissions and climate, in one consistent framework.",
+    "Models: It takes assumptions, such as population, costs and policies, and works out what follows for energy use, emissions or costs.",
+    "Model intercomparison: Integrated assessment models represent the economy, technologies and behaviour in different ways (for example optimisation versus simulation, level of technology detail, cost and resource assumptions), so the same scenario can produce different results."
+   ],
+   "ms": 3193,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 771,
+    "output": 184
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**An integrated assessment model (IAM) is a computer program that combines energy, economy, land use, and climate knowledge into one framework.** It works out what changes are needed to reach climate targets, based on assumptions [1].",
+   "ms": 2072
+  },
+  "passages": [
+   "concept:integrated-assessment-model:plain (0.60): An integrated assessment model is a computer model that puts several subjects together, such as energy, the economy, land and the climate. It helps to answer questions like: what would have to change to reach a climate target? It does not predict the future, it works out what follows from a set of assumptions.",
+   "glossary:integrated-assessment-model-iam:integrated-assessment-model-integrated-assessmen (0.57): An integrated assessment model combines knowledge from several domains, typically the economy, energy system, land use, emissions and climate, in one consistent framework. IAMs produce scenarios that are conditional on their assumptions, not predictions.",
+   "concept:integrated-assessment-model (0.60): An integrated assessment model combines knowledge from two or more fields in one framework. Models used for climate mitigation may represent sectors such as energy and land use, the links between them, the economy as a whole, the greenhouse gas emissions that result, and a simplified climate system. Detailed process models follow technologies and sectors closely. Cost-benefit models weigh the cost of cutting emissions against the damage avoided.",
+   "page:checked-what-is-iam (1.00): An integrated assessment model links the economy, energy, land use, emissions and climate in one framework to explore climate policy. It takes assumptions, such as population, costs and policies, and works out what follows for energy use, emissions or costs. IAM PARIS documents 70 models, including energy-system and economic models that cover only part of that picture.",
+   "glossary:model-intercomparison:model-intercomparison-model-comparison-why-model (0.47): Integrated assessment models represent the economy, technologies and behaviour in different ways (for example optimisation versus simulation, level of technology detail, cost and resource assumptions), so the same scenario can produce different results. Running several models on harmonised scenarios (model intercomparison) shows which results are robust across models and which depend on a model's structure.",
+   "concept:model-comparison (0.38): In a model intercomparison, several models run the same set of scenarios so that their results can be compared. It is one of the established ways of evaluating integrated assessment models. It helps to link the behaviour of a model to its results, and shows which findings hold across different kinds of model. Agreement between models is not proof, because models can share the same assumptions. Several studies on IAM PARIS are comparisons of this kind."
+  ]
+ },
+ {
+  "id": "x.3",
+  "q": "can i put this chart in a client report, commercial use",
+  "read": {
+   "status": "ok",
+   "answer": "**Yes. You can reuse the chart with attribution under CC BY 4.0.** You can put the chart as a picture on your page. [2] Cite the study as your source for the chart. [3]",
+   "quotes": [
+    "Contact: The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0.",
+    "Studio: The site offers no embed code for charts, but you can put one on your page as a picture.",
+    "Results: Open the study's Documents page and copy the reference under “Cite this study”."
+   ],
+   "ms": 2625,
+   "why": [
+    "The form says “yes”, the second reading “yes”."
+   ],
+   "tokens": {
+    "input": 745,
+    "output": 121
+   }
+  },
+  "write": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 1946
+  },
+  "passages": [
+   "page:checked-licence (0.91): The full dataset on Zenodo is CC BY 4.0, so you may reuse it if you credit it; most study pages state no licence of their own. The six TRANSIENCE studies also say on their pages that charts and text may be reused with attribution under CC BY 4.0. For text or figures of any other study, and for the platform as a whole, the site states no licence and has no terms page. Ask the team before you republish those.",
+   "page:checked-chart-image (0.60): In the Studio, choose Download figure and pick PNG, JPEG or SVG. You can size it for a slide, a paper or a poster. SVG stays editable in Illustrator, Inkscape or Figma.",
+   "page:checked-embed-chart (0.60): The site offers no embed code for charts, but you can put one on your page as a picture. In the Studio, choose Download figure and pick PNG, JPEG or SVG. To let readers explore the chart, link to a public folder in the Studio. Name the study as your source.",
+   "page:checked-cite (0.64): Open the study's Documents page and copy the reference under “Cite this study”. A peer-reviewed study is cited through its paper, any other through its page on IAM PARIS. For the whole dataset, cite the IAM PARIS Scenario Database on Zenodo, DOI 10.5281/zenodo.20341793.",
+   "page:checked-private-charts (0.61): Only you and the site's administrators can see a private folder and the charts in it. Folders start private. Anyone with the link can open a folder once you make it public. Without signing in, your folders stay in your own browser.",
+   "page:checked-own-data-chart (0.52): The Studio can draw charts from your own files or from pasted data. Signed in, you can pick a file that you or your team uploaded. Without an upload, paste records as JSON in the site's data format. Each chart has one source, so to compare with a study, put two charts on the same board."
+  ]
+ },
+ {
+  "id": "x.5",
+  "q": "how can I buy emission allowances",
+  "read": {
+   "status": "empty",
+   "answer": "(nothing)",
+   "ms": 566,
+   "why": [
+    "The form says “no”, the second reading “no”."
+   ],
+   "tokens": {
+    "input": 928,
+    "output": 30
+   }
+  },
+  "write": {
+   "status": "ok",
+   "answer": "**You can buy emission allowances through auctions or trading.** The EU ETS requires companies to hand in enough allowances to cover their emissions each year, or pay heavy fines [1].",
+   "ms": 1806
+  },
+  "passages": [
+   "concept:emissions-trading-system (0.61): The EU Emissions Trading System works by cap and trade. The cap limits the total greenhouse gases that the covered installations and operators may emit, and it is lowered every year. It is expressed in allowances. One allowance gives the right to emit one tonne of CO2 equivalent. Allowances are sold in auctions and can be traded. Each year, companies must hand in enough allowances to cover their emissions, or pay heavy fines.",
+   "glossary:emissions-trading-system-ets:ets-emissions-trading-emissions-trading-system-e (0.53): An emissions trading system caps total emissions from covered sectors and lets participants trade emission allowances, so a market price for emissions emerges. The EU Emissions Trading System (EU ETS) is the largest example.",
+   "concept:emissions-trading-system:plain (0.44): In an emissions trading system, a government sets a limit on total emissions and hands out or sells permits up to that limit. Companies that pollute less can sell permits to companies that pollute more. The limit gets lower over time, so emissions have to fall.",
+   "study:energy-systems:how-does-citizen-participation-in-the-power-sect-21 (0.28): Under the “Fragmented World” narrative, results show extremely high variable system costs, especially in the Gas-dependency case, due to the increase of gas and CO2 emission allowance prices. The following figure depicts the total cost of electricity supply in the Greek power sector over the period 2024-2050 for the “Familiar World”, “Unified World”, and “Fragmented World” narratives. Under the “Familiar World” narrative, results show that the complete phaseout of fossil fuels leads to decarbonization in the power sector in 2040, while, under the “Unified World” narrative, decarbonization in the power sector is achieved after 2035.",
+   "study:ndcs-impacts:checked-on-pledges-buildings (0.26): National climate pledges cut CO2 emissions from buildings and homes by 12% to 17% in 2030, compared with current policies. The low figure is from the model GCAM, the high one from PROMETHEUS. If countries also keep their long-term targets, the cut reaches 31% to 39% in 2050.",
+   "study:covid-rec:checked-on-stimulus (0.25): Green recovery packages that do most for jobs and emissions put over half of their money into solar power and over a tenth into onshore wind. The rest depends on the country, on whether jobs or emissions come first, and on the model. In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic."
+  ]
+ }
+]

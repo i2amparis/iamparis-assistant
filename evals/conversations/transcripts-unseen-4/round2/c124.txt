@@ -1,0 +1,40 @@
+c124 PhD student on /models
+
+1> which models on here are open source?
+  want: A list of models with public code (such as GCAM, OSeMOSYS, MUSE, CLEWs, MARIO, WILIAM), or a clear way to find them; no closed model claimed as open.
+[answer 8ms] **Several documented models describe themselves as open source, among them OSeMOSYS, Euro-Calliope, OPEN-PROM and OMNIA.** TIMES-GEO, OnSSET and CLEWs say so too. Each model's page describes its access and licence where its team gave them.
+  sources: OSeMOSYS | Euro-Calliope | Models
+  next: What is OSeMOSYS? | Which model should I use?
+  read as: (fixed route) focus:Models, answer:open-models
+
+2> which of those cover land use as well
+  want: Narrows the list just given to those covering agriculture, forestry and land use (GCAM and MUSE at least are recorded so).
+[answer 2400ms] **32 models on IAM PARIS cover land use, GCAM, TIAM-Grantham, MUSE, OSeMOSYS and E4SMA-EU-TIMES 1.0 among them.** This is read from what the modelling teams recorded in the model catalogue [1]; a model can do more than its record says.
+  cards: GCAM (/models/30); TIAM_Grantham (/models/59); MUSE (/models/45); OSeMOSYS (/models/52); E4SMA-EU-TIMES 1.0 (/models/20); NEMESIS 5.0 (/models/47)
+  sources: Models
+  next: Compare the first two {Compare GCAM and TIAM_Grantham} | What is GCAM? | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Models, search:What does the site have on it?, asked:which of those cover land use as well, plan:list_models, asked:which of those cover land use as well,
+
+3> what's the difference between GCAM and MUSE
+  want: A real comparison: both partial equilibrium and global; GCAM dynamic-recursive with land, water and climate, MUSE agent-based energy system. Not two unrelated descriptions only.
+[answer 1463ms] **GCAM and MUSE are different kinds of model: Partial equilibrium and Energy System.** Both cover Energy sources, Energy transformation, Energy storage and Industry. Only GCAM is documented as covering Behavioural changes, Modal shifts and F-gases [1].
+  table:  , GCAM , MUSE // Type , Partial equilibrium , Energy System // Developed by , Joint Global Change Research Institute , Grantham // Projects , PARIS REINFORCE, NDC ASPECTS, IAM COMPACT , PARIS REINFORCE, IAM COMPACT // Geography , The GCAM core represents the entire world, but it is constructed with different levels of resolution for each of these different systems. , The MUSE-Global model covers the entire world, via twenty-eight regions, as shown in the following table: // Sectors , 7 of 7 topics covered , 7 of 7
+  sources: GCAM | MUSE
+  actions: Compare on the Models page /models
+  next: Compare their results {Compare CO2 emissions in the EU from GCAM and MUSE} | What data does IAM PARIS have?
+  read as: (fixed route) focus:GCAM and MUSE, search:What does the site have on it?, asked:what's the difference between GCAM and MUSE, plan:model, tool:model
+
+4> has MUSE been used in any study I can look at
+  want: Names a study with MUSE, for example Post-Glasgow targets, with a link.
+[answer 1901ms] **MUSE is used in 3 studies on IAM PARIS.** 
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions); Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  next: What is MUSE? | What does MUSE cover? | CO2 emissions in the EU from MUSE
+  read as: (fixed route) focus:MUSE, search:What does the site have on it?, asked:has MUSE been used in any study I can look at, plan:model, tool:model
+
+5> And where do I get the code?
+  want: The MUSE repository link (github.com/EnergySystemsModellingLab/MUSE_OS), not GCAM's.
+[answer 1538ms] **The source code of MUSE is at https://github.com/EnergySystemsModellingLab/MUSE_OS.** This is what the model page records [1].
+  cards: MUSE (/models/45)
+  sources: MUSE | MUSE source code
+  next: Which studies use MUSE? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:MUSE, search:What does the site have on it?, asked:Where can I get the code for MUSE?, plan:model, tool:model

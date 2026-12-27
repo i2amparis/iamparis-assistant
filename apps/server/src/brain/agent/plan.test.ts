@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Conversation, Focus, Reply } from "../../shared/types.ts";
-import { invented, plan, planMessage, planPrompt, repair, settle, type PlanInput, type ToolName } from "./plan.ts";
+import { invented, merged, plan, planMessage, planPrompt, repair, settle, type PlanInput, type ToolName } from "./plan.ts";
 
 const said = (q: string, a: Partial<Reply>): Conversation["messages"] => [
   { id: "u", role: "user", text: q },
@@ -20,6 +20,26 @@ describe("what the model reads", () => {
     expect(message).not.toContain("A long body");
     expect(message.endsWith("M: and Spain?")).toBe(true);
     expect(planPrompt).not.toMatch(/—|undefined/);
+  });
+});
+
+describe("the last question with one thing changed", () => {
+  const share = "What is the share of hydrogen in transport in the EU in 2050?";
+  it.each([
+    [share, "and industry?", /hydrogen in industry in the EU in 2050/],
+    [share, "in TWh please", /transport in the EU in 2050, in TWh/],
+    ["What is the solar electricity generation in the EU in 2040?", "sorry i meant wind. and 2030 also", /wind electricity generation in the EU in 2030 and 2040/],
+    [share, "only 2030", /in the EU in 2030\?/],
+    ["What is meaning of NDC", "and LTT?", /^What does LTT mean/],
+  ])("%s | %s", (last, text, wanted) => expect(merged(last, text)).toMatch(wanted));
+  it("leaves alone what asks more than that", () => expect(merged(share, "and why is that so low in industry")).toBeUndefined());
+  it("takes the place of a repeated question", () => {
+    const conversation = talk(...said(share, { headline: "17%." }));
+    expect(repair(raw(share), input("and industry?", { conversation }))!.question).toMatch(/hydrogen in industry/);
+  });
+  it("shows the model what the numbers were", () => {
+    const conversation = talk(...said("coal", { headline: "Coal falls.", years: ["2020", "2050"], filters: { variable: ["Primary Energy|Coal"], region: ["POL"], scenario: ["PR_CurPol_CP"] } }));
+    expect(planMessage(input("and Spain?", { conversation }))).toMatch(/Shown: .*coal.*; Poland; 2020 and 2050; /i);
   });
 });
 
@@ -76,4 +96,17 @@ it("gives up on a plan that is cut off or fails, and says so", async () => {
   expect(await plan(input("hello"), async () => ({ text: '{"question": "he', model: "m" }) as never, trace)).toBeUndefined();
   expect(await plan(input("hello"), async () => { throw new Error("slow"); }, trace)).toBeUndefined();
   expect(trace.map((d) => d.outcome)).toEqual(["error", "error"]);
+});
+
+describe("small changes to the last question", () => {
+  it.each([
+    ["CO2 emissions of Georgia?", "the country", "CO2 emissions of Georgia (the country)?"],
+    ["Global coal under the NDC scenario, for GCAM?", "remove the scenario filter", "Global coal, for GCAM?"],
+    ["Global coal under the NDC scenario, for GCAM?", "drop the model", "Global coal under the NDC scenario?"],
+    ["What will happen to temperatures under current policies?", "and if countries keep their promises?", "What will happen to temperatures under NDC pledges?"],
+  ])("%s then %s", (last, text, want) => expect(merged(last, text)).toBe(want));
+});
+
+it("does not take back the year that was corrected away", () => {
+  expect(merged("Nuclear in the EU in 2050?", "in 2030")).toBe("Nuclear in the EU in 2030?");
 });

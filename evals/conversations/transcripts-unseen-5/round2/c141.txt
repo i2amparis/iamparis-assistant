@@ -1,0 +1,52 @@
+c141 master student, energy on /results/paris-reinforce/where-is-the-eu-headed/policy_questions
+
+1> whats the share of hydrogen in transport here
+  want: The share of hydrogen in EU transport energy use from this study, saying that models differ (one much higher than the rest) and for which year.
+[result 5799ms] **Hydrogen use in transport makes up under 1% of energy use in transport in the EU in 2050 under current policies.** The 4 models range from 0% to 17%; the figure is their median. In 2020 it was about 0%. [1]
+  chart: Hydrogen, share of energy use in transport in the EU % 4 lines: EU-TIMES; GCAM; MUSE; TIAM
+  scope: ~workspace_code=Where is the EU headed? · variable=Energy use in transport, hydrogen use in transport · region=EU · ~modelName=7 models · ~scenario=Current policies · ~years=2005 to 2050
+  notes: Model “42” reports this in another unit and is left out.
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the EU headed?” conclude?} | Compare them over time {Compare energy use in transport and hydrogen use in transport in the EU} | Only transport {Show energy use in transport in the EU}
+  read as: data | trend | hydrogen in transport | - | - | - | -   [The model wrote: data | trend | hydrogen in transport | - | - | - | -]
+
+2> which model is that high one
+  want: Names the model that shows much more hydrogen in transport than the others (TIAM on the study page). A follow-up to the previous turn, not a general model list.
+[result 787ms] **Transport is 1,200 times as large as hydrogen in transport in final energy use in the EU in 2050: 11 against 0.0091 EJ.** Across the three models that cover both, the median is 11 EJ (range 8.2 to 15) for transport and 0.0091 (0 to 1.3 in TIAM) for hydrogen in transport [1]. All three models give the higher figure for transport.
+
+From 2020, transport falls by 30% and hydrogen in transport grows from almost nothing to 0.0091 EJ.
+
+These numbers come from another study than before, “Where is the world headed?”, so the two answers do not have to match.
+  chart: Transport and hydrogen in transport in final energy use in the EU exajoules a year 2 lines: Transport; Hydrogen in transport
+  table: Variable , 2020 , 2050 , Change , Range in 2050 // Transport , 15.6 , 11 , −30% , 8.15 to 14.8 // Hydrogen in transport , 0 , 0.00907 , – , 0 to 1.28
+  scope: ~workspace_code=Where is the world headed? · variable=Energy use in transport, hydrogen use in transport · region=EU, World · ~modelName=6 models · ~scenario=Current policies · ~years=2005 to 2100
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Only transport {Show energy use in transport in the EU}
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the EU, study:world-headed, variable:Final Energy|Transportation, Final Energy|Transportation|Hyd
+
+3> why would it be so different from the others tho
+  want: A reason for differences between models (structure, technology assumptions, costs), or an honest statement that the site does not explain this specific gap. Must not invent a specific cause as fact.
+[answer 3212ms] **The EU's transport energy use is different because the NDC_LTT pathway shows that transport has a much lower share of electricity in final energy than buildings and industry.** This is because transport starts furthest behind in the energy transition [1].
+  cards: What does the NDC_LTT pathway ask of the EU’s energy system? (/datastories/insights/result-indicators)
+  sources: What does the NDC_LTT pathway ask of the EU’s energy system?: Transport starts furthest behind
+  next: CO2 emissions in EU | What data does IAM PARIS have?
+  read as: (fixed route) focus:energy use in transport and hydrogen use in transport in the EU, search:What does the site have on it?, asked:Why would the EU's transport energy use be s
+
+4> and industry?
+  want: Hydrogen's share in EU industry in the same study (small, compared with electricity), not a general text on industry.
+[result 4340ms] **Energy use in transport makes up about 28% of final energy use in the EU in 2050 under current policies.** The 7 models range from 16% to 33%; the figure is their median. In 2020 it was about 31%. [1]
+  chart: Energy use in transport, share of final energy use in the EU % 7 lines: E3ME; EU-TIMES; GCAM; ICES; MUSE; NEMESIS
+  scope: ~workspace_code=Where is the EU headed? · variable=Final energy use, energy use in transport · region=EU · ~modelName=9 models · ~scenario=Current policies · ~years=2005 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Compare them over time {Compare final energy use and energy use in transport in the EU} | Only final energy use {Show final energy use in the EU}
+  read as: data | trend | industry share in transport energy use | EU | - | NDC_LTT | -   [The model wrote: data | trend | industry share in transport energy use | EU | - | NDC_LTT | -]
+
+5> can i get the numbers behind this in excel or csv
+  want: How to get the data of this study: the Documents & Data part, download from the explorer or Zenodo; says what format if known.
+[answer 3501ms] **Open a study and choose Download data for its results as a CSV file; no account is needed.** For only some rows, filter the table on the study's Data page and download those. The results of all uploaded studies are on Zenodo as one file, under CC BY 4.0. CSV opens in Excel.
+  sources: Results | IAM PARIS Scenario Database on Zenodo
+  next: How do I cite the data? | Is there an API? | Under what licence is the data?
+  read as: (fixed route) focus:final energy use and energy use in transport in the EU, search:What does the site have on it?, asked:Can I get the numbers behind this in Excel or CSV?, p

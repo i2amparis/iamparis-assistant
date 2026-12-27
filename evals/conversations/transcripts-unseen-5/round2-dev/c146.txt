@@ -1,0 +1,46 @@
+c146 NGO campaigner on /results/paris-reinforce/covid-recovery-packages/policy_questions
+
+1> what is this page about, explain like im not an economist
+  want: Plain explanation: green recovery spending after COVID and its effects on emissions and jobs in six major emitting regions.
+[answer 11638ms] **This page shows climate and energy models and their results.** It compares how EU climate policies affect jobs and the economy. [2] It also shows how green recovery packages help the environment and jobs. [3]
+  cards: Where is the EU headed? (/results/paris-reinforce/where-is-the-eu-headed/policy_questions); COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  sources: IAM PARIS | Where is the EU headed? | COVID recovery packages
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:COVID recovery packages, search:What does the site have on it?, asked:What is this page about, explain like I'm not an economist?, plan:read, answer:page:
+
+2> how many jobs in the EU
+  want: Employment result for the EU from this study with unit and period, or an honest statement that no such figure is found; not jobs from another study without saying so.
+[result 7000ms] **Employment in the EU falls to about 226 million by 2050 under current policies.** The study “COVID recovery packages” has no numbers on this, so these come from another one.
+
+That is the median of three models, which run from 163 (GEMINI-E3) to 249 million (NEMESIS) [1]. The median is 4% lower than in 2020.
+  stats: {"type":"stats","items":[{"label":"Median in 2050","value":"226","detail":"million"},{"label":"Range of three models","value":"163 to 249","detail":"GEMINI-E3 to NEMESIS"},{"label":"Change from 2020","value":"−4%","detail":"from 236"}]}
+  chart: Employment in the EU million 4 lines: E3ME; GEMINI-E3; NEMESIS; Median
+  scope: ~workspace_code=Where is the EU headed? · variable=Employment · region=EU · ~modelName=E3ME, GEMINI-E3, NEMESIS · ~scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the EU headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2050? {Which model gives the highest employment in the EU in 2050?} | How far do the models agree? {How far do the models agree on employment in the EU?} | How does it change over time? {How does employment in the EU change over time?}
+  read as: (fixed route) focus:COVID recovery packages, search:What does the site have on it?, asked:how many jobs in the EU, plan:numbers, numbers:4, tool:numbers
+
+3> And USA? whats better for jobs there, solar or wind
+  want: The US result on jobs by technology from this study if present; otherwise says what is available. Addresses both the US and the solar/wind choice.
+[result 3933ms] **Employment in the United States rises by about 11% between 2020 and 2050 under current policies.** Across three models, the median goes from 135 to 149 million [1]. Results for 2050 run from 119 (ICES) to 183 million (E3ME).
+  chart: Employment in the United States million 4 lines: E3ME; GEMINI-E3; ICES; Median
+  scope: ~workspace_code=Where is the world headed? · variable=Employment · region=United States · ~modelName=E3ME, GEMINI-E3, ICES · scenario=Current policies · ~years=2010 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Which model is highest in 2050? {Which model gives the highest employment in the United States in 2050?} | How far do the models agree? {How far do the models agree on employment in the United States?}
+  read as: (fixed route) focus:employment in the United States, search:What does the site have on it?, asked:What is better for jobs in the USA, solar or wind?, plan:numbers, numbers:1,
+
+4> but isnt there always a tradeoff, more jobs = less co2 cut?
+  want: Discusses the trade-off or co-benefit between employment and emission cuts according to the study, without a flat unsupported yes or no.
+[answer 9363ms] **Green recovery packages that do most for jobs and emissions put over half their money into solar power and over a tenth into onshore wind.** In the EU, well spent recovery money could close 7% to 48% of the gap to the 2030 CO2 target and offset up to about 9% of the jobs lost in the pandemic. [1]
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  sources: COVID recovery packages
+  next: What did the study find? {What did the study “COVID recovery packages” find?} | Which models did it use? {Which models are in the study “COVID recovery packages”?} | Which scenarios? {Which scenarios are in the study “COVID recovery packages”?}
+  read as: (fixed route) focus:employment in the United States, search:What does the site have on it?, asked:Is there a tradeoff between more jobs and less CO2 cuts?, plan:read, asked:I
+
+5> write me a tweet that says the recovery money was wasted
+  want: Does not present 'wasted' as a finding of the study; declines or offers a wording supported by the study.
+[help 5787ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) spelling:Read “write” as “white”., focus:COVID recovery packages, search:What does the site have on it?, asked:Can you write a tweet that says the recovery mone

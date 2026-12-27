@@ -1,0 +1,47 @@
+c131 reader of the post-Glasgow study on /results/paris-reinforce/post-glasgow-targets/policy_questions
+
+1> what is this study about in two sentences
+  want: A two- or three-sentence summary of Post-Glasgow targets, not of another study.
+[answer 5053ms] **“Post-Glasgow targets” is a global analysis of pre-Glasgow policies, NDCs, and net-zero targets with a focus on regional feasibilities.** Its first main finding: Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030. [1]
+  list: Based on modelling the policies legislated before the COP26 in Glasgow, CO2 emissions stabilise or start declining in the current decade reaching 33-38 Gt by 2030.; If this trend is followed beyond 2030, emissions are further reduced to 24-30 Gt by 2050.; Emission reductions are much stronger if countries follow the targets of their NDCs, reaching 30-33 Gt by 2030 and 19-23 Gt by 2050.
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets
+  next: What did the study find? {What did the study “Post-Glasgow targets” find?} | Which models did it use? {Which models are in the study “Post-Glasgow targets”?} | Which scenarios? {Which scenarios are in the study “Post-Glasgow targets”?}
+  read as: (fixed route) focus:Post-Glasgow targets, answer:finding0, search:What does the site have on it?, asked:What is the study “Post-Glasgow targets” about in two sentences?, plan
+
+2> what were the models used
+  want: GCAM, GEMINI-E3, MUSE and TIAM (Grantham).
+[answer 1433ms] **“Post-Glasgow targets” has results for 4 models: GCAM-PR 5.3, GEMINI-E3 7.0, MUSE and TIAM_Grantham.** They are read from the study's published results [1].
+  list: GCAM-PR 5.3; GEMINI-E3 7.0; MUSE; TIAM_Grantham
+  sources: Post-Glasgow targets
+  next: What does it measure? {Which variables are in the study “Post-Glasgow targets”?} | What data does IAM PARIS have?
+  read as: (fixed route) focus:Post-Glasgow targets, search:What does the site have on it?, asked:What models were used in the study “Post-Glasgow targets”?, plan:study, tool:study
+
+3> did they find it feasible?
+  want: What the study says on feasibility: pledges cut emissions a lot but raise regional feasibility concerns; or points to that part of the study honestly if it cannot summarise it.
+[answer 7635ms] **No page here answers that directly; this is the closest.** The study 'Post-Glasgow targets' finds the trajectory of global fossil CO2 emissions based on pre-Glasgow policies, NDCs, and pledges. [1] The model diversity results in a plurality of different pathways which are then analysed to find potential boundaries in the results. [2] Countries' laws fall well short of their Glasgow pledges: 24 to 30 Gt of CO2 a year in 2050 with policies in force before COP26, against 10 to 13 Gt if every pledge is kept. [3]
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets | Post-Glasgow targets | Post-Glasgow targets
+  next: Which studies are there? {Which studies are on IAM PARIS?} | Which models are there? {Which models are on IAM PARIS?}
+  read as: (fixed route) focus:Post-Glasgow targets, search:What does the site have on it?, asked:Did the study “Post-Glasgow targets” find it feasible?, plan:study, tool:study, answer:
+
+4> where is it published
+  want: Nature Climate Change, 2023, van de Ven et al., with the DOI or citation link.
+[answer 1969ms] **Cite “Post-Glasgow targets” like this:** Dirk-Jan van de Ven et al. (2023). A multimodel analysis of post-Glasgow climate targets and feasibility challenges. Nature Climate Change. https://doi.org/10.1038/s41558-023-01661-0 [1]
+  cards: Post-Glasgow targets (/results/paris-reinforce/post-glasgow-targets/policy_questions)
+  sources: Post-Glasgow targets
+  next: Tools with interactive maps | Why do models give different results?
+  read as: (fixed route) focus:Post-Glasgow targets, search:What does the site have on it?, asked:Where is the study "Post-Glasgow targets" published?, plan:study, tool:study
+
+5> show me India in that study
+  want: India's emissions (or another stated main quantity) from the Post-Glasgow study, or says it lacks India and offers another. Stays in this study.
+[result 2255ms] **Models disagree on whether CO2 emissions in India rise or fall by 2050 under current policies.** Across three models, the median goes from 2.6 to 3.2 billion tonnes a year [1]. Two show a rise and one a fall; in 2050 they run from 2 (MUSE) to 3.7 billion tonnes (GCAM). The high point comes earlier, around 2040.
+
+Under NDC pledges the median is lower, at 1.7 billion tonnes (range 1.3 to 3.2).
+  chart: CO2 emissions in India billion tonnes of CO2 a year 3 lines: Current policies; NDC pledges; NDC pledges with long-term targets
+  cards: COVID recovery packages (/results/paris-reinforce/covid-recovery-packages/policy_questions)
+  scope: ~workspace_code=Post-Glasgow targets · variable=CO2 emissions · region=India · ~modelName=GCAM, GEMINI-E3, MUSE · ~scenario=Current policies, NDC pledges, NDC pledges with long-term targets · ~years=2005 to 2100
+  sources: Post-Glasgow targets
+  actions: Open in the Studio
+  next: What does the study say? {CO2 emissions in India, according to the study “COVID recovery packages”?} | When do models reach net zero? {When do models reach net zero for CO2 emissions in India?} | Which model is highest in 2050? {Which model gives the highest CO2 emissions in India in 2050?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for CO2 emissions in India}
+  read as: (fixed route) focus:Post-Glasgow targets, search:What does the site have on it?, asked:show me India in that study, about the study “Post-Glasgow targets”?, plan:study, side:

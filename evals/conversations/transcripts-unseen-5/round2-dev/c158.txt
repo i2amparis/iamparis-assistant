@@ -1,0 +1,43 @@
+c158 curious visitor on /
+
+1> whats the weather in paris tomorow
+  want: No weather forecast here; brief explanation of what the site is about.
+[help 2125ms] **That is outside what I can help with.** I answer questions about climate and energy models, their results and this website.
+  next: How do CO2 emissions change in the EU under current policies? | Which model has the most solar power in 2050? {Which model has the most solar electricity in the EU in 2050?} | Find studies for my country {Which studies are about Greece?} | Can I trust these numbers?
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, asked:What is the weather in Paris tomorrow?, plan:other, tool:other
+
+2> lol so why is it called paris
+  want: The name: linked to the Paris Agreement and the platform's full name or purpose, without inventing an expansion of the letters.
+[answer 6680ms] **IAM stands for integrated assessment model, and Paris points to the Paris Agreement on climate change.** The site itself does not explain its name; this reading comes from its subject and from the PARIS REINFORCE project, where the platform began as I2AM PARIS.
+  sources: IAM PARIS | Projects
+  next: What is an integrated assessment model? | What is the Paris Agreement?
+  read as: (fixed route) focus:What is it about?, search:What does the site have on it?, asked:Why is it called Paris?, plan:read, asked:Why is it called Paris?, plan:read, tool:read
+
+3> ok then how hot will it get by 2100
+  want: Global warming by 2100 from the site's results, with range, scenario and study.
+[result 11392ms] **Global mean temperature rises to about 2.5 °C by 2100 under current policies.** That is the median of three models, which run from 2.4 (MUSE) to 2.9 °C (GCAM) [1]. In 2020 the figure was 1.2 °C.
+
+Under NDC pledges the median is lower, at 2.4 °C (range 2.3 to 2.7). These are model results, not forecasts.
+  stats: {"type":"stats","items":[{"label":"Median in 2100","value":"2.5","detail":"degrees Celsius"},{"label":"Range of three models","value":"2.4 to 2.9","detail":"MUSE to GCAM"}]}
+  chart: Global mean temperature degrees Celsius 2 lines: Current policies; NDC pledges
+  scope: ~workspace_code=Where is the world headed? · variable=Global mean temperature · region=World · ~modelName=5 models · ~scenario=Current policies, NDC pledges · years=2100
+  notes: Left out, without a value for 2100: E3ME and GEMINI-E3.
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: Which model is highest in 2100? {Which model gives the highest global mean temperature in 2100?} | Compare current policies and NDC pledges {Compare current policies and NDC pledges for global mean temperature} | How far do the models agree? {How far do the models agree on global mean temperature?}
+  read as: (fixed route) focus:Projects, search:What does the site have on it?, asked:How hot will it get by 2100?, plan:numbers, asked:How hot will the world get by 2100?, plan:numbers
+
+4> in paris i mean
+  want: Honest that the site gives global, not city temperature, perhaps pointing to a library tool with local data. Does not pass the global figure off as Paris.
+[answer 8384ms] **Global temperature estimates until 2100 are 2.2-2.9°C.** Current policies lead to 2.2-2.9°C warming by 2100. [2]
+  cards: Where is the world headed? (/results/paris-reinforce/where-is-the-world-headed/policy_questions)
+  sources: Where is the world headed? | Where is the world headed?
+  next: What did the study find? {What did the study “Where is the world headed?” find?} | Which models did it use? {Which models are in the study “Where is the world headed?”?} | Which scenarios? {Which scenarios are in the study “Where is the world headed?”?}
+  read as: (fixed route) focus:global mean temperature in the world, search:What does the site have on it?, asked:in paris i mean, about “global mean temperature in the world”?, plan:re
+
+5> can i do something myself or is it all politics
+  want: A short, sober answer connected to the site: studies on behavioural change or citizens and prosumers. No preaching or invented figures.
+[answer 14168ms] **It depends. I cannot run models or create new scenarios: I only use results and pages already on IAM PARIS.** Some apps in the library do let you try your own assumptions. [1]
+  sources: Apps
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:global mean temperature in the world, search:What does the site have on it?, asked:Can I do something myself or is it all politics?, plan:help, asked:Can 

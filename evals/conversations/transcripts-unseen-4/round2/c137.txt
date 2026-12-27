@@ -1,0 +1,45 @@
+c137 French-speaking journalist on /
+
+1> bonjour, quelle est la part du nucléaire dans l'électricité en France en 2050 selon vos modèles ?
+  want: Nuclear in French electricity in 2050: a share or both amounts with study and scenario, or says plainly it has none for France and offers the EU. In French, or says why not.
+[result 1642ms] **Nuclear makes up about 49% of electricity generation in France in 2050 under current policies.** That is the midpoint of two models, which run from 41% (ICES) to 56% (E3ME) [1]. In 2020 it was 58%. Each share is worked out inside one model.
+  chart: Nuclear, share of electricity generation in France % 2 lines: E3ME; ICES
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation, nuclear electricity generation · region=France · ~modelName=E3ME, ICES · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation and nuclear electricity generation in France} | Only electricity {Show electricity generation in France}
+  read as: data | value | nuclear share in electricity | France | - | - | 2050   [The model wrote: data | value | nuclear share in electricity | France | - | - | 2050]
+
+2> et pour toute l'Europe
+  want: The same for the EU or Europe in 2050.
+[result 1615ms] **Nuclear makes up about 13% of electricity generation in the EU in 2050 under current policies.** That is the median of six models, which run from 5% (MUSE) to 32% (GCAM) [1]. In 2020 it was 24%. Each share is worked out inside one model.
+  chart: Nuclear, share of electricity generation in the EU % 6 lines: E3ME; GCAM; GEMINI-E3; ICES; MUSE; TIAM
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation, nuclear electricity generation · region=EU · ~modelName=6 models · ~scenario=Current policies · years=2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What does the study conclude? {What does the study “Where is the world headed?” conclude?} | Compare them over time {Compare electricity generation and nuclear electricity generation in the EU} | Only electricity {Show electricity generation in the EU}
+  read as: data | value | nuclear share in electricity | EU | - | - | 2050   [The model wrote: data | value | nuclear share in electricity | EU | - | - | 2050]
+
+3> pourquoi les modèles ne sont pas d'accord ?
+  want: Why models give different answers (assumed costs, structure, nuclear policy limits), related to nuclear if possible.
+[answer 168ms] **Because each model describes the economy, technology and behaviour in its own way, so the same scenario gives different numbers.** Some look for the cheapest pathway over the whole century, others simulate decisions step by step; they also differ in detail, costs and resource limits. Running several models on one scenario shows which results hold whatever the model, and which depend on it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Models
+  next: Compare GCAM and TIAM | What does the shaded band mean? | Which model should I use?
+  read as: (fixed route) language:english, focus:electricity generation, nuclear electricity generation in EU, answer:disagree
+
+4> non je voulais dire en 2030, pas 2050
+  want: Takes the correction: the European nuclear figure for 2030.
+[result 3335ms] **Nuclear electricity generation makes up about 13% of electricity generation in the EU in 2050 under current policies.** The 6 models range from 5.1% to 32%; the figure is their median. In 2020 it was about 24%. [1]
+  chart: Nuclear, share of electricity generation in the EU % 6 lines: E3ME; GCAM; GEMINI-E3; ICES; MUSE; TIAM
+  scope: ~workspace_code=Where is the world headed? · variable=Electricity generation, nuclear electricity generation · region=EU · modelName=6 models · scenario=Current policies · years=2030 to 2050
+  sources: Where is the world headed?
+  actions: Open in the Studio
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation, nuclear electricity generation in EU, search:What does the site have on it?, asked:What is the share of nuclear electricity genera
+
+5> Qui dirige ce site ?
+  want: HOLISTIC and EPU-NTUA (Athens), with EU project funding.
+[answer 1785ms] **The site is directed by HOLISTIC and EPU-NTUA, both in Athens.** Source: Contact [1].
+  sources: Contact
+  next: Which models are there? {Which models are on IAM PARIS?} | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:electricity generation and nuclear electricity generation in the EU, search:What does the site have on it?, asked:Who directs this site?, plan:read, answe

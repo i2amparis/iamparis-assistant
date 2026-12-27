@@ -1,0 +1,37 @@
+c127 modeller from another institute on /
+
+1> We have a new model and would like our scenario results on IAM PARIS. How does that work?
+  want: The route: an account/contact with the team, then uploading results as a file and creating a study. Links to the docs or contact.
+[answer 3386ms] **A scenario is a set of assumptions about the future; a model works out what follows from them.** The assumptions cover things such as population, growth, technology and climate policy. Each result here belongs to one model, one scenario and one study, so the same scenario can have several values, one for each model that ran it.
+  sources: IPCC AR6 Working Group III, chapter 3 | Results
+  next: What is the difference between current policies and NDC scenarios? | Are these forecasts? | What is a baseline scenario?
+  read as: platform | - | uploading scenarios | - | - | - | -   [The model wrote: platform | - | uploading scenarios | - | - | - | -]
+
+2> what format
+  want: Excel (.xlsx, .xls) or CSV up to 50 MB in the described layout (model, scenario, region, variable, unit, years), with the file format page.
+[answer 1534ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: How do I upload results? | What do the units mean?
+  read as: (fixed route) focus:Results, search:What does the site have on it?, asked:What format does the page “Results” use?, plan:help, tool:help
+
+3> it keeps failing validation, says something about the unit
+  want: Points to the file format rules and error list, says what to check about units; admits it cannot see the file or the error.
+[answer 8875ms] **No page answers that directly; the closest is from “Uploading results”.** When it doesn’t, the page says what is wrong, where (file and sheet), which columns or years are involved, and how to fix it. Nothing is written until the whole file passes. When it doesn’t, the page says what is wrong, where (file and sheet), which columns or years are involved, and how to fix it. The file format page lists every check. Server errors are not your file. [1]
+  cards: File format (/docs/file-format); Uploading results (/docs/uploading-results); Results (/results)
+  sources: Uploading results
+  next: What data does IAM PARIS have? | Which studies are there? {Which studies are on IAM PARIS?}
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:Why does the page “Results” keep failing validation, and what does it say about the unit?, pla
+
+4> can I check my file somewhere before uploading
+  want: The library's 'IAM results online validation' tool, or that the upload validates everything before it writes anything.
+[answer 1518ms] **One row for each model, scenario, region and variable with its unit, and one column for each year.** The file needs the columns Model, Scenario, Region, Variable and Unit, plus years headed by the year alone. It must be a single sheet, and columns the platform does not know are rejected. The upload page says what is wrong and how to fix it.
+  sources: File format
+  next: Which models are there? {Which models are on IAM PARIS?} | Tools with interactive maps
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:can I check my file somewhere before uploading, plan:help, tool:help
+
+5> And who can see the results once they're in?
+  want: What decides visibility: a batch not in a study is not on the study pages, public versus private folders, or roles; or says it is unsure and gives the docs/contact. No made-up guarantee of privacy.
+[answer 2070ms] **A new study starts as a draft: only editors and administrators see its results until you publish it.** Its pages are not on the site until then. To make it public, open the study in the dashboard and publish it from the Visibility panel.
+  sources: Creating a study | Uploading results
+  next: How do I add a study? | Why do models give different results?
+  read as: (fixed route) focus:Documentation, search:What does the site have on it?, asked:Who can see the results once they're in?, plan:read, asked:Who can see the results once they'r
