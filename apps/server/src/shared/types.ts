@@ -150,6 +150,8 @@ export type ResultRow = {
   variable: string;
   unit: string;
   years: Record<string, number | null>;
+  /** Values of the source that look like errors, taken out of `years`. */
+  odd?: Record<string, number>;
   workspace_code?: string;
 };
 export type Plan = {
@@ -343,6 +345,14 @@ export type Focus = {
   /** Who set it: the open page, the visitor's words, or an answer. */
   by: "page" | "visitor" | "answer";
 };
+/** Something the visitor asked to leave out, kept until they name it again or bring everything back. */
+export type Exclusion = {
+  dimension: Exclude<Dimension, "variable">;
+  /** As a visitor would name it: "China", "GCAM", "baseline". */
+  said: string;
+  /** The published names it covers; empty for a place, whose codes differ between studies. */
+  values: string[];
+};
 export type Conversation = {
   id: string;
   /** Opaque per-browser id shared with the web app; only that session can read the chat. */
@@ -356,11 +366,13 @@ export type Conversation = {
   finder?: Finder;
   pending?: Pending;
   /** The last request as one line (brain/understand.ts) and what it was about, for follow-ups. */
-  last?: { line: string; study?: string; model?: string; places?: string[]; /** The question that ranked countries, while its answer is under discussion. */ ranking?: string; /** "person", or the share asked for without its place and year: kept until another measure is asked. */ measure?: string };
+  last?: { line: string; study?: string; model?: string; places?: string[]; /** The question that ranked countries, while its answer is under discussion. */ ranking?: string; /** "person", or the share asked for without its place and year: kept until another measure is asked. */ measure?: string; /** The scope of the last answer on what the results hold (brain/availability.ts), for "which scenarios?" */ available?: { target: Dimension | "year"; filters: Filters; topic?: string; models?: string[] } };
   /** The model last described, so "who developed it?" can be answered. */
   subject?: { kind: "model"; id: string };
   /** What the conversation is about, newest last; at most five. */
   focus?: Focus[];
+  /** What every answer leaves out (brain/scope.ts). */
+  exclusions?: Exclusion[];
 };
 export type TurnInput = ({ text: string } | { token: string; option: string }) & {
   context?: PageContext;

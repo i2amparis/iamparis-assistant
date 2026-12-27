@@ -3,6 +3,7 @@ import type { Conversation, Focus, Reply } from "../../shared/types.ts";
 import { judge as relevance } from "../relevance.ts";
 import { combine, freshen, fuse, makeAgent, partOf, plainNumbers, runAgent, warmAgent, withMissing } from "./run.ts";
 import { planPrompt } from "./plan.ts";
+import { tools, type Call } from "./tools.ts";
 import type { AgentInput, Evidence, NativeAnswer } from "./types.ts";
 
 // The rows and the reading have tests of their own; here only what is done with them.
@@ -132,6 +133,20 @@ describe("what is missing", () => {
   it("is admitted when nothing was found", async () => {
     const { input } = setting("who invented the zebra crossing in towns", { plans: [plan("Who invented the zebra crossing?", ["read"])] });
     expect((await runAgent(input))?.reply.headline).toBe("I could not find an answer to that on IAM PARIS.");
+  });
+});
+
+describe("models and studies with results", () => {
+  it.each(["list_models", "list_studies"] as const)("%s reads them from the results, not from the pages", async (tool) => {
+    const { input } = setting("");
+    const rows = [["gcam", "GRC"], ["e3me", "Greece"]].map(([modelName, region]) => ({ workspace_code: "world-headed", modelName, scenario: "S", region, variable: "Emissions|CO2", unit: "Mt CO2/yr", years: { "2030": 1 } }));
+    const rowsOf = (f: Record<string, string[] | undefined>) => rows.filter((r) => Object.entries(f).every(([d, v]) => !v || v.includes(r[d as keyof typeof r] as string)));
+    Object.assign(input.api, { distinct: async (d: "region", f: object) => [...new Set(rowsOf(f as never).map((r) => r[d]))], rows: async (f: object) => rowsOf(f as never) });
+    const question = tool === "list_models" ? "Which models have results for Greece?" : "Which studies have results for Greece?";
+    const found = await tools[tool]({ question, text: question, about: "", found: [] } as unknown as Call, input);
+    const reply = (found.reply as { reply: Shown }).reply;
+    expect(reply.headline).toMatch(tool === "list_models" ? /^2 models have published results for Greece: / : /^1 study has published results for Greece: “Where is the world headed\?”/);
+    expect(input.native).not.toHaveBeenCalled();
   });
 });
 

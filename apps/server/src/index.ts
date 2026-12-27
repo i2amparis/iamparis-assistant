@@ -3,9 +3,10 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { createApp } from "./app.ts";
 import { warmUp } from "./brain/warm.ts";
 import { openStore } from "./db/store.ts";
+import { cleanResults } from "./tools/clean.ts";
 import { liveResults } from "./tools/results.ts";
 const store = openStore(process.env.DATABASE_PATH || "../../data/conversations.db");
-const results = liveResults();
+const results = cleanResults(liveResults());
 const app = createApp(store, results);
 app.use("/*", serveStatic({ root: "../web/dist" }));
 const server = serve({

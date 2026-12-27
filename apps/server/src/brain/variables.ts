@@ -21,7 +21,8 @@ const sources: [RegExp, string][] = [
   [/\boffshore wind\b/, "Wind|Offshore"],
   [/\bonshore wind\b/, "Wind|Onshore"],
   [/\b(wind|windmills?|wind turbines?)\b/, "Wind"],
-  [/\b(solar|pv|photovoltaics?)\b/, "Solar"],
+  [/\b(solar[- ]pv|pv|photovoltaics?)\b/, "Solar|PV"],
+  [/\bsolar\b/, "Solar"],
   [/\bnuclear\b/, "Nuclear"],
   [/\b(hydro|hydropower|hydroelectric\w*)\b/, "Hydro"],
   [/\bgeothermal\b/, "Geothermal"],
@@ -29,7 +30,7 @@ const sources: [RegExp, string][] = [
   [/\b(coal|lignite)\b/, "Coal"],
   [/\b(oil|petroleum)\b/, "Oil"],
   [/\b(natural gas|fossil gas|gas|lng)\b/, "Gas"],
-  [/\b(renewables?|clean energy)\b/, "Non-Biomass Renewables"],
+  [/\b(renewables?|(clean|green) (energy|electricity|power))\b/, "Non-Biomass Renewables"],
   [/\b(fossil|fossils)\b/, "Fossil"],
 ];
 const sectors: [RegExp, string][] = [
@@ -37,6 +38,7 @@ const sectors: [RegExp, string][] = [
   [/\b(passenger|cars?|vehicles?)\b/, "Transportation|Passenger"],
   [/\b(transport\w*|mobility|traffic|aviation)\b/, "Transportation"],
   [/\b(industr\w+|manufacturing|factories)\b/, "Industry"],
+  [/\bresidential(,| and| &|[-\/])? ?commercial\b/, "Residential and Commercial"],
   [/\b(residential|households?|homes?|housing)\b/, "Residential and Commercial|Residential"],
   [/\b(commercial|services sector)\b/, "Residential and Commercial|Commercial"],
   [/\b(buildings?|heating)\b/, "Residential and Commercial"],
@@ -73,7 +75,76 @@ export function enrich(topic: string, text: string): string {
   return [topic, ...extra].join(" ");
 }
 
-/** The variables a topic can mean, best first; empty when no part of it is recognised. */
+/** CO2 that is caught or put away: the opposite of emissions. */
+const takesCarbon = (t: string) => /\b(ccu?s|beccs|captur\w*|sequest\w*|carbon (capture|storage|removals?))\b/.test(t) || (/\b(stor(e[ds]?|age|ing)|buried|underground|removals?)\b/.test(t) && /\b(co2|carbon)\b/.test(t));
+/** The noun, not "how do land-use emissions change". */
+const landChange = /\bland[- ]use[- ]changes?\b(?!\s+(from|between|over|since|by)\s+(19|20|21)\d\d)|\blulucf\b/;
+/** "CO2 without land use" is about everything else. */
+const landless = /\b(excl(?:uding|\.)?|without|not counting|leaving out|except|minus)(?: the| any| emissions from)? (land[- ]use(?:[- ]changes?)?|lulucf|afolu)\b/;
+const products = /\b(steel|cement|ammonia|aluminium)\b/;
+const energyMade = /\benergy (production|output|produced|made|extraction)\b|\b(production|output) of energy\b/;
+const plainTopic = (topic: string) => topic.toLowerCase().replace(/₂/g, "2").replace(/carbon dioxide/g, "co2");
+
+/**
+ * Whether a variable is something else than the topic names: all CO2 for CO2 stored, the coal burned
+ * for the electricity made from it. Read from the parts of both, so it holds for any combination.
+ * The idea, that a specific quantity never becomes a wider one, is that of `specific_variable_request`
+ * in iam-data-chatbot (canonical_aliases.py).
+ */
+export function swaps(topic: string, path: string): boolean {
+  const t = plainTopic(topic);
+  if (t.trim() === path.toLowerCase()) return false;
+  const says = (p: RegExp) => p.test(t);
+  const lacks = (p: RegExp) => !p.test(path);
+  if (says(/\b(price|tax|costs?|investments?|invest\w*|employment|jobs?|gdp|population|temperature|warming|concentrations?|forcing|imports?|exports?|factor|intensity)\b/)) return false;
+  const source = first(sources, t.replace(/\b(f-?|fluorinated |greenhouse |kyoto )gas(es)?\b/g, ""));
+  const sector = first(sectors, t);
+  const gas = first(gases, t);
+  const electric = /\b(electric\w*|power)\b/.test(t) || (Boolean(source) && /\b(generat\w+|fired)\b/.test(t));
+  if (says(/\bdirect air capture|\bdac+s?\b/)) return lacks(/Direct Air/);
+  if (takesCarbon(t)) {
+    if (says(/\bbeccs\b/) || (source === "Biomass" && !says(/\bfrom (coal|gas|fossil)/))) return lacks(/Biomass/) || lacks(/CCS|Capture|Removal|Storage/);
+    if (says(/\bremov(als?|ed)\b/) && !says(/\bccu?s\b/)) return lacks(/Removal|^Carbon Sequestration$/);
+    if (says(/\bstor(e[ds]?|age|ing)\b|\bunderground\b/) && !says(/\bcaptur/)) return lacks(/CCS|Storage/);
+    return lacks(/CCS|Capture|Storage/);
+  }
+  const emissions = Boolean(gas) || says(/\b(emissions?|emit\w*|co2|carbon)\b/);
+  if (emissions) {
+    if (!/Emission/.test(path)) return !/^(Temperature|Policy|Price|Carbon Intensity)/.test(path);
+    if (gas ? !path.includes(gas) : says(/\bco2\b/) && lacks(/CO2/)) return true;
+    if (landless.test(t)) return lacks(/Energy and Industrial Processes$/);
+    if (landChange.test(t)) return lacks(/Land-Use Change|LULUCF/);
+    if (products.test(t) && !says(/\bstud(y|ies)\b/)) return lacks(new RegExp(products.exec(t)![1].slice(0, 5), "i"));
+    if (sector) return lacks(sector === "AFOLU" ? /AFOLU|Land|LULUCF|Agricult|Deforest/ : sector === "Waste" ? /Waste/ : sector.startsWith("Residential") ? /Residential|Commercial|Buildings?/ : new RegExp(sector.split("|")[0].slice(0, 7)));
+    if (electric || (source && ["Coal", "Gas", "Oil", "Fossil"].includes(source))) return lacks(/Electric|Power|Coal|Gas\b|Oil|Fossil/);
+    if (says(/\bindustrial processes\b/)) return lacks(/Industrial Processes/);
+    if (says(/\benergy\b/)) return lacks(/Energy/);
+    // All CO2 is not the part of it that comes from energy.
+    return /\|(Energy|AFOLU|Industrial Processes|Waste|Electricity)\b/.test(path);
+  }
+  if (says(/\b(additions?|new|added)\b/) && says(/\bcapacity\b/) && lacks(/Additions/)) return true;
+  if (says(/\bcapacity\b/) && (source || electric) && lacks(/Capacity/)) return true;
+  if (says(/\b(pv|photovoltaics?)\b/) && lacks(/PV/)) return true;
+  for (const kind of ["primary", "secondary", "final"]) if (t.includes(`${kind} energy`) && !path.toLowerCase().startsWith(`${kind} energy`)) return true;
+  if (energyMade.test(t) && !source && !electric) return lacks(/^Primary Energy\|Production/);
+  // "Secondary energy" on its own is all of it.
+  const whole = /^(?:total |global |world )?(primary|secondary|final) energy(?: use| demand| supply| consumption)?$/.exec(t.trim())?.[1];
+  if (whole) return path.toLowerCase() !== `${whole} energy`;
+  if (says(/\b(hydrogen|h2)\b/)) return lacks(/Hydrogen/) || (says(/\b(produc\w+|generat\w+|made|make)\b/) ? /^Final/.test(path) : says(/\b(demand|consum\w*|use)\b/) && /^Secondary/.test(path));
+  if (sector && !["AFOLU", "Waste"].includes(sector) && /^(Final|Primary|Secondary) Energy/.test(path))
+    return lacks(sector.startsWith("Residential") ? /Residential|Commercial|Buildings?/ : new RegExp(sector.split("|")[0].slice(0, 7))) || (sector === "Residential and Commercial" && /Commercial\|(Residential|Commercial)\b/.test(path) && !says(/\bheating\b/)) || (electric && lacks(/Electric/));
+  if (source && /^(Final|Primary|Secondary) Energy/.test(path)) {
+    const name = { "Non-Biomass Renewables": /Renewable/, Biomass: /Biomass|Bio/, Fossil: /Fossil/ }[source] ?? new RegExp(source.split("|").at(-1)!);
+    if (lacks(name)) return true;
+    if (electric) return lacks(/Electricity/);
+    // Fuel that is burned is not the electricity some of it turns into.
+    return ["Coal", "Oil", "Gas", "Biomass", "Fossil"].includes(source) && /Electricity/.test(path);
+  }
+  if (electric && says(/\b(demand|consum\w*|use|need)\b/)) return /^Secondary|^Primary/.test(path) || lacks(/Electric/);
+  return electric && lacks(/Electric/);
+}
+
+/** The variables a topic can mean, best first; empty when no part of it is recognised. The last ones can be wider: `swaps` tells. */
 export function candidatePaths(topic: string): string[] {
   const t = topic
     .toLowerCase()
@@ -83,7 +154,8 @@ export function candidatePaths(topic: string): string[] {
   // The gas in "F-gas emissions" is no fuel.
   const source = first(sources, t.replace(/\b(f-?|fluorinated |greenhouse |kyoto )gas(es)?\b/g, ""));
   const sector = first(sectors, t);
-  const electric = /\b(electric\w*|power)\b/.test(t);
+  // "Coal-fired generation" is electricity made from coal, not the coal.
+  const electric = /\b(electric\w*|power)\b/.test(t) || (Boolean(source) && /\b(generat\w+|fired)\b/.test(t));
   const hydrogen = /\b(hydrogen|h2)\b/.test(t);
   const has = (p: RegExp) => p.test(t);
 
@@ -98,14 +170,16 @@ export function candidatePaths(topic: string): string[] {
   if (has(/\b(temperature|warming|degrees?|1\.5|2 ?°?c)\b/)) return ["Temperature|Global Mean"];
   if (has(/\b(forcing)\b/)) return ["Forcing"];
   if (has(/\bconcentrations?\b/)) return [`Concentration|${gas && gas !== "Kyoto Gases" ? gas : "CO2"}`];
-  if (has(/\bpopulation|inhabitants|how many people\b/)) return ["Population"];
-  if (has(/\b(direct air capture|dac+s?)\b/)) return ["Carbon Sequestration|Direct Air Capture"];
-  if (has(/\b(beccs)\b/)) return ["Carbon Sequestration|CCS|Biomass", "Carbon Sequestration|CCS"];
-  if (source === "Biomass" && has(/\b(ccu?s|captur\w*|sequest\w*)\b/)) return ["Carbon Sequestration|CCS|Biomass", "Carbon Sequestration|CCS"];
-  if (has(/\b(ccu?s|carbon capture|carbon storage|captured|sequestration|carbon removal)\b/))
-    return ["Carbon Sequestration|CCS", "Carbon Sequestration"];
+  if (has(/\bpopulation|inhabitants|(how many|number of) people\b/)) return ["Population"];
+  if (has(/\b(direct air capture|dac+s?)\b/)) return ["Carbon Sequestration|Direct Air Capture", "Carbon Capture|Direct Air Capture"];
+  if (has(/\b(beccs)\b/)) return ["Carbon Sequestration|CCS|Biomass", "Carbon Capture|Geological Storage|Biomass", "Carbon Sequestration|CCS"];
+  if (source === "Biomass" && (takesCarbon(t) || has(/\bremovals?\b/))) return ["Carbon Sequestration|CCS|Biomass", "Carbon Capture|Biomass", "Carbon Capture|Geological Storage|Biomass", "Carbon Sequestration|CCS"];
+  if (has(/\bremov(als?|ed)\b/) && !has(/\bccu?s\b/)) return ["Carbon Removal", "Carbon Sequestration", "Carbon Sequestration|CCS"];
+  // What is caught can also be used; what is stored cannot.
+  if (takesCarbon(t)) return ["Carbon Sequestration|CCS", "Carbon Capture|Geological Storage", "Carbon Capture", "Carbon Sequestration"];
   if (has(/\b(prices?|tax|cost of carbon|carbon cost)\b/)) {
     if (has(/\b(carbon|co2|emissions?|ets)\b/) || has(/\btax\b/)) return ["Price|Carbon"];
+    if (source === "Solar|PV") return ["Capital Cost|Electricity|Solar|PV", "Capital Cost|Electricity|Solar"];
     if (source === "Solar" || source === "Wind") return [`Capital Cost|Electricity|${source}`, `Capital Cost|Electricity|${source}|PV`, `Capital Cost|Electricity|${source}|Onshore`];
     if (electric) return ["Price|Secondary Energy|Electricity", "Price|Final Energy|Residential and Commercial|Residential|Electricity"];
     if (hydrogen) return ["Price|Secondary Energy|Hydrogen"];
@@ -144,8 +218,14 @@ export function candidatePaths(topic: string): string[] {
   const emissions = has(/\b(emissions?|emit\w*|net[- ]?zero|climate neutral\w*|decarboni[sz]\w*|carbon|co2|pollution|footprint)\b/) || Boolean(gas);
   if (emissions && !has(/\bintensity\b/)) {
     const g = gas ?? "CO2";
+    if (landless.test(t)) return [`Emissions|${g}|Energy and Industrial Processes`, `Emissions|${g}|Energy`];
     const power = electric || (source && ["Coal", "Gas", "Oil", "Fossil"].includes(source));
-    if (sector === "AFOLU") return [`Emissions|${g}|AFOLU`];
+    const made = products.exec(t)?.[1];
+    if (made) {
+      const name = made[0].toUpperCase() + made.slice(1);
+      return [`Emissions|${g}|Energy|Demand|Industry|${name}`, `Emissions|${g}|Industry|${name}`, `Emissions|${g}|Energy|Demand|Industry|Iron and ${name}`, `Emissions|${g}|Industrial Processes|${name}`, `Emissions|${g}|Energy|Demand|Industry`];
+    }
+    if (sector === "AFOLU") return [...(landChange.test(t) ? [`Emissions|${g}|AFOLU|Land|Land Use and Land-Use Change`, `Emissions|${g}|LULUCF`] : []), `Emissions|${g}|AFOLU`];
     if (sector === "Waste") return [`Emissions|${g}|Waste`, "Emissions|CH4|Waste"];
     if (sector)
       return [
@@ -187,6 +267,9 @@ export function candidatePaths(topic: string): string[] {
   if (electric)
     return has(/\b(demand|consum\w*|use|need)\b/) ? ["Final Energy|Electricity", "Secondary Energy|Electricity"] : ["Secondary Energy|Electricity"];
   if (has(/\bheat\b/)) return ["Final Energy|Heat", "Secondary Energy|Heat"];
+  // What a region produces is not what it uses. Primary energy, the nearest, counts net imports as well.
+  if (energyMade.test(t)) return ["Primary Energy|Production", "Primary Energy"];
+  if (has(/\bsecondary energy\b/)) return ["Secondary Energy"];
   if (has(/\benergy\b/))
     return has(/\bprimary|supply|total\b/) ? ["Primary Energy", "Final Energy"] : ["Final Energy", "Primary Energy"];
   return [];
@@ -206,7 +289,7 @@ const narrower: [RegExp, RegExp, string][] = [
 ];
 /** What the topic names that the variable found only contains ("aviation" in all of transport). */
 export const onlyPartOf = (topic: string, variable: string) =>
-  narrower.find(([said, path]) => said.test(topic) && !path.test(variable))?.[2];
+  narrower.find(([said, path]) => said.test(topic) && !path.test(variable) && !(/\bresidential(,| and| &)? commercial\b/i.test(topic) && /Residential and Commercial/.test(variable)))?.[2];
 
 const sectorPaths = ["Emissions|CO2|Energy|Supply|Electricity", "Emissions|CO2|Energy|Demand|Transportation", "Emissions|CO2|Energy|Demand|Industry", "Emissions|CO2|Energy|Demand|Residential and Commercial"];
 const mixSources = ["Coal", "Gas", "Oil", "Nuclear", "Hydro", "Biomass", "Wind", "Solar"];
@@ -229,6 +312,27 @@ const qualifiers: [RegExp, RegExp][] = [
 ];
 /** A word that changes what is measured and that the topic lost: "additions", "activity", "with biomass", "greenhouse gas". */
 export function restore(topic: string, text: string): string {
+  // A published path is exact as it is.
+  if (topic.includes("|") || /^(Primary|Secondary|Final) Energy$/.test(topic)) return topic;
+  const [said, own] = [plainTopic(text), plainTopic(topic)];
+  const single = splitTopics(topic).length < 2;
+  if (single && takesCarbon(said) && !takesCarbon(own) && /\b(co2|carbon)\b/.test(own) && !/\bemi(t|ss)|\bprice|\btax\b/.test(said)) return /\bremov/.test(said) ? "carbon removal" : /\bstor(e[ds]?|age|ing)\b|\bunderground\b/.test(said) && !/\bcaptur/.test(said) ? "CO2 stored" : "CO2 captured";
+  if (single && /\b(emissions?|co2|emit\w*)\b/.test(own)) {
+    const power = /\b(power|electricity)[- ](sector|generation|production|plants?|stations?)\b/.test(said) && /\b(emissions?|co2|emit\w*)\b/.test(said);
+    if (power && !/\b(power|electric\w*)\b/.test(own) && !first(sectors, own)) return `${topic} from the power sector`;
+    if (landless.test(said) && !landless.test(own)) return `${topic.replace(/\s*\b(land[- ]use|afolu|lulucf)\b/i, "")} without land use`;
+    if (landChange.test(said) && !landChange.test(own)) return "CO2 emissions from land-use change";
+  }
+  if (single && !/\b(electric\w*|power|generat\w+|capacity|emissions?|co2)\b/.test(own)) {
+    const fuel = /\b(coal|gas|oil|biomass)(?:[- ]fired)? (?:power |electricity )?generation\b|\b(?:generation|electricity) from (coal|gas|oil|biomass)\b/.exec(said);
+    if (fuel && first(sources, own)) return `electricity generation from ${fuel[1] ?? fuel[2]}`;
+  }
+  const both = /\bresidential(?:,| and| &)? commercial\b/;
+  if (both.test(said) && !both.test(own)) return /\b(residential|commercial|buildings?|homes?)\b/.test(own) ? topic.replace(/\b(residential|commercial|buildings?|homes?)\b/i, "residential and commercial") : `residential and commercial ${topic}`;
+  if (/\b(pv|photovoltaics?)\b/.test(said) && /\bsolar\b/.test(own) && !/\b(pv|photovoltaics?)\b/.test(own)) return topic.replace(/\bsolar\b/i, "solar PV");
+  if (energyMade.test(said) && /^(final |total |primary )?energy( use| demand| consumption| supply)?$/.test(own.trim()) && !/\b(final|primary) energy\b/.test(said)) return "energy production";
+  const kind = /\b(primary|final|secondary) energy\b/.exec(said)?.[1];
+  if (single && kind && /\benergy\b/.test(own) && !/\b(primary|final|secondary) energy\b/.test(own)) return topic.replace(/\benergy\b/i, `${kind} energy`);
   for (const [said, kept] of qualifiers) {
     const phrase = said.exec(text)?.[0];
     if (phrase && !kept.test(topic)) return /additions|new|added/i.test(phrase) ? `${topic.replace(/\b(capacity|generation)\b/gi, "").trim()} capacity additions` : phrase;
@@ -332,16 +436,40 @@ export function resolveVariable(topic: string, available: string[], study?: stri
   if (exact) return exact;
   const has = new Set(available);
   const options: Option[] = available.map((v) => ({ id: v, label: v }));
-  return (
-    candidatePaths(topic).find((v) => has.has(v)) ??
-    curatedPick("variable", options, topic, study)?.id ??
-    matchOption(options, topic)?.id ??
-    byWords(topic, available)
-  );
+  const same = (v?: string) => (v && !swaps(topic, v) ? v : undefined);
+  const found = candidatePaths(topic).find((v) => has.has(v) && same(v));
+  // "Steel" is published on its own inside industry here: then that is what is meant.
+  const inner = found && narrower.find(([said, path]) => said.test(topic) && !path.test(found))?.[1];
+  const own = inner && available.filter((v) => v.startsWith(`${found}|`) && v.split("|").length === found.split("|").length + 1 && inner.test(v.split("|").at(-1)!) && !/other|excl/i.test(v));
+  if (own?.length === 1) return own[0];
+  return found ?? same(curatedPick("variable", options, topic, study)?.id) ?? same(matchOption(options, topic)?.id) ?? same(byWords(topic, available));
+}
+
+/** What comes nearest when the quantity itself is not published: always named in the reply, never shown as the quantity. */
+export function nearestPaths(topic: string): string[] {
+  const list = candidatePaths(topic);
+  const t = plainTopic(topic);
+  // Nobody adds the renewables up: the largest of them, each on its own.
+  if (/\brenewables?\b/.test(t) && /\bcapacity\b/.test(t)) return ["Solar", "Wind", "Hydro"].map((s) => `Capacity|Electricity|${s}`);
+  const wider = takesCarbon(t)
+    ? ["Carbon Sequestration|CCS", "Carbon Capture"]
+    : /\b(emissions?|co2|carbon)\b/.test(t)
+      ? first(sectors, t) || /\b(electric\w*|power)\b/.test(t) ? ["Emissions|CO2|Energy", "Emissions|CO2|Energy and Industrial Processes", "Emissions|CO2"] : ["Emissions|CO2|Energy and Industrial Processes", "Emissions|CO2|Energy", "Emissions|CO2"]
+      : list.flatMap((v) => (/^(Final|Primary|Secondary) Energy|^Capacity/.test(v) ? [v.split("|").slice(0, -1).join("|")] : [])).filter((v) => v && v !== "Capacity");
+  return [...new Set([...list.filter((v) => swaps(topic, v)), ...wider])];
 }
 
 /** Several topics in one ("solar and wind electricity generation"), each a full topic. */
 export function splitTopics(topic: string): string[] {
+  // A published path names one variable, whatever words it holds.
+  if (topic.includes("|")) return topic.split(/\s+and\s+(?=[A-Z][\w ]*\|)(?!Commercial\|)/);
+  // "Residential and commercial" is one sector, "agriculture, forestry and land use" as well.
+  const one = /\bresidential(,| and| &)? commercial\b|\b(agriculture|forestry)(, forestry)?,? and (other )?(land[- ]use|forestry)\b|\benergy and industrial processes\b|\b(iron and steel|pulp and paper|capture and storage|transmission and distribution)\b/i.exec(topic)?.[0];
+  if (one) {
+    const parts = splitTopics(topic.replace(one, "\u0001"));
+    const back = parts.map((p) => p.replace("\u0001", one));
+    return back.length > 1 && back.every((p) => candidatePaths(p).length) ? back : [topic];
+  }
   const parts = topic.split(/\s+(?:and|vs\.?|versus|or|compared (?:to|with))\s+|\s*[,/]\s*/i).filter(Boolean);
   if (parts.length < 2 || parts.length > 5) return [topic];
   // "solar and wind electricity generation": the tail belongs to every part.

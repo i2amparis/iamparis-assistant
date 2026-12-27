@@ -20,15 +20,19 @@ import { buildPlan } from "../turn/analysis.ts";
 import { chartFilters, planPatch, usableChart } from "../turn/chart.ts";
 import { findData, oneUnit, studiesNamed, type Found } from "./data.ts";
 import { canAdd, changes, comes, convert, europeanUnion, goalVerdict, isCountryCode, levels, nameOf, nearestYear, perHead, perHeadUnit, placeName, rankHeads, round, shares, wholeOf, timesReached } from "./again.ts";
-import { composeInsight, type Ask } from "./insight.ts";
+import { calculate, calculationAsked, withoutCalculation, type Calculation } from "./calculate.ts";
+import { composeInsight, oddNotes, type Ask } from "./insight.ts";
 import { matchFaq, modelIndex, modelSheet, searchKnowledge, studyBrief, type Passage } from "./knowledge.ts";
 import type { Complete } from "./llm.ts";
-import { lowerFirst, modelLabel, regionLabel, scenarioName, unitName, variableName } from "./names.ts";
+import { exactNames, lowerFirst, modelLabel, regionLabel, scenarioName, unitName, variableName } from "./names.ts";
 import { pageAsked, pageAt, type SitePage } from "./pages.ts";
+import { allStudies, asksAllStudies, availabilityReply } from "./availability.ts";
+import { codesOf } from "./places.ts";
+import { bind, catalogueOf, check, codeHits, farYears, leftOut, modelHits, modelNamed, readScope, samePlace, without, withoutTitles } from "./scope.ts";
 import { noAnswer, rewrite, speaksTo } from "./rewrite.ts";
 import { smallTalk, starters } from "./talk.ts";
 import { adds, byRules, leastWord, modelsNamed, onlyScope, parseLine, lineOf, placesIn, topWord, translate, understand, yearsIn, type Request } from "./understand.ts";
-import { asksShare, candidatePaths } from "./variables.ts";
+import { asksShare, candidatePaths, nearestPaths } from "./variables.ts";
 import type { AgentInput, Retrieve, RunAgent } from "./agent/types.ts";
 import type { CompleteJson } from "./llm.ts";
 import { resolveFocus } from "./focus.ts";
@@ -192,12 +196,14 @@ export const inFull = (text: string) => text.replace(/(?<![\w'’.&-])[a-z]+(?![
 const unique = (cards: Card[]) => cards.filter((c, i) => cards.findIndex((d) => d.title === c.title) === i);
 
 /** One turn: read the message, do what it asks in code, answer first and offer what comes next. */
-export async function answerTurn(conversation: Conversation, input: TurnInput, tools: TurnTools): Promise<Reply> {
+export const answerTurn = (conversation: Conversation, input: TurnInput, tools: TurnTools): Promise<Reply> =>
+  exactNames.run(exactNames.getStore() ?? new Set(), () => turn(conversation, input, tools));
+async function turn(conversation: Conversation, input: TurnInput, tools: TurnTools): Promise<Reply> {
   const started = performance.now();
   const trace: Decision[] = [];
   /** When the oldest numbers of this turn were read, if the results service did not give them now. */
   let readAt: number | undefined;
-  const api: Results = { ...tools.api, rows: (filters) => tools.api.rows(filters, (at) => (readAt = Math.min(at, readAt ?? at))) };
+  const whole: Results = { ...tools.api, rows: (filters) => tools.api.rows(filters, (at) => (readAt = Math.min(at, readAt ?? at))) };
   const status = tools.status ?? (() => undefined);
   const typed = "text" in input ? input.text.trim() : "";
   const raw = typed && inFull(await translate(typed, tools.write, trace));
@@ -208,14 +214,30 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   // "Who is second?" after numbers is a place in their order, not an item of an earlier list.
   const heldYear = Number(conversation.last && /^data/.test(conversation.last.line) ? (parseLine(conversation.last.line)?.years.at(-1) ?? 0) : 0);
   const inOrder = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply?.kind !== "studies" && /^data/.test(conversation.last?.line ?? "") && /^\W*(and |so )*(who|which (one|country)|what)('s| is| comes| ranks)\b[\w ]*\W*$/i.test(body) && !/\b(stud(y|ies)|models?|tools?)\b/i.test(body);
-  const { text, fixes } = correctSpelling(((s: string) => (inOrder ? s : ordinal(s, conversation)))(yearsLater(body, heldYear).replace(/\bczech(?: republic|ia)?\b/gi, "Czechia").replace(/\bCP\b/g, "current policies").replace(/\bLTTs?\b/g, "long-term targets").replace(/\bclimate[- ]neutral(ity)?\b/gi, "net zero greenhouse gas emissions")));
+  const { text: heard, fixes } = correctSpelling(((s: string) => (inOrder ? s : ordinal(s, conversation)))(yearsLater(body, heldYear).replace(/\bczech(?: republic|ia)?\b/gi, "Czechia").replace(/(?<![\w-])CP(?![\w-])/g, "current policies").replace(/(?<![\w-])LTTs?(?![\w-])/g, "long-term targets").replace(/\bclimate[- ]neutral(ity)?\b/gi, "net zero greenhouse gas emissions")));
   if (fixes.length)
     trace.push({ subject: "spelling", question: `Read ${fixes.map(([a, b]) => `“${a}” as “${b}”`).join(", ")}.`, options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted" });
+  // What is to be left out is taken from the words and from the results before anything else is read.
+  const catalogue = await catalogueOf(tools.api);
+  const scope = readScope(heard, conversation.exclusions, catalogue, { inner: tools.whole, follows: /^data/.test(conversation.last?.line ?? "") });
+  const { text, exclusions } = scope;
+  conversation.exclusions = exclusions.length ? exclusions : undefined;
+  if (scope.added.length || scope.back.length)
+    trace.push({ subject: "exclusion", question: "What is left out?", options: exclusions.map((x) => ({ id: x.said, label: x.said, detail: x.values.join(", ") || undefined })), choice: exclusions.map((x) => x.said).join(", ") || "nothing", probabilities: {}, ms: 0, source: "match", outcome: "accepted", reason: scope.back.length ? `Brought back: ${scope.back.map((x) => x.said).join(", ")}.` : "The records are removed before anything is calculated." });
+  /** Whether numbers or lists of this turn were read without what is left out. */
+  let filtered = false;
+  const api = without(whole, exclusions, () => (filtered = true));
   const chart = usableChart(input.context?.chart) ? input.context.chart : undefined;
   const here = pageSubject(input.context?.path);
   const last = conversation.last;
   const before = last ? parseLine(last.line) : undefined;
   const lastDraft = conversation.draft;
+  // Models named earlier keep their exact names while they are under discussion.
+  if (before?.models.length) for (const m of lastDraft?.filters.modelName ?? []) if (before.models.some((x) => modelNamed(x, [m]))) exactNames.getStore()?.add(m);
+  /** What the words name exactly: only the numbers, and no text about them, can keep that. */
+  const numeric = candidatePaths(text).length > 0 && (placesIn(text).length > 0 || yearsIn(text).length > 0);
+  const strict = exclusions.length > 0 || codeHits(text).length > 0 || modelHits(text).some((h) => h.exact || numeric) || (numeric && studiesNamed(text).codes?.length === 1);
+  let lastFound: Found | undefined;
 
   const remember = (request: Request, extra: { study?: string; model?: string } = {}) => {
     const earlier = conversation.last;
@@ -226,6 +248,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   /** The answer to a data question, from rows that have been validated. */
   function dataReply(found: Found, request: Request, ask: Ask, extra: { simple?: boolean; question?: string } = {}): Draftless {
     conversation.draft = found.draft;
+    lastFound = found;
     remember(request, { study: found.draft.filters.workspace_code?.[0] });
     const insight = composeInsight({
       plan: found.plan,
@@ -340,9 +363,115 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return total ? `what share of ${lowerFirst(variableName(total))} is ${lowerFirst(variableName(v![0]))}` : undefined;
   }
 
-  async function data(request: Request, extra: { simple?: boolean; question?: string; ask?: Ask; as?: string; among?: string } = {}): Promise<Draftless> {
+  type DataExtra = { simple?: boolean; question?: string; ask?: Ask; as?: string; among?: string };
+  /** Numbers, held to what was named: exact models and scenario codes go in, and what the rows do not keep is said first. */
+  async function data(request: Request, extra: DataExtra = {}): Promise<Draftless> {
+    const far = extra.as ? [] : farYears(text);
+    request = bind(request, text, exclusions, !extra.as);
+    // "Compare with GCAM-PR 5.3", after numbers of gcam: the GCAM from before is the record that was shown.
+    const shown = lastDraft?.filters.modelName;
+    if (shown?.length === 1 && request.models.length > 1) request = { ...request, models: [...new Set(request.models.map((m) => (request.models.some((x) => x !== m && x !== shown[0] && modelNamed(m, [x])) && modelNamed(m, shown) ? shown[0] : m)))] };
+    lastFound = undefined;
+    const reply = await numbers(far.length ? { ...request, years: request.years.filter((y) => yearsIn(text).includes(y)) } : request, extra);
+    const found = lastFound as Found | undefined;
+    if (reply.kind !== "result" || !found) return exclusions.length && !found && reply.kind === "answer" ? ((await nothingLeft(request, extra)) ?? reply) : reply;
+    lastFound = undefined;
+    const rows = found.plan.rows;
+    const elsewhere = await inOtherStudies(request, found, extra);
+    const gaps = check({ request, years: yearsIn(text).length ? request.years : [], exclusions }, rows, found.gaps).flatMap((g) => {
+      // Those another study has are given from there; only the rest is missing.
+      const rest = g.code === "model_not_kept" && elsewhere.length ? request.models.filter((m) => g.text.includes(m) && !modelNamed(m, found.plan.filters.modelName!, request.models) && !elsewhere.some((s) => s.startsWith(`${m} gives`))) : undefined;
+      return !rest ? [g] : rest.length ? [{ ...g, text: `${joined(rest)} ${rest.length === 1 ? "has" : "have"} no results on this.` }] : [];
+    });
+    const last = Math.max(...rows.flatMap((r) => Object.entries(r.years).filter(([, v]) => v !== null).map(([y]) => Number(y))));
+    // It may have them with what is left out.
+    if (exclusions.some((x) => x.dimension !== "region")) for (const g of gaps) if (/_not_kept$/.test(g.code) && / no results | did not report /.test(g.text)) g.text = `With ${joined(exclusions.map((x) => x.said))} left out, ${g.text}`;
+    if (far.length) gaps.unshift({ code: "year_outside", text: `There are no results for ${joined(far)}: the numbers on this stop at ${last}.` });
+    trace.push({ subject: "check", question: "Do these numbers keep what was named?", options: gaps.map((g) => ({ id: g.code, label: g.text })), choice: [...new Set(gaps.map((g) => g.code))].join(", ") || "kept", probabilities: {}, ms: 0, source: "policy", outcome: gaps.length ? "none" : "accepted", reason: gaps.map((g) => g.text).join(" ") || "Places, models, scenarios, years and exclusions are those of the rows." });
+    // No figure stands in for one of a year that no model reaches.
+    if (far.length && !request.years.length)
+      return { kind: "answer", headline: gaps[0].text, text: `Models here do not go further, and nothing is estimated beyond them [1].`, sources: reply.sources?.slice(0, 1), blocks: [], followups: [say(`Show ${last}`, `${upper(request.topic || variableName(found.plan.filters.variable![0]))}${request.places.length ? ` in ${joined(request.places)}` : ""} in ${last}`), ...(reply.followups ?? []).slice(0, 2)] };
+    const same = (found.namesakes ?? []).filter((x) => x.others.length);
+    const names = same.map((x) => `${x.said} here is the model record “${x.used}”; ${joined(x.others.slice(0, 4))} ${x.others.length === 1 ? "has" : "have"} this too, in other studies.`);
+    const text2 = [...elsewhere, reply.text, ...names].filter(Boolean).join(" ");
+    return gaps.length ? { ...reply, headline: gaps.map((g) => g.text).join(" "), text: `${reply.headline} ${text2}` } : { ...reply, text: text2 };
+  }
+  /** Numbers the agent looked up itself, held to what this message names; asked again when a model or scenario was exchanged. */
+  async function heldTo(outcome: { reply: Draftless; last?: Conversation["last"]; draft?: Conversation["draft"] }): Promise<Draftless | undefined> {
+    const { reply } = outcome;
+    const line = outcome.last && parseLine(outcome.last.line);
+    if (reply.kind !== "result" || !reply.plan || !line || trace.some((t) => t.subject === "check")) return undefined;
+    const { rows, filters } = reply.plan;
+    const own = bind({ ...line, models: [], scenarios: [], places: (filters.region ?? []).length < 3 ? placesIn(text) : [], years: yearsIn(text) }, text, exclusions);
+    const gaps = check({ request: own, years: own.years, exclusions }, rows);
+    if (gaps.some((g) => g.code !== "year_outside")) {
+      const compares = /\b(compar\w+|versus|vs|against|alongside)\b/i.test(text);
+      const models = own.models.length ? [...new Set([...(compares && own.models.length === 1 && (filters.modelName ?? []).length < 3 ? filters.modelName! : []), ...own.models])] : line.models.filter((m) => modelHits([...conversation.messages.flatMap((x) => (x.role === "user" ? (x.text ?? []) : [])), text].join(" / ")).some((h) => modelNamed(h.said, [m]) || modelNamed(m, [h.said])));
+      // Scenarios that were only shown do not bind the new lookup; those somebody named do.
+      const asked = conversation.messages.flatMap((x) => (x.role === "user" ? (x.text ?? []) : [])).reverse().map((t) => bind({ ...line, models: [], scenarios: [] }, t).scenarios).find((s) => s.length);
+      const scenarios = own.scenarios.length ? own.scenarios : line.scenarios.length ? (asked ?? []) : [];
+      const goal = outcome.draft?.goal ?? text;
+      const again = await data({ ...line, models, scenarios, places: own.places.length ? own.places : line.places }, { as: goal, question: goal }).catch(() => undefined);
+      if (again && again.kind !== "error") return again;
+    }
+    trace.push({ subject: "check", question: "Do these numbers keep what was named?", options: gaps.map((g) => ({ id: g.code, label: g.text })), choice: [...new Set(gaps.map((g) => g.code))].join(", ") || "kept", probabilities: {}, ms: 0, source: "policy", outcome: gaps.length ? "none" : "accepted", reason: gaps.map((g) => g.text).join(" ") || "Places, models, scenarios, years and exclusions are those of the rows." });
+    if (gaps.length) Object.assign(reply, { headline: gaps.map((g) => g.text).join(" "), text: `${reply.headline} ${reply.text}` });
+    return undefined;
+  }
+  /** Models named together that no single study has: the figure of each missing one, from the study that has it. */
+  async function inOtherStudies(request: Request, found: Found, extra: DataExtra): Promise<string[]> {
+    const { modelName, variable, region, workspace_code } = found.plan.filters;
+    const missing = request.models.filter((m) => !modelNamed(m, modelName!, request.models));
+    if (!missing.length || missing.length === request.models.length || variable!.length > 1) return [];
+    const year = request.years.length === 1 ? request.years[0] : "2050";
+    const figure = (plan: Found["plan"]) => {
+      const at = levels(plan.rows.filter((r) => r.scenario === plan.filters.scenario![0]), "region", year)[0];
+      return at && `${round(at.value)} ${plan.rows[0].unit.replace(/\/yr\b/, " a year")} in ${year}${plan.filters.scenario![0] ? ` under ${lowerFirst(scenarioName(plan.filters.scenario![0]))}` : ""}`;
+    };
+    const out = await Promise.all(missing.map(async (m) => {
+      const codes = await Promise.all(workspaces.map(async (w) => (w.code !== workspace_code![0] && ((await api.distinct("modelName", { workspace_code: [w.code], variable }).catch(() => [] as string[])).includes(m) || !request.models.some((x) => x !== m && x.toLowerCase() === m.toLowerCase())) ? [] : [w.code])));
+      const goal = modelHits(extra.as ?? text).reduceRight((t, h) => (h.said === m ? t : t.slice(0, h.start) + t.slice(h.end)), extra.as ?? text);
+      const own = await findData({ ...request, models: [m] }, goal, api, [], { avoid: codes.flat() }).catch(() => undefined);
+      if (own?.kind !== "found" || own.gaps?.length || own.plan.filters.variable?.[0] !== variable![0] || regionLabel(own.plan.filters.region![0]) !== regionLabel(region![0])) return undefined;
+      const said = figure(own.plan);
+      return said && `${m} gives ${said}, in another study (“${studyByCode(own.plan.filters.workspace_code![0])?.title}”).`;
+    }));
+    const said = out.filter((s): s is string => Boolean(s));
+    if (!said.length) return [];
+    const here = modelName!.length === 1 ? figure(found.plan) : undefined;
+    return [...(here ? [`${modelName![0]} gives ${here} (“${studyByCode(workspace_code![0])?.title}”).`] : []), ...said, "Two studies differ in more than the model, so compare them with care."];
+  }
+  /** "Are GCAM and gcam the same?", "GCAM or GCAM-PR": which records there are and which studies they come from. */
+  async function sameModel(): Promise<Draftless | undefined> {
+    const hits = modelHits(text).filter((h) => h.ids.length);
+    if (!/\b(same|identical|differ\w*|distinct)\b/i.test(text) || candidatePaths(text).length || new Set(hits.map((h) => h.said)).size !== 2) return undefined;
+    const [a, b] = hits.map((h) => (h.ids.includes(h.said) ? [h.said, ...h.ids.filter((m) => m !== h.said && h.exact)] : h.ids));
+    if (!hits[0].ids.some((m) => hits[1].ids.includes(m)) && hits[0].said.toLowerCase() !== hits[1].said.toLowerCase()) return undefined;
+    const where = async (ids: string[]) => joined((await Promise.all(ids.map(async (m) => { const own = (await tools.api.distinct("workspace_code", { modelName: [m] }).catch(() => [])).flatMap((c) => (/^demo/.test(c) ? [] : (studyByCode(c)?.title ?? []))); return own.length ? `${m} in ${joined(own.slice(0, 4).map((t) => `“${t}”`))}` : undefined; }))).filter((s): s is string => Boolean(s)));
+    const [first, second] = [await where(a), await where(b.filter((m) => !a.includes(m)))];
+    if (!first || !second) return undefined;
+    return { kind: "answer", headline: `${hits[0].said} and ${hits[1].said} are separate records in the results, from different studies.`, text: `${first}. ${upper(second)}. They belong to one family of models, but versions and settings differ between studies, and the site does not record how; so a figure here always names its record and study.`, sources: [{ n: 1, kind: "page", title: "Results", path: "/results" }], blocks: [], followups: [say(`What is ${hits[0].said.split(/[\s_-]/)[0]}?`), say("Compare them on world CO2", `World CO2 emissions in 2050 in ${a[0]} and ${b.find((m) => !a.includes(m))}`)] };
+  }
+  /** A model that ran in a study but has no page: where its results are, not the page of another one. */
+  async function onlyResults(): Promise<Draftless | undefined> {
+    const [hit, ...more] = modelHits(text);
+    if (!hit || more.length || hit.ids.length !== 1 || modelsNamed(hit.said).some((m) => modelSheet(m)) || modelHits(`model ${hit.said}`, { models: modelIndex().map((m) => m.name), scenarios: [] }).length > 0 || !/^\W*(describe|explain|what (is|are)|what's|tell me|who (made|built|developed)|about)\b/i.test(text)) return undefined;
+    const own = (await api.distinct("workspace_code", { modelName: hit.ids }).catch(() => [])).filter((c) => !/^demo/.test(c)).flatMap((c) => studyByCode(c) ?? []);
+    if (!own.length) return undefined;
+    return { kind: "answer", headline: `${hit.ids[0]} is a model with results here, but it has no page in the model catalogue.`, text: `It was used in ${joined(own.slice(0, 4).map((s) => `“${s.title}”`))} [1]. What it covers is not documented on this site.`, sources: [{ n: 1, kind: "study", title: own[0].title, path: own[0].path }], blocks: [], followups: [say("What is that study about?", `What is the study “${own[0].title}” about?`), say("Which models have a page?", "Which models are documented?")] };
+  }
+  /** When only what was left out had results, that is the answer. */
+  async function nothingLeft(request: Request, extra: DataExtra): Promise<Draftless | undefined> {
+    const found = await findData(request, extra.as ?? text, whole, [], {}).catch(() => undefined);
+    if (found?.kind !== "found") return undefined;
+    const { variable, region, modelName } = found.plan.filters;
+    const what = `${lowerFirst(variableName(variable![0]))}${region!.length === 1 ? ` in ${placeName(region![0])}` : ""}`;
+    return { kind: "answer", headline: `Nothing is left on ${what} once ${joined(exclusions.map((x) => (x.dimension === "workspace_code" ? `“${x.said}”` : x.said)))} ${exclusions.length === 1 && !/s$/.test(exclusions[0].said) ? "is" : "are"} left out.`, text: modelName!.length < 4 ? `The results on it come from ${joined([...new Set(modelName!.map(modelLabel))])}.` : "", blocks: [], followups: [say("Leave nothing out", "Include everything again"), say("What data does IAM PARIS have?")] };
+  }
+
+  async function numbers(request: Request, extra: DataExtra = {}): Promise<Draftless> {
     if (last?.ranking && !extra.as && before?.act === "data" && lastDraft && onlyScope(text)) return rankAgain(request, last.ranking);
-    if (last?.measure && !kept && !extra.as && before?.act === "data" && lastDraft?.filters.variable?.length && (onlyScope(text) || (last.measure !== "person" && /^(and |what about |how about )*(solar|wind|coal|gas|oil|nuclear|hydro\w*|biomass|renewables)\W*$/i.test(text)))) {
+    if (last?.measure && !last.measure.startsWith("calc ") && !kept && !extra.as && before?.act === "data" && lastDraft?.filters.variable?.length && (onlyScope(text) || (last.measure !== "person" && /^(and |what about |how about )*(solar|wind|coal|gas|oil|nuclear|hydro\w*|biomass|renewables)\W*$/i.test(text)))) {
       const same = await sameMeasure(request, last.measure);
       if (same) return same;
     }
@@ -354,10 +483,21 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     }
     const continues = before?.act === "data" && request.topic.toLowerCase() === before.topic.toLowerCase();
     // "Coal use in China if countries keep their pledges" does not ask for countries.
-    const found = await findData(request, extra.as ?? text.replace(/\b(if|when|once) (all |the |most )*countries\b/i, "$1 they"), api, trace, {
+    const from = {
       study: chart?.workspace ?? (continues ? last?.study : (here.study ?? (before?.act === "study" ? last?.study : undefined))),
       previous: lastDraft,
-    });
+    };
+    const asIs = extra.as ?? text.replace(/\b(if|when|once) (all |the |most )*countries\b/i, "$1 they");
+    let found = await findData(request, asIs, api, trace, from);
+    /** What was asked for is not what is shown: the first sentence says so and names what is. */
+    let insteadOf = "";
+    if (found.kind === "missing" && (!extra.as || calc)) {
+      const near = await nearestTo(request, asIs, from);
+      if (near) [found, insteadOf] = [near.found, near.said];
+    } else if (found.kind === "found") {
+      const at = found.notices.findIndex((n) => /so this shows the closest there is\.$|^There are no separate numbers for /.test(n));
+      if (at >= 0) insteadOf = found.notices.splice(at, 1)[0].replace(/, so this (shows the closest there is|covers the whole sector)\.$/, `; the nearest is ${lowerFirst(variableName(found.plan.filters.variable![0]))}.`).replace(/^./, (c) => c.toUpperCase()).replace(/\bco2\b/g, "CO2");
+    }
     if (found.kind === "missing") {
       remember(request);
       if (found.what === "place" && found.place && found.places?.length) {
@@ -376,6 +516,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     status(`Reading ${plural(found.plan.filters.modelName?.length ?? 1, "model")}`);
     await offerable(found);
     const reply = goalReply(dataReply(found, request, extra.ask ?? request.ask ?? "trend", extra), found);
+    if (calc) return calculated(reply, found, insteadOf);
+    if (insteadOf) Object.assign(reply, { headline: insteadOf, text: `${reply.headline} ${reply.text}` });
     const WHEN = /\b(when|by what year|which year|how (soon|fast|long))\b/i;
     const TIMES = /\b(doubles?|doubled|triples?|tripled|hal(?:f|ve[sd]?))\b/i;
     // "And with the pledges" after "by when is it half" asks the same of another scenario or place.
@@ -498,6 +640,76 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return entry ? { ...reply, text: `${upper(splitHeadline(entry.definition)[0])} ${reply.text}` } : reply;
   }
 
+  /** The quantity itself is not published here: the nearest one that is, with the sentence that says so. */
+  async function nearestTo(request: Request, as: string, from: { study?: string; previous?: Draft }): Promise<{ found: Found; said: string } | undefined> {
+    for (const topic of nearestPaths(request.topic).slice(0, 4)) {
+      const found = await findData({ ...request, topic }, as, api, [], from).catch(() => undefined);
+      // Another variable of the family for this place is not what was looked for.
+      if (found?.kind !== "found" || !found.plan.filters.variable?.includes(topic)) continue;
+      const named = placesIn(request.topic).flatMap((p) => [p, ...(p === "EU" ? ["european union", "europe"] : p === "World" ? ["global", "worldwide"] : [])]);
+      const asked = request.topic.includes("|") ? lowerFirst(variableName(request.topic)) : request.topic.replace(new RegExp(`\\s*\\b(?:(?:in|for|of) )?(?:the )?(?:${named.map((p) => p.replace(/[^\p{L}\d ]/gu, ".")).join("|") || "~"})\\b`, "gi"), "").trim().replace(/₂/g, "2").replace(/\bco2\b/gi, "CO2").replace(/\b(eu|gdp|ccs|pv|dac)\b/g, (w) => w.toUpperCase());
+      const where = request.places.length ? ` for ${joined(request.places.map((p) => placeName(p)))}` : "";
+      trace.push({ subject: "quantity", question: `Is “${request.topic}” published here?`, options: [{ id: topic, label: variableName(topic) }], choice: topic, probabilities: {}, ms: 0, source: "policy", outcome: "none", reason: "Not itself, so the nearest quantity is shown under its own name." });
+      return { found, said: `There are no published results here on ${asked}${where}; the nearest is ${lowerFirst(variableName(topic))}.` };
+    }
+    return undefined;
+  }
+
+  /** The calculation this turn asks for, with its period. */
+  let calc: (Calculation & { from: number; to: number; year?: number; stated: boolean }) | undefined;
+  /** A total, an average, a growth rate, a change or a phase-out over published numbers (brain/calculate.ts). */
+  async function calculation(): Promise<Draftless | undefined> {
+    const held = before?.act === "data" && last?.measure?.startsWith("calc ") ? ({ kind: last.measure.slice(5) } as Calculation) : undefined;
+    const goesOn = held && (onlyScope(text) || /^(and |what about |how about )*(for )?(solar|wind|coal|gas|oil|nuclear|hydro\w*|biomass|renewables)\W*$/i.test(text));
+    const own = calculationAsked(text);
+    const wanted = own ?? (goesOn ? held : undefined);
+    if (!wanted || /^\W*(why|how (do|does|did|is|are|was) (you|it|this|that|the (models?|numbers?)))\b|\b(which|what|any|list|find) (of the )?(stud(y|ies)|papers?|tools?)\b/i.test(text)) return undefined;
+    const plain = withoutCalculation(text, wanted) || text;
+    // "What are cumulative emissions?" asks for a meaning.
+    if (own && !tools.request && /^\W*(what (is|are|does|do)|define|explain)\b/i.test(text) && !placesIn(text).length && !yearsIn(text).length && text.split(/\s+/).length < 8 && !before) return undefined;
+    let request = tools.request ? { ...tools.request, topic: withoutCalculation(tools.request.topic, wanted) } : await understand(plain, before, tools.write, trace);
+    // A reading that lost the quantity ("EU GDP" as CO2) does not replace the one that was named.
+    // "Under net zero" is a scenario there, not what is measured.
+    const measured = plain.replace(/\b(under|in|with|for|by) (the |a )?net[- ]zero\b[\w ]*/i, " ");
+    if (!candidatePaths(request.topic).length || (candidatePaths(measured).length && !candidatePaths(measured).some((v) => candidatePaths(request.topic).includes(v)))) {
+      const topic = candidatePaths(measured).length ? measured : before?.act === "data" && text.split(/\s+/).length <= 10 ? before.topic : "";
+      if (!topic) return undefined;
+      request = { ...request, topic };
+    }
+    if (!request.places.length && !placesIn(text).length && before?.act === "data" && text.split(/\s+/).length <= 10) request = { ...request, places: before.places };
+    const named = yearsIn(text).length ? yearsIn(text) : /\bend of (the|this) century\b/i.test(text) ? ["2100"] : goesOn ? before!.years : [];
+    const years = named.map(Number).sort((a, b) => a - b);
+    const one = years.length === 1;
+    const opens = one && (/\b(since|from|after|starting|beyond)\b/i.test(text) || years[0] <= 2020);
+    const [from, to] = years.length > 1 ? [years[0], years.at(-1)!] : one ? (opens ? [years[0], years[0] < 2050 ? 2050 : 2100] : [2020, years[0]]) : [2020, 2050];
+    const point = wanted.kind === "mean" || wanted.kind === "spread";
+    calc = { ...wanted, from, to, year: years.at(-1), stated: years.length > 0 };
+    kept = `calc ${wanted.kind}`;
+    const span = wanted.kind === "unsupported" || wanted.kind === "phase" ? named : point ? [String(years.at(-1) ?? 2050)] : Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+    return data({ ...bind(request, text, exclusions), act: "data", ask: point ? "value" : "trend", years: span }, { as: plain, question: plain });
+  }
+  /** The reply with the calculation in front; when it cannot be made, that is the first thing said. */
+  function calculated(reply: Draftless, found: Found, insteadOf: string): Draftless {
+    const { rows } = found.plan;
+    const first = insteadOf ? `${insteadOf} ` : "";
+    const sum = calculate(calc!, rows, calc!);
+    if (!sum || sum.refused) {
+      const why = sum?.headline ?? `${/^\d|s$/.test(calc!.what ?? "") ? upper(calc!.what ?? "This") : `${/^[aeiou]/.test(calc!.what ?? "") ? "An" : "A"} ${calc!.what ?? "calculation like this"}`} cannot be calculated here; these are the published numbers it would need.`;
+      return { ...reply, headline: `${first}${why}`, text: `${reply.headline} ${reply.text}` };
+    }
+    const period = calc!.stated || calc!.kind === "phase" ? "" : calc!.kind === "mean" || calc!.kind === "spread" ? " No year was named, so this is for 2050." : ` No period was named, so this is for ${calc!.from} to ${calc!.to}.`;
+    const [lead, ...rest] = sum.text.split("\n\n");
+    const blocks = (reply.blocks ?? []).filter((b) => b.type !== "stats");
+    return {
+      ...reply,
+      headline: insteadOf || sum.headline,
+      text: [`${insteadOf ? `${sum.headline} ` : ""}${lead}${period}`, ...rest].join("\n\n"),
+      blocks: sum.items.length ? [{ type: "stats", items: sum.items }, ...blocks] : blocks,
+      notes: [...new Set([...sum.notes, ...oddNotes(rows), ...found.notes])],
+      followups: calc!.kind === "phase" && /^Not by/.test(sum.headline) ? [say("Which scenario gets closest?"), ...(reply.followups ?? [])] : reply.followups,
+    };
+  }
+
   /** Scenarios a study lists but has no numbers for here are not offered as a choice. */
   async function offerable(found: Found): Promise<void> {
     await Promise.all((["scenario", "modelName"] as const).map(async (d) => {
@@ -572,8 +784,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     const flat = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim();
     const title = own.codes?.length === 1 ? studyByCode(own.codes[0])?.title : undefined;
     const { side, by, ms } =
-      follows || chart
-        ? { side: request.act === "data" ? ("numbers" as const) : ("text" as const), by: "rules", ms: 0 }
+      follows || chart || (strict && (request.act === "data" || candidatePaths(text).length > 0) && !/\b(find|found|findings?|say|says|said|conclu\w+|according to the study|explain\w*|why)\b/i.test(text))
+        ? { side: request.act === "data" || strict ? ("numbers" as const) : ("text" as const), by: "rules", ms: 0 }
         : await sideOf(text, {
             act: request.act as "data" | "study",
             named: [...request.places, ...placesIn(text), ...request.models, ...request.scenarios.filter(knownScenario)],
@@ -582,7 +794,9 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
             best: hit && { score: hit.score, text: `${hit.passage.title} ${hit.passage.heading ?? ""} ${hit.passage.text}` },
           }, tools.write);
     trace.push({ subject: "side", question: "Numbers from the data, or what a study says?", options: [{ id: "numbers", label: "Numbers" }, { id: "text", label: "What a study says" }], choice: side, probabilities: {}, ms, source: by === "model" ? "ollama" : "policy", outcome: "accepted", reason: by === "model" ? "The rules did not settle it, so the model chose." : "Chosen by the form of the question, whether the data has all it names, and the best passage of a study." });
-    if (side === "numbers") return withText(await dataAbout(request.act === "data" ? request : { ...request, act: "data" }));
+    // Read as a question for a study, its topic may be the title and not the quantity.
+    const plainly = request.act !== "data" && !candidatePaths(request.topic).length && candidatePaths(text).length ? byRules(withoutTitles(text)) : request;
+    if (side === "numbers") return withText(await dataAbout(request.act === "data" ? request : { ...request, act: "data", topic: plainly.topic, ask: request.ask ?? plainly.ask }));
     const state = { last: conversation.last, draft: conversation.draft };
     const said = await aboutStudy({ ...request, act: "study" });
     // Nothing in the text: numbers lead when they are about what was asked, not about a neighbour of it.
@@ -1181,7 +1395,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (/\bmodels\b.*\b(open[- ]source|(source )?code)\b/i.test(text) && /^(which|what|are there|list|show)\b/i.test(text)) {
       const [place] = placesIn(text);
       const results = place ? await modelsFor(place) : undefined;
-      const inPlace = results ? await api.distinct("modelName", { region: [/^(EU|Europe)$/i.test(place) ? "EU" : place] }).catch(() => [] as string[]) : [];
+      const inPlace = results ? await api.distinct("modelName", { region: codesOf(place, await api.distinct("region", {}).catch(() => [])) }).catch(() => [] as string[]) : [];
       const ids = new Set(inPlace.flatMap((m) => modelId(modelLabel(m)) ?? []));
       const open = modelIndex().filter((m) => modelSheet(m.id)?.facts.some((f) => f.label === "Source code") && (!ids.size || ids.has(m.id)));
       remember(asked("model", "", { places: place ? [place] : [] }));
@@ -1952,10 +2166,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       }
       if (about && !placesIn(about).length) return listModels(asked("model", about));
       if (placesIn(t).length) {
-        const [place] = placesIn(t);
-        const codes = await api.distinct("modelName", { region: [/^(EU|Europe)$/i.test(place) ? "EU" : place] }).catch(() => [] as string[]);
-        const labels = [...new Set(codes.map(modelLabel))];
-        if (labels.length) return { kind: "answer", headline: `${upper(plural(labels.length, "model"))} ${labels.length === 1 ? "has" : "have"} published results for ${place}: ${joined(labels.slice(0, 6))}${labels.length > 6 ? " and more" : ""}.`, text: "This counts results in the published studies; a model may cover the place without results here.", blocks: [], actions: [{ type: "navigate", label: "Open the Models page", path: "/models" }], followups: [say(`Do they agree on ${place}?`, `Do models agree on CO2 emissions in ${place}?`), say(`Studies about ${place}`)] };
+        const reply = await modelsFor(placesIn(t)[0]);
+        if (reply) return reply;
       }
     }
     if (before?.act === "tool") {
@@ -2317,21 +2529,24 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     return undefined;
   }
 
-  /** "Which models can look at the EU?": those with published results for the place. */
-  async function modelsFor(place: string): Promise<Draftless | undefined> {
-    const codes = await api.distinct("modelName", { region: [/^(EU|Europe)$/i.test(place) ? "EU" : place] }).catch(() => [] as string[]);
-    const labels = [...new Set(codes.map(modelLabel))].filter((l) => !/^Model “/.test(l)).sort((a, b) => usualModels.indexOf(b) - usualModels.indexOf(a));
-    if (!labels.length) return undefined;
-    remember(asked("model", `models for ${place}`, { places: [place] }));
-    return {
-      kind: "answer",
-      headline: `${upper(plural(labels.length, "model"))} ${labels.length === 1 ? "has" : "have"} published results for ${/^world$/i.test(place) ? "the world" : placeName(place === "EU" ? "EU" : place)}: ${labels.length > 6 ? `${labels.slice(0, 6).join(", ")} and more` : joined(labels)}.`,
-      text: "This counts results in the published studies; a model may cover the place without results here.",
-      blocks: [{ type: "cards", items: labels.slice(0, 5).flatMap((l) => modelId(l) ?? []).filter((id, i, all) => all.indexOf(id) === i).flatMap((id) => modelToCard(id) ?? []), more: { label: "All models", path: "/models" } }],
-      actions: [{ type: "navigate", label: "Open the Models page", path: "/models" }],
-      followups: [say(`Do they agree on ${place}?`, `Do models agree on CO2 emissions in ${place}?`), say(`Studies about ${place}`), say("Compare GCAM and TIAM")],
-    };
+  /** "Which models have data for Greece?": what the results hold, from the live catalogue (brain/availability.ts). */
+  async function whatHasData(question = text): Promise<Draftless | undefined> {
+    if (asksAllStudies(question)) {
+      const reply = await listStudies(asked("studies"));
+      return { ...reply, blocks: [...(reply.blocks ?? []), allStudies()] };
+    }
+    const found = await availabilityReply(question, api, { held: last?.available, open: here.study, draft: before?.act === "data" ? lastDraft?.filters : undefined });
+    if (!found) return undefined;
+    trace.push({ subject: "availability", question: "What do the results hold?", options: [], probabilities: {}, ms: 0, source: "policy", outcome: "accepted", reason: "Read from the live catalogue of results." });
+    const { topic, places, models, study } = found;
+    remember(topic ? asked("data", topic, { ask: "trend", places, models }) : asked(found.held?.target === "workspace_code" ? "studies" : "model", places.length ? `results for ${joined(places)}` : "", { places, models }), { study });
+    if (found.held) conversation.last!.available = found.held;
+    conversation.draft = undefined;
+    return found.reply;
   }
+
+  /** "Which models can look at the EU?": those with published results for the place. */
+  const modelsFor = (place: string) => whatHasData(`Which models have results for ${place}?`);
   /** "Which model sees the fastest growth in solar power?": the change since 2020, model by model. */
   async function growthByModel(t: string, least: boolean, falling: boolean): Promise<Draftless | undefined> {
     const topic = t.replace(/\b(which|what|models?|has|have|sees?|shows?|gives?|expects?|projects?|with|the|in|of|for|does|do|fastest|strongest|largest|biggest|most|highest|slowest|smallest|least|weakest|growth|increase\w*|rise\w*|expan\w+|fall\w*|drop\w*|declin\w+|cuts?|reductions?|grow\w*)\b/gi, " ").replace(/\b(19|20|21)\d\d\b/g, " ").replace(/\s+/g, " ").trim();
@@ -2465,7 +2680,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       .filter((s) => low.includes(` ${s.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `) && (/\s/.test(s.title) || /\bstudy\b|“|\b(are|is) in [A-Z]/.test(t)))
       .sort((a, b) => b.title.length - a.title.length)[0];
     if (title && /\b(cite|citation)\b/i.test(t)) return cite(title.code);
-    if (title) {
+    // Which model is highest there is a question for its numbers, not for what it holds.
+    if (title && !(numeric && (topWord.test(t) || leastWord.test(t)))) {
       const inside = await contents(title.code, asked("study"));
       if (inside) return inside;
       if (/\b(find|found|findings?|conclu\w+|about|summar\w+|results? of)\b/i.test(t) && !/^(stud(y|ies)|compare)\b/i.test(t)) return aboutStudy(asked("study", ""), title.code);
@@ -2542,6 +2758,8 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       const outcome = await tools.agent({ text, conversation, context: input.context, chart, api, ask: tools.ask, write: tools.write, retrieve: tools.retrieve, status, delta: tools.delta, trace, native });
       if (!outcome) return undefined;
       agentAnswered = true;
+      const kept = await heldTo(outcome);
+      if (kept) return kept;
       if (outcome.last) conversation.last = outcome.last;
       if (outcome.draft) conversation.draft = outcome.draft;
       const now = outcome.focus;
@@ -2565,7 +2783,18 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       conversation.last = undefined;
       conversation.draft = undefined;
       conversation.focus = undefined;
+      conversation.exclusions = undefined;
       return { kind: "help", headline: "Done, we start fresh.", text: "What would you like to know?", followups: smallTalk("hello")!.followups };
+    }
+    // Only a change of what is left out: the question before is asked again.
+    if (scope.redo) {
+      if (before?.act === "data" && lastDraft) {
+        const earlier = last?.ranking ?? lastDraft.goal;
+        const reply = await data({ ...before, ...(scope.back.length ? { places: before.places.length ? [...new Set([...before.places, ...(last?.ranking ? [] : scope.back.filter((x) => x.dimension === "region").map((x) => x.said))])] : [] } : {}) }, { as: earlier, question: earlier });
+        if (last?.ranking && conversation.last) conversation.last.ranking = last.ranking;
+        return reply;
+      }
+      if (!before) return { kind: "answer", headline: exclusions.length ? `From now on ${joined(exclusions.map((x) => x.said))} ${exclusions.length === 1 ? "is" : "are"} left out.` : "Nothing is left out any more.", text: "What would you like to know?", followups: smallTalk("hello")!.followups };
     }
     // "How does it work" and "studies on that" mean what was just described, not this assistant or more of the same.
     const saidNow = text.replace(/[?!.\s]+$/, "").replace(/^(and|so|ok|okay)[, ]+/i, "").toLowerCase();
@@ -2606,7 +2835,13 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (layout) return fromFaq(layout.faq);
     const talk = smallTalk(text, { study: studyByCode(here.study)?.title, model: here.model ? modelSheet(here.model)?.name : undefined, chart: Boolean(chart) });
     if (talk) return talk;
+    const sum = await calculation();
+    if (sum) return sum;
     if (tools.request) return carryOut(tools.request);
+    const twins = await sameModel();
+    if (twins) return twins;
+    const has = await whatHasData();
+    if (has) return has;
     const planned = await byAgent();
     if (planned) return planned;
     const named = await onSubject();
@@ -2705,7 +2940,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
       case "studies":
         return listStudies(request);
       case "model":
-        return aboutModels(request);
+        return (await onlyResults()) ?? aboutModels(request);
       case "tool":
         return namedApps(text).length || !curatedPage(text) ? findTools(request) : (openPage(request) ?? findTools(request));
       case "page":
@@ -2754,10 +2989,20 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
     if (whole) answer = whole;
   }
   if (answer.kind === "result" && conversation.last) {
-    if (/\bper person\b/i.test(answer.headline ?? "")) conversation.last.measure = "person";
+    if (kept?.startsWith("calc ")) conversation.last.measure = kept;
+    else if (/\bper person\b/i.test(answer.headline ?? "")) conversation.last.measure = "person";
     else if (/\d%/.test(answer.headline ?? "")) conversation.last.measure = kept ?? shareAsked();
   }
   answer = { ...answer, headline: answer.headline && named(answer.headline), text: named(answer.text) };
+  if (!tools.whole && !/^(Nothing is left|From now on)/.test(answer.headline ?? "") && (answer.kind === "result" || (filtered && answer.kind === "answer"))) {
+    const f = answer.plan?.filters ?? answer.filters ?? {};
+    if (exclusions.length) {
+      const here = exclusions.some((x) => x.dimension === "modelName") && (f.variable || f.workspace_code) ? await tools.api.distinct("modelName", { workspace_code: f.workspace_code, variable: f.variable, region: f.region }).catch(() => []) : [];
+      // A total holds every country in it, also one that is not to be shown.
+      const total = new Set((f.region ?? []).map(regionLabel)).size === 1 && /^(world|EU)/i.test(f.region![0]) ? exclusions.filter((x) => x.dimension === "region" && !/^(EU|World)/.test(x.said) && (/^world$/i.test(f.region![0]) || [...europeanUnion].some((c) => samePlace(x.said, c)))).map((x) => x.said) : [];
+      answer.text = `${leftOut(exclusions, here)}${total.length ? ` The figure for ${placeName(f.region![0])} is published as one total, so it still includes ${joined(total)}.` : ""} ${answer.text}`.trim();
+    } else if (scope.back.length) answer.text = `${joined(scope.back.map((x) => x.said))} ${scope.back.length === 1 ? "is" : "are"} included again. ${answer.text}`;
+  }
   if (readAt && answer.kind !== "error") answer.notes = [`The results service does not answer right now. These numbers were read from it ${ago(Date.now() - readAt)}.`, ...(answer.notes ?? [])];
   // A chip that changes nothing says so, instead of the same words again.
   const lastSaid = conversation.messages.filter((m) => m.role === "assistant").at(-1)?.reply?.headline;
@@ -2765,7 +3010,7 @@ export async function answerTurn(conversation: Conversation, input: TurnInput, t
   // The same results again for a different question: say that they do not answer it.
   const asksAgain = conversation.messages.filter((m) => m.role === "user").at(-1)?.text?.trim().toLowerCase() === typed.toLowerCase();
   const saidLately = conversation.messages.filter((m) => m.role === "assistant").slice(-3).map((m) => m.reply?.headline);
-  if (!agentAnswered && answer.kind === "result" && answer.headline && saidLately.includes(answer.headline) && !asksAgain && !/\b(back|again|return|undo|summar\w+)\b/i.test(text) && (answer.headline === lastSaid || !placesIn(text).length) && !/^(show|open)\b|^(yes|ok)\W*$/i.test(text)) {
+  if (!agentAnswered && !scope.redo && answer.kind === "result" && answer.headline && saidLately.includes(answer.headline) && !asksAgain && !/\b(back|again|return|undo|summar\w+)\b/i.test(text) && (answer.headline === lastSaid || !placesIn(text).length) && !/^(show|open)\b|^(yes|ok)\W*$/i.test(text)) {
     // "OK, passenger" after freight: the word nothing here has numbers for.
     const now = conversation.last ? parseLine(conversation.last.line) : undefined;
     const fresh = (now?.topic.toLowerCase().match(/\p{L}{4,}/gu) ?? []).filter((w) => before && !before.topic.toLowerCase().includes(w.slice(0, 5)) && text.toLowerCase().includes(w.slice(0, 5)) && !/^(only|just|from|with|that|this|emissions?|energy|total|show|about|global|world\w*|data|numbers?|biggest|highest|lowest|much|many|sector)$/.test(w));

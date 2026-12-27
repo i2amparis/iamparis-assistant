@@ -88,6 +88,23 @@ const tooSlow = (service: string) =>
  * the reply has begun, so every read is raced against the limit as well.
  */
 async function readJson(service: string, url: string, init: RequestInit = {}): Promise<unknown> {
+  const failed = (cause: unknown) => new Error(`${service} is not working right now. Send the question again later.`, { cause });
+  const begun = Date.now();
+  for (let second = false; ; second = true) {
+    try {
+      return await readOnce(service, url, init, config.apiTimeout - (Date.now() - begun));
+    } catch (error) {
+      if (!(error instanceof Passing)) throw error;
+      // A busy service or a dropped link is often gone a moment later; a time-out is not tried again.
+      if (second || Date.now() - begun + againMs >= config.apiTimeout) throw failed(error.cause);
+      await new Promise((done) => setTimeout(done, againMs));
+    }
+  }
+}
+const againMs = 300;
+/** A failure that a second try may mend: 429, 502, 503, 504 and links that broke. */
+class Passing extends Error {}
+async function readOnce(service: string, url: string, init: RequestInit, time: number): Promise<unknown> {
   const limit = new AbortController();
   const slow = tooSlow(service);
   const large = new Error("This query is too large. Choose a narrower study or variable.");
@@ -95,13 +112,17 @@ async function readJson(service: string, url: string, init: RequestInit = {}): P
     limit.signal.addEventListener("abort", () => fail(slow), { once: true }),
   );
   stopped.catch(() => undefined);
-  const timer = setTimeout(() => limit.abort(slow), config.apiTimeout);
+  const timer = setTimeout(() => limit.abort(slow), time);
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   try {
     const response = await Promise.race([
       fetch(url, { ...init, signal: limit.signal, redirect: "error" }),
       stopped,
     ]);
+    if ([429, 502, 503, 504].includes(response.status)) {
+      void response.body?.cancel().catch(() => undefined);
+      throw new Passing(service, { cause: new Error(`HTTP ${response.status}`) });
+    }
     if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
     reader = response.body.getReader();
     const chunks: Uint8Array[] = [];
@@ -115,12 +136,32 @@ async function readJson(service: string, url: string, init: RequestInit = {}): P
     }
     return JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch (error) {
-    if (error === slow || error === large) throw error;
+    if (error === slow || error === large || error instanceof Passing) throw error;
+    // Undici reports a link that broke or was refused as a TypeError.
+    if (error instanceof TypeError && !/redirect/i.test(String((error.cause as Error | undefined)?.message ?? ""))) throw new Passing(service, { cause: error });
     throw new Error(`${service} is not working right now. Send the question again later.`, { cause: error });
   } finally {
     clearTimeout(timer);
     void reader?.cancel().catch(() => undefined);
   }
+}
+/** At most this many calls at once: more of them make the service time out. */
+const atOnce = 6;
+function gate(size: number) {
+  let busy = 0;
+  const waiting: (() => void)[] = [];
+  return async <T>(work: () => Promise<T>): Promise<T> => {
+    if (busy >= size) await new Promise<void>((go) => waiting.push(go));
+    else busy++;
+    try {
+      return await work();
+    } finally {
+      // The place goes to the next in line, or is free.
+      const next = waiting.shift();
+      if (next) next();
+      else busy--;
+    }
+  };
 }
 const copy = (rows: ResultRow[]) => rows.map((r) => ({ ...r, years: { ...r.years } }));
 const restMs = 30_000;
@@ -142,7 +183,9 @@ export function liveResults(): Results {
    * After a time-out lookups fail at once for half a minute, so that a turn waits for the limit
    * once and not at every step. Then one lookup is sent to see whether the service is back.
    */
-  async function post(path: string, body: unknown): Promise<unknown> {
+  const inTurn = gate(atOnce);
+  const post = (path: string, body: unknown) => inTurn(() => send(path, body));
+  async function send(path: string, body: unknown): Promise<unknown> {
     if (restUntil && (probing || Date.now() < restUntil)) throw tooSlow(service);
     const probe = restUntil > 0;
     if (probe) probing = true;

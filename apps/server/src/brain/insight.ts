@@ -123,6 +123,19 @@ const tidy = (value: number) => {
   return rounded === 0 ? 0 : rounded;
 };
 
+/** Values of the source that look like errors (tools/clean.ts): named, with what the source says, and left out. */
+export function oddNotes(rows: ResultRow[]): string[] {
+  const seen = new Map<string, string>();
+  for (const r of rows)
+    for (const [year, value] of Object.entries(r.odd ?? {})) {
+      const unit = unitName(r.unit, value, r.variable);
+      const said = value === 0 ? "0" : `${value < 0 ? "−" : ""}${unit.before}${formatValue(Math.abs(value) * unit.scale)}${unit.after}`;
+      const key = [r.modelName, r.variable, regionLabel(r.region), year, value].join("\n");
+      if (!seen.has(key)) seen.set(key, `${modelLabel(r.modelName)} gives ${said} for ${year}${rows.length > 1 ? ` ${scenarioPhrase(r.scenario)}` : ""}: this value looks like an error in the source and is left out.`);
+    }
+  return [...seen.values()].slice(0, 3);
+}
+
 /** One series per model, scenario, region and variable; repeated rows fill each other's gaps. */
 function readSeries(rows: ResultRow[]): Series[] {
   const found = new Map<string, Series>();
@@ -438,6 +451,8 @@ function missingYear(story: Story, group: Series[], used: number): Sentence | un
   const wanted = story.focus;
   if (wanted === undefined || wanted === used) return undefined;
   const years = yearsOf(group);
+  const wrong = story.input.plan.rows.find((r) => r.odd?.[wanted] !== undefined && group.some((s) => s.model === r.modelName && s.scenario === r.scenario));
+  if (wrong) return { text: `${oddNotes([wrong])[0]} So this uses ${used}.`.replace(/: this value (.*) and is left out\. So/, "; this value $1, so"), rank: 0, para: 0 };
   const before = years.filter((y) => y < wanted).at(-1);
   const after = years.find((y) => y > wanted);
   return {
@@ -1116,7 +1131,13 @@ function composeCompare(story: Story): Partial<Insight> {
         : undefined,
     );
   const { end, span, shared, notes } = found;
-  const items = withoutWorld(by, found.items, notes, story.input.question);
+  const items = [...withoutWorld(by, found.items, notes, story.input.question)];
+  if (by === "scenario" && items.length === 2) {
+    // "What is the reduction?" is told from the higher one; otherwise a baseline is what the other is held against.
+    const less = /\b(reductions?|lower|less|decreases?|cuts?|sav(es?|ed|ings?)|avoid\w*)\b/i.test(story.input.question);
+    const from = less ? (items[0].amount >= items[1].amount ? 0 : 1) : items.findIndex((i) => /baseline|reference/i.test(scenarioName(i.value)));
+    if (from === 1) items.reverse();
+  }
   const { subject, phrase } = story;
   const n = shared.length;
   const ranked = [...items].sort((a, b) => b.amount - a.amount);
@@ -2219,6 +2240,6 @@ export function composeInsight(given: InsightInput): Insight {
     scope: story.all.length ? scopeOf(story) : [],
     followups: story.all.length ? followupsOf(story, year) : [],
     sources,
-    notes: unique([...(body.notes ?? []), ...(story.unit.note ? [story.unit.note] : [])]),
+    notes: unique([...(body.notes ?? []), ...oddNotes(input.plan.rows), ...(story.unit.note ? [story.unit.note] : [])]),
   };
 }

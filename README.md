@@ -58,7 +58,7 @@ Open http://127.0.0.1:8788. Conversations survive restarts in `data/conversation
 - **Follow-ups:** "only GCAM", "same for Germany", "add baseline" change one thing and keep the rest. Every reply offers next steps.
 - **Behind the answer:** a panel shows how the message was read, what rules decided, and the passages behind a written answer.
 
-Curated wording lives in `data/curation.json`: main scenarios of each study, readable scenario names, and everyday phrases for variables, studies, pages and tool types. `data/variables.json` holds the variable definitions; rebuild it with `python scripts/build_variable_dictionary.py ../iam-data-chatbot/definitions/variable`.
+Curated wording lives in `data/curation.json`: main scenarios of each study, readable scenario names, and everyday phrases for variables, studies, pages and tool types. `data/variables.json` holds the variable definitions; rebuild it with `python scripts/build_variable_dictionary.py ../iam-data-chatbot/definitions/variable`, then `node scripts/build_variable_embeddings.mjs`. The definitions, notes and units come from [IAMconsortium common-definitions](https://github.com/IAMconsortium/common-definitions) (CC0-1.0), in the copy that `iam-data-chatbot` holds.
 
 ## Analysis integration
 

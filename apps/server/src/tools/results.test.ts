@@ -109,6 +109,29 @@ describe("a results service that fails", () => {
     await stuck;
     expect(await api.distinct("variable", { workspace_code: ["b"] })).toEqual(["Emissions|CO2"]);
   });
+  it.each([429, 502, 503, 504, 0])("asks once more after %s (0: a broken link), and no more", async (status) => {
+    let asked = 0;
+    let fails = 1;
+    await service((_, r) => (asked++, asked > fails ? void r.end(good) : status ? void r.writeHead(status).end("{}") : void r.destroy()));
+    config.apiTimeout = 2000;
+    expect(await liveResults().distinct("variable", {})).toEqual(["Emissions|CO2"]);
+    expect(asked).toBe(2);
+    [asked, fails] = [0, 9];
+    await expect(liveResults().distinct("variable", {})).rejects.toThrow("not working right now");
+    expect(asked).toBe(2);
+  });
+  it("is asked no more than six things at once, and answers all of them", async () => {
+    let [now, most] = [0, 0];
+    await service((_, r) => {
+      most = Math.max(most, ++now);
+      setTimeout(() => (now--, r.end(good)), 20);
+    });
+    config.apiTimeout = 2000;
+    const api = liveResults();
+    const all = await Promise.all(Array.from({ length: 20 }, (_, i) => api.distinct("variable", { workspace_code: [`s${i}`] })));
+    expect(all.every((v) => v[0] === "Emissions|CO2")).toBe(true);
+    expect(most).toBe(6);
+  });
   it("leaves numbers and lists that were read before", async () => {
     let well = true;
     const numbers = [row("GDP", { "2030": 1 })];

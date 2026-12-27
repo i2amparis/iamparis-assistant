@@ -168,7 +168,7 @@ describe("what a few words add to the talk", () => {
   });
   it("Korea is South Korea", () => {
     expect(placesIn("and for Korea")).toEqual(["South Korea"]);
-    expect(placesIn("North Korea")).toEqual([]);
+    expect(placesIn("North Korea")).toEqual(["North Korea"]);
   });
   it("today is a change of year and nothing else", () => {
     expect(onlyScope("and today?")).toBe(true);

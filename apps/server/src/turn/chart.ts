@@ -1,5 +1,6 @@
 import { type ChartContext, type ChartPatch, type Filters, type Plan } from "../shared/types.ts";
 import { workspaces } from "../tools/catalog.ts";
+import { asPublished, cleanVariable } from "../tools/clean.ts";
 
 const seriesDimensions = ["variable", "region", "modelName", "scenario"] as const;
 
@@ -15,13 +16,14 @@ export function usableChart(chart?: ChartContext): chart is ChartContext {
 /** Results-service filters equivalent to the chart's own query. */
 export function chartFilters(chart: ChartContext): Filters {
   const filters: Filters = { workspace_code: [chart.workspace!] };
-  for (const d of seriesDimensions) if (chart.filters[d]?.length) filters[d] = chart.filters[d];
+  for (const d of seriesDimensions) if (chart.filters[d]?.length) filters[d] = d === "variable" ? chart.filters[d]!.map(cleanVariable) : chart.filters[d];
   return filters;
 }
 
 /** The GraphMaker change that shows a validated plan. Study/workspace come from the catalogue. */
 export function planPatch(plan: Plan): ChartPatch {
-  const { workspace_code: _, ...filters } = plan.filters;
+  const { workspace_code: codes, ...filters } = plan.filters;
+  if (filters.variable) filters.variable = asPublished(codes ?? [], filters.variable);
   return {
     title: plan.graphConfig.title,
     selectedStudy: plan.graphConfig.selectedStudy,

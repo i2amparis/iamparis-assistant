@@ -12,11 +12,12 @@ import { published } from "../apps/server/src/brain/agent/numbers-index.ts";
 import { variableEntries, variablesUrl } from "../apps/server/src/brain/agent/numbers-search.ts";
 import { embedModel, requestEmbeddings } from "../apps/server/src/brain/embed.ts";
 import { DIMS, decodeVectors, encodeVectors, hashOf, quantise, textsOf } from "../apps/server/src/brain/retrieve/vectors.ts";
+import { cleanResults } from "../apps/server/src/tools/clean.ts";
 import { liveResults } from "../apps/server/src/tools/results.ts";
 
 const model = embedModel();
 const out = fileURLToPath(variablesUrl);
-const { paths, failed } = await published(liveResults());
+const { paths, failed } = await published(cleanResults(liveResults()));
 if (failed) throw new Error("Part of the results service did not answer. Run it again later.");
 let old = new Map();
 try {

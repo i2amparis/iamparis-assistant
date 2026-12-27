@@ -1,11 +1,12 @@
 import type { Decision } from "../shared/types.ts";
-import { knownRegions, matchOption, mentions, projectLabel } from "../tools/catalog.ts";
+import { mentions, projectLabel } from "../tools/catalog.ts";
 import { namedFacets } from "../tools/studies.ts";
 import { asksForTool } from "../turn/apps.ts";
 import type { Complete } from "./llm.ts";
 import { modelIndex, searchKnowledge } from "./knowledge.ts";
-import { regionLabel } from "./names.ts";
+import { namedPlaces, ordinary, placeLabels, replacedPlaces, swallowed } from "./places.ts";
 import { understandPrompt } from "./prompts.ts";
+import { modelHits } from "./scope.ts";
 import { candidatePaths, enrich } from "./variables.ts";
 
 export const acts = [
@@ -106,30 +107,39 @@ export function modelsNamed(text: string): string[] {
   // Family names that are also everyday words count only in capitals.
   const everyday = new Set(["message", "aim", "muse", "image", "remind", "times", "mario", "prime"]);
   const families = new Set(modelIndex().map((m) => m.name.split(/[\s_-]/)[0]));
-  return [...families].filter((f) => {
+  const own = [...families].filter((f) => {
     const low = f.toLowerCase();
     if (low.length < 3 || !said.has(low)) return false;
     // "China" is the country, unless a model is named in full ("China-MAPLE").
     if (placesIn(f).length && !modelIndex().some((m) => m.name.toLowerCase().startsWith(`${low}-`) && text.toLowerCase().includes(m.name.toLowerCase()))) return false;
     return !everyday.has(low) || new RegExp(`\\b${f}\\b`).test(text) || wordsOf(text).length <= 4 || listsModels(text, everyday, families);
   });
+  // Models with results but without a page of their own (PRIMES, DLR_LEV).
+  const more = modelHits(text).filter((h) => h.ids.length && !own.some((f) => h.said.toLowerCase().startsWith(f.toLowerCase()))).map((h) => h.said);
+  return [...own, ...new Set(more)];
 }
 
 const dataWords =
   /\b(emission|emit|co2|carbon|ghg|greenhouse|methane|energy|electric|power|generation|capacity|solar|wind|nuclear|coal|oil|gas|hydrogen|biomass|gdp|population|price|investment|demand|consumption|temperature|warming|ccs)/i;
 
-/** Places the text names, by the names people use. */
+/** Places the text names, by the names people use; one that no study covers is among them. */
 export function placesIn(text: string): string[] {
-  const places = knownRegions.filter((r) => matchOption([r], text)).map((r) => regionLabel(r.id));
-  if (/\b(US|USA|U\.S\.|America)\b/.test(text) && !places.some((p) => /united states/i.test(p))) places.push("United States");
-  if (/\b(turkey|t[uü]rkiye)\b/i.test(text)) places.push("Turkey");
-  if (/\bkorea\b/i.test(text) && !/\bnorth korea\b/i.test(text) && !places.some((p) => /korea/i.test(p))) places.push(regionLabel("KOR"));
-  if (/\b(UK|U\.K\.|Britain|Great Britain)\b/.test(text) && !places.some((p) => /united kingdom/i.test(p))) places.push("United Kingdom");
-  if (/\b(eu|europe|european|european union)\b/i.test(text) && !places.some((p) => /^(eu|europe)/i.test(p))) places.push("EU");
-  if (/\b(the world|world|worldwide|globally|global(?! (south|north|warming)))\b/i.test(text) && !places.some((p) => /^world$/i.test(p))) places.push("World");
-  // "Europe" and "the world" have many codes; people mean the EU and the whole world.
-  return [...new Set(places.map((p) => (/^(the )?(world|global)/i.test(p) ? "World" : /^europe( |$)|^eu\b/i.test(p) ? "EU" : p)))];
+  const gone = replacedPlaces(text);
+  const labels = placeLabels(text).filter((l) => !gone.includes(l));
+  if (!labels.length) return labels;
+  const named = namedPlaces(text);
+  const cities = named.filter((p) => p.local).map((p) => p.label);
+  // "The ministry in Athens" is about Greece; "CO2 emissions in Athens" about the city.
+  const own = cities.length && !candidatePaths(text).length && text.split(/\s+/).length > named[0].text.split(/\s+/).length + 2 ? labels.filter((l) => !cities.includes(l)) : labels;
+  // "India vs Atlantis": what is set beside a place is one too.
+  const beside = named.flatMap((p) => /^\s*(?:,|&|and|or|vs\.?|versus|with|than|to)\s+(\p{Lu}\p{Ll}{3,})(?![\p{L}\p{N}_-])/u.exec(text.slice(p.end))?.[1] ?? /(?:\S\s+)(\p{Lu}\p{Ll}{3,})\s*(?:,|&|and|or|vs\.?|versus|with|than)\s+(?:the\s+)?$/u.exec(text.slice(0, p.start))?.[1] ?? []).filter((n) => !namedPlaces(n).length && !ordinary(n) && strange(n));
+  return beside.length ? [...new Set([...own, ...beside])] : own;
 }
+/** Whether a name with a capital is nothing this site knows by it: a place it has never heard of. */
+const strange = (name: string) =>
+  !/^(January|February|March|April|May|June|July|August|September|October|November|December|English|German|French|Spanish|Italian|Greek|Polish|Dutch|Portuguese|Studio|Results|Excel|Glasgow)\b/.test(name) &&
+  !candidatePaths(name).length && !modelsNamed(name).length && !namedFacets("project", name).length &&
+  !(["sector", "tag"] as const).some((k) => namedFacets(k, name).length);
 
 /** Pieces of a chart a follow-up can change without naming a new subject. */
 const scenarioWord = /\b(current polic(y|ies)|ndcs?( pledges?)?|pledges?|baseline|long[- ]term targets?|ltts?)\b/gi;
@@ -152,22 +162,19 @@ export function onlyScope(text: string): boolean {
 
 const isoNames = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-/** Every country of the world by its English name, whether or not a study covers it. */
-const countries = letters.flatMap((a) => letters.flatMap((b) => isoNames.of(a + b) ?? [])).filter((n) => n.length > 3 && !/\b(world|region|zone|accents|bidi|union|nations|outlying)\b/i.test(n));
 /**
- * A place that is named but that no study covers: any country, or a name with a capital after
- * "of", "in" or "for" that means nothing else here. It must be said to be unknown, not left out.
+ * A place that is named but that no study covers, or only the study of one city: any country, or a
+ * name with a capital after "of", "in" or "for" that means nothing else here. It must be said to be
+ * unknown, not left out.
  */
 export function unknownPlace(text: string): string | undefined {
-  if (placesIn(text).length) return undefined;
-  const country = countries.find((n) => ` ${wordsOf(text).join(" ")} `.includes(` ${wordsOf(n).join(" ")} `));
-  if (country) return country;
+  const named = namedPlaces(text);
+  if (named.some((p) => p.published && !p.local)) return undefined;
+  if (named.length) return named[0].label;
   for (const [, name] of text.matchAll(/\b(?:of|in|for|from)\s+(\p{Lu}\p{Ll}{2,}(?:[ -]\p{Lu}\p{Ll}+)*)/gu))
     if (
       (!/^Paris\b/.test(name) || (name === "Paris" && /\bin Paris\b(?! (goals?|targets?))/.test(text))) &&
-      !/^(January|February|March|April|May|June|July|August|September|October|November|December|English|Studio|Results|Excel|Glasgow)\b/.test(name) &&
-      !candidatePaths(name).length && !modelsNamed(name).length && !namedFacets("project", name).length &&
-      !(["sector", "tag"] as const).some((k) => namedFacets(k, name).length)
+      strange(name)
     )
       return name;
   return undefined;
@@ -276,7 +283,8 @@ export const adds = /^\s*(and )?(also )?(add|include|plus|compare (it |this |tha
  * "the port") was made up; a known one may be meant by other words ("the ministry in Athens").
  */
 function spokenOf(place: string, said: string): boolean {
-  if (placesIn(place).length) return true;
+  if (swallowed(place, said)) return false;
+  if (namedPlaces(place).some((p) => p.published)) return true;
   const own = wordsOf(place).filter((w) => w.length > 2 && !/^(the|port|city|town|region|area|country|state|of|and)$/.test(w));
   const heard = wordsOf(said);
   return own.length > 0 && own.some((w) => heard.some((h) => h === w || (h.length > 3 && w.length > 3 && h.slice(0, 4) === w.slice(0, 4))));

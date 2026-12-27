@@ -18,6 +18,7 @@ import { covers, coversTopic, homeOf, nameOf, ofModels, recorded, toldOf, type F
 import { numbers as looked } from "./numbers.ts";
 import { read as reading } from "./read.ts";
 import { charged, type ToolName, unitWord } from "./plan.ts";
+import { availabilityAsked, availabilityReply } from "../availability.ts";
 import type { AgentInput, Evidence, ToolResult } from "./types.ts";
 
 /** One thing to do, with all that is known about it. */
@@ -552,7 +553,17 @@ function studiesWith(call: Call): Draft | undefined {
     followups: titles.length ? nextFor({ study: shared[0], kind: "study" }) : ids.map((id) => say(`What does ${nameOf(id)} cover?`)),
   };
 }
+/** "Which studies have data for Spain?" once the plan has written it out: from the results themselves (brain/availability.ts). */
+async function fromResults(call: Call, input: AgentInput): Promise<ToolResult | undefined> {
+  if (!availabilityAsked(call.question)) return undefined;
+  const found = await availabilityReply(call.question, input.api).catch(() => undefined);
+  if (!found?.held) return found && ok(found.reply);
+  const last = lastOf(found.topic ? "data" : found.held.target === "workspace_code" ? "studies" : "model", found.topic, { places: found.places, study: found.study });
+  return ok(found.reply, { last: last && { ...last, available: found.held } });
+}
 const listStudies: Run = async (call, input) => {
+  const held = await fromResults(call, input);
+  if (held) return held;
   const using = studiesWith(call);
   if (using) return ok(using, { last: lastOf("studies", call.about) });
   const words = `${call.question} ${call.about}`;
@@ -606,6 +617,8 @@ const teamsIn = (question: string): string[] => {
   return [...new Set(modelIndex().flatMap((m) => named(m.institute)))];
 };
 const listModels: Run = async (call, input) => {
+  const held = await fromResults(call, input);
+  if (held) return held;
   const q = `${call.question} ${call.about}`;
   type Test = { say: string; of: (id: string) => boolean };
   // "Models from Germany": by the seat of the institute, which the catalogue does name.

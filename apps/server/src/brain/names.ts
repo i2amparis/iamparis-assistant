@@ -3,6 +3,7 @@
  * models and units. Names are composed from the parts of an IAMC path, with a few exceptions, so
  * a variable added tomorrow still reads as English. Nothing here talks to a service or a model.
  */
+import { AsyncLocalStorage } from "node:async_hooks";
 import { scenarioLabel } from "../tools/curation.ts";
 import { regionName } from "../tools/catalog.ts";
 
@@ -751,8 +752,9 @@ function carbonStorage(root: string, parts: string[]): Named {
       return removal(`CO2 stored underground${rest[1] ? ` from ${plain(rest[1])}` : ""}`);
     if (rest[0] !== "CCS") return removal("CO2 captured or stored", rest.map(plain));
     rest.shift();
-    if (!rest.length) return removal("CO2 captured with CCS");
+    if (!rest.length) return removal("CO2 captured and stored with CCS");
   } else if (!rest.length) return removal("CO2 captured");
+  else if (rest[0] === "Geological Storage" && rest.length < 2) return removal("CO2 captured and stored underground");
   const origin = /^(Biomass|Fossil)$/.test(rest[0])
     ? rest.shift()
     : /^(Biomass|Fossil)$/.test(rest.at(-1) ?? "")
@@ -1278,8 +1280,16 @@ const modelLabels: Record<string, string> = {
   tiam_grantham: "TIAM",
   "42": "Model “42”",
 };
-/** A model's name without its version: "TIAM_Grantham 3.2" → "TIAM". */
+/** The models this turn is about by name: they are called by their exact name, so that no two versions are confused. */
+export const exactNames = new AsyncLocalStorage<Set<string>>();
+/** A model's name without its version: "TIAM_Grantham 3.2" → "TIAM"; the exact one where the visitor named it. */
 export function modelLabel(name: string): string {
+  const label = familyLabel(name);
+  if (!exactNames.getStore()?.has(name)) return label;
+  const flat = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return flat(label) === flat(name) ? label : name.trim().replace(/(?<=\d)_(?=\d)/g, ".");
+}
+function familyLabel(name: string): string {
   const base = name
     .trim()
     .replace(/[ _]?v\d+(\.\d+)*$/i, "")
