@@ -29,7 +29,7 @@ describe("what counts as a question about what is held", () => {
     ["Which countries does GCAM have results for?", "region"],
     ["Does the catalogue contain final energy for Spain under more than one scenario?", "scenario"],
   ])("%s", (text, target) => expect(availabilityAsked(text)?.target).toBe(target));
-  it.each(["Which models cover SDG 13?", "Which studies cover steel?", "Which studies are about Spain?", "CO2 emissions in Greece", "Which model gives the highest emissions in Greece?", "Why do models report different results for Greece?", "What is GCAM?"])("not %s", (text) => expect(availabilityAsked(text)).toBeUndefined());
+  it.each(["Which models cover SDG 13?", "Do you have research on cities and rooftop solar?", "Which studies cover steel?", "Which studies are about Spain?", "CO2 emissions in Greece", "Which model gives the highest emissions in Greece?", "Why do models report different results for Greece?", "What is GCAM?"])("not %s", (text) => expect(availabilityAsked(text)).toBeUndefined());
 });
 
 describe("the answer", () => {

@@ -92,6 +92,8 @@ export function availabilityAsked(text: string): Asked | undefined {
   // "What data do you have for Greece?", "what data is available for model 42?", "do you have any data on Spain?"
   if (/^\W*(?:and |so )?(?:(?:what|which|any) (?:data|results|numbers)|what (?:is|are) (?:available|published|reported)|(?:do you have|have you got|is there|are there) (?:any |some |all )?(?:data|results|numbers|values))\b/i.test(t) && (place || model || quantity))
     return quantity ? { target: "workspace_code", form: "whether" } : { target: "variable", form: "list" };
+  // "Do you have research on cities and rooftop solar?" looks for something to read.
+  if (/\b(?:research|stud(?:y|ies)|work|analys[ie]s|stor(?:y|ies)|reading|anything|something)\b(?: \w+)? (?:on|about|into)\b/i.test(t) && !/\b(?:data|results?|values|numbers|series)\b/i.test(t)) return undefined;
   if (/^\W*(?:and |so |but )?(?:do|does|is|are|has|have|can)\b/i.test(t)) {
     const about = new RegExp(`\\b(${noun})\\b`, "i").exec(t)?.[1];
     const target: Target = about && /scenario|pathway/i.test(about) ? "scenario" : model ? "workspace_code" : "modelName";
